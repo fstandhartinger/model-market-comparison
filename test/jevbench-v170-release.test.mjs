@@ -393,7 +393,9 @@ if (!reviewed) {
     assert.equal(await readLatestJevbenchRelease('v1.6.1'), latest);
     const archived = await assembleJevBoard({ release, previous, live: false, apiA4 });
     assert.equal(archived.published.restated_by, undefined); assert.equal(archived.live, false);
-    const page = await readFile('app/jev-models/v1.7.0/page.tsx', 'utf8'); assert.match(page, /readJevbenchV170ForBoard\(\)/); assert.match(page, /<JevV170OldNewTable systems=/);
+    const page = await readFile('app/jev-models/v1.7.0/page.tsx', 'utf8'); assert.match(page, /readJevbenchV170ForBoard\(\)/); assert.match(page, /<JevBenchLegacyArchiveProvider version="v1\.7\.0"/); assert.match(page, /<JevBenchLegacyArchiveWidget version="v1\.7\.0" part="board" systems=/);
+    // the full old/new table loads on demand through the archive provider (CR-852)
+    assert.match(await readFile('lib/jevbench-archive-legacy-input.mjs', 'utf8'), /kind: 'v170'[^\n]*widgets: \{ board: \{ component: 'old-new'/);
     assert.match(await readFile('components/JevV170OldNewTable.tsx', 'utf8'), /data-bh-jev-v170-old-new/);
     // the history shows the in-force text only once published (this is the PASS state) and the announcement paragraph only before
     assert.match(await readFile('components/JevReleaseHistory.tsx', 'utf8'), /\{v170\n\s+\? <p[^>]*data-bh-jev-method-in-force>[^]*\n\s+: <p[^>]*data-bh-jev-upcoming>/);
