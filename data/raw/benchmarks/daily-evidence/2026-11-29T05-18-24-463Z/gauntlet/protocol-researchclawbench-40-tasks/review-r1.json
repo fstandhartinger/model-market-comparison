@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks: version / version_status",
+      "evidence": "Row claims version_status \"published\" with version \"40-tasks\", meaning the maintainer publishes a release identifier that the version copies. No source publishes any release identifier for this board: SOURCE 3 README describes '40 tasks across 10 scientific domains' but contains no release/version identifier (no vX.Y or dated release id); SOURCE 1 page text contains no release id. Per c2, a protocol page that publishes no release identifier supports \"snapshot\" (version = snapshot-<date>); \"published\" is a mismatch here.",
+      "repair": "Either supply primary evidence of a maintainer-published release identifier matching \"40-tasks\", or change version_status to \"snapshot\" and version to \"snapshot-<date>\" per the c2 definition."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 scale check is bounded: SOURCE 5 reports served values 12.41-21.12 across 21 finite values, all within the row's range [0,100]; the row declines no bounds (range fully stated), so no contradiction, but the summary cannot establish metric meaning or methodology.",
+    "Hash binding, transport and qualification checks are owner-executed (receipt present for deepseek/deepseek-v4-flash-0731); I could not independently recompute row or source hashes.",
+    "SOURCE 2 app.js excerpt shows mean over finite scored entries, matching the row's 'plain mean of scored tasks' claim; the excerpt is bounded and other app.js behavior (ranking by that mean) is inferred from the row's claim, not fully verified.",
+    "The row's version_guard keys {tasks, agents, scores, frontier} in leaderboard.json could not be verified from the bounded excerpts.",
+    "Status \"active\" is affirmatively supported by SOURCE 4 (10 changed values) and recent README news (2026-10-28); superseded_by null is consistent, no source names a successor."
+  ],
+  "missing_evidence": []
+}

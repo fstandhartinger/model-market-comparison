@@ -1,0 +1,35 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "a7aa07b186e9ff1cf09d8e145260ac1cd5deecab92b7d286c3bb9b69bfc4e59e",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "c1"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "minor",
+      "location": "row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10, source.published_at",
+      "evidence": "published_at is null but the primary source (SOURCE 1) shows an explicit publication date: 'December 9, 2025' on the blog post; c1 requires verifying source date.",
+      "repair": "Set published_at to the source's stated publication date 2025-12-09 per the primary page; do not leave null when the source states it."
+    },
+    {
+      "id": "f2",
+      "severity": "minor",
+      "location": "row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10, source.published_at",
+      "evidence": "Same as f1: published_at null while SOURCE 2 shows 'December 9, 2025'.",
+      "repair": "Set published_at to 2025-12-09 from the primary page."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Values verified by numeric equality: row 1 primary '72.2%' equals artifact 72.2; row 2 primary '68.0%' equals artifact 68 (trailing zero formatting differs, value equal per c1).",
+    "Subject identity matches source text: Devstral 2 (123B) and Devstral Small 2 (24B); artifact source_ids align with stated names; no alias inference performed.",
+    "Harness: source does not state the evaluation harness for the SWE-bench Verified headline numbers (Cline scaffolding appears only in a separate human-evaluation section, which the artifacts correctly exclude); artifact harness null and protocol text accurately reflect this. Whether this satisfies the 'explicitly published effort/harness' element of c1 depends on policy treatment of unstated harness for self_reported headline figures; flagged as uncertainty, not a numeric mismatch.",
+    "Benchmark version: source names 'SWE-bench Verified' with no version; the artifact's snapshot-2026-09-10 suffix is retained context/benchmark identifier, not a fresh version claim from the source; not verified against a SWE-bench version registry in this packet.",
+    "Owner hash binding of rows and file sha256 of the source gz (ac7f9775...efbef13c5) are stated by the packet; I cannot recompute hashes or fetch the URL — limitation, not missing source values.",
+    "comparison_key null on both rows is consistent with c1 (unknown configurations cannot create comparison_key values).",
+    "Unit 'percent' matches the '%' phrasing in both locators; basis self_reported matches 'vendor headline figure' protocol wording."
+  ],
+  "missing_evidence": []
+}

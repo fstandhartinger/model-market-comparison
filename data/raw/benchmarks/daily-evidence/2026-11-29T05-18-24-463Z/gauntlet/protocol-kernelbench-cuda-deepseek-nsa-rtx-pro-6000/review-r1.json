@@ -1,0 +1,38 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 version_status",
+      "evidence": "Row claims version_status \"published\" (maintainer publishes a release identifier the version copies). SPEC.md (SOURCE 3) contains no release identifier for this board (only 'Last updated: 2026-11-09'); leaderboard.json (SOURCE 2) carries schema_version 1 and no board release identifier; no source publishes a release id for the RTX PRO 6000 CUDA board. Per c2, a page publishing no release identifier supports \"snapshot\", not \"published\".",
+      "repair": "Change version_status to \"snapshot\" (with the dated snapshot-<date> identity convention) or supply primary evidence of a maintainer-published board release identifier."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but SPEC.md (SOURCE 3) states problem 04 was retired 2026-11-09 and 'deck stays at three since 2026-11-09'; leaderboard.json (SOURCE 2) lists exactly three problems (01, 02, 03). The guard describes a superseded configuration and would mis-fire on the current deck.",
+      "repair": "Update the guard to the current three-problem deck and reference the 2026-11-09 problem-04 retirement."
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "location": "row scoring.notes",
+      "evidence": "Notes enumerate harnesses as 'codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy', omitting the 'kimi' harness (kimi/kimi-code/k3.1-pro with an audited clean 02_deepseek_nsa cell, peak_fraction 0.1037, present in SOURCE 2). Notes also cite problem-04 cells (muse 'bug' 0.2056, Opus 196.10% on 04) that no longer exist on the board since problem 04 was retired (SOURCE 3/5).",
+      "repair": "Add 'kimi' to the harness list; mark problem-04 references as historical/pre-retirement context or drop them."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Source 7's generated scale summary (low 2.51, high 136.19) is inconsistent with the raw peak_fraction values visible in the SOURCE 2 payload (0.0251..1.3619); either way the row's unit 'percent of roofline' and range [0,null] agree with the served scale per c1, so no finding is raised, but the discrepancy between the two packet materials is noted.",
+    "Owner-side hash verification and transport/qualification checks were not executed by this reviewer; the owner-computed row SHA-256 and producer receipt are taken as supplied.",
+    "Correctness of the metric semantics (geomean speedup vs roofline context column) rests on SPEC.md text as excerpted; the excerpt is bounded and DEVLOG.md was not supplied, so the latency-anchored rule's full rationale could not be cross-checked (wording/interpretation caveat only)."
+  ],
+  "missing_evidence": []
+}

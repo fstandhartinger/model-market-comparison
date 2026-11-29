@@ -1,0 +1,33 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000.version_guard",
+      "evidence": "Guard says 'the problem must stay in the stated four-problem deck'. SOURCE 3 (SPEC.md, updated 2026-11-09) states problem 04 was retired 2026-11-09 and 'deck stays at three since 2026-11-09'; SOURCE 2 leaderboard.json 'problems' lists exactly three problems (01, 02, 03).",
+      "repair": "Change the guard to 'three-problem deck' (or name the three problems) so it matches the current published deck."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000.scoring.notes",
+      "evidence": "Notes claim the published per_problem ranked list 'still holds' the muse/muse-spark-1.3 [ultra] cell on 04 (0.2056), the deepseek-v4-pro reward_hack cell on 04, and that 'Opus 5 reaches 196.10% on 04'. SOURCE 2 leaderboard.json contains no problem 04 at all (problems array and per_problem cover only 01/02/03); no value above 1.3619 is served anywhere, and SOURCE 7 reports highest served peak_fraction 8.12 (=8.12%).",
+      "repair": "Rewrite the cross-check sentence to reference only problem 03 evidence that exists in the current payload (e.g. the audited-but-ranked suspect kinetic-0715[1m] cell at 0.0622, which IS in 03's ranked_passes), and remove or clearly mark the problem-04 examples as historical (board retired 04 on 2026-11-09), not as cells the current ranked list holds."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 unit/range: SOURCE 7 scale summary (29 finite values 0.97–8.12, i.e. percent) is consistent with unit 'percent of roofline' and range [0,null] (upper bound unbounded, never contradicted).",
+    "c1 metric identity: SPEC.md excerpt matches the row's quoted 03 definition (decode-only tok/s at ctx 2k/8k/32k/128k, prefill untimed) verbatim; leaderboard peak_fraction is the published score field; ×100 rendering matches the served scale and the site's '8.00%' display.",
+    "c2 version_status 'published': the maintainer publishes schema_version 1, environment v2_containerized and tag v2 but no explicit named release identifier for the board; treating hardware designation 'rtx-pro-6000' as the copied identifier is a defensible reading but not settled by the excerpt.",
+    "c2 status active is affirmatively supported by SOURCE 6 (11 newly served peak_fraction values); superseded_by null matches no successor named in SOURCE 3/SOURCE 4.",
+    "Owner hash verification and transport/qualification checks are executed separately by the owner; I cannot recompute row or source hashes (limitation, not missing evidence)."
+  ],
+  "missing_evidence": []
+}
