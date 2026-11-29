@@ -1,0 +1,29 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "e8b8c070612226e341c271501be89c6e3ab97b9547610fd2452c7018ae50cd9d",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10, benchmark_id field",
+      "evidence": "Primary SOURCE 1 names 'SWE-Bench Verified' and the table row 'SWE Verified (Resolved) ... 42.0', but contains no 'snapshot-2026-09-10' or any snapshot/version identifier. The candidate row id and benchmark_id both assert 'swe-bench-verified::snapshot-2026-09-10', which is not supported by the supplied primary evidence.",
+      "repair": "Remove the unverified snapshot suffix from the id and benchmark_id, or provide independent authoritative evidence (e.g., dataset manifest/registry entry) establishing snapshot-2026-09-10 for this observation."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently recompute SHA-256 values or verify transport hashes; the supplied row-level SHA is treated as binding.",
+    "published_at is null in the candidate; source date is only inferred from the arXiv ID 2412 in the URL and is not independently confirmed in the captured pages.",
+    "The source states 8192 tokens maximum output; the row's protocol phrase '8K tokens' is consistent with that value."
+  ],
+  "missing_evidence": [
+    "Evidence for benchmark snapshot/version 'snapshot-2026-09-10' asserted in the row id and benchmark_id"
+  ]
+}

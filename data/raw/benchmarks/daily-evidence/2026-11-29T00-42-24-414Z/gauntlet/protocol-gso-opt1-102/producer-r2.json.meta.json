@@ -1,0 +1,80 @@
+{
+  "started_at": "2026-11-29T01:03:16.384Z",
+  "mode": "oneshot",
+  "requested_model": "deepseek/deepseek-v4-flash-0731",
+  "producers": [],
+  "qualification": {
+    "id": "deepseek/deepseek-v4-flash-0731",
+    "family": "deepseek",
+    "free": false,
+    "input_per_1m": 0.045599999999999995,
+    "output_per_1m": 0.27,
+    "context": 1048576,
+    "aa_intelligence_index": 24.1,
+    "aa_source": "exact_id_and_variants",
+    "matched_model_ids": [
+      "deepseek-v4-flash-0731::max"
+    ],
+    "aa_variant_scores": [
+      {
+        "id": "deepseek-v4-flash-0731::max",
+        "index": 24.1,
+        "estimated_from_v4": 34.3
+      }
+    ]
+  },
+  "input_sha256": "5c55e4f796976e87954ab2efdd929bef1d2502193a8d375f84279b44d9cd51c1",
+  "route": "openrouter",
+  "attempt": 2,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-11-29T01:01:51.997Z"
+  },
+  "request_limits": {
+    "max_tokens": 16384,
+    "timeout_seconds": 600,
+    "input_bytes": 27849
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "deepseek/deepseek-v4-flash-0731",
+  "usage": {
+    "prompt_tokens": 7881,
+    "completion_tokens": 4612,
+    "total_tokens": 12493,
+    "cost": 0.00096325185528,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000972981672,
+      "upstream_inference_prompt_cost": 0.000345934152,
+      "upstream_inference_completions_cost": 0.00062704752
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4527,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Baidu",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-11-29T01:03:42.328Z",
+  "output_sha256": "c0547ab7e42e61afc2903c94ed8cbd333d086aa249d87e163ff1c029f785ba63"
+}

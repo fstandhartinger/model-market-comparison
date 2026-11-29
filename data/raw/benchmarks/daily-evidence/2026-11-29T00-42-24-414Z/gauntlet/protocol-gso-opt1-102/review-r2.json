@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 2,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "gso::opt1-102.version_status",
+      "evidence": "Row claims version_status \"published\" with version \"opt1-102\". Per c2, \"published\" requires the maintainer to publish a release identifier for this board that the version copies. SOURCE 1 (protocol page) and SOURCE 2 (leaderboard.json) contain no maintainer release identifier for the board; SOURCE 2 fields are name/model_org/scaffold/setting/score/score_hack_control/date/submission_org_*/reasoning_effort plus metadata.last_updated/total_tasks. The changelog dates are not release identifiers. SOURCE 2 does establish metadata.total_tasks=102 (supporting the version_guard) and the Opt@1 identity, but no identifier \"opt1-102\" appears in any source.",
+      "repair": "Either supply primary evidence that the maintainer publishes a release identifier that \"opt1-102\" copies, or set version_status to \"snapshot\" with the dated identity snapshot-<date> frozen to the observed methodology day, per c2's rule that a page publishing no release identifier supports \"snapshot\"."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1: metric, units, range and description verified against SOURCE 1 and SOURCE 2: Opt@1 defined as fraction of tasks where a single attempt achieves >=95% human speedup and passes correctness tests; unit percent with range [0,100] agrees with SOURCE 4's served scale (32 values, lowest 0, highest 88.24); description matches '102 tasks, 10 codebases, 5 languages'.",
+    "c1: changelog notes in row scoring.notes (2026-04-27 larger max_iterations, 2026-07-12 network-isolated tasks, Hack Detector and Hack-Adjusted column, OpenHands default scaffold) match SOURCE 1 changelog text exactly.",
+    "c2: status \"active\" is supported by SOURCE 3 (4 newly served score values) and by the page still publishing the leaderboard; superseded_by null is consistent with no successor named in the protocol text.",
+    "SOURCE 3 and SOURCE 4 are this run's own generated summaries; they are used only for the scale and activity judgements c1/c2 permit and establish nothing about methodology, task set, harness, judges or version.",
+    "Hash verification of the artifact and of SOURCE 1/SOURCE 2 payloads is executed by the owner separately; I cannot recompute sha256 values, which is a limitation, not missing evidence."
+  ],
+  "missing_evidence": []
+}

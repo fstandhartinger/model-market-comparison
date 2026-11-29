@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "ccfb56a75f65bd41b2a86d48a29921d3f1c0a742f65ff3ba7094dd9d3d98ac52",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently recompute row SHA-256 or verify transport/hash/qualification as those are owner-executed checks; per instructions this is a limitation, not missing numeric source evidence.",
+    "The published_at field is null in source and row; not contradicted by evidence, so no issue raised."
+  ],
+  "missing_evidence": []
+}

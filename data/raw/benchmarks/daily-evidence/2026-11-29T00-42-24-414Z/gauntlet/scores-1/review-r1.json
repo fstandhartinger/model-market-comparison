@@ -1,0 +1,37 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "3677820170eaaa56056abc1fc053e5f3ce3219553918d7df903b8b021ffb69ed",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "benchmark-version-unsupported",
+      "severity": "blocker",
+      "location": "both rows: benchmark_id = swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "Primary source only states 'SWE-bench Verified' (e.g., 'It reaches 72.2% on SWE-bench Verified' and 'Devstral Small 2 scores 68.0% on SWE-bench Verified'); no snapshot-2026-09-10 version is present in the source. Criterion c1 requires benchmark version verification.",
+      "repair": "Remove the snapshot suffix or add explicit evidence for the snapshot version from the source; otherwise mark the version as unverified and fail the rows."
+    },
+    {
+      "id": "source-date-missing",
+      "severity": "major",
+      "location": "both rows: source.published_at = null",
+      "evidence": "The primary source text contains 'December 9, 2025' as the publication date, but the artifact records published_at as null, violating criterion c1's requirement to verify source date.",
+      "repair": "Set published_at to '2025-12-09' (or the precise timestamp) for both rows."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute the SHA-256 hashes; owner-provided hashes are taken as binding.",
+    "The source does not provide a benchmark snapshot version, so it cannot be determined whether snapshot-2026-09-10 was externally added or is an internal convention; this is noted as a blocker above.",
+    "Model IDs like devstral-2-123b::default are not explicitly in the source; they were not flagged because the source confirms the model names and sizes."
+  ],
+  "missing_evidence": [
+    "source.published_at for both rows (source text: December 9, 2025)"
+  ]
+}

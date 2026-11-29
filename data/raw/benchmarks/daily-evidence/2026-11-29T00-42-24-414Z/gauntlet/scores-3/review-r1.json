@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "fbd42bd725a8e6127a6eb6dc09741827416cf56f0fc555b76026de65c9ec75c0",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "The benchmark_id includes a snapshot date 'snapshot-2026-09-10' not explicitly present in the source PDF; however, it is an internal identifier and does not conflict with supplied evidence.",
+    "Cannot independently verify hashes, TLS/transport, or the owner's qualification execution; these are out-of-scope for this read-only review.",
+    "The source locator string is exactly as supplied in the row and matches the evidence's captured text."
+  ],
+  "missing_evidence": []
+}

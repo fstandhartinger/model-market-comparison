@@ -1,7 +1,7 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-11-28",
+  "collected_at": "2026-11-29",
   "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing. Record those checks in docs_sources. See mistral.method.md.",
   "models": [
     {
@@ -99,55 +99,12 @@
       "source_name": "Codestral"
     }
   ],
-  "response_sha256": "09cbd0cbdec5ba0636e86ec3ee0e7a6b45c1ceb5403f909868d45b397d82ace0",
+  "response_sha256": "657a3b4519d154b854c90b8c1c5917fd0a7cb743212f964117ed81b35a5644ec",
   "diff": {
     "added": [],
     "removed": [],
     "price_changed": [],
-    "cache_read_dropped": [
-      "Mistral Small 4",
-      "Ministral 3 14B",
-      "Ministral 3 8B",
-      "Ministral 3 3B",
-      "Codestral"
-    ]
+    "cache_read_dropped": []
   },
-  "docs_sources": [
-    {
-      "model_name": "GLM 5.3 Flash",
-      "reason": "api_id",
-      "url": "https://docs.mistral.ai/models/zai-glm-5-3-flash",
-      "response_sha256": "bd5741c16ae354b4654e8f3dd8028dc62c08cc0bd5e8ba88578e2b69aed5e50e"
-    },
-    {
-      "model_name": "Mistral Small 4",
-      "reason": "cache_read",
-      "url": "https://docs.mistral.ai/models/mistral-small-4-0-26-03",
-      "response_sha256": "0b7d7d1542207426ec0083388d20cf84a2897d850eec3cef15927c4cfebc3098"
-    },
-    {
-      "model_name": "Ministral 3 (14B)",
-      "reason": "cache_read",
-      "url": "https://docs.mistral.ai/models/ministral-3-14b-25-12",
-      "response_sha256": "c68c937f4bf69558727d7c1211ea1a9ad619f258ddbd24132a2d18e8ec18ba6c"
-    },
-    {
-      "model_name": "Ministral 3 (8B)",
-      "reason": "cache_read",
-      "url": "https://docs.mistral.ai/models/ministral-3-8b-25-12",
-      "response_sha256": "7cfb74541f24846168bf3da2c52c7e51a657aa5e863f370f367572add7111ddb"
-    },
-    {
-      "model_name": "Ministral 3 (3B)",
-      "reason": "cache_read",
-      "url": "https://docs.mistral.ai/models/ministral-3-3b-25-12",
-      "response_sha256": "8be3490b0ba977d2b6c803a69b5baeb4c3447e60af3db2519628257888fce5d9"
-    },
-    {
-      "model_name": "Codestral",
-      "reason": "cache_read",
-      "url": "https://docs.mistral.ai/models/codestral-25-08",
-      "response_sha256": "912daed24d7f7ae5a7f790f04eac16e9b73efc6d80a97836b6e31b03c8e94deb"
-    }
-  ]
+  "docs_sources": []
 }

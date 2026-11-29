@@ -1,0 +1,40 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "Guard requires 'the problem must stay in the stated four-problem deck', but SPEC.md (SOURCE 3) states problem 04 was retired 2026-11-09 and 'deck stays at three since 2026-11-09'; leaderboard.json (SOURCE 2) lists exactly three problems (01, 02, 03) and published_runs.json (SOURCE 5) marks all 04 runs 'problem 04 retired 2026-11-09'.",
+      "repair": "Rewrite the guard to reference the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), or explicitly note problem 04's 2026-11-09 retirement."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row scoring.notes, ranked-list cross-check claim",
+      "evidence": "Notes say the published per_problem ranked list 'still holds the two audited-but-excluded cells ... the suspect kinetic-claude/kinetic-0715[1m] cell on 03 (peak_fraction 0.0622) and the bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)'. The kinetic 03 cell (0.0622) is confirmed in SOURCE 2, but the current leaderboard has no problem 04 and no muse 04 cell with 0.2056 anywhere; problem 04 was retired 2026-11-09 (SOURCE 3, SOURCE 5).",
+      "repair": "Update the note: only the kinetic-claude/kinetic-0715[1m] suspect cell on 03 (0.0622) is presently in the ranked list; the muse 04 example predates problem 04's retirement and should be dropped or rephrased as historical."
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "location": "row scoring.notes",
+      "evidence": "Notes claim 'the reward_hack deepseek-claude/deepseek-v4-pro cell on 04 is excluded by both' and 'Opus 5 reaches 196.10% on 04'. SOURCE 2's leaderboard shows deepseek-v4-pro only on 01-03 (verdicts interesting/clean/clean) and contains no problem 04 data; no packet source supports either 04 claim.",
+      "repair": "Remove or mark as pre-retirement historical context these problem 04 claims, which the current protocol payload cannot substantiate."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Hashes cannot be recomputed; row binding to sha256 69efa028... is taken from the owner receipt, and transport/qualification checks are owner-executed by design.",
+    "version_status 'published': the maintainer publishes the board as 'RTX PRO 6000 Blackwell Workstation' (SOURCE 2) and 'RTX PRO 6000' (SOURCE 4), which the version 'rtx-pro-6000' mirrors; whether a hardware board name qualifies as the 'release identifier' is a judgment call, but the page does publish a per-board identity and no snapshot date is needed.",
+    "SOURCE 7's scale summary (28 values, 4.11 to 11.3) is treated as binding; it is consistent with the row's ×100 percent storage and with SOURCE 4's rendered percentages, supporting unit 'percent of roofline' and range [0,null] under criterion c1. The raw leaderboard JSON serves peak_fraction as fractions (0.0097-1.3619); the mapping ×100 is stated in the row and consistent with both.",
+    "status 'active' is supported by SOURCE 6 (10 newly added peak_fraction values today); superseded_by null is consistent since no protocol source names a successor board.",
+    "Identity/metric checks: schema_version 1, environment v2_containerized, hardware, sm_120a, 96 GB, three-problem CUDA-only deck, and SPEC.md's roofline/latency-anchored rules all match the row's scoring description, including the row's explicit handling of problem 02's ms-headline context column."
+  ],
+  "missing_evidence": []
+}
