@@ -7,10 +7,11 @@ const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const a=read('data/imagejev-v03.json'),key='minimodels_vision_one',row=a.ranking.find(r=>r.key===key);
 
 test('CR-866: Minimodels Vision One is a ranked normal v0.3.0 row (board #9 #86269)',()=>{
- assert.equal(row.ranked,true);assert.equal(row.rank,34);assert.equal(row.listing,'ranked');assert.equal(row.not_ranked_because,null);
+ assert.equal(row.ranked,true);assert.equal(row.rank,35);// CR-892: Minimodels Optical enters at #31
+assert.equal(row.listing,'ranked');assert.equal(row.not_ranked_because,null);
  assert.equal(row.name,'Minimodels Vision One');assert.equal(row.kind,'gpu');
- for(const rows of [imageJevBoardSystems(a),imageJevCompareRows(a)])assert.equal(rows.find(r=>r.key===key).rank,34);
- assert.equal(a.ranking.filter(r=>r.ranked).length,66);
+ for(const rows of [imageJevBoardSystems(a),imageJevCompareRows(a)])assert.equal(rows.find(r=>r.key===key).rank,35);
+ assert.equal(a.ranking.filter(r=>r.ranked).length,67); // CR-892
  const c=row.tracks.core;
  assert.equal(c.capability,70.77834055676654);
  assert.equal(c.composite.score,13.84336467356838);
@@ -77,6 +78,6 @@ test('CR-866: one-read coverage, cell floor n >= 30 and no small-sample treatmen
 test('CR-866: existing rows keep their dates; the new row shares the recomputed field metadata',()=>{
  const prev=a.ranking.find(r=>r.key==='h2o_lightning_31b_v134_image');
  for(const t of ['core','computer-use'])assert.equal(row.tracks[t].rotation_adjustment.field_median_gap_pp,prev.tracks[t].rotation_adjustment.field_median_gap_pp);
- assert.equal(row.tracks.core.rotation_adjustment.field_median_gap_pp,-1.6622426006391429);
+ assert.equal(row.tracks.core.rotation_adjustment.field_median_gap_pp,-1.5516456565801988); // CR-892: field refresh after Minimodels Optical
  assert.equal(row.tracks.core.rotation_adjustment.penalty_points,0);
 });
