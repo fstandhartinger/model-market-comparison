@@ -1,0 +1,12 @@
+{
+ "blocking_findings": 0,
+ "candidate_manifest_sha256": "fb7ccce817905846502cbe5430a83e0458acb9ff98fd79a384e74ed236c6d64d",
+ "candidate_publication_sha256": "054464d81635382912bc444601a03957a50e956b0ca15641cb7b0b345939f4cd",
+ "candidate_results_sha256": "cb055315c822e7bd0c85971f38709e5552350427b0d98376aa7af86fd96e4d88",
+ "engine": "Codex GPT-6.1 Sol",
+ "hash_notes": "candidate_manifest_sha256 = jevbench-v1.8.24-publication.json as rebuilt with the GO approval text, before the review flip; candidate_publication_sha256 = the same file at the reviewed head 61bb3107 (approval PENDING); candidate_results_sha256 = jevbench-v1.8.24-results.json, byte-identical to the reviewed head. Report = workers/r201i-v1824-rereview/RESULT.md on Sandy (critic FAIL on deef35e1b, fixed in fix1, scoped re-review PASS on 0134263d and 61bb3107).",
+ "independent_review_report_sha256": "bdb24cce2801193583270b3623f9030a0011324d2223e0cfdbc8bba780b4ea10",
+ "results_still_match_reviewed_bytes": true,
+ "scope": "Scoped independent re-review of the three critic MUSTs on v1.8.24 (two priced unranked hosted API rows, 600-item supplementary set; 369 carried rows unchanged), both heads, PASS-flip render. After the rebase onto main with #705 every v1.8.24 path is byte-identical to 61bb3107; only proof/publication changed, through the approval status text.",
+ "verdict": "PASS"
+}

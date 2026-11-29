@@ -81,13 +81,20 @@ test('v1.8.24 cost matches the frozen pricing proof and carries the approved tex
   for (const r of [u, a]) for (const text of strings(r)) assert.ok(!/A2 pool|G_med|custody|deputy|PREREG|ledger|#\d{4,}|handoff|worker|\/home\//i.test(text), 'internal wording in a public string: ' + text.slice(0, 80));
 });
 
-test('v1.8.24 public readers depend on the published review manifest and it is PENDING', async () => {
+test('v1.8.24 public readers depend on the published review manifest', async () => {
   const candidate = await readJevbenchV1824Candidate();
-  assert.deepEqual(candidate.manifest.review, { engine: 'PENDING', verdict: 'PENDING', receipt_sha256: null });
-  assert.equal(load('r198/v1824/inputs/APPROVAL.json').status, 'PENDING');
   const visible = candidate.manifest.review.verdict === 'PASS';
+  const approval = load('r198/v1824/inputs/APPROVAL.json').status;
+  // PENDING candidate: no review, no GO. Bound release: a real PASS receipt and the row-only GO text.
+  if (visible) {
+    assert.ok(approval.startsWith('GO ('), approval);
+    assert.match(candidate.manifest.review.receipt_sha256, /^[0-9a-f]{64}$/);
+  } else {
+    assert.deepEqual(candidate.manifest.review, { engine: 'PENDING', verdict: 'PENDING', receipt_sha256: null });
+    assert.equal(approval, 'PENDING');
+  }
   assert.equal(await hasPublishedJevbenchV1824Release(), visible);
-  assert.equal(await readJevbenchV1824ForBoard(), null);
+  assert.equal(Boolean(await readJevbenchV1824ForBoard()), visible);
   assert.equal(Boolean(await readJevAllDataInput('v1.8.24')), visible);
   assert.deepEqual(candidate.manifest.predecessor.revision, 'v1.8.23');
   // The 22 Nov draw table is untouched: these rows are on the supplementary set, not on that draw.
