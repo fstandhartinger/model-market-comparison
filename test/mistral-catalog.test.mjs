@@ -135,6 +135,19 @@ test("November pricing tables use section radio controls, split USD text and unp
   assert.throws(() => pricedChatCards(page(priced("USD", "Standard", true))), /regional-inference switch is not off/);
 });
 
+test("the header-only Code models table records a withdrawal and nonempty unitless prices still fail closed", () => {
+  const generalist = section28("generalist-models", "/M Tokens", row("Mistral Large 3", 0.5, null, 1.5));
+  const code = section28("Code models", null);
+  const codestral = { model_name: "Codestral", api_model_id: "codestral-latest", input_per_1m_usd: 0.3, output_per_1m_usd: 0.9 };
+  const { models, diff } = parseMistralPricing(page28(generalist, code), { models: [previous.models[0], codestral] });
+  assert.deepEqual(models.map((model) => model.api_model_id), ["mistral-large-latest"]);
+  assert.deepEqual(diff, { added: [], removed: ["Codestral"], price_changed: [], cache_read_dropped: [] });
+  assert.throws(() => pricedChatCards(page28(generalist, section28("Code models", null, row("Codestral", 0.3, null, 0.9)))), /unit heading/);
+  assert.throws(() => pricedChatCards(page28(generalist, code.replace("<th>Output</th>", "<th>Price</th>"))), /unit heading/);
+  assert.throws(() => pricedChatCards(page28(generalist, code.replace("<tbody></tbody>", "<tbody><tr></tbody>"))), /unit heading/);
+  assert.throws(() => pricedChatCards(page28(generalist, code.replace("<h2>Code models</h2>", "<h2>Other models</h2>"))), /unit heading/);
+});
+
 test("November docs data binds the linked page and preserves a verified curated API alias", () => {
   const path = "/models/codestral-25-08";
   const expectedId = "codestral-latest";
