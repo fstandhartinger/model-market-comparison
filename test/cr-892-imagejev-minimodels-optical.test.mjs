@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {imageJevBoardSystems,imageJevCompareRows} from '../lib/imagejev-board.mjs';
 import {imageJevSampleFloorViolations,imageJevWithheldNotes} from '../lib/imagejev-sample-floor.mjs';
+import {withTs20} from '../lib/imagejev-ts20.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const a=read('data/imagejev-v03.json'),key='minimodels_optical',row=a.ranking.find(r=>r.key===key);
 
@@ -52,14 +53,20 @@ test('CR-892: speculative decoding, serving, hardware, routing-budget and reason
  assert.match(page,/Existing composite ranks from #31 down move down one place/);
 });
 
-test('CR-892: TS20 is a recorded temporary exception (board #9 #95550, #95559)',()=>{
- const ex=read('data/jevbench-breakdown-exceptions.json').entries.filter(e=>e.key===key);
- assert.equal(ex.length,1);assert.equal(ex[0].board,'imagejevbench');assert.deepEqual(ex[0].dims,['typesafe']);
- assert.match(ex[0].reason,/^temporary:/);assert.match(ex[0].decision,/board #9 #95550/);assert.match(ex[0].decision,/#95559/);
- assert.equal(read('data/imagejev-ts20-categories.json').systems[key],undefined);
- assert.match(a.categories.missing[key],/TypeSafe-20 not run in the paid core session/);
- assert.ok(row.measurement_source.includes('TypeSafe-20 was not run in the paid core session (temporary exception; a follow-up adds the cells).'));
- assert.match(readFileSync('components/ImageJevV03Page.tsx','utf8'),/For Minimodels Optical, TypeSafe-20 was not run in the paid core session; a follow-up adds the cells \(temporary gap\)\./);
+test('Minimodels Optical has all 20 TypeSafe cells with 30 completed items per cell',()=>{
+ const ts20 = read('data/imagejev-ts20-categories.json');
+ assert.deepEqual(ts20.summary[key], {rows: 600, errors: 0});
+ const cells = withTs20(a.categories, ts20).systems[key].typesafe;
+ assert.deepEqual(Object.keys(cells).sort(), ts20.dim.cats.map(cat => cat.key).sort());
+ for (const cell of Object.values(cells)) assert.deepEqual(cell.slice(1), [30, 30]);
+ assert.equal(a.categories.missing[key], undefined);
+ const exceptions = read('data/jevbench-breakdown-exceptions.json').entries;
+ assert.ok(!exceptions.some(entry => entry.board === 'imagejevbench' && entry.key === key && entry.dims.includes('typesafe')));
+ const disclosure = 'A separate TypeSafe-20 evaluation on 30 Nov 2026 scored 600 sealed items offline with zero errors. API providers previously received items from this bank.';
+ assert.ok(row.measurement_source.includes(disclosure));
+ const page = readFileSync('components/ImageJevV03Page.tsx', 'utf8');
+ assert.ok(page.includes(disclosure));
+ assert.doesNotMatch(page, /For Minimodels Optical, TypeSafe-20 was not run/);
 });
 
 test('CR-892: one-read coverage and the CR-883 cell floor (n >= 30 scored and completed; Surface inspection withheld with the date)',()=>{
