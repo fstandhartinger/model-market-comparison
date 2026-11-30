@@ -1,4 +1,4 @@
-"""One reviewed RYOTIDE native-source selection, never a full-archive fallback.
+"""Exact order-bound native-source selections with independently accepted policies.
 
 Only host acceptance of this immutable policy enables it. Customer recipes have
 no selection field. Ordinary full-tree inspection and its 64 MiB cap are unchanged.
@@ -19,26 +19,45 @@ COMMIT = '94c71a3d9f044ffaba87981e985b66f47de3be80'
 TREE = '5a1dc97a682239b32397c4200e9deb41b17371a1'
 POLICY = Path(__file__).with_name('ryotide-native-source-policy.json')
 POLICY_SHA256 = '1f842d86ea808bddb44ada3e488781d9c308d4d4e9b0156339a646f6ca730aa7'
+DECISIO_ORDER = 'd44cc2ef-3ec1-4dc1-91b3-2dec4b8f86ad'
+DECISIO_COMMIT = '5b7e940dbeb1dacbf6c14ca9477728e98845bf02'
+DECISIO_TREE = 'ca4e25f88e8d6670bcb2a3fc42a7e71511eefc69'
+DECISIO_POLICY = Path(__file__).with_name('decisio-native-source-policy.json')
+DECISIO_POLICY_SHA256 = '97134c78edab1cf25112f46769271d1c5800afc90dbe06b020708faa3839a874'
 MAX_BYTES = 64 * 1024 * 1024
 MAX_FILE_BYTES = 2 * 1024 * 1024
 
 
+def _selection(job_dir, commit, tree):
+    pair = (Path(job_dir).name, commit, tree)
+    if pair == (ORDER, COMMIT, TREE):
+        return 'https://github.com/csabag/ryotide', POLICY, POLICY_SHA256
+    if pair == (DECISIO_ORDER, DECISIO_COMMIT, DECISIO_TREE):
+        return 'https://github.com/aminry/decisio', DECISIO_POLICY, DECISIO_POLICY_SHA256
+    return None
+
+
 def applicable(job_dir, commit, tree):
-    return Path(job_dir).name == ORDER and commit == COMMIT and tree == TREE
+    return _selection(job_dir, commit, tree) is not None
+
+
+def source_url(job_dir, commit, tree):
+    selection = _selection(job_dir, commit, tree)
+    return selection[0] if selection else None
 
 
 def _hash(body):
     return hashlib.sha256(body).hexdigest()
 
 
-def _policy():
+def _policy(path, digest, identity):
     from execution_source import _safe_path
-    _safe_path(POLICY, directory=False)
-    raw = POLICY.read_bytes()
-    if _hash(raw) != POLICY_SHA256:
+    _safe_path(path, directory=False)
+    raw = path.read_bytes()
+    if _hash(raw) != digest:
         raise ValueError('native selection policy changed')
     value = json.loads(raw)
-    if (value['order_id'], value['commit'], value['tree']) != (ORDER, COMMIT, TREE):
+    if (value['order_id'], value['commit'], value['tree']) != identity:
         raise ValueError('native selection identity changed')
     return value
 
@@ -47,9 +66,12 @@ def acceptance(job_dir, commit, tree):
     """Validate host-only independent selection disposition, no operational grant."""
     try:
         from execution_source import _safe_path
-        if not applicable(job_dir, commit, tree):
+        selection = _selection(job_dir, commit, tree)
+        if not selection:
             raise ValueError('selection not allowed for this order/pair')
-        policy = _policy()
+        _, policy_path, policy_sha256 = selection
+        order_id = Path(job_dir).name
+        policy = _policy(policy_path, policy_sha256, (order_id, commit, tree))
         path = Path(job_dir) / 'NATIVE-SOURCE-ADMISSION.json'
         _safe_path(path, directory=False)
         if path.stat().st_size > 10000:
@@ -59,13 +81,13 @@ def acceptance(job_dir, commit, tree):
             raise ValueError('oversized selection acceptance')
         value = json.loads(raw)
         expected = {'schema_version': 1, 'verdict': 'ACCEPTED',
-                    'reviewer_engine': 'claude', 'order_id': ORDER,
-                    'commit': COMMIT, 'tree': TREE,
-                    'selection_sha256': POLICY_SHA256,
+                    'reviewer_engine': 'claude', 'order_id': order_id,
+                    'commit': commit, 'tree': tree,
+                    'selection_sha256': policy_sha256,
                     'scope': 'necessary_native_source_only'}
         if not isinstance(value, dict) or type(value.get('schema_version')) is not int or value != expected:
             raise ValueError('selection requires exact independent host acceptance')
-        return policy, {'selection_sha256': POLICY_SHA256,
+        return policy, {'selection_sha256': policy_sha256,
                         'native_source_admission_sha256': _hash(raw)}
     except (OSError, ValueError, KeyError, TypeError):
         raise OperationalHold('native_source_selection_unaccepted') from None

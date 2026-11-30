@@ -8018,7 +8018,7 @@ def fetch_source(rid: str, which: str) -> dict[str, Any]:
             raise PickupError("checked-out commit does not match the requested commit")
         tree = git(dest, "rev-parse", "HEAD^{tree}").strip()
         if which == "code" and native_source_selection.applicable(job_dir, resolved, tree):
-            if url != "https://github.com/csabag/ryotide" or not commit or named_resolved:
+            if url != native_source_selection.source_url(job_dir, resolved, tree) or not commit or named_resolved:
                 raise PickupError("native selection requires its pinned source URL")
             # Exact host-accepted selection only; no fallback or customer switch.
             # Missing selected objects hold, never lazily hydrate excluded data.
