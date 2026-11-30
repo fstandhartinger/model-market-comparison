@@ -83,10 +83,12 @@ test("reads the 2026-11-05 layout: provider from logo alt, name from mc-model__n
   assert.equal(hostingFor(rows[2].cloud).hosting_class, "routed_gcp_eu");
 });
 
-test("2026-11-05 layout still fails closed on a missing or renamed column or missing provider logo", () => {
+test("2026-11-05 layout still fails closed on a missing or renamed column or missing provider identity", () => {
   assert.throws(() => readHubTable(live.replace(/>Cached input</g, ">Cache read<")), /header columns missing \(Cached input\)/);
   assert.throws(() => readHubTable(live.replace(/>Output</g, ">Completion<")), /header columns missing/);
-  assert.throws(() => readHubTable(live.replace(/ alt="Zhipu AI"/, "")), /no provider/);
+  const noLogoAlt = live.replace(/ alt="Zhipu AI"/, "");
+  assert.equal(readHubTable(noLogoAlt)[0].provider, "Zhipu AI");
+  assert.throws(() => readHubTable(noLogoAlt.replace('id="ui-tooltip-48rj6qwf"', 'id="ui-tooltip-unlinked"')), /no provider/);
   assert.throws(() => readHubTable(live.replace(/mc-model__name/g, "x")), /without model name/);
   assert.throws(() => readHubTable(live.replace("€1.40", "$1.40")), /unreadable price/);
 });
@@ -125,6 +127,26 @@ test("plan-included €0.00 rows get no per-token price and price_status n/a; a 
 // T Cloud Public — ... within the EU." (the old parser failed: unknown Cloud for new model d3-ultra) and a Location column
 // says where routed models run; the Cloud text itself no longer says "(EU regions)".
 const live14 = readFileSync(new URL("./fixtures/t-systems-llms-2026-11-14.html", import.meta.url), "utf8");
+
+test("uses the provider tooltip when a preview model has a decorative logo", () => {
+  const modelCell = '<span class="ui-tooltip__trigger" aria-describedby="ui-tooltip-thinking-machines"><img class="aifs-logo__image" alt></span>'
+    + '<span class="aifs-tooltip ui-tooltip__content" id="ui-tooltip-thinking-machines" role="tooltip"> Thinking Machines </span>'
+    + '<strong class="mc-model__name">Inkling 2 Mini</strong><span class="aifs-tag aifs-tag--small">Preview</span>';
+  const page = live14.replace(
+    /<td\b[^>]*data-label="Model"[^>]*>[\s\S]*?<\/td>/,
+    '<td>' + modelCell + '</td>',
+  );
+  const row = readHubTable(page, "llms")[0];
+  assert.deepEqual([row.model, row.provider, row.preview], ["Inkling 2 Mini", "Thinking Machines", true]);
+  const { models } = parseTSystemsCatalog({ llms: page }, { models: [] }, fx, { day: "2026-11-30" });
+  const model = models.find((entry) => entry.model_name === "Inkling 2 Mini");
+  assert.deepEqual(
+    [model.provider_org, model.status, model.price_status, model.input_per_1m_eur, model.output_per_1m_eur],
+    ["Thinking Machines", "preview", "n/a", null, null],
+  );
+  const missingProvider = page.replace('role="tooltip"> Thinking Machines', 'role="status"> Thinking Machines');
+  assert.throws(() => readHubTable(missingProvider, "llms"), /Inkling 2 Mini has no provider/);
+});
 
 test("reads the 2026-11-14 layout: T Cloud is Telekom sovereign hosting, Location is read per row", () => {
   const rows = readHubTable(live14, "llms");

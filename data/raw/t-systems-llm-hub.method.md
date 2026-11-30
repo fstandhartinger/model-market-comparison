@@ -25,6 +25,11 @@
 - USD = EUR × ECB rate, cents; rows no longer listed are dropped; fewer than half of the previous
   models → fail closed.
 
+On 2026-11-30, the [LLM table](https://docs.llmhub.t-systems.net/models/llms/) showed Inkling 2 Mini
+with a decorative logo and an empty alt value. The collector reads the provider tooltip in the model
+cell when logo alt text is absent. The Preview badge sets preview status. The plan-included
+€0.00 display yields no per-token quote, as for other models included in an active plan.
+
 First run 2026-09-14 (ECB 1.1592 of 2026-09-11): 31 models. All 30 previous rows kept with identical
 EUR prices and hosting fields; USD moved by FX cents only; the six Telekom-hosted priced models gained
 their listed cached price (€0.03–€0.225); **GLM 5.3 Flash** added as a `preview` row (plan Test, no
