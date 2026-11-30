@@ -118,4 +118,28 @@ class SelectedTests(unittest.TestCase):
   with self.assertRaises(a.FetchInfraError):self.fetch()
   self.assertFalse((self.job/'source/FETCH-RECEIPT-code.json').exists())
 
+class DecisioSelectionTests(unittest.TestCase):
+    def test_exact_order_commit_tree_and_repository(self):
+        order = Path(n.DECISIO_ORDER)
+        commit, tree = n.DECISIO_COMMIT, n.DECISIO_TREE
+        self.assertTrue(n.applicable(order, commit, tree))
+        self.assertEqual(n.source_url(order, commit, tree), 'https://github.com/aminry/decisio')
+        for pair in ((Path(n.ORDER), commit, tree), (order, n.COMMIT, tree), (order, commit, n.TREE)):
+            self.assertFalse(n.applicable(*pair))
+            self.assertIsNone(n.source_url(*pair))
+
+    def test_shipped_policy_matches_digest_and_limits(self):
+        identity = (n.DECISIO_ORDER, n.DECISIO_COMMIT, n.DECISIO_TREE)
+        policy = n._policy(n.DECISIO_POLICY, n.DECISIO_POLICY_SHA256, identity)
+        self.assertEqual(len(policy['full_tree']), 2198)
+        selected = {row['path']: row for row in policy['selected']}
+        excluded = {row['path'] for row in policy['exclusions']}
+        self.assertEqual(set(selected) | excluded, {row['path'] for row in policy['full_tree']})
+        self.assertFalse(set(selected) & excluded)
+        self.assertIn('src/decisio/serve/vllm_engine.py', selected)
+        self.assertIn('src/decisio/bench/jevbench_v15.py', excluded)
+        self.assertTrue(all(0 <= row['bytes'] <= n.MAX_FILE_BYTES for row in selected.values()))
+        self.assertLess(sum(row['bytes'] for row in selected.values()), n.MAX_BYTES)
+
+
 if __name__=='__main__':unittest.main()
