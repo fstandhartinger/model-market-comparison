@@ -1,0 +1,50 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "7e70713b828a3a80091841dd4e8af49c2f0b657f88d61dc306c0c5d41e765425",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "Row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 → source.published_at",
+      "evidence": "Primary source article shows 'December 9, 2025' as the publication date. Artifact sets published_at to null.",
+      "repair": "Set published_at to the publication date (e.g., 2025-12-09T00:00:00+00:00) or another valid timestamp derived from the source text."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "Row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 → benchmark_id",
+      "evidence": "Primary source only says 'SWE-bench Verified' with no snapshot or version. Claimed benchmark_id 'swe-bench-verified::snapshot-2026-09-10' includes an unsupported version suffix.",
+      "repair": "Remove the unsupported 'snapshot-2026-09-10' suffix from benchmark_id (and any derived fields) or supply evidence that specifies the exact benchmark version; otherwise fail the row."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "location": "Row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 → source.published_at",
+      "evidence": "Same as F1: source article is dated December 9, 2025; published_at is null.",
+      "repair": "Set published_at to the publication date (e.g., 2025-12-09T00:00:00+00:00)."
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "location": "Row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 → benchmark_id",
+      "evidence": "Same as F2: source only mentions 'SWE-bench Verified'; no snapshot version present.",
+      "repair": "Remove the unsupported 'snapshot-2026-09-10' suffix from benchmark_id or provide authoritative evidence of the benchmark version."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot recompute row or source SHA-256 hashes or verify retrieval/transport; owner-level checks assumed valid.",
+    "Source publication date is given only as 'December 9, 2025' without timezone; exact timestamp may require interpretation."
+  ],
+  "missing_evidence": [
+    "Benchmark version (snapshot-2026-09-10) for SWE-bench Verified is not present in the primary source text; source only states 'SWE-bench Verified'."
+  ]
+}

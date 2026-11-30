@@ -1,0 +1,64 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "f3bcd2e5b70b1b4a2e996a148ffb54c3127e4693c0f992689cc1fd0f1929f5c8",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "public:d65ff4f439e0eff0be60f045",
+    "public:f2a7a9efe0cc8a9873e9c095",
+    "public:e06beec144495cc0dbd0b641",
+    "public:2d95f176c00bf77bddd823e8",
+    "public:92c88168e19b2b3283e72ee7",
+    "public:023bb959beee31f1e9bb0fdf",
+    "public:8ac57a7e3095c06bbead5e9f",
+    "public:e3b319dc6d5a2bc3657ccb6f",
+    "public:57fb535ecd4e0cc3ad52c19f",
+    "public:03d182c7b282c9967b6f8e38",
+    "public:0c44b8722a33737ff8da83c2",
+    "public:7d07b9a2b302133561b94619",
+    "public:3d3bae62e4f9d9f6bc23f60f",
+    "c1"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "public:2d95f176c00bf77bddd823e8 (row 4) subject.model_id",
+      "evidence": "Source row 30 (SOURCE 7) provides id 'gemini-4-neon' and name 'Gemini 4 Neon' only; no model_id field exists. Candidate sets model_id 'gemini-4-neon::default' with join_note claiming unique default catalog configuration, but no catalog evidence is present in the packet.",
+      "repair": "Either remove model_id or supply primary evidence (catalog definition) that maps source_id 'gemini-4-neon' to model_id 'gemini-4-neon::default'."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "public:57fb535ecd4e0cc3ad52c19f (row 9) subject.model_id",
+      "evidence": "Source row 61 (SOURCE 12) provides id 'solar-pro-4' and name 'Solar Pro 4' only; no model_id field. Candidate sets model_id 'solar-pro-4::default' without any catalog evidence in the packet.",
+      "repair": "Either remove model_id or provide the catalog mapping that justifies 'solar-pro-4::default'."
+    },
+    {
+      "id": "f3",
+      "severity": "major",
+      "location": "public:0c44b8722a33737ff8da83c2 (row 11) subject.model_id",
+      "evidence": "Source row 73 (SOURCE 14) provides id 'solar-mini-4.5' and name 'Solar Mini 4.5' only; no model_id field. Candidate sets model_id 'solar-mini-4.5::default' without supporting catalog evidence in the packet.",
+      "repair": "Either remove model_id or provide the catalog mapping that justifies 'solar-mini-4.5::default'."
+    },
+    {
+      "id": "f4",
+      "severity": "major",
+      "location": "public:7d07b9a2b302133561b94619 (row 12) subject.model_id",
+      "evidence": "Source row 80 (SOURCE 15) provides id 'inkling-2-mini' and name 'Inkling 2 Mini' only; no model_id field. Candidate sets model_id 'inkling-2-mini::default' without supporting catalog evidence in the packet.",
+      "repair": "Either remove model_id or provide the catalog mapping that justifies 'inkling-2-mini::default'."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Hash verification and transport/qualification checks are performed by the owner and not executable here; this is a limitation, not missing evidence.",
+    "The source does not explicitly label the basis as 'measured'; it is inferred from the protocol description (measured against pre-AI human writing) and the lack of self-reported/derived indicators."
+  ],
+  "missing_evidence": [
+    "Catalog mapping for source_id 'gemini-4-neon' to model_id 'gemini-4-neon::default' (row public:2d95f176c00bf77bddd823e8)",
+    "Catalog mapping for source_id 'solar-pro-4' to model_id 'solar-pro-4::default' (row public:57fb535ecd4e0cc3ad52c19f)",
+    "Catalog mapping for source_id 'solar-mini-4.5' to model_id 'solar-mini-4.5::default' (row public:0c44b8722a33737ff8da83c2)",
+    "Catalog mapping for source_id 'inkling-2-mini' to model_id 'inkling-2-mini::default' (row public:7d07b9a2b302133561b94619)"
+  ]
+}

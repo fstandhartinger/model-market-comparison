@@ -1,0 +1,24 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "gso::opt1-102",
+      "severity": "major",
+      "location": "row gso::opt1-102 fields version / version_status",
+      "evidence": "Source 1 and Source 2 contain no maintainer-published release identifier for this board; leaderboard.json exposes only metadata.last_updated 2026-09-27 and metadata.total_tasks 102, and the protocol page names no version. The row claims version_status 'published' and version 'opt1-102', but criterion c2 requires 'published' only when the maintainer publishes a release identifier, and requires 'snapshot' when the page publishes none.",
+      "repair": "Set version_status to 'snapshot' and version to the dated snapshot identity (e.g., snapshot-2026-11-30) per registry convention, or provide primary evidence of a maintainer-published release identifier for this board."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute the owner's hash, transport, or qualification checks; the supplied hashes and producer receipt are trusted packet metadata.",
+    "The version value 'opt1-102' matches the artifact id prefix rather than any explicit source value; no such release identifier appears in the captured protocol material, consistent with the version_status finding.",
+    "The leaderboard.json contains Opt@10 rows and older Opt@1 rows not represented in this single board row; the version_guard treats them as outside this identity, which is an ingestion rule rather than a protocol contradiction."
+  ],
+  "missing_evidence": []
+}

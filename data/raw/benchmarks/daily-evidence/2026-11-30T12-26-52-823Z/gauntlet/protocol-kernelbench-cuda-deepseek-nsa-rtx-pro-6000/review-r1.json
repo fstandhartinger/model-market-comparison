@@ -1,0 +1,35 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "version_status-and-version-mismatch",
+      "severity": "major",
+      "location": "row.version_status and row.version",
+      "evidence": "No release identifier for this board appears in the primary evidence: leaderboard.json (SOURCE 2) contains no version field, SPEC.md (SOURCE 3) has none, and the kernelbench.com/cuda page (SOURCE 4) has none. The row sets version_status=\"published\" and version=\"rtx-pro-6000\", but criterion c2 defines \"published\" as copying a maintainer-published release identifier. Since the maintainer publishes no such identifier, version_status must be \"snapshot\" and version should be a dated snapshot identity, not a bare hardware name.",
+      "repair": "Change version_status to \"snapshot\" and set version to a snapshot-<date> dated identity consistent with the capture date; do not claim a published release identifier."
+    },
+    {
+      "id": "stale-four-problem-deck-and-04-references",
+      "severity": "major",
+      "location": "row.version_guard and row.notes/scoring.notes",
+      "evidence": "SPEC.md (SOURCE 3) states problem 04 was retired 2026-11-09 and the deck stays at three since then; leaderboard.json (SOURCE 2) lists only problems 01,02,03 and its per_problem rankings contain no 04 entries. The row's version_guard requires the problem to stay in the \"stated four-problem deck,\" and the notes claim a muse/muse-spark-1.3 cell on 04 (peak_fraction 0.2056) and Opus 5 reaching 196.10% on 04. Those 04 cells and values do not exist in the supplied evidence, so the row's identity/description contradicts the current protocol.",
+      "repair": "Update version_guard to reflect the current three-problem deck, remove the 04 cell references and the Opus 5 196.10% value, and align the notes with the present three-problem leaderboard.json."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently re-execute owner-side hash verification, transport checks, or qualification checks; this is a limitation of this read-only review, not missing source evidence.",
+    "The value-scale summary (SOURCE 7) was used only for the unit/range judgement as instructed; it was not used to establish metric semantics or provenance.",
+    "The 'generated_from_summary.tag': 'v2' field in leaderboard.json was interpreted as a tag of the summary generation input, not as a board release identifier; if the owner has separate evidence that the maintainer publishes a release identifier, the version_status finding would need re-evaluation."
+  ],
+  "missing_evidence": []
+}

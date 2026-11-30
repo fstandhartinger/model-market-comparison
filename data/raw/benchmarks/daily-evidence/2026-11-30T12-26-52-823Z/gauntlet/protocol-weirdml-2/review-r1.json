@@ -1,0 +1,45 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "weirdml::2 version/version_guard",
+      "evidence": "Source 1 protocol page states 'WeirdML v3' and 'Previous versions: WeirdML v2 · WeirdML v1'. Row claims version '2' and version_guard 'Verify the published version 2 before reading results.' The current published version is 3, so the row's identity/version does not match the actual current primary protocol.",
+      "repair": "Update row version to '3' and version_guard to reference v3, or if deliberately retaining the v2 board, set status and version_status to 'retained' and adjust the guard accordingly."
+    },
+    {
+      "id": "f2",
+      "severity": "blocker",
+      "location": "weirdml::2 scoring.metric",
+      "evidence": "Row metric 'Average Max Accuracy: per task, mean over runs of the maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks' contradicts Source 1 scoring text: 'official score is 80% normalized area under its line on a logarithmic token axis, plus 20% of its final value' and '11 complex hand-made tasks'. Both the scoring rule and task count differ.",
+      "repair": "Correct scoring.metric to describe the v3 scoring rule (80% normalized AUC + 20% final value, 11 tasks), or if the row is retained v2, keep the v2 metric only after marking version/status as retained and ensuring identity continuity is explicit."
+    },
+    {
+      "id": "f3",
+      "severity": "blocker",
+      "location": "weirdml::2 status/version_status/superseded_by",
+      "evidence": "Source 1 lists v2 under 'Previous versions' and presents v3 as the current board, so v2 is replaced/retired. The row claims status 'active', version_status 'published', and superseded_by null. Source 2 activity summary (9 changed model rows) describes the current v3 board's payload, not a v2 board, so it does not support 'active' for v2.",
+      "repair": "Set status to 'retained', version_status to 'retained', and superseded_by to the registry id for the successor board (WeirdML v3). The exact successor registry id must be taken from the registry, not invented here."
+    },
+    {
+      "id": "f4",
+      "severity": "minor",
+      "location": "weirdml::2 description",
+      "evidence": "Row description 'Presents LLMs with unusual machine-learning tasks where they must write, run, and iteratively improve PyTorch code under fixed compute and time limits' does not match Source 1 v3 description: 'agentic benchmark featuring 11 complex hand-made tasks made to challenge the model to explore and understand unfamiliar data, develop machine learning and data analysis pipelines and produce appropriate results despite limited data, unspecified goals and/or very limited feedback'.",
+      "repair": "Update description to reflect the current v3 protocol, or if retaining v2, align description with the v2 protocol text and clearly mark the row as retained."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The exact registry id for the successor board (WeirdML v3) is not provided in this packet; the repair must use the registry id, but its specific value is outside the supplied evidence.",
+    "As a read-only critic I cannot independently recompute hashes or execute transport/qualification checks; these are owner-side operations and are not treated as missing evidence.",
+    "The row's unit 'percent' and range [0,100] agree with the served value scale (lowest 1.729..., highest 93.572...), so no mismatch is found on that specific point."
+  ],
+  "missing_evidence": []
+}

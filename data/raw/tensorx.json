@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-11-29",
+  "collected_at": "2026-11-30",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; rows without both token prices (embeddings) omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -109,7 +109,7 @@
       "api_model_id": "z-ai/glm-5.2"
     }
   ],
-  "response_sha256": "53c21bd506ab9e2c87237c072e5806fff47e1d2ceec4bf158df147c86dca5db6",
+  "response_sha256": "a4798596417d8ceedc9680fb63f466d143d566334876cde83345fb5447fed5e0",
   "skipped": [
     "qwen/qwen3-embedding-8b"
   ],

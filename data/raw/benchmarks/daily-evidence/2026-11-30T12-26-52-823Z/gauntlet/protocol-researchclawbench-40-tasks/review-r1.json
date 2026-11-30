@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "researchclawbench::40-tasks-version-status",
+      "severity": "major",
+      "location": "row.version / row.version_status",
+      "evidence": "SOURCES 1 and 3 name the benchmark as ResearchClawBench with '40 tasks' and '10 domains' but publish no release/version identifier for the board. Criterion c2 requires 'published' to copy a maintainer-published release identifier; none exists here. The value '40-tasks' is our identity label, not a published release tag.",
+      "repair": "Set version_status to 'snapshot' and version to a dated snapshot identity (e.g. 'snapshot-2026-11-30'), because the protocol publishes no release identifier for this board."
+    },
+    {
+      "id": "researchclawbench::40-tasks-pass1-note",
+      "severity": "minor",
+      "location": "row.scoring.notes",
+      "evidence": "No primary source states that Pass@1 is the page's default view. README only notes Pass@5 leaderboard results were added (2026-07-01); app.js excerpt shows only the plain-mean ranking helper.",
+      "repair": "Remove or qualify the 'Pass@1 view (the page's default)' claim until supported by the protocol or captured UI text."
+    },
+    {
+      "id": "researchclawbench::40-tasks-coverage-note",
+      "severity": "minor",
+      "location": "row.scoring.notes",
+      "evidence": "The claim 'coverage differs (33 to 40 of 40 on 2026-09-21)' is not present in any primary source. Generated summaries report 21 served values and 10 changed rows today, but no coverage range or date matching that claim.",
+      "repair": "Remove the specific 33-to-40/2026-09-21 coverage statement or add a primary source that supports it."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "version_guard asserts leaderboard.json must keep keys {tasks, agents, scores, frontier}; the packet provides only generated summaries of leaderboard.json, not the raw keys, so this guard condition is not fully verifiable from the given excerpts.",
+    "row.description says 'the paper itself hidden'; README and site describe the target paper as used in evaluation and the agent receiving data/instructions, but do not explicitly state the paper is hidden from the agent.",
+    "The generated value-scale summary shows served values 12.4–21.1, consistent with the stated points scale and [0,100] range; this summary is admissible only for scale/unit agreement and does not itself prove the metric's meaning."
+  ],
+  "missing_evidence": [
+    "Primary evidence for the statement that Pass@1 is the page's default view.",
+    "Primary evidence for the coverage claim '33 to 40 of 40 on 2026-09-21'."
+  ]
+}

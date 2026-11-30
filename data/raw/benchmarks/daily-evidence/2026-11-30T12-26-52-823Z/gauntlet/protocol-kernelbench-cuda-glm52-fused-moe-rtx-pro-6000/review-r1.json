@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "description field of row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+      "evidence": "Row description states: \"Fuse GLM-5.2’s MoE forward pass (256+shared experts, top-8 routing)…\". SOURCE 3 SPEC.md problem table states: \"01 | `glm52_fused_moe` | GLM-5.3 Fused MoE (256+shared, top-8) fused\". SOURCE 4 kernelbench.com/cuda labels the problem \"GLM-5.3 Fused MoE\". The row's model version contradicts the current protocol's problem identity (GLM-5.3, not GLM-5.2).",
+      "repair": "Change description (and any related prose) to name GLM-5.3 Fused MoE, matching SPEC.md and the site's current problem table."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "version_guard and scoring.notes of row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+      "evidence": "version_guard requires \"the problem must stay in the stated four-problem deck\". scoring.notes reference a live problem 04: \"the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)\", \"`reward_hack` deepseek-claude/deepseek-v4-pro cell on 04\", and \"SPS against the 150M `peak_sps` anchor for 04\". SOURCE 3 SPEC.md says \"Problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09\" and \"deck stays at three since 2026-11-09\". SOURCE 2 leaderboard.json has only problems 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode and no per_problem 04. SOURCE 5 published_runs.json excludes all 04 runs with reason \"problem 04 retired 2026-11-09\". The claimed four-problem deck and 04-specific cells/metric are contradicted by the current protocol and captured payload.",
+      "repair": "Update version_guard to state a three-problem deck (01/02/03) and remove all problem-04 references and retired-cell claims from scoring.notes, aligning with the 2026-11-09 retirement."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently recompute row or owner SHA-256 hashes or execute transport/qualification checks; those are owner-side operations not executable from this read-only review.",
+    "The served value-scale summary (SOURCE 7) and activity summary (SOURCE 6) are relied on per the acceptance criteria for unit/range and status judgements, but their independent computation is not verifiable from this packet alone."
+  ],
+  "missing_evidence": []
+}

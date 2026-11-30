@@ -1,8 +1,8 @@
 {
   "source": "Scaleway Generative APIs — scaleway.com/en/pricing/model-as-a-service (first-party, public)",
   "region": "eu (Paris)",
-  "collected_at": "2026-11-29",
-  "currency_note": "Source prices are EUR/1M; converted to USD using the ECB reference rate EUR/USD = 1.0957 published 2026-11-27 (latest available on 2026-11-29).",
+  "collected_at": "2026-11-30",
+  "currency_note": "Source prices are EUR/1M; converted to USD using the ECB reference rate EUR/USD = 1.0957 published 2026-11-27 (latest available on 2026-11-30).",
   "method": "scripts/fetch-scaleway-catalog.mjs: one GET of the pricing page, reading the page's own structured catalog (__NEXT_DATA__ … catalogProducts.generativeApis.models); fr-par perMillionTokens input/output (and cached input) EUR prices from {units,nanos}; models without the chat task or without both token prices (embeddings, audio transcription) omitted; USD = EUR × ECB daily reference rate, rounded to cents; curated names kept by API slug; new slugs mapping=derived. EU-sovereign Paris region, ZDR by default. See scaleway.method.md.",
   "models": [
     {
@@ -142,7 +142,7 @@
     }
   ],
   "fx_eur_usd": 1.0957,
-  "response_sha256": "9d96530c58f58aedf28075cb037f465526ea8e48a537e6c49b9c0f93d7f9d8ba",
+  "response_sha256": "dc9a14d2629de8b20472539319562297877623af728185e1b423a318b96e7780",
   "skipped": [
     "lightonocr-3-0.8b",
     "whisper-large-v3",
