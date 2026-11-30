@@ -33,7 +33,7 @@ try {
   await writeJSONAtomic(target, {
     ...previous,
     collected_at,
-    method: `scripts/fetch-t-systems-catalog.mjs (${collected_at}): official /models/llms/ and /models/coding/ tables, columns located by header; native EUR In/Out/Cached €/M ('—'/'n/a' = no price; plan 'Test' = preview); both tables merged by model name and must agree; audited hosting fields kept for known models, new models derive them from the Cloud column; USD = EUR × ECB daily reference rate, rounded to cents; rows no longer listed are dropped. See t-systems-llm-hub.method.md.`,
+    method: `scripts/fetch-t-systems-catalog.mjs (${collected_at}): official /models/llms/ and /models/coding/ tables, columns located by header; native EUR In/Out/Cached €/M ('—'/'n/a' = no price; Preview badge or plan 'Test' = preview); both tables merged by model name and must agree; audited hosting fields kept for known models, new models derive them from the Cloud column; USD = EUR × ECB daily reference rate, rounded to cents; rows no longer listed are dropped. See t-systems-llm-hub.method.md.`,
     currency_note: `EUR converted at ECB ${fx.date}: 1 EUR = ${fx.rate} USD; rounded to nearest cent.`,
     usd_normalization: { status: "applied", eur_to_usd: fx.rate, fx_rate_date: fx.date, source: ecbUrl, rounding: "nearest USD cent" },
     response_sha256: Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, createHash("sha256").update(v).digest("hex")])),
