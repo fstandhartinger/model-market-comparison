@@ -1,3 +1,4 @@
+// Split from jevbench-alldata-live.test.mjs so board-api runs in its own test file.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -22,7 +23,8 @@ function findBoard(tree) {
   if (tree.type === Board) return tree.props;
   return [tree.props?.children].flat(Infinity).map(findBoard).find(Boolean) ?? null;
 }
-for (const scope of ['open', 'api', 'all']) test(`board-${scope}: endpoint uses the exact live page artifact, categories and previous roster`, async () => {
+const scope = 'api';
+test(`board-${scope}: endpoint uses the exact live page artifact, categories and previous roster`, async () => {
   const page = findBoard(await module.exports.JevBenchV16ReleaseRoute({ live: true, scope }));
   assert.ok(page);
   const version = `board-${scope}`;
