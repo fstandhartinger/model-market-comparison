@@ -52,22 +52,22 @@ test('headline values use the same dated bridge policy as registry benchmarks', 
 
 test('history-only headline IDs attach to the current dated presentation axis', () => {
   const estimate = {
-    id: 'hist:aa-old', benchmark_id: 'aa-intelligence-index::snapshot', source_benchmark_id: 'aa-intelligence-index::snapshot', source_state_id: 'old',
-    family: 'aa-intelligence-index', model_id: 'aa-old', subject_name: 'Old Model', harness: null, variant: null, cohort: null,
+    id: 'hist:aa-old', benchmark_id: 'aa-agentic-index::snapshot', source_benchmark_id: 'aa-agentic-index::snapshot', source_state_id: 'old',
+    family: 'aa-agentic-index', model_id: 'aa-old', subject_name: 'Old Model', harness: null, variant: null, cohort: null,
     unit: 'points', higher_better: true, method: 'bridge-median-ratio', status: 'estimated', source_value: 50, value: 55, uncertainty: null,
     comparison: { bridge_count: 3, aggregate: 1.1, spread: null, comparable: true, reason: null, cause: null, cause_value: null, bridges: [], hops: 1, path: [], chain_iqr_relative: 0 },
     source, note: 'fixture estimate',
   };
   const view = buildBenchmarkView({
-    models: [{ id: 'model-a', display_name: 'Model A', org: 'Example', family_key: 'model-a', open_weights: false, deprecated: false, aa_model_id: 'aa-a', benchmarks: { aa_intelligence_index: 60 }, designarena: {} }],
-    sources: { artificialanalysis: '2026-09-13', designarena: '2026-09-13' },
+    models: [{ id: 'model-a', display_name: 'Model A', org: 'Example', family_key: 'model-a', aa_model_id: 'aa-a', benchmarks: { aa_agentic_index: 60 }, designarena: {} }],
+    sources: { openrouter_aa_relay: '2026-09-13', designarena: '2026-09-13' },
     benchmark_results: { observations: [], registry: [], collections: [], missing: [], divergences: [], historical: { estimates: [estimate], states: [] } },
   });
-  const axis = view.axes.find((item) => item.benchmarkId === 'aa_intelligence_index::snapshot-2026-09-13');
+  const axis = view.axes.find((item) => item.benchmarkId === 'aa_agentic_index::snapshot-2026-09-13');
   assert.ok(axis);
-  assert.equal(view.axes.some((item) => item.benchmarkId === 'aa-intelligence-index::snapshot'), false);
+  assert.equal(view.axes.some((item) => item.benchmarkId === 'aa-agentic-index::snapshot'), false);
   assert.equal(axis.estimates.length, 1);
-  assert.equal(axis.estimates[0].benchmarkId, 'aa-intelligence-index::snapshot');
+  assert.equal(axis.estimates[0].benchmarkId, 'aa-agentic-index::snapshot');
 });
 
 // CR-634: a v5 snapshot feeds its own board; the v4.x boards (Intelligence and Coding) come from the frozen snapshot, so their

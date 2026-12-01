@@ -10,6 +10,7 @@ import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
 import { AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
 import { publicDataset, retireLegacyAaFields } from '../../lib/retired-aa-fields.mjs';
+import { AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
 import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_SOURCE_KEY, CODING_AGENT_VERSION, CODING_AGENT_VERSION_CHANGED, FROZEN_CODING_AGENT_FILES, codingAgentShrinkRetentionAllowed } from '../../lib/aa-coding-agents.mjs';
 import { COMMIT_TRAILER, assessCommitScope, npmTestRecord, parseScope, parseStatusPorcelain, pricesScopeViolations, selectProducerCritic, sourceFreshnessErrors, staleCollectorDigestLines } from './policy.mjs';
 import { executeNotifications } from './notify.mjs';
@@ -52,6 +53,12 @@ export function assertDailyAaPublicationAllowed(dataset, at = new Date()) {
   if (at.toISOString().slice(0, 10) > AA_RETENTION_LAST_DAY
       && legacySources.some((key) => dataset.sources?.[key] != null)) {
     throw new Error(`Daily publication still contains retired AA fields. The retention approval ended after ${AA_RETENTION_LAST_DAY} UTC.`);
+  }
+}
+
+export function assertRepositorySnapshotPublishable(candidate, projection, at = new Date()) {
+  if (at.toISOString().slice(0, 10) > AA_RETENTION_LAST_DAY && !isDeepStrictEqual(candidate, projection)) {
+    throw new Error('Legacy AA repository publication expired after 2026-12-06 UTC. Publish only the retired-field-free dataset.');
   }
 }
 
@@ -532,8 +539,8 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     if (outsidePrices.length) throw new Error(`Prices-only run changed benchmark or efficiency sources: ${outsidePrices.slice(0, 10).join(', ')}`);
     report.changed_paths = scope.allowed;
     if (!dryRun && scope.allowed.length) {
-      assertDailyAaPublicationAllowed(after);
       const expectedPublicSnapshot = publicDataset(retireLegacyAaFields(after));
+      assertRepositorySnapshotPublishable(after, expectedPublicSnapshot);
       await git('stage-data', ['add', '--', ...scope.allowed], work);
       const userName = await git('git-name', ['config', 'user.name']);
       const userEmail = await git('git-email', ['config', 'user.email']);
@@ -550,8 +557,10 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
           // The staging commit descends from the fetched origin/main base. If a concurrent writer
           // (e.g. the UX workstream) pushed to origin/main first, withPushRetry reconciles it —
           // but only ever pushes the exact bytes the gate already verified (datasetSha256 below).
-          return withPushRetry({ git, remoteUrl, work, verifyDatasetSha256: datasetSha256,
-            beforePush: () => assertDailyAaPublicationAllowed(after) });
+          return withPushRetry({
+            git, remoteUrl, work, verifyDatasetSha256: datasetSha256,
+            beforePush: () => assertRepositorySnapshotPublishable(after, expectedPublicSnapshot),
+          });
         },
       });
       report.gate = { ...gated.gate, verdict: gated.gate.verdict ? { verdict: gated.gate.verdict.verdict, dataset_sha256: gated.gate.verdict.dataset_sha256, commit: gated.gate.verdict.commit ?? null, reasons: (gated.gate.verdict.reasons || []).slice(0, 5), decided_at: gated.gate.verdict.decided_at ?? null } : null };

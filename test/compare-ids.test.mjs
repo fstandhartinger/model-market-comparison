@@ -4,8 +4,8 @@ import { compareQuery, looseModelKey, normalizeModelKey, prettyModelName, resolv
 
 // CR-122: a compare link posted under a release announcement names a model the catalog does not have yet.
 const families = [
-  { id: 'claude-fable-5.1::max', name: 'Claude Fable 5.1', org: 'Anthropic', score: 53.4, current: true, variants: ['claude-fable-5.1::max', 'claude-fable-5.1::low'] },
-  { id: 'gpt-6-astra::max', name: 'GPT-6 Astra', org: 'OpenAI', score: 52.7, current: true, variants: ['gpt-6-astra::max', 'gpt-6-astra::non-reasoning'] },
+  { id: 'claude-fable-5.1::max', name: 'Claude Fable 5.1', org: 'Anthropic', score: 53.4, scoreLabel: 'AA Agentic Index', current: true, variants: ['claude-fable-5.1::max', 'claude-fable-5.1::low'] },
+  { id: 'gpt-6-astra::max', name: 'GPT-6 Astra', org: 'OpenAI', score: 52.7, scoreLabel: 'AA Agentic Index', current: true, variants: ['gpt-6-astra::max', 'gpt-6-astra::non-reasoning'] },
   { id: 'claude-opus-5::max', name: 'Claude Opus 5', org: 'Anthropic', score: 50.8, current: true, variants: ['claude-opus-5::max', 'claude-opus-5::low'] },
 ];
 
@@ -69,11 +69,11 @@ test('the preview text names both models and never implies a number for a pendin
   const { entries } = resolveCompareIds(['claude-fable-5.1::max', 'gpt-6-sol'], families);
   assert.equal(compareHeadline(entries), 'Claude Fable 5.1 vs GPT-6 Sol');
   const text = compareDescription(entries);
-  assert.match(text, /Claude Fable 5\.1 \(AA Intelligence Index 53\.4\) vs GPT-6 Sol/);
+  assert.match(text, /Claude Fable 5\.1 \(AA Agentic Index 53\.4\) vs GPT-6 Sol/);
   assert.match(text, /GPT-6 Sol is not measured yet — the numbers land here as soon as they are published\./);
   assert.doesNotMatch(text, /GPT-6 Sol \(/, 'a pending model never carries an index value');
   const known = compareDescription(resolveCompareIds(['claude-fable-5.1::max', 'gpt-6-astra::max'], families).entries);
-  assert.match(known, /^Claude Fable 5\.1 \(AA Intelligence Index 53\.4\) vs GPT-6 Astra \(AA Intelligence Index 52\.7\)/);
+  assert.match(known, /^Claude Fable 5\.1 \(AA Agentic Index 53\.4\) vs GPT-6 Astra \(AA Agentic Index 52\.7\)/);
   assert.doesNotMatch(known, /not measured yet/);
 });
 

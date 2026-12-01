@@ -247,7 +247,7 @@ test('CR-65.15 D9: source-change notes reach the row tag, its hover text and the
   assert.match(versionLine(live), /values as published on \d{4}-\d{2}-\d{2}/);
   assert.equal(caveatTip('judged', live, matrix.tags), matrix.tags.judged.tip);
   assert.ok(CAVEAT_TAGS.includes('source_changed'));
-  assert.ok(matrix.rows.find((r) => r.key === 'aa_coding_index').tags.includes('source_changed'));
+  assert.ok(!matrix.rows.some((r) => r.key === 'aa_coding_index'), 'retired Coding Index stays absent');
   // A board without an entry carries no such tag.
   assert.ok(!matrix.rows.find((r) => r.key === 'aa-aime')?.tags.includes('source_changed'));
 });

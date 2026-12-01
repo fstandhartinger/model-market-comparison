@@ -38,11 +38,13 @@ test("F-40: touching Simple's pair does not mark Advanced as filtered", () => {
   assert.equal(anyFiltersActive(s), true);
 });
 
-test("F-40: the Advanced pair and Guided floors count as Advanced filters", () => {
+test("F-40: the Advanced pair counts as filters and retired Guided floors do not carry over", () => {
   assert.equal(advancedFiltersActive({ ...SETTINGS_DEFAULTS, advancedMinScore: 70 }), true);
   assert.equal(advancedFiltersActive({ ...SETTINGS_DEFAULTS, maxCost: 5 }), true);
-  assert.equal(advancedFiltersActive({ ...SETTINGS_DEFAULTS, minIntelligence: 60 }), true);
-  assert.equal(advancedFiltersActive({ ...SETTINGS_DEFAULTS, minCoding: 55 }), true);
+  const restored = load({ minIntelligence: 60, minCoding: 55 });
+  assert.equal(advancedFiltersActive(restored), false);
+  assert.equal(Object.hasOwn(restored, 'minIntelligence'), false);
+  assert.equal(Object.hasOwn(restored, 'minCoding'), false);
 });
 
 test("F-40 migration: a pre-split payload keeps its floor and cap on Simple only", () => {
