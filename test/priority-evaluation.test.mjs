@@ -59,7 +59,7 @@ const multilineCases = [
 for (const benchmarks of benchmarkSelections) {
   const selection = benchmarks.join(' + ');
 
-  test(`multiline content reaches checkout unchanged for ${selection}`, async (t) => {
+  test(`multiline content validates unchanged for ${selection} and reaches checkout if available`, async (t) => {
     for (const [name, input, expected = input] of multilineCases) {
       await t.test(name, async () => {
         const accessInstructions = `Access: ${expected}`;
@@ -73,6 +73,7 @@ for (const benchmarks of benchmarkSelections) {
         assert.equal(parsed.value.accessInstructions, accessInstructions);
         assert.equal(parsed.value.notes, notes);
         assert.deepEqual(parsed.value.benchmarks, benchmarks);
+        if (benchmarks.includes('jevbench')) return;
 
         let preparedCount = 0;
         let createdCount = 0;
@@ -173,7 +174,7 @@ test('model and code links accept 2048 characters and reject 2049', () => {
   }
 });
 
-test('validated requests reach checkout creation for every benchmark, visibility, and price choice', async () => {
+test('checkout admits image-only orders and pauses text and mixed orders before any payment or intake work', async () => {
   assert.equal(typeof priorityEvaluation.startPriorityCheckout, 'function');
   const createdSessions = [];
   const savedSessions = [];
@@ -201,7 +202,18 @@ test('validated requests reach checkout creation for every benchmark, visibility
           stripeKey: 'sk_test_unit_only',
           origin: 'https://benchmarkheaven.com',
           requestId: 'request-' + index,
-          prepareRequest: async (value, mode) => ({ id: value.submissionId, checkoutUrl: null, mode }),
+          findDuplicate: async () => {
+            assert.deepEqual(selectedBenchmarks, ['imagejevbench']);
+            return null;
+          },
+          checkIntake: async () => {
+            assert.deepEqual(selectedBenchmarks, ['imagejevbench']);
+            return { outcome: 'ok' };
+          },
+          prepareRequest: async (value, mode) => {
+            assert.deepEqual(selectedBenchmarks, ['imagejevbench']);
+            return { id: value.submissionId, checkoutUrl: null, mode };
+          },
           createSession: async (input) => {
             createdSessions.push(input);
             return { id: 'cs_test_' + index, url: 'https://checkout.stripe.com/c/pay/cs_test_' + index };
@@ -212,23 +224,29 @@ test('validated requests reach checkout creation for every benchmark, visibility
           logFailure: () => assert.fail('successful checkout must not be logged as a failure'),
         });
 
+        if (selectedBenchmarks.includes('jevbench')) {
+          assert.equal(result.status, 503);
+          assert.equal(result.body.checkoutPaused, true);
+          assert.equal(result.body.url, undefined);
+          continue;
+        }
         assert.equal(result.status, 200);
         assert.equal(result.body.url, 'https://checkout.stripe.com/c/pay/cs_test_' + index);
       }
     }
   }
 
-  assert.equal(createdSessions.length, 12);
-  assert.equal(savedSessions.length, 12);
+  assert.equal(createdSessions.length, 4);
+  assert.equal(savedSessions.length, 4);
   assert.deepEqual(createdSessions.map((session) => session.quote.totalAmount).sort((a, b) => a - b),
-    [4900, 4900, 4900, 4900, 9800, 9800, 9900, 9900, 9900, 9900, 19800, 19800]);
+    [4900, 4900, 9900, 9900]);
 });
 
 test('checkout failures are visible with a request id and logged without request content', async () => {
   const failures = [];
   const markedFailed = [];
   const result = await priorityEvaluation.startPriorityCheckout({
-    submission: validatePrioritySubmission(valid({ notes: 'private synthetic notes' })).value,
+    submission: validatePrioritySubmission(valid({ benchmarks: ['imagejevbench'], notes: 'private synthetic notes' })).value,
     stripeMode: 'live',
     stripeKey: 'sk_live_never_logged',
     origin: 'https://benchmarkheaven.com',

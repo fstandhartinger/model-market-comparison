@@ -10,6 +10,7 @@ import { runIntakeCheck } from '../../../lib/priority-intake.mjs';
 import { encryptApiKey, parsePublicKey } from '../../../lib/submission-crypto.mjs';
 import { clientIp, ipHash, submissionSecret, verifyFormToken } from '../../../lib/submission-guard.mjs';
 import { followupOptions } from '../../../lib/submission-leaderboards.mjs';
+import { isPriorityCheckoutPaused, TEXT_CHECKOUT_PAUSED_MESSAGE } from '../../../lib/submission-shared.mjs';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -33,6 +34,9 @@ export async function POST(req: NextRequest) {
   if (!validated.ok) return json({ error: validated.error, ...(validated.field ? { field: validated.field } : {}) }, 400);
   const v = validated.value;
   const ref = submissionReference(v.submissionId);
+  if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks)) {
+    return json({ checkoutPaused: true, error: TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
+  }
 
   // Everything that can fail cheaply is checked before anything is stored.
   let ciphertext: string | null = null;

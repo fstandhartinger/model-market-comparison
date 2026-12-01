@@ -34,6 +34,7 @@ export function startPriorityCheckout(input: {
   | { status: 409; body: { duplicate: true; existing_status: string; created_at: string } }
   | { status: 409; body: { error: string } }
   | { status: 502; body: { error: string; requestId: string } }
+  | { status: 503; body: { checkoutPaused: true; error: string } }
 >;
 export function verifyStripeSignature(payload: Buffer, header: string | null, secret: string | null, nowSeconds?: number, toleranceSeconds?: number): boolean;
 export function paidAtFromStripeEvent(created: unknown, nowSeconds?: number): string | null;

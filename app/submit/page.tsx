@@ -8,7 +8,7 @@ import { PageJsonLd } from '../../components/PageJsonLd';
 
 export const metadata: Metadata = {
   title: 'Submit a model',
-  description: 'Submit your model for evaluation on JevBench, ImageJevBench or AudioJevBench. The regular queue is free; the fast lane delivers results within 48 hours.',
+  description: 'Submit your model for free on JevBench, ImageJevBench or AudioJevBench. Paid fast-lane evaluation is available for ImageJevBench.',
   alternates: { canonical: '/submit' },
 };
 
@@ -31,7 +31,7 @@ export default async function SubmitPage() {
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
         <li><b>The regular queue is free.</b> Submissions are evaluated in the order we receive them.</li>
         <li><b>Top-10 models are re-evaluated with every release;</b> the rest of the leaderboard is re-evaluated less often.</li>
-        <li><b>Fast lane:</b> results within 48 hours of payment, or a full refund on request. It covers JevBench and ImageJevBench.</li>
+        <li><b>Fast lane:</b> available for ImageJevBench. Paid JevBench text evaluations are temporarily paused. The free queue remains open.</li>
       </ul>
     </section>
 
@@ -42,7 +42,7 @@ export default async function SubmitPage() {
         <div className="rounded-lg border border-line bg-surface p-4"><b className="text-lg">${PRIORITY_PRICES_CENTS.api_or_small_open / 100}</b><p className="bh-muted mt-1 text-sm">Per benchmark for API-served models or open models up to about 9B parameters.</p></div>
         <div className="rounded-lg border border-line bg-surface p-4"><b className="text-lg">${PRIORITY_PRICES_CENTS.large_open_gpu / 100}</b><p className="bh-muted mt-1 text-sm">Per benchmark for larger open models that we run on our GPUs.</p></div>
       </div>
-      <p className="bh-muted mt-3 text-sm">Choosing both JevBench and ImageJevBench charges the selected tier twice. Applicable tax is calculated at checkout.</p>
+      <p className="bh-muted mt-3 text-sm">Applicable tax is calculated at checkout.</p>
       <h3 className="mt-5 text-base font-semibold">What the fee does and does not change</h3>
       <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">
         <li>Payment buys earlier scheduling only. It never buys a different method, score or rank. Every model uses the same frozen task set and rules.</li>

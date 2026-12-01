@@ -349,7 +349,7 @@ test('duplicate guard falls back to code link then model name when there is no m
 // ---------- startPriorityCheckout wiring ----------
 const baseSubmission = (over = {}) => ({ ...validatePrioritySubmission({
   submissionId: randomUUID(), email: 'author@example.com', modelName: 'Example', modelLink: 'https://huggingface.co/org/repo', codeLink: '',
-  accessType: 'open_weights', accessInstructions: 'Weights are public.', notes: '', pricingTier: 'api_or_small_open', benchmarks: ['jevbench'], visibility: 'public', termsAccepted: true,
+  accessType: 'open_weights', accessInstructions: 'Weights are public.', notes: '', pricingTier: 'api_or_small_open', benchmarks: ['imagejevbench'], visibility: 'public', termsAccepted: true,
 }).value, ...over });
 
 function harness(submission, hooks) {
@@ -367,6 +367,25 @@ function harness(submission, hooks) {
 }
 const pass = async () => ({ outcome: 'ok', code: 'supported', message: 'ok' });
 const fail = (outcome = 'needs_review', code = 'custom_code') => async () => ({ outcome, code, message: 'Needs custom code.' });
+
+test('a saved text payment URL stays gated while an image payment URL is reusable', async () => {
+  const checkoutUrl = 'https://checkout.stripe.com/c/pay/cs_test_saved';
+  for (const benchmarks of [['jevbench'], ['imagejevbench']]) {
+    let prepared = false;
+    const { run, calls } = harness(baseSubmission({ benchmarks }), {
+      prepareRequest: async () => {
+        prepared = true;
+        return { id: 'existing', checkoutUrl };
+      },
+    });
+    const result = await run();
+    const paused = benchmarks.includes('jevbench');
+    assert.equal(prepared, !paused);
+    assert.equal(result.status, paused ? 503 : 200);
+    assert.equal(result.body.url, paused ? undefined : checkoutUrl);
+    assert.equal(calls.stripe, 0);
+  }
+});
 
 test('checkout without intake hooks behaves as before', async () => {
   const { calls, run } = harness(baseSubmission(), {});
