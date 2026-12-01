@@ -5,6 +5,7 @@ import { cp, mkdir, readFile, writeFile, appendFile, stat, symlink, rm, readdir 
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { getHeapStatistics } from 'node:v8';
 import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
 import { AA_INDEX_PINNED_MAJOR, AA_INDEX_VERSION_CHANGED } from '../../lib/aa-index-version.mjs';
@@ -192,9 +193,9 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
       // blamed a retained benchmark for a step that had simply run out of time. Every reader of this
       // field takes the tail (`slice(-1800)`, `slice(-3000)`), so the timeout is stated last, where a
       // tail cannot cut it off.
-      const timedOut = error.killed === true || error.signal === 'SIGTERM' || error.code === 'ETIMEDOUT';
       const detail = redact([error.stdout, error.stderr, error.message,
-        timedOut ? `TIMEOUT: ${name} was killed after ${Date.now() - begin} ms against its ${timeout} ms limit; the lines above are its output at that moment, not the reason it failed.` : '',
+        error.timedOut ? `TIMEOUT: ${name} was killed after ${Date.now() - begin} ms against its ${timeout} ms limit; the lines above are its output at that moment, not the reason it failed.` : '',
+        !error.timedOut && error.signal ? `${name} terminated by ${error.signal}` : '',
       ].filter(Boolean).join('\n'));
       await writeFile(join(reports, `${name.replace(/[^a-z0-9-]/gi, '-')}.log`), detail);
       report.steps.push({ name, ok: false, duration_ms: Date.now() - begin, started_at: new Date(begin).toISOString(), finished_at: new Date().toISOString(), error: detail.slice(-3000) });
@@ -511,7 +512,11 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     if (hash(await readFile(join(work, 'data/raw/aa-coding-agents.json'))) !== legacy) throw new Error('Legacy Coding Agent v1.4 changed: refusing publication');
     for (const [file, sha] of frozenCoding) if (hash(await readFile(join(work, 'data/raw', file))) !== sha) throw new Error(`Frozen Coding Agent snapshot ${file} changed: refusing publication`);
     for (const [file, sha] of frozenAaV4) if (hash(await readFile(join(work, 'data/raw', file))) !== sha) throw new Error(`Frozen AA v4.x snapshot ${file} changed: refusing publication`);
-    await command('build-dataset', process.execPath, ['scripts/build-dataset.mjs']);
+    // Benchmark evidence validation and category scoring can exceed the default V8 heap on Sandy.
+    const datasetHeapMiB = 3072;
+    const datasetNodeArgs = getHeapStatistics().heap_size_limit < datasetHeapMiB * 1024 ** 2
+      ? [`--max-old-space-size=${datasetHeapMiB}`] : [];
+    await command('build-dataset', process.execPath, [...datasetNodeArgs, 'scripts/build-dataset.mjs']);
     // CR-592: 30 min for build and test. The suite needed 868 s of the 900 s cap on a quiet
     // 27 Oct run; on 28 Oct two publishes died at the cap under ordinary shared-host load —
     // build 1099/1200 s, test killed twice at 900 s with zero failing tests, so every daily

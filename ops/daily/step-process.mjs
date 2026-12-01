@@ -94,8 +94,8 @@ function installExitHooks() {
 
 /**
  * Run one pipeline step. Resolves `{ stdout, stderr }` like `promisify(execFile)` and rejects with the
- * same error shape — `killed`, `signal`, `code`, `stdout`, `stderr` — so every existing reader of a
- * step failure keeps working, including D249.1's timeout detection in `daily.mjs`.
+ * same error shape — `killed`, `signal`, `code`, `stdout`, `stderr` — plus `timedOut`, which
+ * distinguishes a deadline from other signals that kill the child.
  *
  * `timeout` kills the child's *process group*, not the child. `killGraceMs` later the group is
  * SIGKILLed; `stdioGraceMs` bounds how long we then wait for the pipes to close, so one unkillable
@@ -191,6 +191,7 @@ export function runStep(file, args = [], {
       failure.cmd = command;
       failure.code = failure.code ?? (code === null ? undefined : code);
       failure.killed = timedOut || Boolean(signal);
+      failure.timedOut = timedOut;
       failure.signal = signal ?? null;
       failure.stdout = stdout;
       failure.stderr = stderr;

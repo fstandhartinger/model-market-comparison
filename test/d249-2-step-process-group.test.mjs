@@ -112,8 +112,15 @@ test('a timed-out step rejects with the error shape every reader already expects
   assert.equal(error.signal, 'SIGTERM');
   assert.match(error.stdout, /out line/);
   assert.match(error.stderr, /err line/);
-  // The predicate in daily.mjs's command() — D249.1 depends on it to record a TIMEOUT line.
-  assert.equal(error.killed === true || error.signal === 'SIGTERM' || error.code === 'ETIMEDOUT', true);
+  assert.equal(error.timedOut, true);
+});
+
+test('a signal before the deadline reports the signal without a timeout', async () => {
+  const error = await runStep(process.execPath, ['-e', "process.kill(process.pid, 'SIGKILL')"], { timeout: 10_000 })
+    .then(() => null, (e) => e);
+  assert.equal(error.killed, true);
+  assert.equal(error.signal, 'SIGKILL');
+  assert.equal(error.timedOut, false);
 });
 
 test('a timed-out step that handles SIGTERM with exit zero still rejects as killed', async (t) => {
@@ -125,6 +132,7 @@ test('a timed-out step that handles SIGTERM with exit zero still rejects as kill
     .then(() => null, (e) => e);
   assert.ok(error, 'a graceful exit cannot convert a timeout into success');
   assert.equal(error.killed, true);
+  assert.equal(error.timedOut, true);
   assert.equal(error.code, 0);
   assert.equal(error.signal, null);
   assert.match(error.stdout, /handled timeout/);
