@@ -107,12 +107,23 @@ class CardWording(unittest.TestCase):
                 self.assertIn(row['model_name'], headline)
 
     def test_sla_refund_card_describes_the_on_request_promise(self):
-        for kind in ('sla_missed', 'sla_48h_payment'):
+        expected_labels = {
+            'sla_missed': 'Zurückzahlen',
+            'sla_48h_payment': 'Zurückzahlen',
+            'operator_refusal': 'Zurückzahlen (empfohlen)',
+            'source_review_failed': 'Zurückzahlen (empfohlen)',
+        }
+        for kind, label in expected_labels.items():
             with self.subTest(kind=kind):
                 card = c.refund_approval.caption(ROW, kind, '10 Oct 12:00 UTC')
-                self.assertIn('Volle Erstattung auf Anfrage', card)
-                self.assertIn('Bei Erstattungswunsch zurückzahlen.', card)
-                self.assertNotIn('- Vorschlag: Zurückzahlen.', card)
+                self.assertIn(f'Effect: {label} =', card)
+                keyboard = c.refund_approval._keyboard({'kind': kind, 'refund_key': 'refund', 'decline_key': 'decline'})
+                self.assertEqual(keyboard, [[{'text': label, 'callback_data': 'refund'},
+                                             {'text': 'Nicht zurückzahlen', 'callback_data': 'decline'}]])
+                if label == 'Zurückzahlen':
+                    self.assertIn('Volle Erstattung auf Anfrage', card)
+                    self.assertIn('Bei Erstattungswunsch zurückzahlen.', card)
+                    self.assertNotIn('Zurückzahlen (empfohlen)', card)
 
     @unittest.skipUnless(Path('/home/flori/bin/notify').is_file(), 'installed Sandy notifier is unavailable')
     def test_actual_notify_contract_and_compaction(self):

@@ -374,6 +374,10 @@ class ApprovalCardSend(unittest.TestCase):
                 # whether the caption passed every card lint; the live counter must not decide this test.
                 self.assertRegex(result.stdout, r'\[DRY RUN\] (would send to the|this open human action already exists'
                                                 r'|global immediate limit reached; message would be)')
+                if 'Bei Erstattungswunsch zurückzahlen.' in text:
+                    self.assertIn('Bei Erstattungswunsch zurückzahlen.', result.stdout)
+                    self.assertIn('Zurückzahlen = zahlt', result.stdout)
+                    self.assertNotIn('Zurückzahlen (empfohlen)', result.stdout)
                 warnings = [l for l in result.stderr.splitlines() if l.startswith('repeat-lint')]
                 if not strict:
                     warnings = [l for l in warnings if '(money-eur)' not in l]
