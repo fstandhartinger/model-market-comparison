@@ -106,6 +106,14 @@ class CardWording(unittest.TestCase):
                 self.assertIn(f"{situation}: {decision}", headline)
                 self.assertIn(row['model_name'], headline)
 
+    def test_sla_refund_card_describes_the_on_request_promise(self):
+        for kind in ('sla_missed', 'sla_48h_payment'):
+            with self.subTest(kind=kind):
+                card = c.refund_approval.caption(ROW, kind, '10 Oct 12:00 UTC')
+                self.assertIn('Volle Erstattung auf Anfrage', card)
+                self.assertIn('Bei Erstattungswunsch zurückzahlen.', card)
+                self.assertNotIn('- Vorschlag: Zurückzahlen.', card)
+
     @unittest.skipUnless(Path('/home/flori/bin/notify').is_file(), 'installed Sandy notifier is unavailable')
     def test_actual_notify_contract_and_compaction(self):
         loader = importlib.machinery.SourceFileLoader('actual_notify_card_test', '/home/flori/bin/notify')

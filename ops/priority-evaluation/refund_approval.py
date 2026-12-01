@@ -28,8 +28,8 @@ SOURCE = "fastlane-refund-approval"
 WINDOW = 24 * 3600
 MAX_CARDS = 3  # an expired card is asked again at most twice; then the order waits for an operator
 REASONS = {
-    "sla_missed": "Der zahlende Kunde hat 48 h nach Zahlung kein Ergebnis (Frist {deadline}); zugesagt ist die Erstattung.",
-    "sla_48h_payment": "Das Ergebnis kam erst nach der 48-h-Frist; zugesagt ist die Erstattung.",
+    "sla_missed": "Volle Erstattung auf Anfrage (Frist {deadline}).",
+    "sla_48h_payment": "Volle Erstattung auf Anfrage.",
     "operator_refusal": "Ein Agent hat die Bestellung zur Erstattung markiert.",
     "source_review_failed": "Alte Ablehnung aus der Quellcode-Prüfung.",
 }
@@ -61,8 +61,11 @@ def caption(row: dict, kind: str, deadline: str) -> str:
                  "source_review_failed": "Die Quellcode-Prüfung hat die Bestellung von {customer}, {model} abgelehnt"}[kind]
     context = decision_context_line(row, f"{situation}: {money}{f' ({eur})' if eur else ''} zurückzahlen?"
                                     ).replace(" für the customer,", " für den Kunden,").replace(" von the customer,", " des Kunden,")
+    suggestion = "Zurückzahlen."
+    if kind in ("sla_missed", "sla_48h_payment"):
+        suggestion = "Bei Erstattungswunsch zurückzahlen."
     return (f"🧑 DU BIST DRAN\n{context}\n\n🧑 Für dich\n"
-            "- Vorschlag: Zurückzahlen.\n"
+            f"- Vorschlag: {suggestion}\n"
             f"  Effect: Zurückzahlen (empfohlen) = zahlt {money} zurück, endgültig. "
             "Nicht zurückzahlen = nichts wird erstattet.\n"
             f"  Why: {REASONS[kind].format(deadline=deadline)}\n"
