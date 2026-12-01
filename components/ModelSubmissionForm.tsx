@@ -271,7 +271,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode, te
         </fieldset>
         {scoresOnly && <label className="flex gap-3 text-sm">
           <input className="mt-1 accent-current" type="checkbox" checked={scoresOnlyAccepted} onChange={(e) => setScoresOnlyAccepted(e.target.checked)} required />
-          <span>I choose a scores-only JevBench evaluation.</span>
+          <span>I choose a public, scores-only JevBench evaluation. I’ll receive verified scores within 48 hours of payment.
+            Leaderboard comparison dates are offered separately when available.</span>
         </label>}
         {textOffer?.comparisonDate && <p className="text-sm" role="status">Public ranked JevBench comparison by {textOffer.comparisonDate}.</p>}
         {!textOffer && <fieldset>

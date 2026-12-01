@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { recordPaidCheckout } from '../../../../lib/priority-evaluation-db';
+import { recordPaidCheckout, recordUnpaidCheckoutExpiry } from '../../../../lib/priority-evaluation-db';
 import { paidAtFromStripeEvent, verifyStripeSignature } from '../../../../lib/priority-evaluation.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -23,7 +23,9 @@ export async function POST(req: NextRequest) {
   const eventId = event.id;
   const eventType = event.type;
   if (typeof eventId !== 'string' || typeof eventType !== 'string') return json({ error: 'Invalid webhook event.' }, 400);
-  if (eventType !== 'checkout.session.completed') return json({ received: true, ignored: true });
+  if (eventType !== 'checkout.session.completed' && eventType !== 'checkout.session.expired') {
+    return json({ received: true, ignored: true });
+  }
   const livemode = event.livemode;
   if (typeof livemode !== 'boolean' || (livemode ? 'live' : 'test') !== activeMode) return json({ error: 'Payment mode does not match.' }, 400);
   const data = event.data as { object?: unknown } | undefined;
@@ -32,13 +34,21 @@ export async function POST(req: NextRequest) {
   const checkout = session as Record<string, unknown>;
   const metadata = checkout.metadata && typeof checkout.metadata === 'object' ? checkout.metadata as Record<string, unknown> : null;
   const requestId = metadata?.priority_request_id;
+  const isExpiry = eventType === 'checkout.session.expired';
+  if (isExpiry && (!requestId || (!metadata?.jevbench_ranked_offer && !metadata?.jevbench_scores_only_offer))) {
+    return json({ received: true, ignored: true });
+  }
   if (typeof requestId !== 'string') return json({ error: 'Missing request reference.' }, 400);
-  const paidAt = paidAtFromStripeEvent(event.created);
-  if (!paidAt) return json({ error: 'Invalid checkout event.' }, 400);
+  const eventAt = paidAtFromStripeEvent(event.created);
+  if (!eventAt) return json({ error: 'Invalid checkout event.' }, 400);
 
   try {
+    if (isExpiry) {
+      const expired = await recordUnpaidCheckoutExpiry(requestId, activeMode, eventAt, checkout);
+      return json({ received: true, ...(expired ? { result: 'expired_unpaid' } : { ignored: true }) });
+    }
     const result = await recordPaidCheckout({
-      eventId, eventType, requestId, mode: activeMode, paidAt,
+      eventId, eventType, requestId, mode: activeMode, paidAt: eventAt,
       session: checkout as never,
     });
     return json({ received: true, result });

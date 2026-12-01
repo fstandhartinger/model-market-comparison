@@ -1,4 +1,4 @@
-import type { TextCheckoutOffer } from './submission-shared.mjs';
+import type { ClaimingTextCheckoutOffer, TextCheckoutOffer } from './submission-shared.mjs';
 
 export type PriorityBenchmark = 'jevbench' | 'imagejevbench';
 export type PriorityTier = 'api_or_small_open' | 'large_open_gpu';
@@ -12,14 +12,14 @@ export type PrioritySubmission = {
 export function quotePriorityEvaluation(input: { benchmarks: PriorityBenchmark[]; pricingTier: PriorityTier }): PriorityQuote | null;
 export function validatePrioritySubmission(body: unknown): { ok: true; value: PrioritySubmission } | { ok: false; error: string };
 export function currentTextCheckoutOffer(): TextCheckoutOffer | null;
-export function acceptedTextCheckoutOffer(input: Pick<PrioritySubmission, 'accessType' | 'apiUrl' | 'visibility' | 'rankedOfferId' | 'scoresOnly'>): TextCheckoutOffer | null;
+export function acceptedTextCheckoutOffer(input: Pick<PrioritySubmission, 'accessType' | 'apiUrl' | 'visibility' | 'rankedOfferId' | 'scoresOnly'>): ClaimingTextCheckoutOffer | null;
 export function startPriorityCheckout(input: {
   submission: PrioritySubmission;
   stripeMode: 'test' | 'live';
   stripeKey: string;
   origin: string;
   requestId: string;
-  prepareRequest: (submission: PrioritySubmission, mode: 'test' | 'live', offer?: TextCheckoutOffer) => Promise<{ id: string; checkoutUrl: string | null }>;
+  prepareRequest: (submission: PrioritySubmission, mode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer) => Promise<{ id: string; checkoutUrl: string | null }>;
   createSession: (input: {
     id: string; email: string; modelName: string; benchmarks: PriorityBenchmark[];
     visibility: 'public' | 'private'; quote: PriorityQuote; origin: string; key: string; offer?: TextCheckoutOffer;
