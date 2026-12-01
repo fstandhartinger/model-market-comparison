@@ -5,7 +5,7 @@ import { insertSubmission, linkPriorityRequest, queuePosition } from '../../../l
 import { submissionReference, toPriorityBody, validateModelSubmission } from '../../../lib/model-submission.mjs';
 import { activeStripeConfig, createCheckoutSession } from '../../../lib/priority-checkout';
 import { findRecentDuplicate, holdPriorityRequestForReview, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../lib/priority-evaluation-db';
-import { acceptedRankedTextOffer, startPriorityCheckout, validatePrioritySubmission, type PrioritySubmission } from '../../../lib/priority-evaluation.mjs';
+import { acceptedTextCheckoutOffer, startPriorityCheckout, validatePrioritySubmission, type PrioritySubmission } from '../../../lib/priority-evaluation.mjs';
 import { runIntakeCheck } from '../../../lib/priority-intake.mjs';
 import { encryptApiKey, parsePublicKey } from '../../../lib/submission-crypto.mjs';
 import { clientIp, ipHash, submissionSecret, verifyFormToken } from '../../../lib/submission-guard.mjs';
@@ -35,8 +35,9 @@ export async function POST(req: NextRequest) {
   const v = validated.value;
   const ref = submissionReference(v.submissionId);
   const rankedOfferId = typeof body.rankedOfferId === 'string' ? body.rankedOfferId : undefined;
-  if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks, Boolean(acceptedRankedTextOffer({
-    accessType: v.apiUrl ? 'api_endpoint' : 'open_weights', apiUrl: v.apiUrl ?? '', visibility: v.visibility === 'public' ? 'public' : 'private', rankedOfferId,
+  const scoresOnly = body.scoresOnly === true ? true : undefined;
+  if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks, Boolean(acceptedTextCheckoutOffer({
+    accessType: v.apiUrl ? 'api_endpoint' : 'open_weights', apiUrl: v.apiUrl ?? '', visibility: v.visibility === 'public' ? 'public' : 'private', rankedOfferId, scoresOnly,
   })))) {
     return json({ checkoutPaused: true, error: TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
   }
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
     stripe = activeStripeConfig();
     origin = publicOrigin(req.headers);
     if (!stripe || !origin) return json({ error: 'The fast lane is not available right now. Untick it to send your submission to the regular queue.' }, 503);
-    const priority = validatePrioritySubmission({ ...toPriorityBody(v, ref), rankedOfferId });
+    const priority = validatePrioritySubmission({ ...toPriorityBody(v, ref), rankedOfferId, scoresOnly });
     if (!priority.ok) return json({ error: priority.error }, 400);
     prioritySubmission = priority.value;
   }
@@ -81,8 +82,8 @@ export async function POST(req: NextRequest) {
       stripeKey: stripe!.key,
       origin: origin!,
       requestId: randomUUID(),
-      prepareRequest: async (s, mode, ranked) => {
-        const prepared = await preparePriorityRequest(s, mode, ranked);
+      prepareRequest: async (s, mode, offer) => {
+        const prepared = await preparePriorityRequest(s, mode, offer);
         await linkPriorityRequest(submissionId, prepared.id);
         return prepared;
       },

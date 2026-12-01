@@ -1410,14 +1410,19 @@ def request_endpoint_matches(runtime_endpoint: object, access_raw: object) -> bo
             and runtime_url.path in ("", "/") and (runtime_url.hostname or "").lower() == expected.hostname)
 
 
-def ranked_checkout_commitment(row: dict[str, Any]) -> dict[str, Any] | None:
+def text_checkout_commitment(row: dict[str, Any]) -> dict[str, Any] | None:
     offer = row.get("ranked_checkout_offer")
     if not isinstance(offer, dict) or row.get("benchmarks") != ["jevbench"] \
             or row.get("access_type") != "open_weights" or row.get("visibility") != "public":
         return None
-    offer_id, comparison_date, expires_at = (offer.get(key) for key in ("id", "comparisonDate", "expiresAt"))
+    offer_id, expires_at = offer.get("id"), offer.get("expiresAt")
     if not isinstance(offer_id, str) or not re.fullmatch(r"[a-f0-9]{64}", offer_id) \
-            or not isinstance(comparison_date, str) or type(expires_at) is not int or expires_at <= 0:
+            or type(expires_at) is not int or expires_at <= 0:
+        return None
+    if offer.get("mode") == "scores_only" and "comparisonDate" not in offer:
+        return {"id": offer_id, "mode": "scores_only", "expiresAt": expires_at}
+    comparison_date = offer.get("comparisonDate")
+    if "mode" in offer or not isinstance(comparison_date, str):
         return None
     try:
         comparison = datetime.strptime(comparison_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
@@ -1434,9 +1439,10 @@ def request_data_json(row: dict[str, Any]) -> str:
     payload = {name: row.get(name) for name in fields}
     payload.update(safe_links(row))
     payload["access"] = redacted_access(row.get("access_instructions"))
-    offer = ranked_checkout_commitment(row)
+    offer = text_checkout_commitment(row)
     if offer is not None:
-        payload["ranked_checkout_offer"] = offer
+        key = "scores_only_checkout_offer" if offer.get("mode") == "scores_only" else "ranked_checkout_offer"
+        payload[key] = offer
     # Default-withhold: customer free text stays host-side; no regex claims to find every secret.
     notes = payload.get("notes")
     if isinstance(notes, str) and notes.strip():
@@ -2366,8 +2372,11 @@ def handoff_v16_measured_delivery(row: dict[str, Any], state: dict[str, Any],
                "the existing host measurement receipt, then deliver promptly through the approved transactional "
                "result path and record the audited send. For public orders, advance the release in parallel. "
                f"Payment deadline {deadline.isoformat()}. Aggregate evidence: {evidence}.")
-    offer = ranked_checkout_commitment(row)
-    if offer is not None:
+    offer = text_checkout_commitment(row)
+    if offer is not None and offer.get("mode") == "scores_only":
+        message += (f" Buyer chose scores only (checkout offer {offer['id']}). "
+                    "Resolve the offer to its approved scoring draw.")
+    elif offer is not None:
         message += (f" For Release planning, comparison date {offer['comparisonDate']} UTC "
                     f"(checkout offer {offer['id']}). Resolve the offer to its approved anchored cohort.")
     begin_attempt(state, name, now)

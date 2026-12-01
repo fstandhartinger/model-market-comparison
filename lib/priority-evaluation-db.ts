@@ -1,5 +1,5 @@
 import { Pool, type PoolClient } from 'pg';
-import type { RankedTextCheckoutOffer } from './submission-shared.mjs';
+import type { TextCheckoutOffer } from './submission-shared.mjs';
 import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL } from './accounts-schema.mjs';
 import { DUPLICATE_STATUSES, DUPLICATE_WINDOW_HOURS, findDuplicate, payableRow } from './priority-intake.mjs';
 
@@ -45,7 +45,7 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
 
 export class PrioritySubmissionConflict extends Error {}
 
-export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', ranked?: RankedTextCheckoutOffer) {
+export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', offer?: TextCheckoutOffer) {
   const p = await accountsDb();
   const inserted = await p.query(
     `INSERT INTO bh_priority_evaluation_requests
@@ -56,16 +56,16 @@ export async function preparePriorityRequest(input: Submission, stripeMode: 'tes
      RETURNING id, checkout_url, status`,
     [input.submissionId, input.email, input.modelName, input.modelLink, input.codeLink, input.accessType,
       input.accessInstructions, input.notes, input.benchmarks, input.visibility, input.pricingTier,
-      input.quote.unitAmount, input.quote.quantity, input.quote.totalAmount, stripeMode, ranked ? JSON.stringify(ranked) : null],
+      input.quote.unitAmount, input.quote.quantity, input.quote.totalAmount, stripeMode, offer ? JSON.stringify(offer) : null],
   );
   if (inserted.rows[0]) return { id: inserted.rows[0].id as string, checkoutUrl: inserted.rows[0].checkout_url as string | null, status: inserted.rows[0].status as string };
 
   const existing = await p.query('SELECT * FROM bh_priority_evaluation_requests WHERE submission_id = $1', [input.submissionId]);
   const row = existing.rows[0] as Record<string, unknown> | undefined;
   if (!row || !sameSubmission(row, input) || row.stripe_mode !== stripeMode) throw new PrioritySubmissionConflict('This submission ID belongs to a different request. Refresh and try again.');
-  const savedOffer = row.ranked_checkout_offer as RankedTextCheckoutOffer | null;
-  if (savedOffer?.id !== ranked?.id || savedOffer?.comparisonDate !== ranked?.comparisonDate
-      || savedOffer?.expiresAt !== ranked?.expiresAt) {
+  const savedOffer = row.ranked_checkout_offer as TextCheckoutOffer | null;
+  if (savedOffer?.id !== offer?.id || savedOffer?.comparisonDate !== offer?.comparisonDate
+      || savedOffer?.expiresAt !== offer?.expiresAt || savedOffer?.mode !== offer?.mode) {
     throw new PrioritySubmissionConflict('This request has a different checkout offer. Refresh the page to start again.');
   }
   if (row.checkout_url && row.status === 'checkout_pending') return { id: row.id as string, checkoutUrl: row.checkout_url as string, status: row.status as string };

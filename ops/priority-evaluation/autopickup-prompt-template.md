@@ -21,8 +21,10 @@ Fixed facts from our own records (not customer text): paid at `{{PAID_AT_UTC}}`,
 deadline `{{DEADLINE_UTC}}` (48 hours after payment), benchmarks `{{BENCHMARKS}}`, visibility
 `{{VISIBILITY}}`, request ID `{{REQUEST_ID}}`. If `ranked_checkout_offer` is present, pass its
 server-recorded offer ID and UTC comparison date to Release for planning against the approved
-anchored cohort. The comparison and payment deadlines are tracked independently. Refunds require
-Florian's approval.
+anchored cohort. The comparison and payment deadlines are tracked independently. If
+`scores_only_checkout_offer` is present, pass its server-recorded offer ID to Release for
+the approved scoring draw. Deliver the independently verified scores by the payment deadline.
+Refunds require Florian's approval.
 
 ## Verified source review prerequisite
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ModelSubmissionForm } from '../../components/ModelSubmissionForm';
-import { currentRankedTextOffer, PRIORITY_PRICES_CENTS } from '../../lib/priority-evaluation.mjs';
+import { currentTextCheckoutOffer, PRIORITY_PRICES_CENTS } from '../../lib/priority-evaluation.mjs';
 import { followupOptions } from '../../lib/submission-leaderboards.mjs';
 import { issueFormToken, submissionSecret } from '../../lib/submission-guard.mjs';
 import { PageJsonLd } from '../../components/PageJsonLd';
@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function SubmitPage() {
   const secret = submissionSecret();
-  const rankedTextOffer = currentRankedTextOffer();
+  const textOffer = currentTextCheckoutOffer();
   const followups = await followupOptions();
   const testMode = process.env.STRIPE_MODE?.trim().toLowerCase() === 'test';
   return <article className="max-w-3xl text-[15px] leading-relaxed">
@@ -32,8 +32,8 @@ export default async function SubmitPage() {
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
         <li><b>The regular queue is free.</b> Submissions are evaluated in the order we receive them.</li>
         <li><b>Top-10 models are re-evaluated with every release;</b> the rest of the leaderboard is re-evaluated less often.</li>
-        <li><b>Fast lane:</b> available for ImageJevBench. {rankedTextOffer
-          ? 'Ranked JevBench text checkout is available for eligible public open-weight submissions.'
+        <li><b>Fast lane:</b> available for ImageJevBench. {textOffer
+          ? 'Paid JevBench text checkout is available for eligible public open-weight submissions.'
           : 'Paid JevBench text evaluations are temporarily paused.'} The free queue remains open.</li>
       </ul>
     </section>
@@ -70,7 +70,7 @@ export default async function SubmitPage() {
     <section className="mt-8 rounded-xl border border-line bg-panel p-5" aria-labelledby="submit-form">
       <h2 id="submit-form" className="mb-5 text-xl font-semibold">Your submission</h2>
       {secret
-        ? <ModelSubmissionForm followups={followups} formToken={issueFormToken(secret)} prices={PRIORITY_PRICES_CENTS} testMode={testMode} rankedTextOffer={rankedTextOffer} />
+        ? <ModelSubmissionForm followups={followups} formToken={issueFormToken(secret)} prices={PRIORITY_PRICES_CENTS} testMode={testMode} textCheckoutOffer={textOffer} />
         : <p className="text-sm" role="status">Submissions are temporarily unavailable. Please try again later.</p>}
     </section>
 
