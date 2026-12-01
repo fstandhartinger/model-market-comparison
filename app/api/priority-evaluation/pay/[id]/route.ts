@@ -53,6 +53,9 @@ async function handle(req: NextRequest, id: string) {
     return NextResponse.redirect(result.body.url, { status: 303, headers: { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
   }
   if (result.status === 409) return INVALID();
+  if (result.status === 503) {
+    return page('Paid JevBench text evaluations are paused', 'You can <a href="/submit">submit to the free queue</a> or <a href="mailto:info@decisionmodels.io?subject=JevBench%20text%20evaluation%20interest">register interest by email</a>.', 503);
+  }
   return page('Payment could not be started', 'Please try the link again in a minute. Nothing was charged.', 502);
 }
 

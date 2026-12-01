@@ -3,6 +3,8 @@ export type FollowupOption = { benchmark: FollowupBenchmark; key: string; name: 
 export const FOLLOWUP_BENCHMARKS: readonly FollowupBenchmark[];
 export const BENCHMARK_LABELS: Readonly<Record<FollowupBenchmark, string>>;
 export const FAST_LANE_BENCHMARKS: readonly ('jevbench' | 'imagejevbench')[];
+export const TEXT_CHECKOUT_PAUSED_MESSAGE: string;
+export function isPriorityCheckoutPaused(benchmarks: readonly string[]): boolean;
 export const TOP_RANK_CUTOFF: number;
 export function fastLaneSubset(benchmarks: readonly string[]): ('jevbench' | 'imagejevbench')[];
 export function followupValue(o: { benchmark: string; key: string }): string;

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, slowScheduleNotice,
+  BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, TEXT_CHECKOUT_PAUSED_MESSAGE,
   type FollowupBenchmark, type FollowupOption,
 } from '../lib/submission-shared.mjs';
 
@@ -21,7 +21,7 @@ const BENCH_HELP: Record<FollowupBenchmark, string> = {
   imagejevbench: 'Image-based decision tasks',
   audiojevbench: 'Audio-based decision tasks',
 };
-const FAST_NOTE_AUDIO = 'AudioJevBench joins the regular queue; the fast lane covers JevBench and ImageJevBench';
+const FAST_NOTE_AUDIO = 'AudioJevBench joins the regular queue';
 
 export function ModelSubmissionForm({ followups, formToken, prices, testMode }: {
   followups: FollowupOption[]; formToken: string; prices: Record<Tier, number>; testMode: boolean;
@@ -51,7 +51,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
   const fastBenchmarks = fastLaneSubset(benchmarks);
   const audioTicked = benchmarks.includes('audiojevbench');
   const audioOnly = benchmarks.length > 0 && fastBenchmarks.length === 0;
-  const fastActive = fastLane && !audioOnly;
+  const checkoutPaused = isPriorityCheckoutPaused(benchmarks);
+  const fastActive = fastLane && !audioOnly && !checkoutPaused;
   const cents = prices[tier];
   const total = cents * fastBenchmarks.length;
   const unit = cents;
@@ -64,6 +65,7 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
   }, [notice]);
 
   function toggleBenchmark(name: FollowupBenchmark) {
+    if (name === 'jevbench') setFastLane(false);
     setBenchmarks((c) => c.includes(name) ? c.filter((x) => x !== name) : [...c, name]);
   }
 
@@ -107,7 +109,7 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
       });
       const result = await response.json().catch(() => ({})) as {
         ok?: boolean; url?: string; error?: string; field?: string; reference?: string; queuePosition?: number | null; fastLane?: boolean;
-        duplicate?: boolean; existing_status?: string; created_at?: string; message?: string;
+        checkoutPaused?: boolean; duplicate?: boolean; existing_status?: string; created_at?: string; message?: string;
         reviewFirst?: boolean; intake?: { message?: string; code?: string; reviewLabel?: string };
       };
       if (response.status === 409 && result.duplicate) {
@@ -136,10 +138,11 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
         setBusy(false);
         return;
       }
-      if (response.status === 409) idRef.current = null;
+      if (response.status === 409 || result.checkoutPaused) idRef.current = null;
+      if (result.checkoutPaused) setFastLane(false);
       setError((result.error || 'We could not send your submission. Please try again.') + (body.apiKey ? ' Re-enter your API key before sending again.' : ''));
       setFieldError(result.field ?? '');
-      setRetryable(fastActive && response.status >= 500);
+      setRetryable(fastActive && response.status >= 500 && !result.checkoutPaused);
     } catch {
       setError('Network error. Please try again.' + (body.apiKey ? ' Re-enter your API key before sending again.' : ''));
       setRetryable(fastActive);
@@ -228,10 +231,14 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
 
     <div ref={fastBox} className={`rounded-xl border p-4 ${notice ? 'border-accent ring-2 ring-accent/60' : 'border-line'} bg-panel`} data-bh-fast-lane-box>
       <label className="flex gap-3 text-sm font-semibold">
-        <input className="mt-1 accent-current" type="checkbox" checked={fastActive} disabled={audioOnly} onChange={(e) => setFastLane(e.target.checked)} />
+        <input className="mt-1 accent-current" type="checkbox" checked={fastActive} disabled={audioOnly || checkoutPaused} onChange={(e) => setFastLane(e.target.checked)} />
         <span>Fast lane: results within 48 hours of payment, or a full refund on request</span>
       </label>
       {audioOnly && <p className="bh-muted mt-2 text-sm">{FAST_NOTE_AUDIO}.</p>}
+      {checkoutPaused && <p className="bh-muted mt-2 text-sm" role="status">
+        {TEXT_CHECKOUT_PAUSED_MESSAGE}{' '}
+        <a className="text-accent underline" href="mailto:info@decisionmodels.io?subject=JevBench%20text%20evaluation%20interest">Register interest by email</a>.
+      </p>}
       {fastActive && <div className="mt-4 space-y-4">
         {audioTicked && <p className="text-sm" role="status">{FAST_NOTE_AUDIO}. You are charged only for {fastBenchmarks.map((b) => BENCHMARK_LABELS[b]).join(' and ')}.</p>}
         <fieldset>
