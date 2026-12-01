@@ -176,9 +176,17 @@ def _retirement_unlocked(admission):
         raise ValueError('v16 id map differs from admitted draw')
 
 
-def measure(job_dir, *, scoped_topup=False):
+def measure(job_dir, *, scoped_topup=False, provider=None):
     """Guarded first-party native run, with original per-order pod budget intact."""
+    import decisio_catalogue_readiness
     job = Path(job_dir)
+    decisio = job.name == decisio_catalogue_readiness.ORDER
+    if decisio:
+        if (getattr(provider, 'name', None) != 'verda'
+                or getattr(provider, 'sealed_custody_ok', False) is not True or scoped_topup):
+            raise measurement_dispatch.OperationalHold(decisio_catalogue_readiness.HOLD)
+    elif provider is not None:
+        raise ValueError('explicit provider is scoped to the Decisio readiness route')
     if native_owner.is_strands_e2b_order(job.name):
         raise measurement_dispatch.OperationalHold("separate_native_measurement_wrapper_required")
     admission, measured, scored = accepted(job)
@@ -220,6 +228,7 @@ def measure(job_dir, *, scoped_topup=False):
             retirement(admission)
         allocation_gate = FreshAllocation(job, admission, allocation_recheck)
     import jeff_runtime_preflight
+    catalogue_options = {}
     def runtime_recheck():
         if late is not None:
             late.check()
@@ -234,10 +243,15 @@ def measure(job_dir, *, scoped_topup=False):
             raise ValueError('Decisor fresh generation requires independent allocation authority')
         import decisor_runtime_preflight
         runtime_preflight = decisor_runtime_preflight.callback(job, admission, recipe, runtime_recheck, output)
+    elif decisio:
+        runtime_preflight = None
+        catalogue_options = {'provider': provider,
+                             'catalogue_readiness': decisio_catalogue_readiness.Readiness(job, admission, recipe)}
     else:
         runtime_preflight = jeff_runtime_preflight.callback(job, admission, recipe, runtime_recheck, output)
     record = pod_runner.run(job.name, job, recipe, output, measured, allocation_gate.lifetime_cap_usd if scoped_topup else pod_runner.PER_ORDER_CAP_USD,
-                            measurement_pins_factory=lambda: accepted(job)[1], pre_upload_gate=pre_upload, allocation_gate=allocation_gate, runtime_preflight=runtime_preflight)
+                            measurement_pins_factory=lambda: accepted(job)[1], pre_upload_gate=pre_upload, allocation_gate=allocation_gate, runtime_preflight=runtime_preflight,
+                            **catalogue_options)
     retirement(admission)
     accepted(job)
     return record
