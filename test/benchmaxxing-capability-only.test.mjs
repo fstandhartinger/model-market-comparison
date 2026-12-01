@@ -3,10 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildBenchmarkView } from '../lib/benchmark-view.mjs';
+import { retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 import { groupedRadarProfile, scoreBenchmaxxing, benchmaxxingFamilySignals, bottomDecileTags, isCapabilityAxis } from '../lib/benchmax.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
-const ds = read('data/dataset.json');
+const ds = retireLegacyAaFields(read('data/dataset.json'));
 const taxonomy = read('data/benchmark-taxonomy.json');
 const view = buildBenchmarkView(ds);
 const key = (a) => String(a.benchmarkId).split('::')[0];

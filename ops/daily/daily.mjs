@@ -9,6 +9,7 @@ import { getHeapStatistics } from 'node:v8';
 import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
 import { AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
+import { publicDataset, retireLegacyAaFields } from '../../lib/retired-aa-fields.mjs';
 import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_SOURCE_KEY, CODING_AGENT_VERSION, CODING_AGENT_VERSION_CHANGED, FROZEN_CODING_AGENT_FILES, codingAgentShrinkRetentionAllowed } from '../../lib/aa-coding-agents.mjs';
 import { COMMIT_TRAILER, assessCommitScope, npmTestRecord, parseScope, parseStatusPorcelain, pricesScopeViolations, selectProducerCritic, sourceFreshnessErrors, staleCollectorDigestLines } from './policy.mjs';
 import { executeNotifications } from './notify.mjs';
@@ -112,7 +113,7 @@ export async function readCodingAgentRosterShrink({ runDir, work, error, runStar
     reason: `AA Coding Agent v${CODING_AGENT_VERSION} board now lists ${match[1]} of the ${match[2]} published rows (removed ${removed.join(', ')}); a removal is reviewed, not published as a smaller board. The published v${CODING_AGENT_VERSION} snapshot of ${retainedCollectedAt} stays with its own date.` };
 }
 
-// These frozen files are private inputs to the daily worker qualification pipeline. Their
+// These frozen files are inputs to the daily worker qualification pipeline. Their
 // legacy index values are stripped at the runtime site/API boundary and are not reviewed or
 // refreshed as Benchmark Heaven publication sources.
 export const FROZEN_AA_INTERNAL_FILES = [
@@ -234,7 +235,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     const legacy = hash(await readFile(join(work, 'data/raw/aa-coding-agents.json')));
     // CR-545: superseded Coding Agent versions (v1.5) are frozen like v1.4; nothing in the run may rewrite them.
     const frozenCoding = await Promise.all(FROZEN_CODING_AGENT_FILES.map(async (file) => [file, hash(await readFile(join(work, 'data/raw', file)))]));
-    // Keep the private worker-qualification inputs byte-stable during a daily transaction.
+    // Keep the worker-qualification inputs byte-stable during a daily transaction.
     const frozenAaInternal = await Promise.all(FROZEN_AA_INTERNAL_FILES.map(async (file) => [file, hash(await readFile(join(work, 'data/raw', file)))]));
     // Preserve independent source receipts even if worker selection or a core collector/review fails.
     // This phase uses the existing robots/rate-limited capturers and cannot update scores.
@@ -532,6 +533,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     report.changed_paths = scope.allowed;
     if (!dryRun && scope.allowed.length) {
       assertDailyAaPublicationAllowed(after);
+      const expectedPublicSnapshot = publicDataset(retireLegacyAaFields(after));
       await git('stage-data', ['add', '--', ...scope.allowed], work);
       const userName = await git('git-name', ['config', 'user.name']);
       const userEmail = await git('git-email', ['config', 'user.email']);
@@ -568,7 +570,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
             const response = await fetch(`https://${host}/api/dataset?t=${Date.now()}`, { signal: AbortSignal.timeout(20_000) });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const published = await response.json();
-            if (matchesPublishedSnapshot(published, after)) pending.delete(host);
+            if (matchesPublishedSnapshot(published, expectedPublicSnapshot)) pending.delete(host);
             else last = `${host}: snapshot mismatch`;
           } catch (error) { last = error.message; }
         }

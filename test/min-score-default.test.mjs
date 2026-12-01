@@ -60,7 +60,8 @@ import { SIMPLE_SCORE_CHOICES, costMeasureChoices, activeCostMeasure } from '../
 import { FIXED_BLENDS } from '../lib/effective-cost.mjs';
 test('CR-32.1: the score picker offers the Main Composite first and the headline indices and boards', () => {
   assert.equal(SIMPLE_SCORE_CHOICES[0], 'composite');
-  for (const k of ['aa_intelligence_index', 'aa_coding_index', 'epoch_eci', 'epoch_eci_software', 'designarena_fullstack']) assert.ok(SIMPLE_SCORE_CHOICES.includes(k), k);
+  for (const k of ['aa_coding_agent', 'aa_agentic_index', 'epoch_eci', 'epoch_eci_software', 'designarena_fullstack', 'designarena_frontend']) assert.ok(SIMPLE_SCORE_CHOICES.includes(k), k);
+  for (const k of ['aa_intelligence_index', 'aa_coding_index']) assert.ok(!SIMPLE_SCORE_CHOICES.includes(k), k);
 });
 test('CR-32.2: each cost measure maps to one price setting and is recognised back', () => {
   const choices = costMeasureChoices(FIXED_BLENDS, 20);

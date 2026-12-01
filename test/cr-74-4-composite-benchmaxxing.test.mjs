@@ -7,11 +7,12 @@ import ts from "typescript";
 import { compileTsModule, importTsModule } from "./helpers/transpile-ts.mjs";
 import { benchmaxxingAdjustedComposite, BENCHMAXX_COMPOSITE_WEIGHT, BENCHMAXX_COMPOSITE_WEIGHT_CAP } from "../lib/composite.mjs";
 import { buildBenchmarkView } from "../lib/benchmark-view.mjs";
+import { retireLegacyAaFields } from "../lib/retired-aa-fields.mjs";
 import { benchmaxxingFamilySignals } from "../lib/benchmax.mjs";
 
 const clientModelModule = await compileTsModule(new URL("../lib/client-model.ts", import.meta.url));
 const { clientData, isThinComposite } = await import(clientModelModule);
-const { preferredVariantIds, selectableModels } = await importTsModule(new URL("../lib/variants.ts", import.meta.url), { "./client-model": clientModelModule });
+const { preferredVariantIds } = await importTsModule(new URL("../lib/variants.ts", import.meta.url), { "./client-model": clientModelModule });
 const { withCompositeSetting, benchmaxxingCompositeOf } = await importTsModule(new URL("../lib/composite-setting.ts", import.meta.url));
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -35,12 +36,12 @@ test("CR-74.4: the weight stays marginal (≤ the documented cap)", () => {
 });
 
 test("CR-74.4: payloads restore the raw composite when the option is off, and are untouched when on", () => {
-  const model = (id, raw, composite) => ({ id, composite_raw: raw, scores: { composite, aa_intelligence_index: 70 } });
+  const model = (id, raw, composite) => ({ id, composite_raw: raw, scores: { composite, aa_coding_agent: 70 } });
   const catalog = { models: [model("a", 90, 88), model("b", 80, 80)], offersByModel: {} };
   assert.equal(withCompositeSetting(catalog, true), catalog);
   const off = withCompositeSetting(catalog, false);
   assert.deepEqual(off.models.map((m) => m.scores.composite), [90, 80]);
-  assert.equal(off.models[0].scores.aa_intelligence_index, 70);
+  assert.equal(off.models[0].scores.aa_coding_agent, 70);
   assert.equal(catalog.models[0].scores.composite, 88, "the shared payload is not mutated");
   const home = withCompositeSetting({ data: { models: [model("a", 90, 88)] }, matrix: {} }, false);
   assert.equal(home.data.models[0].scores.composite, 90);
@@ -78,14 +79,14 @@ test("CR-74.4: includeBenchmaxxing defaults on, persists, and old payloads load 
 
 // The Overview's default ranking: one variant per live family, Featured, measured rows above the thin band.
 async function overview() {
-  const ds = JSON.parse(await read("../data/dataset.json"));
+  const ds = retireLegacyAaFields(JSON.parse(await read("../data/dataset.json")));
   const view = buildBenchmarkView(ds);
   const familyOf = new Map(view.models.map((m) => [m.id, m.family ?? m.id]));
   const byFamily = new Map(benchmaxxingFamilySignals(view).reports.map(([id, r]) => [familyOf.get(id), r.score]));
   const signals = new Map(ds.models.map((m) => [m.id, byFamily.get(m.family_key) ?? null]));
   const cd = clientData(ds, {}, signals);
   const rank = (payload) => {
-    let rows = selectableModels(payload.models, true);
+    let rows = payload.models;
     const preferred = preferredVariantIds(rows, "composite");
     rows = rows.filter((m) => m.featured && m.composite_coverage > 0 && (!preferred.has(m.family_key) || preferred.get(m.family_key) === m.id));
     return rows.sort((a, b) => (Number(isThinComposite(a)) - Number(isThinComposite(b))) || (b.scores.composite - a.scores.composite) || a.id.localeCompare(b.id)).map((m) => m.family_key);

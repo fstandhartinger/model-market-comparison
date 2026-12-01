@@ -8,7 +8,7 @@ import { rankedOffers, scopeFromSettings, priceContext, priceLabel, type PriceSe
 import { DataBar } from "./ui";
 import { PriceValue, PriceAssumptions, priceNumber } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
-import { preferredVariantIds, collapseModels, collapsedName, selectableModels } from "../lib/variants";
+import { preferredVariantIds, collapseModels, collapsedName } from "../lib/variants";
 
 type Mode = "all" | "model";
 
@@ -60,7 +60,7 @@ export function ProvidersView({ data }: { data: ClientData }) {
   const score = s.score;
   const priceSettings = useMemo<PriceSettings>(() => ({ priceMode: s.priceMode, inputWeight: s.inputWeight, ioBasis: s.ioBasis }), [s.priceMode, s.inputWeight, s.ioBasis]);
   const offerScope = useMemo(() => scopeFromSettings(s, data.providers), [s.excludedSet, s.hostedIn, s.providerBasedIn, data.providers, s.allowDataTraining]);
-  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
   const [mode, setMode] = useState<Mode>("model");
   const [scorePeersOnly, setScorePeersOnly] = useState(true);

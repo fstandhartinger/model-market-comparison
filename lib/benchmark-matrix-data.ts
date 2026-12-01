@@ -34,8 +34,6 @@ export async function getBenchmarkMatrixPage() {
     // CR-50.1: a free route is never a paid price.
     offers[m.id] = (cd.offersByModel[m.id] ?? []).filter((o) => !isFreeRoute(o)).map((o) => ({ key: o.key, tee: !!o.tee, eu_hosted: isEuOffer(o), data_private: o.data_private, region: o.region, cost: offerPrice(o, context).value }))
       .filter((o) => { const k = JSON.stringify(o); if (seen.has(k)) return false; seen.add(k); return true; });
-    const source = byId.get(m.id)!;
-
   }
   const providers = cd.providers.map((p) => ({ key: p.key, provider: p.provider, country: p.country ?? null, non_us: p.non_us }));
   const value = { matrix, filterData: { models, offers, providers } };
