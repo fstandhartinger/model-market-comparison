@@ -1,6 +1,8 @@
 """Approval cards reach notify with their own exact buttons; Telegram and the board are mocked."""
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.machinery
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -23,6 +25,7 @@ ROW = {'id': '11111111-1111-4111-8111-111111111111', 'customer_name': 'Metask',
        'model_link': 'https://huggingface.co/Metask/metask-jev-rain-12B', 'amount_total': 4900,
        'paid_at': '2026-10-09T00:00:00+00:00', 'status': 'refund_due'}
 NOTIFY = Path('/home/flori/bin/notify')
+LOCAL_NOTIFY = NOTIFY.is_file() and NOTIFY.resolve().name == 'notify'
 ORDER_A = ROW['id']
 ORDER_B = '22222222-2222-4222-8222-222222222222'
 
@@ -38,6 +41,27 @@ def load_notify():
 
 def done(args, returncode=0, stdout='', stderr=''):
     return subprocess.CompletedProcess(args, returncode, stdout, stderr)
+
+
+def preview_caption(text, env, job_dir):
+    args = [str(NOTIFY), 'now', '--florian-only', 'approval card regression test',
+            '--ask', '720', '--allow-german', '--text-stdin', '--dry-run']
+    stdout, stderr = io.StringIO(), io.StringIO()
+    board = job_dir / 'agent-board'
+    board.touch()
+    with mock.patch.dict(os.environ, env):
+        notifier = load_notify()
+        # The merge gate uses a scratch cwd. Supply a fixture for the required reply-job lookup.
+        with (
+            mock.patch.object(notifier, 'asking_job_dir', return_value=str(job_dir)),
+            mock.patch.object(notifier, 'BOARD', str(board)),
+            mock.patch.object(notifier, 'DECISIONS', str(job_dir / 'DECISIONS.md')),
+            mock.patch.object(sys, 'stdin', io.StringIO(text)),
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
+        ):
+            code = notifier.run(args)
+    return done(args, code, stdout.getvalue(), stderr.getvalue())
 
 
 class FakeNotify:
@@ -131,7 +155,7 @@ class ApprovalCardSend(unittest.TestCase):
         with self.assertRaises(ValueError):
             ra.order_topic('not-a-uuid', 'refund')
 
-    @unittest.skipUnless(NOTIFY.is_file(), 'installed Sandy notifier is unavailable')
+    @unittest.skipUnless(LOCAL_NOTIFY, 'local Sandy notifier is unavailable')
     def test_real_notify_keeps_orders_apart_and_replaces_within_one_card_kind(self):
         notifier = load_notify()
         senders = dict(card_senders(self.tmp))
@@ -340,7 +364,7 @@ class ApprovalCardSend(unittest.TestCase):
             ra.preview_failed(state, path, done([], 2, stderr=stderr), 'test')
         self.assertTrue(state['preview_error'].startswith('exit 2: notify: card v2 refused'))
 
-    @unittest.skipUnless(NOTIFY.is_file(), 'installed Sandy notifier is unavailable')
+    @unittest.skipUnless(LOCAL_NOTIFY, 'local Sandy notifier is unavailable')
     def test_real_notify_accepts_every_approval_caption(self):
         rows = [ROW,
                 # 580d6afe shape: email only, pinned HF tree link (card v2 headline was 126 characters).
@@ -360,15 +384,13 @@ class ApprovalCardSend(unittest.TestCase):
             captions += [(text, row.get('amount_total') is not None) for text in cards]
         # notify's inbox freshness gate is not under test (the caller's inbox decides it, not the card text);
         # NOTIFY_OUTBOX_REPLAY skips only that gate, every card lint still runs.
-        env = {**os.environ, 'NOTIFY_SOURCE': 'fastlane-refund-approval', 'AGENT_BOARD_NAME': 'approval-card-test',
+        env = {'NOTIFY_SOURCE': 'fastlane-refund-approval', 'AGENT_BOARD_NAME': 'approval-card-test',
                'NOTIFY_BASE_DIR': str(self.tmp / 'notify'),  # use a fixture ledger for pacing and deduplication
                'NOTIFY_OUTBOX_REPLAY': '1', 'NOTIFY_QUIET_BYPASS': '1',  # Florian's quiet mode is not under test
                **ra.CALLER_BUTTONS_ENV}
         for text, strict in captions:
             with self.subTest(caption=text.splitlines()[1]):
-                result = subprocess.run([str(NOTIFY), 'now', '--florian-only', 'approval card regression test',
-                                         '--ask', '720', '--allow-german', '--text-stdin', '--dry-run'],
-                                        input=text, text=True, capture_output=True, env=env, timeout=60)
+                result = preview_caption(text, env, self.tmp)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 # A reached global immediate limit only changes routing (board #28 instead of Telegram), not
                 # whether the caption passed every card lint; the live counter must not decide this test.
