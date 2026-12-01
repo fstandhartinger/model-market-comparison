@@ -100,3 +100,29 @@ RYOTIDE order81e785ad-081b-4592-99df-1c3d709fd6c8 additionally requires a fixed 
 
 The existing lifecycle calls this trusted hook after pull/digest verification and before weights, customer code or input staging. Only the operator-owned hash-verified inspector is mounted read-only in a network-none, read-only, cap-dropped container with env-i/Python-I. Same owned pod GPU/driver and actual image RepoDigests are captured; >=23000MiB usable GPU memory and NVIDIA driver>=580 are required. This threshold admits advertised24GB hardware with usual usable-memory reservation; native measured long-context headroom remains a separate gate. Package metadata lower bounds follow the author direct native launch, not frozen uv lock enforcement; matched FLA/fla-core, Triton, compiler, C/Python headers and required packages are checked without importing ML/customer modules. Every attempted metadata report is an exclusive per-pod+binding receipt, including mismatches. Receipts do not grant native runtime/kernel, rental, source/input, spending or publication admission. Other orders and Jeff's reviewed callback are unchanged.
 The RYOTIDE binding also includes recipe_sha256 of the actual trusted-runner/POD-RECIPE.json; its decoded bytes must equal the recipe used by the hook. Native bf16 is the reviewed preset's default, enforced here by exact argv without quant/offload override; the metadata-only hook does not prove tensor dtype. Python3.12, safetensors/huggingface-hub/numpy/accelerate metadata and C/Python headers are intentional known-image requirements. Python-I still initializes image-owned site/.pth code; customer source is absent and unmounted, but this does not imply the upstream image has no startup code. Actual dependency Requires-Dist is preserved for the parent review; version minima plus FLA/fla-core equality alone are not proof of all native dependencies or kernels. Provider errors retain partial per-pod receipts before propagating. Bad image/driver proof short-circuits before the inspector container runs. All receipt files are exclusive0600.
+
+For the Decisio order d44cc2ef-3ec1-4dc1-91b3-2dec4b8f86ad, Native supplies
+the explicit trusted Verda provider to `v16_profiles.measure` through the
+order's reviewed launch path. The default v1.6 entry point does not supply an
+official provider for this order. The independently accepted admission
+`runtime_preflight` must exactly equal
+`decisio_catalogue_readiness.binding()` from the installed worker. Native
+places the pinned public probe at `review/DECISIO-PUBLIC-PROBE.py` in the
+order folder. The frozen recipe, runner manifest and catalogue overlay remain
+independently required.
+
+The runner stages an allowlist of public runtime files and runs that probe
+against the service in the one scoring container under `--network none`.
+The label-free input directory is initially empty and mounted read-only.
+The existing v1.6 retirement lock authorizes transfer of just the exact
+profile input. Under that same lock, the runner rechecks the live service and
+requires the Native callback to return literal `True` for current launch
+authority and deadline immediately before recording dispatch. The runner
+checks the input hash before transfer, on arrival in
+private staging, and after placing it in the scoring container's read-only
+input directory. The receipt and three public probe rows are copied to a
+separate readiness directory before the protected transfer. The driver
+starts in the same container after the durable dispatch and execution records
+and a final identity check. A failed readiness probe stops before dispatch
+and uses the existing exact-VM teardown. The custody word, profile admission,
+provider authority and paid allocation retain their existing approvals.

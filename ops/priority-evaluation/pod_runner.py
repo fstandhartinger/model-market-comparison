@@ -949,7 +949,7 @@ def _teardown(provider, job, pod_id, reservation, alert):
 
 
 def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, ttl, budget,
-               alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False):
+               alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None):
     """One pod attempt; raises PodRunError on any step failure (teardown still runs)."""
     if getattr(runtime_preflight, 'supplemented', False):
         import ryotide_runtime_supplement
@@ -962,6 +962,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
     reservation = None
     strands_io = None
     quote_budget = {'remaining': 2} if quote_budget is None else quote_budget
+    if catalogue_readiness is not None and ttl * 3600 <= HOST_RUN_RESERVE_S:
+        raise measurement_dispatch.OperationalHold('decisio_readiness_ttl_margin_insufficient')
     if "host_staging" in recipe and ttl < HOST_MIN_TTL_HOURS:
         # Original caps leave this attempt too little TTL for build + stream + run: hold before any quote/reserve/create.
         raise measurement_dispatch.OperationalHold("host_staging_ttl_too_short")
@@ -975,6 +977,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
         try:
             allocations = pod_capacity.allocation_count(state, PODS_DIR)
             limit = allocation_gate('check', state) if allocation_gate is not None else caps().max_pod_allocations
+            if catalogue_readiness is not None:
+                limit = min(limit, 1)
             from scoped_native_topup import ScopedTopUp
             ceiling = allocation_gate.allowed_total if type(allocation_gate) is ScopedTopUp else pod_capacity.MAX_ALLOCATIONS
             if type(limit) is not int or not 1 <= limit <= ceiling:
@@ -1307,11 +1311,19 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 provider, pod_id, allocation_gate, state, _utcnow, ttl)
         run_command = strands_io.exec if strands_io else lambda command, maximum=600: _exec(
             provider, pod_id, command, timeout=maximum)
+        readiness_container = None
+        if catalogue_readiness is not None:
+            import decisio_catalogue_readiness as decisio
+            readiness_container = decisio.start(provider, run_command, pod_id, public_staging_path, image)
+            state['catalogue_readiness'] = decisio.prove(
+                provider, run_command, pod_id, readiness_container, image,
+                state['runtime_supplement'], recipe['weights'], output)
+            save_state()
         # Optional trusted context holds the canonical custody lock across upload.
         with pre_upload_gate() if pre_upload_gate is not None else nullcontext():
             if type(allocation_gate) is ScopedTopUp:
                 allocation_gate.check_created_hardware(pod_id, state)
-            if "host_staging" in recipe:
+            if "host_staging" in recipe or readiness_container is not None:
                 # Checked inside the custody lock, immediately before the sealed transfer becomes durable.
                 try:
                     started = datetime.fromisoformat(state['attempt_started_at'])
@@ -1319,38 +1331,60 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 except (KeyError, TypeError, ValueError):
                     ok = False
                 if not ok:
+                    if readiness_container is not None:
+                        raise measurement_dispatch.OperationalHold('decisio_readiness_ttl_margin_insufficient')
                     raise PodRunError("host_staging_ttl_margin_insufficient")
+            if readiness_container is not None:
+                input_digest = candidate_pins['profile']['inputs']['jevbench']['items']['sha256']
+                if hashlib.sha256(staging_path.read_bytes()).hexdigest() != input_digest:
+                    raise measurement_dispatch.OperationalHold('decisio_input_digest_differs')
+                decisio.verify(run_command, pod_id, readiness_container, image, state['catalogue_readiness'])
+                catalogue_readiness.require_dispatch_authority()
             upload_timeout = 900
             if strands_e2b:
                 provider.verify_dispatch_identity(pod_id)
                 upload_timeout = strands_io.timeout(upload_timeout, HOST_RUN_RESERVE_S)
             state['input_dispatched'] = True
             save_state()  # dispatch is durable before the first sealed transfer
-            if strands_e2b:
+            if readiness_container is not None:
+                provider.scp_to(pod_id, str(staging_path), decisio.PRIVATE_INPUT)
+                decisio.require_input_hash(run_command, decisio.PRIVATE_INPUT, input_digest)
+                decisio.publish_input(run_command)
+            elif strands_e2b:
                 provider.scp_to(pod_id, str(staging_path), "/work/stage.tar", timeout=upload_timeout)
             else:
                 provider.scp_to(pod_id, str(staging_path), "/work/stage.tar")
-        run_command(["tar", "-xf", "/work/stage.tar", "-C", "/"])
-        run_command(["tar", "-xf", "/work/code.tar", "-C", "/work/code"])
+        if readiness_container is not None:
+            decisio.verify(run_command, pod_id, readiness_container, image, state['catalogue_readiness'])
+            mounted_input = f"/proc/{state['catalogue_readiness']['container_pid']}/root/inputs/text/items.jsonl"
+            decisio.require_input_hash(run_command, mounted_input, input_digest)
+            decisio.clean_output(run_command)
+        else:
+            run_command(["tar", "-xf", "/work/stage.tar", "-C", "/"])
+            run_command(["tar", "-xf", "/work/code.tar", "-C", "/work/code"])
         if strands_io:
             strands_io.timeout(600, strands_decider_e2b_runtime_supplement.RESULT_COLLECTION_RESERVE_S)
         state['execution_started'] = True
         save_state()  # crash after launch is never eligible for automatic scored retry
-        # Order 0616c39d runs on a 2-GPU VM and measures on ONE GPU; every other order keeps all GPUs.
-        run_command(["docker", "run", "-d", "--name", "jev-pod-run", "--gpus",
-                                 strands_decider_e2b_runtime_supplement.DOCKER_GPUS if strands_e2b else "all",
-                                 "--network", "none", "--shm-size", "16g",
-                                 "--tmpfs", "/tmp:exec,size=16g",
-                                 "-e", "HOME=/tmp", "-e", "HF_TOKEN=", "-e", "OPENAI_API_KEY=",
-                                 "--entrypoint", "bash",
-                                 "-v", "/models:/models:ro", "-v", "/work/code:/code:ro",
-                                 "-v", "/work/harness:/harness:ro", "-v", "/work/driver:/driver:ro",
-                                 *(['-v', '/work/inputs:/inputs/text:ro'] if 'jevbench' in benchmarks else []),
-                                 "-v", "/work/input:/input:ro",
-                                 *(['-v', '/work/inputs/public:/inputs/public:ro',
-                                    '-v', '/work/inputs/sealed:/inputs/sealed:ro'] if 'imagejevbench' in benchmarks else []),
-                                 "-v", "/work/out:/output", image, "/driver/pod_entry.sh"])
-        mode = run_command(["docker", "inspect", "jev-pod-run", "--format", "{{.HostConfig.NetworkMode}}"])
+        if readiness_container is not None:
+            run_command(['touch', '/work/readiness-control/start-score'])
+        else:
+            # Order 0616c39d runs on a 2-GPU VM and measures on ONE GPU; every other order keeps all GPUs.
+            run_command(["docker", "run", "-d", "--name", "jev-pod-run", "--gpus",
+                                     strands_decider_e2b_runtime_supplement.DOCKER_GPUS if strands_e2b else "all",
+                                     "--network", "none", "--shm-size", "16g",
+                                     "--tmpfs", "/tmp:exec,size=16g",
+                                     "-e", "HOME=/tmp", "-e", "HF_TOKEN=", "-e", "OPENAI_API_KEY=",
+                                     "--entrypoint", "bash",
+                                     "-v", "/models:/models:ro", "-v", "/work/code:/code:ro",
+                                     "-v", "/work/harness:/harness:ro", "-v", "/work/driver:/driver:ro",
+                                     *(['-v', '/work/inputs:/inputs/text:ro'] if 'jevbench' in benchmarks else []),
+                                     "-v", "/work/input:/input:ro",
+                                     *(['-v', '/work/inputs/public:/inputs/public:ro',
+                                        '-v', '/work/inputs/sealed:/inputs/sealed:ro'] if 'imagejevbench' in benchmarks else []),
+                                     "-v", "/work/out:/output", image, "/driver/pod_entry.sh"])
+        scored_container = readiness_container or "jev-pod-run"
+        mode = run_command(["docker", "inspect", scored_container, "--format", "{{.HostConfig.NetworkMode}}"])
         network_mode = mode.stdout.strip()
         if network_mode != "none":
             raise PodRunError(f"run container network mode is {network_mode!r}, not 'none'")
@@ -1389,9 +1423,9 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             if chon_runtime_supplement.active(job_dir or job, recipe):
                 # Chon's longer run uses its remaining TTL rule only for that exact order.
                 wait_s = chon_runtime_supplement.run_wait_seconds(state.get('attempt_started_at'), ttl)
-            wait = run_command(["docker", "wait", "jev-pod-run"], maximum=wait_s)
+            wait = run_command(["docker", "wait", scored_container], maximum=wait_s)
         rc = wait.stdout.strip().splitlines()[-1] if wait.stdout.strip() else ""
-        log_command = ["docker", "logs", "--tail", "20000", "jev-pod-run"]
+        log_command = ["docker", "logs", "--tail", "20000", scored_container]
         logs = (strands_io.exec(log_command, 120, strands_decider_e2b_runtime_supplement.CLEANUP_HANDOFF_S)
                 if strands_io else run_command(log_command, 120))
         (output / "pod-driver.log").write_bytes((logs.stdout + logs.stderr).encode(errors="replace"))
@@ -1522,7 +1556,7 @@ def _order_supplement_active(job_dir, recipe) -> bool:
 
 
 def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dict, max_usd: float,
-        *, provider: Provider | None = None, alert=None, benchmarks=('jevbench',), native_source_pins=None, measurement_pins_factory=None, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, image_context_provider=None, weights_streamer=None, fallback_providers=()) -> dict:
+        *, provider: Provider | None = None, alert=None, benchmarks=('jevbench',), native_source_pins=None, measurement_pins_factory=None, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, image_context_provider=None, weights_streamer=None, fallback_providers=(), catalogue_readiness=None) -> dict:
     """Measure the reviewed recipe on one disposable GPU pod; idempotent via receipt + pod state."""
     import native_owner
     import strands_decider_e2b_runtime_supplement
@@ -1534,6 +1568,13 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         # order's explicit early authority check ahead of that first access.
         strands_launch = strands_decider_e2b_runtime_supplement.launch_binding(
             allocation_gate('before_protected_read', {}))
+    import decisio_catalogue_readiness as decisio
+    if catalogue_readiness is not None or decisio.ORDER in (rid, Path(job_dir).name):
+        if (rid != decisio.ORDER or Path(job_dir).name != decisio.ORDER
+                or type(catalogue_readiness) is not decisio.Readiness or allocation_gate is not None
+                or fallback_providers or getattr(provider, 'name', None) != 'verda'
+                or getattr(provider, 'sealed_custody_ok', False) is not True):
+            raise measurement_dispatch.OperationalHold(decisio.HOLD)
     validate_recipe(recipe, job_dir)
     current = measurement_pins_factory() if measurement_pins_factory is not None else measurement_dispatch.pins()
     if current != expected_pins:
@@ -1542,10 +1583,13 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     # Runtime catalogue (data-admitted base image + hash-locked wheel overlay): fully accepted on the host before any
     # reservation or pod, so a refused lock costs nothing; never combined with host staging, a native preflight or an
     # order-scoped supplement. The decision is carried into every attempt (a vanished lock cannot fall back to the base).
-    catalogue_selected = catalogue_runtime_supplement.preflight(job_dir, recipe) is not None
+    accepted_catalogue = catalogue_runtime_supplement.preflight(job_dir, recipe)
+    catalogue_selected = accepted_catalogue is not None
     if catalogue_selected and ('host_staging' in recipe or runtime_preflight is not None
                                or _order_supplement_active(job_dir, recipe)):
         raise measurement_dispatch.OperationalHold(catalogue_runtime_supplement.HOLD)
+    if catalogue_readiness is not None:
+        catalogue_readiness.require(rid, job_dir, recipe, accepted_catalogue, current, benchmarks, pre_upload_gate)
     if not benchmarks or len(set(benchmarks)) != len(benchmarks) or set(benchmarks) - {'jevbench', 'imagejevbench'}:
         raise measurement_dispatch.OperationalHold('unsupported_order_runtime')
     if ('imagejevbench' in benchmarks and recipe['kind'] != 'aplomb_native') or (recipe['kind'] == 'aplomb_native' and 'hourly_usd' not in recipe):
@@ -1646,6 +1690,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
             path = output / name / 'raw.jsonl' if 'benchmarks' in prior else output / 'raw.jsonl'
             if hashlib.sha256(path.read_bytes()).hexdigest() != record.get('raw_sha256'):
                 raise measurement_dispatch.OperationalHold('existing_measurement_receipt_changed')
+        if catalogue_readiness is not None and (not state.get('catalogue_readiness')
+                or prior.get('catalogue_readiness') != state['catalogue_readiness']):
+            raise measurement_dispatch.OperationalHold("existing_measurement_receipt_changed")
         return prior
     if (output / "raw.jsonl").exists() or any((output / name / 'raw.jsonl').exists() for name in benchmarks):
         # A partial attempt is kept, never resumed (same rule as the API path).
@@ -1692,14 +1739,21 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     code_tar = export_source(job_dir, recipe["code"]["commit"], recipe["code"]["tree"], recipe['code'].get('source', 'code'))
     if strands_e2b and allocation_gate('before_protected_read', state) != strands_launch:
         raise measurement_dispatch.OperationalHold('strands_e2b_native_admission_required')
-    staging_path = _stage_tarball(build_staging(recipe, current, code_tar, benchmarks))
+    staging_path = public_staging_path = None
     save_state = lambda: _save_pod_state(state_path, state)
     try:
+        staging = build_staging(recipe, current, code_tar, benchmarks)
+        if catalogue_readiness is not None:
+            public_stage, private_input = catalogue_readiness.stage(staging)
+            public_staging_path = _stage_tarball(public_stage)
+            staging_path = decisio.stage_input(private_input)
+        else:
+            staging_path = _stage_tarball(staging)
         run_error: Exception | None = None
         quote_budget = {'remaining': 2}
         chain = provider_chain(provider, fallback_providers)
         provider_index = 0  # advances only after a capacity miss; the attempt budget below is unchanged
-        single_attempt = strands_e2b or scoped or (
+        single_attempt = catalogue_readiness is not None or strands_e2b or scoped or (
             rid == '3687485f-5a51-4964-bd9a-73973f3494d7' and allocation_gate is not None)
         if single_attempt:
             max_attempts = 1
@@ -1724,6 +1778,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                                    gpu_choice, ttl, remaining, alert, save_state, benchmarks, quote_budget,
                                    current['profile']['inputs']['jevbench']['count'], pre_upload_gate, allocation_gate, runtime_preflight,
                                    job_dir=job_dir, image_context_provider=image_context_provider, weights_streamer=weights_streamer, native_code_archive=code_tar, candidate_pins=current,
+                                   catalogue_readiness=catalogue_readiness, public_staging_path=public_staging_path,
                                    catalogue_selected=catalogue_selected)
                 break
             except PodCapacityError as exc:
@@ -1740,7 +1795,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                 raise measurement_dispatch.OperationalHold("gpu_pod_run_failed") from run_error
             raise measurement_dispatch.OperationalHold("gpu_pod_capacity")
     finally:
-        staging_path.unlink(missing_ok=True)
+        for path in (staging_path, public_staging_path):
+            if path is not None:
+                path.unlink(missing_ok=True)
     ended = datetime.now(timezone.utc)
     hours = (ended - started).total_seconds() / 3600
     cost = round(min(budget, (state.get("hourly_usd") or caps().max_hourly_usd) * hours), 4)
@@ -1753,6 +1810,8 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         receipt['host_staging'] = dict(state['host_staging'])
     if state.get('runtime_supplement'):
         receipt['runtime_supplement'] = dict(state['runtime_supplement'])
+    if catalogue_readiness is not None:
+        receipt['catalogue_readiness'] = dict(state['catalogue_readiness'])
     if strands_e2b:
         receipt['native_launch'] = strands_launch
         receipt['native_teardown'] = state['native_teardown']
