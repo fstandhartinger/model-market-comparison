@@ -176,12 +176,12 @@ test('budgetTotals counts the skipped batches and rows the per-source table leav
 });
 
 test('daily.mjs records a timeout as a timeout, at the end of the tail every reader clips', () => {
-  const timedOut = dailySrc.indexOf('const timedOut = error.killed === true');
-  const detail = dailySrc.indexOf('const detail = redact(', timedOut);
-  assert.ok(timedOut !== -1 && detail !== -1 && timedOut < detail, 'the timeout must be detected before the detail is built');
-  const line = dailySrc.slice(detail, dailySrc.indexOf('].filter(Boolean).join', detail));
-  assert.match(line, /error\.stdout, error\.stderr, error\.message,\s*\n?\s*timedOut \?/, 'TIMEOUT must be appended last, so slice(-1800) keeps it');
-  assert.match(line, /was killed after \$\{Date\.now\(\) - begin\} ms against its \$\{timeout\} ms limit/);
+  const detail = dailySrc.match(/const detail = redact\(\[([\s\S]*?)\]\.filter\(Boolean\)\.join/);
+  assert.ok(detail, 'the error detail must filter out empty entries');
+  assert.match(detail[1], /^error\.stdout, error\.stderr, error\.message,\s*error\.timedOut \? `TIMEOUT:/);
+  assert.match(detail[1], /was killed after \$\{Date\.now\(\) - begin\} ms against its \$\{timeout\} ms limit/);
+  assert.match(detail[1], /: '',\s*!error\.timedOut && error\.signal \? `\$\{name\} terminated by \$\{error\.signal\}` : '',\s*$/,
+    'the only entry after TIMEOUT must be empty when the deadline fired, so tail clipping keeps TIMEOUT');
 });
 
 test('a synchronous claim inside a concurrency worker is isolated, not a thrown phase', async () => {
