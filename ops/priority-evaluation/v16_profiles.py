@@ -176,7 +176,7 @@ def _retirement_unlocked(admission):
         raise ValueError('v16 id map differs from admitted draw')
 
 
-def measure(job_dir, *, scoped_topup=False, provider=None):
+def measure(job_dir, *, scoped_topup=False, provider=None, dispatch_recheck=None):
     """Guarded first-party native run, with original per-order pod budget intact."""
     import decisio_catalogue_readiness
     job = Path(job_dir)
@@ -185,8 +185,10 @@ def measure(job_dir, *, scoped_topup=False, provider=None):
         if (getattr(provider, 'name', None) != 'verda'
                 or getattr(provider, 'sealed_custody_ok', False) is not True or scoped_topup):
             raise measurement_dispatch.OperationalHold(decisio_catalogue_readiness.HOLD)
-    elif provider is not None:
-        raise ValueError('explicit provider is scoped to the Decisio readiness route')
+        if not callable(dispatch_recheck):
+            raise measurement_dispatch.OperationalHold(decisio_catalogue_readiness.DISPATCH_HOLD)
+    elif provider is not None or dispatch_recheck is not None:
+        raise ValueError('explicit provider and dispatch recheck are scoped to the Decisio readiness route')
     if native_owner.is_strands_e2b_order(job.name):
         raise measurement_dispatch.OperationalHold("separate_native_measurement_wrapper_required")
     admission, measured, scored = accepted(job)
@@ -246,7 +248,8 @@ def measure(job_dir, *, scoped_topup=False, provider=None):
     elif decisio:
         runtime_preflight = None
         catalogue_options = {'provider': provider,
-                             'catalogue_readiness': decisio_catalogue_readiness.Readiness(job, admission, recipe)}
+                             'catalogue_readiness': decisio_catalogue_readiness.Readiness(
+                                 job, admission, recipe, dispatch_recheck)}
     else:
         runtime_preflight = jeff_runtime_preflight.callback(job, admission, recipe, runtime_recheck, output)
     record = pod_runner.run(job.name, job, recipe, output, measured, allocation_gate.lifetime_cap_usd if scoped_topup else pod_runner.PER_ORDER_CAP_USD,

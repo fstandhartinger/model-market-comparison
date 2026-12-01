@@ -10,6 +10,7 @@ from measurement_dispatch import OperationalHold
 
 ORDER = 'd44cc2ef-3ec1-4dc1-91b3-2dec4b8f86ad'
 HOLD = 'decisio_catalogue_readiness_unaccepted'
+DISPATCH_HOLD = 'decisio_dispatch_authority_unaccepted'
 RECIPE_SHA = 'b5e95f960848645d3286716abe8edd337993951858660582d0c3f3fc015fe420'
 RUNNER_SHA = 'e62c6ef849de4391324c5334cce99324ad629415f5d112b58d056383d4da9a24'
 LOCK_SHA = '19a772955b4e443adbf20ca476419804b0b771151dfda29006bb2a8b643efa95'
@@ -129,7 +130,10 @@ def binding():
 
 
 class Readiness:
-    def __init__(self, job, admission, recipe):
+    def __init__(self, job, admission, recipe, dispatch_recheck):
+        if not callable(dispatch_recheck):
+            raise OperationalHold(DISPATCH_HOLD)
+        self.dispatch_recheck = dispatch_recheck
         job = Path(job)
         try:
             self.binding = binding()
@@ -155,6 +159,14 @@ class Readiness:
                 raise ValueError('readiness scope differs')
         except (OSError, ValueError, TypeError, KeyError, catalogue.CatalogueError):
             raise OperationalHold(HOLD) from None
+
+    def require_dispatch_authority(self):
+        try:
+            allowed = self.dispatch_recheck()
+        except Exception:
+            raise OperationalHold(DISPATCH_HOLD) from None
+        if allowed is not True:
+            raise OperationalHold(DISPATCH_HOLD)
 
     def stage(self, staging):
         if staging.keys() != PUBLIC_FILES | {INPUT}:
@@ -261,7 +273,7 @@ def prove(provider, command, pod_id, container, image, supplement, weights, outp
         clean_output(command)
         command(['docker', 'exec', container, 'python3', '-I', '-c', WAIT_HTTP, HEALTH_URL], 1220)
         service = _service(command, container_pid)
-        command(['docker', 'exec', container, 'env', *ENV, 'python3', '/driver/probe.py'], 300)
+        command(['docker', 'exec', container, 'env', *ENV, 'python3', '-I', '-S', '/driver/probe.py'], 300)
         evidence = json.loads(command(['python3', '-I', '-c', PRESERVE_OUTPUT]).stdout)
         if evidence != PUBLIC_OUTPUT_SHA256:
             raise ValueError('readiness evidence differs')

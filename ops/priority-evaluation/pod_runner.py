@@ -1339,6 +1339,7 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 if hashlib.sha256(staging_path.read_bytes()).hexdigest() != input_digest:
                     raise measurement_dispatch.OperationalHold('decisio_input_digest_differs')
                 decisio.verify(run_command, pod_id, readiness_container, image, state['catalogue_readiness'])
+                catalogue_readiness.require_dispatch_authority()
             upload_timeout = 900
             if strands_e2b:
                 provider.verify_dispatch_identity(pod_id)

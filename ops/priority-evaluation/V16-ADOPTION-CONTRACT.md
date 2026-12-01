@@ -115,7 +115,10 @@ The runner stages an allowlist of public runtime files and runs that probe
 against the service in the one scoring container under `--network none`.
 The label-free input directory is initially empty and mounted read-only.
 The existing v1.6 retirement lock authorizes transfer of just the exact
-profile input. The runner checks its hash before transfer, on arrival in
+profile input. Under that same lock, the runner rechecks the live service and
+requires the Native callback to return literal `True` for current launch
+authority and deadline immediately before recording dispatch. The runner
+checks the input hash before transfer, on arrival in
 private staging, and after placing it in the scoring container's read-only
 input directory. The receipt and three public probe rows are copied to a
 separate readiness directory before the protected transfer. The driver

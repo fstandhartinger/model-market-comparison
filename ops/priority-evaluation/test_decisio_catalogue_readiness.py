@@ -177,7 +177,7 @@ class DecisioProvider(_FakeProvider):
         if command[3:6] == ['python3', '-I', '-c']:
             if command[6] == decisio.WAIT_HTTP and command[7:] == [decisio.HEALTH_URL]:
                 return self._answer(command, rc=int(bool(self.behavior.get('never_ready'))))
-        if command[3] == 'env' and command[-2:] == ['python3', '/driver/probe.py']:
+        if command[3] == 'env' and command[-4:] == ['python3', '-I', '-S', '/driver/probe.py']:
             self._hook('during_probe')
             return self._answer(command, rc=int(bool(self.behavior.get('probe_fails'))))
         self.unexpected.append(command)
@@ -303,8 +303,12 @@ class DecisioBase(unittest.TestCase):
     def admission(self):
         return {'order_id': decisio.ORDER, 'runtime_preflight': decisio.binding()}
 
+    def dispatch_recheck(self):
+        self.events.append(('dispatch_recheck',))
+        return True
+
     def readiness(self):
-        return decisio.Readiness(self.job, self.admission(), self.recipe)
+        return decisio.Readiness(self.job, self.admission(), self.recipe, self.dispatch_recheck)
 
     @contextmanager
     def gate(self):
@@ -401,6 +405,7 @@ class LifecycleTests(DecisioBase):
                        for name in PUBLIC_EVIDENCE]
         proof_saved = self.index(lambda e: e[0] == 'save' and 'catalogue_readiness' in e[1])
         gate = self.index(lambda e: e == ('gate_enter',))
+        authorized = self.index(lambda e: e == ('dispatch_recheck',))
         dispatched = self.index(lambda e: e[0] == 'save' and e[1].get('input_dispatched') is True)
         transfer = self.index(lambda e: e[0] == 'scp_to' and e[1] == decisio.PRIVATE_INPUT)
         private_hash = self.index(lambda e: e == ('exec', ('sha256sum', decisio.PRIVATE_INPUT)))
@@ -410,7 +415,7 @@ class LifecycleTests(DecisioBase):
         started = self.index(lambda e: e[0] == 'save' and e[1].get('execution_started') is True)
         marker = self.index(lambda e: e == ('exec', MARKER))
         wait = self.index(lambda e: e == ('exec', ('docker', 'wait', CONTAINER)))
-        sequence = [build, download, launch, probe, *proof_files, proof_saved, gate, dispatched, transfer,
+        sequence = [build, download, launch, probe, *proof_files, proof_saved, gate, authorized, dispatched, transfer,
                     private_hash, move, gate_exit, scored_hash, started, marker, wait]
         self.assertEqual(sequence, sorted(sequence))
 
@@ -419,7 +424,7 @@ class LifecycleTests(DecisioBase):
             and '.State.StartedAt' in e[1][3]
         service = lambda e: e[0] == 'exec' and e[1][-2:] == (decisio.SERVICE_IDENTITY, '40')
         for check in (identity, service):
-            self.assertTrue(proof_saved < self.index(check, gate) < dispatched)
+            self.assertTrue(proof_saved < self.index(check, gate) < authorized)
             self.assertTrue(gate_exit < self.index(check, gate_exit) < marker)
         # Network check, wait and logs address the proven container id, never the reusable name.
         self.assertIn(('docker', 'inspect', CONTAINER, '--format', '{{.HostConfig.NetworkMode}}'), provider.execs())
@@ -518,6 +523,27 @@ class LifecycleTests(DecisioBase):
                                        return_value=pod_runner._utcnow() + timedelta(minutes=wait)):
                     with self.assertRaisesRegex(measurement_dispatch.OperationalHold, hold):
                         call()
+                self.assertFalse(state.get('input_dispatched'))
+                self.assertNotIn(decisio.PRIVATE_INPUT, provider.files)
+                self.assertNotIn(MARKER, provider.execs())
+                self.assert_exact_teardown(provider)
+
+    def test_expired_or_rejected_dispatch_authority_stops_before_transfer(self):
+        for result in (False, None, 1, PermissionError('synthetic authorization expiry')):
+            with self.subTest(result=result):
+                provider, state, call = self.lifecycle()
+
+                def receipt():
+                    self.assertIn(('gate_enter',), self.events)
+                    self.assertNotIn(('gate_exit',), self.events)
+                    self.assertFalse(state.get('input_dispatched'))
+                    if isinstance(result, Exception):
+                        raise result
+                    return result
+
+                self.ready.dispatch_recheck = receipt
+                with self.assertRaisesRegex(measurement_dispatch.OperationalHold, decisio.DISPATCH_HOLD):
+                    call()
                 self.assertFalse(state.get('input_dispatched'))
                 self.assertNotIn(decisio.PRIVATE_INPUT, provider.files)
                 self.assertNotIn(MARKER, provider.execs())
@@ -701,7 +727,7 @@ class RunTests(DecisioBase):
             'no readiness': {'catalogue_readiness': None},
             'no readiness, order only as request id': {'catalogue_readiness': None, 'job': foreign_job},
             'no readiness, order only as job folder': {'catalogue_readiness': None, 'rid': OTHER_ORDER},
-            'readiness subclass': {'catalogue_readiness': Subclass(self.job, self.admission(), self.recipe)},
+            'readiness subclass': {'catalogue_readiness': Subclass(self.job, self.admission(), self.recipe, self.dispatch_recheck)},
             'duck-typed readiness': {'catalogue_readiness': mock.Mock()},
             'readiness for a foreign request id': {'catalogue_readiness': good, 'rid': OTHER_ORDER},
             'readiness for a foreign job folder': {'catalogue_readiness': good, 'job': foreign_job},
@@ -772,7 +798,7 @@ class AdmissionTests(DecisioBase):
         }
         for name, admission in cases.items():
             with self.subTest(name), self.assertRaisesRegex(measurement_dispatch.OperationalHold, f'^{decisio.HOLD}$'):
-                decisio.Readiness(self.job, admission, self.recipe)
+                decisio.Readiness(self.job, admission, self.recipe, self.dispatch_recheck)
 
     def test_changed_or_missing_frozen_files_are_refused(self):
         for relative in ('trusted-runner/POD-RECIPE.json', 'trusted-runner/UPSTREAM-MANIFEST.json',
@@ -783,10 +809,10 @@ class AdmissionTests(DecisioBase):
                 with self.subTest(f'{relative} {name}'):
                     change()
                     with self.assertRaisesRegex(measurement_dispatch.OperationalHold, f'^{decisio.HOLD}$'):
-                        decisio.Readiness(self.job, self.admission(), self.recipe)
+                        decisio.Readiness(self.job, self.admission(), self.recipe, self.dispatch_recheck)
                     path.write_bytes(original)
         with self.subTest('recipe argument differs'), self.assertRaises(measurement_dispatch.OperationalHold):
-            decisio.Readiness(self.job, self.admission(), {**self.recipe, 'model': 'other'})
+            decisio.Readiness(self.job, self.admission(), {**self.recipe, 'model': 'other'}, self.dispatch_recheck)
 
     def measure_patches(self, admission):
         state_root = self.tmp / 'v16-state'
@@ -803,10 +829,11 @@ class AdmissionTests(DecisioBase):
     def test_measure_passes_the_explicit_provider_and_readiness(self):
         run = self.measure_patches(self.admission())
         provider = DecisioProvider(self.events)
-        self.assertEqual(v16_profiles.measure(self.job, provider=provider), 'synthetic record')
+        self.assertEqual(v16_profiles.measure(self.job, provider=provider, dispatch_recheck=self.dispatch_recheck), 'synthetic record')
         options = run.call_args.kwargs
         self.assertIs(options['provider'], provider)
         self.assertIs(type(options['catalogue_readiness']), decisio.Readiness)
+        self.assertEqual(options['catalogue_readiness'].dispatch_recheck, self.dispatch_recheck)
         self.assertIsNone(options['allocation_gate'])
         self.assertIsNone(options['runtime_preflight'])
         self.assertTrue(callable(options['pre_upload_gate']))
@@ -816,7 +843,7 @@ class AdmissionTests(DecisioBase):
         run = self.measure_patches({**self.admission(), 'order_id': OTHER_ORDER})
         provider = DecisioProvider(self.events)
         with self.assertRaisesRegex(measurement_dispatch.OperationalHold, f'^{decisio.HOLD}$'):
-            v16_profiles.measure(self.job, provider=provider)
+            v16_profiles.measure(self.job, provider=provider, dispatch_recheck=self.dispatch_recheck)
         run.assert_not_called()
         self.assertEqual(provider.calls, [])
 
@@ -830,6 +857,8 @@ class AdmissionTests(DecisioBase):
                               ('scoped top-up', {'provider': DecisioProvider(self.events), 'scoped_topup': True})):
             with self.subTest(name), self.assertRaisesRegex(measurement_dispatch.OperationalHold, f'^{decisio.HOLD}$'):
                 v16_profiles.measure(self.job, **options)
+        with self.assertRaisesRegex(measurement_dispatch.OperationalHold, decisio.DISPATCH_HOLD):
+            v16_profiles.measure(self.job, provider=DecisioProvider(self.events))
         with self.assertRaisesRegex(ValueError, 'scoped to the Decisio readiness route'):
             v16_profiles.measure(self.tmp / 'jobs' / OTHER_ORDER, provider=DecisioProvider(self.events))
         accepted.assert_not_called()
