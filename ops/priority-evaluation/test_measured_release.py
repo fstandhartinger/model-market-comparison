@@ -255,7 +255,7 @@ class Handoff36Tests(Base):
 class NativeApiCompletionTests(Base):
     def setUp(self) -> None:
         super().setUp()
-        # The exact order is the sole admission, but fixtures carry no real evaluation evidence.
+        # Inject a synthetic admission so the receipt checks exercise both files.
         self.rid = "f193d3ab-8ae4-4eef-a93b-cdf0264d9798"
         self.owner = no.owner_name(self.rid)
         self.paid = ap.iso(self.now - timedelta(hours=38))
