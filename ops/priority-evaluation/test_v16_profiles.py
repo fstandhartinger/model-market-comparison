@@ -14,10 +14,11 @@ import v16_profiles
 HARNESS = Path('/home/flori/jobs/jevbench-v16-run-20261001/harness')
 
 
-def fixture(root):
+def fixture(root, *, include_scorer=True):
     refs = root / 'refs'; refs.mkdir()
-    for name in ('score_v16.py','score_v15.py','score_v15_headlineA.py','noul_method_v16.py'):
-        shutil.copyfile(HARNESS / name, refs / name)
+    if include_scorer:
+        for name in ('score_v16.py','score_v15.py','score_v15_headlineA.py','noul_method_v16.py'):
+            shutil.copyfile(HARNESS / name, refs / name)
     gold, rows = [], []
     for index in range(1500):
         typ = ('choice','noul','score')[index % 3]
