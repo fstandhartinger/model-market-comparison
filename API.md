@@ -222,7 +222,7 @@ for Composite when no input is measured on that exact configuration; the interna
 configuration. Attached inputs are shown as supporting evidence but do not qualify a model for
 Composite scoring on their own. When an exact input exists, attached inputs supplement the score;
 the site marks it "Thin data" when exact coverage + attached inputs is below 3.
-`release_date` is the model's release date (ISO day) or `null`.
+`release_date` is the model's release date (ISO day) from a retained source, or `null`.
 
 Query params:
 - `score` — one of `composite` | `aa_coding_agent` | `aa_agentic_index` | `epoch_eci` | `epoch_eci_software` | `designarena_frontend` | `designarena_fullstack` | `cat_coding` | `cat_agentic` | `cat_science` | `cat_long_context` (default `composite`).
