@@ -250,6 +250,8 @@ def continuation(a,rid,scope=gate.SCOPE):
   with a.cycle_lock(blocking=True):
    if sysrun('show',unit,'-p','MainPID','--value').strip()!=str(os.getpid()) or a.Effects().unit_state(unit).get('ActiveState')not in ('active','activating')or drop.read_bytes()!=dropbytes(rid,scope=scope):raise ValueError('exact owning MainPID/argv custody')
    if gate.sha(base/'ACTIVATION-CLAIM.json')!=auth['activation_claim_sha256']:raise ValueError('exclusive activation custody')
+   row=a.load_row(rid)
+   a.require_legacy_continuation(row)
    state=a.load_state(rid);a.validate_review_gate(job);import v16_adoption as v
    selected=v.selected(job,state)
    if selected[0]['generation']!=gate.GENERATION or gate.sha(gate.STATE/'pods'/f'{rid}.json')!=p['original_ledger_sha256']:raise ValueError('native source/whole ledger entry')
@@ -258,7 +260,7 @@ def continuation(a,rid,scope=gate.SCOPE):
     import decisor_late_completion as late
     genuine=late.LateCompletion(job,gate.GENERATION,a,('starting','pending'));guard=genuine.sql_guard(('starting',))
    else:
-    row=a.load_row(rid);original=auth['expected_row']
+    original=auth['expected_row']
     if row.get('evaluation_status')!='starting' or any(row.get(k)!=original.get(k)for k in ('id','pickup_owner','pickup_job_dir','paid_at','sla_paused_seconds','evaluation_attempts','synthetic_test','stripe_mode')):raise ValueError('RYO original row custody changed')
     guard="status IN ('paid','review_passed') AND evaluation_status='starting' AND synthetic_test=false AND stripe_mode='live' AND customer_hold_started_at IS NULL AND customer_hold_reason IS NULL AND refund_id IS NULL AND refunded_at IS NULL AND result_delivered_at IS NULL AND paid_at IS NOT NULL AND paid_at + COALESCE(sla_paused_seconds,0)*interval '1 second'+interval '48 hours'>now()"
     guard+=f" AND pickup_owner={a.sql_text(original['pickup_owner'])} AND pickup_job_dir={a.sql_text(original['pickup_job_dir'])} AND evaluation_attempts={int(original['evaluation_attempts'])}"

@@ -1457,6 +1457,13 @@ def request_data_json(row: dict[str, Any]) -> str:
 TEXT_CHECKOUT_BINDING_HOLD = "text_checkout_offer_requires_verified_release_binding"
 
 
+def require_legacy_continuation(row: dict[str, Any] | None) -> None:
+    if row is None:
+        raise PickupError("continuation requires the current paid order")
+    if row.get("ranked_checkout_offer") is not None:
+        raise PickupError("paid text checkout offer requires the bound measurement and scoring path")
+
+
 def text_checkout_plan(row: dict[str, Any]) -> dict[str, Any] | None:
     """Resolve the paid Accounts commitment against Release's host-side registry."""
     if row.get("ranked_checkout_offer") is None:
@@ -3666,6 +3673,7 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
     metadata_pin = None
     runtime_pin = None
     if continuation_record is not None or "v16_scoring_continuation" in state:
+        require_legacy_continuation(order)
         if not package or not isinstance(continuation_record, dict):
             raise PickupError("invalid v1.6 scoring continuation")
         method_pins, host_raw = v16_adoption.scoring_continuation(job_dir, state, package, continuation_record)
@@ -3761,6 +3769,7 @@ def v16_scoring_subject(rid: str):
             or row.get("benchmarks") != ["jevbench"] or row.get("result_delivered_at") \
             or row.get("refund_id") or row.get("refund_decision") or not gate(rid)[0]:
         raise PickupError("order is ineligible for v1.6 scoring continuation")
+    require_legacy_continuation(row)
     job = job_directory(rid, JOB_ROOT)
     state = load_state(rid)
     reason = (state.get("operational_hold") or {}).get("reason")
@@ -6846,6 +6855,7 @@ def evaluate_v16_generation(rid: str, job_dir: Path, row: dict[str, Any]) -> int
         validate_review_gate(job_dir)
         state = load_state(rid)
         if "v16_scoring_continuation" in state:
+            require_legacy_continuation(row)
             return 0  # The host scoring-only command already finalized this generation.
         package = v16_adoption.selected(job_dir, state)
         admission = package[0]

@@ -3,6 +3,7 @@ import copy,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
+import autopickup as pickup
 import decisor_preprovider_reconcile as r
 class Guards(unittest.TestCase):
  def test_failure_scope_exact(self):
@@ -49,6 +50,12 @@ if __name__=='__main__':unittest.main()
 
 class ContinuationFlow(unittest.TestCase):
  def test_same_unit_continuation_consumes_separate_entry_calls_existing_functions(self):
+  self.check_continuation({})
+
+ def test_offered_order_stops_before_claim_or_measure(self):
+  self.check_continuation({'ranked_checkout_offer':{'id':'a'*64}})
+
+ def check_continuation(self,offer_fields):
   import contextlib,sys,hashlib
   from unittest.mock import Mock
   with tempfile.TemporaryDirectory()as t:
@@ -58,10 +65,20 @@ class ContinuationFlow(unittest.TestCase):
    claim={'plan_sha256':r.digest(planpath),'root_authority_sha256':r.digest(auth),'source_peer_sha256':r.digest(peer)}
    (new/'CLAIM.json').write_text(json.dumps(claim));drop=root/'DROPIN';drop.write_bytes(r.dropin(planpath,auth,peer))
    state={'decisor_preprovider_reconciliation':claim,'stage_attempts':{'preparation':3,'source_review':3}}
-   a=SimpleNamespace(cycle_lock=lambda **kw:contextlib.nullcontext(),Effects=lambda:SimpleNamespace(unit_state=lambda unit:{'ActiveState':'active'}),load_state=lambda _:state,load_row=lambda _:{'evaluation_status':'starting'},update_row=Mock(return_value=True),evaluate_v16_generation=Mock(return_value=0),set_operational_hold=Mock())
+   row={'evaluation_status':'starting',**offer_fields}
+   a=SimpleNamespace(cycle_lock=lambda **kw:contextlib.nullcontext(),Effects=lambda:SimpleNamespace(unit_state=lambda unit:{'ActiveState':'active'}),load_state=lambda _:state,load_row=lambda _:row,update_row=Mock(return_value=True),evaluate_v16_generation=Mock(return_value=0),set_operational_hold=Mock(),require_legacy_continuation=pickup.require_legacy_continuation)
    late=SimpleNamespace(LateCompletion=Mock(return_value=SimpleNamespace(sql_guard=lambda _: 'full original row guard')),row_check=Mock())
    measure=Mock();v16=SimpleNamespace(v16_profiles=SimpleNamespace(measure=measure))
    with patch.object(r,'NEW',new),patch.object(r,'DROPIN',drop),patch.object(r,'authority',return_value={}),patch.object(r,'preprovider'),patch.object(r,'sysrun',return_value=str(r.os.getpid())),patch.dict(sys.modules,{'decisor_late_completion':late,'v16_adoption':v16}):
+    if offer_fields:
+     with self.assertRaisesRegex(pickup.PickupError,'requires the bound'):
+      r.continuation(a,planpath,auth,peer)
+     self.assertFalse((new/'ENTRY-CLAIM.json').exists())
+     self.assertFalse(r.read(new/'EXIT.json')['entry_consumed'])
+     a.update_row.assert_called_once_with(r.ORDER,"evaluation_status='pending'","evaluation_status IN ('starting','running')")
+     measure.assert_not_called()
+     a.evaluate_v16_generation.assert_not_called()
+     return
     self.assertEqual(r.continuation(a,planpath,auth,peer),0)
     measure.assert_called_once_with(r.JOB);a.evaluate_v16_generation.assert_called_once_with(r.ORDER,r.JOB,{'evaluation_status':'starting'})
     self.assertEqual(late.LateCompletion.call_args.args[-1],('starting','pending'))

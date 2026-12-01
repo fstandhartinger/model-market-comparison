@@ -140,11 +140,13 @@ def continuation(a,plan_path,authority_path,peer_path):
    if expected.get('plan_sha256')!=digest(plan_path)or expected.get('root_authority_sha256')!=digest(authority_path)or expected.get('source_peer_sha256')!=digest(peer_path)or a.load_state(ORDER).get('decisor_preprovider_reconciliation')!=expected:raise ValueError('accepted exclusive reconciliation claim changed')
    if digest(DROPIN)!=hashlib.sha256(dropin(plan_path,authority_path,peer_path)).hexdigest():raise ValueError('exact same-unit argv custody changed')
    owned=True
+   row=a.load_row(ORDER)
+   a.require_legacy_continuation(row)
    preprovider(a,plan)
    import decisor_late_completion as late
    # Unchanged original LateCompletion branch validates consumed original ENTRY.
    genuine=late.LateCompletion(JOB,GENERATION,a,('starting','pending'))
-   late.row_check(a.load_row(ORDER),('starting',))
+   late.row_check(row,('starting',))
    exclusive(NEW/'ENTRY-CLAIM.json',expected);entered=True
    if not a.update_row(ORDER,"evaluation_status='running'",genuine.sql_guard(('starting',))):raise ValueError('continuation status CAS refused')
   # Existing function retains native/allocation/runtime/retirement/preupload gates.

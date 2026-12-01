@@ -2,6 +2,7 @@
 import copy,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import Mock
+import autopickup as pickup
 import scoped_native_topup as g
 class Tests(unittest.TestCase):
  def ledger(self,rid):
@@ -129,6 +130,7 @@ class ActualClosureTests(unittest.TestCase):
   self.peer={'verdict':'PASS','reviewer_engine':'claude','standing_decision_authenticity_verified':True,'plan_sha256':g.sha(self.base/'PLAN.json'),'root_authority_sha256':g.sha(self.base/'ROOT-AUTHORITY.json'),'gate_sha256':g.sha(g.__file__),'operator_sha256':g.sha(op.__file__)};self.write(self.base/'SOURCE-PEER.json',self.peer)
   self.a=Mock();self.a.cycle_lock.side_effect=lambda **kw:contextlib.nullcontext(True);self.a.load_state.side_effect=lambda rid:g.read(self.statepath);self.a.save_state.side_effect=lambda s:self.write(self.statepath,s);self.a.utcnow.return_value=datetime.datetime(2026,10,9,tzinfo=datetime.timezone.utc);self.a.iso.side_effect=lambda dt:dt.isoformat();self.a.update_row.return_value=True;self.a.Effects.return_value.unit_state.return_value={'ActiveState':'inactive'}
   self.a.load_row.return_value={'evaluation_status':'starting'}
+  self.a.require_legacy_continuation=pickup.require_legacy_continuation
  def tearDown(self):
   for p in reversed(self.patches):p.stop()
   self.tmp.cleanup()
@@ -360,6 +362,21 @@ class ActualClosureTests(unittest.TestCase):
   self.a.Effects.return_value.unit_state.return_value={'ActiveState':'inactive'}
   with patch.object(self.op,'sysrun',side_effect=self.system_show):self.op.restore(self.a,self.rid,self.p)
   self.assertTrue((self.base/'RESTORED.json').exists())
+
+ def test_offered_order_stops_before_scoped_claim_or_measure(self):
+  import os
+  from unittest.mock import patch
+  import v16_adoption
+  self.adopt()
+  self.a.load_row.return_value={'evaluation_status':'starting','ranked_checkout_offer':{'mode':'scores_only','id':'a'*64}}
+  self.a.Effects.return_value.unit_state.return_value={'ActiveState':'active'}
+  drop=self.paths(self.rid)[3];drop.parent.mkdir();drop.write_bytes(self.op.dropbytes(self.rid))
+  with patch.object(self.op,'sysrun',return_value=str(os.getpid())),patch.object(v16_adoption.v16_profiles,'measure')as measure:
+   with self.assertRaisesRegex(pickup.PickupError,'requires the bound'):
+    self.op.continuation(self.a,self.rid)
+   measure.assert_not_called()
+  self.assertFalse((self.base/'ENTRY-CLAIM.json').exists())
+  self.assertFalse(any("evaluation_status='running'" in call.args[1] for call in self.a.update_row.call_args_list))
 
  def test_actual_lifecycle_authentic_scoped_fourth_ceiling_and_budget(self):
   import pod_runner as runner
