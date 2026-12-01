@@ -152,6 +152,32 @@ class MeasuredDeliveryHandoffTests(unittest.TestCase):
         ap.alert.assert_not_called()
         self.assertEqual(self.state['steps']['v16_measured_delivery_handoff']['entry'], 101)
 
+    def test_paid_ranked_offer_reaches_export_and_release_planning(self):
+        offer = {"id": "a" * 64, "comparisonDate": "2026-12-10", "expiresAt": 1796155200}
+        row = {**self.row, "benchmarks": ["jevbench"], "access_type": "open_weights",
+               "visibility": "public", "ranked_checkout_offer": {**offer, "extra": "never exported"}}
+        self.assertIn("to_jsonb(r)->'ranked_checkout_offer'", ap.row_json_sql())
+        self.assertEqual(json.loads(ap.request_data_json(row))["ranked_checkout_offer"], offer)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ap, "SHARE_ROOT", Path(__file__).parent):
+            job_dir = Path(tmp) / "order"
+            ap.write_job_files(row, job_dir)
+            self.assertEqual(json.loads((job_dir / "request.json").read_text())["ranked_checkout_offer"], offer)
+            self.assertIn("server-recorded offer ID", (job_dir / "PROMPT.md").read_text())
+        self.assertTrue(ap.handoff_v16_measured_delivery(row, self.state, self.effects, self.now))
+        message, _ = self.effects.board.call_args.args
+        self.assertIn("comparison date 2026-12-10 UTC", message)
+        self.assertIn(offer["id"], message)
+        self.assertIn(ap.deadline_for(row).isoformat(), message)
+        self.assertNotIn("never exported", message)
+
+    def test_legacy_and_image_exports_do_not_acquire_ranked_terms(self):
+        offer = {"id": "a" * 64, "comparisonDate": "2026-12-10", "expiresAt": 1796155200}
+        text = {**self.row, "benchmarks": ["jevbench"], "access_type": "open_weights", "visibility": "public"}
+        for row in (text, {**text, "benchmarks": ["imagejevbench"], "ranked_checkout_offer": offer},
+                    {**text, "ranked_checkout_offer": {**offer, "comparisonDate": "2026-02-31"}}):
+            with self.subTest(row=row):
+                self.assertNotIn("ranked_checkout_offer", json.loads(ap.request_data_json(row)))
+
     def test_stale_generation_and_ineligible_orders_never_get_a_delivery_handoff(self):
         for updates in ({'result_delivered_at': self.now}, {'refund_decision': 'approved'},
                         {'customer_hold_started_at': self.now}, {'synthetic_test': True}, {'stripe_mode': 'test'}):

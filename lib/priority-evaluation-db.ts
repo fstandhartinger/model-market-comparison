@@ -1,4 +1,5 @@
 import { Pool, type PoolClient } from 'pg';
+import type { ClaimingTextCheckoutOffer } from './submission-shared.mjs';
 import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL } from './accounts-schema.mjs';
 import { DUPLICATE_STATUSES, DUPLICATE_WINDOW_HOURS, findDuplicate, payableRow } from './priority-intake.mjs';
 
@@ -44,27 +45,96 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
 
 export class PrioritySubmissionConflict extends Error {}
 
-export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live') {
+const UNDISPATCHED_CHECKOUT = `checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
+  AND checkout_url IS NULL AND checkout_expired_at IS NULL AND paid_at IS NULL AND payment_intent_id IS NULL
+  AND status IN ('checkout_pending','checkout_failed')`;
+
+export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer) {
   const p = await accountsDb();
-  const inserted = await p.query(
+  if (!offer) return preparePriorityRow(p, input, stripeMode);
+
+  const client = await p.connect();
+  try {
+    await client.query('BEGIN ISOLATION LEVEL READ COMMITTED');
+    // Keep distinct submissions and concurrent site revisions on the same capacity pool in one queue.
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
+      [`bh:fastlane-capacity:${stripeMode}:${offer.capacityPoolId}`]);
+    const existing = await client.query(
+      'SELECT * FROM bh_priority_evaluation_requests WHERE submission_id=$1 FOR UPDATE', [input.submissionId]);
+    let row;
+    if (existing.rows[0]) {
+      row = await reusePriorityRow(client, existing.rows[0], input, stripeMode, offer);
+    } else {
+      // A restart before Stripe dispatch can leave a claim behind. An elapsed, undispatched
+      // row can be closed under the pool lock; a concurrent dispatch must pass its row fence.
+      await client.query(
+        `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
+         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2
+           AND ${UNDISPATCHED_CHECKOUT}
+           AND jsonb_typeof(ranked_checkout_offer->'expiresAt')='number'
+           AND (ranked_checkout_offer->'expiresAt') <= to_jsonb(floor(extract(epoch FROM statement_timestamp())))`,
+        [stripeMode, offer.capacityPoolId],
+      );
+      const capacity = await client.query(
+        `SELECT count(*) FILTER (WHERE paid_at IS NOT NULL OR checkout_expired_at IS NULL)::int AS used,
+                bool_or((ranked_checkout_offer->>'maxSessions') IS DISTINCT FROM $3::text) AS mismatched
+         FROM bh_priority_evaluation_requests
+         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2`,
+        [stripeMode, offer.capacityPoolId, String(offer.maxSessions)],
+      );
+      const { used, mismatched } = capacity.rows[0];
+      if (mismatched || used >= offer.maxSessions) {
+        throw new PrioritySubmissionConflict('This Fast Lane offer has reached capacity. The regular queue is available.');
+      }
+      row = await preparePriorityRow(client, input, stripeMode, offer);
+    }
+    await client.query('COMMIT');
+    return row;
+  } catch (error) {
+    try { await client.query('ROLLBACK'); } catch {}
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+async function preparePriorityRow(
+  db: Pool | PoolClient, input: Submission, stripeMode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer,
+) {
+  const inserted = await db.query(
     `INSERT INTO bh_priority_evaluation_requests
       (submission_id, email, model_name, model_link, code_link, access_type, access_instructions, notes,
-       benchmarks, visibility, pricing_tier, unit_amount, quantity, base_amount, stripe_mode)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+       benchmarks, visibility, pricing_tier, unit_amount, quantity, base_amount, stripe_mode, ranked_checkout_offer)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb)
      ON CONFLICT (submission_id) DO NOTHING
      RETURNING id, checkout_url, status`,
     [input.submissionId, input.email, input.modelName, input.modelLink, input.codeLink, input.accessType,
       input.accessInstructions, input.notes, input.benchmarks, input.visibility, input.pricingTier,
-      input.quote.unitAmount, input.quote.quantity, input.quote.totalAmount, stripeMode],
+      input.quote.unitAmount, input.quote.quantity, input.quote.totalAmount, stripeMode, offer ? JSON.stringify(offer) : null],
   );
   if (inserted.rows[0]) return { id: inserted.rows[0].id as string, checkoutUrl: inserted.rows[0].checkout_url as string | null, status: inserted.rows[0].status as string };
 
-  const existing = await p.query('SELECT * FROM bh_priority_evaluation_requests WHERE submission_id = $1', [input.submissionId]);
-  const row = existing.rows[0] as Record<string, unknown> | undefined;
+  const existing = await db.query('SELECT * FROM bh_priority_evaluation_requests WHERE submission_id = $1', [input.submissionId]);
+  return reusePriorityRow(db, existing.rows[0], input, stripeMode, offer);
+}
+
+async function reusePriorityRow(
+  db: Pool | PoolClient, row: Record<string, unknown> | undefined, input: Submission,
+  stripeMode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer,
+) {
   if (!row || !sameSubmission(row, input) || row.stripe_mode !== stripeMode) throw new PrioritySubmissionConflict('This submission ID belongs to a different request. Refresh and try again.');
+  const savedOffer = row.ranked_checkout_offer as ClaimingTextCheckoutOffer | null;
+  if (savedOffer?.id !== offer?.id || savedOffer?.comparisonDate !== offer?.comparisonDate
+      || savedOffer?.expiresAt !== offer?.expiresAt || savedOffer?.mode !== offer?.mode
+      || savedOffer?.capacityPoolId !== offer?.capacityPoolId || savedOffer?.maxSessions !== offer?.maxSessions) {
+    throw new PrioritySubmissionConflict('This request has a different checkout offer. Refresh the page to start again.');
+  }
+  if (row.checkout_expired_at) throw new PrioritySubmissionConflict('This checkout session expired. Start a new submission.');
   if (row.checkout_url && row.status === 'checkout_pending') return { id: row.id as string, checkoutUrl: row.checkout_url as string, status: row.status as string };
   if (row.status !== 'checkout_pending' && row.status !== 'checkout_failed') throw new PrioritySubmissionConflict('This request is already paid or closed. Contact us if you need help.');
-  await p.query("UPDATE bh_priority_evaluation_requests SET status='checkout_pending', updated_at=now() WHERE id=$1", [row.id]);
+  const reset = await db.query(`UPDATE bh_priority_evaluation_requests SET status='checkout_pending', updated_at=now()
+    WHERE id=$1 AND status IN ('checkout_pending','checkout_failed') AND checkout_expired_at IS NULL`, [row.id]);
+  if (reset.rowCount !== 1) throw new PrioritySubmissionConflict('This request is already paid or closed. Contact us if you need help.');
   return { id: row.id as string, checkoutUrl: null, status: 'checkout_pending' };
 }
 
@@ -154,6 +224,57 @@ export async function markCheckoutFailed(requestId: string) {
      WHERE id=$1 AND status='checkout_pending' AND checkout_session_id IS NULL`,
     [requestId],
   );
+}
+
+export async function beginTextCheckoutDispatch(requestId: string): Promise<boolean> {
+  const p = await accountsDb();
+  const result = await p.query(
+    `UPDATE bh_priority_evaluation_requests
+     SET checkout_dispatch_started_at=COALESCE(checkout_dispatch_started_at, now())
+     WHERE id=$1 AND checkout_expired_at IS NULL AND paid_at IS NULL
+       AND status IN ('checkout_pending','checkout_failed')
+       AND ranked_checkout_offer->>'capacityPoolId' IS NOT NULL`,
+    [requestId],
+  );
+  return result.rowCount === 1;
+}
+
+export async function abandonTextCheckoutBeforeDispatch(requestId: string): Promise<boolean> {
+  const p = await accountsDb();
+  const result = await p.query(
+    `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
+     WHERE id=$1 AND ${UNDISPATCHED_CHECKOUT}
+       AND ranked_checkout_offer->>'capacityPoolId' IS NOT NULL`,
+    [requestId],
+  );
+  return result.rowCount === 1;
+}
+
+export async function recordUnpaidCheckoutExpiry(
+  requestId: string, mode: 'test' | 'live', eventAt: string, session: Record<string, unknown>,
+) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)
+      || session.mode !== 'payment' || session.status !== 'expired' || session.payment_status !== 'unpaid'
+      || session.client_reference_id !== requestId || typeof session.id !== 'string' || !session.id.startsWith('cs_')
+      || !Number.isSafeInteger(session.expires_at)) return false;
+  const metadata = session.metadata as Record<string, unknown> | null;
+  const scoresOnly = metadata?.jevbench_scores_only_offer !== undefined;
+  if (scoresOnly && metadata?.jevbench_ranked_offer !== undefined) return false;
+  const offerId = scoresOnly ? metadata?.jevbench_scores_only_offer : metadata?.jevbench_ranked_offer;
+  if (typeof offerId !== 'string' || !/^[a-f0-9]{64}$/.test(offerId)) return false;
+  const p = await accountsDb();
+  const result = await p.query(
+    `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=$4::timestamptz, checkout_session_id=$3,
+       checkout_url=NULL, status='checkout_failed', updated_at=now()
+     WHERE id=$1 AND stripe_mode=$2 AND (checkout_session_id IS NULL OR checkout_session_id=$3)
+       AND checkout_expired_at IS NULL AND paid_at IS NULL AND payment_intent_id IS NULL
+       AND status IN ('checkout_pending','checkout_failed')
+       AND ranked_checkout_offer->>'id'=$5 AND ranked_checkout_offer->>'expiresAt'=$6
+       AND COALESCE(ranked_checkout_offer->>'mode','ranked')=$7
+       AND ranked_checkout_offer->>'capacityPoolId' IS NOT NULL`,
+    [requestId, mode, session.id, eventAt, offerId, String(session.expires_at), scoresOnly ? 'scores_only' : 'ranked'],
+  );
+  return result.rowCount === 1;
 }
 
 type CheckoutEvent = {

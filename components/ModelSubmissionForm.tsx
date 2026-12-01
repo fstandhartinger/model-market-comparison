@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, TEXT_CHECKOUT_PAUSED_MESSAGE,
-  type FollowupBenchmark, type FollowupOption,
+  type FollowupBenchmark, type FollowupOption, type TextCheckoutOffer,
 } from '../lib/submission-shared.mjs';
 
 type Tier = 'api_or_small_open' | 'large_open_gpu';
 type Visibility = 'public' | 'private';
 type Done = { reference: string; queuePosition: number | null; fastLane?: boolean; reviewFirst?: { message: string; reason: string } };
-type Advice = { message: string; reviewLabel: string };
+type Advice = { message: string; reviewLabel?: string };
 type Duplicate = { existingStatus: string; createdAt: string };
 const DUPLICATE_STATUS_TEXT: Record<string, string> = {
   paid: 'paid, evaluation in progress', review_passed: 'paid, evaluation in progress', completed: 'completed',
@@ -23,12 +23,14 @@ const BENCH_HELP: Record<FollowupBenchmark, string> = {
 };
 const FAST_NOTE_AUDIO = 'AudioJevBench joins the regular queue';
 
-export function ModelSubmissionForm({ followups, formToken, prices, testMode }: {
+export function ModelSubmissionForm({ followups, formToken, prices, testMode, textCheckoutOffer }: {
   followups: FollowupOption[]; formToken: string; prices: Record<Tier, number>; testMode: boolean;
+  textCheckoutOffer: TextCheckoutOffer | null;
 }) {
   const [benchmarks, setBenchmarks] = useState<FollowupBenchmark[]>([]);
   const [followup, setFollowup] = useState('');
   const [fastLane, setFastLane] = useState(false);
+  const [scoresOnlyAccepted, setScoresOnlyAccepted] = useState(false);
   const [tier, setTier] = useState<Tier>('api_or_small_open');
   const [visibility, setVisibility] = useState<Visibility>('public');
   const [terms, setTerms] = useState(false);
@@ -51,7 +53,9 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
   const fastBenchmarks = fastLaneSubset(benchmarks);
   const audioTicked = benchmarks.includes('audiojevbench');
   const audioOnly = benchmarks.length > 0 && fastBenchmarks.length === 0;
-  const checkoutPaused = isPriorityCheckoutPaused(benchmarks);
+  const textOffer = benchmarks.includes('jevbench') && !apiUrl.trim() ? textCheckoutOffer : null;
+  const scoresOnly = textOffer?.mode === 'scores_only';
+  const checkoutPaused = isPriorityCheckoutPaused(benchmarks, Boolean(textOffer));
   const fastActive = fastLane && !audioOnly && !checkoutPaused;
   const cents = prices[tier];
   const total = cents * fastBenchmarks.length;
@@ -64,13 +68,18 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
     fastBox.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
   }, [notice]);
 
+  function clearFastLane() {
+    setFastLane(false);
+    setScoresOnlyAccepted(false);
+    setDuplicate(null);
+    setAdvice(null);
+    setRetryable(false);
+    idRef.current = null;
+  }
+
   function toggleBenchmark(name: FollowupBenchmark) {
-    if (name === 'jevbench' && fastLane) {
-      setFastLane(false);
-      setDuplicate(null);
-      setAdvice(null);
-      setRetryable(false);
-      idRef.current = null;
+    if (fastLane && (name === 'jevbench' || (name === 'imagejevbench' && benchmarks.includes('jevbench')))) {
+      clearFastLane();
     }
     setBenchmarks((c) => c.includes(name) ? c.filter((x) => x !== name) : [...c, name]);
   }
@@ -82,7 +91,7 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
 
   // extra: confirmDuplicate / requestReview, set only by the explicit buttons below.
   async function send(extra: { confirmDuplicate?: boolean; requestReview?: boolean }) {
-    if (busy || !formRef.current) return;
+    if (busy || !formRef.current || (fastActive && scoresOnly && !scoresOnlyAccepted)) return;
     setBusy(true); setError(''); setFieldError(''); setRetryable(false); setAdvice(null); setDuplicate(null);
     const form = new FormData(formRef.current);
     idRef.current ??= crypto.randomUUID();
@@ -101,7 +110,9 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
       followup,
       fastLane: fastActive,
       pricingTier: fastActive ? tier : undefined,
-      visibility: fastActive ? visibility : undefined,
+      visibility: fastActive ? (textOffer ? 'public' : visibility) : undefined,
+      rankedOfferId: fastActive ? textOffer?.id : undefined,
+      scoresOnly: fastActive && scoresOnly && scoresOnlyAccepted ? true : undefined,
       termsAccepted: fastActive ? terms : undefined,
       apiPublic: fastActive && !apiKey.trim() && apiPublic,
       ...extra,
@@ -116,7 +127,7 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
       const result = await response.json().catch(() => ({})) as {
         ok?: boolean; url?: string; error?: string; field?: string; reference?: string; queuePosition?: number | null; fastLane?: boolean;
         checkoutPaused?: boolean; duplicate?: boolean; existing_status?: string; created_at?: string; message?: string;
-        reviewFirst?: boolean; intake?: { message?: string; code?: string; reviewLabel?: string };
+        reviewFirst?: boolean; intake?: { message?: string; code?: string; canRequestReview?: boolean; reviewLabel?: string };
       };
       if (response.status === 409 && result.duplicate) {
         // Nothing was charged. The same submission id is kept so "Pay again anyway" resubmits the same order.
@@ -130,8 +141,9 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
         return;
       }
       if (response.ok && result.intake && !result.url) {
-        // The automatic check did not pass: no payment was started. Offer manual review first.
-        setAdvice({ message: result.intake.message ?? '', reviewLabel: result.intake.reviewLabel ?? 'Request manual review first (pay only after we confirm)' });
+        const reviewLabel = result.intake.canRequestReview === false ? undefined
+          : result.intake.reviewLabel ?? 'Request manual review first (pay only after we confirm)';
+        setAdvice({ message: result.intake.message ?? '', reviewLabel });
         setBusy(false);
         return;
       }
@@ -195,7 +207,10 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
       <label className="block text-sm font-medium sm:col-span-2">Model name<input className={field} name="modelName" maxLength={120} required {...bad('modelName')} /></label>
       <label className="block text-sm font-medium">GitHub link<input className={field} name="githubUrl" type="url" maxLength={2048} placeholder="https://github.com/…" {...bad('githubUrl')} /></label>
       <label className="block text-sm font-medium">Hugging Face link<input className={field} name="huggingfaceUrl" type="url" maxLength={2048} placeholder="https://huggingface.co/…" {...bad('huggingfaceUrl')} /></label>
-      <label className="block text-sm font-medium sm:col-span-2">API URL<input className={field} name="apiUrl" type="url" maxLength={2048} placeholder="https://api.example.com/v1" value={apiUrl} onChange={(e) => setApiUrl(e.target.value)} {...bad('apiUrl')} /></label>
+      <label className="block text-sm font-medium sm:col-span-2">API URL<input className={field} name="apiUrl" type="url" maxLength={2048} placeholder="https://api.example.com/v1" value={apiUrl} onChange={(e) => {
+        if (textOffer && fastLane && e.target.value.trim()) clearFastLane();
+        setApiUrl(e.target.value);
+      }} {...bad('apiUrl')} /></label>
       <p className="bh-muted -mt-2 text-xs sm:col-span-2">Add at least one of the three. An API URL must be a public https address.</p>
       <label className="block text-sm font-medium sm:col-span-2">API key (optional)
         <input className={field} name="apiKey" type="password" autoComplete="off" maxLength={4096} value={apiKey} onChange={(e) => { setApiKey(e.target.value); if (e.target.value) setApiPublic(false); }} disabled={!apiUrl.trim()} spellCheck={false} {...bad('apiKey')} />
@@ -237,8 +252,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
 
     <div ref={fastBox} className={`rounded-xl border p-4 ${notice ? 'border-accent ring-2 ring-accent/60' : 'border-line'} bg-panel`} data-bh-fast-lane-box>
       <label className="flex gap-3 text-sm font-semibold">
-        <input className="mt-1 accent-current" type="checkbox" checked={fastActive} disabled={audioOnly || checkoutPaused} onChange={(e) => setFastLane(e.target.checked)} />
-        <span>Fast lane: results within 48 hours of payment, or a full refund on request</span>
+        <input className="mt-1 accent-current" type="checkbox" checked={fastActive} disabled={audioOnly || checkoutPaused} onChange={(e) => e.target.checked ? setFastLane(true) : clearFastLane()} />
+        <span>{textOffer && !checkoutPaused ? (scoresOnly ? 'JevBench Fast Lane scores only' : 'Public ranked JevBench Fast Lane') : 'Fast lane'}: results within 48 hours of payment, or a full refund on request</span>
       </label>
       {audioOnly && <p className="bh-muted mt-2 text-sm">{FAST_NOTE_AUDIO}.</p>}
       {checkoutPaused && <p className="bh-muted mt-2 text-sm" role="status">
@@ -254,13 +269,19 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
             <label className={choice}><input className="mt-1 accent-current" type="radio" name="tier" checked={tier === 'large_open_gpu'} onChange={() => setTier('large_open_gpu')} /><span><b>${prices.large_open_gpu / 100} per benchmark</b><span className="bh-muted block text-xs">Larger open model that we run on our GPUs</span></span></label>
           </div>
         </fieldset>
-        <fieldset>
+        {scoresOnly && <label className="flex gap-3 text-sm">
+          <input className="mt-1 accent-current" type="checkbox" checked={scoresOnlyAccepted} onChange={(e) => setScoresOnlyAccepted(e.target.checked)} required />
+          <span>I choose a public, scores-only JevBench evaluation. I’ll receive verified scores within 48 hours of payment.
+            Leaderboard comparison dates are offered separately when available.</span>
+        </label>}
+        {textOffer?.comparisonDate && <p className="text-sm" role="status">Public ranked JevBench comparison by {textOffer.comparisonDate}.</p>}
+        {!textOffer && <fieldset>
           <legend className="text-sm font-semibold">Result visibility</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <label className={choice}><input className="mt-1 accent-current" type="radio" name="visibility" checked={visibility === 'public'} onChange={() => setVisibility('public')} /><span><b>Public leaderboard entry</b><span className="bh-muted block text-xs">A public run is marked “priority run”.</span></span></label>
             <label className={choice}><input className="mt-1 accent-current" type="radio" name="visibility" checked={visibility === 'private'} onChange={() => setVisibility('private')} /><span><b>Private report</b><span className="bh-muted block text-xs">We send you the report and do not publish it without your consent.</span></span></label>
           </div>
-        </fieldset>
+        </fieldset>}
         <label className="flex gap-3 text-sm"><input className="mt-1 accent-current" type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required /><span>I agree to the <a className="text-accent underline" href="/terms" target="_blank" rel="noopener">evaluation terms</a>.</span></label>
         <p className="text-sm" aria-live="polite" data-bh-fast-total>
           {fastBenchmarks.length ? <b>${unit / 100} × {fastBenchmarks.length} benchmark{fastBenchmarks.length === 1 ? '' : 's'} = ${total / 100} + applicable tax</b> : 'Choose JevBench or ImageJevBench to see the total.'}
@@ -279,14 +300,16 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
     </div>}
     {advice && <div className="rounded-lg border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm" role="alert" data-bh-intake-advice>
       <p>We have not charged you. {advice.message}</p>
-      <p className="mt-2"><button type="button" className="bh-button bh-button-primary" onClick={() => void send({ requestReview: true })} disabled={busy}>{advice.reviewLabel}</button></p>
+      <p className="mt-2">{advice.reviewLabel
+        ? <button type="button" className="bh-button bh-button-primary" onClick={() => void send({ requestReview: true })} disabled={busy}>{advice.reviewLabel}</button>
+        : <button type="button" className="bh-button" onClick={regularQueueInstead} disabled={busy}>Send it to the regular queue without fast lane</button>}</p>
     </div>}
     {error && <div className="rounded-lg border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm" role="alert">
       <p>{error}</p>
       {retryable && <p className="mt-2"><button type="button" className="bh-button" onClick={regularQueueInstead} disabled={busy}>Send it to the regular queue without fast lane</button></p>}
     </div>}
 
-    <button className="bh-button bh-button-primary w-full justify-center font-semibold sm:w-auto" type="submit" disabled={busy || !benchmarks.length || (fastActive && !terms)}>
+    <button className="bh-button bh-button-primary w-full justify-center font-semibold sm:w-auto" type="submit" disabled={busy || !benchmarks.length || (fastActive && (!terms || (scoresOnly && !scoresOnlyAccepted)))}>
       {busy ? 'Sending…' : fastActive && total ? `Pay $${total / 100} and send submission` : 'Send submission'}
     </button>
     <p className="bh-muted text-xs">{fastActive ? 'Stripe Checkout handles payment. ' : ''}We use your email only to confirm and to report back on this submission. <a className="text-accent underline" href="/privacy">Privacy</a>.</p>

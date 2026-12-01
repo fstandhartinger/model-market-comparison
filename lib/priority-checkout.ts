@@ -1,5 +1,7 @@
 // Stripe Checkout creation for priority (fast-lane) evaluations, shared by /api/priority-evaluation/checkout and
 // /api/submissions (CR-251). Server only; never logs the key.
+import type { TextCheckoutOffer } from './submission-shared.mjs';
+
 const BENCHMARK_LABELS: Record<string, string> = { jevbench: 'JevBench', imagejevbench: 'ImageJevBench' };
 
 export function activeStripeConfig() {
@@ -19,6 +21,7 @@ export async function createCheckoutSession(input: {
   quote: { totalAmount: number };
   origin: string;
   key: string;
+  offer?: TextCheckoutOffer;
   /** Absolute URLs; default to the original /jev-models/request-evaluation pages. */
   successUrl?: string;
   cancelUrl?: string;
@@ -41,6 +44,17 @@ export async function createCheckoutSession(input: {
   p.set('metadata[priority_request_id]', input.id);
   p.set('metadata[benchmarks]', input.benchmarks.join(','));
   p.set('metadata[visibility]', input.visibility);
+  if (input.offer) {
+    p.set('expires_at', String(input.offer.expiresAt));
+    if (input.offer.mode === 'scores_only') {
+      p.set('metadata[jevbench_scores_only_offer]', input.offer.id);
+      p.set('custom_text[submit][message]', 'JevBench scores-only evaluation.');
+    } else {
+      p.set('metadata[jevbench_ranked_offer]', input.offer.id);
+      p.set('metadata[jevbench_comparison_date]', input.offer.comparisonDate);
+      p.set('custom_text[submit][message]', `JevBench ranked comparison by ${input.offer.comparisonDate}.`);
+    }
+  }
   p.set('payment_intent_data[receipt_email]', input.email);
   p.set('payment_intent_data[metadata][priority_request_id]', input.id);
   p.set('success_url', input.successUrl ?? `${input.origin}/jev-models/request-evaluation/success`);
