@@ -614,11 +614,14 @@ def within(root: Path, relative: object) -> Path:
     return path
 
 
-def load_json_file(path: Path, limit: int) -> dict[str, Any]:
+def load_json_file(path: Path, limit: int, *, expected_sha256: str | None = None) -> dict[str, Any]:
     try:
         if path.stat().st_size > limit:
             raise PickupError("JSON file is too large")
-        value = json.loads(path.read_text(encoding="utf-8"))
+        raw = path.read_bytes()
+        if expected_sha256 is not None and hashlib.sha256(raw).hexdigest() != expected_sha256:
+            raise PickupError("JSON file differs from its reviewed pin")
+        value = json.loads(raw.decode("utf-8"))
     except OSError as exc:
         raise PickupError("JSON file is missing") from exc
     except json.JSONDecodeError as exc:
@@ -3550,7 +3553,11 @@ def dispatch_measurement(rid: str, job_dir: Path) -> None:
     score_measurement(rid, job_dir)
 
 
-def score_measurement(rid: str, job_dir: Path) -> dict[str, Any]:
+V16_BASELINE_HOLD = "v16_completed_cohort_baseline_required"
+V16_SCORED_HOLD = "v16_cohort_public_release_required"
+
+
+def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] | None = None) -> dict[str, Any]:
     """Only host code reads official references; all numbers are derived from raw predictions."""
     gate_record = validate_review_gate(job_dir)
     order = load_row(rid)
@@ -3558,21 +3565,38 @@ def score_measurement(rid: str, job_dir: Path) -> dict[str, Any]:
     if not isinstance(ordered, list) or not ordered or len(set(ordered)) != len(ordered) \
             or any(name not in BENCHMARK_NAMES for name in ordered):
         raise PickupError("invalid host benchmark list")
-    metadata = load_json_file(job_dir / "trusted-runner/MEASUREMENT-META.json", 100_000)
-    runtimes = load_json_file(job_dir / "trusted-runner/RUNTIME.json", 100_000)
-    if set(metadata) != set(ordered):
-        raise PickupError("reviewed measurement metadata does not match ordered benchmarks")
     method_pins = gate_record["source_pins"]["official_methods"]
     import v16_adoption
-    package = v16_adoption.selected(job_dir, load_state(rid))
+    state = load_state(rid)
+    package = v16_adoption.selected(job_dir, state)
+    continuation_record = continuation if continuation is not None else state.get("v16_scoring_continuation")
+    host_raw = None
+    metadata_pin = None
+    runtime_pin = None
+    if continuation_record is not None or "v16_scoring_continuation" in state:
+        if not package or not isinstance(continuation_record, dict):
+            raise PickupError("invalid v1.6 scoring continuation")
+        method_pins, host_raw = v16_adoption.scoring_continuation(job_dir, state, package, continuation_record)
+        runner_pins = gate_record["source_pins"]["trusted_runner"]["files"]
+        metadata_pin = runner_pins["MEASUREMENT-META.json"]
+        runtime_pin = runner_pins["RUNTIME.json"]
+    metadata_path = job_dir / "trusted-runner/MEASUREMENT-META.json"
+    metadata = load_json_file(metadata_path, 100_000, expected_sha256=metadata_pin)
+    runtimes = load_json_file(job_dir / "trusted-runner/RUNTIME.json", 100_000, expected_sha256=runtime_pin)
+    if set(metadata) != set(ordered):
+        raise PickupError("reviewed measurement metadata does not match ordered benchmarks")
     paths = v16_adoption.raw_paths(package[0]) if package else {name: f"results/raw/{name}.jsonl" for name in ordered}
     raw_files = {name: within(job_dir, paths[name]) for name in ordered}
     raw_hashes = {name: sha256_file(path) for name, path in raw_files.items()}
-    inputs = {"raw_hashes": raw_hashes, "metadata_sha256": sha256_file(job_dir / "trusted-runner/MEASUREMENT-META.json"),
+    inputs = {"raw_hashes": raw_hashes, "metadata_sha256": metadata_pin or sha256_file(metadata_path),
               "official_methods": method_pins, "review_sha256": gate_record["review_sha256"]}
     if package:
         inputs.update(generation=package[0]["generation"], raw_paths=paths)
-    state = load_state(rid)
+    if continuation_record is not None:
+        binding = continuation_record["binding"]
+        if raw_hashes != {"jevbench": binding["raw_sha256"]}:
+            raise PickupError("v1.6 scoring continuation raw copy differs from the accepted receipt")
+        inputs["scoring_binding_sha256"] = v16_adoption.binding_sha256(binding)
     records = state.get("v16_host_measurements", {}).get(package[0]["generation"], {}) if package else state.get("host_measurement", {})
     for name, digest in raw_hashes.items():
         if records.get(name, {}).get("raw_sha256") != digest:
@@ -3580,6 +3604,8 @@ def score_measurement(rid: str, job_dir: Path) -> dict[str, Any]:
     prior = state.get("official_measurement")
     if isinstance(prior, dict) and prior.get("inputs") == inputs:
         return prior
+    if "v16_scoring_continuation" in state:
+        raise PickupError("stored v1.6 continuation score has stale inputs")
     aggregates = {}
     for name in ordered:
         meta = metadata[name]
@@ -3588,9 +3614,11 @@ def score_measurement(rid: str, job_dir: Path) -> dict[str, Any]:
             raise PickupError("reviewed measurement metadata schema is invalid")
         try:
             measurement_dispatch.validate_api_meta(name, meta, runtimes[name])
-            if package:
+            if continuation_record is not None:
+                output = v16_adoption.score_continuation(continuation_record, method_pins, host_raw, meta)
+            elif package:
                 if not v16_adoption.baseline_complete(package):
-                    raise measurement_dispatch.OperationalHold("v16_completed_cohort_baseline_required")
+                    raise measurement_dispatch.OperationalHold(V16_BASELINE_HOLD)
                 _, host_raw = v16_adoption.adopt_raw(job_dir, package)
                 output = v16_adoption.v16_profiles.score(job_dir, host_raw)
             else:
@@ -3614,16 +3642,78 @@ def score_measurement(rid: str, job_dir: Path) -> dict[str, Any]:
         aggregates[name] = output
     record = {"request_id": rid, "inputs": inputs, "aggregates": aggregates,
               "scores": {name: output["score"] for name, output in aggregates.items()}, "verdict": "PASS"}
-    if package:
+
+    if continuation is None:
+        write_score_measurement(job_dir, state, record)
+    return record
+
+
+def write_score_measurement(job_dir: Path, state: dict[str, Any], record: dict[str, Any]) -> None:
+    generation = record["inputs"].get("generation")
+    if generation:
         prior_record = state.get("official_measurement")
         if prior_record and prior_record != record:
             state.setdefault("official_measurement_history", []).append(prior_record)
-        state.setdefault("v16_official_measurements", {})[package[0]["generation"]] = record
+        state.setdefault("v16_official_measurements", {})[generation] = record
     state["official_measurement"] = record
-    save_state(state)
     # This is aggregate-only and mounted read-only in the next evaluator phase.
     atomic_write(job_dir / "results/OFFICIAL-SCORES.json", json.dumps(record, indent=2) + "\n")
-    return record
+    save_state(state)
+
+
+def v16_scoring_subject(rid: str, manifest: Path):
+    """Verify that the order and original host measurement qualify for continuation."""
+    import v16_adoption
+    row = load_row(rid)
+    if not row or row.get("stripe_mode") != "live" or row.get("synthetic_test") is not False \
+            or row.get("benchmarks") != ["jevbench"] or row.get("result_delivered_at") \
+            or row.get("refund_id") or row.get("refund_decision") or not gate(rid)[0]:
+        raise PickupError("order is ineligible for v1.6 scoring continuation")
+    job = job_directory(rid, JOB_ROOT)
+    state = load_state(rid)
+    reason = (state.get("operational_hold") or {}).get("reason")
+    expected_hold = V16_SCORED_HOLD if "v16_scoring_continuation" in state else V16_BASELINE_HOLD
+    if reason != expected_hold or row.get("evaluation_status") not in ("pending", "failed"):
+        raise PickupError("order is not waiting at the v1.6 scoring step")
+    validate_review_gate(job)
+    package = v16_adoption.selected(job, state)
+    if package is None:
+        raise PickupError("v1.6 scoring continuation requires the original host admission")
+    binding, _, _ = v16_adoption.scoring_binding(job, state, package, manifest)
+    return job, state, package, binding
+
+
+def continue_v16_scoring(rid: str, manifest: Path, review: Path) -> dict[str, Any]:
+    """Score only, then commit against freshly read order state under the cycle lock."""
+    import v16_adoption
+    rid = request_id(rid)
+    job, _, _, binding = v16_scoring_subject(rid, manifest)
+    continuation = {"binding": binding,
+                    "independent_review": v16_adoption.scoring_reference(job, review)}
+    # The two isolated scorer passes run outside the minute pickup's lock.
+    score = score_measurement(rid, job, continuation=continuation)
+    with cycle_lock(blocking=True):
+        job, state, package, current = v16_scoring_subject(rid, manifest)
+        if current != binding:
+            raise PickupError("v1.6 scoring subject changed before commit")
+        scored, _ = v16_adoption.scoring_continuation(job, state, package, continuation)
+        inputs = score["inputs"]
+        if inputs["official_methods"] != scored or inputs["scoring_binding_sha256"] != v16_adoption.binding_sha256(binding) \
+                or sha256_file(within(job, inputs["raw_paths"]["jevbench"])) != binding["raw_sha256"]:
+            raise PickupError("v1.6 scoring inputs changed before commit")
+        prior = state.get("v16_scoring_continuation")
+        generation = binding["generation"]
+        existing_score = state.get("v16_official_measurements", {}).get(generation)
+        if prior is not None or existing_score is not None:
+            if prior != continuation or existing_score != score or state.get("official_measurement") != score \
+                    or load_json_file(job / "results/OFFICIAL-SCORES.json", 2_000_000) != score:
+                raise PickupError("v1.6 generation already has a different scoring record")
+            return binding
+        state["v16_scoring_continuation"] = continuation
+        state["operational_hold"] = {"reason": V16_SCORED_HOLD, "transient": False,
+                                     "retries": hold_retries(state, V16_SCORED_HOLD), "at": iso(utcnow())}
+        write_score_measurement(job, state, score)
+    return binding
 
 
 def bind_raw_receipts(cited: dict[str, str], raw_hashes: dict[str, str], raw_paths: dict[str, str] | None = None) -> dict[str, str]:
@@ -3729,10 +3819,22 @@ def verify_result(row: dict[str, Any], job_dir: Path, state: dict[str, Any], eff
         raw_hashes = official_inputs.get("raw_hashes") if isinstance(official_inputs, dict) else None
         import v16_adoption
         package = v16_adoption.selected(job_dir, state)
+        method_pins = package[2] if package else None
+        binding_sha = None
+        continuation = state.get("v16_scoring_continuation")
+        if "v16_scoring_continuation" in state:
+            if not package or not isinstance(continuation, dict):
+                raise PickupError("invalid v1.6 scoring continuation")
+            method_pins, _ = v16_adoption.scoring_continuation(job_dir, state, package, continuation)
+            binding = continuation["binding"]
+            binding_sha = v16_adoption.binding_sha256(binding)
+            if raw_hashes != {"jevbench": binding["raw_sha256"]}:
+                raise PickupError("v1.6 continuation recomputation has a different raw receipt")
         if package and (not isinstance(official_inputs, dict)
                         or official_inputs.get("generation") != package[0]["generation"]
                         or official_inputs.get("raw_paths") != v16_adoption.raw_paths(package[0])
-                        or official_inputs.get("official_methods") != package[2]
+                        or official_inputs.get("official_methods") != method_pins
+                        or official_inputs.get("scoring_binding_sha256") != binding_sha
                         or official_inputs.get("review_sha256") != review_gate["review_sha256"]):
             raise PickupError("v16 independent recomputation has stale generation pins")
         if not isinstance(raw_hashes, dict) or not raw_hashes:
@@ -6654,11 +6756,15 @@ def evaluate_v16_generation(rid: str, job_dir: Path) -> int:
     try:
         validate_review_gate(job_dir)
         state = load_state(rid)
+        if "v16_scoring_continuation" in state:
+            return 0  # The host scoring-only command already finalized this generation.
         package = v16_adoption.selected(job_dir, state)
         admission = package[0]
         generation = admission["generation"]
         receipt_dir = STATE_ROOT / "measurements" / rid / generation / "jevbench"
         if not (receipt_dir / "receipt.json").exists():
+            if generation in state.get("v16_host_measurements", {}):
+                raise PickupError("recorded v1.6 generation is missing its original receipt")
             if state.get('scoped_native_topup') is not None:
                 raise PickupError('owned scoped topup requires exact continuation')
             # Same live paid/hold/deadline CAS as legacy, immediately before
@@ -6680,11 +6786,11 @@ def evaluate_v16_generation(rid: str, job_dir: Path) -> int:
         state.setdefault("v16_host_measurements", {}).setdefault(generation, {})["jevbench"] = receipt
         save_state(state)
         if not v16_adoption.baseline_complete(package):
-            raise measurement_dispatch.OperationalHold("v16_completed_cohort_baseline_required")
+            raise measurement_dispatch.OperationalHold(V16_BASELINE_HOLD)
         score_measurement(rid, job_dir)
         # The legacy renderer cannot publish this cohort. The next pickup cycle
         # hands off measured delivery while Release handles the v1.6 public row.
-        raise measurement_dispatch.OperationalHold("v16_cohort_public_release_required")
+        raise measurement_dispatch.OperationalHold(V16_SCORED_HOLD)
     except (ValueError, OSError, KeyError, PickupError) as exc:
         state = load_state(rid)
         set_operational_hold(state, "v16_admission_or_generation_reconciliation_required", transient=False)
@@ -8155,6 +8261,12 @@ def main(argv: list[str] | None = None) -> int:
     delivery_parser.add_argument("--subject", required=True)
     delivery_parser.add_argument("--artifact-sha256", required=True)
     delivery_parser.add_argument("--sent-at", required=True)
+    for name in ("v16-scoring-binding", "continue-v16-scoring"):
+        scoring_parser = sub.add_parser(name)
+        scoring_parser.add_argument("request_id")
+        scoring_parser.add_argument("--manifest", type=Path, required=True)
+        if name == "continue-v16-scoring":
+            scoring_parser.add_argument("--review", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "cycle":
@@ -8194,6 +8306,17 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "record-delivery":
             print(record_delivery(args.request_id, args.subject, args.artifact_sha256, args.sent_at))
+            return 0
+        if args.command == "v16-scoring-binding":
+            import v16_adoption
+            _, _, _, binding = v16_scoring_subject(request_id(args.request_id), args.manifest)
+            print(json.dumps({"binding": binding, "binding_sha256": v16_adoption.binding_sha256(binding)}, sort_keys=True))
+            return 0
+        if args.command == "continue-v16-scoring":
+            import v16_adoption
+            binding = continue_v16_scoring(args.request_id, args.manifest, args.review)
+            print(json.dumps({"generation": binding["generation"], "binding_sha256": v16_adoption.binding_sha256(binding),
+                              "verdict": "PASS"}, sort_keys=True))
             return 0
         if args.command == "status":
             rid = request_id(args.request_id)

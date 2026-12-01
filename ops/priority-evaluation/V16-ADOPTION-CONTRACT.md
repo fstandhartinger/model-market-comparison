@@ -28,13 +28,26 @@ preserved in `official_measurement_history`.
 
 A measurement-only null baseline stops at
 `v16_completed_cohort_baseline_required`, before scoring, customer agent execution
-or evaluation-attempt increments. Root must derive G_med from the complete
-preregistered cohort and accept the completed cohort/common-cost/scorer package
-with a fresh independent source gate while preserving actual measurement pins.
-The handler then uses the official v1.6 offline scorer and normal host aggregate
-record shape. `trusted_recompute` and `verify_result` bind the generation raw path
-and reject stale generation/method/source-review pins. Old `official_measurement`
-and `release/RESULT.json` never skip the new generation handler.
+or evaluation-attempt increments. Release derives G_med from the complete
+preregistered cohort and provides the completed scoring manifest and common-cost
+basis. The host operator runs
+`jevbench-autopickup v16-scoring-binding <order> --manifest <absolute-host-path>`
+to obtain the exact review subject. The independent Claude reviewer checks that
+subject and records schema version 1, verdict `ACCEPTED`, reviewer engine
+`claude`, and the reported `binding_sha256` in a host-side JSON receipt
+(`schema_version`, `verdict`, `reviewer_engine`, `binding_sha256`).
+
+The host operator runs
+`jevbench-autopickup continue-v16-scoring <order> --manifest <absolute-host-path> --review <absolute-host-path>`
+with those exact files outside the customer request directory. The command
+scores only the already measured generation. It keeps the original admission,
+source gate, freeze, ID map, gold and host receipt bound to their original bytes.
+The scorer runs outside the pickup cycle lock. The short commit under the lock
+verifies the binding and order state again, saves the score, and makes the
+existing delivery owner handoff eligible. Retain the immutable manifest and
+independent receipt for `trusted_recompute` and `verify_result`. Those routes verify
+the binding and original raw digest. A repeated command with the same committed
+binding and score is idempotent.
 
 ## Publication remains a separate reviewed change
 
