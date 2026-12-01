@@ -271,7 +271,7 @@ def continuation(a,rid,scope=gate.SCOPE):
   v.v16_profiles.measure(job,scoped_topup=scope if scope!=gate.SCOPE else True)
   # This authentic completed receipt is the ONLY path into existing host adoption.
   if not (gate.STATE/'measurements'/rid/gate.GENERATION/'jevbench/receipt.json').is_file():raise ValueError('completed native receipt absent')
-  result=a.evaluate_v16_generation(rid,job)
+  result=a.evaluate_v16_generation(rid,job,a.load_row(rid))
   with a.cycle_lock(blocking=True):
    state=a.load_state(rid)
    # The canonical handler deliberately retains an explicit cohort/publication

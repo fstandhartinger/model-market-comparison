@@ -151,7 +151,7 @@ def continuation(a,plan_path,authority_path,peer_path):
   import v16_adoption
   v16_adoption.v16_profiles.measure(JOB)
   # Receipt now exists; unchanged host handler performs idempotent adoption/score.
-  return a.evaluate_v16_generation(ORDER,JOB)
+  return a.evaluate_v16_generation(ORDER,JOB,a.load_row(ORDER))
  except Exception:
   if owned:
    with a.cycle_lock(blocking=True):fail(a,'decisor_preprovider_reconciliation_failed')

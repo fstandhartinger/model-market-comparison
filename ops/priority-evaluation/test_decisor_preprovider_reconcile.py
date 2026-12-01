@@ -63,7 +63,7 @@ class ContinuationFlow(unittest.TestCase):
    measure=Mock();v16=SimpleNamespace(v16_profiles=SimpleNamespace(measure=measure))
    with patch.object(r,'NEW',new),patch.object(r,'DROPIN',drop),patch.object(r,'authority',return_value={}),patch.object(r,'preprovider'),patch.object(r,'sysrun',return_value=str(r.os.getpid())),patch.dict(sys.modules,{'decisor_late_completion':late,'v16_adoption':v16}):
     self.assertEqual(r.continuation(a,planpath,auth,peer),0)
-    measure.assert_called_once_with(r.JOB);a.evaluate_v16_generation.assert_called_once_with(r.ORDER,r.JOB)
+    measure.assert_called_once_with(r.JOB);a.evaluate_v16_generation.assert_called_once_with(r.ORDER,r.JOB,{'evaluation_status':'starting'})
     self.assertEqual(late.LateCompletion.call_args.args[-1],('starting','pending'))
     self.assertEqual(r.read(new/'ENTRY-CLAIM.json'),claim);self.assertTrue(r.read(new/'EXIT.json')['entry_consumed'])
     with self.assertRaises(FileExistsError):r.continuation(a,planpath,auth,peer)

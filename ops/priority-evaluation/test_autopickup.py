@@ -5464,7 +5464,7 @@ class AutoAdmitHookSchedulerTests(DatabaseTestCase):
             self.addCleanup(patcher.stop)
         self.v16_generation = []
         patcher = mock.patch.object(ap, "evaluate_v16_generation",
-                                    side_effect=lambda rid, job: self.v16_generation.append(rid) or 0)
+                                    side_effect=lambda rid, job, row: self.v16_generation.append(rid) or 0)
         patcher.start()
         self.addCleanup(patcher.stop)
 
