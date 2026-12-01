@@ -114,7 +114,7 @@ class ScoringContinuationTests(unittest.TestCase):
         shutil.copyfile(raw, self.raw)
         self.raw_digest = pin(self.raw)["sha256"]
         self.receipt = write(host / "receipt.json", {"rows": 1500, "pins": measured, "raw_sha256": self.raw_digest})
-        pickup.evaluate_v16_generation(RID, self.job)
+        pickup.evaluate_v16_generation(RID, self.job, {})
         pickup.update_row.reset_mock()
         self.initial_state = pickup.load_state(RID)
         self.review = root / "scoring-review.json"
@@ -192,6 +192,20 @@ class ScoringContinuationTests(unittest.TestCase):
         write(self.manifest, final)
         with self.assertRaisesRegex(ValueError, "changed original gold, membership or scorer"):
             pickup.continue_v16_scoring(RID, self.manifest, self.review)
+        self.assertEqual(pickup.load_state(RID), self.initial_state)
+
+    def test_paid_offer_cannot_replace_the_admitted_scoring_manifest(self):
+        admitted = self.initial_state["source_review_gate"]["source_pins"]["official_methods"]
+        self.assertNotEqual(self.binding["scoring_manifest"]["sha256"],
+                            admitted["manifest_sha256"])
+        self.row["ranked_checkout_offer"] = {"id": "a" * 64}
+        with patch.object(adoption.official_scoring, "run") as score:
+            with self.assertRaisesRegex(pickup.PickupError, "requires the bound"):
+                pickup.continue_v16_scoring(RID, self.manifest, self.review)
+            continuation = {"binding": self.binding, "independent_review": pin(self.review)}
+            with self.assertRaisesRegex(pickup.PickupError, "requires the bound"):
+                pickup.score_measurement(RID, self.job, continuation=continuation)
+            score.assert_not_called()
         self.assertEqual(pickup.load_state(RID), self.initial_state)
 
     def test_mutated_raw_and_rewritten_receipt_are_refused(self):

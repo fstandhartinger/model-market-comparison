@@ -33,6 +33,7 @@ import host_evidence
 import public_artifacts
 import measurement_dispatch
 import native_owner
+import ranked_release_plan
 import supplement_admission
 import catalogue_overlay_lock
 import static_agent
@@ -1453,6 +1454,45 @@ def request_data_json(row: dict[str, Any]) -> str:
     return text.replace("`", "\\u0060").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
+TEXT_CHECKOUT_BINDING_HOLD = "text_checkout_offer_requires_verified_release_binding"
+
+
+def require_legacy_continuation(row: dict[str, Any] | None) -> None:
+    if row is None:
+        raise PickupError("continuation requires the current paid order")
+    if row.get("ranked_checkout_offer") is not None:
+        raise PickupError("paid text checkout offer requires the bound measurement and scoring path")
+
+
+def text_checkout_plan(row: dict[str, Any]) -> dict[str, Any] | None:
+    """Resolve the paid Accounts commitment against Release's host-side registry."""
+    if row.get("ranked_checkout_offer") is None:
+        return None
+    try:
+        request = json.loads(request_data_json(row))
+        registry = STATE_ROOT / "config/text-offer-bindings.json"
+        if not registry.exists():
+            registry = Path(__file__).with_name("text-offer-bindings-empty.json")
+        bindings = load_json_file(registry, 250_000)
+        plan = ranked_release_plan.text_release_plan(request, bindings, deadline_for(row).isoformat())
+        if plan is not None and plan["synthetic"] is False:
+            binding = bindings[plan["offerId"]]
+            freeze = binding["drawFreezeSha256"]
+            eligibility = binding["scoringEligibilityReceiptSha256"]
+            if ranked_release_plan.SHA256.fullmatch(freeze) and ranked_release_plan.SHA256.fullmatch(eligibility):
+                return {**plan, "drawFreezeSha256": freeze, "scoringEligibilityReceiptSha256": eligibility}
+    except (PickupError, OSError, ValueError, TypeError, KeyError, AttributeError):
+        pass
+    # A non-null but malformed Accounts commitment must not degrade to a legacy order.
+    raise measurement_dispatch.OperationalHold(TEXT_CHECKOUT_BINDING_HOLD)
+
+
+def verify_text_checkout_draw(plan: dict[str, Any], release: str, scoring_sha: str, freeze_sha: str) -> None:
+    if (release != plan["drawRelease"] or scoring_sha != plan["scoringProfileSha256"]
+            or freeze_sha != plan["drawFreezeSha256"]):
+        raise measurement_dispatch.OperationalHold(TEXT_CHECKOUT_BINDING_HOLD)
+
+
 def write_job_files(row: dict[str, Any], job_dir: Path) -> None:
     rid = request_id(row.get("id"))
     job_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -2186,6 +2226,9 @@ def set_operational_hold(state: dict[str, Any], reason: str, *, transient: bool,
 
 # Presentation only: reason keys remain unchanged in state, retries and board handoffs.
 HOLD_REASON_LABELS = {
+    TEXT_CHECKOUT_BINDING_HOLD: (
+        "the test draw and scoring profile need to match the paid checkout offer",
+        "die Testauswahl und das Bewertungsprofil müssen zum bezahlten Angebot passen"),
     "unsupported_measurement_backend": (
         "no ready-made runtime exists for this model and it needs a custom one",
         "für dieses Modell gibt es keine fertige Laufzeitumgebung, sie muss eigens gebaut werden"),
@@ -3215,7 +3258,8 @@ def _select_v16_gate_draw(order: dict[str, Any], state: dict[str, Any], *,
                 and freeze["file_sha256"]["frozen/gold.jsonl"] == scored["profiles"]["jevbench"]["files"]["gold.jsonl"]["sha256"]
                 and freeze["file_sha256"]["frozen/id-map.json"] == pins["id_map"]["sha256"]):
             return None
-        return {"release": release, "measurement": pins["measurement"], "scoring": pins["scoring"]}, scored, measured
+        return {"release": release, "measurement": pins["measurement"], "scoring": pins["scoring"],
+                "freeze": pins["freeze"]}, scored, measured
     except Exception:  # noqa: BLE001 - any doubt keeps today's pins
         return None
 
@@ -3379,7 +3423,7 @@ def _kill_group_and_reap(proc: Any) -> None:
                 pipe.close()
 
 
-def _run_v16_admit(rid: str, basis: str) -> tuple[str, str, str]:
+def _run_v16_admit(rid: str, basis: str, draw: dict[str, Any] | None = None) -> tuple[str, str, str]:
     """Run custody's pinned command once. (kind, outcome, code) per the exit-code contract above the constants: kind 'admitted'
     (exit 0), 'refused' (exit 1, final for the attempt key) or 'retry' (any other code incl. a negative one, 126/127, a timeout,
     an OSError); `code` is the symbolic token of custody's stdout, taken from its real lines 'v16-admit: refused: <token>' /
@@ -3388,7 +3432,13 @@ def _run_v16_admit(rid: str, basis: str) -> tuple[str, str, str]:
     OSError) and the child is always reaped."""
     try:
         env = {"PATH": f"{HOME}/bin:/usr/local/bin:/usr/bin:/bin", "HOME": str(HOME), "AGENT_BOARD_NAME": AUTO_ADMIT_ACTOR}
-        proc = subprocess.Popen([V16_ADMIT_PATH, rid, "--basis", basis], env=env,
+        command = [V16_ADMIT_PATH, rid, "--basis", basis]
+        if draw is not None:
+            # Custody must enforce these pins in its own reservation transaction.
+            command.extend(["--expected-draw", draw["release"],
+                            "--expected-scoring-sha256", draw["scoring"]["sha256"],
+                            "--expected-freeze-sha256", draw["freeze"]["sha256"]])
+        proc = subprocess.Popen(command, env=env,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                 errors="replace", start_new_session=True)
     except OSError as exc:
@@ -3412,7 +3462,8 @@ def _run_v16_admit(rid: str, basis: str) -> tuple[str, str, str]:
     return ("refused" if code == 1 else "retry"), f"exit {code}" + (f": {tail}" if tail else ""), token
 
 
-def _auto_v16_admit(job_dir: Path, row: dict[str, Any], review: dict[str, Any], cli: Any) -> str | None:
+def _auto_v16_admit(job_dir: Path, row: dict[str, Any], review: dict[str, Any], cli: Any,
+                    plan: dict[str, Any] | None = None) -> str | None:
     """Ask custody's pinned v16-admit (counted attempts per (review sha, pin sha, reservations sha), see the exit-code contract
     above the constants). Returns a transient hold reason when the command asked for a retry (exit code other than 0/1,
     timeout, OSError) and the attempt budget allows another pass, else None (the caller continues with today's behaviour)."""
@@ -3420,10 +3471,17 @@ def _auto_v16_admit(job_dir: Path, row: dict[str, Any], review: dict[str, Any], 
     if "jevbench" not in (row.get("benchmarks") or []) or "v16_profile_admission" in load_state(rid):
         return None
     if not V16_ADMIT_PATH or not V16_ADMIT_SHA256:
-        return None
+        return TEXT_CHECKOUT_BINDING_HOLD if plan is not None else None
     if cli.order_problems(cli.normalize_row(row)):
         return None  # paid-live-unrefunded-undelivered gate shared with fastlane-admit; no custody call for anything else
     state = load_state(rid)
+    draw = None
+    if plan is not None:
+        selected = _select_v16_gate_draw(row, state, budget=False)
+        if selected is None:
+            return TEXT_CHECKOUT_BINDING_HOLD
+        draw = selected[0]
+        verify_text_checkout_draw(plan, draw["release"], draw["scoring"]["sha256"], draw["freeze"]["sha256"])
     _reservations, reservations_key, reservations_problem = _v16_reservations()
     if reservations_problem:
         _hook_note(job_dir, f"v16-admit reservations {reservations_problem}; hold unchanged")  # nothing ran: not an attempt
@@ -3439,7 +3497,8 @@ def _auto_v16_admit(job_dir: Path, row: dict[str, Any], review: dict[str, Any], 
     if problem:
         _hook_note(job_dir, f"v16-admit {problem}; hold unchanged")  # nothing ran: not an attempt
         return None
-    kind, outcome, code = _run_v16_admit(rid, f"autopickup review-sha256 {review['review_sha256']}")
+    basis = f"autopickup review-sha256 {review['review_sha256']}"
+    kind, outcome, code = _run_v16_admit(rid, basis) if draw is None else _run_v16_admit(rid, basis, draw)
     attempts += 1
     state = load_state(rid)  # custody's command may have written the state file
     if kind == "admitted" and "v16_profile_admission" not in state:
@@ -3459,25 +3518,29 @@ def _auto_v16_admit(job_dir: Path, row: dict[str, Any], review: dict[str, Any], 
 
 
 def auto_admit_hook(rid: str, job_dir: Path, row: dict[str, Any] | None, review: dict[str, Any]) -> str | None:
-    """Never raises: any failure is one STATE.md line and today's behaviour. Returns a transient hold reason only when a
-    timed-out v16-admit may be retried on a later pass."""
+    """Keep admission failures scoped to this order and honor paid checkout bindings."""
     hold = None
     try:
         if not isinstance(row, dict) or row.get("id") != rid or not review.get("review_sha256"):
             return None
+        plan = text_checkout_plan(row)
         cli, problem = _load_fastlane_admit()
         if cli is None:
             if problem:
                 _hook_note(job_dir, f"step skipped: {problem}")
-            return None
+            return TEXT_CHECKOUT_BINDING_HOLD if plan is not None else None
         try:
             _auto_admit_family(job_dir, row, review, cli)
         except (Exception, SystemExit) as exc:  # noqa: BLE001
             _hook_note(job_dir, f"family admission step failed: {type(exc).__name__}")
         try:
-            hold = _auto_v16_admit(job_dir, row, review, cli)
+            hold = _auto_v16_admit(job_dir, row, review, cli, plan)
+        except measurement_dispatch.OperationalHold as exc:
+            return str(exc)
         except (Exception, SystemExit) as exc:  # noqa: BLE001
             _hook_note(job_dir, f"v16 admission step failed: {type(exc).__name__}")
+    except measurement_dispatch.OperationalHold as exc:
+        return str(exc)
     except (Exception, SystemExit) as exc:  # noqa: BLE001 - e.g. fastlane-admit not loadable
         _hook_note(job_dir, f"hook failed: {type(exc).__name__}")
     return hold
@@ -3610,6 +3673,7 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
     metadata_pin = None
     runtime_pin = None
     if continuation_record is not None or "v16_scoring_continuation" in state:
+        require_legacy_continuation(order)
         if not package or not isinstance(continuation_record, dict):
             raise PickupError("invalid v1.6 scoring continuation")
         method_pins, host_raw = v16_adoption.scoring_continuation(job_dir, state, package, continuation_record)
@@ -3705,6 +3769,7 @@ def v16_scoring_subject(rid: str):
             or row.get("benchmarks") != ["jevbench"] or row.get("result_delivered_at") \
             or row.get("refund_id") or row.get("refund_decision") or not gate(rid)[0]:
         raise PickupError("order is ineligible for v1.6 scoring continuation")
+    require_legacy_continuation(row)
     job = job_directory(rid, JOB_ROOT)
     state = load_state(rid)
     reason = (state.get("operational_hold") or {}).get("reason")
@@ -6781,7 +6846,7 @@ def run_agent(job_dir: Path, env: dict[str, str], timeout_hint: int, *, read_onl
     return result.returncode
 
 
-def evaluate_v16_generation(rid: str, job_dir: Path) -> int:
+def evaluate_v16_generation(rid: str, job_dir: Path, row: dict[str, Any]) -> int:
     """Same owning unit; reviewed generation, no customer agent or legacy release."""
     if any(native_owner.is_strands_e2b_order(value) for value in (rid, job_dir.name)):
         raise PickupError("separate_native_measurement_wrapper_required")
@@ -6790,9 +6855,14 @@ def evaluate_v16_generation(rid: str, job_dir: Path) -> int:
         validate_review_gate(job_dir)
         state = load_state(rid)
         if "v16_scoring_continuation" in state:
+            require_legacy_continuation(row)
             return 0  # The host scoring-only command already finalized this generation.
         package = v16_adoption.selected(job_dir, state)
         admission = package[0]
+        plan = text_checkout_plan(row)
+        if plan is not None:
+            verify_text_checkout_draw(plan, admission["draw_release"], admission["references"]["scoring"]["sha256"],
+                                      admission["references"]["freeze"]["sha256"])
         generation = admission["generation"]
         receipt_dir = STATE_ROOT / "measurements" / rid / generation / "jevbench"
         if not (receipt_dir / "receipt.json").exists():
@@ -6864,7 +6934,7 @@ def evaluate(rid: str) -> int:
     # Exact operator/peer-installed late Decisor publication recovery only.
     # Ordinary delivered handling and deadline gate remain unchanged.
     if rid == '3687485f-5a51-4964-bd9a-73973f3494d7' and 'decisor_late_public_completion' in state:
-        return evaluate_v16_generation(rid, job_dir)
+        return evaluate_v16_generation(rid, job_dir, row)
     allowed, _reason = gate(rid)
     if not allowed:
         update_row(rid, "evaluation_status='pending'", "evaluation_status IN ('starting','running')")
@@ -6877,7 +6947,7 @@ def evaluate(rid: str) -> int:
     except PickupError:
         review_stage = True
     if "v16_profile_admission" in state:
-        return evaluate_v16_generation(rid, job_dir)
+        return evaluate_v16_generation(rid, job_dir, row)
     if not review_stage and (job_dir / "release" / "RESULT.json").is_file():
         try:
             existing_result = load_result(job_dir)

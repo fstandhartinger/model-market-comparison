@@ -55,7 +55,7 @@ class AdoptionTests(unittest.TestCase):
                  patch.object(adoption, 'adopt_raw', return_value=({'raw_sha256':'fresh'}, None)), \
                  patch.object(adoption, 'baseline_complete', return_value=False), \
                  patch.object(adoption.v16_profiles, 'measure') as measure:
-                self.assertEqual(ap.evaluate_v16_generation('order', job), 0)
+                self.assertEqual(ap.evaluate_v16_generation('order', job, {}), 0)
                 measure.assert_not_called(); score.assert_not_called()
                 self.assertFalse(any("evaluation_status='running'" == call.args[1] for call in update.call_args_list))
                 self.assertEqual(state['v16_host_measurements']['fresh']['jevbench']['raw_sha256'], 'fresh')
@@ -75,7 +75,7 @@ class AdoptionTests(unittest.TestCase):
                  patch.object(adoption,'adopt_raw',return_value=({}, None)), \
                  patch.object(adoption,'baseline_complete',return_value=True), \
                  patch.object(adoption.v16_profiles,'measure') as measure:
-                ap.evaluate_v16_generation('order',job)
+                ap.evaluate_v16_generation('order',job,{})
                 measure.assert_called_once_with(job); score.assert_called_once_with('order',job)
                 hold.assert_called_once_with(state,'v16_cohort_public_release_required',transient=False)
 
@@ -91,7 +91,7 @@ class AdoptionTests(unittest.TestCase):
                  patch.object(adoption,'selected',return_value=package), \
                  patch.object(adoption,'adopt_raw') as adopt, \
                  patch.object(adoption.v16_profiles,'measure') as measure:
-                with self.assertRaises(ap.PickupError): ap.evaluate_v16_generation('order',job)
+                with self.assertRaises(ap.PickupError): ap.evaluate_v16_generation('order',job,{})
                 measure.assert_not_called(); adopt.assert_not_called()
                 cas=update.call_args_list[0]
                 self.assertEqual(cas.args[1],"evaluation_status='running'")
