@@ -65,7 +65,13 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
   }, [notice]);
 
   function toggleBenchmark(name: FollowupBenchmark) {
-    if (name === 'jevbench') setFastLane(false);
+    if (name === 'jevbench' && fastLane) {
+      setFastLane(false);
+      setDuplicate(null);
+      setAdvice(null);
+      setRetryable(false);
+      idRef.current = null;
+    }
     setBenchmarks((c) => c.includes(name) ? c.filter((x) => x !== name) : [...c, name]);
   }
 

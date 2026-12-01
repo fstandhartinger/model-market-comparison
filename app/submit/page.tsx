@@ -8,7 +8,7 @@ import { PageJsonLd } from '../../components/PageJsonLd';
 
 export const metadata: Metadata = {
   title: 'Submit a model',
-  description: 'Submit your model for evaluation on JevBench, ImageJevBench or AudioJevBench. The regular queue is free; the fast lane delivers results within 48 hours.',
+  description: 'Submit your model for free on JevBench, ImageJevBench or AudioJevBench. Paid fast-lane evaluation is available for ImageJevBench.',
   alternates: { canonical: '/submit' },
 };
 

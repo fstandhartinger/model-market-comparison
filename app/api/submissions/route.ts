@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   const v = validated.value;
   const ref = submissionReference(v.submissionId);
   if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks)) {
-    return json({ checkoutPaused: true, error: TEXT_CHECKOUT_PAUSED_MESSAGE }, 503);
+    return json({ checkoutPaused: true, error: TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
   }
 
   // Everything that can fail cheaply is checked before anything is stored.
