@@ -9,7 +9,7 @@ import { getHeapStatistics } from 'node:v8';
 import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
 import { AA_INDEX_PINNED_MAJOR, AA_INDEX_VERSION_CHANGED } from '../../lib/aa-index-version.mjs';
-import { aaLegacyApiRetiredMessage, aaRetirementRetentionAllowed, isAaRetainedSnapshot } from '../../lib/aa-legacy-api.mjs';
+import { AA_RETENTION_LAST_DAY, aaLegacyApiRetiredMessage, aaRetirementRetentionAllowed, isAaRetainedSnapshot } from '../../lib/aa-legacy-api.mjs';
 import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_SOURCE_KEY, CODING_AGENT_VERSION, CODING_AGENT_VERSION_CHANGED, FROZEN_CODING_AGENT_FILES, codingAgentShrinkRetentionAllowed } from '../../lib/aa-coding-agents.mjs';
 import { COMMIT_TRAILER, assessCommitScope, npmTestRecord, parseScope, parseStatusPorcelain, pricesScopeViolations, selectProducerCritic, sourceFreshnessErrors, staleCollectorDigestLines } from './policy.mjs';
 import { executeNotifications } from './notify.mjs';
@@ -41,6 +41,16 @@ export function matchesPublishedSnapshot(published, expected) {
   if (!published || typeof published !== 'object' || Array.isArray(published)) return false;
   const { _source, ...snapshot } = published;
   return ['bundled', 'postgres'].includes(_source) && isDeepStrictEqual(snapshot, expected);
+}
+
+// Price refreshes skip fetch-aa but still publish a rebuilt dataset with the
+// legacy source snapshots. Apply the same approval window at publication time.
+export function assertDailyAaPublicationAllowed(dataset, at = new Date()) {
+  const legacySources = ['artificialanalysis', 'artificialanalysis_v4', 'aa_efficiency', 'aa_efficiency_v4'];
+  if (at.toISOString().slice(0, 10) > AA_RETENTION_LAST_DAY
+      && legacySources.some((key) => dataset.sources?.[key] != null)) {
+    throw new Error(`Daily publication still contains retired AA fields. The retention approval ended after ${AA_RETENTION_LAST_DAY} UTC.`);
+  }
 }
 
 // D255: recognise the single DesignArena determination the daily may withhold instead of failing the
@@ -569,6 +579,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     if (outsidePrices.length) throw new Error(`Prices-only run changed benchmark or efficiency sources: ${outsidePrices.slice(0, 10).join(', ')}`);
     report.changed_paths = scope.allowed;
     if (!dryRun && scope.allowed.length) {
+      assertDailyAaPublicationAllowed(after);
       await git('stage-data', ['add', '--', ...scope.allowed], work);
       const userName = await git('git-name', ['config', 'user.name']);
       const userEmail = await git('git-email', ['config', 'user.email']);
@@ -585,7 +596,8 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
           // The staging commit descends from the fetched origin/main base. If a concurrent writer
           // (e.g. the UX workstream) pushed to origin/main first, withPushRetry reconciles it —
           // but only ever pushes the exact bytes the gate already verified (datasetSha256 below).
-          return withPushRetry({ git, remoteUrl, work, verifyDatasetSha256: datasetSha256 });
+          return withPushRetry({ git, remoteUrl, work, verifyDatasetSha256: datasetSha256,
+            beforePush: () => assertDailyAaPublicationAllowed(after) });
         },
       });
       report.gate = { ...gated.gate, verdict: gated.gate.verdict ? { verdict: gated.gate.verdict.verdict, dataset_sha256: gated.gate.verdict.dataset_sha256, commit: gated.gate.verdict.commit ?? null, reasons: (gated.gate.verdict.reasons || []).slice(0, 5), decided_at: gated.gate.verdict.decided_at ?? null } : null };
@@ -746,8 +758,9 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
 // a mismatch resets back to the pre-rebase commit and fails loud rather than publish unreviewed
 // content. Skipped when verifyDatasetSha256 is not given (gate not installed/required).
 const NON_FAST_FORWARD_PUSH = /\[rejected\]|non-fast-forward|fetch first/i;
-export async function withPushRetry({ git, remoteUrl, work, attempts = 5, verifyDatasetSha256 = null }) {
+export async function withPushRetry({ git, remoteUrl, work, attempts = 5, verifyDatasetSha256 = null, beforePush }) {
   for (let attempt = 1; attempt <= attempts; attempt++) {
+    beforePush?.();
     try {
       await git('push-data', ['push', remoteUrl, 'HEAD:refs/heads/main'], work);
       return await git('push-data-rev', ['rev-parse', 'HEAD'], work);

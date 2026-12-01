@@ -8,7 +8,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
 import { assessVerdict, gatedPublish, gateRequirement } from '../ops/daily/publish-gate.mjs';
-import { withPushRetry } from '../ops/daily/daily.mjs';
+import { assertDailyAaPublicationAllowed, withPushRetry } from '../ops/daily/daily.mjs';
 
 const execAsync = promisify(execFile);
 // Mirrors daily.mjs's git(name, args, cwd) contract: resolves with stdout, rejects with an Error
@@ -166,6 +166,35 @@ async function raceFixture(seedDataset = '{"v":0}\n') {
   return { dir, remote, work, other };
 }
 const datasetHash = (buf) => createHash('sha256').update(buf).digest('hex');
+
+test('Daily AA retention ends at midnight UTC for each retired source, while independent sources are allowed', () => {
+  const lastApproved = new Date('2026-12-06T23:59:59.999Z');
+  const expired = new Date('2026-12-07T00:00:00Z');
+  for (const key of ['artificialanalysis', 'artificialanalysis_v4', 'aa_efficiency', 'aa_efficiency_v4']) {
+    const dataset = { sources: { [key]: '2026-11-04', openrouter: '2026-12-06' } };
+    assert.doesNotThrow(() => assertDailyAaPublicationAllowed(dataset, lastApproved));
+    assert.throws(() => assertDailyAaPublicationAllowed(dataset, expired), /retention approval ended after 2026-12-06 UTC/);
+  }
+  assert.doesNotThrow(() => assertDailyAaPublicationAllowed({
+    sources: { aa_coding_agents_v2_1: '2026-12-06', openrouter_aa_relay: '2026-09-18', openrouter: '2026-12-07' },
+  }, expired));
+});
+
+test('Daily push retry rechecks AA expiry after a concurrent update crosses midnight UTC', async () => {
+  const steps = [];
+  let at = new Date('2026-12-06T23:59:59.999Z');
+  const dataset = { sources: { artificialanalysis: '2026-11-04' } };
+  await assert.rejects(withPushRetry({
+    git: async (name) => {
+      steps.push(name);
+      if (name === 'push-data') throw new Error('[rejected] non-fast-forward');
+      if (name === 'push-data-rebase') at = new Date('2026-12-07T00:00:00Z');
+    },
+    remoteUrl: 'fixture',
+    beforePush: () => assertDailyAaPublicationAllowed(dataset, at),
+  }), /retention approval ended after 2026-12-06 UTC/);
+  assert.deepEqual(steps, ['push-data', 'push-data-fetch', 'push-data-rebase']);
+});
 
 test('Push retry: a concurrent writer that pushes first is reconciled by fetch + rebase, not a failed run', async () => {
   const { dir, remote, work, other } = await raceFixture();
