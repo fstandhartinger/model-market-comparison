@@ -15,7 +15,7 @@ export default async function BenchmarksPage({ searchParams }: { searchParams: P
   const params = await searchParams;
   const single = typeof params.benchmark === 'string';
   const view = await getBenchmarkView();
-  const first = view.axes.find((a) => a.family === 'aa_intelligence_index') || view.axes[0];
+  const first = view.axes[0];
   const tab = (active: boolean) => `inline-flex h-9 items-center rounded-md px-3 text-sm ${active ? 'bg-accent text-ink' : 'text-gray-300 hover:bg-accent/10'}`;
   const tabs = <nav aria-label="Benchmark views" className="mb-5 inline-flex gap-1 rounded-lg border border-line p-0.5">
     <Link href="/benchmarks" aria-current={single ? undefined : 'page'} className={tab(!single)}>Compare models</Link>

@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { aaEstimateNote, compareByScore, hasScoreEvidence, isThinComposite, thinCompositeNote, type ClientData } from "../lib/client-model";
+import { compareByScore, hasScoreEvidence, isThinComposite, thinCompositeNote, type ClientData } from "../lib/client-model";
 import { SCORE_PICKER_LABELS, SCORE_LABELS, SCORE_SHORT_LABELS, type ScoreKey } from "../lib/types";
 import { scoreLabel, scoreVersion } from "../lib/score-label";
 import { usdPerM, num, orgColor, counted } from "../lib/format";
@@ -17,7 +17,7 @@ import { MenuDetails } from "./Nav";
 import { OptionsInline } from "./GlobalFilters";
 import { CostCapabilityScatter } from "./CostCapabilityScatter";
 import { SubscriptionsPanel } from "./SubscriptionsPanel";
-import { preferredVariantIds, collapsedName, selectableModels, retiredFamilies } from "../lib/variants";
+import { preferredVariantIds, collapsedName, selectableModels } from "../lib/variants";
 import { BENCHMAXX_LEVELS, BENCHMAXX_TAG_RULE_TEXT, BENCHMAXX_UNCERTAIN_MARK, BENCHMAXX_UNCERTAIN_TEXT, benchmaxxingLevelInfo, benchmaxxingThresholdText, type BenchmaxxingLevel } from "../lib/benchmaxxing-levels.mjs";
 import { capShortlist } from "../lib/shortlist.mjs";
 import { SIMPLE_LIMIT, SIMPLE_SCORE_CHOICES, activeCostMeasure, comparableTaskCost, costMeasureChoices, derivedMinScore, topCandidates } from "../lib/value-map.mjs";
@@ -31,9 +31,7 @@ import { priceNotAvailable } from "../lib/offer-channel.mjs";
 type SortKey = "name" | "org" | "score" | "cost" | "providers" | "benchmarks";
 const SCORE_ROWS: { key: keyof ClientData["models"][number]["scores"]; label: string; dp: number }[] = [
   { key: "composite", label: "Composite", dp: 1 },
-  { key: "aa_coding_index", label: "AA Coding", dp: 1 },
   { key: "aa_coding_agent", label: "AA Coding-Agent", dp: 1 },
-  { key: "aa_intelligence_index", label: "AA Intelligence", dp: 1 },
   { key: "aa_agentic_index", label: "AA Agentic", dp: 1 },
   { key: "epoch_eci", label: "Epoch ECI", dp: 1 },
   { key: "epoch_eci_software", label: "Epoch Software ECI", dp: 1 },
@@ -61,7 +59,6 @@ function MagnitudeBar({ frac, tone, thin, children }: { frac: number; tone: "sco
   );
 }
 
-const DEPRECATED_NOTE = "Deprecated model: Artificial Analysis has retired every configuration of this model and it is on no current DesignArena board. “Hide deprecated” (Options → More settings) removes it.";
 
 export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, guided, onRowsChange }: { data: ClientData; limit?: number; defaultSort?: SortKey; defaultAsc?: boolean; simple?: boolean; guided?: boolean; /** CR-7.1: the model ids on screen, in display order. */ onRowsChange?: (ids: string[]) => void }) {
   const s = useSettings();
@@ -77,9 +74,6 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
   // default, sorted by score like everyone else, its cost cell reading "No public API price" — never
   // silently hidden. "Has provider" stays available as an opt-in evidence filter.
   const [hasProviderOnly, setHasProviderOnly] = useState(false);
-  // F-06: measured task tokens are required in Simple (a quoted cost must be measured) but
-  // not in Advanced, which must be able to show every priced model.
-  const [measuredTasksOnly, setMeasuredTasksOnly] = useState(!!simple);
   const [org, setOrg] = useState("");
   // F-40: the floor and the cap are split by mode. Simple's sliders own Simple's pair (86 until
   // changed / no limit); Advanced's toolbar and the Guided wizard own the Advanced pair (no floor
@@ -91,17 +85,14 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
   const minScore = simplePair ? s.minScoreSimple : s.advancedMinScore;
   const setViewMinScore = simplePair ? s.setMinScore : s.setAdvancedMinScore;
   // The wizard's intelligence and coding floors belong to the Advanced side too.
-  const minIntelligence = simplePair ? null : s.minIntelligence;
-  const minCoding = simplePair ? null : s.minCoding;
   // F-16: Featured is mode-scoped too (Simple: featured only; Advanced: full catalog until set).
   // 2026-09-15: Simple itself no longer applies the internal Featured shortlist. Its table and map
-  // take the top SIMPLE_LIMIT families by AA Intelligence Index (then Epoch ECI) out of everything
+  // take the top SIMPLE_LIMIT families by retained Composite (then Epoch ECI) out of everything
   // the user's filters allow. A Featured setting the user chose by hand is still honoured.
   const expandSimple = simplePair && !s.featuredTouched;
   const featuredOnly = expandSimple ? false : simple ? s.featured : s.featuredAdvanced;
 
-  const candidates = useMemo(() => selectableModels(data.models, s.hideDeprecated, s.score), [data.models, s.hideDeprecated, s.score]);
-  const retired = useMemo(() => retiredFamilies(data.models), [data.models]);
+  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
   const orgs = useMemo(() => Array.from(new Set(candidates.map((m) => m.org))).sort(), [candidates]);
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
   const provByKey = useMemo(() => new Map(data.providers.map((p) => [p.key, p])), [data.providers]);
@@ -146,15 +137,10 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
       };
     });
     if (s.collapse) r = r.filter((x) => !preferredId.has(x.m.family_key) || preferredId.get(x.m.family_key) === x.m.id);
-    if (s.openOnly) r = r.filter((x) => x.m.open_weights);
     if (s.labAllowed) r = r.filter((x) => s.labAllowed!(x.m.org));
     if (featuredOnly) r = r.filter((x) => x.m.featured);
     if (s.familySet) r = r.filter((x) => s.familySet!.has(x.m.family_key));
     if (withScoreOnly) r = r.filter((x) => x.hasEvidence);
-    if (s.priceMode === "adjusted" && measuredTasksOnly) r = r.filter((x) => {
-      const tokens = x.m.token_efficiency?.aa.tokens_per_task;
-      return tokens && !tokens.stale && Number.isFinite(tokens.value.output) && tokens.value.output > 0;
-    });
     // "Has provider": keep only models offered by ≥1 provider within the active filters. Opt-in
     // only (CR-80.2): the default scope is already `restricted` (allowDataTraining off ⇒
     // privateDataOnly), so filtering on the scope alone removed every scored-but-unpriced model —
@@ -162,7 +148,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
     // scored row must be visible by default and may only be dropped by an explicit toggle or cost cap.
     if (hasProviderOnly) r = r.filter((x) => x.ncheap > 0);
     return r;
-  }, [data, candidates, score, offerScope, priceSettings, s.collapse, featuredOnly, s.familySet, s.openOnly, s.labAllowed, s.priceMode, withScoreOnly, hasProviderOnly, measuredTasksOnly, preferredId]);
+  }, [data, candidates, score, offerScope, priceSettings, s.collapse, featuredOnly, s.familySet, s.labAllowed, withScoreOnly, hasProviderOnly, preferredId]);
   // CR-46.1: the population the cheaper/pricier tags are judged against — the settings' models before
   // search, the lab picker, a comparison, the score floor or the cost cap narrow what is shown.
   const valueReference = useMemo(() => expandSimple ? topCandidates(settingsPool, (x) => x.m, SIMPLE_LIMIT) : settingsPool, [settingsPool, expandSimple]);
@@ -199,12 +185,8 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
     if (minScore > 0) r = r.filter((x) => x.hasEvidence && x.sc != null && x.sc >= minScore);
     // CR-80.2: an unpriced model is dropped only once the user sets a cost limit — never by default.
     if (maxCost != null) r = r.filter((x) => x.price.value != null && x.price.value <= maxCost);
-    // R5.6: the wizard's separate intelligence and coding floors. A model with no result on
-    // that index cannot satisfy a floor on it, so it drops out rather than being assumed good.
-    if (minIntelligence != null) r = r.filter((x) => x.m.scores.aa_intelligence_index != null && x.m.scores.aa_intelligence_index >= minIntelligence);
-    if (minCoding != null) r = r.filter((x) => x.m.scores.aa_coding_index != null && x.m.scores.aa_coding_index >= minCoding);
     return r;
-  }, [pool, minScore, maxCost, minIntelligence, minCoding]);
+  }, [pool, minScore, maxCost]);
 
   const rows = useMemo(() => {
     const dir = asc ? 1 : -1;
@@ -240,7 +222,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
 
   // F-28: the Evidence button is highlighted only when a toggle differs from this mode's default
   // (Advanced's default already leaves task tokens unmeasured, so that is not a user filter).
-  const evidenceChanged = !withScoreOnly || hasProviderOnly || (s.priceMode === "adjusted" && measuredTasksOnly !== !!simple);
+  const evidenceChanged = !withScoreOnly || hasProviderOnly;
 
   // F-23: on phones the org, budget, comparison and evidence controls live in one Refine sheet.
   const [refineOpen, setRefineOpen] = useState(false);
@@ -254,16 +236,14 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
   const refineChanged = Number(!!org) + Number(maxCost != null) + Number(comparisonActive) + Number(evidenceChanged);
   const resetRefine = () => {
     setOrg(""); setMaxCost(null); setComparisonTarget(""); setComparisonMetric("");
-    setWithScoreOnly(true); setHasProviderOnly(true); setMeasuredTasksOnly(!!simple);
+    setWithScoreOnly(true); setHasProviderOnly(true);
   };
   // CR-80.2: while a cost limit is set, the models it hides are named next to the count — the
   // rows that pass every other filter and would be listed if they had a public price.
   const unpricedDropped = useMemo(() => maxCost == null ? 0
     : pool.filter((x) => x.hasEvidence && x.sc != null && x.price.value == null
-      && (minScore <= 0 || (x.sc as number) >= minScore)
-      && (minIntelligence == null || (x.m.scores.aa_intelligence_index != null && x.m.scores.aa_intelligence_index >= minIntelligence))
-      && (minCoding == null || (x.m.scores.aa_coding_index != null && x.m.scores.aa_coding_index >= minCoding))).length,
-  [pool, maxCost, minScore, minIntelligence, minCoding]);
+      && (minScore <= 0 || (x.sc as number) >= minScore)).length,
+  [pool, maxCost, minScore]);
   const countLabel = `${counted(rows.length, "model")}${s.advancedFiltersActive || q.trim() || org || comparisonActive ? " · filtered" : ""}`;
   const unpricedNote = unpricedDropped > 0
     ? <span data-bh-unpriced-excluded title={NO_PUBLIC_PRICE_NOTE}> · {unpricedDropped} without a public price excluded</span>
@@ -271,8 +251,6 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
   // F-40: a floor Advanced applies is never invisible — each one is a removable chip by the count.
   const floorChips = simple ? [] : [
     ...(minScore > 0 ? [{ key: "score", label: `Score ≥ ${minScore}`, clear: () => s.setAdvancedMinScore(0) }] : []),
-    ...(minIntelligence != null ? [{ key: "intelligence", label: `Intelligence ≥ ${minIntelligence}`, clear: () => s.setMinIntelligence(null) }] : []),
-    ...(minCoding != null ? [{ key: "coding", label: `Coding ≥ ${minCoding}`, clear: () => s.setMinCoding(null) }] : []),
   ];
   const floorChipList = floorChips.map((chip) => (
     <button key={chip.key} type="button" onClick={chip.clear} aria-label={`Remove ${chip.label}`} data-floor-chip={chip.key}
@@ -283,7 +261,6 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
   const evidencePanel = <>
     <Toggle label={score === "composite" ? "Has benchmark evidence" : "Has score"} on={withScoreOnly} set={setWithScoreOnly} />
     <Toggle label="Has provider" on={hasProviderOnly} set={setHasProviderOnly} />
-    {s.priceMode === "adjusted" && <Toggle label="Measured task tokens only" on={measuredTasksOnly} set={setMeasuredTasksOnly} />}
   </>;
   const comparisonPanel = <>
     <div className="grid gap-2 sm:grid-cols-2">
@@ -365,7 +342,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
     <summary className="cursor-pointer select-none text-gray-400 hover:text-inherit">Legend: marks and tags</summary>
     <dl className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5">
       {/* CR-74.3: thin rows sort in place; the badge (and the hatched bar) mark the uncertain rank. */}
-      {showThin && <><dt data-bh-tag-legend="thin"><span className="bh-thin-tag"><span aria-hidden="true">◔</span>&nbsp;Thin data</span> <span className="bh-legend-stripe" aria-label="Striped score bar" role="img" /></dt><dd>Score built on fewer than 3 of 7 Composite inputs (◔ 2/7 = 2 of 7); ranked with everyone else, but its position is uncertain</dd></>}
+      {showThin && <><dt data-bh-tag-legend="thin"><span className="bh-thin-tag"><span aria-hidden="true">◔</span>&nbsp;Thin data</span> <span className="bh-legend-stripe" aria-label="Striped score bar" role="img" /></dt><dd>Score built on fewer than 3 of 5 Composite inputs (◔ 2/5); ranked with everyone else, but its position is uncertain</dd></>}
       {/* CR-74.1 / CR-77.1: one legend line per Benchmaxxing level, strongest first, with the threshold that decides it. */}
       {showBmx && <>{[...BENCHMAXX_LEVELS].reverse().map((x, k) => <Fragment key={x.level}><dt data-bh-tag-legend={k === 0 ? "benchmaxxing" : undefined}><span className="bh-bmx-tag" data-level={x.level}><BenchmaxxingTagFace level={x.level} /></span></dt><dd>{x.title}: signal ≥ +{x.min}{k === 0 ? "; ranks higher on famous public benchmarks than on held-out ones; opens the model's radar" : ""}</dd></Fragment>)}
         {/* CR-77.2: the old guards are information now — the marker, never a suppressed tag. */}
@@ -392,7 +369,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
           maxCost={maxCost} setMaxCost={setMaxCost}
           costUnit={s.priceMode === "adjusted" ? "adjusted $/task" : "raw blended $/1M"}
           matching={matching.length} limit={limit ?? rows.length} pool={pool.length}
-          map={<CostCapabilityScatter data={data} compact guided={guided} measuredOnly={s.priceMode === "adjusted" && measuredTasksOnly} ids={expandSimple ? pool.map((x) => x.m.id) : undefined} />}
+          map={<CostCapabilityScatter data={data} compact guided={guided} ids={expandSimple ? pool.map((x) => x.m.id) : undefined} />}
           {...(simplePair ? (() => {
             // CR-32.1/32.2: pickers at the two slider labels drive the same global settings as Options.
             const costChoices = costMeasureChoices(FIXED_BLENDS, s.inputWeight);
@@ -543,16 +520,12 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
                   <button type="button" aria-label={`${isOpen ? "Collapse" : "Expand"} details for ${m.display_name}`} aria-expanded={isOpen} aria-controls={`model-details-${encodeURIComponent(m.id)}`}
                     className={`bh-row-chevron mr-1 border-0 bg-transparent p-0 ${isOpen ? "is-open" : ""}`} onClick={(e) => { e.stopPropagation(); setExpanded(isOpen ? null : m.id); }}>›</button>
                   <Link href={`/models/${encodeURIComponent(m.id)}`} onClick={(e) => e.stopPropagation()} className="font-medium hover:text-accent">{String(collapsedName(m, s.collapse, preferredId)).split(" ").map((token, i) => <Fragment key={i}>{i > 0 && " "}<span className="whitespace-nowrap">{token}</span></Fragment>)}</Link>
-                  {m.open_weights && <span className="ml-2 hidden rounded bg-accent2/15 px-1.5 py-0.5 text-[10px] text-accent2 md:inline">open</span>}
-                  {retired.has(m.family_key) && <span title={DEPRECATED_NOTE} className="ml-1 hidden rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300 md:inline">deprecated</span>}
                   {m.featured && !simple && <span className="ml-1 hidden text-[10px] text-warn md:inline" title="Featured model">★</span>}
                   {m.benchmaxxing_level && <BenchmaxxingTag id={m.benchmaxxing_report_id ?? m.id} name={String(collapsedName(m, s.collapse, preferredId))} level={m.benchmaxxing_level} score={m.benchmaxxing_score ?? null} uncertain={m.benchmaxxing_uncertain ?? null} />}
                   <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500 md:hidden">
                     <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: orgColor(m.org) }} />
                     {m.org}
                     {m.featured && !simple && <span className="text-[10px] text-warn" title="Featured model">★</span>}
-                    {m.open_weights && <span className="rounded bg-accent2/15 px-1.5 py-0.5 text-[10px] text-accent2">open</span>}
-                    {retired.has(m.family_key) && <span title={DEPRECATED_NOTE} className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300">deprecated</span>}
                   </span>
                 </td>
                 <td className="hidden truncate px-3 py-2 md:table-cell"><span className="inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full" style={{ background: orgColor(m.org) }} />{m.org}</span></td>
@@ -560,24 +533,22 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
                     looks thin — muted and hatched. Advanced pips tell exact from attached. */}
                 <td className="px-3 py-2">{sc != null ? (() => {
                   const composite = score === "composite";
-                  const exact = composite ? m.composite_coverage : 7;
+                  const exact = composite ? m.composite_coverage : 5;
                   const attached = composite ? m.composite_attached : 0;
                   const thin = composite && isThinComposite(m);
-                  const evidence = `${exact} exact + ${attached} attached of 7 Composite inputs`;
+                  const evidence = `${exact} exact + ${attached} attached of 5 Composite inputs`;
                   const note = thin ? thinCompositeNote(m) : undefined;
-                  // CR-634: an AA Intelligence value estimated from v4 is never shown as a measurement.
-                  const est = score === "aa_intelligence_index" ? m.aa_intelligence_estimate : null;
-                  const valueNum = <span className={`block text-right font-semibold ${thin ? "text-gray-500" : ""}`} title={est ? aaEstimateNote(est) : note} data-aa-estimate={est ? "true" : undefined}>{num(sc, score.startsWith("designarena") ? 0 : 1)}{est && <span className="ml-1 text-[10px] font-normal text-amber-300/90">est.<span className="sr-only"> {aaEstimateNote(est)}</span></span>}</span>;
+                  const valueNum = <span className="block text-right font-semibold" title={note}>{num(sc, score.startsWith("designarena") ? 0 : 1)}</span>;
                   const capTag = priceFraming ? capabilityTag(valueById.get(m.id), price.value, sc) : null;
                   return <MagnitudeBar frac={sc / maxScoreVal} tone="score" thin={thin}>
                     {capTag ? <span className="bh-cost-line flex items-center justify-end gap-1.5 whitespace-nowrap">{capTag}{valueNum}</span> : valueNum}
                     {/* CR-74.3: thin rows sort in place and carry this badge instead of a separate band; below 1024 px it
-                        shrinks to "◔ 2/7", the full sentence stays in title and sr-only. */}
+                        shrinks to "◔ 2/5", the full sentence stays in title and sr-only. */}
                     {thin && <span className="mt-0.5 flex justify-end"><span className="bh-thin-tag" data-thin-evidence data-composite-inputs={exact + attached} title={note}>
-                      <span aria-hidden="true">◔</span><span className="bh-thin-full" aria-hidden="true">&nbsp;Thin data · {exact + attached}/7</span><span className="bh-thin-compact" aria-hidden="true">&nbsp;{exact + attached}/7</span><span className="sr-only">{note}</span>
+                      <span aria-hidden="true">◔</span><span className="bh-thin-full" aria-hidden="true">&nbsp;Thin data · {exact + attached}/5</span><span className="bh-thin-compact" aria-hidden="true">&nbsp;{exact + attached}/5</span><span className="sr-only">{note}</span>
                     </span></span>}
-                    {exact < 7 && !simple && <span className="mt-1 flex justify-end gap-0.5" title={evidence} aria-label={evidence} role="img">
-                      {Array.from({ length: 7 }, (_, i) => <span key={i} aria-hidden="true" className={`h-1 w-1 rounded-[1px] border ${i < exact ? "border-accent bg-accent" : i < exact + attached ? "border-accent bg-accent/40" : "border-line bg-transparent"}`} />)}
+                    {exact < 5 && !simple && <span className="mt-1 flex justify-end gap-0.5" title={evidence} aria-label={evidence} role="img">
+                      {Array.from({ length: 5 }, (_, i) => <span key={i} aria-hidden="true" className={`h-1 w-1 rounded-[1px] border ${i < exact ? "border-accent bg-accent" : i < exact + attached ? "border-accent bg-accent/40" : "border-line bg-transparent"}`} />)}
                     </span>}
                   </MagnitudeBar>;
                 })() : <span className="block text-right text-gray-600">—</span>}</td>
@@ -638,7 +609,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
                               return (
                                 <tr key={sr.key}>
                                   <td className="py-0.5 text-gray-400">{sr.label} · {scoreVersion(sr.key, data.sourceDates)}</td>
-                                  <td className="py-0.5 text-right tabular font-medium" title={sr.key === "aa_intelligence_index" && m.aa_intelligence_estimate ? aaEstimateNote(m.aa_intelligence_estimate) : undefined}>{v != null ? num(v, sr.dp) : <span className="text-gray-600">—</span>}{v != null && sr.key === "aa_intelligence_index" && m.aa_intelligence_estimate && <span className="ml-1 text-[10px] font-normal text-amber-300/90" data-aa-estimate="true">est.</span>}</td>
+                                  <td className="py-0.5 text-right tabular font-medium">{v != null ? num(v, sr.dp) : <span className="text-gray-600">—</span>}</td>
                                 </tr>
                               );
                             })}
@@ -656,8 +627,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
                                 <td className="py-0.5 text-right tabular">{(m.composite_raw ?? m.scores.composite)! > m.composite_base ? "+" : ""}{num((m.composite_raw ?? m.scores.composite)! - m.composite_base, 1)}</td>
                               </tr>
                             </>}
-                            <tr><td className="py-0.5 text-gray-400">Composite evidence</td><td className="py-0.5 text-right tabular font-medium">{m.composite_coverage} exact{m.composite_attached ? ` + ${m.composite_attached} attached` : ""} / 7{m.aa_intelligence_estimate ? " · AA Intelligence est. from v4" : ""}</td></tr>
-                            <tr><td className="py-0.5 text-gray-400">Weights</td><td className="py-0.5 text-right">{m.open_weights ? "open" : "closed"}</td></tr>
+                            <tr><td className="py-0.5 text-gray-400">Composite evidence</td><td className="py-0.5 text-right tabular font-medium">{m.composite_coverage} exact{m.composite_attached ? ` + ${m.composite_attached} attached` : ""} / 5</td></tr>
                           </tbody>
                         </table>
                       </div>
@@ -722,10 +692,9 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
 
       {/* F-04: the small print lives under the table now — one footnote joining the
           price hint, the Benchmaxxing screening note (only when a displayed row carries
-          the signal) and the measured-task-tokens note with " · ". */}
+          the signal) and the example-task note with " · ". */}
       <p className="mt-3 text-xs text-gray-500">
-        {simple ? <><span>Underlined prices open their inputs and sources · </span><Link className="text-accent underline" href="/about#adjusted-cost">How we calculate adjusted cost</Link><span>. Only models with measured task-token usage are ranked here; Advanced can relax that.</span></> : <><PriceAssumptions inline />
-          {s.priceMode === "adjusted" && measuredTasksOnly && <>{" · "}Models without AA task-token measurements are excluded from this ranking. Turn off “Measured task tokens only” to include their assumed task costs.</>}</>}
+        {simple ? <><span>Underlined prices open their inputs and sources · </span><Link className="text-accent underline" href="/about#adjusted-cost">How we calculate adjusted cost</Link><span>. Adjusted prices use a consistent 1,000 output-token example task.</span></> : <><PriceAssumptions inline /></>}
       </p>
       <div className="text-xs text-gray-500">{tagLegend}</div>
       {/* CR-63.1 (Florian 2026-09-16: "benchmaxxing tab should be moved up in priority"): a one-line teaser in the style of the row below. */}

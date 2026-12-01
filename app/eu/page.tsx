@@ -4,13 +4,8 @@ import { previewMetadata } from "../../lib/seo";
 import { PageJsonLd } from "../../components/PageJsonLd";
 
 
-// The SOTA open models that are genuinely competitive with the leading US closed
-// labs on coding — the only ones worth seeking an EU host for.
-// CR-63.2 (2026-09-16): refreshed to the current catalog — the leading open-weight families by AA
-// Intelligence Index that are not deprecated. 2026-09-18: glm-5.2 removed — deprecated upstream on
-// 2026-09-18 (all catalog rows carry `deprecated`), so a curated family that claims "not deprecated"
-// cannot keep it; the family stays represented by GLM 5.3 / GLM 5.3 Flash above.
-// 2026-09-30: mimo-v2.5-pro deprecated upstream (AA) — replaced by qwen3.8-flash-next (AA 39.8, open weights, EU route).
+// Curated list of leading open-model families to compare against EU-hosted routes.
+// The list is maintained from retained coding benchmark evidence and source checks.
 const SOTA = [
   { key: "glm-5.3", name: "GLM 5.3" },
   { key: "kimi-k3", name: "Kimi K3" },

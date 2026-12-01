@@ -28,7 +28,7 @@ test("comparableTaskCost: an assumed-task $/task estimate is not comparable; mea
   assert.equal(comparableTaskCost({ value: 3.5, unit: "$/1M tokens" }), true);
   assert.equal(comparableTaskCost({ value: null, unit: "$/task" }), false);
   assert.equal(comparableTaskCost(null), false);
-  assert.match(UNMEASURED_TASK_NOTE, /Cost estimate unavailable/);
+  assert.match(UNMEASURED_TASK_NOTE, /Adjusted cost estimate omitted/);
 });
 
 test("real dataset: every assumed-task estimate is excluded, and no comparable estimate uses the 1,000-token fallback", () => {

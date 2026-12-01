@@ -240,6 +240,7 @@ export const RETIRED_COLLECTORS = {
   // 27 Oct: listed as "failing since 23 Oct" in every summary, although the v1.5 snapshot is frozen on purpose.
   'fetch-coding-v1.5': '2026-10-23: AA moved to Coding Agent Index v2.0; v1.5 frozen and the step is now fetch-coding-v2.0 (CR-545, a6b459d5)',
   'fetch-coding-v2.0': '2026-11-16: AA moved to Coding Agent Index v2.1; v2.0 frozen at its 2026-11-13 capture and the step is now fetch-coding-v2.1 (CR-760)',
+  'fetch-aa': '2026-12-01: legacy Data API fields retired by Florian; no longer collected (card 20728)',
 };
 
 export function updateCollectorHealth(state, steps, day, { retired = RETIRED_COLLECTORS } = {}) {

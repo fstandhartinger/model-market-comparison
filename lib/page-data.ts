@@ -10,7 +10,7 @@ import { selectBenchmarkView, selectFamilyBenchmarkView } from "./benchmark-view
 import { defaultComparePicks, withRadarPercentiles } from "./radar.mjs";
 import { DEFAULT_BENCHMAXXING_PRESET, presetRows, type BenchmaxxingOverviewRow } from "./benchmaxxing-presets";
 import { benchmaxxingCompositeOf } from "./composite-setting";
-import { preferredVariantIds, selectableModels } from "./variants";
+import { preferredVariantIds } from "./variants";
 import { BENCHMAXX_LEVELS, type BenchmaxxingLevel } from "./benchmaxxing-levels.mjs";
 
 /**
@@ -23,7 +23,7 @@ import { BENCHMAXX_LEVELS, type BenchmaxxingLevel } from "./benchmaxxing-levels.
 // F-165(a) (2026-09-23): the vendor-launch cohort now names the runner, so 96 axis ids changed value
 // without the dataset changing. Cached payloads carry axis ids; bumped so no browser pairs the old ones
 // with the new code.
-export const PAGE_DATA_SHAPE = "f165a";
+export const PAGE_DATA_SHAPE = "f166-aa-retirement";
 export const PAGE_DATA_KEYS = ["home", "catalog", "benchmarks", "ranking", "compare", "benchmaxxing", "filters"] as const;
 export type PageDataKey = (typeof PAGE_DATA_KEYS)[number];
 export const isPageDataKey = (key: string): key is PageDataKey => (PAGE_DATA_KEYS as readonly string[]).includes(key);
@@ -70,7 +70,7 @@ async function build(key: PageDataKey): Promise<unknown> {
   }
   if (key === "benchmarks") return getBenchmarkMatrixPage();
   if (key === "ranking") {
-    const first = view.axes.find((a) => a.family === "aa_intelligence_index") || view.axes[0];
+    const first = view.axes[0];
     return { initialView: selectBenchmarkView(view, [], first.id), axisList: view.axes.map((a) => ({ ...a, scores: [], estimates: [] })) };
   }
   if (key === "compare") {
@@ -85,8 +85,6 @@ async function build(key: PageDataKey): Promise<unknown> {
   // preferred variant for the composite); null when that variant has no composite input, so Top 50 skips it.
   const preferred = preferredVariantIds(clientModels, "composite");
   const clientById = new Map(clientModels.map((m) => [m.id, m]));
-  // CR-74.2: Top 50 matches the Overview default, which hides deprecated families.
-  const aliveIds = new Set(selectableModels(clientModels, true, "composite").map((m) => m.id));
   const familyComposite = (id: string) => {
     const m = clientById.get(id);
     const shown = m ? clientById.get(preferred.get(m.family_key) ?? m.id) : undefined;
@@ -105,11 +103,11 @@ async function build(key: PageDataKey): Promise<unknown> {
   const scored = reports.map(([id, report]) => ({ model: byId.get(id), report })).filter((item): item is { model: (typeof models)[number]; report: ReturnType<typeof scoreBenchmaxxing> } => Boolean(item.model && item.report.status === "scored"));
   // CR-15.2: every scored model family reaches the client; the table's preset (Featured by default) chooses the list.
   // A family counts as featured when any of its variants is featured.
-  const featuredFamilies = new Set(ds.models.filter((m) => m.featured).map((m) => m.family_key));
+  const featuredFamilies = new Set(clientModels.filter((m) => m.featured).map((m) => m.family_key));
   const rows: BenchmaxxingOverviewRow[] = scored.map(({ model, report }) => ({
     id: model.id, name: model.name, org: model.org, score: report.score!, comparisons: report.comparisons, topics: report.topics,
     measured: report.profile.measured, total: report.profile.total, domainSpecialization: report.domainSpecialization,
-    composite: familyComposite(model.id), featured: featuredFamilies.has(view.models.find((m) => m.id === model.id)?.family ?? ""), alive: aliveIds.has(model.id), tagged: levels.has(model.id),
+    composite: familyComposite(model.id), featured: featuredFamilies.has(view.models.find((m) => m.id === model.id)?.family ?? ""), tagged: levels.has(model.id),
     level: levels.get(model.id) ?? null, uncertain: uncertain.get(model.id)?.note ?? null,
     interval: report.interval ? { lower: report.interval.lower, upper: report.interval.upper } : null,
   }));

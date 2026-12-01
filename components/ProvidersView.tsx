@@ -60,7 +60,7 @@ export function ProvidersView({ data }: { data: ClientData }) {
   const score = s.score;
   const priceSettings = useMemo<PriceSettings>(() => ({ priceMode: s.priceMode, inputWeight: s.inputWeight, ioBasis: s.ioBasis }), [s.priceMode, s.inputWeight, s.ioBasis]);
   const offerScope = useMemo(() => scopeFromSettings(s, data.providers), [s.excludedSet, s.hostedIn, s.providerBasedIn, data.providers, s.allowDataTraining]);
-  const candidates = useMemo(() => selectableModels(data.models, s.hideDeprecated, s.score), [data.models, s.hideDeprecated, s.score]);
+  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
   const [mode, setMode] = useState<Mode>("model");
   const [scorePeersOnly, setScorePeersOnly] = useState(true);
@@ -69,7 +69,6 @@ export function ProvidersView({ data }: { data: ClientData }) {
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const eligible = (m: ClientModel) => {
-    if (s.openOnly && !m.open_weights) return false;
     if (s.labAllowed && !s.labAllowed(m.org)) return false;
     if (s.featured && !m.featured) return false;
     if (s.familySet && !s.familySet.has(m.family_key)) return false;
@@ -95,14 +94,14 @@ export function ProvidersView({ data }: { data: ClientData }) {
       if (!previous || (m.scores[score] ?? -Infinity) > (previous.scores[score] ?? -Infinity)) fams.set(m.family_key, m);
     }
     return [...fams.values()];
-  }, [data, candidates, score, scorePeersOnly, offerScope, preferredId, priceSettings, s.collapse, s.featured, s.familySet, s.openOnly, s.labAllowed, s.advancedMinScore]);
+  }, [data, candidates, score, scorePeersOnly, offerScope, preferredId, priceSettings, s.collapse, s.featured, s.familySet, s.labAllowed, s.advancedMinScore]);
 
   const modelOptions = useMemo(
     () => (s.collapse ? collapseModels(candidates, preferredId) : candidates)
       .filter((m) => rankedOffers(data.offersByModel[m.id], offerScope, priceContext(m, data, priceSettings)).length)
       .filter((m) => eligible(m))
       .sort((a, b) => (b.scores[score] ?? -Infinity) - (a.scores[score] ?? -Infinity)),
-    [data, candidates, score, offerScope, preferredId, priceSettings, s.collapse, s.featured, s.familySet, s.openOnly, s.labAllowed, s.advancedMinScore]
+    [data, candidates, score, offerScope, preferredId, priceSettings, s.collapse, s.featured, s.familySet, s.labAllowed, s.advancedMinScore]
   );
   const defaultModel = modelOptions.find((m) => m.family_key === "kimi-k2.6" && m.variant !== "non-reasoning")
     || modelOptions.find((m) => m.family_key === "kimi-k2.6") || modelOptions[0];
@@ -265,7 +264,6 @@ export function ProvidersView({ data }: { data: ClientData }) {
                 <tr key={m.id} onClick={() => setModelId(m.id)} className={`cursor-pointer ${active ? "bg-accent/15" : ""}`}>
                   <td className="px-3 py-2 truncate">
                     <span className="inline-block h-2 w-2 rounded-full" style={{ background: orgColor(m.org) }} /> <button type="button" aria-pressed={active} className="max-w-full truncate text-left font-medium" onClick={(e) => { e.stopPropagation(); setModelId(m.id); }}>{collapsedName(m, s.collapse, preferredId)}</button>
-                    {m.open_weights && <span className="ml-1 text-[10px] text-accent2">open</span>}
                   </td>
                   <td className="px-3 py-2">
                     {c != null ? <DataBar frac={c / pickerMaxComposite} color={orgColor(m.org)} align="right"><span className="block text-right font-semibold">{num(c, 1)}</span></DataBar> : <span className="block text-right text-gray-600">—</span>}

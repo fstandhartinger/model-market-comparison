@@ -1,9 +1,7 @@
 export interface CompositeInput {
   id: string;
   scores: {
-    aa_coding_index?: number | null;
     aa_coding_agent?: number | null;
-    aa_intelligence_index?: number | null;
     epoch_eci?: number | null;
     epoch_eci_software?: number | null;
     designarena_frontend?: number | null;

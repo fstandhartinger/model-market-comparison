@@ -1,59 +1,11 @@
 import { hasScoreEvidence, type ClientModel } from "./client-model";
 import type { ScoreKey } from "./types";
 
-/** "Hide deprecated" operates on FAMILIES, not variants. AA flags individual
- * effort configurations as deprecated when it re-benchmarks a model, so a live
- * family routinely mixes deprecated benchmark rows (e.g. "GPT-5.4 (xhigh)",
- * the strongest measured config) with an active alias row that only carries
- * Coding-Agent/DesignArena values. Dropping variants individually made such a
- * family be represented by its weakest-measured row (GPT-5.4 scoring below its
- * own mini/nano).
- *
- * A family stays visible when EITHER
- *   (a) any variant is not AA-deprecated, OR
- *   (b) the family is present on a current DesignArena agentic board — the
- *       arena actively runs battles, so the model is measurably current even
- *       when AA has rotated every effort config out of its own active set.
- *       Without (b), Claude Opus 4.6 and GPT-5.4 — sold and actively ranked on
- *       both DA boards — vanished from the default view. True legacy models
- *       (Claude 3, GPT-4o, …) are on no DA board and stay hidden. */
-export function selectableModels<T extends ClientModel>(models: T[], hideDeprecated: boolean, score?: ScoreKey): T[] {
-  if (!hideDeprecated) return models;
-  const retired = retiredFamilies(models);
-  return dropDeprecatedRows(models.filter((m) => !retired.has(m.family_key)), score);
-}
-
-/** CR-329.2: the families that count as DEPRECATED MODELS — every AA configuration retired and on no current
- *  DesignArena board (the family rule above). Only these carry the "deprecated" badge: an AA-retired effort
- *  configuration of a current model (Claude Opus 5 "(Max)", GPT-6 Sol "(High)") is an older benchmark run, not a
- *  deprecated model. Badging those made "Hide deprecated" look broken (Simon, 7 Oct 2026). */
-export function retiredFamilies(models: ClientModel[]): Set<string> {
-  const alive = new Set<string>();
-  const all = new Set<string>();
-  for (const m of models) {
-    all.add(m.family_key);
-    if (!m.deprecated
-      || m.scores.designarena_frontend != null
-      || m.scores.designarena_fullstack != null) alive.add(m.family_key);
-  }
-  return new Set([...all].filter((k) => !alive.has(k)));
-}
-
-/** Row level of "Hide deprecated", for rows of families that already passed the family rule: a
- *  deprecated row is dropped unless it is the row that represents its family for `score` (the
- *  strongest measured configuration — see `preferredVariantIds`). Deprecated effort variants of a
- *  live family therefore no longer show up as separate rows, while the family keeps its best-measured
- *  row even when AA flags it deprecated (the GPT-5.4 case above). */
-export function dropDeprecatedRows<T extends ClientModel>(models: T[], score?: ScoreKey): T[] {
-  if (!models.some((m) => m.deprecated)) return models;
-  const preferred = preferredVariantIds(models, score);
-  return models.filter((m) => {
-    if (!m.deprecated) return true;
-    const pick = preferred.get(m.family_key);
-    // Single-row families are kept (they passed the family rule on DesignArena evidence).
-    return pick == null || pick === m.id;
-  });
-}
+/** Legacy AA lifecycle flags were retired on 2026-12-01. Catalog selection now
+ *  uses only the reader's score, region, provider and other retained filters. */
+export function selectableModels<T extends ClientModel>(models: T[], _score?: ScoreKey): T[] { return models; }
+export function retiredFamilies(_models: ClientModel[]): Set<string> { return new Set(); }
+export function dropDeprecatedRows<T extends ClientModel>(models: T[], _score?: ScoreKey): T[] { return models; }
 
 /** For families that expose MULTIPLE variants (reasoning effort / thinking settings),
  *  choose one representative per family. Data-driven: any family_key with >1 variant is

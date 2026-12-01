@@ -8,13 +8,11 @@ export interface SettingsState {
   score: ScoreKey;
   collapse: boolean;       // one variant per GPT/Claude family
   featured: boolean;
-  hideDeprecated: boolean; // hide benchmark-source rows marked deprecated (on by default)
   // CR-25.4: regional choices, positively worded — the buckets China / EU / US / Other that stay in (all by default).
   hostedIn: string[];        // where an offer's inference runs (EU needs per-offer EU evidence)
   providerBasedIn: string[]; // where the inference provider company is registered
   labBasedIn: string[];      // where the lab that trained the model is registered
   labs: string[];            // CR-25.5: selected labs (model `org`); empty = all
-  openOnly: boolean;        // only open-weights models (off by default)
   // F-40: the score floor and the cost cap are split by mode. Simple's pair is written only by
   // Simple's two sliders and read only by Simple's list and map; every other view (Advanced,
   // Guided results, Charts, Compare, the EU table) reads and writes the Advanced pair. Before
@@ -34,8 +32,6 @@ export interface SettingsState {
   // R5.6: the Advanced/Guided limits. `null` means "no requirement" — deliberately not 0,
   // because 0 is a legitimate threshold and must not read as "unset".
   maxCost: number | null;        // Advanced's maximum adjusted cost per task (or raw blended $/1M)
-  minIntelligence: number | null; // AA Intelligence Index floor (Guided / Advanced)
-  minCoding: number | null;       // AA Coding Index floor (Guided / Advanced)
   providersExcluded: string[]; // BLOCKLIST of deselected provider keys; empty = all included (incl. future providers)
   families: string[];      // selected model family keys; empty = all
   priceMode: PriceMode;    // adjusted $/task (default) vs raw fixed-blend list prices
@@ -43,13 +39,13 @@ export interface SettingsState {
   ioBasis: IoBasis;        // CR-65.8: adjusted mode's workload — one common I/O ratio (default) or each model's OpenRouter usage
   includeBenchmaxxing: boolean; // CR-74.4: the Main Composite includes the marginal Benchmaxxing penalty (on by default)
   // CR-211: Main Composite charts plot only rows with all 7 inputs (exact + attached) unless this is on; then the
-  // incomplete rows are drawn, marked and labelled "N/7". Chart-only: rankings, tables and scores ignore it.
+  // incomplete rows are drawn, marked and labelled "N/5". Chart-only: rankings, tables and scores ignore it.
   // CR-213 (Florian 2026-09-29): on by default. Renamed from CR-211's `includeIncompleteComposites`, whose stored
   // `false` (the old default, saved for every visitor since CR-211) is dropped so the new default applies.
   showIncompleteComposites: boolean;
 }
 
-export const SETTINGS_DEFAULTS: SettingsState = { score: DEFAULT_SCORE, collapse: true, featured: true, hideDeprecated: true, hostedIn: [...REGION_BUCKETS], providerBasedIn: [...REGION_BUCKETS], labBasedIn: [...REGION_BUCKETS], labs: [], openOnly: false, minScore: 86, minScoreTouched: false, simpleMaxCost: null, advancedMinScore: 0, featuredTouched: false, teeOnly: false, allowDataTraining: false, isCompany: false, maxCost: null, minIntelligence: null, minCoding: null, providersExcluded: [], families: [], priceMode: "adjusted", inputWeight: DEFAULT_BLEND, ioBasis: DEFAULT_IO_BASIS, includeBenchmaxxing: true, showIncompleteComposites: true };
+export const SETTINGS_DEFAULTS: SettingsState = { score: DEFAULT_SCORE, collapse: true, featured: true, hostedIn: [...REGION_BUCKETS], providerBasedIn: [...REGION_BUCKETS], labBasedIn: [...REGION_BUCKETS], labs: [], minScore: 86, minScoreTouched: false, simpleMaxCost: null, advancedMinScore: 0, featuredTouched: false, teeOnly: false, allowDataTraining: false, isCompany: false, maxCost: null, providersExcluded: [], families: [], priceMode: "adjusted", inputWeight: DEFAULT_BLEND, ioBasis: DEFAULT_IO_BASIS, includeBenchmaxxing: true, showIncompleteComposites: true };
 
 const BLEND_VALUES = new Set(FIXED_BLENDS.map((b) => b.value));
 export const isBlendValue = (n: number) => BLEND_VALUES.has(n);
@@ -68,18 +64,14 @@ export function sanitizeSettings(input: unknown): Partial<SettingsState> {
   if (bool(raw.collapse)) out.collapse = raw.collapse;
   if (bool(raw.featured)) out.featured = raw.featured;
   out.featuredTouched = raw.featuredTouched === true && out.featured != null;
-  if (bool(raw.hideDeprecated)) out.hideDeprecated = raw.hideDeprecated;
   for (const k of ["hostedIn", "providerBasedIn", "labBasedIn"] as const) { const list = sanitizeRegionList(raw[k]); if (list) out[k] = list; }
   if (strArr(raw.labs)) out.labs = raw.labs;
-  if (bool(raw.openOnly)) out.openOnly = raw.openOnly;
   if (typeof raw.minScore === "number" && Number.isFinite(raw.minScore) && raw.minScore >= 0) out.minScore = raw.minScore;
   out.minScoreTouched = raw.minScoreTouched === true && out.minScore != null;
   // CR-25.2: "Strong confidential guarantees" was removed; a stored true is migrated to off.
   if (raw.teeOnly !== undefined) out.teeOnly = false;
   if (bool(raw.allowDataTraining)) out.allowDataTraining = raw.allowDataTraining;
   if (bool(raw.isCompany)) out.isCompany = raw.isCompany;
-  if (limit(raw.minIntelligence)) out.minIntelligence = raw.minIntelligence as number | null;
-  if (limit(raw.minCoding)) out.minCoding = raw.minCoding as number | null;
   if ("advancedMinScore" in raw) {
     if (typeof raw.advancedMinScore === "number" && Number.isFinite(raw.advancedMinScore) && raw.advancedMinScore >= 0) out.advancedMinScore = raw.advancedMinScore;
     if (limit(raw.maxCost)) out.maxCost = raw.maxCost as number | null;
@@ -105,14 +97,14 @@ export function sanitizeSettings(input: unknown): Partial<SettingsState> {
 
 /** Filters shared by every view (providers, families, evidence scope, pricing). */
 function sharedFiltersActive(s: SettingsState): boolean {
-  return !!(s.providersExcluded.length || s.families.length || s.labs.length || s.featuredTouched || !s.collapse || !s.hideDeprecated
-    || !allRegions(s.hostedIn) || !allRegions(s.providerBasedIn) || !allRegions(s.labBasedIn) || s.openOnly || s.teeOnly || s.allowDataTraining || s.isCompany
+  return !!(s.providersExcluded.length || s.families.length || s.labs.length || s.featuredTouched || !s.collapse
+    || !allRegions(s.hostedIn) || !allRegions(s.providerBasedIn) || !allRegions(s.labBasedIn) || s.teeOnly || s.allowDataTraining || s.isCompany
     || s.priceMode !== "adjusted" || s.inputWeight !== DEFAULT_BLEND || s.ioBasis !== DEFAULT_IO_BASIS || !s.includeBenchmaxxing);
 }
 
 /** What non-Simple views apply beyond their defaults; drives Advanced's "· filtered". */
 export function advancedFiltersActive(s: SettingsState): boolean {
-  return sharedFiltersActive(s) || s.advancedMinScore > 0 || s.maxCost != null || s.minIntelligence != null || s.minCoding != null;
+  return sharedFiltersActive(s) || s.advancedMinScore > 0 || s.maxCost != null;
 }
 
 /** Any setting anywhere differs from its default; drives the global Reset. CR-211: the incomplete-Composite chart

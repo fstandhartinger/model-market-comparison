@@ -1,7 +1,7 @@
 // CR-73.3: the live-source contract gauntlet, as independent units.
 //
-// Each of the seven adapter contracts (aa, da, or, aa_efficiency, or_efficiency,
-// chutes_efficiency, aa_coding_current) is reviewed on its own frozen packet in its own
+// Each active adapter contract (da, or, or_efficiency, chutes_efficiency,
+// aa_coding_current) is reviewed on its own frozen packet in its own
 // `runDir/gauntlet/live-contract-<dataset>/` directory: no unit reads or writes
 // another unit's files, and none of them touch the staged checkout. Reviewing them
 // one after the other cost 34.6 min of the 17 Sep baseline (PROFILE-CR73.md).
@@ -27,11 +27,9 @@ export const LIVE_CONTRACT_CRITERIA = [
 
 // The verifier sections each contract's critic is shown, as [start, end) markers.
 const VERIFIER_SECTIONS = {
-  aa: ['async function verifyAa(', 'async function verifyDa('],
   da: ['async function verifyDa(', 'async function verifyOr('],
   // The critic needs the projection's nullable defaults as well as its equality check.
-  or: ['function orModelProjection(', 'async function verifyAaEfficiency('],
-  aa_efficiency: ['function aaCarrierExtracts(', 'async function verifyOrEfficiency('],
+  or: ['function orModelProjection(', 'function orPageExtracts('],
   or_efficiency: ['async function verifyOrEfficiency(', 'async function verifyChutes('],
   chutes_efficiency: ['async function verifyChutes(', '// Raw benchmarkRows'],
   aa_coding_current: ['function codingSourceRows(', '// --- evidence packets'],
@@ -42,7 +40,7 @@ const exampleContent = (r) => JSON.stringify({ row_id: r.row_id, staged: r.stage
 /**
  * Build one review unit per dataset — pure, in manifest order, no worker call.
  */
-export function buildLiveContractUnits({ manifest, verified, verifier, aaEfficiencyParser, reviewerSource = null, now = () => new Date().toISOString() }) {
+export function buildLiveContractUnits({ manifest, verified, verifier, reviewerSource = null, now = () => new Date().toISOString() }) {
   return manifest.datasets.map((dataset) => {
     const packets = verified.evidence.packets.filter((p) => p.dataset === dataset.dataset);
     const allRows = packets.flatMap((p) => p.rows);
@@ -63,14 +61,10 @@ export function buildLiveContractUnits({ manifest, verified, verifier, aaEfficie
     const finish = start ? verifier.indexOf(end, begin + start.length) : -1;
     if (begin < 0 || finish < 0) throw new Error(`Missing reviewed verifier section: ${dataset.dataset}`);
     const sources = [
-      { url: 'repo:ops/daily/review-live.mjs', locator: `${start} through ${end}`, content: verifier.slice(verifier.indexOf('const RAW_DEFAULT'), verifier.indexOf('async function verifyAa(')) + '\n' + verifier.slice(begin, finish), sha256: sha256(verifier), retrieved_at: now(), note: 'Exact local verifier code; hash binds its full file' },
+      { url: 'repo:ops/daily/review-live.mjs', locator: `${start} through ${end}`, content: verifier.slice(verifier.indexOf('const RAW_DEFAULT'), verifier.indexOf('async function verifyDa(')) + '\n' + verifier.slice(begin, finish), sha256: sha256(verifier), retrieved_at: now(), note: 'Exact local verifier code; hash binds its full file' },
       { url: 'execution:review-live', sha256: sha256(JSON.stringify(verified.report)), retrieved_at: now(), locator: dataset.dataset, content: JSON.stringify({ run_started_at: verified.report.run?.first_receipt, dataset, execution_report: verified.report, complete_coverage: manifest.coverage }) },
       ...examples.map((r) => ({ ...r.source, locator: r.pointer, content: exampleContent(r) })),
     ];
-    if (dataset.dataset === 'aa_efficiency') sources.splice(1, 0, {
-      url: 'repo:lib/aa-efficiency.mjs', locator: 'complete file', content: aaEfficiencyParser,
-      sha256: sha256(aaEfficiencyParser), retrieved_at: now(), note: 'Complete local AA-efficiency parser used by the deterministic verifier',
-    });
     // CR-73.2: what this unit's review actually depends on, with every run-varying field left
     // out. The packet also carries timestamps, receipt file paths and the execution report's
     // run window — all of which differ on every run while saying nothing new about the data —
@@ -91,7 +85,6 @@ export function buildLiveContractUnits({ manifest, verified, verifier, aaEfficie
         // and is always reviewed fresh — not knowing the reviewer version must never mean reusing.
         reviewer_sha256: sha256(reviewerSource),
         verifier_section: `${start} through ${end}`,
-        aa_efficiency_parser_sha256: dataset.dataset === 'aa_efficiency' ? sha256(aaEfficiencyParser) : null,
         captures,
         // The rows themselves, not a count: a changed staged value or primary extract must be a miss
         // even when the capture it came from is served under the same hash by a different pointer.

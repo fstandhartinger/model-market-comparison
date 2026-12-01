@@ -29,18 +29,18 @@ async function runDirectory(prefix = 'cr73-reuse-') {
 // --- the key itself ---------------------------------------------------------
 
 test('CR-73.2: the fingerprint depends on content, not on property order', () => {
-  const a = unitFingerprint({ kind: 'live-contract', id: 'aa', inputs: { rows: 3, contract: 'x', captures: ['a', 'b'] } });
-  const b = unitFingerprint({ kind: 'live-contract', id: 'aa', inputs: { captures: ['a', 'b'], contract: 'x', rows: 3 } });
+  const a = unitFingerprint({ kind: 'live-contract', id: 'da', inputs: { rows: 3, contract: 'x', captures: ['a', 'b'] } });
+  const b = unitFingerprint({ kind: 'live-contract', id: 'da', inputs: { captures: ['a', 'b'], contract: 'x', rows: 3 } });
   assert.equal(a, b);
   assert.match(a, /^[0-9a-f]{64}$/);
 });
 
 test('CR-73.2: any change of unit, id, input or cache meaning changes the key', () => {
-  const base = { kind: 'live-contract', id: 'aa', inputs: { contract: 'x', captures: ['a'], rows_sha256: 'deadbeef' } };
+  const base = { kind: 'live-contract', id: 'da', inputs: { contract: 'x', captures: ['a'], rows_sha256: 'deadbeef' } };
   const key = unitFingerprint(base);
   const variants = [
     { ...base, kind: 'vendor-source' },
-    { ...base, id: 'da' },
+    { ...base, id: 'or' },
     { ...base, inputs: { ...base.inputs, contract: 'x ' } },          // one byte of the contract
     { ...base, inputs: { ...base.inputs, captures: ['a', 'b'] } },     // a second capture
     { ...base, inputs: { ...base.inputs, rows_sha256: 'deadbeee' } },  // one changed row
@@ -65,8 +65,8 @@ test('CR-73.2: reuse is opt-in and never guesses', () => {
 // --- the log ----------------------------------------------------------------
 
 const entry = (fingerprint, extra = {}) => ({
-  fingerprint, kind: 'live-contract', id: 'aa', decision: 'accepted', run_id: 'run-1',
-  captures: ['c'.repeat(64)], outcome: { accepted: true, fingerprints: [{ id: 'aa' }], manifest: { artifact_id: 'live-contract-aa' } }, ...extra,
+  fingerprint, kind: 'live-contract', id: 'da', decision: 'accepted', run_id: 'run-1',
+  captures: ['c'.repeat(64)], outcome: { accepted: true, fingerprints: [{ id: 'da' }], manifest: { artifact_id: 'live-contract-da' } }, ...extra,
 });
 
 test('CR-73.2: a stored acceptance is found again, with its provenance', async () => {
@@ -154,8 +154,8 @@ const contractUnits = (datasets) => datasets.map((dataset, i) => ({
   captures: [`capture-${dataset}`],
 }));
 // Two core contracts for the ordinary path, two retainable ones for the withheld path.
-const CONTRACT_UNITS = contractUnits(['aa', 'da']);
-const RETAINABLE_UNITS = contractUnits(['aa_efficiency', 'chutes_efficiency']);
+const CONTRACT_UNITS = contractUnits(['da', 'or']);
+const RETAINABLE_UNITS = contractUnits(['or_efficiency', 'chutes_efficiency']);
 
 const acceptedResult = (dataset) => ({ accepted: true, fingerprints: [{ id: dataset }], quarantined: [], errors: [],
   reviews: [{ round: 1, verdict: 'pass' }], manifest: { artifact_id: `live-contract-${dataset}`, rounds_used: 1 } });
@@ -174,7 +174,7 @@ async function stage({ dir, units = CONTRACT_UNITS, result = acceptedResult, cal
 test('CR-73.2: an unchanged unit reaches the same decision with no new worker call', async () => {
   const dir = await runDirectory('cr73-store-');
   const first = await stage({ dir });
-  assert.deepEqual(first.calls, ['aa', 'da'], 'the first run reviews both contracts for real');
+  assert.deepEqual(first.calls, ['da', 'or'], 'the first run reviews both contracts for real');
   assert.deepEqual(first.outcome.reused, []);
 
   const second = await stage({ dir });
@@ -198,12 +198,12 @@ test('CR-73.2: an unchanged unit reaches the same decision with no new worker ca
 test('CR-73.2: a changed capture forces a fresh review of exactly that unit', async () => {
   const dir = await runDirectory('cr73-change-');
   await stage({ dir });
-  const changed = CONTRACT_UNITS.map((unit) => unit.dataset !== 'da' ? unit : {
-    ...unit, fingerprint: unitFingerprint({ kind: 'live-contract', id: 'da', inputs: { rows_sha256: 'rows-da-NEW' } }),
+  const changed = CONTRACT_UNITS.map((unit) => unit.dataset !== 'or' ? unit : {
+    ...unit, fingerprint: unitFingerprint({ kind: 'live-contract', id: 'or', inputs: { rows_sha256: 'rows-or-NEW' } }),
   });
   const second = await stage({ dir, units: changed });
-  assert.deepEqual(second.calls, ['da'], 'only the unit whose bytes moved is reviewed again');
-  assert.deepEqual(second.outcome.reused.map((r) => r.dataset), ['aa']);
+  assert.deepEqual(second.calls, ['or'], 'only the unit whose bytes moved is reviewed again');
+  assert.deepEqual(second.outcome.reused.map((r) => r.dataset), ['da']);
 });
 
 test('CR-73.2: a withheld or fallback-accepted contract never becomes reusable', async () => {
@@ -218,13 +218,13 @@ test('CR-73.2: a withheld or fallback-accepted contract never becomes reusable',
   const withheld = await stage({ dir, units: RETAINABLE_UNITS, result: rejected });
   assert.equal(withheld.outcome.retained.length, 2);
   const again = await stage({ dir, units: RETAINABLE_UNITS, result: rejected });
-  assert.deepEqual(again.calls, ['aa_efficiency', 'chutes_efficiency'], 'a withheld contract is asked again tomorrow, never reused');
+  assert.deepEqual(again.calls, ['or_efficiency', 'chutes_efficiency'], 'a withheld contract is asked again tomorrow, never reused');
 
   const fallbackDir = await runDirectory('cr73-fallback-');
   const fallback = await stage({ dir: fallbackDir, result: unusable });
   assert.equal(fallback.outcome.deterministic.length, 2);
   const fallbackAgain = await stage({ dir: fallbackDir, result: unusable });
-  assert.deepEqual(fallbackAgain.calls, ['aa', 'da'], 'an acceptance without a model review is not a verified outcome');
+  assert.deepEqual(fallbackAgain.calls, ['da', 'or'], 'an acceptance without a model review is not a verified outcome');
 });
 
 test('CR-73.2: a missing cache reviews everything, and reuse off is the default', async () => {
@@ -243,21 +243,21 @@ test('CR-73.2: a missing cache reviews everything, and reuse off is the default'
 // --- the unit builder binds the right things --------------------------------
 
 const VERIFIER = [
-  'const RAW_DEFAULT = 1;', 'async function verifyAa(', 'aa body', 'async function verifyDa(', 'da body',
-  'async function verifyOr(', 'or body', 'async function verifyAaEfficiency(', 'function aaCarrierExtracts(',
+  'const RAW_DEFAULT = 1;', 'async function verifyDa(', 'da body', 'function orModelProjection(', 'or projection',
+  'function orPageExtracts(', 'or page extracts', 'async function verifyOr(', 'or body',
   'async function verifyOrEfficiency(', 'async function verifyChutes(', '// Raw benchmarkRows',
   'function codingSourceRows(', '// --- evidence packets',
 ].join('\n');
 
-function buildUnits({ verifier = VERIFIER, parser = 'parser v1', extract = 1, reviewerSource = 'gauntlet v1' } = {}) {
+function buildUnits({ verifier = VERIFIER, extract = 1, reviewerSource = 'gauntlet v1' } = {}) {
   const rows = [
-    { row_id: 'aa#00001', pointer: '/models/0', staged: { a: 1 }, extract: { a: extract }, source: { url: 'https://aa/api', sha256: '1'.repeat(64), retrieved_at: new Date().toISOString() } },
-    { row_id: 'aa#00002', pointer: '/models/1', staged: { a: 2 }, extract: { a: 2 }, source: { url: 'https://aa/api', sha256: '1'.repeat(64), retrieved_at: new Date().toISOString() } },
+    { row_id: 'da#00001', pointer: '/models/0', staged: { a: 1 }, extract: { a: extract }, source: { url: 'https://designarena.example/api', sha256: '1'.repeat(64), retrieved_at: new Date().toISOString() } },
+    { row_id: 'da#00002', pointer: '/models/1', staged: { a: 2 }, extract: { a: 2 }, source: { url: 'https://designarena.example/api', sha256: '1'.repeat(64), retrieved_at: new Date().toISOString() } },
   ];
   return buildLiveContractUnits({
-    manifest: { datasets: [{ dataset: 'aa', rows: rows.length }], coverage: { required_rows: rows.length, complete: true } },
-    verified: { evidence: { packets: [{ dataset: 'aa', rows }] }, report: { run: { first_receipt: new Date().toISOString() } } },
-    verifier, aaEfficiencyParser: parser, reviewerSource,
+    manifest: { datasets: [{ dataset: 'da', rows: rows.length }], coverage: { required_rows: rows.length, complete: true } },
+    verified: { evidence: { packets: [{ dataset: 'da', rows }] }, report: { run: { first_receipt: new Date().toISOString() } } },
+    verifier, reviewerSource,
   });
 }
 
@@ -285,7 +285,7 @@ test('CR-73.2: without the reviewer code version there is no fingerprint, so not
 test('CR-73.2: the criteria are part of the question being reused', () => {
   const [unit] = buildUnits();
   const withOtherCriteria = unitFingerprint({
-    kind: 'live-contract', id: 'aa',
+    kind: 'live-contract', id: 'da',
     inputs: { criteria: LIVE_CONTRACT_CRITERIA.map((c) => ({ id: c.id, text: c.text + '!' })) },
   });
   assert.notEqual(unit.fingerprint, withOtherCriteria);
@@ -335,7 +335,7 @@ test('CR-73.2 vendor: a cached extraction is only reusable while its numbers are
 
 test('CR-73.2: our own capture stamps drop out of the key, the hash beside them does not', () => {
   const row = {
-    source: { url: 'https://aa/api', sha256: 'a'.repeat(64), fetched_at: '2026-09-17T20:41:01.174Z' },
+    source: { url: 'https://designarena.example/api', sha256: 'a'.repeat(64), fetched_at: '2026-09-17T20:41:01.174Z' },
     staged: { name: 'Model', metadata: { leaderboard_source: { sha256: 'b'.repeat(64), fetched_at: '2026-09-17T20:41:01.449Z', retrieved_at: 'x', collected_at: 'y' } } },
     // A date the *source* publishes never sits next to our hash of the body, so it survives.
     published: { collected_at: '2026-09-10', value: 91.2 },
@@ -366,12 +366,12 @@ test('CR-73.2 vendor: an unbound input yields no key at all', () => {
 test('CR-73.2: the hit-rate tool reads stored packets and agrees with the shipped digest', async () => {
   const runsDir = await mkdtemp(join(tmpdir(), 'cr73-hitrate-'));
   const row = (id, sha, value) => JSON.stringify({ row_id: id, pointer: `$.data[${id.split('#')[1]}]`,
-    source: { url: 'https://aa/api', sha256: sha, fetched_at: new Date().toISOString() },
+    source: { url: 'https://source.example/api', sha256: sha, fetched_at: new Date().toISOString() },
     staged: { value }, extract: { value } });
   const writeRun = async (name, sha, value) => {
     const dir = join(runsDir, name, 'review', 'packets');
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, 'aa-001.txt'), `# live-evidence packet aa-001\ndataset: aa\n${row('aa#00001', sha, value)}\n${row('aa#00002', sha, value)}\n`);
+    await writeFile(join(dir, 'or-001.txt'), `# live-evidence packet or-001\ndataset: or\n${row('or#00001', sha, value)}\n${row('or#00002', sha, value)}\n`);
     await writeFile(join(dir, 'da-001.txt'), `# live-evidence packet da-001\ndataset: da\n${row('da#00001', sha, value)}\n`);
   };
   // Same bytes, fetched at different times → identical; then a changed body → not.
@@ -385,10 +385,10 @@ test('CR-73.2: the hit-rate tool reads stored packets and agrees with the shippe
 
   // The tool's digest is the same function the shipped key uses.
   const rows = await runRows(join(runsDir, '2026-09-17T01-00-00-000Z-1'));
-  const digest = datasetDigest(rows.get('aa'));
+  const digest = datasetDigest(rows.get('or'));
   assert.equal(digest.rows, 2);
   assert.deepEqual(digest.captures, ['a'.repeat(64)]);
-  assert.equal(digest.rows_sha256, datasetDigest(rows.get('aa')).rows_sha256);
+  assert.equal(digest.rows_sha256, datasetDigest(rows.get('or')).rows_sha256);
   // A run with no packets is skipped rather than counted as a match.
   await mkdir(join(runsDir, '2026-09-17T04-00-00-000Z-4'), { recursive: true });
   assert.equal(await runRows(join(runsDir, '2026-09-17T04-00-00-000Z-4')), null);

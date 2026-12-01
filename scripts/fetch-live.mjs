@@ -1,24 +1,18 @@
 #!/usr/bin/env node
-// Fetch live data from OpenRouter, ArtificialAnalysis, and DesignArena.
+// Fetch live data from OpenRouter and DesignArena.
 // Writes raw JSON snapshots into data/raw/. These snapshots are committed so the
 // app has a deterministic seed even when the upstream APIs are unreachable.
 import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { enrichArtificialAnalysis, MAX_METADATA_ROLLOUT_LAG } from "../lib/aa-metadata.mjs";
-import { parseArtificialAnalysisMetadata, parseArtificialAnalysisDeprecatedModels } from "../lib/aa-rsc.mjs";
 import { writeJSONAtomic } from "../lib/snapshot.mjs";
-import { refreshAaEfficiency } from "./fetch-aa-efficiency.mjs";
-import { AA_INDEX_FIELDS, aaIndexPageVersions, aaIndexRunMode, aaIndexVersionChangeMessage, assertAdoptionCoverage } from "../lib/aa-index-version.mjs";
-import { AA_LEGACY_API_URL, aaLegacyApiRetiredMessage } from "../lib/aa-legacy-api.mjs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { BOARD_REGISTRY_INCONSISTENT, absentIdentities, assertApprovedIdentityCoverage, assertIdentityCoverage, assertOpenRouterEndpointCoverage, assertMeasuredFields, captureLiveSource, classifyBoardAbsence, endpointIdentity, findBoardRekeys, planOpenRouterWithdrawals } from '../lib/live-source.mjs';
+import { BOARD_REGISTRY_INCONSISTENT, absentIdentities, assertApprovedIdentityCoverage, assertIdentityCoverage, assertOpenRouterEndpointCoverage, captureLiveSource, classifyBoardAbsence, endpointIdentity, findBoardRekeys, planOpenRouterWithdrawals } from '../lib/live-source.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RAW = join(__dirname, "..", "data", "raw");
 
-const AA_KEY = process.env.ARTIFICIAL_ANALYSIS_API_KEY || process.env.ARTIF_ANALYSIS_API_KEY || "";
 const UA = "BenchmarkHeaven/1.0 (+https://github.com/fstandhartinger/model-market-comparison)";
 
 /** CR-20260916: a source whose access was decided reads its scope from the recorded decision. */
@@ -42,8 +36,6 @@ async function getJSON(url, opts = {}, tries = 3) {
       if (!res.ok) {
         if (stopStatuses.includes(res.status)) stoppedHosts.add(host);
         if (res.status === 404 && url.endsWith('/endpoints')) await captureLiveSource(url, await res.text(), { status: 404 });
-        // CR-693: the retired AA route's 410 is the evidence review-live re-derives the withholding from.
-        if (res.status === 410 && url === AA_LEGACY_API_URL) await captureLiveSource(url, await res.text(), { status: 410 });
         throw Object.assign(new Error(`HTTP ${res.status} for ${url}`), { status: res.status });
       }
       const body = await res.text();
@@ -59,105 +51,6 @@ async function getJSON(url, opts = {}, tries = 3) {
       await sleep(800 * (i + 1));
     }
   }
-}
-
-async function getText(url, opts = {}, tries = 3) {
-  const host = new URL(url).host;
-  for (let i = 0; i < tries; i++) {
-    if (stoppedHosts.has(host)) throw Object.assign(new Error(`Source host stopped after access restriction: ${host}`), { status: 403 });
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(60_000), ...opts, headers: { "User-Agent": UA, ...(opts.headers || {}) } });
-      if (!res.ok) {
-        if (stopStatuses.includes(res.status)) stoppedHosts.add(host);
-        throw Object.assign(new Error(`HTTP ${res.status} for ${url}`), { status: res.status });
-      }
-      const body = await res.text();
-      if (/<title>just a moment|cf-chl-|g-recaptcha|hcaptcha/i.test(body.slice(0, 100000))) {
-        stoppedHosts.add(host);
-        throw Object.assign(new Error(`Challenge detected at ${url}`), { status: 403 });
-      }
-      await captureLiveSource(url, body);
-      return body;
-    } catch (e) {
-      if ([401, 403, 429].includes(e.status) || i === tries - 1) throw e;
-      await sleep(800 * (i + 1));
-    }
-  }
-}
-
-async function fetchArtificialAnalysis() {
-  console.log("→ ArtificialAnalysis models …");
-  if (!AA_KEY) throw new Error("Set ARTIFICIAL_ANALYSIS_API_KEY to fetch ArtificialAnalysis data");
-  // CR-693: the legacy route answers 410 since 2026-11-04 23:59 UTC; stop before any write with the marker (lib/aa-legacy-api.mjs).
-  const data = await getJSON(AA_LEGACY_API_URL, {
-    headers: { "x-api-key": AA_KEY },
-  }).catch((error) => { throw error.status === 410 ? Object.assign(new Error(aaLegacyApiRetiredMessage()), { status: 410 }) : error; });
-  const leaderboardHtml = await getText("https://artificialanalysis.ai/leaderboards/models");
-  const metadata = parseArtificialAnalysisMetadata(leaderboardHtml);
-  const apiModels = data.data || [];
-  let previous = {};
-  try { previous = JSON.parse(await readFile(join(RAW, "artificialanalysis.json"), "utf8")); }
-  catch (error) { if (error.code !== "ENOENT") throw error; }
-  let approvals = {};
-  try { approvals = JSON.parse(await readFile(join(RAW, 'source-change-approvals.json'), 'utf8')); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
-  // AA can legitimately retire or merge a model identity, but an unattended
-  // collector must never infer that from one response. An expiring approval is
-  // bound to both complete identity sets and the exact removed IDs.
-  assertApprovedIdentityCoverage(previous.models, apiModels, (m) => m.id, 'Artificial Analysis models', { approval: approvals.aa_models });
-  const priorModels = new Map((previous.models || []).map((m) => [m.id, m]));
-  // CR-629: on a new Intelligence Index major version the composite indexes are not comparable with the
-  // published ones, so they are left out of the withdrawal check; every single benchmark and price still has
-  // to pass it. The run then stops before any write, with the marker, and the daily keeps the published snapshot.
-  // CR-634: the snapshot records the index version it was collected under. The one reviewed adoption run (the
-  // previous snapshot is still on another major version) compares the index fields with nothing, exactly like the
-  // hold path; from then on v5 → v5 has the full withdrawal check. A page without a clean pinned statement is no
-  // adoption: the legacy snapshot then keeps its full check and fails closed.
-  const { changed: indexVersion, pinned: pinnedVersion, adoption, exemptIndexFields, indexVersion: snapshotVersion } = aaIndexRunMode(aaIndexPageVersions(leaderboardHtml), previous);
-  for (const model of apiModels) {
-    if (!model.evaluations || !model.pricing || typeof model.name !== 'string' || typeof model.slug !== 'string') throw new Error('AA missing model fields');
-    const old = priorModels.get(model.id);
-    const fields = [...new Set([...Object.keys(old?.evaluations || {}), ...Object.keys(model.evaluations)])];
-    if (exemptIndexFields) assertMeasuredFields(null, model.evaluations, AA_INDEX_FIELDS, `AA ${model.id}`);
-    assertMeasuredFields(old?.evaluations, model.evaluations, exemptIndexFields ? fields.filter((f) => !AA_INDEX_FIELDS.includes(f)) : fields, `AA ${model.id}`, { approvals: approvals.aa_measurements, modelId: model.id });
-    assertMeasuredFields(old?.pricing, model.pricing, ['price_1m_input_tokens', 'price_1m_output_tokens'], `AA ${model.id}`);
-  }
-  if (adoption) assertAdoptionCoverage(apiModels, `AA adoption of Intelligence Index v${pinnedVersion}`);
-  if (indexVersion) {
-    const scored = (field) => apiModels.filter((m) => typeof m.evaluations[field] === 'number').length;
-    const before = (field) => (previous.models || []).filter((m) => typeof m.evaluations?.[field] === 'number').length;
-    throw new Error(`${aaIndexVersionChangeMessage(indexVersion)}: a new index methodology needs review before it replaces the published values; ${AA_INDEX_FIELDS.map((f) => `${f} ${before(f)}→${scored(f)}`).join(', ')}`);
-  }
-  const { models, missing, retiredCount, extraCount } = enrichArtificialAnalysis(apiModels, metadata, previous, parseArtificialAnalysisDeprecatedModels(leaderboardHtml));
-  if (missing.length) {
-    console.log(`  warn: ${missing.length} API model(s) lack leaderboard metadata (mid-rollout), shipping with null metadata: ${missing.map((m) => m.name).join(", ")}`);
-  }
-  if (retiredCount) console.log(`  note: ${retiredCount} deprecated model(s) no longer on the leaderboard page keep their last published metadata (deprecated in the last snapshot or per the page's release list)`);
-  if (extraCount) console.log(`  note: leaderboard carries ${extraCount} extra metadata row(s) not in the v2 API yet`);
-  console.log(`  ${models.length} models`);
-  const target = join(RAW, "artificialanalysis.json");
-  const snapshot = {
-    source: "ArtificialAnalysis API v2",
-    endpoint: "https://artificialanalysis.ai/api/v2/data/llms/models",
-    metadata_endpoint: "https://artificialanalysis.ai/leaderboards/models",
-    collected_at: new Date().toISOString().slice(0, 10),
-    // CR-634: the leaderboard's own statement when it is clean, else the pinned major version the run passed under.
-    index_version: snapshotVersion,
-    count: models.length,
-    metadata_sync: {
-      api_count: apiModels.length,
-      leaderboard_count: metadata.size,
-      missing_model_ids: missing.map((model) => model.id),
-      retained_deprecated_count: retiredCount,
-      max_allowed_rollout_lag: MAX_METADATA_ROLLOUT_LAG,
-      note: "Missing leaderboard metadata is explicit and remains null; only a bounded publication lag is tolerated.",
-    },
-    models,
-  };
-  if (adoption) console.log(`  CR-634: adopting Intelligence Index v${pinnedVersion} (previous snapshot v${previous.index_version ?? '4.x'}); index fields start a new series`);
-  const efficiency = await refreshAaEfficiency({ target: join(RAW, "aa-efficiency.json"), evidenceDir: process.env.BH_EVIDENCE_DIR });
-  await writeJSONAtomic(target, snapshot);
-  console.log(`  ${efficiency.count} AA token-efficiency benchmark rows`);
 }
 
 async function fetchDesignArena() {
@@ -430,11 +323,12 @@ async function fetchOpenRouter({ efficiency = true } = {}) {
 async function main() {
   await mkdir(RAW, { recursive: true });
   const which = process.argv[2];
-  if (!which || which === "aa") await fetchArtificialAnalysis();
-  if (!which || which === "da") await fetchDesignArena();
-  if (!which || which === "or") await fetchOpenRouter();
-  if (which === "or-prices") await fetchOpenRouter({ efficiency: false });
-  if (which && !["aa", "da", "or", "or-prices"].includes(which)) throw new Error(`Unknown source ${which}`);
+  if (which === "aa") throw new Error("Artificial Analysis legacy Data API collection is retired.");
+  if (!which) { await fetchDesignArena(); await fetchOpenRouter(); }
+  else if (which === "da") await fetchDesignArena();
+  else if (which === "or") await fetchOpenRouter();
+  else if (which === "or-prices") await fetchOpenRouter({ efficiency: false });
+  else if (which !== "aa") throw new Error(`Unknown source ${which}`);
   console.log("✓ live fetch complete");
 }
 

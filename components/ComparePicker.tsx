@@ -15,7 +15,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 
 /** CR-36.1 / F-95: the Compare "Add a model" picker — a listbox under the input (a full-width sheet on phones),
  *  one option per model (CR-36.2), keyboard ↑ ↓ Enter Esc with aria-activedescendant. */
-export function ComparePicker({ families, picks, onPick, max = 4, topHeading = 'Top by AA Intelligence Index', footer, autoFocus = false, onClose }: {
+export function ComparePicker({ families, picks, onPick, max = 4, topHeading, footer, autoFocus = false, onClose }: {
   families: CompareFamily[]; picks: string[]; onPick: (id: string) => void; max?: number;
   /** F-106: the Simple view reuses this picker over its own list and score. */
   topHeading?: string; footer?: React.ReactNode; autoFocus?: boolean; onClose?: () => void;
@@ -24,6 +24,7 @@ export function ComparePicker({ families, picks, onPick, max = 4, topHeading = '
   const [phone, setPhone] = useState(false), [sheetTop, setSheetTop] = useState(0);
   const listId = useId(), inputRef = useRef<HTMLInputElement>(null), sheetInputRef = useRef<HTMLInputElement>(null);
   const full = picks.length >= max;
+  const primaryScoreLabel = families.find((family) => family.scoreLabel)?.scoreLabel ?? 'retained benchmark';
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767.98px)'), on = () => setPhone(mq.matches);
     on(); mq.addEventListener('change', on); return () => mq.removeEventListener('change', on);
@@ -32,12 +33,12 @@ export function ComparePicker({ families, picks, onPick, max = 4, topHeading = '
   const needle = query.trim().toLowerCase();
   const { heading, options, more } = useMemo(() => {
     const pool = families.filter((f) => !pickedFamilies.has(f.id) && !f.variants.some((v) => pickedFamilies.has(v)));
-    if (!needle) return { heading: topHeading, options: pool.filter((f) => f.current && f.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name)).slice(0, TOP_N), more: 0 };
+    if (!needle) return { heading: topHeading ?? `Top by ${primaryScoreLabel}`, options: pool.filter((f) => f.current && f.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name)).slice(0, TOP_N), more: 0 };
     const tokens = needle.split(/\s+/);
     const hits = pool.filter((f) => { const hay = `${f.name} ${f.org}`.toLowerCase(); return tokens.every((t) => hay.includes(t)); })
       .sort((a, b) => a.name.localeCompare(b.name) || a.org.localeCompare(b.org));
     return { heading: 'Matches', options: hits.slice(0, MAX_MATCHES), more: Math.max(0, hits.length - MAX_MATCHES) };
-  }, [families, pickedFamilies, needle, topHeading]);
+  }, [families, pickedFamilies, needle, primaryScoreLabel, topHeading]);
   useEffect(() => { setActive(0); }, [needle, open]);
   useEffect(() => {
     if (!open || !phone) return;
@@ -76,7 +77,7 @@ export function ComparePicker({ families, picks, onPick, max = 4, topHeading = '
           <span className="flex min-w-0 items-center gap-2">
             <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: orgColor(f.org) }} />
             <span className="min-w-0 flex-1 truncate font-medium" data-option-name={f.name}><Highlight text={f.name} query={query.trim()} /></span>
-            <span className="tabular shrink-0 text-sm font-semibold">{f.score == null ? <span className="bh-muted font-normal">—</span> : f.score.toFixed(1)}{f.score != null && f.scoreEstimated ? <span className="ml-1 text-[10px] font-normal text-amber-300/90" title="Estimated from the v4.x score; AA has not rescored this model on v5.0">est.</span> : null}</span>
+            <span className="tabular shrink-0 text-sm font-semibold" title={f.scoreLabel ?? undefined}>{f.score == null ? <span className="bh-muted font-normal">—</span> : f.score.toFixed(1)}</span>
           </span>
           <span className="bh-muted block truncate pl-4 text-xs">{[f.org, month && `released ${month}`, f.variants.length > 1 && `best of ${f.variants.length} variants`, !f.current && 'retired'].filter(Boolean).join(' · ')}</span>
         </li></Fragment>;
@@ -84,7 +85,7 @@ export function ComparePicker({ families, picks, onPick, max = 4, topHeading = '
     </ul>
     {!options.length && <p className="bh-muted px-3 py-3 text-sm" role="status">No model matches “{query.trim()}”.</p>}
     {more > 0 && <p className="bh-muted px-3 py-2 text-xs">{more} more — keep typing to narrow the list.</p>}
-    {/* CR-63.17: no score footer under an empty result. */}{options.length > 0 && <p className="bh-muted border-t border-line px-3 py-1.5 text-[11px]">{footer ?? <>Score: AA Intelligence Index v5.0 of the strongest variant (est. = estimated from v4.x) · <AaCredit /></>}</p>}
+    {/* CR-63.17: no score footer under an empty result. */}{options.length > 0 && <p className="bh-muted border-t border-line px-3 py-1.5 text-[11px]">{footer ?? <>Score: {primaryScoreLabel} of the strongest variant{primaryScoreLabel.startsWith('AA ') ? <> · <AaCredit /></> : null}</>}</p>}
   </div>;
 
   return <form className="relative flex min-w-[min(100%,16rem)] flex-1 items-center gap-2 sm:max-w-sm" onSubmit={(e) => { e.preventDefault(); if (open) choose(options[active]); else setOpen(true); }}>
