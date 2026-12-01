@@ -27,9 +27,10 @@ import sla_decision
 SOURCE = "fastlane-refund-approval"
 WINDOW = 24 * 3600
 MAX_CARDS = 3  # an expired card is asked again at most twice; then the order waits for an operator
+SLA_REFUND_REASONS = ("sla_missed", "sla_48h_payment")
 REASONS = {
-    "sla_missed": "Der zahlende Kunde hat 48 h nach Zahlung kein Ergebnis (Frist {deadline}); zugesagt ist die Erstattung.",
-    "sla_48h_payment": "Das Ergebnis kam erst nach der 48-h-Frist; zugesagt ist die Erstattung.",
+    "sla_missed": "Volle Erstattung auf Anfrage (Frist {deadline}).",
+    "sla_48h_payment": "Volle Erstattung auf Anfrage.",
     "operator_refusal": "Ein Agent hat die Bestellung zur Erstattung markiert.",
     "source_review_failed": "Alte Ablehnung aus der Quellcode-Prüfung.",
 }
@@ -48,6 +49,10 @@ SETTLED = {"refund": "Du hast Zurückzahlen getippt; der Refund-Worker zahlt den
            "expired": "Die Buttons sind unbeantwortet abgelaufen; es wurde nichts erstattet."}
 
 
+def _refund_label(kind: str | None) -> str:
+    return "Zurückzahlen" if kind in SLA_REFUND_REASONS else "Zurückzahlen (empfohlen)"
+
+
 def caption(row: dict, kind: str, deadline: str) -> str:
     rid = str(uuid.UUID(str(row["id"])))
     amount = row.get("amount_total")
@@ -61,9 +66,12 @@ def caption(row: dict, kind: str, deadline: str) -> str:
                  "source_review_failed": "Die Quellcode-Prüfung hat die Bestellung von {customer}, {model} abgelehnt"}[kind]
     context = decision_context_line(row, f"{situation}: {money}{f' ({eur})' if eur else ''} zurückzahlen?"
                                     ).replace(" für the customer,", " für den Kunden,").replace(" von the customer,", " des Kunden,")
+    suggestion = "Zurückzahlen."
+    if kind in SLA_REFUND_REASONS:
+        suggestion = "Bei Erstattungswunsch zurückzahlen."
     return (f"🧑 DU BIST DRAN\n{context}\n\n🧑 Für dich\n"
-            "- Vorschlag: Zurückzahlen.\n"
-            f"  Effect: Zurückzahlen (empfohlen) = zahlt {money} zurück, endgültig. "
+            f"- Vorschlag: {suggestion}\n"
+            f"  Effect: {_refund_label(kind)} = zahlt {money} zurück, endgültig. "
             "Nicht zurückzahlen = nichts wird erstattet.\n"
             f"  Why: {REASONS[kind].format(deadline=deadline)}\n"
             "  Steps:\n  1. Tippe Zurückzahlen oder Nicht zurückzahlen.\n"
@@ -72,7 +80,7 @@ def caption(row: dict, kind: str, deadline: str) -> str:
 
 
 def _keyboard(state: dict) -> list:
-    return [[{"text": "Zurückzahlen (empfohlen)", "callback_data": state["refund_key"]},
+    return [[{"text": _refund_label(state.get("kind")), "callback_data": state["refund_key"]},
              {"text": "Nicht zurückzahlen", "callback_data": state["decline_key"]}]]
 
 
