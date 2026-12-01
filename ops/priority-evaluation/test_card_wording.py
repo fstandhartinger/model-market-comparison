@@ -10,6 +10,8 @@ from unittest import mock
 sys.path.insert(0, '/home/flori/bin')  # notify imports its sibling helpers (card_footer, repeat_lint)
 
 HERE = Path(__file__).resolve().parent
+NOTIFY = Path('/home/flori/bin/notify')
+LOCAL_NOTIFY = NOTIFY.is_file() and NOTIFY.resolve().name == 'notify'
 sys.path.insert(0, str(HERE))
 spec = importlib.util.spec_from_file_location('card_wording_controller_test', HERE / 'autopickup.py')
 c = importlib.util.module_from_spec(spec)
@@ -125,7 +127,7 @@ class CardWording(unittest.TestCase):
                     self.assertIn('Bei Erstattungswunsch zurückzahlen.', card)
                     self.assertNotIn('Zurückzahlen (empfohlen)', card)
 
-    @unittest.skipUnless(Path('/home/flori/bin/notify').is_file(), 'installed Sandy notifier is unavailable')
+    @unittest.skipUnless(LOCAL_NOTIFY, 'local Sandy notifier is unavailable')
     def test_actual_notify_contract_and_compaction(self):
         loader = importlib.machinery.SourceFileLoader('actual_notify_card_test', '/home/flori/bin/notify')
         notify_spec = importlib.util.spec_from_loader(loader.name, loader)
@@ -140,7 +142,7 @@ class CardWording(unittest.TestCase):
             self.assertLessEqual(len(compact), 500)
             self.assertEqual(notify.card_lint(compact), [])
 
-    @unittest.skipUnless(Path('/home/flori/bin/notify').is_file(), 'installed Sandy notifier is unavailable')
+    @unittest.skipUnless(LOCAL_NOTIFY, 'local Sandy notifier is unavailable')
     def test_every_operational_card_callsite_and_approval_caption(self):
         loader = importlib.machinery.SourceFileLoader('actual_notify_all_cards', '/home/flori/bin/notify')
         nspec = importlib.util.spec_from_loader(loader.name, loader)
@@ -192,7 +194,7 @@ class CardWording(unittest.TestCase):
             notify.validate_format(short, 'now', ask_minutes=960)
             self.assertEqual(notify.card_lint(short), [])
 
-    @unittest.skipUnless(Path('/home/flori/bin/notify').is_file(), 'installed Sandy notifier is unavailable')
+    @unittest.skipUnless(LOCAL_NOTIFY, 'local Sandy notifier is unavailable')
     def test_long_model_name_cards_pass_notify(self):
         # Urgent card q1792346705: an 83-character model name kept the context line at 222 characters even
         # with the short link, so the change-request approval card never reached Florian.
