@@ -10,7 +10,6 @@ import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
 import { AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
 import { publicDataset, retireLegacyAaFields } from '../../lib/retired-aa-fields.mjs';
-import { AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
 import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_SOURCE_KEY, CODING_AGENT_VERSION, CODING_AGENT_VERSION_CHANGED, FROZEN_CODING_AGENT_FILES, codingAgentShrinkRetentionAllowed } from '../../lib/aa-coding-agents.mjs';
 import { COMMIT_TRAILER, assessCommitScope, npmTestRecord, parseScope, parseStatusPorcelain, pricesScopeViolations, selectProducerCritic, sourceFreshnessErrors, staleCollectorDigestLines } from './policy.mjs';
 import { executeNotifications } from './notify.mjs';
@@ -46,19 +45,12 @@ export function matchesPublishedSnapshot(published, expected) {
   return ['bundled', 'postgres'].includes(_source) && isDeepStrictEqual(snapshot, expected);
 }
 
-// Price refreshes skip fetch-aa but still publish a rebuilt dataset with the
-// legacy source snapshots. Apply the same approval window at publication time.
-export function assertDailyAaPublicationAllowed(dataset, at = new Date()) {
-  const legacySources = ['artificialanalysis', 'artificialanalysis_v4', 'aa_efficiency', 'aa_efficiency_v4'];
-  if (at.toISOString().slice(0, 10) > AA_RETENTION_LAST_DAY
-      && legacySources.some((key) => dataset.sources?.[key] != null)) {
+// Apply the same cutoff in both scopes and before every push retry.
+export function assertDailyAaPublicationAllowed(dataset, at = new Date(), projection) {
+  if (at.toISOString().slice(0, 10) <= AA_RETENTION_LAST_DAY) return;
+  const expected = projection ?? publicDataset(retireLegacyAaFields(dataset));
+  if (!isDeepStrictEqual(dataset, expected)) {
     throw new Error(`Daily publication still contains retired AA fields. The retention approval ended after ${AA_RETENTION_LAST_DAY} UTC.`);
-  }
-}
-
-export function assertRepositorySnapshotPublishable(candidate, projection, at = new Date()) {
-  if (at.toISOString().slice(0, 10) > AA_RETENTION_LAST_DAY && !isDeepStrictEqual(candidate, projection)) {
-    throw new Error('Legacy AA repository publication expired after 2026-12-06 UTC. Publish only the retired-field-free dataset.');
   }
 }
 
@@ -540,7 +532,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     report.changed_paths = scope.allowed;
     if (!dryRun && scope.allowed.length) {
       const expectedPublicSnapshot = publicDataset(retireLegacyAaFields(after));
-      assertRepositorySnapshotPublishable(after, expectedPublicSnapshot);
+      assertDailyAaPublicationAllowed(after, new Date(), expectedPublicSnapshot);
       await git('stage-data', ['add', '--', ...scope.allowed], work);
       const userName = await git('git-name', ['config', 'user.name']);
       const userEmail = await git('git-email', ['config', 'user.email']);
@@ -559,7 +551,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
           // but only ever pushes the exact bytes the gate already verified (datasetSha256 below).
           return withPushRetry({
             git, remoteUrl, work, verifyDatasetSha256: datasetSha256,
-            beforePush: () => assertRepositorySnapshotPublishable(after, expectedPublicSnapshot),
+            beforePush: () => assertDailyAaPublicationAllowed(after, new Date(), expectedPublicSnapshot),
           });
         },
       });
