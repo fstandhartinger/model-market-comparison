@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { runDaily, matchesPublishedSnapshot, linkDryRunDependencies } from '../ops/daily/daily.mjs';
+import { runDaily, matchesPublishedSnapshot, linkDryRunDependencies, assertRepositorySnapshotPublishable } from '../ops/daily/daily.mjs';
 import { assessCommitScope, parseStatusPorcelain } from '../ops/daily/policy.mjs';
 import { publicDataset, retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 const exec = promisify(execFile);
@@ -81,4 +81,14 @@ test('deployment equality permits the API runtime marker but rejects any changed
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', extra: true }, expected), false);
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', sources: { openrouter: '2026-01-02' } }, expected), false);
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', models: [{ ...expected.models[0], price: 3 }] }, expected), false);
+});
+
+test('repository publication requires the retired-field-free dataset after the approved UTC day', () => {
+  const raw = { models: [{ id: 'fixture', aa_speed: { output_tps: 20 } }] };
+  const projection = publicDataset(retireLegacyAaFields(raw));
+  const lastApproved = new Date('2026-12-06T23:59:59Z');
+  const firstExpired = new Date('2026-12-07T00:00:00Z');
+  assert.doesNotThrow(() => assertRepositorySnapshotPublishable(raw, projection, lastApproved));
+  assert.throws(() => assertRepositorySnapshotPublishable(raw, projection, firstExpired), /publication expired/);
+  assert.doesNotThrow(() => assertRepositorySnapshotPublishable(projection, projection, firstExpired));
 });
