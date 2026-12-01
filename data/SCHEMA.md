@@ -95,6 +95,13 @@ the unadjusted mean is exposed as `composite_base` by `/api/models`),
 refit from Epoch's official performance and difficulty exports and is null below two
 qualifying software benchmarks.
 
+The Composite uses a dated calibration from the public ranking inputs. Epoch
+is linked to Coding Agent using overlapping models. Each DesignArena board
+is linked to the mean of the available Coding Agent and Epoch scores on its
+overlapping models. Daily refreshes score against the same reference. To verify
+its provenance, run `node scripts/build-composite-calibration.mjs --check --dataset PATH`
+against the dated source snapshot identified by the calibration's dataset hash.
+
 ## Normalization
 
 `build-dataset.mjs` reduces every source's model label to a canonical `family_key`
