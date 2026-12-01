@@ -1,7 +1,7 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-11-30",
+  "collected_at": "2026-12-01",
   "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing. Record those checks in docs_sources. See mistral.method.md.",
   "models": [
     {
@@ -87,22 +87,14 @@
       "notes": "open-weight edge model",
       "api_model_id": "ministral-3b-latest",
       "source_name": "Ministral 3 (3B)"
-    },
-    {
-      "model_name": "Codestral",
-      "provider_org": "Mistral",
-      "input_per_1m_usd": 0.3,
-      "output_per_1m_usd": 0.9,
-      "region": "eu",
-      "notes": "Premier coding model",
-      "api_model_id": "codestral-latest",
-      "source_name": "Codestral"
     }
   ],
-  "response_sha256": "6c41e78cab253a46e9b5d91f49149eb64cc1393dd775e1f0ecb124639fb49d90",
+  "response_sha256": "0878383a703bdb1301c839d0682d4dd59d7cdfff717416dcfcab4f124186c30a",
   "diff": {
     "added": [],
-    "removed": [],
+    "removed": [
+      "Codestral"
+    ],
     "price_changed": [],
     "cache_read_dropped": []
   },

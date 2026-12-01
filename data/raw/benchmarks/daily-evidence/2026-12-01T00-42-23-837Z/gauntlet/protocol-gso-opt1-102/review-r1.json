@@ -1,0 +1,23 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "gso::opt1-102-c2-version-status",
+      "severity": "major",
+      "location": "gso::opt1-102 / version_status / version",
+      "evidence": "Neither Source 1 (protocol excerpt) nor Source 2 (leaderboard.json) publishes any release identifier for this board. The only identifiers are the 'Opt@1' setting and metadata.total_tasks: 102. Criterion c2 defines version_status 'published' as requiring a maintainer-published release identifier that the version copies; absent such an identifier, the page supports 'snapshot', not 'published'. The row's version 'opt1-102' is a derived identity, not a copied maintainer release identifier.",
+      "repair": "Change version_status to 'snapshot' and set version to the dated identity 'snapshot-2026-12-01' (the capture date), unless a genuine maintainer-published release identifier for this board is found in the full un-excerpted page."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Source 1 is an excerpt; a release identifier could theoretically appear in the unshown portion of the full page, although leaderboard.json also contains none, so the current evidence does not support version_status 'published'.",
+    "I cannot independently verify owner-executed hash, transport, or qualification checks; those are outside my read-only scope."
+  ],
+  "missing_evidence": []
+}

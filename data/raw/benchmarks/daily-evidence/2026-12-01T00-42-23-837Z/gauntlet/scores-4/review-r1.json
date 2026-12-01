@@ -1,0 +1,26 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "fc9981978d5907eb88badf2fa3eb0aa9f26655b763489faebc247f1a64110594",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "benchmark-version-snapshot",
+      "severity": "blocker",
+      "location": "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10 (fields benchmark_id/id)",
+      "evidence": "Primary source PDF Table 6 only labels 'SWE-Bench Verified (Resolved)' and does not mention any snapshot date. The row's benchmark_id and id include 'snapshot-2026-09-10', which is not present in the supplied evidence. Therefore the benchmark version is not verified.",
+      "repair": "Remove the snapshot suffix from benchmark_id/id unless primary evidence for the snapshot version is added; otherwise the row should be revised to use only the source-supported benchmark name (e.g., swe-bench-verified)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-conducted hash and transport/qualification checks are out of my read-only scope; I cannot independently verify source sha256 or file integrity.",
+    "Publication date of arXiv 2412.19437v2 is not explicitly shown in the captured PDF text; the URL identifier implies December 2024, but that is not in the evidence. The row's published_at is null, so no specific claim is made."
+  ],
+  "missing_evidence": []
+}

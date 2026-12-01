@@ -1,0 +1,57 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 5,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / version_status, version",
+      "evidence": "SPEC.md and leaderboard.json publish no release identifier for this board; leaderboard has schema_version 1 and generated_from_summary.tag v2, neither matches row version 'rtx-pro-6000', which is the hardware name. Thus version_status 'published' is unsupported.",
+      "repair": "Set version_status to 'snapshot' and version to snapshot-<date>, or provide evidence of a published board release identifier that the version copies."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / description",
+      "evidence": "SPEC.md perfect stack lists 01 glm52_fused_moe as GLM-5.3 Fused MoE; the row description says GLM-5.2. This is a benchmark-identity/description mismatch.",
+      "repair": "Change 'GLM-5.2' to 'GLM-5.3' in the description."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / version_guard",
+      "evidence": "SPEC.md states problem 04 was retired 2026-11-09 and the deck stays at three; version_guard requires a 'stated four-problem deck'.",
+      "repair": "Update version_guard to reference the current three-problem deck."
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / scoring.notes",
+      "evidence": "Notes claim an active problem 04 with SPS anchor 150M, muse/spark-1.3 bug cell 0.2056 on 04, deepseek-v4-pro reward_hack on 04, and Opus 5 at 196.10% on 04. SPEC retires problem 04 and captured leaderboard.json contains no problem 04 or these cells/values.",
+      "repair": "Remove all problem-04-specific claims and unverifiable values; describe only the three-problem deck and values actually present in the captured leaderboard."
+    },
+    {
+      "id": "F5",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / scoring.notes (ranked-list/exclusion claim)",
+      "evidence": "Source per_problem.03.ranked_passes includes kinetic-claude/kinetic-0715[1m] at 0.0622, contradicting the note that the ranked list 'still holds two audited-but-excluded cells the rule rejects' with one of them on retired problem 04.",
+      "repair": "Re-state the exclusion logic using the actual ranked_passes and annotation_verdict values; remove references to a problem-04 muse cell."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Read-only critic; did not recompute hashes or execute transport/qualification checks, which the owner separately performs.",
+    "If 'tag': 'v2' in leaderboard generated_from_summary is treated as a published release identifier, the row's version 'rtx-pro-6000' still does not copy it, so version_status 'published' remains unsupported.",
+    "Source 6 activity summary (10 model rows changed) is treated as affirmative evidence for status 'active'; I did not independently re-derive it.",
+    "The reason listed for problem-04 retirement (rewarded plain fp16) is protocol text and was not independently verified."
+  ],
+  "missing_evidence": []
+}

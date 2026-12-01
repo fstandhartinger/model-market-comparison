@@ -1,0 +1,36 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "68827586a32d98eb0ad8c6501da6934a0e9184c230fc496816f2bc5f0c1ebe65",
+  "round": 2,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "blocker",
+      "location": "source.published_at",
+      "evidence": "Primary source content includes 'December 9, 2025' as the article date; the row sets published_at to null.",
+      "repair": "Set published_at to 2025-12-09 (or an equivalent timestamp) based on the primary article date; if null is intended, document the mapping."
+    },
+    {
+      "id": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "blocker",
+      "location": "benchmark_id / benchmark version",
+      "evidence": "Primary evidence only states 'SWE-bench Verified'; no snapshot or version '2026-09-10' appears in the source. The row's benchmark_id includes 'snapshot-2026-09-10', which cannot be verified against primary evidence.",
+      "repair": "Either remove the unsupported snapshot component from benchmark_id or supply primary evidence that explicitly specifies the snapshot date; otherwise the benchmark version claim remains unverified."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute SHA-256 hashes or execute transport/qualification checks; those are owner-delegated.",
+    "The model_id variant 'default' and source_id are not explicitly stated in the primary text but align with the fixed subject identity; no alias inference was made.",
+    "The snapshot-2026-09-10 may be an internal canonical version, but no primary evidence supports it."
+  ],
+  "missing_evidence": [
+    "Publication date (December 9, 2025) present in primary evidence but absent from the row (published_at is null)."
+  ]
+}

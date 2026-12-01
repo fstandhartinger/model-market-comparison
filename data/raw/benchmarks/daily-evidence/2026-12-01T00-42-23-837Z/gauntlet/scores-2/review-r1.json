@@ -1,0 +1,21 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "92b5b41c8aadb129124f96412232056a6facf5044bac1a6a6ca9f134de1acda5",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute row or source SHA-256 hashes; binding to owner-computed hashes is assumed.",
+    "The source footnote on output length classifies 81,920 tokens only for 'reasoning and coding tasks' and 32,768 for other tasks, without explicitly listing agent benchmarks; the candidate's protocol wording ('32,768 tokens (81,920 for highly challenging tasks)') is a faithful transcription and I treat it as acceptable.",
+    "Transport/qualification checks were not independently executable by me; owner receipt and qualification data are consistent with the stated producer model."
+  ],
+  "missing_evidence": []
+}

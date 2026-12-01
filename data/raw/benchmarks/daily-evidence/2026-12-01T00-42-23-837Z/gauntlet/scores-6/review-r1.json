@@ -1,0 +1,27 @@
+{
+  "artifact_id": "scores-6",
+  "artifact_sha256": "3bfe7c6095cad25c0c70623e68566274ab31b6ec434f54aef045a68de6903234",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "missing-source-date",
+      "severity": "blocker",
+      "location": "source.published_at",
+      "evidence": "Row sets published_at to null; packet contains no exact publication/update date for arXiv 2412.19437v2. Subject states 'December 2024 update' but no specific date is provided in primary evidence or artifact fields.",
+      "repair": "Obtain and record the exact publication or update date of arXiv 2412.19437v2 (e.g., from arXiv metadata) and populate source.published_at accordingly, then re-verify against primary evidence."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently recompute row/artifact SHA-256 hashes or execute transport/qualification checks; relies on supplied hashes and producer receipt. The month/year reference 'December 2024' in subject is treated as insufficient for exact source-date verification when the artifact declares published_at null."
+  ],
+  "missing_evidence": [
+    "Exact publication/update date of arXiv 2412.19437v2 (row's source.published_at is null and the packet lacks that date)"
+  ]
+}
