@@ -172,7 +172,7 @@ STEP_LIMITS = {
     "finalize": 30,
     "result_mail": 10, "xpost": 1, "xpost_receipt": 6, "refund_notice": 10,
     "sla24_handoff": 8, "sla36_handoff": 8, "t18_parity_decision": 8, "t18_standard_prep": 8,
-    "native_api_release_handoff": 8,
+    "native_api_release_handoff": 8, "v16_measured_delivery_handoff": 3,
 }
 BACKOFF_BASE_SECONDS = 300
 BACKOFF_CAP_SECONDS = 7200
@@ -409,6 +409,7 @@ IMMEDIATE_RETRY_HOLD_REASONS = frozenset({"v16_admitted_reroute"})
 HOLD_RETRY_BACKOFF_MINUTES = (15, 30, 60, 120)
 HOLD_MAX_RETRIES = len(HOLD_RETRY_BACKOFF_MINUTES)
 BOARD_HANDOFF_THREAD = "11"  # "JevBench releases" (was the stale allout-ops-20260929 thread)
+PAID_RESULT_FALLBACK_OWNER = "fastlane-sla-20261004"
 
 # git stderr patterns that mean "try again later", not "the customer's link is wrong".
 TRANSIENT_FETCH_RE = re.compile(
@@ -2308,11 +2309,56 @@ def rescue_card(row: dict[str, Any], reason: str, *, exhausted: bool = False) ->
             "- Refunds require a separate approval card.")
 
 
+def handoff_v16_measured_delivery(row: dict[str, Any], state: dict[str, Any],
+                                  effects: Effects, now: datetime) -> bool:
+    """Wake the delivery owner when only the separate v1.6 release path remains."""
+    rid = request_id(row.get("id"))
+    if row.get("status") not in ("paid", "review_passed") or row.get("stripe_mode") != "live" \
+            or row.get("synthetic_test") is not False or row.get("result_delivered_at") or active_hold(row) \
+            or row.get("refund_id") or row.get("refund_decision"):
+        return False
+    score = state.get("official_measurement")
+    admission = state.get("v16_profile_admission")
+    if not isinstance(score, dict) or score.get("request_id") != rid or score.get("verdict") != "PASS" \
+            or not isinstance(admission, dict) or admission.get("verdict") != "ACCEPTED":
+        return False
+    inputs = score.get("inputs")
+    generations = state.get("v16_official_measurements")
+    generation = inputs.get("generation") if isinstance(inputs, dict) else None
+    if not isinstance(generation, str) or not generation or admission.get("generation", generation) != generation \
+            or not isinstance(generations, dict) or generations.get(generation) != score:
+        return False
+    name = "v16_measured_delivery_handoff"
+    if not step_due(state, name, now):
+        return step(state, name)["status"] != "exhausted"
+    deadline = deadline_for(row)
+    evidence = job_directory(rid, JOB_ROOT) / "results/OFFICIAL-SCORES.json"
+    owner = wake_owner(row, state)
+    if owner == WAKE_FALLBACK:
+        owner = PAID_RESULT_FALLBACK_OWNER
+    message = (f"Fast-lane order {order_ref(rid)} has a host-scored v1.6 generation. Independently recompute from "
+               "the existing host measurement receipt, then deliver promptly through the approved transactional "
+               "result path and record the audited send. For public orders, advance the release in parallel. "
+               f"Payment deadline {deadline.isoformat()}. Aggregate evidence: {evidence}.")
+    begin_attempt(state, name, now)
+    try:
+        posted = effects.board(message, owner, thread=BOARD_HANDOFF_THREAD)
+    except (OSError, subprocess.SubprocessError):
+        posted = False
+    if posted:
+        entry = board_entry_id(effects)
+        finish_ok(state, name, now, **({"entry": entry} if entry is not None else {}))
+        return True
+    return not finish_fail(state, name, "board_post_failed")
+
+
 def operational_escalate(row: dict[str, Any], state: dict[str, Any], effects: Effects,
                          now: datetime, reason: str, *, exhausted: bool) -> None:
     """A hold that will not clear itself gets one urgent card per order+reason plus a #11 handoff."""
     rid = request_id(row.get("id"))
     operational = state.get("operational_hold")
+    if reason == "v16_cohort_public_release_required" and handoff_v16_measured_delivery(row, state, effects, now):
+        return
     if rid == "acad951a-1b9d-4f3c-a449-350d1c04bd23" \
             and reason == "source_access_recovered_pending_review" \
             and isinstance(operational, dict) and operational.get("reason") == reason \
@@ -6636,8 +6682,8 @@ def evaluate_v16_generation(rid: str, job_dir: Path) -> int:
         if not v16_adoption.baseline_complete(package):
             raise measurement_dispatch.OperationalHold("v16_completed_cohort_baseline_required")
         score_measurement(rid, job_dir)
-        # The existing renderer/delta contract is a v1.5 addendum. A separately
-        # reviewed cohort-tab release must be supplied before normal finalization.
+        # The legacy renderer cannot publish this cohort. The next pickup cycle
+        # hands off measured delivery while Release handles the v1.6 public row.
         raise measurement_dispatch.OperationalHold("v16_cohort_public_release_required")
     except (ValueError, OSError, KeyError, PickupError) as exc:
         state = load_state(rid)
