@@ -295,3 +295,27 @@ test('payment time comes only from a plausible signed event creation time', () =
   assert.equal(paidAtFromStripeEvent(1_789_999_000.5, now), null);
   assert.equal(paidAtFromStripeEvent(undefined, now), null);
 });
+
+test('ranked text checkout requires a current offer and leaves mixed orders paused', async () => {
+  const { rankedTextCheckoutOffer, isPriorityCheckoutPaused } = await import('../lib/submission-shared.mjs');
+  const now = Date.parse('2026-12-01T12:00:00Z');
+  const offer = { id: 'a'.repeat(64), closesAt: '2026-12-01T13:00:00Z', comparisonDate: '2026-12-04' };
+  const expected = { id: offer.id, comparisonDate: offer.comparisonDate, expiresAt: Date.parse(offer.closesAt) / 1000 };
+
+  assert.deepEqual(rankedTextCheckoutOffer(offer, now), expected);
+  assert.equal(rankedTextCheckoutOffer(offer, Date.parse('2026-12-01T12:25:00Z')), null);
+  assert.equal(rankedTextCheckoutOffer(offer, Date.parse('2026-11-30T12:00:00Z')), null);
+  assert.equal(rankedTextCheckoutOffer({ ...offer, comparisonDate: '2026-02-31' }, now), null);
+  assert.equal(rankedTextCheckoutOffer({ ...offer, comparisonDate: '2026-12-01' }, now), null);
+  assert.equal(rankedTextCheckoutOffer({ ...offer, id: 'stale' }, now), null);
+
+  assert.equal(isPriorityCheckoutPaused(['jevbench']), true);
+  assert.equal(isPriorityCheckoutPaused(['jevbench'], true), false);
+  assert.equal(isPriorityCheckoutPaused(['jevbench', 'imagejevbench'], true), true);
+  assert.equal(isPriorityCheckoutPaused(['imagejevbench']), false);
+  assert.equal(isPriorityCheckoutPaused(['audiojevbench']), false);
+
+  const submission = validatePrioritySubmission(valid({ rankedOfferId: offer.id })).value;
+  assert.equal(submission.rankedOfferId, offer.id);
+  assert.equal(validatePrioritySubmission(valid({ rankedOfferId: 'stale' })).value.rankedOfferId, undefined);
+});

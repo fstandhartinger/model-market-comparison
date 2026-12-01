@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, TEXT_CHECKOUT_PAUSED_MESSAGE,
-  type FollowupBenchmark, type FollowupOption,
+  type FollowupBenchmark, type FollowupOption, type RankedTextCheckoutOffer,
 } from '../lib/submission-shared.mjs';
 
 type Tier = 'api_or_small_open' | 'large_open_gpu';
@@ -23,8 +23,9 @@ const BENCH_HELP: Record<FollowupBenchmark, string> = {
 };
 const FAST_NOTE_AUDIO = 'AudioJevBench joins the regular queue';
 
-export function ModelSubmissionForm({ followups, formToken, prices, testMode }: {
+export function ModelSubmissionForm({ followups, formToken, prices, testMode, rankedTextOffer }: {
   followups: FollowupOption[]; formToken: string; prices: Record<Tier, number>; testMode: boolean;
+  rankedTextOffer: RankedTextCheckoutOffer | null;
 }) {
   const [benchmarks, setBenchmarks] = useState<FollowupBenchmark[]>([]);
   const [followup, setFollowup] = useState('');
@@ -51,7 +52,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
   const fastBenchmarks = fastLaneSubset(benchmarks);
   const audioTicked = benchmarks.includes('audiojevbench');
   const audioOnly = benchmarks.length > 0 && fastBenchmarks.length === 0;
-  const checkoutPaused = isPriorityCheckoutPaused(benchmarks);
+  const ranked = benchmarks.includes('jevbench') && !apiUrl.trim() ? rankedTextOffer : null;
+  const checkoutPaused = isPriorityCheckoutPaused(benchmarks, Boolean(ranked));
   const fastActive = fastLane && !audioOnly && !checkoutPaused;
   const cents = prices[tier];
   const total = cents * fastBenchmarks.length;
@@ -64,13 +66,17 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
     fastBox.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
   }, [notice]);
 
+  function clearFastLane() {
+    setFastLane(false);
+    setDuplicate(null);
+    setAdvice(null);
+    setRetryable(false);
+    idRef.current = null;
+  }
+
   function toggleBenchmark(name: FollowupBenchmark) {
-    if (name === 'jevbench' && fastLane) {
-      setFastLane(false);
-      setDuplicate(null);
-      setAdvice(null);
-      setRetryable(false);
-      idRef.current = null;
+    if (fastLane && (name === 'jevbench' || (name === 'imagejevbench' && benchmarks.includes('jevbench')))) {
+      clearFastLane();
     }
     setBenchmarks((c) => c.includes(name) ? c.filter((x) => x !== name) : [...c, name]);
   }
@@ -101,7 +107,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
       followup,
       fastLane: fastActive,
       pricingTier: fastActive ? tier : undefined,
-      visibility: fastActive ? visibility : undefined,
+      visibility: fastActive ? (ranked ? 'public' : visibility) : undefined,
+      rankedOfferId: fastActive ? ranked?.id : undefined,
       termsAccepted: fastActive ? terms : undefined,
       apiPublic: fastActive && !apiKey.trim() && apiPublic,
       ...extra,
@@ -195,7 +202,10 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
       <label className="block text-sm font-medium sm:col-span-2">Model name<input className={field} name="modelName" maxLength={120} required {...bad('modelName')} /></label>
       <label className="block text-sm font-medium">GitHub link<input className={field} name="githubUrl" type="url" maxLength={2048} placeholder="https://github.com/…" {...bad('githubUrl')} /></label>
       <label className="block text-sm font-medium">Hugging Face link<input className={field} name="huggingfaceUrl" type="url" maxLength={2048} placeholder="https://huggingface.co/…" {...bad('huggingfaceUrl')} /></label>
-      <label className="block text-sm font-medium sm:col-span-2">API URL<input className={field} name="apiUrl" type="url" maxLength={2048} placeholder="https://api.example.com/v1" value={apiUrl} onChange={(e) => setApiUrl(e.target.value)} {...bad('apiUrl')} /></label>
+      <label className="block text-sm font-medium sm:col-span-2">API URL<input className={field} name="apiUrl" type="url" maxLength={2048} placeholder="https://api.example.com/v1" value={apiUrl} onChange={(e) => {
+        if (ranked && fastLane && e.target.value.trim()) clearFastLane();
+        setApiUrl(e.target.value);
+      }} {...bad('apiUrl')} /></label>
       <p className="bh-muted -mt-2 text-xs sm:col-span-2">Add at least one of the three. An API URL must be a public https address.</p>
       <label className="block text-sm font-medium sm:col-span-2">API key (optional)
         <input className={field} name="apiKey" type="password" autoComplete="off" maxLength={4096} value={apiKey} onChange={(e) => { setApiKey(e.target.value); if (e.target.value) setApiPublic(false); }} disabled={!apiUrl.trim()} spellCheck={false} {...bad('apiKey')} />
@@ -238,7 +248,7 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
     <div ref={fastBox} className={`rounded-xl border p-4 ${notice ? 'border-accent ring-2 ring-accent/60' : 'border-line'} bg-panel`} data-bh-fast-lane-box>
       <label className="flex gap-3 text-sm font-semibold">
         <input className="mt-1 accent-current" type="checkbox" checked={fastActive} disabled={audioOnly || checkoutPaused} onChange={(e) => setFastLane(e.target.checked)} />
-        <span>Fast lane: results within 48 hours of payment, or a full refund on request</span>
+        <span>{ranked && !checkoutPaused ? 'Public ranked JevBench Fast Lane' : 'Fast lane'}: results within 48 hours of payment, or a full refund on request</span>
       </label>
       {audioOnly && <p className="bh-muted mt-2 text-sm">{FAST_NOTE_AUDIO}.</p>}
       {checkoutPaused && <p className="bh-muted mt-2 text-sm" role="status">
@@ -254,13 +264,13 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode }: 
             <label className={choice}><input className="mt-1 accent-current" type="radio" name="tier" checked={tier === 'large_open_gpu'} onChange={() => setTier('large_open_gpu')} /><span><b>${prices.large_open_gpu / 100} per benchmark</b><span className="bh-muted block text-xs">Larger open model that we run on our GPUs</span></span></label>
           </div>
         </fieldset>
-        <fieldset>
+        {ranked ? <p className="text-sm" role="status">Public ranked JevBench comparison by {ranked.comparisonDate}.</p> : <fieldset>
           <legend className="text-sm font-semibold">Result visibility</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <label className={choice}><input className="mt-1 accent-current" type="radio" name="visibility" checked={visibility === 'public'} onChange={() => setVisibility('public')} /><span><b>Public leaderboard entry</b><span className="bh-muted block text-xs">A public run is marked “priority run”.</span></span></label>
             <label className={choice}><input className="mt-1 accent-current" type="radio" name="visibility" checked={visibility === 'private'} onChange={() => setVisibility('private')} /><span><b>Private report</b><span className="bh-muted block text-xs">We send you the report and do not publish it without your consent.</span></span></label>
           </div>
-        </fieldset>
+        </fieldset>}
         <label className="flex gap-3 text-sm"><input className="mt-1 accent-current" type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required /><span>I agree to the <a className="text-accent underline" href="/terms" target="_blank" rel="noopener">evaluation terms</a>.</span></label>
         <p className="text-sm" aria-live="polite" data-bh-fast-total>
           {fastBenchmarks.length ? <b>${unit / 100} × {fastBenchmarks.length} benchmark{fastBenchmarks.length === 1 ? '' : 's'} = ${total / 100} + applicable tax</b> : 'Choose JevBench or ImageJevBench to see the total.'}

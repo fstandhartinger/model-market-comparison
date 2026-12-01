@@ -82,6 +82,7 @@ CREATE INDEX IF NOT EXISTS bh_priority_eval_due_refund_idx
 CREATE INDEX IF NOT EXISTS bh_priority_eval_notification_idx
   ON bh_priority_evaluation_requests (created_at)
   WHERE status = 'paid' AND notification_status = 'pending';
+ALTER TABLE bh_priority_evaluation_requests ADD COLUMN IF NOT EXISTS ranked_checkout_offer jsonb;
 ALTER TABLE bh_priority_evaluation_requests ADD COLUMN IF NOT EXISTS paid_at timestamptz;
 ALTER TABLE bh_priority_evaluation_requests ADD COLUMN IF NOT EXISTS review_basis text;
 ALTER TABLE bh_priority_evaluation_requests ADD COLUMN IF NOT EXISTS result_url text;

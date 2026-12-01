@@ -1,3 +1,5 @@
+import type { RankedTextCheckoutOffer } from './submission-shared.mjs';
+
 export type PriorityBenchmark = 'jevbench' | 'imagejevbench';
 export type PriorityTier = 'api_or_small_open' | 'large_open_gpu';
 export type PriorityQuote = { currency: 'usd'; unitAmount: number; quantity: number; totalAmount: number };
@@ -5,20 +7,22 @@ export type PrioritySubmission = {
   submissionId: string; email: string; modelName: string; modelLink: string; codeLink: string;
   accessType: 'open_weights' | 'api_endpoint'; accessInstructions: string; notes: string;
   pricingTier: PriorityTier; benchmarks: PriorityBenchmark[]; visibility: 'public' | 'private'; quote: PriorityQuote;
-  apiUrl: string; apiPublic: boolean; confirmDuplicate: boolean; requestReview: boolean;
+  apiUrl: string; apiPublic: boolean; confirmDuplicate: boolean; requestReview: boolean; rankedOfferId?: string;
 };
 export function quotePriorityEvaluation(input: { benchmarks: PriorityBenchmark[]; pricingTier: PriorityTier }): PriorityQuote | null;
 export function validatePrioritySubmission(body: unknown): { ok: true; value: PrioritySubmission } | { ok: false; error: string };
+export function currentRankedTextOffer(): RankedTextCheckoutOffer | null;
+export function acceptedRankedTextOffer(input: Pick<PrioritySubmission, 'accessType' | 'apiUrl' | 'visibility' | 'rankedOfferId'>): RankedTextCheckoutOffer | null;
 export function startPriorityCheckout(input: {
   submission: PrioritySubmission;
   stripeMode: 'test' | 'live';
   stripeKey: string;
   origin: string;
   requestId: string;
-  prepareRequest: (submission: PrioritySubmission, mode: 'test' | 'live') => Promise<{ id: string; checkoutUrl: string | null }>;
+  prepareRequest: (submission: PrioritySubmission, mode: 'test' | 'live', ranked?: RankedTextCheckoutOffer) => Promise<{ id: string; checkoutUrl: string | null }>;
   createSession: (input: {
     id: string; email: string; modelName: string; benchmarks: PriorityBenchmark[];
-    visibility: 'public' | 'private'; quote: PriorityQuote; origin: string; key: string;
+    visibility: 'public' | 'private'; quote: PriorityQuote; origin: string; key: string; ranked?: RankedTextCheckoutOffer;
   }) => Promise<{ id: string; url: string }>;
   saveSession: (requestId: string, sessionId: string, url: string) => Promise<unknown>;
   markFailed: (requestId: string) => Promise<unknown>;

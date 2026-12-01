@@ -1,4 +1,5 @@
 import { Pool, type PoolClient } from 'pg';
+import type { RankedTextCheckoutOffer } from './submission-shared.mjs';
 import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL } from './accounts-schema.mjs';
 import { DUPLICATE_STATUSES, DUPLICATE_WINDOW_HOURS, findDuplicate, payableRow } from './priority-intake.mjs';
 
@@ -44,24 +45,29 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
 
 export class PrioritySubmissionConflict extends Error {}
 
-export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live') {
+export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', ranked?: RankedTextCheckoutOffer) {
   const p = await accountsDb();
   const inserted = await p.query(
     `INSERT INTO bh_priority_evaluation_requests
       (submission_id, email, model_name, model_link, code_link, access_type, access_instructions, notes,
-       benchmarks, visibility, pricing_tier, unit_amount, quantity, base_amount, stripe_mode)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+       benchmarks, visibility, pricing_tier, unit_amount, quantity, base_amount, stripe_mode, ranked_checkout_offer)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb)
      ON CONFLICT (submission_id) DO NOTHING
      RETURNING id, checkout_url, status`,
     [input.submissionId, input.email, input.modelName, input.modelLink, input.codeLink, input.accessType,
       input.accessInstructions, input.notes, input.benchmarks, input.visibility, input.pricingTier,
-      input.quote.unitAmount, input.quote.quantity, input.quote.totalAmount, stripeMode],
+      input.quote.unitAmount, input.quote.quantity, input.quote.totalAmount, stripeMode, ranked ? JSON.stringify(ranked) : null],
   );
   if (inserted.rows[0]) return { id: inserted.rows[0].id as string, checkoutUrl: inserted.rows[0].checkout_url as string | null, status: inserted.rows[0].status as string };
 
   const existing = await p.query('SELECT * FROM bh_priority_evaluation_requests WHERE submission_id = $1', [input.submissionId]);
   const row = existing.rows[0] as Record<string, unknown> | undefined;
   if (!row || !sameSubmission(row, input) || row.stripe_mode !== stripeMode) throw new PrioritySubmissionConflict('This submission ID belongs to a different request. Refresh and try again.');
+  const savedOffer = row.ranked_checkout_offer as RankedTextCheckoutOffer | null;
+  if (savedOffer?.id !== ranked?.id || savedOffer?.comparisonDate !== ranked?.comparisonDate
+      || savedOffer?.expiresAt !== ranked?.expiresAt) {
+    throw new PrioritySubmissionConflict('This request has a different checkout offer. Refresh the page to start again.');
+  }
   if (row.checkout_url && row.status === 'checkout_pending') return { id: row.id as string, checkoutUrl: row.checkout_url as string, status: row.status as string };
   if (row.status !== 'checkout_pending' && row.status !== 'checkout_failed') throw new PrioritySubmissionConflict('This request is already paid or closed. Contact us if you need help.');
   await p.query("UPDATE bh_priority_evaluation_requests SET status='checkout_pending', updated_at=now() WHERE id=$1", [row.id]);

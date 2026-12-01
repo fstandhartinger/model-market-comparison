@@ -290,7 +290,7 @@ test('CR-251 schema: the runtime copy equals the migration and stays idempotent'
 
 test('CR-903 rejects paused paid text submissions before storing the request or encrypting an API key', async () => {
   const route = await read('../app/api/submissions/route.ts');
-  const gate = route.indexOf('if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks))');
+  const gate = route.indexOf('if (v.fastLane && isPriorityCheckoutPaused(');
   assert.ok(gate >= 0);
   assert.match(route.slice(gate, route.indexOf('let ciphertext', gate)), /checkoutPaused: true.*409/);
   assert.ok(gate < route.indexOf('await insertSubmission'));
