@@ -114,7 +114,7 @@ class ScoringContinuationTests(unittest.TestCase):
         shutil.copyfile(raw, self.raw)
         self.raw_digest = pin(self.raw)["sha256"]
         self.receipt = write(host / "receipt.json", {"rows": 1500, "pins": measured, "raw_sha256": self.raw_digest})
-        pickup.evaluate_v16_generation(RID, self.job)
+        pickup.evaluate_v16_generation(RID, self.job, {})
         pickup.update_row.reset_mock()
         self.initial_state = pickup.load_state(RID)
         self.review = root / "scoring-review.json"

@@ -300,7 +300,7 @@ class ActualClosureTests(unittest.TestCase):
    legacy.assert_not_called()
   with patch.object(a,'STATE_ROOT',self.state),patch.object(a,'validate_review_gate'),patch.object(a,'load_state',side_effect=self.a.load_state),patch.object(v16_adoption,'selected',return_value=({'generation':g.GENERATION},{},{})),patch.object(a,'set_operational_hold')as hold,patch.object(a,'update_row'),patch.object(v16_adoption.v16_profiles,'measure')as measure:
    # Canonical handler catches PickupError into its existing held outcome.
-   with self.assertRaisesRegex(a.PickupError,'adoption failed'):a.evaluate_v16_generation(self.rid,self.job)
+   with self.assertRaisesRegex(a.PickupError,'adoption failed'):a.evaluate_v16_generation(self.rid,self.job,{})
    measure.assert_not_called();hold.assert_called()
 
  def test_actual_late_check_authentic_historical_source_join(self):

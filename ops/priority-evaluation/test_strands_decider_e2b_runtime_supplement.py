@@ -412,7 +412,7 @@ class StrandsRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(autopickup.PickupError, HOLD):
                 autopickup.evaluate(ORDER)
             with self.assertRaisesRegex(autopickup.PickupError, HOLD):
-                autopickup.evaluate_v16_generation(ORDER, self.job)
+                autopickup.evaluate_v16_generation(ORDER, self.job, {})
             with self.assertRaisesRegex(measurement_dispatch.OperationalHold, HOLD):
                 autopickup.dispatch_measurement(ORDER, self.job)
             with self.assertRaisesRegex(measurement_dispatch.OperationalHold, HOLD):
@@ -439,7 +439,7 @@ class StrandsRuntimeTests(unittest.TestCase):
                     with self.assertRaisesRegex(measurement_dispatch.OperationalHold, HOLD):
                         autopickup.dispatch_measurement(OTHER, job)
                     with self.assertRaisesRegex(autopickup.PickupError, HOLD):
-                        autopickup.evaluate_v16_generation(alias, self.root / OTHER)
+                        autopickup.evaluate_v16_generation(alias, self.root / OTHER, {})
                     for rid, directory in ((alias, self.root / OTHER), (OTHER, job)):
                         with self.assertRaisesRegex(measurement_dispatch.OperationalHold,
                                                     "strands_e2b_native_admission_required"):
