@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { getDataset } from "../../../lib/data";
 import { num, pct, orgColor, usdPerM, counted } from "../../../lib/format";
 import { clientData, hasScoreEvidence, isThinComposite, thinCompositeNote } from "../../../lib/client-model";
+import { COMPOSITE_DEFINITION } from "../../../lib/composite.mjs";
 import { compositeBenchmaxxingSignals } from "../../../lib/composite-signals";
 import { CompositeScoreValue } from "../../../components/CompositeScoreValue";
 import { cacheHitBaseline } from "../../../lib/effective-cost.mjs";
@@ -136,13 +137,13 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
           {/* CR-139.4: only exact evidence qualifies the model-specific Composite score. Attached family values remain visible as supporting inputs. */}
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-semibold">Composite</h2>
-            <span className="text-xs text-gray-500">{clientModel.composite_coverage + clientModel.composite_attached} of 5 inputs{clientModel.composite_attached ? ` · ${clientModel.composite_attached} from the model family` : ""}<span className="block text-right">5 radar axes: DesignArena&apos;s two boards share one</span></span>
+            <span className="text-xs text-gray-500">{compositeInputs} of {COMPOSITE_DEFINITION.slotCount} inputs{clientModel.composite_attached ? ` · ${clientModel.composite_attached} from the model family` : ""}<span className="block text-right">5 radar axes: DesignArena&apos;s two boards share one</span></span>
           </div>
           {/* CR-74.4: the number follows the "Include Benchmaxxing signal in the score" option. */}
           {!compositeEligible
             ? <p className="mt-2 text-sm text-gray-500" data-bh-no-composite>No Composite score for this exact configuration: none of its inputs has a directly measured result. Family-attached evidence does not qualify this row for model-specific scoring.</p>
             : <CompositeScoreValue raw={clientModel.composite_raw ?? clientModel.scores.composite} signal={clientModel.composite_signal ?? null}
-                tag={isThinComposite(clientModel) ? <span className="bh-thin-tag" data-bh-composite-thin data-composite-inputs={compositeInputs} title={thinCompositeNote(clientModel)}><span aria-hidden="true">◔</span>&nbsp;Thin data · {compositeInputs}/7<span className="sr-only">{thinCompositeNote(clientModel)}</span></span> : undefined} />}
+                tag={isThinComposite(clientModel) ? <span className="bh-thin-tag" data-bh-composite-thin data-composite-inputs={compositeInputs} title={thinCompositeNote(clientModel)}><span aria-hidden="true">◔</span>&nbsp;Thin data · {compositeInputs}/{COMPOSITE_DEFINITION.slotCount}<span className="sr-only">{thinCompositeNote(clientModel)}</span></span> : undefined} />}
           {/* CR-65.3: a dominance adjustment above one point is disclosed where the number is. */}
           {compositeEligible && clientModel.composite_raw != null && clientModel.composite_base != null && Math.abs(clientModel.composite_raw - clientModel.composite_base) > 1
             && <p className="text-xs text-gray-500" data-bh-composite-adjusted title="A better-measured model with results at least as good on every input this model has keeps the higher score">dominance-adjusted from {num(clientModel.composite_base)}: a better-measured model that is at least as good on each of these inputs ranks above it</p>}

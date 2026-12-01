@@ -38,7 +38,7 @@ export interface SettingsState {
   inputWeight: number;     // raw mode's fixed input:output blend; persists while adjusted
   ioBasis: IoBasis;        // CR-65.8: adjusted mode's workload — one common I/O ratio (default) or each model's OpenRouter usage
   includeBenchmaxxing: boolean; // CR-74.4: the Main Composite includes the marginal Benchmaxxing penalty (on by default)
-  // CR-211: Main Composite charts plot only rows with all 7 inputs (exact + attached) unless this is on; then the
+  // CR-211: Main Composite charts plot only rows with all inputs (exact + attached) unless this is on; then the
   // incomplete rows are drawn, marked and labelled "N/5". Chart-only: rankings, tables and scores ignore it.
   // CR-213 (Florian 2026-09-29): on by default. Renamed from CR-211's `includeIncompleteComposites`, whose stored
   // `false` (the old default, saved for every visitor since CR-211) is dropped so the new default applies.
