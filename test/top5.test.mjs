@@ -9,8 +9,9 @@ const dataset = (models) => ({ models, providers: [], sources: {}, benchmark_res
 
 for (const slot of ["epoch_eci", "epoch_eci_software"]) {
   test(`top-five uses ${slot} to separate models tied on AA`, () => {
-    const rows = topFamilies(dataset([model("low", { aa_coding_agent_index: 50, [slot]: 10 }), model("high", { aa_coding_agent_index: 50, [slot]: 90 })]), 1);
-    assert.deepEqual(rows, [{ family_key: "high", name: "high", composite: 75 }]);
+    const rows = topFamilies(dataset([model("low", { aa_coding_agent_index: 50, [slot]: 120 }), model("high", { aa_coding_agent_index: 50, [slot]: 160 })]), 2);
+    assert.equal(rows[0]?.family_key, "high");
+    assert.ok(rows[0]?.composite > rows[1]?.composite);
   });
 }
 

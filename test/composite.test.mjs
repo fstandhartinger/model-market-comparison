@@ -1,12 +1,56 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { importTsModule } from "./helpers/transpile-ts.mjs";
+import { compileTsModule, importTsModule } from "./helpers/transpile-ts.mjs";
+import COMPOSITE_CALIBRATION from "../lib/composite-calibration.mjs";
 import {
+  buildCompositeCalibration,
   compositeEvidenceCount,
   computeCompositeScoreDetails,
   computeCompositeScores,
 } from "../lib/composite.mjs";
+
+test("an improved benchmark score cannot lower Composite when it joins a tie", () => {
+  const rowsAt = (observation) => [
+    ["wide-high", 54, 1362, 1345], ["frontend-only", null, 841, null], ["cap", 41.3, null, 799],
+    ["existing-tie", 26, null, null], ["wide-mid", 21.5, 1290, 1301],
+    ["improved", observation, null, null], ["wide-low", 10, 1181, 1396],
+  ].map(([id, agent, frontend, fullstack]) => ({
+    id,
+    scores: {
+      aa_coding_agent: agent,
+      designarena_frontend: frontend,
+      designarena_fullstack: fullstack,
+    },
+    designarenaBattles: { frontend: 500, fullstack: 500 },
+  }));
+
+  const before = computeCompositeScoreDetails(rowsAt(25)).scores.get("improved");
+  const after = computeCompositeScoreDetails(rowsAt(26)).scores.get("improved");
+  assert.ok(after >= before, `improving 25 → 26 lowered Composite from ${before} to ${after}`);
+});
+
+test("joining a tie is monotone in every retained input under one fixed calibration", () => {
+  const cases = [
+    ["aa_coding_agent", 25, 26, 26],
+    ["epoch_eci", 150, 151, 151],
+    ["epoch_eci_software", 150, 151, 151],
+    ["designarena_frontend", 1100, 1110, 1110],
+    ["designarena_fullstack", 1100, 1110, 1110],
+  ];
+  for (const [field, beforeValue, afterValue, tiedValue] of cases) {
+    const makeRows = (value) => [
+      { id: "low", scores: { [field]: beforeValue }, designarenaBattles: { frontend: 500, fullstack: 500 } },
+      { id: "tie", scores: { [field]: tiedValue }, designarenaBattles: { frontend: 500, fullstack: 500 } },
+      { id: "improved", scores: { [field]: value }, designarenaBattles: { frontend: 500, fullstack: 500 } },
+      { id: "high", scores: { [field]: tiedValue + (field.startsWith("designarena_") ? 100 : 10) }, designarenaBattles: { frontend: 500, fullstack: 500 } },
+    ];
+    const before = computeCompositeScoreDetails(makeRows(beforeValue)).scores.get("improved");
+    const after = computeCompositeScoreDetails(makeRows(afterValue)).scores.get("improved");
+    assert.ok(after >= before, `${field}: improved value lowered Composite from ${before} to ${after}`);
+  }
+});
 
 const inputsFromDataset = (dataset) => dataset.models.map((model) => ({
   id: model.id,
@@ -23,17 +67,149 @@ const inputsFromDataset = (dataset) => dataset.models.map((model) => ({
   },
 }));
 
+const fixtureDetails = (rows, calibration = buildCompositeCalibration(rows)) =>
+  computeCompositeScoreDetails(rows, { calibration });
+const fixtureScores = (rows) => fixtureDetails(rows).scores;
+const publicCompositeScores = async (dataset) => {
+  const { clientData } = await importTsModule(new URL("../lib/client-model.ts", import.meta.url));
+  return new Map(clientData(dataset).models.map((model) => [model.id, model.composite_raw]));
+};
+const publicCompositeInputs = async (dataset) => {
+  const compositeUrl = new URL("../lib/composite.mjs", import.meta.url).href;
+  const adapterSource = `
+    export * from ${JSON.stringify(compositeUrl)};
+    import { computeCompositeScoreDetails as score } from ${JSON.stringify(compositeUrl)};
+    export let capturedInputs = [];
+    export function computeCompositeScoreDetails(rows, options) {
+      capturedInputs = structuredClone(rows);
+      return score(rows, options);
+    }
+  `;
+  const adapterUrl = `data:text/javascript;base64,${Buffer.from(adapterSource).toString("base64")}`;
+  const clientUrl = await compileTsModule(new URL("../lib/client-model.ts", import.meta.url), {
+    "./composite.mjs": adapterUrl,
+  });
+  const [{ clientData }, adapter] = await Promise.all([import(clientUrl), import(adapterUrl)]);
+  clientData(dataset);
+  return adapter.capturedInputs;
+};
+
+test("the frozen percentile line maps its endpoints to exact continuous-tail headroom", () => {
+  const calibration = {
+    distributions: {
+      aa_coding_agent: [], epoch_eci: [10, 20, 30], epoch_eci_software: [],
+      designarena_frontend: [], designarena_fullstack: [],
+    },
+    links: {},
+  };
+  const rows = [10, 20, 30].map((value, i) => ({ id: `m${i}`, scores: { epoch_eci: value } }));
+  const base = computeCompositeScoreDetails(rows, { calibration }).baseScores;
+
+  assert.equal(base.get("m0"), 0.25);
+  assert.equal(base.get("m1"), 50);
+  assert.equal(base.get("m2"), 99.75);
+});
+
+test("the frozen calibration digest binds its exact distributions and links", () => {
+  const content = JSON.stringify({
+    distributions: COMPOSITE_CALIBRATION.distributions,
+    links: COMPOSITE_CALIBRATION.links,
+  });
+  assert.equal(
+    COMPOSITE_CALIBRATION.calibrationSha256,
+    createHash("sha256").update(content).digest("hex"),
+  );
+});
+
+test("the live frozen reference maps every input monotonically through its actual ties", () => {
+  const keys = ["aa_coding_agent", "epoch_eci", "epoch_eci_software", "designarena_frontend", "designarena_fullstack"];
+  for (const key of keys) {
+    const reference = key === "aa_coding_agent"
+      ? COMPOSITE_CALIBRATION.distributions[key]
+      : (COMPOSITE_CALIBRATION.links[key]?.values ?? COMPOSITE_CALIBRATION.distributions[key]);
+    const values = [...new Set(reference)].sort((a, b) => a - b);
+    const points = new Set(values);
+    for (let i = 1; i < values.length; i += 1) points.add((values[i - 1] + values[i]) / 2);
+    if (values.length > 1) {
+      points.add(values[0] - 1);
+      points.add(values.at(-1) + 1);
+    }
+    const scoreFor = (effectiveValue) => {
+      let rawValue = effectiveValue;
+      if (key.startsWith("designarena_")) {
+        rawValue = effectiveValue <= 0 ? -1e9 : effectiveValue >= 100 ? 1e9
+          : 1000 + 400 * Math.log10(effectiveValue / (100 - effectiveValue));
+      }
+      const row = {
+        id: "probe",
+        scores: { [key]: rawValue },
+        designarenaBattles: { frontend: 500, fullstack: 500 },
+      };
+      return computeCompositeScoreDetails([row]).baseScores.get("probe");
+    };
+    const orderedPoints = [...points].sort((a, b) => a - b);
+    let previous = -Infinity;
+    for (const value of orderedPoints) {
+      const score = scoreFor(value);
+      assert.ok(score >= previous - 1e-10, `${key} decreased at ${value}: ${previous} → ${score}`);
+      previous = score;
+    }
+    if (key !== "aa_coding_agent") {
+      const link = COMPOSITE_CALIBRATION.links[key];
+      assert.deepEqual(link.values, [...link.values].sort((a, b) => a - b), `${key} source marginal`);
+      assert.deepEqual(link.anchors, [...link.anchors].sort((a, b) => a - b), `${key} anchor marginal`);
+      assert.equal(link.values.length, link.anchors.length, `${key} linked marginal lengths`);
+    }
+  }
+});
+
+test("a tied link reference with zero IQR uses its finite range as the tail scale", () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({
+    id: `m${i}`,
+    scores: { aa_coding_agent: i * 5, epoch_eci: i < 18 ? 1 : 2 },
+  }));
+  const calibration = buildCompositeCalibration(rows);
+  const link = calibration.links.epoch_eci;
+  assert.ok(link);
+  assert.equal(link.values.length, 20);
+  assert.equal(link.values[0], 1);
+  assert.equal(link.values.at(-1), 2);
+
+  const below = computeCompositeScoreDetails([{ id: "below", scores: { epoch_eci: 0 } }], { calibration }).baseScores.get("below");
+  const atMin = computeCompositeScoreDetails([{ id: "min", scores: { epoch_eci: 1 } }], { calibration }).baseScores.get("min");
+  const above = computeCompositeScoreDetails([{ id: "above", scores: { epoch_eci: 3 } }], { calibration }).baseScores.get("above");
+  const firstAnchorScore = 0.25 + calibration.links.epoch_eci.anchors[0] * 0.995;
+  const lastAnchorScore = 0.25 + calibration.links.epoch_eci.anchors.at(-1) * 0.995;
+  assert.ok(Math.abs(below - firstAnchorScore * Math.exp(-1)) < 1e-12);
+  assert.ok(Math.abs(above - (100 - (100 - lastAnchorScore) * Math.exp(-1))) < 1e-12);
+  assert.ok(below < atMin && atMin < above);
+});
+
+test("extreme finite values remain finite and within the published 0–100 bounds", () => {
+  for (const key of ["aa_coding_agent", "epoch_eci", "epoch_eci_software", "designarena_frontend", "designarena_fullstack"]) {
+    for (const value of [-1e9, 1e9]) {
+      const row = {
+        id: "extreme",
+        scores: { [key]: value },
+        designarenaBattles: { frontend: 500, fullstack: 500 },
+      };
+      const score = computeCompositeScoreDetails([row]).baseScores.get("extreme");
+      assert.ok(Number.isFinite(score) && score >= 0 && score <= 100, `${key}=${value}: ${score}`);
+    }
+  }
+});
+
 test("observed slots use per-source percentiles and clamp Coding Agent values", () => {
-  const scores = computeCompositeScores([
+  const scores = fixtureScores([
     { id: "below-range", scores: { aa_coding_agent: -20 } },
     { id: "middle", scores: { aa_coding_agent: 50 } },
     { id: "above-range", scores: { epoch_eci: 250 } },
     { id: "coding-high", scores: { aa_coding_agent: 250 } },
   ]);
 
-  assert.equal(scores.get("below-range"), 0);
+  assert.equal(scores.get("below-range"), 0.25);
   assert.equal(scores.get("middle"), 50);
-  assert.equal(scores.get("coding-high"), 100);
+  assert.equal(scores.get("coding-high"), 99.75);
   // A source with only one unique observed value contains no relative signal.
   assert.equal(scores.get("above-range"), 50);
 });
@@ -64,15 +240,15 @@ test("Epoch general and software ECI are independent Composite percentile slots"
     { id: "low", scores: { epoch_eci: 100, epoch_eci_software: 110 } },
     { id: "high", scores: { epoch_eci: 170, epoch_eci_software: 180 } },
   ];
-  const scores = computeCompositeScores(rows);
+  const scores = fixtureScores(rows);
   assert.equal(compositeEvidenceCount(rows[0]), 2);
   assert.equal(compositeEvidenceCount(rows[1]), 2);
-  assert.equal(scores.get("low"), 0);
-  assert.equal(scores.get("high"), 100);
+  assert.equal(scores.get("low"), 0.25);
+  assert.equal(scores.get("high"), 99.75);
 });
 
 test("unreliable DesignArena boards are omitted before model-mean imputation", () => {
-  const scores = computeCompositeScores([
+  const rows = [
     {
       id: "low-elo",
       scores: { aa_coding_agent: 50, designarena_frontend: 600 },
@@ -83,7 +259,8 @@ test("unreliable DesignArena boards are omitted before model-mean imputation", (
       scores: { aa_coding_agent: 50, designarena_frontend: 1400 },
       designarenaBattles: { frontend: 199 },
     },
-  ]);
+  ];
+  const scores = fixtureScores(rows);
 
   assert.equal(scores.get("low-elo"), 50);
   assert.equal(scores.get("high-elo"), 50);
@@ -105,7 +282,7 @@ test("unreliable DesignArena boards are omitted before model-mean imputation", (
 });
 
 test("DesignArena boards are independent percentile slots instead of a variable average", () => {
-  const scores = computeCompositeScores([
+  const rows = [
     {
       id: "frontend-low",
       scores: { designarena_frontend: 1000 },
@@ -131,17 +308,18 @@ test("DesignArena boards are independent percentile slots instead of a variable 
       scores: { designarena_frontend: 1400, designarena_fullstack: 600 },
       designarenaBattles: { frontend: 500, fullstack: 500 },
     },
-  ]);
+  ];
+  const scores = fixtureScores(rows);
 
-  assert.equal(scores.get("frontend-low"), 0);
-  assert.equal(scores.get("frontend-high"), 100);
-  assert.equal(scores.get("fullstack-low"), 0);
-  assert.equal(scores.get("fullstack-high"), 100);
+  assert.equal(scores.get("frontend-low"), 0.25);
+  assert.equal(scores.get("frontend-high"), 99.75);
+  assert.equal(scores.get("fullstack-low"), 0.25);
+  assert.equal(scores.get("fullstack-high"), 99.75);
   assert.equal(scores.get("opposite-extremes"), 50);
 });
 
 test("missing slots inherit the model's mean observed percentile", () => {
-  const scores = computeCompositeScores([
+  const rows = [
     {
       id: "low",
       scores: {
@@ -165,11 +343,12 @@ test("missing slots inherit the model's mean observed percentile", () => {
       designarenaBattles: { frontend: 500, fullstack: 500 },
     },
     { id: "target", scores: { epoch_eci: 100, aa_coding_agent: 50 } },
-  ]);
+  ];
+  const scores = fixtureScores(rows);
 
-  // Target's observed percentiles are 100 and 50. Its other three slots inherit
-  // their mean 75, leaving the five-slot Composite at exactly 75.
-  assert.equal(scores.get("target"), 75);
+  // Target's calibrated observed-slot scores are 99.75 and 50. Its other three
+  // slots inherit their mean, leaving the five-slot Composite at that same mean.
+  assert.equal(scores.get("target"), 74.875);
 });
 
 test("the mean-imputed base stays exact while the one-sided projection fixes a coverage inversion", () => {
@@ -197,17 +376,18 @@ test("the mean-imputed base stays exact while the one-sided projection fixes a c
       designarenaBattles: { frontend: 200, fullstack: 200 },
     },
   ];
-  const { scores, baseScores } = computeCompositeScoreDetails(rows);
+  const calibration = buildCompositeCalibration(rows);
+  const { scores, baseScores } = computeCompositeScoreDetails(rows, { calibration });
 
   assert.equal(baseScores.get("sparse"), 50);
-  assert.equal(baseScores.get("dominant"), 40);
+  assert.equal(baseScores.get("dominant"), 40.05);
   assert.ok(baseScores.get("sparse") > baseScores.get("dominant"));
   assert.ok(
     scores.get("dominant") >= scores.get("sparse") + 0.1 - 1e-8,
     `expected dominance-safe order, got ${scores.get("dominant")} <= ${scores.get("sparse")}`,
   );
 
-  const reversed = computeCompositeScoreDetails([...rows].reverse());
+  const reversed = computeCompositeScoreDetails([...rows].reverse(), { calibration });
   for (const row of rows) {
     assert.ok(Math.abs(reversed.baseScores.get(row.id) - baseScores.get(row.id)) < 1e-12, row.id);
     assert.ok(Math.abs(reversed.scores.get(row.id) - scores.get(row.id)) < 1e-8, row.id);
@@ -216,7 +396,7 @@ test("the mean-imputed base stays exact while the one-sided projection fixes a c
   const withClone = computeCompositeScoreDetails([
     ...rows,
     { id: "sparse-clone", scores: { ...rows[1].scores } },
-  ]);
+  ], { calibration });
   for (const row of rows) {
     assert.ok(Math.abs(withClone.scores.get(row.id) - scores.get(row.id)) < 1e-8, row.id);
   }
@@ -224,12 +404,13 @@ test("the mean-imputed base stays exact while the one-sided projection fixes a c
 });
 
 test("the dominance guard also covers a model with exactly one reliable result", () => {
-  const { scores, baseScores } = computeCompositeScoreDetails([
+  const rows = [
     { id: "coding-low", scores: { aa_coding_agent: 0 } },
     { id: "sparse-one", scores: { aa_coding_agent: 10 } },
     { id: "dominant-two", scores: { aa_coding_agent: 20, epoch_eci: 0 } },
     { id: "eci-high", scores: { epoch_eci: 100 } },
-  ]);
+  ];
+  const { scores, baseScores } = fixtureDetails(rows);
 
   assert.equal(baseScores.get("sparse-one"), 50);
   assert.equal(baseScores.get("dominant-two"), 50);
@@ -241,12 +422,12 @@ test("long dominance-like catalogs cannot add recursive score margins", () => {
     id: `m${index}`,
     scores: { aa_coding_agent: 100 - index / 3 },
   }));
-  const scores = computeCompositeScores(rows);
+  const scores = fixtureScores(rows);
 
   // Missing slots inherit the row's only observed percentile, so the one-slot
   // catalog still spans the full percentile range without recursive margins.
-  assert.equal(scores.get("m0"), 100);
-  assert.equal(scores.get("m227"), 0);
+  assert.equal(scores.get("m0"), 99.75);
+  assert.equal(scores.get("m227"), 0.25);
 });
 
 test("an exact clone cannot move any existing score", () => {
@@ -264,6 +445,20 @@ test("an exact clone cannot move any existing score", () => {
 
   for (const row of rows) assert.equal(withClone.get(row.id), base.get(row.id), row.id);
   assert.equal(withClone.get("clone"), withClone.get("m0"));
+});
+
+test("calibration links preserve sorted marginal distributions and ignore exact clones", () => {
+  const rows = Array.from({ length: 12 }, (_, i) => ({
+    id: `m${i}`,
+    scores: { aa_coding_agent: 20 + i * 4, epoch_eci: 110 + i * 5, epoch_eci_software: 120 + i * 5 },
+  }));
+  const calibration = buildCompositeCalibration(rows);
+  for (const link of Object.values(calibration.links)) {
+    assert.deepEqual(link.values, [...link.values].sort((a, b) => a - b));
+    assert.deepEqual(link.anchors, [...link.anchors].sort((a, b) => a - b));
+  }
+  assert.deepEqual(buildCompositeCalibration([...rows].reverse()), calibration);
+  assert.deepEqual(buildCompositeCalibration([...rows, { ...rows[4], id: "exact-clone" }]), calibration);
 });
 
 test("row order cannot affect composite scores", () => {
@@ -365,27 +560,26 @@ test("scores remain bounded for extreme valid inputs", () => {
   ]);
 
   for (const value of scores.values()) assert.ok(value >= 0 && value <= 100, value);
-  assert.equal(scores.get("high"), 100);
+  assert.ok(scores.get("high") > 99.9, scores.get("high"));
 });
 
-test("every catalog row receives a finite bounded Composite", async () => {
+test("the public client path scores every catalog row with the frozen Composite reference", async () => {
   const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const inputs = inputsFromDataset(dataset);
-  const scores = computeCompositeScores(inputs);
+  const { clientData } = await importTsModule(new URL("../lib/client-model.ts", import.meta.url));
+  const data = clientData(dataset);
 
-  assert.equal(scores.size, dataset.models.length);
-  for (const row of inputs) {
-    const value = scores.get(row.id);
-    assert.equal(typeof value, "number", row.id);
-    assert.ok(Number.isFinite(value) && value >= 0 && value <= 100, `${row.id}: ${value}`);
-    if (compositeEvidenceCount(row) === 0) assert.equal(value, 50, row.id);
+  assert.equal(data.models.length, dataset.models.length);
+  for (const model of data.models) {
+    const value = model.composite_raw;
+    assert.equal(typeof value, "number", model.id);
+    assert.ok(Number.isFinite(value) && value >= 0 && value <= 100, `${model.id}: ${value}`);
+    if (model.composite_coverage === 0 && model.composite_attached === 0) assert.equal(value, 50, model.id);
   }
 });
 
 test("DeepSeek V4 Pro ranks above Flash on the retained Composite inputs", async () => {
   const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const inputs = inputsFromDataset(dataset);
-  const scores = computeCompositeScores(inputs);
+  const scores = await publicCompositeScores(dataset);
   assert.ok(
     scores.get("deepseek-v4-pro::max") > scores.get("deepseek-v4-flash::max"),
     `expected Pro (${scores.get("deepseek-v4-pro::max")}) > Flash (${scores.get("deepseek-v4-flash::max")})`,
@@ -395,7 +589,7 @@ test("DeepSeek V4 Pro ranks above Flash on the retained Composite inputs", async
 test("GLM-5.2 stays above contenders it dominates on retained Composite evidence", async () => {
   const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
   const inputs = inputsFromDataset(dataset);
-  const { scores } = computeCompositeScoreDetails(inputs);
+  const scores = await publicCompositeScores(dataset);
   const glm = "glm-5.2::max";
   const contenders = ["minimax-m3::default", "deepseek-v4-pro::max", "kimi-k2.7-code::default"];
   for (const id of contenders) {
@@ -416,8 +610,7 @@ test("GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2", async () => {
   assert.ok(solRow.benchmarks.aa_coding_agent_index > glmRow.benchmarks.aa_coding_agent_index,
     "GPT-5.6 Sol's measured Coding Agent Index leads GLM-5.2");
 
-  const inputs = inputsFromDataset(dataset);
-  const scores = computeCompositeScores(inputs);
+  const scores = await publicCompositeScores(dataset);
   const sol = scores.get("gpt-5.6-sol::high");
   const glm = scores.get("glm-5.2::max");
 
@@ -443,8 +636,7 @@ test("Fable 5's exact max evidence and family-scoped high evidence both stay abo
   assert.equal(fableHigh.designarena.frontend?.modelId, "claude-fable-5");
   assert.equal(fableHigh.designarena.fullstack?.modelId, "claude-fable-5");
 
-  const inputs = inputsFromDataset(dataset);
-  const scores = computeCompositeScores(inputs);
+  const scores = await publicCompositeScores(dataset);
   assert.ok(
     scores.get(fableMax.id) > scores.get("gpt-5.6-sol::high"),
     `expected Fable max (${scores.get(fableMax.id)}) > GPT-5.6 Sol (${scores.get("gpt-5.6-sol::high")})`,
@@ -463,17 +655,22 @@ test("CR-65.2: a selective board neither penalises nor rewards the models measur
     scores: { aa_coding_agent: 10 + i * 0.4, ...(i >= 140 ? { designarena_fullstack: 900 + (i - 140) * 8 } : {}) },
     designarenaBattles: { fullstack: 1000 },
   }));
-  const base = computeCompositeScoreDetails(rows).baseScores;
+  const calibration = buildCompositeCalibration(rows);
+  const base = computeCompositeScoreDetails(rows, { calibration }).baseScores;
   for (const i of [140, 150, 170, 199]) {
     const without = rows.map((row, k) => (k === i ? { ...row, scores: { aa_coding_agent: row.scores.aa_coding_agent } } : row));
-    const delta = computeCompositeScoreDetails(without).baseScores.get(`m${i}`) - base.get(`m${i}`);
+    const delta = computeCompositeScoreDetails(without, { calibration }).baseScores.get(`m${i}`) - base.get(`m${i}`);
     assert.ok(Math.abs(delta) < 2, `m${i}: deleting the selective result moved the composite by ${delta.toFixed(2)}`);
   }
 });
 
 test("CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average", async () => {
-  const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const rows = inputsFromDataset(dataset);
+  const datasetBytes = await readFile(new URL("../data/dataset.json", import.meta.url));
+  const dataset = JSON.parse(datasetBytes.toString("utf8"));
+  assert.equal(createHash("sha256").update(datasetBytes).digest("hex"), COMPOSITE_CALIBRATION.sourceDatasetSha256);
+  const rows = await publicCompositeInputs(dataset);
+  assert.equal(rows.length, dataset.models.length);
+  assert.equal(createHash("sha256").update(JSON.stringify(rows)).digest("hex"), COMPOSITE_CALIBRATION.capturedInputsSha256);
   const base = computeCompositeScoreDetails(rows).baseScores;
   for (const keys of [["designarena_frontend", "designarena_fullstack"], ["aa_coding_agent"]]) {
     const deltas = [];
@@ -496,10 +693,11 @@ test("CR-65.3: adding a thin dominated row never changes any other row's final s
   }));
   // "dominator": strong general ECI, weakest Software ECI → a low mean.
   rows.push({ id: "dominator", scores: { epoch_eci: rows[6].scores.epoch_eci, epoch_eci_software: rows[0].scores.epoch_eci_software } });
-  const before = computeCompositeScoreDetails(rows).scores;
+  const calibration = buildCompositeCalibration(rows);
+  const before = computeCompositeScoreDetails(rows, { calibration }).scores;
   // Thin row: one general ECI value below the dominator's, so its own mean sits above the dominator's base.
   const thin = { id: "thin", scores: { epoch_eci: rows[5].scores.epoch_eci } };
-  const { scores: after, baseScores } = computeCompositeScoreDetails([...rows, thin]);
+  const { scores: after, baseScores } = computeCompositeScoreDetails([...rows, thin], { calibration });
   assert.ok(baseScores.get("thin") > baseScores.get("dominator"), "fixture must violate the ordering before projection");
   for (const row of rows) assert.ok(Math.abs(after.get(row.id) - before.get(row.id)) < 1e-12, row.id);
   assert.ok(Math.abs(after.get("dominator") - baseScores.get("dominator")) < 1e-12, "the dominator is not raised");
