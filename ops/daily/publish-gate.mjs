@@ -38,7 +38,8 @@ export async function runGateStage(stage, { home, work, env = process.env, timeo
     });
     return { stage, ok: true, duration_ms: Date.now() - begin, log: stderr.slice(-2000) };
   } catch (error) {
-    return { stage, ok: false, duration_ms: Date.now() - begin, log: [error.stderr, error.killed ? `timed out after ${timeoutMs} ms` : error.message].filter(Boolean).join('\n').slice(-2000) };
+    const reason = error.timedOut ? `timed out after ${timeoutMs} ms` : error.signal ? `terminated by ${error.signal}` : error.message;
+    return { stage, ok: false, duration_ms: Date.now() - begin, log: [error.stderr, reason].filter(Boolean).join('\n').slice(-2000) };
   }
 }
 
