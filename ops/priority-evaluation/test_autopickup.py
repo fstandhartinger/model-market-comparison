@@ -3640,11 +3640,13 @@ class Sla36EtaTests(DatabaseTestCase):
         ap.sql(f"UPDATE {ap.TABLE} SET sla_paused_seconds=2*3600 WHERE id='{rid}'")  # 36 h
         self.assertEqual([r["id"] for r in ap.sla_decision_rows(None, ap.JOB_ROOT)], [rid])
 
-    def test_texts_name_the_constant_not_40(self):
+    def test_texts_use_the_36_hour_threshold_with_deadline_at_minute_40(self):
         rid = insert_order(paid_ago="37 hours", received_ago="37 hours")
-        text = ap.sla_decision.caption(row(rid), self.default_eta_text(rid))
+        deadline = "02 Dec 17:40 UTC"
+        text = ap.sla_decision.caption(row(rid), deadline)
         self.assertIn("Kein Ergebnis 36 h nach Zahlung", text)
         self.assertIn("Der Kunde wartet seit 36 h", text)
+        self.assertIn(f"die Frist endet {deadline}.", text)
         rid2 = "11111111-1111-4111-8111-111111111111"
         texts = [ap.sla40_handoff_text(rid2, "refund_tap_unapplied", {"stray_reason": reason})
                  for reason in ("decided_elsewhere", "order_changed", "delivered")]
@@ -3654,7 +3656,7 @@ class Sla36EtaTests(DatabaseTestCase):
                   for why in ("hold", "delivered", "changed")]
         texts.append(text)
         for item in texts:
-            self.assertIsNone(re.search(r"\b40\b", item), item)
+            self.assertNotRegex(item, r"\b40[ -]?(?:h(?:ours?)?|Stunden)\b")
         self.assertIn("first 36 h check", texts[6])
         self.assertIn("about 36 h later", texts[6])
         self.assertIn("returns to the 36 h step", texts[7])
