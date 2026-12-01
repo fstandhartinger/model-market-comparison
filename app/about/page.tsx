@@ -3,7 +3,8 @@ import { AaCredit } from '../../components/AaCredit';
 import { EpochCredit } from '../../components/EpochCredit';
 import { previewMetadata } from "../../lib/seo";
 import { BENCHMAXX_TIER_TABLE, BENCHMAXX_JAGGEDNESS_WEIGHT, benchmaxxingPrior } from "../../lib/benchmax.mjs";
-import { BENCHMAXX_COMPOSITE_WEIGHT } from "../../lib/composite.mjs";
+import { BENCHMAXX_COMPOSITE_WEIGHT, COMPOSITE_DEFINITION } from "../../lib/composite.mjs";
+import { clientData } from "../../lib/client-model";
 import { getBenchmarkView } from "../../lib/benchmark-data";
 import { PageJsonLd } from "../../components/PageJsonLd";
 
@@ -14,9 +15,19 @@ export const metadata = previewMetadata({ path: "/about", documentTitle: "About 
 export default async function AboutPage() {
   const ds = await getDataset();
   const view = await getBenchmarkView();
-  // R4.4: the featured shortlist is derived at build time and published in the dataset,
-  // so this page lists exactly what the site is filtering on — never a stale hand-list.
-  const featured = ds.build_diagnostics?.featured_selection ?? null;
+  // Featured now follows the retained Composite after legacy AA fields are retired.
+  const publicModels = clientData(ds).models;
+  const bestByFamily = new Map<string, number>();
+  for (const model of publicModels) if (model.composite_coverage > 0 && model.composite_raw != null) {
+    bestByFamily.set(model.family_key, Math.max(bestByFamily.get(model.family_key) ?? -Infinity, model.composite_raw));
+  }
+  const pins = ["deepseek-v4.1-flash"];
+  const rankedFeatured = [...bestByFamily.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const featuredKeys = new Set(rankedFeatured.slice(0, 20).map(([key]) => key));
+  for (const pin of pins) if (bestByFamily.has(pin)) featuredKeys.add(pin);
+  const featured = { top_n: 20, pins, families: rankedFeatured.filter(([key]) => featuredKeys.has(key)).map(([family_key, composite], index) => ({
+    family_key, composite, rank: index + 1, reason: index >= 20 ? "pinned" : "composite_top_n",
+  })) };
   const familyNames = new Map(ds.models.map((m) => [m.family_key, m.family_name || m.family_key]));
   const familyName = (key: string) => familyNames.get(key) ?? key;
   // CR-69.1: the Benchmaxxing tier table, one row per board (a family@version key names that version only).
@@ -87,9 +98,9 @@ export default async function AboutPage() {
       <h2 id="sources" className="mt-6 mb-2 font-semibold">Sources</h2>
       <ul className="space-y-2 text-sm text-gray-300">
         <li><b>OpenRouter</b> — model catalog and per-provider endpoint pricing (live API).</li>
-        <li><b>ArtificialAnalysis</b> — Intelligence &amp; Coding indices plus sub-benchmarks (LiveCodeBench, SciCode, Terminal-Bench Hard, τ²-Bench, GPQA, MMLU-Pro) via the v2 API.</li>
+        <li><b>Artificial Analysis</b> — the separately captured Coding Agent Index v1.4, plus Agentic Index results relayed by OpenRouter&apos;s Benchmarks API.</li>
         <li><b>AA Coding Agent Index</b> — Composite retains v1.4, last collected {ds.sources.aa_coding_agents}. AA now publishes v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); the last v1.5 capture ({ds.sources.aa_coding_agents_v1_5}) and the last v2.0 capture ({ds.sources.aa_coding_agents_v2_0}) are retained. Each version is a separate benchmark with different components; we never mix or compare them as one scale.</li>
-        <li>Some AA licensing and model identifiers are retained from earlier source publications. Their original dates are recorded per field in the downloadable dataset.</li>
+
         <li><b>DesignArena</b> (Arcada Labs) — agentic Web Apps &amp; Full-Stack Elo leaderboards, read from
           the site&apos;s own public leaderboard endpoint. DesignArena publishes no API documentation or data licence,
           so this is not an official feed and we do not present it as one. We show these two boards and collect
@@ -115,9 +126,8 @@ export default async function AboutPage() {
       <p className="text-sm text-gray-400">
         <span className="text-warn">★ Featured</span> is the shortlist the recommendation views
         start from. It is not hand-picked: it is the{" "}
-        <b>top {featured?.top_n ?? 20} model families of the Artificial Analysis Intelligence
-        Index</b>, ranked by the best score any of their reasoning-effort variants reaches, with
-        models their vendor has deprecated left out. Because the set is derived from the chart on
+        <b>top {featured.top_n} model families by the best retained Composite score</b>, with
+        families without retained Composite evidence left out. Because the set is derived from the chart on
         every data refresh, it follows new releases by itself instead of waiting for someone to
         edit a list.
       </p>
@@ -127,7 +137,7 @@ export default async function AboutPage() {
             <li key={f.family_key} className="flex items-baseline justify-between gap-3 border-b border-line/40 py-0.5">
               <span><span className="mr-2 text-xs text-gray-600">{f.rank}.</span>{familyName(f.family_key)}</span>
               <span className="tabular text-xs text-gray-500">
-                {f.aa_intelligence_index.toFixed(1)}
+                {f.composite.toFixed(1)}
                 {f.reason === "pinned" && <span className="ml-1 text-warn" title="Explicitly requested, featured regardless of rank">pinned</span>}
               </span>
             </li>
@@ -139,7 +149,7 @@ export default async function AboutPage() {
         tracked models. Featured status belongs to the family, so every reasoning variant of a
         featured family is included. One family can be pinned into the set on request — today that
         is {featured?.pins?.length ? featured.pins.map(familyName).join(", ") : "none"} — and pinned
-        entries are labelled above. Ranking by index means a family can leave the list when a newer
+        entries are labelled above. Ranking by Composite means a family can leave the list when a newer
         model outranks it; the ranks shown here are the ones in the current dataset, dated{" "}
         {new Date(ds.generated_at).toISOString().slice(0, 10)}.
       </p>
@@ -176,9 +186,9 @@ export default async function AboutPage() {
           input price (explicit caching, such as Anthropic&apos;s 1.25×), the uncached input is assumed to be
           written to the cache once at that price. The cache-hit rate is the measured one for that exact
           endpoint where OpenRouter publishes it.</li>
-        <li><b>The model&apos;s token efficiency.</b> How many output tokens this specific model
-          variant needs per task, from Artificial Analysis&apos; measurements (<AaCredit />). A model that reasons at
-          length pays for every one of those tokens.</li>
+        <li><b>One fixed task workload.</b> Every model is priced at 1,000 output tokens per task
+          and the same input:output ratio, so the comparison does not rely on Artificial Analysis&apos; retired
+          token-efficiency snapshot.</li>
         <li><b>One common workload.</b> Input tokens per task = the model&apos;s output tokens × one
           input:output ratio that is the same for every model: the documented global ratio from public
           LLM usage statistics (Chutes, last 7 days). Two models with the same prices and the same
@@ -191,7 +201,7 @@ export default async function AboutPage() {
         USD/task = [input × (1 − hit) × input price + input × hit × cache-read price + input × (1 − hit)
         × (write price − input price) + output × output price] ÷ 1,000,000, the write term only where a
         write price above the input price is published and a cache-hit rate is applied. Where an input is
-        unknown we say so instead of hiding it: missing task-token measurements assume 1,000 output
+        unknown we say so instead of hiding it: the task workload uses 1,000 output
         tokens/task; a route that publishes a cache-read price but has no cache-hit measurement of its
         own — on OpenRouter or direct from a provider — gets the typical rate (the median of OpenRouter
         endpoints that publish a cache-read price), so a model is credited the same caching share wherever
@@ -269,36 +279,23 @@ export default async function AboutPage() {
       {/* CR-35.4: Epoch AI's recommended citation (CC BY). */}
       <p className="mb-2 text-xs text-gray-500" data-epoch-citation>Epoch ECI and Software Engineering ECI: Epoch AI, &lsquo;Epoch Capabilities Index&rsquo;. Published online at epoch.ai. Retrieved from &lsquo;https://epoch.ai/eci&rsquo; [online resource]. Accessed 2026-09-15. <EpochCredit /></p>
       <p className="text-sm text-gray-400">
-        Benchmarks are not on a common scale, so we do not average raw scores. The composite is
-        rank-based: each result becomes a <b>percentile on one common scale</b>, and those are averaged.
-        The scale is the AA Intelligence Index, which covers the widest field of models. The other
-        benchmarks cover different fields — DesignArena and the Coding Agent Index test mostly frontier
-        models — so a plain percentile there would put the same model 20–30 points lower and punish a
-        model for being measured on a selective board. Each of them is therefore <b>linked</b> to the common
-        scale through the models measured on both: a result that ranks at the same position among those
-        models as a given AA Intelligence percentile counts as that percentile. Differences at the top are
-        rank differences, so 99 against 97 is not a 2 % capability gap. The composite uses seven slots: AA Coding (the last v4.x values of 27 October 2026, frozen: AA withdrew the Coding Index with Intelligence Index v5.0), source-matched AA Coding Agent v1.4 (the pinned 9 September snapshot; AA now publishes v2.1, which the Benchmarks table shows as its own benchmark), AA
-        Intelligence v5.0 (for a model AA has not rescored yet, an estimate from its v4.x score, marked <i>est.</i> and never shown as a measurement), Epoch general ECI, Epoch Software Engineering ECI, DesignArena Web Apps (agentic) and
-        DesignArena Full-Stack. The DesignArena inputs are its agentic{" "}
-        <a className="text-accent underline" href="https://www.designarena.ai/leaderboard/webapps">Web Apps</a> and{" "}
-        <a className="text-accent underline" href="https://www.designarena.ai/leaderboard/fullstack">Full-Stack</a> boards; the page
-        DesignArena calls Frontend is a different, broader board with its own ratings. AA values are clamped to
-        0–100. A DesignArena board qualifies at an app-selected minimum of 200 battles, aligned with
-        the source&apos;s typical preliminary/reliability threshold; its Elo is converted to the
-        expected score against a fixed Elo 1000 opponent. That conversion keeps every model in the same order, so it
-        does not change the composite, which uses ranks only. Percentiles are taken over every model row in the
-        catalogue, deprecated ones included, so hiding deprecated models with a filter does not move anyone&apos;s score.
-      </p>
+        Benchmarks are not on a common scale, so we do not average raw scores. Each result becomes a
+        <b> percentile on one common scale</b>, and those are averaged. The Composite has five equal slots:
+        the separately captured Coding Agent Index v1.4, Epoch general ECI, Epoch Software Engineering ECI,
+        DesignArena Web Apps (agentic) and DesignArena Full-Stack. Coding Agent values are compared within
+        their published cohort; the other slots are linked to that cohort through models measured on both,
+        so a selective board does not penalize a model simply for having fewer eligible results. Missing slots
+        inherit the model&apos;s mean observed percentile, so they cannot raise or lower its base score. A
+        DesignArena board qualifies at an app-selected minimum of 200 battles; Elo is converted to the expected
+        score against a fixed Elo 1000 opponent, preserving board order. Percentiles use every model row,
+        including every catalog configuration, so the Composite population is consistent across the catalog.      </p>
       {/* CR-65.1: which slots may be shared inside a model family. */}
       <p className="mt-3 text-sm text-gray-400" data-family-scope>
-        Effort settings are scored separately. The three Artificial Analysis slots (AA Coding, AA Intelligence and
-        the Coding Agent Index) are measured per effort setting, so a result counts only for the configuration that
-        was measured — a non-reasoning setting never borrows its max setting&apos;s index. Epoch ECI, Software ECI
-        and DesignArena publish one result per model family, so that result is shared with the family&apos;s other
-        settings and marked as attached. It is shared only when the family&apos;s published values agree (otherwise
-        only the family representative&apos;s value is used), never as a family maximum and never from a retired
-        configuration.
-      </p>
+        The Coding Agent Index is measured per effort setting, so a result counts only for the configuration
+        that was measured. Epoch ECI, Software ECI and DesignArena publish results at model or family scope;
+        those values can be attached to a family&apos;s other settings. An attached value is shared only when
+        the family&apos;s published values agree (otherwise only the deterministic family representative&apos;s value
+        is used), never as a family maximum.      </p>
       <p className="mt-3 text-sm text-gray-400">
         Thin evidence must not become an advantage. Every missing slot inherits that model&apos;s own
         mean observed percentile, producing a base score exactly equal to the mean of its available
@@ -308,12 +305,12 @@ export default async function AboutPage() {
         below it; the better-measured model is never moved, so adding a thinly measured row cannot change a
         well-measured score. The unadjusted base and any adjustment are shown separately in model details,
         and the model page says &ldquo;dominance-adjusted from&rdquo; when the change exceeds one point. Models with fewer
-        than three of the seven inputs (exact or attached) are ranked by their score like every other model, but
+        than three of the five inputs (exact or attached) are ranked by their score like every other model, but
         carry a &ldquo;Thin data&rdquo; badge with their input count: treat their position as uncertain. A model with no
         reliable observed slot receives the neutral fallback 50; its zero evidence coverage stays
         distinct from a measured score and is excluded from capability charts. The <b>#benchmarks</b>
         column counts the distinct versioned benchmarks a model has a usable result for, which is a
-        broader set than the seven composite slots.
+        broader set than the five composite slots.
       </p>
       {/* CR-74.4 (Florian 2026-09-17): the marginal Benchmaxxing penalty. */}
       <p className="mt-3 text-sm text-gray-400" data-bh-composite-benchmaxxing-about>
@@ -443,7 +440,7 @@ export default async function AboutPage() {
         category score qualifies, this makes its CritPt and GPQA Diamond average weighted rather than flat.
         The same rule governs the selectable category scores in
         <code> data/category-score-anchors.json</code>; a judged benchmark may not be an anchor at all, and the
-        build fails rather than silently changing a published score if one is ever reclassified. None of the seven
+        build fails rather than silently changing a published score if one is ever reclassified. None of the five
         slots of the Benchmark Heaven Main Composite is saturated today; two of them (DesignArena Web Apps and
         Full-Stack) are preference scores, and they enter as their own separate, percentile-normalised slots rather
         than averaged into task accuracy.

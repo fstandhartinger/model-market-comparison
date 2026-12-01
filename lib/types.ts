@@ -1,18 +1,9 @@
 import type { BenchmarkResults } from "./benchmark-scores.mjs";
 export interface Benchmarks {
-  aa_intelligence_index?: number | null;
   aa_agentic_index?: number | null;
-  aa_coding_index?: number | null;
   aa_coding_agent_index?: number | null;
   epoch_eci?: number | null;
   epoch_eci_software?: number | null;
-  aa_math_index?: number | null;
-  aa_livecodebench?: number | null;
-  aa_scicode?: number | null;
-  aa_terminalbench_hard?: number | null;
-  aa_tau2?: number | null;
-  aa_gpqa?: number | null;
-  aa_mmlu_pro?: number | null;
 }
 
 export interface EfficiencyProvenance {
@@ -43,17 +34,6 @@ export interface EfficiencyAttempt {
 }
 
 export interface TokenEfficiency {
-  aa: {
-    status: "available" | "not_published_in_collected_payload" | "not_in_aa";
-    source_model_id: string | null;
-    source_slug: string | null;
-    source_variant: string | null;
-    /** CR-634: the AA index version whose task tokens these are ("5.0", or "4.x" for a frozen row). */
-    index_version?: string | null;
-    tokens_per_task: EfficiencyObservation<{ reasoning: number; answer: number; output: number }> | null;
-    canonical_token_counts: EfficiencyObservation<{ input: number; output: number; answer: number; reasoning: number }> | null;
-    benchmark_input_output_ratio: (EfficiencyObservation & { interpretation: "benchmark_proxy" }) | null;
-  };
   input_output_ratio: EfficiencyObservation & {
     fallback: boolean;
     or_model_id?: string;
@@ -93,10 +73,6 @@ export interface EfficiencyDataset {
     coverage: { returned_rows: number; included_rows: number; excluded_rows: number; included_chutes: number; days: number; selection: string; completeness: string };
   };
   openrouter_endpoints: Record<string, Record<string, EndpointEfficiency>>;
-  aa_unmatched: EfficiencyObservation<Array<{ source_id: string; slug: string; name: string; variant: string | null;
-    tokens_per_task: { reasoning: number; answer: number; output: number };
-    canonical_token_counts: { input: number; output: number; answer: number; reasoning: number };
-    derived: { basis: "derived"; input_output_ratio: number; reasoning_output_share: number | null } }>> & { reason: string };
   coverage: Record<string, number>;
   /** CR-62.1: set only on a per-page subset of `openrouter_endpoints`; the catalog-wide typical cache-hit rate. */
   cache_hit_baseline?: import("./effective-cost.mjs").CacheHitBaseline | null;
@@ -187,19 +163,6 @@ export interface CopilotPricing {
   fast_mode?: CopilotTokenPricing;
 }
 
-export interface AaIntelligenceRecord {
-  version: string;
-  status: "measured" | "estimated";
-  value: number;
-  label?: string;
-  interval?: [number, number];
-  v4_value?: number;
-  v4_collected_at?: string | null;
-  method?: string;
-  bridge_count?: number;
-  loo_mae?: number;
-}
-
 export interface ModelRow {
   id: string;
   /** CR-25.6: category composite scores, only for models with a result on every anchor benchmark. */
@@ -209,28 +172,8 @@ export interface ModelRow {
   display_name: string;
   org: string;
   variant: string;
-  open_weights: boolean;
   release_date: string | null;
-  deprecated?: boolean;
   aa_model_id?: string | null;
-  /** CR-634: which AA Intelligence Index version `benchmarks.aa_intelligence_index` is on, and whether AA measured it or it
-   *  is the labelled v4→v5 estimate (never a measurement). */
-  aa_intelligence?: AaIntelligenceRecord | null;
-  aa_metadata?: {
-    available?: boolean;
-    is_open_weights?: boolean | null;
-    deprecated?: boolean | null;
-    is_reasoning?: boolean | null;
-    commercial_allowed?: boolean | null;
-    license_name?: string | null;
-    license_url?: string | null;
-    huggingface_url?: string | null;
-    source_huggingface_url?: string | null;
-    metadata_correction?: string;
-    openrouter_api_id?: string | null;
-    context_window_tokens?: number | null;
-    retained_fields?: Record<string, { source: string; collected_at: string; reason: string }>;
-  };
   openrouter_metadata?: {
     id?: string | null;
     canonical_slug?: string | null;
@@ -244,8 +187,6 @@ export interface ModelRow {
   has_benchmark: boolean;
   has_pricing: boolean;
   benchmarks: Benchmarks;
-  aa_reference_price: { input_per_1m?: number | null; output_per_1m?: number | null; blended_3to1?: number | null };
-  aa_speed: { output_tps?: number | null; ttft_s?: number | null };
   designarena: { frontend?: DesignArenaEntry; fullstack?: DesignArenaEntry };
   copilot: CopilotPricing | null;
   offers: Offer[];
@@ -289,9 +230,7 @@ export interface Dataset {
 
 export type ScoreKey =
   | "composite"
-  | "aa_coding_index"
   | "aa_coding_agent"
-  | "aa_intelligence_index"
   | "aa_agentic_index"
   | "epoch_eci"
   | "epoch_eci_software"
@@ -307,9 +246,7 @@ export type ScoreKey =
  *  parentheses under the "Score" column header, where it must stay a name, not a sentence. */
 export const SCORE_SHORT_LABELS: Record<ScoreKey, string> = {
   composite: "Composite",
-  aa_coding_index: "AA Coding",
   aa_coding_agent: "AA Coding Agent v1.4",
-  aa_intelligence_index: "AA Intelligence",
   aa_agentic_index: "AA Agentic",
   epoch_eci: "Epoch ECI",
   epoch_eci_software: "Epoch Software ECI",
@@ -325,8 +262,6 @@ export const SCORE_SHORT_LABELS: Record<ScoreKey, string> = {
  *  never the source-prefixed registry labels ("ArtificialAnalysis — …"). */
 export const SCORE_PICKER_LABELS: Record<ScoreKey, string> = {
   composite: "Benchmark Heaven Score (Main Composite)",
-  aa_intelligence_index: "AA Intelligence Index",
-  aa_coding_index: "AA Coding Index",
   aa_coding_agent: "AA Coding Agent Index v1.4 (pinned snapshot)",
   aa_agentic_index: "AA Agentic Index",
   epoch_eci: "Epoch ECI",
@@ -341,9 +276,7 @@ export const SCORE_PICKER_LABELS: Record<ScoreKey, string> = {
 
 export const SCORE_LABELS: Record<ScoreKey, string> = {
   composite: "Composite (coverage-neutral, dominance-safe percentiles, 0–100)",
-  aa_coding_index: "ArtificialAnalysis — Coding Index",
   aa_coding_agent: "ArtificialAnalysis — Coding Agent Index v1.4 (median harness; pinned snapshot, AA now publishes v2.1)",
-  aa_intelligence_index: "ArtificialAnalysis — Intelligence Index",
   aa_agentic_index: "ArtificialAnalysis — Agentic Index (relayed via OpenRouter)",
   epoch_eci: "Epoch AI — Capabilities Index (ECI)",
   epoch_eci_software: "Epoch AI — Software Engineering ECI",

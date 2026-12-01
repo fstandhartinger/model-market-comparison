@@ -2,13 +2,15 @@ import type { Dataset, ModelRow, Offer, ScoreKey } from "./types";
 import bundled from "../data/dataset.json";
 import { loadFromDb } from "./db";
 import { isFreeRoute } from "./free-route.mjs";
+import { retireLegacyAaFields } from "./retired-aa-fields.mjs";
 import { unstable_noStore as noStore } from "next/cache";
 
 let cache: { at: number; data: Dataset } | null = null;
 const TTL = 5 * 60 * 1000;
 
-/** The dataset, sourced from Postgres when DATABASE_URL is set & seeded,
- *  otherwise from the committed data/dataset.json snapshot. */
+/** Server-side dataset from Postgres when seeded, otherwise the bundled snapshot.
+ * Retired AA source measurements are stripped before site/API consumers receive it;
+ * the UUID join key remains server-only for retained historical benchmark captures. */
 export async function getDataset(): Promise<Dataset> {
   // The imported snapshot is immutable for this deployment and can be prerendered.
   // A configured DB remains request-rendered, including on our process-cache hits.
@@ -24,6 +26,7 @@ export async function getDataset(): Promise<Dataset> {
       console.warn("[data] DB load failed, using bundled snapshot:", (e as Error).message);
     }
   }
+  data = retireLegacyAaFields(data) as Dataset;
   (data as Dataset & { _source?: string })._source = from;
   cache = { at: Date.now(), data };
   return data;
@@ -71,24 +74,20 @@ export function cheapestOffers(
 export function modelCost(model: ModelRow, inputWeight = 10): number | null {
   const c = cheapestOffers(model, 1, inputWeight);
   if (c.length) return c[0].blended;
-  const ref = model.aa_reference_price;
-  if (isFreeRoute(ref)) return null; // CR-50.1: a $0 reference reports a free route, not a price
-  return blendedCost(ref?.input_per_1m ?? null, ref?.output_per_1m ?? null, inputWeight);
+  return null;
 }
 
 // --- Score helpers ---------------------------------------------------------
 
 export function scoreOf(model: ModelRow, key: ScoreKey): number | null {
   switch (key) {
-    case "aa_coding_index": return model.benchmarks?.aa_coding_index ?? null;
     case "aa_coding_agent": return model.benchmarks?.aa_coding_agent_index ?? null;
-    case "aa_intelligence_index": return model.benchmarks?.aa_intelligence_index ?? null;
     case "aa_agentic_index": return model.benchmarks?.aa_agentic_index ?? null;
     case "epoch_eci": return model.benchmarks?.epoch_eci ?? null;
     case "epoch_eci_software": return model.benchmarks?.epoch_eci_software ?? null;
     case "designarena_frontend": return model.designarena?.frontend?.elo ?? null;
     case "designarena_fullstack": return model.designarena?.fullstack?.elo ?? null;
     case "cat_coding": case "cat_agentic": case "cat_science": case "cat_long_context": return model.category_scores?.[key] ?? null;
-    case "composite": return null; // computed client-side from seven potential slots, model-mean imputation, and DA battle counts
+    case "composite": return null; // computed client-side from five potential slots, model-mean imputation, and DA battle counts
   }
 }

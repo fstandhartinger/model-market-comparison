@@ -19,7 +19,7 @@ interface SotaRow { entry: SotaEntry; model: ClientModel | null; offers: ClientO
 
 export function EuSotaTable({ data, entries }: { data: ClientData; entries: SotaEntry[] }) {
   const s = useSettings();
-  const candidates = useMemo(() => selectableModels(data.models, s.hideDeprecated, s.score), [data.models, s.hideDeprecated, s.score]);
+  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
   const preferredIds = useMemo(() => preferredVariantIds(candidates, s.score), [candidates, s.score]);
   const modelByFamily = useMemo(() => {
     const result = new Map<string, (typeof data.models)[number]>();
@@ -41,12 +41,9 @@ export function EuSotaTable({ data, entries }: { data: ClientData; entries: Sota
   const rows = entries.reduce<SotaRow[]>((result, entry) => {
     const model = modelByFamily.get(entry.key);
     if (!model) {
-      const hiddenAsDeprecated = s.hideDeprecated
-        && data.models.some((candidate) => candidate.family_key === entry.key && candidate.deprecated);
-      if (!hiddenAsDeprecated && s.advancedMinScore <= 0) result.push({ entry, model: null, offers: [] });
+      if (s.advancedMinScore <= 0) result.push({ entry, model: null, offers: [] });
       return result;
     }
-    if (s.openOnly && !model.open_weights) return result;
     if (s.labAllowed && !s.labAllowed(model.org)) return result;
     // CR-63.2: this page's list is itself the curated set of competitive open models, so the global
     // "Featured" shortlist (a different, cross-lab selection) does not apply here — it emptied the table.
@@ -103,7 +100,7 @@ export function EuSotaTable({ data, entries }: { data: ClientData; entries: Sota
         </table>
       </div>
       {rows.length === 0 && <p className="mt-2 text-sm text-gray-500">No SOTA model family matches the active global model filters.{" "}
-        <button type="button" className="min-h-0 text-accent underline" onClick={() => { s.setOpenOnly(false); s.setLabs([]); s.setFamilies([]); s.setAdvancedMinScore(0); s.setProvidersExcluded([]); s.setProviderBasedIn([...REGION_BUCKETS]); s.setHideDeprecated(true); }}>Reset filters</button></p>}
+        <button type="button" className="min-h-0 text-accent underline" onClick={() => { s.setLabs([]); s.setFamilies([]); s.setAdvancedMinScore(0); s.setProvidersExcluded([]); s.setProviderBasedIn([...REGION_BUCKETS]); }}>Reset filters</button></p>}
       <p className="mt-2 text-[11px] text-gray-500">
         {rows.length} model families within the active global model/provider filters. Active catalog listings without a public per-token rate remain visible as “price not public”.
       </p>

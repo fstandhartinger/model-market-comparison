@@ -8,7 +8,6 @@
 
 import { unreviewedFacts } from '../../lib/source-quarantine.mjs';
 import { MIN_INDEX } from '../rebuild-2026-09/bin/worker-policy.mjs';
-import { AA_RETENTION_FIRST_DAY, AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
 
 // --- Tunables (master brief §6 + phase 08 contract) ------------------------
 export const TOP_N = 5; // Composite top-N family watchlist
@@ -168,22 +167,6 @@ export function staleCollectorDigestLines(stale, { minDays = COLLECTOR_DIGEST_DA
 // The digest line above is kept only as the run receipt in last-summary.txt.
 export const COLLECTOR_OWNER_JOB = 'bh-daily-collectors-fix-20261007';
 export const COLLECTOR_HANDOFF_THREAD = 8;
-
-// CR-717 (9 Nov 2026): a collector whose failure Florian already decided on is not handed off or carded again
-// while that decision's dated window runs. fetch-aa: AA retired its legacy API (CR-693); Florian card 19348
-// ("Keep", 6 Nov) retains the 4 Nov snapshot through AA_RETENTION_LAST_DAY (DECISIONS
-// bh-aa-retained-snapshot-window-1206), so the day-7 card on 11 Nov would re-ask a decided question. The collector
-// stays in stale_sources and the run summary; after the last day it is handed off/carded again as usual.
-export const COLLECTOR_DECIDED_RETENTION = Object.freeze([
-  Object.freeze({ id: 'fetch-aa', first_day: AA_RETENTION_FIRST_DAY, last_day: AA_RETENTION_LAST_DAY,
-    decision: 'bh-aa-retained-snapshot-window-1206 (Florian card 19348)' }),
-]);
-
-/** The decided-retention entry covering collector `id` on UTC day `day` (YYYY-MM-DD), or null. */
-export function decidedCollectorRetention(id, day, windows = COLLECTOR_DECIDED_RETENTION) {
-  if (typeof id !== 'string' || typeof day !== 'string') return null;
-  return windows.find((w) => w.id === id && day >= w.first_day && day <= w.last_day) ?? null;
-}
 
 /** The one board handoff for collectors failing `minDays`..`cardAfter`-1 days, or null. */
 export function staleCollectorHandoff(stale, { minDays = COLLECTOR_DIGEST_DAYS, cardAfter = COLLECTOR_CARD_DAYS, owner = COLLECTOR_OWNER_JOB } = {}) {
@@ -406,12 +389,7 @@ export function planNotifications({
   }
   const day = iso.slice(0, 10);
   const staleList = Array.isArray(staleSourceList) ? staleSourceList : [];
-  const escalatable = staleList.filter((x) => {
-    const retained = x?.kind === 'collector' ? decidedCollectorRetention(x.id, day) : null;
-    if (retained) skips.push({ kind: 'collector-retained', key: `collector-retained:${x.id}`, reason: `decided retention through ${retained.last_day}: ${retained.decision}` });
-    return !retained;
-  });
-  const collectorHandoff = staleCollectorHandoff(escalatable);
+  const collectorHandoff = staleCollectorHandoff(staleList);
   if (collectorHandoff) {
     if (known[collectorHandoff.key]) skips.push({ kind: 'collector-handoff', key: collectorHandoff.key, reason: 'duplicate' });
     else sends.push({ kind: 'collector-handoff', key: collectorHandoff.key, text: collectorHandoff.text,
@@ -433,7 +411,7 @@ export function planNotifications({
     else sends.push({ kind: 'npm-test-budget', key: budget.key, text: budget.text,
       board: { thread: budget.thread, kind: 'finding', to: COLLECTOR_OWNER_JOB }, onSent: { notified_key: budget.key } });
   }
-  const collectorTodo = staleCollectorHumanTodo(escalatable);
+  const collectorTodo = staleCollectorHumanTodo(staleList);
   if (collectorTodo) {
     if (known[collectorTodo.key]) skips.push({ kind: 'collector-stale', key: collectorTodo.key, reason: 'duplicate' });
     else sends.push({ kind: 'collector-stale', key: collectorTodo.key, text: collectorTodo.text, onSent: { notified_key: collectorTodo.key } });
@@ -480,7 +458,7 @@ export function selectProducerCritic(catalog, { maxUsdPerMtok = MAX_WORKER_USD_P
 // and efficiency snapshot keeps its own date, so a price change can publish in minutes, not after a full run.
 export const DAILY_SCOPES = ['full', 'prices'];
 // Sources the dataset dates; `full` needs all of them from today.
-export const DAILY_FRESH_SOURCES = ['artificialanalysis', 'designarena', 'openrouter', 'aa_coding_agents_v2_1', 'aa_efficiency', 'openrouter_efficiency', 'chutes_efficiency', 'epoch_eci'];
+export const DAILY_FRESH_SOURCES = ['designarena', 'openrouter', 'aa_coding_agents_v2_1', 'openrouter_efficiency', 'chutes_efficiency', 'epoch_eci'];
 export const PRICES_SCOPE_FRESH_SOURCES = ['openrouter'];
 // Raw files a prices run must never change: benchmark results, benchmark-derived snapshots and efficiency observations.
 export const PRICES_SCOPE_FORBIDDEN = [/^data\/raw\/benchmarks\//, /^data\/raw\/(artificialanalysis(?:-v4)?|designarena|epoch-eci|epoch-hub-provenance|openrouter-benchmarks|lumina-ledger)\.json$/,

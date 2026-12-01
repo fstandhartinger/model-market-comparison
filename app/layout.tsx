@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <span className="mr-auto sm:ml-2"><VisitorCounter /></span>
               <div className="flex flex-wrap gap-4"><a href="/about">Sources &amp; methodology</a><a href="/decision-model-benchmarks">Decision model benchmarks</a><a href="/jev-models/methodology">JevBench methodology</a><a href="/jev-models/custom-evaluation">Need custom eval on your data?</a><a href="https://github.com/fstandhartinger/model-market-comparison/blob/main/API.md">Public API</a><a href="https://github.com/fstandhartinger/model-market-comparison">GitHub</a><a href="https://github.com/fstandhartinger/model-market-comparison/blob/main/LICENSE">MIT licence</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/impressum">Impressum</a></div>
             </div>
-            <p>Benchmark results with their source and date, and a modeled cost per task that accounts for provider prices, caching and token efficiency.
+            <p>Benchmark results with their source and date, and a modeled cost per task that accounts for provider prices and caching.
               Data from OpenRouter, Artificial Analysis, Epoch AI, DesignArena, benchmark maintainers and provider catalogs. <AaCredit /> · <EpochCredit /></p>
             <p className="mt-1">
               Open source (MIT) and a hobby project — <a href="https://github.com/fstandhartinger/model-market-comparison" className="underline decoration-dotted underline-offset-2 hover:text-accent">the code is on GitHub</a>,

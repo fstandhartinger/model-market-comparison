@@ -34,18 +34,19 @@ test('from 7 days a collector becomes one human-action card per failure episode,
   assert.equal(plan({ 'collector-stale:fetch-x@2026-09-23': '2026-10-01' }).sends.some((s) => s.kind === 'collector-stale'), false, 'once per episode');
 });
 
-test('retired collectors are dropped by name; a collector a partial run skipped keeps its failure history', () => {
+test('retired collectors are dropped by name; a live collector a partial run skipped keeps its failure history', () => {
   let state = { collectors: {
     'fetch-published': { last_ok: '2026-09-20', failing_since: null, last_error: null },
     'fetch-lumina-ledger': { last_ok: '2026-09-22', failing_since: '2026-09-23', last_error: 'HTTP 404' },
     'fetch-aa': { last_ok: '2026-09-20', failing_since: '2026-09-21', last_error: 'HTTP 500' },
     'fetch-coding-v1.5': { last_ok: '2026-10-22', failing_since: '2026-10-23', last_error: 'AA_CODING_AGENT_VERSION_CHANGED' },
+    'fetch-da': { last_ok: '2026-10-04', failing_since: '2026-10-05', last_error: 'HTTP 500' },
   } };
-  // A prices-only run executes only fetch-or; fetch-aa is still configured and must not lose its failure start.
+  // A prices-only run skips fetch-da and preserves its history, while all explicitly retired collectors are removed.
   state = updateCollectorHealth(state, [{ name: 'fetch-or', ok: true }], '2026-10-07');
-  assert.deepEqual(Object.keys(state.collectors).sort(), ['fetch-aa', 'fetch-or']);
-  assert.equal(state.collectors['fetch-aa'].failing_since, '2026-09-21');
-  assert.deepEqual(staleSources({ collectors: state.collectors, day: '2026-10-07' }).map((x) => [x.id, x.stale_days]), [['fetch-aa', 17]]);
+  assert.deepEqual(Object.keys(state.collectors).sort(), ['fetch-da', 'fetch-or']);
+  assert.equal(state.collectors['fetch-da'].failing_since, '2026-10-05');
+  assert.deepEqual(staleSources({ collectors: state.collectors, day: '2026-10-07' }).map((x) => [x.id, x.stale_days]), [['fetch-da', 3]]);
 });
 
 async function stubNotify(dir) {

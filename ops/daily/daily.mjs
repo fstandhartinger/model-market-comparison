@@ -8,8 +8,7 @@ import { createHash } from 'node:crypto';
 import { getHeapStatistics } from 'node:v8';
 import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
-import { AA_INDEX_PINNED_MAJOR, AA_INDEX_VERSION_CHANGED } from '../../lib/aa-index-version.mjs';
-import { AA_RETENTION_LAST_DAY, aaLegacyApiRetiredMessage, aaRetirementRetentionAllowed, isAaRetainedSnapshot } from '../../lib/aa-legacy-api.mjs';
+import { AA_RETENTION_LAST_DAY } from '../../lib/aa-legacy-api.mjs';
 import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_SOURCE_KEY, CODING_AGENT_VERSION, CODING_AGENT_VERSION_CHANGED, FROZEN_CODING_AGENT_FILES, codingAgentShrinkRetentionAllowed } from '../../lib/aa-coding-agents.mjs';
 import { COMMIT_TRAILER, assessCommitScope, npmTestRecord, parseScope, parseStatusPorcelain, pricesScopeViolations, selectProducerCritic, sourceFreshnessErrors, staleCollectorDigestLines } from './policy.mjs';
 import { executeNotifications } from './notify.mjs';
@@ -28,6 +27,8 @@ import { runStep } from './step-process.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 // The npm-test hang guard (CR-631/CR-777). N132: the notify pass compares each run's npm-test duration with this cap.
 export const NPM_TEST_TIMEOUT_MS = 3_600_000;
+export const DAILY_FULL_FETCH_SOURCES = Object.freeze(['da', 'or']);
+export const DAILY_PRICE_FETCH_SOURCES = Object.freeze(['or-prices']);
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const readJSON = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const redact = (value) => {
@@ -35,7 +36,7 @@ const redact = (value) => {
   for (const [key, secret] of Object.entries(process.env)) if (/KEY|TOKEN|SECRET|PASSWORD/.test(key) && secret?.length > 7) result = result.split(secret).join('[REDACTED]');
   return result;
 };
-const slim = (ds) => ds && ({ models: ds.models.map((m) => ({ id: m.id, family_key: m.family_key, family_name: m.family_name, display_name: m.display_name, benchmarks: { aa_intelligence_index: m.benchmarks?.aa_intelligence_index } })), benchmark_results: { divergences: ds.benchmark_results?.divergences || [] } });
+const slim = (ds) => ds && ({ models: ds.models.map((m) => ({ id: m.id, family_key: m.family_key, family_name: m.family_name, display_name: m.display_name })), benchmark_results: { divergences: ds.benchmark_results?.divergences || [] } });
 
 export function matchesPublishedSnapshot(published, expected) {
   if (!published || typeof published !== 'object' || Array.isArray(published)) return false;
@@ -111,46 +112,15 @@ export async function readCodingAgentRosterShrink({ runDir, work, error, runStar
     reason: `AA Coding Agent v${CODING_AGENT_VERSION} board now lists ${match[1]} of the ${match[2]} published rows (removed ${removed.join(', ')}); a removal is reviewed, not published as a smaller board. The published v${CODING_AGENT_VERSION} snapshot of ${retainedCollectedAt} stays with its own date.` };
 }
 
-// CR-629 (2026-10-31): the same withheld path for the AA Intelligence Index (v4.x → v5.0 on 2026-10-28). fetch-aa
-// stops before any write when the leaderboard names another major index version; the API snapshot and the
-// token-efficiency snapshot (measured on the same index tasks) both keep their published bytes and dates. Withhold
-// only with the marker AND both staged files byte-identical to this run's copy of the published snapshot; any other
-// failure still fails the run closed. review-live.mjs re-derives the version change from the captured page bytes.
-export const AA_INDEX_FILES = ['artificialanalysis.json', 'aa-efficiency.json'];
-export const AA_INDEX_V4_FROZEN_FILES = ['artificialanalysis-v4.json', 'aa-efficiency-v4.json'];
-export async function readAaIndexVersionChange({ runDir, work, error, read = readFile }) {
-  const match = String(error?.message ?? '').match(new RegExp(`\\b${AA_INDEX_VERSION_CHANGED} \\(page states v([0-9.]+), collector pinned to v([0-9]+)\\.x\\)`));
-  if (!match || match[2] !== AA_INDEX_PINNED_MAJOR) return null;
-  const dates = [];
-  for (const file of AA_INDEX_FILES) {
-    const staged = await read(join(work, 'data/raw', file)).catch(() => null);
-    const published = await read(join(runDir, 'before/raw', file)).catch(() => null);
-    if (!staged || !published || hash(staged) !== hash(published)) return null;
-    dates.push(JSON.parse(published.toString('utf8')).collected_at ?? null);
-  }
-  const retainedCollectedAt = dates[0];
-  return { page_version: match[1], pinned_version: `${match[2]}.x`, retained_collected_at: retainedCollectedAt, efficiency_collected_at: dates[1],
-    reason: `AA leaderboard now states Intelligence Index v${match[1]}; the v${match[2]}.x collector does not adopt a new index methodology without review. The published AA snapshot of ${retainedCollectedAt ?? 'unknown date'} (and its token-efficiency snapshot) stays with its own date.` };
-}
-
-// CR-693 (2026-11-05): AA retired its legacy Data API route (410 Gone since 2026-11-04 23:59 UTC). The same withheld path
-// as CR-629: only with the collector's marker AND both staged AA files byte-identical to this run's copy of the published
-// snapshot. Any other failure still fails the run closed. review-live.mjs re-derives the retirement from the captured 410.
-export async function readAaLegacyApiRetired({ runDir, work, error, runStart, read = readFile }) {
-  if (!String(error?.message ?? '').includes(aaLegacyApiRetiredMessage())) return null;
-  const before = await read(join(runDir, 'reports/dataset-before.json'), 'utf8').then(JSON.parse).catch(() => null);
-  if (!aaRetirementRetentionAllowed(runStart, before?.generated_at)) return null;
-  const dates = [];
-  for (const file of AA_INDEX_FILES) {
-    const staged = await read(join(work, 'data/raw', file)).catch(() => null);
-    const published = await read(join(runDir, 'before/raw', file)).catch(() => null);
-    if (!staged || !published || hash(staged) !== hash(published)) return null;
-    dates.push(JSON.parse(published.toString('utf8')).collected_at ?? null);
-  }
-  if (!isAaRetainedSnapshot(dates[0], dates[1])) return null;
-  return { retained_collected_at: dates[0], efficiency_collected_at: dates[1],
-    reason: `AA retired its legacy Data API route (HTTP 410); the supported replacement needs a Pro key or a reviewed Free-tier migration. The published AA snapshot of ${dates[0] ?? 'unknown date'} (and its token-efficiency snapshot) stays with its own date.` };
-}
+// These frozen files are private inputs to the daily worker qualification pipeline. Their
+// legacy index values are stripped at the runtime site/API boundary and are not reviewed or
+// refreshed as Benchmark Heaven publication sources.
+export const FROZEN_AA_INTERNAL_FILES = [
+  'artificialanalysis.json',
+  'artificialanalysis-v4.json',
+  'aa-efficiency.json',
+  'aa-efficiency-v4.json',
+];
 
 export async function linkDryRunDependencies(repo, work) {
   await symlink(join(repo, 'node_modules'), join(work, 'node_modules'), 'dir');
@@ -264,9 +234,8 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     const legacy = hash(await readFile(join(work, 'data/raw/aa-coding-agents.json')));
     // CR-545: superseded Coding Agent versions (v1.5) are frozen like v1.4; nothing in the run may rewrite them.
     const frozenCoding = await Promise.all(FROZEN_CODING_AGENT_FILES.map(async (file) => [file, hash(await readFile(join(work, 'data/raw', file)))]));
-    // CR-634: the frozen AA Intelligence Index v4.x snapshot (and its token efficiency) feeds the v4→v5 estimates and
-    // the frozen Coding/Math Index; nothing in the run may rewrite it.
-    const frozenAaV4 = await Promise.all(AA_INDEX_V4_FROZEN_FILES.map(async (file) => [file, hash(await readFile(join(work, 'data/raw', file)))]));
+    // Keep the private worker-qualification inputs byte-stable during a daily transaction.
+    const frozenAaInternal = await Promise.all(FROZEN_AA_INTERNAL_FILES.map(async (file) => [file, hash(await readFile(join(work, 'data/raw', file)))]));
     // Preserve independent source receipts even if worker selection or a core collector/review fails.
     // This phase uses the existing robots/rate-limited capturers and cannot update scores.
     if (full) await command('capture-benchmarks', process.execPath, ['ops/daily/phase-step.mjs', 'capture', runDir], work, 3_900_000);
@@ -277,7 +246,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
       await writeJSONAtomic(join(reports, 'worker-catalog.json'), catalog);
       await writeJSONAtomic(join(reports, 'workers.json'), report.workers);
     }
-    for (const source of full ? ['aa', 'da', 'or'] : ['or-prices']) {
+    for (const source of full ? DAILY_FULL_FETCH_SOURCES : DAILY_PRICE_FETCH_SOURCES) {
       const step = `fetch-${source.replace('-prices', '')}`;
       try {
         await command(step, process.execPath, ['scripts/fetch-live.mjs', source], work, 1_800_000);
@@ -288,23 +257,6 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
         // board with its own date and lets every other contract publish. Any other failure — a
         // corroborated withdrawal, a malformed response, an HTTP or access change — still fails the
         // run closed, as does this one for any source other than DesignArena.
-        // CR-629: a new AA Intelligence Index major version keeps the published AA snapshot (see readAaIndexVersionChange).
-        const aaIndex = source === 'aa' ? await readAaIndexVersionChange({ runDir, work, error }) : null;
-        if (aaIndex) {
-          for (const key of ['artificialanalysis', 'aa_efficiency']) report.retained_sources.push({ source: key, step, reason: aaIndex.reason, page_version: aaIndex.page_version, retained_collected_at: key === 'artificialanalysis' ? aaIndex.retained_collected_at : aaIndex.efficiency_collected_at });
-          report.warnings = report.warnings || [];
-          report.warnings.push(`${step} withheld: ${aaIndex.reason}`);
-          console.warn(`WARN ${step}: AA states Intelligence Index v${aaIndex.page_version}; keeping the published v${aaIndex.pinned_version} snapshot (${aaIndex.retained_collected_at ?? 'unknown date'})`);
-          continue;
-        }
-        const aaRetired = source === 'aa' ? await readAaLegacyApiRetired({ runDir, work, error, runStart: started }) : null;
-        if (aaRetired) {
-          for (const key of ['artificialanalysis', 'aa_efficiency']) report.retained_sources.push({ source: key, step, reason: aaRetired.reason, retained_collected_at: key === 'artificialanalysis' ? aaRetired.retained_collected_at : aaRetired.efficiency_collected_at });
-          report.warnings = report.warnings || [];
-          report.warnings.push(`${step} withheld: ${aaRetired.reason}`);
-          console.warn(`WARN ${step}: AA legacy Data API answers 410; keeping the published AA snapshot (${aaRetired.retained_collected_at ?? 'unknown date'})`);
-          continue;
-        }
         const retained = source === 'da' ? await readDesignArenaInconsistency({ sourcesDir: join(runDir, 'sources'), runDir, work, error }) : null;
         if (!retained) throw error;
         report.retained_sources.push({ source: 'designarena', step, reason: retained.reason, determination: retained.record.determination, sidecar: retained.file });
@@ -521,7 +473,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     }
     if (hash(await readFile(join(work, 'data/raw/aa-coding-agents.json'))) !== legacy) throw new Error('Legacy Coding Agent v1.4 changed: refusing publication');
     for (const [file, sha] of frozenCoding) if (hash(await readFile(join(work, 'data/raw', file))) !== sha) throw new Error(`Frozen Coding Agent snapshot ${file} changed: refusing publication`);
-    for (const [file, sha] of frozenAaV4) if (hash(await readFile(join(work, 'data/raw', file))) !== sha) throw new Error(`Frozen AA v4.x snapshot ${file} changed: refusing publication`);
+    for (const [file, sha] of frozenAaInternal) if (hash(await readFile(join(work, 'data/raw', file))) !== sha) throw new Error(`Frozen legacy AA input ${file} changed: refusing publication`);
     // Benchmark evidence validation and category scoring can exceed the default V8 heap on Sandy.
     const datasetHeapMiB = 3072;
     const datasetNodeArgs = getHeapStatistics().heap_size_limit < datasetHeapMiB * 1024 ** 2

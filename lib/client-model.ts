@@ -1,5 +1,5 @@
-import type { AaIntelligenceRecord, Dataset, ModelRow, ScoreKey, TokenEfficiency, EfficiencyDataset } from "./types";
-import { benchmaxxingAdjustedComposite, compositeEvidenceCount, computeCompositeScoreDetails } from "./composite.mjs";
+import type { Dataset, ModelRow, ScoreKey, TokenEfficiency, EfficiencyDataset } from "./types";
+import { benchmaxxingAdjustedComposite, compositeEvidenceCount, computeCompositeScoreDetails, COMPOSITE_DEFINITION } from "./composite.mjs";
 import { deterministicFamilyRepresentative } from "./family-representative.mjs";
 import type { BenchmarkComparison } from "./benchmark-comparison.mjs";
 import type { BenchmaxxingLevel } from "./benchmaxxing-levels.mjs";
@@ -62,9 +62,7 @@ export interface OfferPriceOverride {
 }
 
 export type CompositeSlot =
-  | "aa_coding_index"
   | "aa_coding_agent"
-  | "aa_intelligence_index"
   | "epoch_eci"
   | "epoch_eci_software"
   | "designarena_frontend"
@@ -84,22 +82,18 @@ export interface CompositeAttachment {
 }
 
 export interface ClientModel {
-  token_efficiency?: TokenEfficiency;
+  token_efficiency?: Omit<TokenEfficiency, "aa">;
   id: string;
   family_key: string;
   family_name: string;
   display_name: string;
   org: string;
   variant: string;
-  open_weights: boolean;
   featured: boolean;
   release_date: string | null;
-  deprecated?: boolean;
   scores: {
     composite: number | null;
-    aa_coding_index: number | null;
     aa_coding_agent: number | null;
-    aa_intelligence_index: number | null;
     aa_agentic_index: number | null;
     epoch_eci: number | null;
     epoch_eci_software: number | null;
@@ -121,14 +115,10 @@ export interface ClientModel {
   composite_attached: number;
   /** Composite values used for this row but not measured on this exact configuration. */
   composite_attachments: Partial<Record<CompositeSlot, CompositeAttachment>>;
-  /** CR-634: set when `scores.aa_intelligence_index` is the v4→v5 estimate, not an AA v5 measurement. */
-  aa_intelligence_estimate?: AaIntelligenceRecord | null;
   /** Distinct registry benchmarks this model has a usable result for (R2.2). Not the
-   *  same as `composite_coverage`, which counts the seven composite slots only. */
+   *  same as `composite_coverage`, which counts the five Composite slots only. */
   benchmark_count: number;
   offer_count: number;
-  aa_ref_input: number | null;
-  aa_ref_output: number | null;
   copilot_multiplier: number | null;
   copilot_usd_per_request: number | null;
   /** Coverage-aware topic-local inconsistency signal. Estimates are never used. */
@@ -182,20 +172,20 @@ export function scoreWithEvidence(model: Pick<ClientModel, "composite_coverage" 
   return hasScoreEvidence(model, score) ? model.scores[score] ?? null : null;
 }
 
-/** F-41: a Composite looks thin when fewer than three of its seven slots hold any value,
+/** F-41: a Composite looks thin when fewer than three of its five slots hold any value,
  *  exact or attached. Attached inputs are disclosed separately, not treated as missing. */
 export function isThinComposite(model: Pick<ClientModel, "composite_coverage" | "composite_attached">): boolean {
   return model.composite_coverage + model.composite_attached < 3;
 }
 
-/** CR-211: how many of the seven fixed Main Composite inputs hold a value, exact plus explicitly attached. */
-export const COMPOSITE_INPUT_TOTAL = 7;
+/** CR-211: how many of the five fixed Main Composite inputs hold a value, exact plus explicitly attached. */
+export const COMPOSITE_INPUT_TOTAL = 5;
 export function compositeInputCount(model: Pick<ClientModel, "composite_coverage" | "composite_attached">): number {
   return Math.min(COMPOSITE_INPUT_TOTAL, (model.composite_coverage ?? 0) + (model.composite_attached ?? 0));
 }
 
-/** CR-211: a Main Composite is complete when all seven inputs are filled (exact or attached). Charts that compare the
- *  Main Composite plot complete rows by default; incomplete ones only on request, marked and labelled "N/7". The
+/** CR-211: a Main Composite is complete when all five inputs are filled (exact or attached). Charts that compare the
+ *  Main Composite plot complete rows by default; incomplete ones only on request, marked and labelled "N/5". The
  *  score, its ranking and the source records are never changed by this — it only decides what a chart draws. */
 export function isCompleteComposite(model: Pick<ClientModel, "composite_coverage" | "composite_attached">): boolean {
   return compositeInputCount(model) >= COMPOSITE_INPUT_TOTAL;
@@ -207,21 +197,21 @@ export function compositeChartVisible(model: Pick<ClientModel, "composite_covera
   return score !== "composite" || includeIncomplete || isCompleteComposite(model);
 }
 
-/** CR-211: the short coverage label a chart shows for an incomplete Main Composite ("3/7"); null when complete or
+/** CR-211: the short coverage label a chart shows for an incomplete Main Composite ("3/5"); null when complete or
  *  when the chart is not plotting the Main Composite. */
 export function compositeCoverageLabel(model: Pick<ClientModel, "composite_coverage" | "composite_attached">, score: ScoreKey): string | null {
   return score === "composite" && !isCompleteComposite(model) ? `${compositeInputCount(model)}/${COMPOSITE_INPUT_TOTAL}` : null;
 }
 
-/** CR-213 (Florian 2026-09-29): how a chart marks a Main Composite point. More than 3 of 7 inputs (4/7–6/7) is drawn
- *  half-filled; 3/7 or fewer stays hollow with a dashed outline; 7/7 — and every other score — is solid. */
+/** CR-213: how a chart marks a Main Composite point. More than 3 of 5 inputs (4/5) is drawn
+ *  half-filled; 3/5 or fewer stays hollow with a dashed outline; 5/5 — and every other score — is solid. */
 export type CompositeMarker = "solid" | "half" | "hollow";
 export const HALF_FILLED_MIN_INPUTS = 4;
 export function compositeMarker(model: Pick<ClientModel, "composite_coverage" | "composite_attached">, score: ScoreKey): CompositeMarker {
   if (score !== "composite" || isCompleteComposite(model)) return "solid";
   return compositeInputCount(model) >= HALF_FILLED_MIN_INPUTS ? "half" : "hollow";
 }
-/** CR-213: the marker for a chart-side "N/7" label (null = complete). */
+/** CR-213: the marker for a chart-side "N/5" label (null = complete). */
 export function coverageMarker(coverage: string | null | undefined): CompositeMarker {
   if (!coverage) return "solid";
   return Number(coverage.split("/")[0]) >= HALF_FILLED_MIN_INPUTS ? "half" : "hollow";
@@ -240,9 +230,9 @@ export function compareByScore(
 }
 
 /** CR-74.3: the uncertainty sentence behind the "Thin data" badge (title, screen readers). It counts the Composite
- *  inputs behind the score, not benchmark_count: a model can have many results outside the seven Composite slots. */
+ *  inputs behind the score, not benchmark_count: a model can have many results outside the five Composite slots. */
 export function thinCompositeNote(model: Pick<ClientModel, "composite_coverage" | "composite_attached">): string {
-  return `Based on only ${model.composite_coverage + model.composite_attached} of 7 Composite inputs — treat this rank as uncertain`;
+  return `Based on only ${model.composite_coverage + model.composite_attached} of 5 Composite inputs — treat this rank as uncertain`;
 }
 
 function offerKey(platform: string, provider: string) {
@@ -293,22 +283,17 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
   const models: ClientModel[] = ds.models.map((m: ModelRow) => {
     return {
       id: m.id,
-      token_efficiency: m.token_efficiency,
-      aa_intelligence_estimate: m.aa_intelligence?.status === "estimated" ? m.aa_intelligence : null,
+      token_efficiency: m.token_efficiency as Omit<TokenEfficiency, "aa"> | undefined,
       family_key: m.family_key,
       family_name: m.family_name,
       display_name: m.display_name,
       org: m.org,
       variant: m.variant,
-      open_weights: m.open_weights,
-      featured: m.featured,
+      featured: false,
       release_date: m.release_date,
-      deprecated: m.deprecated,
       scores: {
-        composite: null, // filled below from the seven benchmark slots
-        aa_coding_index: m.benchmarks?.aa_coding_index ?? null,
+        composite: null, // filled below from the five retained benchmark slots
         aa_coding_agent: m.benchmarks?.aa_coding_agent_index ?? null,
-        aa_intelligence_index: m.benchmarks?.aa_intelligence_index ?? null,
         aa_agentic_index: m.benchmarks?.aa_agentic_index ?? null,
         epoch_eci: m.benchmarks?.epoch_eci ?? null,
         epoch_eci_software: m.benchmarks?.epoch_eci_software ?? null,
@@ -326,8 +311,6 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
       benchmark_count: ds.benchmark_results?.coverage?.by_model?.[m.id]?.capability_available
         ?? ds.benchmark_results?.coverage?.by_model?.[m.id]?.available ?? 0,
       offer_count: (offersByModel[m.id] || []).length,
-      aa_ref_input: m.aa_reference_price?.input_per_1m ?? null,
-      aa_ref_output: m.aa_reference_price?.output_per_1m ?? null,
       copilot_multiplier: m.copilot?.multiplier ?? null,
       copilot_usd_per_request: m.copilot?.usd_per_request ?? null,
       ...(Object.prototype.hasOwnProperty.call(benchmaxxing, m.id)
@@ -337,7 +320,7 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     };
   });
 
-  // Seven conceptual slots: three AA indices, two Epoch ECI indices, plus separate,
+  // Five retained slots: AA Coding Agent v1.4, two Epoch ECI indices, plus separate,
   // reliability-gated DesignArena Web Apps (agentic) and Full-Stack values. Each observed source value is
   // percentile-normalized; every missing slot inherits the model's mean observed
   // percentile. An evidence-free row receives 50 but keeps coverage 0 so it cannot
@@ -345,27 +328,24 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
   const rawById = new Map(ds.models.map((m) => [m.id, m]));
   // FAMILY-SCOPE ATTACHMENT (CR-65.1, supersedes the earlier "family's best value" backfill). Only sources that
   // publish a result for a model family without an effort setting — Epoch ECI, Epoch Software ECI and
-  // DesignArena — are shared with a family's other configurations. AA Coding, AA Intelligence and the Coding
-  // Agent Index are measured per effort setting and never move to a sibling: a non-reasoning row does not
-  // inherit the max row's AA Intelligence. There is no family maximum either: a family-scope value is shared
+  // DesignArena — are shared with a family's other configurations. The Coding Agent Index is measured per
+  // effort setting and never moves to a sibling. There is no family maximum either: a family-scope value is shared
   // only when every configuration that carries it agrees, otherwise only the family representative's own value
-  // is shared, otherwise nothing; and a current row never borrows from a deprecated sibling.
+  // is shared, otherwise nothing.
   const familyRows = new Map<string, ModelRow[]>();
   for (const raw of ds.models) {
     if (!familyRows.has(raw.family_key)) familyRows.set(raw.family_key, []);
     familyRows.get(raw.family_key)!.push(raw);
   }
   const slotValue = (row: ModelRow, slot: CompositeSlot): number | null => {
-    if (slot === "aa_coding_index") return row.benchmarks?.aa_coding_index ?? null;
     if (slot === "aa_coding_agent") return row.benchmarks?.aa_coding_agent_index ?? null;
-    if (slot === "aa_intelligence_index") return row.benchmarks?.aa_intelligence_index ?? null;
     if (slot === "epoch_eci") return row.benchmarks?.epoch_eci ?? null;
     if (slot === "epoch_eci_software") return row.benchmarks?.epoch_eci_software ?? null;
     return row.designarena?.[slot === "designarena_frontend" ? "frontend" : "fullstack"]?.elo ?? null;
   };
   const familyDonor = (row: ModelRow, slot: FamilyScopeSlot): ModelRow | null => {
     const rows = familyRows.get(row.family_key) ?? [];
-    const donors = rows.filter((c) => c.id !== row.id && slotValue(c, slot) != null && (row.deprecated === true || c.deprecated !== true))
+    const donors = rows.filter((c) => c.id !== row.id && slotValue(c, slot) != null)
       .sort((a, b) => a.id.localeCompare(b.id));
     if (!donors.length) return null;
     const representative = deterministicFamilyRepresentative(row.family_key, rows) as ModelRow | undefined;
@@ -374,9 +354,7 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     return named;
   };
   const slotLabels: Record<CompositeSlot, string> = {
-    aa_coding_index: "AA Coding",
     aa_coding_agent: "Coding Agent v1.4",
-    aa_intelligence_index: "AA Intelligence",
     epoch_eci: "Epoch ECI",
     epoch_eci_software: "Software ECI",
     designarena_frontend: "DesignArena Web Apps (agentic)",
@@ -408,11 +386,11 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     donors.set(model.id, borrowed);
     model.composite_attachments = attached;
   }
-  // The registry coverage contains the versioned secondary benchmark catalog. The six
+  // The registry coverage contains the versioned secondary benchmark catalog. The four
   // headline axes below are retained from their own primary snapshots rather than copied
   // into that registry, so count exact (non-attached) headline observations as well. The
   // Coding Agent slot is already versioned in the registry and is intentionally excluded.
-  const headlineSlots: CompositeSlot[] = ["aa_coding_index", "aa_intelligence_index", "epoch_eci", "epoch_eci_software", "designarena_frontend", "designarena_fullstack"];
+  const headlineSlots: CompositeSlot[] = ["epoch_eci", "epoch_eci_software", "designarena_frontend", "designarena_fullstack"];
   for (const model of models) {
     const raw = rawById.get(model.id)!;
     const exactHeadlineCount = headlineSlots.filter((slot) => slotValue(raw, slot) != null && !model.composite_attachments[slot]).length;
@@ -464,8 +442,19 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     m.scores.composite = benchmaxxingAdjustedComposite(m.composite_raw, m.composite_signal, true);
     m.composite_base = baseScores.get(m.id) ?? 50;
     m.composite_coverage = coverage.get(m.id) ?? 0;
-    m.composite_attached = Math.min(7 - m.composite_coverage, Object.keys(m.composite_attachments).length);
+    m.composite_attached = Math.min(COMPOSITE_DEFINITION.slotCount - m.composite_coverage, Object.keys(m.composite_attachments).length);
   }
+
+  // Featured now follows the retained Composite rather than the retired AA Intelligence Index.
+  const bestByFamily = new Map<string, number>();
+  for (const model of models) {
+    if (model.composite_raw == null || model.composite_coverage === 0) continue;
+    bestByFamily.set(model.family_key, Math.max(bestByFamily.get(model.family_key) ?? -Infinity, model.composite_raw));
+  }
+  const featuredFamilies = new Set([...bestByFamily.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 20).map(([family]) => family));
+  if (bestByFamily.has("deepseek-v4.1-flash")) featuredFamilies.add("deepseek-v4.1-flash");
+  for (const model of models) model.featured = featuredFamilies.has(model.family_key);
 
   const providers: ProviderInfo[] = ds.providers.map((p) => ({
     key: offerKey(p.platform, p.provider), platform: p.platform, provider: p.provider, model_count: p.model_count,
@@ -478,10 +467,4 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
   const families = [...famMap.values()].sort((a, b) => a.name.localeCompare(b.name));
 
   return { generated_at: ds.generated_at, efficiency: ds.efficiency, sourceDates: ds.sources, models, offersByFamily, offersByModel, providers, families };
-}
-
-/** CR-634: the one-line disclosure for an AA Intelligence value estimated from v4 (tooltips, screen readers, model page). */
-export function aaEstimateNote(est: AaIntelligenceRecord): string {
-  const range = est.interval ? ` (80% range ${est.interval[0]}–${est.interval[1]})` : "";
-  return `Estimated from v4, not measured: AA has not rescored this model on Intelligence Index v${est.version}. Its v4.x score ${est.v4_value ?? "?"} maps to about ${est.value}${range} by a monotone fit over the ${est.bridge_count ?? "?"} models AA measured on both versions (typical error ±${est.loo_mae ?? "?"} points).`;
 }

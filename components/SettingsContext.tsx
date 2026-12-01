@@ -9,7 +9,6 @@ interface SettingsCtx extends SettingsState {
   setScore: (s: ScoreKey) => void;
   setCollapse: (b: boolean) => void;
   setFeatured: (b: boolean) => void;
-  setHideDeprecated: (b: boolean) => void;
   /** CR-25.4: the regional bucket lists (China / EU / US / Other that stay in). */
   setHostedIn: (b: string[]) => void;
   setProviderBasedIn: (b: string[]) => void;
@@ -18,7 +17,6 @@ interface SettingsCtx extends SettingsState {
   setLabs: (k: string[]) => void;
   /** Model-level lab predicate (Labs picker + "Model lab based in"); null = nothing restricted. */
   labAllowed: ((org: string) => boolean) | null;
-  setOpenOnly: (b: boolean) => void;
   /** Simple's score floor (F-40: written only by Simple's slider). */
   setMinScore: (n: number) => void;
   /** Back to Simple's untouched, score-aware default. */
@@ -55,8 +53,6 @@ interface SettingsCtx extends SettingsState {
   setIsCompany: (b: boolean) => void;
   /** Advanced's cost cap (toolbar field, Guided budget page). */
   setMaxCost: (n: number | null) => void;
-  setMinIntelligence: (n: number | null) => void;
-  setMinCoding: (n: number | null) => void;
   setProvidersExcluded: (k: string[]) => void;
   setFamilies: (k: string[]) => void;
   setPriceMode: (m: PriceMode) => void;
@@ -64,7 +60,7 @@ interface SettingsCtx extends SettingsState {
   setIoBasis: (b: IoBasis) => void;
   /** CR-74.4: include the marginal Benchmaxxing penalty in the Main Composite. */
   setIncludeBenchmaxxing: (b: boolean) => void;
-  /** CR-211: plot Main Composite rows with fewer than 7 of 7 inputs on Composite charts (marked "N/7"). */
+  /** CR-211: plot Main Composite rows with fewer than all retained inputs on Composite charts (marked "N/5"). */
   setShowIncompleteComposites: (b: boolean) => void;
   /** CR-4.1: replace every filter key at once with a resolved preset (lib/presets.mjs). */
   applyFilters: (filters: Record<string, unknown>) => void;
@@ -90,7 +86,7 @@ interface SettingsCtx extends SettingsState {
 // `inputWeight: 20` while 20 was not in FIXED_BLENDS, so the guard rejected it and the
 // blend <select> rendered a value with no matching <option>. Bumping the key discards
 // those payloads instead of carrying the broken state forward.
-// v8: maxCost, minIntelligence and minCoding moved out of ModelExplorer's local state so
+// v8: maxCost moved out of ModelExplorer's local state so
 // the wizard, Simple mode and Advanced mode all read and write the same limits.
 // (F-06 added minScoreTouched without a bump: a v8 payload has no flag, so it loads as
 // untouched and the mode-scoped defaults apply — v8 always persisted minScore, even
@@ -158,13 +154,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     resultCount, setResultCount,
     userFiltersActive: anyFiltersActive(state),
     advancedFiltersActive: advancedFiltersActive(state),
-    setHideDeprecated: (hideDeprecated) => setState((s) => ({ ...s, hideDeprecated })),
     setHostedIn: (list) => setState((s) => ({ ...s, hostedIn: sanitizeRegionList(list) ?? s.hostedIn })),
     setProviderBasedIn: (list) => setState((s) => ({ ...s, providerBasedIn: sanitizeRegionList(list) ?? s.providerBasedIn })),
     setLabBasedIn: (list) => setState((s) => ({ ...s, labBasedIn: sanitizeRegionList(list) ?? s.labBasedIn })),
     setLabs: (labs) => setState((s) => ({ ...s, labs })),
     labAllowed,
-    setOpenOnly: (openOnly) => setState((s) => ({ ...s, openOnly })),
     setMinScore: (minScore) => setState((s) => ({ ...s, minScore, minScoreTouched: true })),
     resetMinScore: () => setState((s) => ({ ...s, minScore: defaultMinFor(s.score), minScoreTouched: false })),
     minScoreSimple: state.minScoreTouched ? state.minScore : untouchedMin,
@@ -175,8 +169,6 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     setAllowDataTraining: (allowDataTraining) => setState((s) => ({ ...s, allowDataTraining })),
     setIsCompany: (isCompany) => setState((s) => ({ ...s, isCompany })),
     setMaxCost: (maxCost) => setState((s) => ({ ...s, maxCost })),
-    setMinIntelligence: (minIntelligence) => setState((s) => ({ ...s, minIntelligence })),
-    setMinCoding: (minCoding) => setState((s) => ({ ...s, minCoding })),
     setProvidersExcluded: (providersExcluded) => setState((s) => ({ ...s, providersExcluded })),
     setFamilies: (families) => setState((s) => ({ ...s, families })),
     setPriceMode: (priceMode) => setState((s) => ({ ...s, priceMode })),

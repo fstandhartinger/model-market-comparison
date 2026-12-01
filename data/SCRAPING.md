@@ -1,7 +1,8 @@
 # Data collection & refresh guide
 
-The dataset is assembled from many sources. Three are live APIs fetched by
-`scripts/fetch-live.mjs`; the rest are scraped / hand-collected snapshots kept in
+The dataset is assembled from many sources. `scripts/fetch-live.mjs` collects the
+OpenRouter catalog and DesignArena boards; the current AA Coding Agent collector is
+separate. Other sources are scraped / hand-collected snapshots kept in
 `data/raw/` (most with a per-source `*.method.md` documenting exactly how to refresh them).
 EU-provider research lives in `data/research/` (e.g. `llm-tracker-eu.md`).
 
@@ -10,7 +11,7 @@ Full rebuild:
 ```bash
 npm run data:refresh   # live sources + Epoch ECI, then build-dataset.mjs
 # or step by step:
-npm run data:fetch     # only the live APIs → data/raw/{openrouter,artificialanalysis,designarena}.json
+  npm run data:fetch     # live OpenRouter and DesignArena APIs → their raw snapshots
 npm run data:build     # merge all raw/*.json → data/dataset.json
 npm run db:seed        # load data/dataset.json into Postgres (needs DATABASE_URL)
 ```
@@ -27,12 +28,17 @@ npm run db:seed        # load data/dataset.json into Postgres (needs DATABASE_UR
   endpoint remains an offer). OpenRouter router/meta IDs (`openrouter/free`, `auto`,
   `fusion`, `bodybuilder`, `pareto-code`) and non-text Lyria music models are excluded.
 
-### ArtificialAnalysis — coding & intelligence benchmarks
-- `GET https://artificialanalysis.ai/api/v2/data/llms/models` with header
-  `x-api-key: $ARTIFICIAL_ANALYSIS_API_KEY`. Returns ~500 models with
-  `evaluations.artificial_analysis_coding_index`, `…_intelligence_index`, and
-  sub-benchmarks (livecodebench, scicode, terminalbench_hard, tau2, gpqa, mmlu_pro),
-  plus `pricing` and speed. One entry per reasoning setting (e.g. `GPT-5.5 (high)`).
+### Retired Artificial Analysis legacy Data API (2026-12-01)
+
+`scripts/fetch-live.mjs` no longer calls `/api/v2/data/llms/models` or reads the
+AA token-efficiency model-page payload. These snapshots are not live freshness sources
+and their fields are removed from the public site/API responses. The dated raw inputs
+remain in the build tree for internal worker qualification; the daily transaction checks
+them byte-for-byte and never refreshes them. Do not restart the legacy collector or use
+these fields in public UI, API or Composite calculations.
+
+The separate Coding Agent Index collector and OpenRouter Benchmarks API remain active
+sources for their independently collected Coding Agent and relayed Agentic results.
 
 ### Intelligence.ai / DesignArena — Agentic Web Dev leaderboards
 - `POST https://www.designarena.ai/api/leaderboard` (JSON body). We pull two distinct boards:
@@ -72,6 +78,12 @@ When you refresh a snapshot, also bump its `collected_at` and re-run `npm run da
 (and `npm run db:seed` if a DB is attached). The build merges everything and recomputes
 `data/dataset.json`. See [SCHEMA.md](SCHEMA.md) for the output shape and the
 normalization rules that line up a model's benchmarks with its provider prices.
+
+## Historical operations notes
+
+The dated notes below record prior migrations and guard behavior. The 1 December
+retirement notice above is the current collection policy; it supersedes older instructions
+that describe live AA Data API or token-efficiency collection.
 
 ## September 8, 2026 operations
 
@@ -149,11 +161,8 @@ the run report. A field emptied, a field that disappears, or a larger fall is a 
 τ³-Banking left Intelligence Index v4.3) and still fails closed for a manual source review. The bound is our
 own policy, not a promise Artificial Analysis made.
 
-The AA token-efficiency feed has a separate shrink guard because its rows are carried by model-page Flight payloads.
-When a live page has fewer efficiency carriers than the retained snapshot, the collector fetches a second public AA
-model page and accepts the smaller set only if the complete parsed rows match exactly. A disagreement or an
-unconfirmed shrink remains failed closed. The confirmation is recorded in the run's source attempts and evidence;
-the missing models are not silently retained as current measurements.
+That earlier AA token-efficiency shrink guard is historical. The feed is now retired and is
+not fetched or reviewed by the daily pipeline.
 
 ## Epoch ECI refresh details
 

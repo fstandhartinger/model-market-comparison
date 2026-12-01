@@ -26,13 +26,13 @@ const MONTHS = [1, 2, 3, 4, 5, 6];
  *  index that has been re-based since would make the old number and the current one
  *  incomparable, and using today's measurement of a model that existed then answers the
  *  question ("as good as what was available in March") without that trap. */
-function frontierAt(models: ClientModel[], monthsAgo: number, key: "aa_intelligence_index" | "aa_coding_index") {
+function frontierAt(models: ClientModel[], monthsAgo: number) {
   const cut = new Date();
   cut.setMonth(cut.getMonth() - monthsAgo);
   let best: { value: number; model: ClientModel } | null = null;
   for (const m of models) {
     if (!m.release_date || new Date(m.release_date) > cut) continue;
-    const v = m.scores[key];
+    const v = m.composite_coverage > 0 ? m.scores.composite : null;
     if (v == null) continue;
     if (!best || v > best.value) best = { value: v, model: m };
   }
@@ -81,8 +81,7 @@ export function Wizard({ data, onFinish }: { data: ClientData; onFinish: () => v
   const flip = (list: string[], b: string) => { const next = list.includes(b) ? list.filter((x) => x !== b) : [...list, b]; return next.length ? next : [...REGION_BUCKETS]; };
   const [step, setStep] = useState(1);
   const [company, setCompany] = useState<Answer>(null);
-  const [intelMonths, setIntelMonths] = useState<number | null>(null);
-  const [codingMonths, setCodingMonths] = useState<number | null>(null);
+  const [capabilityMonths, setCapabilityMonths] = useState<number | null>(null);
 
   // The questionnaire never asks about the Composite, so it must not inherit Simple mode's
   // Simple's default floor — that would quietly filter the result by a criterion the user was not
@@ -113,19 +112,17 @@ export function Wizard({ data, onFinish }: { data: ClientData; onFinish: () => v
 
   const money = (v: number) => (v >= 10 ? `$${v.toFixed(0)}` : v >= 1 ? `$${v.toFixed(2)}` : `$${v.toFixed(3)}`);
 
-  const intelFrontier = intelMonths ? frontierAt(data.models, intelMonths, "aa_intelligence_index") : null;
-  const codingFrontier = codingMonths ? frontierAt(data.models, codingMonths, "aa_coding_index") : null;
+  const capabilityFrontier = capabilityMonths ? frontierAt(data.models, capabilityMonths) : null;
 
   const applyCapability = () => {
-    s.setMinIntelligence(intelFrontier ? Math.round(intelFrontier.value * 10) / 10 : null);
-    s.setMinCoding(codingFrontier ? Math.round(codingFrontier.value * 10) / 10 : null);
+    s.setAdvancedMinScore(capabilityFrontier ? Math.round(capabilityFrontier.value * 10) / 10 : 0);
   };
 
   const restart = () => {
-    setCompany(null); setIntelMonths(null); setCodingMonths(null);
+    setCompany(null); setCapabilityMonths(null);
     s.setIsCompany(false); s.setHostedIn([...REGION_BUCKETS]); s.setProviderBasedIn([...REGION_BUCKETS]);
     s.setTeeOnly(false); s.setAllowDataTraining(false);
-    s.setMinIntelligence(null); s.setMinCoding(null); s.setMaxCost(null); s.setAdvancedMinScore(0);
+    s.setMaxCost(null); s.setAdvancedMinScore(0);
     setStep(1);
   };
 
@@ -170,51 +167,23 @@ export function Wizard({ data, onFinish }: { data: ClientData; onFinish: () => v
     <Page step={2} total={5} title="How capable does the model have to be?" onBack={() => setStep(1)}
       onNext={() => { applyCapability(); setStep(3); }}
       lead="Rather than asking for a number on a scale nobody has a feel for, pick a point in time: “at least as good as the best model I could have used back then”."
-      skip={() => { setIntelMonths(null); setCodingMonths(null); s.setMinIntelligence(null); s.setMinCoding(null); setStep(3); }}>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div>
-          <p className="text-sm font-medium text-gray-200">General intelligence</p>
-          <p className="bh-muted mt-0.5 text-xs">AA Intelligence Index</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" aria-pressed={intelMonths === null} onClick={() => setIntelMonths(null)}
-              className={`rounded-md border px-3 py-1.5 text-sm ${intelMonths === null ? "border-accent bg-accent/10 text-accent" : "border-line text-gray-400"}`}>No floor</button>
-            {MONTHS.map((m) => (
-              <button key={m} type="button" aria-pressed={intelMonths === m} onClick={() => setIntelMonths(m)}
-                className={`rounded-md border px-3 py-1.5 text-sm ${intelMonths === m ? "border-accent bg-accent/10 text-accent" : "border-line text-gray-400"}`}>
-                {m} mo
-              </button>
-            ))}
-          </div>
-          <p className="mt-2 min-h-[2.5rem] text-xs text-gray-500">
-            {intelFrontier
-              ? <>The best model available {intelMonths} month{intelMonths === 1 ? "" : "s"} ago was <b className="text-gray-300">{intelFrontier.model.family_name}</b> at {intelFrontier.value.toFixed(1)}{intelFrontier.model.aa_intelligence_estimate ? " (estimated from v4; AA has not rescored it on v5.0)" : ""} — that becomes the floor.</>
-              : "No minimum: every scored model stays in the running."}
-          </p>
-        </div>
-        <div>
-          <p className="text-sm font-medium text-gray-200">Coding</p>
-          <p className="bh-muted mt-0.5 text-xs">AA Coding Index</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" aria-pressed={codingMonths === null} onClick={() => setCodingMonths(null)}
-              className={`rounded-md border px-3 py-1.5 text-sm ${codingMonths === null ? "border-accent bg-accent/10 text-accent" : "border-line text-gray-400"}`}>No floor</button>
-            {MONTHS.map((m) => (
-              <button key={m} type="button" aria-pressed={codingMonths === m} onClick={() => setCodingMonths(m)}
-                className={`rounded-md border px-3 py-1.5 text-sm ${codingMonths === m ? "border-accent bg-accent/10 text-accent" : "border-line text-gray-400"}`}>
-                {m} mo
-              </button>
-            ))}
-          </div>
-          <p className="mt-2 min-h-[2.5rem] text-xs text-gray-500">
-            {codingFrontier
-              ? <>The best coder available {codingMonths} month{codingMonths === 1 ? "" : "s"} ago was <b className="text-gray-300">{codingFrontier.model.family_name}</b> at {codingFrontier.value.toFixed(1)} — that becomes the floor.</>
-              : "No minimum on coding."}
-          </p>
-        </div>
+      skip={() => { setCapabilityMonths(null); s.setAdvancedMinScore(0); setStep(3); }}>
+      <p className="mb-3 text-sm font-medium text-gray-200">Minimum Composite score</p>
+      <p className="bh-muted text-xs">Choose a release point; the best model released by then sets the floor using today&apos;s five retained inputs.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" aria-pressed={capabilityMonths === null} onClick={() => setCapabilityMonths(null)}
+          className={`rounded-md border px-3 py-1.5 text-sm ${capabilityMonths === null ? "border-accent bg-accent/10 text-accent" : "border-line text-gray-400"}`}>No floor</button>
+        {MONTHS.map((m) => (
+          <button key={m} type="button" aria-pressed={capabilityMonths === m} onClick={() => setCapabilityMonths(m)}
+            className={`rounded-md border px-3 py-1.5 text-sm ${capabilityMonths === m ? "border-accent bg-accent/10 text-accent" : "border-line text-gray-400"}`}>
+            {m} mo
+          </button>
+        ))}
       </div>
-      <p className="mt-4 text-xs text-gray-500">
-        The floor is the score that model reaches <i>today</i>, on today&apos;s index version. We do
-        not compare an old published number with a fresh one, because the indices are re-based
-        from time to time and the two would not mean the same thing.
+      <p className="mt-3 min-h-[2.5rem] text-xs text-gray-500">
+        {capabilityFrontier
+          ? <>The best model released at least {capabilityMonths} month{capabilityMonths === 1 ? "" : "s"} ago was <b className="text-gray-300">{capabilityFrontier.model.family_name}</b> at {capabilityFrontier.value.toFixed(1)} — that becomes the floor.</>
+          : "No minimum: every scored model stays in the running."}
       </p>
     </Page>
   );
@@ -262,8 +231,7 @@ export function Wizard({ data, onFinish }: { data: ClientData; onFinish: () => v
           {euOnly && <Chip on>EU-hosted only</Chip>}
           {noUs && <Chip on>Non-US providers</Chip>}
           {noChina && <Chip on>No Chinese providers</Chip>}
-          <Chip on={s.minIntelligence != null}>{s.minIntelligence != null ? `Intelligence ≥ ${s.minIntelligence}` : "No intelligence floor"}</Chip>
-          <Chip on={s.minCoding != null}>{s.minCoding != null ? `Coding ≥ ${s.minCoding}` : "No coding floor"}</Chip>
+          <Chip on={s.advancedMinScore > 0}>{s.advancedMinScore > 0 ? `Composite ≥ ${s.advancedMinScore}` : "No Composite floor"}</Chip>
           <Chip on={s.maxCost != null}>{s.maxCost != null ? `≤ ${money(s.maxCost)} per task` : "No budget limit"}</Chip>
         </div>
       </div>

@@ -187,9 +187,9 @@ function OptionsBody({ providers, families, inline }: { providers: ProviderInfo[
   const featuredShown = path === "/" && s.advancedView ? s.featuredAdvanced : s.featured;
   const reset = () => {
     s.setProvidersExcluded([]); s.setFamilies([]); s.setLabs([]); s.resetFeatured(); s.setCollapse(true);
-    s.setHideDeprecated(true); s.setHostedIn([...REGION_BUCKETS]); s.setProviderBasedIn([...REGION_BUCKETS]); s.setLabBasedIn([...REGION_BUCKETS]);
-    s.setOpenOnly(false); s.setTeeOnly(false); s.setAllowDataTraining(false); s.setIsCompany(false);
-    s.setMaxCost(null); s.setMinIntelligence(null); s.setMinCoding(null);
+    s.setHostedIn([...REGION_BUCKETS]); s.setProviderBasedIn([...REGION_BUCKETS]); s.setLabBasedIn([...REGION_BUCKETS]);
+    s.setTeeOnly(false); s.setAllowDataTraining(false); s.setIsCompany(false);
+    s.setMaxCost(null);
     s.resetMinScore(); s.setSimpleMaxCost(null); s.setAdvancedMinScore(0); s.setPriceMode("adjusted"); s.setInputWeight(DEFAULT_BLEND);
     s.setIncludeBenchmaxxing(true);
   };
@@ -211,9 +211,9 @@ function OptionsBody({ providers, families, inline }: { providers: ProviderInfo[
           <span className="inline-flex items-center">
             <Toggle label="Featured" on={featuredShown} set={s.setFeatured} />
             <InfoTip title="Featured models" label="the featured filter">
-              The shortlist the recommendations start from: the top 20 model families of the
-              Artificial Analysis Intelligence Index, taken from each family’s best reasoning
-              variant, with deprecated models left out. It is recomputed from the chart on every
+              The shortlist the recommendations start from: the top 20 model families by the
+              current Composite, taken from each family’s best-scoring variant. It is recomputed
+              from the retained benchmark inputs on every
               data refresh, so it follows new releases on its own. Turn it off to see every
               tracked model. <a className="text-accent" href="/about#featured">The current list</a>.
             </InfoTip>
@@ -330,14 +330,11 @@ function OptionsBody({ providers, families, inline }: { providers: ProviderInfo[
           <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-wide text-gray-500">More settings</summary>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Toggle label="One variant for Reasoning models" on={s.collapse} set={s.setCollapse} />
-            <Toggle label="Hide deprecated" on={s.hideDeprecated} set={s.setHideDeprecated} />
-            <Toggle label="Open-weights only" on={s.openOnly} set={s.setOpenOnly} />
           </div>
           <p className="mt-2 text-[11px] text-gray-600">Evidence requirements (benchmark evidence, priced provider, measured task tokens) sit above the table they apply to.</p>
         </details>
         </div>
 
-        <p className="text-[11px] text-gray-600">“Hide deprecated” removes retired models (every Artificial Analysis configuration retired, on no current DesignArena board) and older retired configurations of current models. Applies to model tables, charts, price views &amp; model offers; benchmark evidence stays unfiltered.</p>
       </div>
       <div className={`flex shrink-0 items-center gap-3 border-t border-line px-4 ${inline ? "py-2" : "bg-panel py-3"}`}>
         {!inline && <button type="button" onClick={closeFilters} className="inline-flex min-h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-ink">

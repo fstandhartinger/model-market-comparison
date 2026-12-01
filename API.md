@@ -165,7 +165,7 @@ every value. The per-run results are unchanged in `/api/benchmark-scores` and th
 ### `GET /api/og/compare`
 
 `?model=<id>&model=<id>` (up to 4; same ids as `/compare`). The 1200×630 PNG link-preview image of a comparison:
-each model with its AA Intelligence Index, or "Coming soon" for an id that is not in the catalog yet. Ids are matched
+each model with its Composite score, or "Coming soon" for an id that is not in the catalog yet. Ids are matched
 like the Compare page does (exact catalog id, then case/dot/dash/prefix-tolerant; see `lib/compare-ids.mjs`). Added
 2026-09-22 (CR-122).
 
@@ -179,25 +179,28 @@ Derived observations include `source_basis` and formula/inputs. Every score incl
 its source URL, dates, immutable hash and locator. Unmatched source subjects have null
 catalog model IDs and remain queryable by benchmark.
 
-The full dataset now includes `benchmark_results` with the registry, observations,
+The full public dataset includes `benchmark_results` with the registry, observations,
 missing cells, collection attempts, rejections, divergences and coverage. Model detail
 also returns `benchmark_observations`, `benchmark_divergences`, `benchmark_coverage`.
 See [ingestion and missing-value contract](docs/benchmark-ingestion.md). Composite
-scores and their existing slots retain their previous API behavior; Epoch general and
-Software Engineering ECI are additive score fields.
+scores now use five equal retained slots; Epoch general and Software Engineering ECI are
+additive score fields. Since 2026-12-01, the public
+responses omit the retired Artificial Analysis legacy Data API measurements and metadata,
+its token-efficiency snapshot, their source dates, and the internal AA model-ID crosswalk.
+The retained Coding Agent v2.1 and OpenRouter-relayed Agentic Index remain available.
 
 ### `GET /api/dataset`
-The **full dataset** in one response — the canonical machine-readable feed: every model (with benchmarks, scores, all provider offers), the provider directory, source collection dates and counts. Cached 5 min (`Cache-Control: public, max-age=300`).
+The **public dataset** in one response — every model (with currently published benchmarks, scores, and provider offers), the provider directory, public source dates and counts. Legacy AA API fields are removed before serialization. Cached 5 min (`Cache-Control: public, max-age=300`).
 
 ```jsonc
 {
   "generated_at": "2026-07-12T…",
   "counts": { "models": 758, "families": 600, "providers": 85, "offers": 2368 },
-  "sources": { "artificialanalysis": "2026-07-12", "openrouter": "2026-07-12", … },
+  "sources": { "openrouter": "2026-07-12", "designarena": "2026-07-12", … },
   "models": [ { "id": "glm-5.2::max", "family_key": "glm-5.2", "family_name": "GLM 5.2",
-    "org": "Z.ai", "variant": "max", "open_weights": true, "featured": true,
-    "benchmarks": { "aa_coding_index": 68.8, "aa_coding_agent_index": 57.9,
-      "aa_intelligence_index": 51.1, "aa_livecodebench": …, "aa_scicode": … },
+    "org": "Z.ai", "variant": "max", "featured": true,
+    "benchmarks": { "aa_coding_agent_index": 57.9, "aa_agentic_index": 51.1,
+      "epoch_eci": 132.4, "epoch_eci_software": 115.3 },
     "designarena": { "frontend": { "elo": 1276, "battles": 4923 },
       "fullstack": { "elo": 1296, "battles": 1848 } },
     "offers": [ { "source": "Inceptron", "provider": "Inceptron", "platform": "Inceptron",
@@ -213,7 +216,7 @@ The **full dataset** in one response — the canonical machine-readable feed: ev
 ### `GET /api/models`
 List of models with a single chosen score, the cheapest 10:1-blended cost, and the top-5 cheapest providers per model.
 Every row also includes `composite_base` (the pre-projection mean-imputed value) and
-`composite_coverage` from 0 to 7. `score`, `composite_unpenalised`, and `composite_base` are `null`
+`composite_coverage` from 0 to 5. `score`, `composite_unpenalised`, and `composite_base` are `null`
 for Composite when no input is measured on that exact configuration; the internal neutral fallback
 50 is never exposed as a score. `composite_attached` counts inputs attached from another family
 configuration. Attached inputs are shown as supporting evidence but do not qualify a model for
@@ -222,7 +225,7 @@ the site marks it "Thin data" when exact coverage + attached inputs is below 3.
 `release_date` is the model's release date (ISO day) or `null`.
 
 Query params:
-- `score` — one of `composite` | `aa_coding_index` | `aa_coding_agent` | `aa_intelligence_index` | `epoch_eci` | `epoch_eci_software` | `designarena_frontend` | `designarena_fullstack` (default `aa_coding_index`).
+- `score` — one of `composite` | `aa_coding_agent` | `aa_agentic_index` | `epoch_eci` | `epoch_eci_software` | `designarena_frontend` | `designarena_fullstack` | `cat_coding` | `cat_agentic` | `cat_science` | `cat_long_context` (default `composite`).
 - `featured=1` — only the curated featured set.
 - `hasBenchmark=1` — only models with source benchmark evidence. This excludes
   zero-evidence rows even though their `composite` fallback is the neutral 50.
@@ -251,9 +254,9 @@ Versioned operations receipt: last successful and attempted daily run, source da
 - `benchmark_results.coverage.by_model[id]` counts cells per status. **`available`** counts every registry entry with a value; **`capability_available`** excludes `Efficiency` (cost) boards and is what the product's "#benchmarks" column shows, with **`total_capability_benchmarks`** as its denominator. An observation may carry `published_stddev` and `sample_size` (tasks evaluated) where the source publishes them.
 - `models[].designarena` is attached to **one** configuration per published source row. When Intelligence.ai's model registry names the tested effort in its display name (e.g. "GPT-6 Astra (xhigh)") the result joins exactly that catalog configuration; otherwise it is family-scoped and attached once to the deterministic family representative. `designarena_attachment_note` states which rule applied. Two named efforts of one family are two separate attachments.
 - OpenRouter's own benchmark runs are their own registry boards (`openrouter-gpqa-diamond`, `openrouter-tau2-bench-airline`, `openrouter-search-{browsecomp,dsqa,hle,widesearch}`, `snapshot-2026-09-15`, unit `fraction`) with a `…-cost` twin per board in category `Efficiency` holding OpenRouter's measured `avg_cost_per_task` in USD. They are **separate identities from Artificial Analysis' same-named boards** and must never be merged or compared as one board; the cost boards are a measured signal beside the score and are never an input to the adjusted cost model. Rows without a published reasoning effort attach once to the deterministic family representative and say so in their protocol; search rows carry the published effort and join that exact configuration or stay unjoined.
-- Score scales: `composite` and the AA indices are 0–100; raw DesignArena score keys return Elo (~1000–1400). The **Coding Agent Index** is the median across all published harnesses for the exact model/reasoning-effort variant (Claude Code / Codex / Cursor CLI / …); every harness result is retained and results are never copied to sibling variants. This existing field retains the dated **v1.4** snapshot. AA's current **v1.5** has different benchmark components and is collected separately at `data/raw/aa-coding-agents-v1.5.json`; it does not replace the Composite input.
+- Score scales: `composite`, the retained AA Coding Agent Index and the OpenRouter-relayed AA Agentic Index are 0–100; raw DesignArena score keys return Elo (~1000–1400). The **Coding Agent Index** is the median across all published harnesses for the exact model/reasoning-effort variant (Claude Code / Codex / Cursor CLI / …); every harness result is retained and results are never copied to sibling variants. Composite uses the retained dated **v1.4** snapshot; current Coding Agent v2.1 is available as a separate benchmark.
 - Category score keys (`cat_coding`, `cat_agentic`, `cat_science`, `cat_long_context`) are 0–100 and are the weighted mean of that category's fixed anchor benchmarks (a saturated anchor weighs half since 2026-09-16); see the section below.
-- `composite` uses seven equal slots: AA Coding, source-matched AA Coding Agent, AA Intelligence, Epoch general ECI, Epoch Software Engineering ECI, DesignArena Frontend and DesignArena Full-Stack. AA values are clamped to 0–100; ECI values are percentile-normalized on their native scale. Each DesignArena board needs at least 200 battles and is converted from Elo to its expected score against a fixed Elo 1000 opponent: `100 / (1 + 10^((1000 − Elo) / 400))`. Each observed slot is percentile-normalized over the current catalog's unique observed values. Every missing slot is assigned that model's mean observed percentile, making `composite_base` exactly the arithmetic mean of its available percentiles. With no reliable observed slot the fallback is 50; this fallback is not treated as benchmark evidence for family-representative selection. The returned `composite` adds a deterministic least-squares projection: if a model covers all reliable slots of another measured model and is no worse in each, the final scores preserve that dominance with a 0.1-point margin. `composite_base` exposes the pre-projection value. Family-scoped source results attach exactly once to deterministic collapsed-view representatives and are labeled with their attachment note.
+- `composite` uses five equal slots: AA Coding Agent v1.4, Epoch general ECI, Epoch Software Engineering ECI, DesignArena Frontend and DesignArena Full-Stack. ECI values are percentile-normalized on their native scale. Each DesignArena board needs at least 200 battles and is converted from Elo to its expected score against a fixed Elo 1000 opponent: `100 / (1 + 10^((1000 − Elo) / 400))`. Each observed slot is percentile-normalized over the current catalog's unique observed values. Every missing slot is assigned that model's mean observed percentile, making `composite_base` exactly the arithmetic mean of its available percentiles. With no reliable observed slot the fallback is 50; this fallback is not treated as benchmark evidence for family-representative selection. The returned `composite` adds a deterministic least-squares projection: if a model covers all reliable slots of another measured model and is no worse in each, the final scores preserve that dominance with a 0.1-point margin. `composite_base` exposes the pre-projection value. Family-scoped source results attach exactly once to deterministic collapsed-view representatives and are labeled with their attachment note.
 - Offer-level `data_private` is **tri-state and must be read as such**. `true` / `false` mean OpenRouter publishes a data policy for the provider serving that exact route and it does / does not satisfy both of OpenRouter's own filters, "Does not train" and "Zero retention". **The field being absent means unknown** — we could not read a published policy for that provider — and rendering that as "trains on your data" would be a claim neither we nor OpenRouter have made. Today 48 provider channels pass, 37 fail and 7 are unknown; the unknown ones are providers OpenRouter does not list at all, mostly European sovereign hosts. `or_provider_slug` records which OpenRouter provider the route resolved to; for OpenRouter routes it comes from the endpoint tag, which is OpenRouter's own identifier rather than a name match. Provider-level `data_private` is a summary over that channel's routes using the worst known verdict. **Chutes is an explicit override** to `true` in both places, because OpenRouter miscategorises it; the reason travels with the snapshot in `data/raw/openrouter-data-policy.json`, whose `retrieved_at` is also exposed as `sources.openrouter_data_policy`.
 - Offer-level `eu_hosted` says that this specific model offer is served from an audited EU location. `eu_policy_equivalent` is a separate company-specific classification that makes an offer eligible for the product&apos;s EU filter without asserting technical EU residency; it is currently set only on Azure Direct Global DeepSeek V4 Pro and Kimi K2.7 Code, whose inference may occur outside the EU. Provider-level `eu_hosted` only says the provider has at least some EU-hosted capacity; it must not be used by itself to infer residency for every offer.
 
@@ -265,24 +268,22 @@ the former Render host is suspended. All route paths remain unchanged.
 The reference deployment serves **bundled JSON**, with no runtime database.
 No database migration or credentials are needed to consume the public feed.
 
-Prefer `GET /api/dataset` or the Git-tracked `data/dataset.json` for ingestion.
+Prefer `GET /api/dataset` for ingestion; it is the supported public schema.
 Use `GET /api/models?score=composite` for computed scores (Composite is computed
 by app code, not stored as a scalar in the raw dataset). Check **each** date in
 `sources`; `generated_at` only proves that a build ran, not that every source refreshed.
-The daily job checks AA, AA Coding Agent v1.5, OpenRouter, DesignArena, token efficiency,
-rotated usage/cache statistics and supported public/vendor benchmark recipes. Retained
-observations and unsupported or unreachable sources keep their original dates.
+The daily job checks AA Coding Agent, OpenRouter, DesignArena, rotated usage/cache
+statistics and supported public/vendor benchmark recipes. Retained observations and
+unsupported or unreachable sources keep their original dates. Legacy AA Data API fields
+and its token-efficiency snapshot are not part of this public feed.
 `data/raw/benchmarks/daily-checks.json` records check outcomes separately from observation
 freshness. Curated provider snapshots and historical Coding Agent v1.4 have separate
 audit dates. Do not assume every source refreshes daily.
 
-Additive fields under each AA-backed model's `aa_metadata`:
-`available` (boolean), `is_open_weights` and `deprecated` (boolean or null).
-During a small upstream publication lag, benchmark rows are retained with null
-metadata. Existing top-level booleans remain compatible: `open_weights:false`
-means open weights are not established, and `deprecated:false` means not known
-retired. Inspect the nullable fields to distinguish unknown from confirmed false.
-Do not infer an open license from a lab name.
+The public response does not include `aa_metadata`, legacy AA model metadata,
+legacy index scores, AA-sourced `open_weights` or `deprecated` flags, `aa_speed`,
+`aa_reference_price`, AA task-token observations, or the internal `aa_model_id` crosswalk. The independently sourced Coding Agent
+and OpenRouter-relayed Agentic results remain in their current fields.
 
 Exact model IDs and effort variants remain distinct. In particular, scores for
 `qwen3.8-max` must not be copied to `qwen3.8-max-0902`, whose current evidence
@@ -321,34 +322,23 @@ The judgment fields (`eu_hosted`, `non_us`, `hyperscaler`, notes) keep their own
 `data/raw/provider-meta.json` → `judgments_checked_at`; `source_status.provider_meta.note`
 states both. Known, explained country disagreements live in `country_disputes`.
 
-`models[].aa_metadata.retained_fields` records `source`, `collected_at` and `reason`
-for each metadata field retained from an older AA publication after the current
-leaderboard stopped providing it. A snapshot refresh does not advance those field dates.
+### Workload and caching evidence
 
-### Phase 02 additions — token and caching evidence (2026-09-10)
+The public model payload retains OpenRouter workload ratios, Chutes global usage
+fallbacks and OpenRouter endpoint cache evidence. It omits the retired AA task-token
+snapshot and AA-specific collection attempts.
 
-**All existing URLs, files, fields, prices and Composite inputs retain their meanings.**
-Read the additions from `GET /api/dataset` or `data/dataset.json`. The full model
-returned by `/api/models/{id}` includes `token_efficiency`; the compact `/api/models`
-listing keeps its existing shape. Adjusted-cost computation/UI is a later phase.
-
-An observation has `{ value, source, url, collected_at, basis }`. `value` can be a
-number or the documented token-count object. `basis` is `measured` (AA benchmarks
-or OpenRouter workload telemetry), `self_reported` (Chutes' own counters or catalog
-prices), `derived` (explicit arithmetic), or `assumed` (applying a global workload
-ratio to a different model). `source_basis` records the input classification for
-derived/assumed values. Missing observations are **null**, never zero.
+An observation has `{ value, source, url, collected_at, basis }`. `value` is numeric.
+`basis` is `measured`, `self_reported`, `derived` or `assumed`. `source_basis` records
+the input classification for derived/assumed values. Missing observations are **null**,
+never zero.
 
 | JSON path | Meaning |
 |---|---|
-| `models[].token_efficiency.aa.tokens_per_task.value` | AA `intelligenceIndexOutputTokensPerTask`: `{ reasoning, answer, output }`, output tokens per Intelligence Index task for the exact AA UUID/effort. |
-| `models[].token_efficiency.aa.canonical_token_counts.value` | AA `canonicalIntelligenceIndexTokenCount`: `{ input, output, answer, reasoning }`, totals over its canonical benchmark run. |
-| `models[].token_efficiency.aa.benchmark_input_output_ratio` | Canonical input/output quotient, explicitly `interpretation: benchmark_proxy`. It is not observed user usage and is not the workload fallback. |
 | `models[].token_efficiency.input_output_ratio` | Preferred empirical OpenRouter workload ratio, otherwise the Chutes global fallback. Includes `fallback`, `scope`, `window`, and a `fallback_reason`/`evidence_ref` when assumed. |
-| `models[].token_efficiency.attempts` | Source attempts/outcomes, including missing API usage fields, exact-ID gaps, uncollected pages, incomplete windows and fallback evidence. Null attempt dates mean no fetch occurred. |
+| `models[].token_efficiency.attempts` | OpenRouter/Chutes workload-source attempts and fallback evidence. Retired AA API probes are omitted. Null attempt dates mean no fetch occurred. |
 | `efficiency.global_io_ratio` | Chutes ratio plus source totals, seven completed UTC dates, cohort selection and returned/included/excluded-row coverage. |
 | `efficiency.openrouter_endpoints[or_model_id][endpoint_tag]` | Exact pair registry: provider name, endpoint UUID when verified, cache-hit observation and cache read/write price observations. |
-| `efficiency.aa_unmatched.value` | Collected AA rows whose UUID is not yet in the model catalog. Kept with provenance; never attached to a similarly named model. |
 | `efficiency.coverage` | Explicit model/pair denominators and coverage counts. `schema_version` is 1. |
 
 Workload selection uses exact published OpenRouter IDs or an unambiguous sole
@@ -357,7 +347,9 @@ extend coverage through an **exact canonical-slug join**, with `:free` kept sepa
 Both use `sum(total_prompt_tokens) / sum(total_completion_tokens)`. The seven-day
 page window excludes today; incomplete windows remain unavailable. These statistics
 cover all apps/effort configurations on that SKU, not an isolated coding-agent cohort.
-No family-name join or AA benchmark ratio substitutes for workload observations.
+No family-name join or benchmark proxy substitutes for workload observations. Adjusted
+cost uses a fixed 1,000 output-token task scenario; it does not claim that this is a
+measured task length for any model.
 
 The Chutes ratio uses token-positive chute/day rows from `/invocations/stats/llm`
 over the previous seven completed UTC days, including published anonymized aggregates.
@@ -380,7 +372,7 @@ the summary interval. Cache read/write observations use **USD per million tokens
 converted from the dated public endpoint catalog. Existing offer prices remain
 unchanged; page-scraped price observations also remain in the raw snapshot.
 
-New sources: `aa_efficiency`, `openrouter_efficiency`, `chutes_efficiency`.
+Active workload sources: `openrouter_efficiency` and `chutes_efficiency`.
 The OpenRouter source date is the collector run, **not** a claim that every page
 was refreshed. Individual dates survive rotation and failed fetches. Workload
 observations older than 30 days fall back to Chutes; retained cache observations
@@ -397,13 +389,10 @@ const cache = offer && ds.efficiency.openrouter_endpoints[offer.or_model_id]?.[o
 // cache?.cache_hit_rate?.value is null/absent when unknown, with status explaining why.
 ```
 
-Raw files: `data/raw/aa-efficiency.json`, `openrouter-efficiency.json`,
-`chutes-efficiency.json`. Run `npm run data:efficiency` for independent refreshes.
-`fetch-live.mjs aa` also refreshes AA efficiency; `fetch-live.mjs or` refreshes the
-weekly ranking, four model pages in rotation and the Chutes fallback. The three
-recipes are under `ops/rebuild-2026-09/skills/` for phase-09 installation.
-During a live AA efficiency shrink, `fetch-live.mjs aa` confirms the complete parsed
-row set on a second public AA model page before replacing the retained snapshot.
+The active inputs are `data/raw/openrouter-efficiency.json` and
+`data/raw/chutes-efficiency.json`. Run `npm run data:efficiency` for their independent
+refreshes. `fetch-live.mjs or` refreshes OpenRouter's catalog and scheduled workload
+pages; the daily review checks the active OpenRouter and Chutes contracts.
 
 Production continues to use bundled JSON. Optional Postgres installations should
 run `node scripts/seed-db.mjs`: its idempotent `dataset_meta.extensions` JSONB
@@ -494,14 +483,13 @@ column for two products — that the value is that shared column's. Nothing abou
 fields or units changed; queries through `GET /api/benchmark-scores?basis=self_reported` return
 these alongside the earlier vendor rows.
 
-### Speed and context (2026-09-15)
+### Retired legacy AA fields (2026-12-01)
 
-`models[].aa_speed` = `{ output_tps, ttft_s }`: Artificial Analysis' median output tokens per second and
-seconds to first token, from the same API v2 read as the AA scores (`sources.artificialanalysis`). Both
-are `null` when AA has not speed-tested the model — AA sends `0 / 0` for those, and the dataset no longer
-copies the zeros. `models[].aa_metadata.context_window_tokens` is AA's context window. `GET
-/api/benchmark-view` mirrors them per model as `outputTps`, `ttftS`, `contextTokens`, plus `speedDate`.
-These are model-level figures, not per provider route, and are not part of the Composite or any filter.
+The public API no longer returns legacy Data API scores, AA speed or context metadata,
+AA reference prices, AA task-token measurements, their source dates, or the internal
+AA model-ID crosswalk. `GET /api/benchmark-view` also omits its former speed/context
+fields. The separately collected Coding Agent Index and OpenRouter-relayed Agentic
+Index remain available.
 
 ### Category scores (2026-09-15)
 

@@ -2,14 +2,12 @@ import type { ClientModel, ClientOffer } from "./client-model";
 import type { ScoreKey } from "./types";
 import { hasScoreEvidence } from "./client-model";
 import { scopeFromSettings, offerMatchesScope } from "./cost";
-import { preferredVariantIds, dropDeprecatedRows } from "./variants";
+import { preferredVariantIds } from "./variants";
 import type { PresetCandidate } from "./presets.mjs";
 
 /** CR-1.2: the slim model record the Benchmarks page ships instead of the full client catalog. */
-export type MatrixModel = Pick<ClientModel, "id" | "family_key" | "family_name" | "display_name" | "org" | "variant" | "open_weights" | "featured" | "deprecated" | "scores" | "composite_raw" | "composite_coverage" | "composite_attached" | "benchmark_count"> & {
-  /** Same family rule as `selectableModels` (computed over the whole catalog on the server). */
-  family_alive: boolean;
-  /** Adjusted $/task at the AA reference list price; used only when no filter restricts routes (as `modelPrice`). */
+export type MatrixModel = Pick<ClientModel, "id" | "family_key" | "family_name" | "display_name" | "org" | "variant" | "featured" | "scores" | "composite_raw" | "composite_coverage" | "composite_attached" | "benchmark_count"> & {
+  /** Adjusted $/task when no current provider route is available. */
   ref_cost?: number | null;
 };
 /** `cost`: the route's adjusted $/task at the default adjusted settings (CR-2.4 Best value). */
@@ -21,9 +19,7 @@ export interface MatrixFilterData {
 }
 export interface TopModelSettings {
   score: ScoreKey;
-  hideDeprecated: boolean;
   collapse: boolean;
-  openOnly: boolean;
   featured: boolean;
   familySet: Set<string> | null;
   excludedSet: Set<string> | null;
@@ -34,17 +30,15 @@ export interface TopModelSettings {
 }
 
 /** Every catalog configuration that passes the global filters — the same rules the overview applies
- *  before its shortlist sliders: hide deprecated families, one variant per family, open weights,
+ *  before its shortlist sliders: one variant per family,
  *  Featured, families, score evidence, and at least one provider route inside the regional /
  *  confidentiality / data-policy scope. Each carries its cheapest in-scope adjusted cost and
  *  whether any route is EU-hosted, for the model presets (CR-2.4). */
 export function filteredCandidates(data: MatrixFilterData, s: TopModelSettings): (MatrixModel & PresetCandidate)[] {
   const scope = scopeFromSettings(s, data.providers);
-  // Family rule (server-computed `family_alive`), then the row rule shared with `selectableModels`.
-  let r = s.hideDeprecated ? dropDeprecatedRows(data.models.filter((m) => m.family_alive) as unknown as ClientModel[], s.score) as unknown as MatrixModel[] : data.models;
+  let r = data.models;
   const preferred = preferredVariantIds(r as unknown as ClientModel[], s.score);
   if (s.collapse) r = r.filter((m) => !preferred.has(m.family_key) || preferred.get(m.family_key) === m.id);
-  if (s.openOnly) r = r.filter((m) => m.open_weights);
   if (s.labAllowed) r = r.filter((m) => s.labAllowed!(m.org));
   if (s.featured) r = r.filter((m) => m.featured);
   if (s.familySet) r = r.filter((m) => s.familySet!.has(m.family_key));

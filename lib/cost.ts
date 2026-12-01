@@ -49,10 +49,8 @@ export interface PriceResult {
   /** Source conditions retained on the offer, including tiers not used by this scenario. */
   conditionalRates?: string[];
   conditionCheckedAt?: string;
-  /** True when the AA task-token measurement was missing and the 1,000-token example task was used. */
+  /** True when the assumed 1,000-token example task was used. */
   assumedTask?: boolean;
-  /** CR-634: the AA index version whose task tokens were used ("5.0", or "4.x" for a frozen row). */
-  aaTaskVersion?: string | null;
 }
 
 // The typical cache-hit rate is a property of one dataset build; compute it once per dataset.
@@ -122,7 +120,7 @@ export function offerPrice(offer: ClientOffer, context: Pricing = 10, evaluatedA
   const common = (context.ioBasis ?? DEFAULT_IO_BASIS) === "common";
   let ratio = telemetry?.input_output_ratio;
   if (common) {
-    // CR-65.8: the same workload for every model. Never a per-model ratio (not even AA's benchmark ratio).
+    // CR-65.8: the same workload for every model. Never a per-model ratio.
     const global = data.efficiency?.global_io_ratio;
     ratio = freshUsage(global, data) ? { ...global!, fallback: false, basis: "assumed" } : undefined;
     extra.push(ratio
@@ -130,12 +128,8 @@ export function offerPrice(offer: ClientOffer, context: Pricing = 10, evaluatedA
       : "Common workload: the global input:output ratio is unavailable or stale, so the 10:1 scenario is applied to every model.");
   } else if (!freshUsage(ratio, data)) {
     const global = data.efficiency?.global_io_ratio;
-    const benchmark = telemetry?.aa?.benchmark_input_output_ratio;
     if (freshUsage(global, data)) {
       ratio = { ...global!, fallback: true, basis: "assumed" };
-    } else if (usable(benchmark)) {
-      ratio = { ...benchmark!, fallback: true, basis: "assumed" };
-      extra.push("User usage unavailable: AA benchmark I/O ratio used as a proxy, not typical coding-agent traffic.");
     } else ratio = undefined;
     if (telemetry?.input_output_ratio) extra.push("Unavailable, invalid or stale model I/O observation ignored.");
   }
@@ -145,14 +139,8 @@ export function offerPrice(offer: ClientOffer, context: Pricing = 10, evaluatedA
       note: [ratio.scope, ratio.configuration_scope, ratio.window ? `${ratio.window.start_date} to ${ratio.window.end_date}` : ""].filter(Boolean).join("; ") });
     if (!common && (ratio.fallback || ratio.basis === "assumed")) extra.push("I/O ratio assigned from fallback evidence; assumed for this model and task.");
   }
-  const tokens = telemetry?.aa?.tokens_per_task;
-  if (tokens && !tokens.stale) sources.push({ label: "Output tokens/task", source: tokens.source, url: tokens.url, date: tokens.collected_at, basis: tokens.basis,
-    // CR-634: the task tokens are measured on one index version's tasks; a frozen v4.x row says so.
-    note: `AA Intelligence Index ${aaTaskVersionLabel(telemetry?.aa?.index_version) ? `${aaTaskVersionLabel(telemetry?.aa?.index_version)} ` : ""}task; exact configuration ${telemetry?.aa.source_slug} (${telemetry?.aa.source_variant || model.variant || "source default"}). Includes answer and reasoning tokens.` });
-  if (tokens?.stale) extra.push("Stale AA task-token observation ignored.");
   const conditionCheckedAt = offer.platform === "OpenRouter" && conditionalRates.length ? evaluatedAt : undefined;
-  const scenarioOutputTokens = tokens && !tokens.stale && valid(tokens.value.output) && tokens.value.output > 0
-    ? tokens.value.output : FALLBACK_OUTPUT_TOKENS;
+  const scenarioOutputTokens = FALLBACK_OUTPUT_TOKENS;
   const scenarioRatio = valid(ratio?.value) ? ratio.value : FALLBACK_IO_RATIO;
   const promptTokens = scenarioOutputTokens * scenarioRatio;
   const selectedCondition = offer.platform === "OpenRouter"
@@ -197,7 +185,7 @@ export function offerPrice(offer: ClientOffer, context: Pricing = 10, evaluatedA
     input_per_1m: pricedOffer.input_per_1m, output_per_1m: pricedOffer.output_per_1m,
     cache_read_per_1m: pricedOffer.cache_read_per_1m,
     cache_write_per_1m: pricedOffer.cache_write_per_1m,
-    output_tokens_per_task: tokens && !tokens.stale ? tokens.value.output : null,
+    output_tokens_per_task: scenarioOutputTokens,
     input_output_ratio: ratio?.value,
     cache_hit_rate: appliedHit,
   };
@@ -216,15 +204,15 @@ export function offerPrice(offer: ClientOffer, context: Pricing = 10, evaluatedA
   const read = result.inputs.cache_read_per_1m, input = result.inputs.input_per_1m;
   const cache: PriceCache = { kind: observedHit ? "observed" : baseline ? "baseline" : "none", rate: result.inputs.cache_hit_rate ?? 0,
     discounted: typeof read === "number" && typeof input === "number" && read < input };
-  extra.push(common ? "AA output/task combined with one global usage I/O ratio is a modeled workload, not a measured coding-agent bill."
-    : "AA output/task combined with this model's OpenRouter usage I/O is a modeled workload, not a measured coding-agent bill.");
+  extra.push(common ? "The assumed output/task size is combined with one global usage I/O ratio to model the same workload for every model."
+    : "The assumed output/task size is combined with this model's usage I/O ratio where available; this is a scenario, not a measured task.");
   extra.push("Selected catalog tier only; per-request context premiums, cache storage, tools, retries and taxes are not modeled.");
   if (offer.estimated) extra.push("Catalog price is marked estimated by its source.");
   result.assumptions.push(...extra);
   result.estimated = true;
   return { ...base, ...retained, priceCondition, conditionCheckedAt: conditionCheckedAt?.toISOString(), value: result.effective_cost_per_task, unit: "$/task", assumptions: result.assumptions, effective: result, cache,
-    assumedTask: !(tokens && !tokens.stale && Number.isFinite(tokens.value.output) && tokens.value.output > 0),
-    aaTaskVersion: tokens && !tokens.stale ? telemetry?.aa?.index_version ?? null : null };
+    assumedTask: true,
+  };
 }
 
 export const SCORE_OPTIONS: ScoreKey[] = [
@@ -232,8 +220,6 @@ export const SCORE_OPTIONS: ScoreKey[] = [
   "aa_coding_agent",
   "designarena_fullstack",
   "designarena_frontend",
-  "aa_coding_index",
-  "aa_intelligence_index",
   "epoch_eci_software",
   "epoch_eci",
   // CR-243: all category composites currently lack two qualifying anchors.
@@ -352,8 +338,7 @@ export function rankedOffers(
   return ranked;
 }
 
-/** Cheapest blended cost for a model given a provider filter, falling back to
- *  the ArtificialAnalysis reference price when no in-filter offer exists. */
+/** Cheapest blended cost for a model given a provider filter, or the unpriced result when none exists. */
 export function modelCost(
   m: ClientModel,
   data: ClientData,
@@ -367,22 +352,14 @@ export function modelPrice(m: ClientModel, data: ClientData, selection: OfferSel
   const context = typeof settings === "number" ? settings : priceContext(m, data, settings);
   const r = rankedOffers(data.offersByModel[m.id], selection, context);
   if (r.length) return r[0].price;
-  const reference: ClientOffer = { key: "AA reference", source: "Artificial Analysis reference list price", provider: "AA reference (no matching priced endpoint)", platform: "Artificial Analysis", region: "unspecified", input_per_1m: null, output_per_1m: null };
-  // CR-50.1: an AA reference of $0 in both directions reports a free route, not a list price.
-  if ((!selection || (isOfferScope(selection) && !selection.restricted)) && !isFreeRoute({ input_per_1m: m.aa_ref_input, output_per_1m: m.aa_ref_output })) {
-    reference.input_per_1m = m.aa_ref_input;
-    reference.output_per_1m = m.aa_ref_output;
-  }
-  const price = offerPrice(reference, context);
-  if (price.value != null) price.assumptions.push("No priced provider route: AA reference list prices used; availability and cache behavior are unverified.");
-  return price;
+  return offerPrice({ key: "unpriced", source: "", provider: "No public API price", platform: "", region: "unspecified", input_per_1m: null, output_per_1m: null }, context);
 }
 
 export function scoreOf(m: ClientModel, key: ScoreKey): number | null {
   return m.scores[key] ?? null;
 }
 
-/** Sensible default minimum for a score: DesignArena is Elo (~1000), AA indices ~35,
+/** Sensible default minimum for a score: DesignArena is Elo (~1000), retained index scores ~35,
  *  Composite is a 0–100 blend (no floor by default). */
 /** The min-score a score selection resets to. For Composite this is 86 (R5.3) — the same
  *  value `SettingsContext` starts from, so a fresh page is not reported as "modified" and
@@ -495,9 +472,3 @@ export const PROVIDER_PRESETS: { label: string; match: (p: { platform: string; p
   { label: "Open-source market (OpenRouter)", match: (p) => p.platform === "OpenRouter" },
   { label: "Chutes / Nebius / DeepInfra", match: (p) => /chutes|nebius|deepinfra/i.test(p.provider) },
 ];
-
-/** CR-634: "v5.0" for a current AA task-token row, "v4.x (frozen …)" for a model AA has not measured on v5.0. */
-export function aaTaskVersionLabel(version: string | null | undefined): string {
-  if (!version) return "";
-  return version === "4.x" ? "v4.x (frozen 27 Oct 2026; AA has not measured this model on v5.0)" : `v${version}`;
-}

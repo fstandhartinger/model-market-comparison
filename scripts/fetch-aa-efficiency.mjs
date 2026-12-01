@@ -144,9 +144,6 @@ export async function refreshAaEfficiency({ html = undefined, fetchedAt = undefi
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const target = fileURLToPath(new URL("../data/raw/aa-efficiency.json", import.meta.url));
-  const evidenceDir = process.argv.find((arg) => arg.startsWith("--evidence-dir="))?.slice(15) || null;
-  refreshAaEfficiency({ target, evidenceDir }).then((snapshot) => {
-    console.log(`AA efficiency: ${snapshot.count} rows over ${snapshot.coverage.scored_denominator} scored models; wrote ${target}`);
-  }).catch((error) => { console.error(`AA EFFICIENCY REFRESH FAILED: ${error.message}`); process.exitCode = 1; });
+  console.error("Artificial Analysis token-efficiency collection is retired.");
+  process.exitCode = 1;
 }
