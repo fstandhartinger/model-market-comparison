@@ -35,9 +35,11 @@ try {
     const page = await fetch(card.docs_url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) });
     if (!page.ok) throw new Error(`Mistral docs HTTP ${page.status} for ${card.name} (${card.docs_url})`);
     const body = await page.text();
-    docs.set(nameKey(card.name), parseMistralDocsModel(body, { path: new URL(card.docs_url).pathname, expectedId }));
+    const model = parseMistralDocsModel(body, { path: new URL(card.docs_url).pathname, expectedId });
+    docs.set(nameKey(card.name), model);
     await captureLiveSource(card.docs_url, body);
-    docs_sources.push({ model_name: card.name, reason, url: card.docs_url, response_sha256: createHash("sha256").update(body).digest("hex") });
+    docs_sources.push({ model_name: card.name, reason, url: card.docs_url,
+      response_sha256: createHash("sha256").update(body).digest("hex"), excluded_reason: model.excluded_reason });
   }
   const { models, diff } = parseMistralPricing(text, previous, { docs });
   await captureLiveSource(url, text);
@@ -46,14 +48,16 @@ try {
     ...previous,
     source: "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
     collected_at,
-    method: "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing. Record those checks in docs_sources. See mistral.method.md.",
+    method: "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing for an identified model. Record those checks and excluded family rows without an API endpoint in docs_sources. See mistral.method.md.",
 
     response_sha256: createHash("sha256").update(text).digest("hex"),
     docs_sources,
     diff,
     models,
   });
+  const excluded = docs_sources.filter((source) => source.excluded_reason).map((source) => source.model_name);
   console.log(`Mistral pricing: ${models.length} models (added ${diff.added.length}, removed ${diff.removed.length}, price changes ${diff.price_changed.length}, docs pages read ${docs_sources.length})`);
+  if (excluded.length) console.log(`Mistral pricing: excluded family rows without an API endpoint: ${excluded.join(", ")}`);
 } catch (error) {
   console.error(`Mistral pricing refresh failed; previous snapshot preserved: ${error.message}`);
   process.exitCode = 1;
