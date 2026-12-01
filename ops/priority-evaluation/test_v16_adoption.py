@@ -1,10 +1,11 @@
 """Synthetic host-adoption checks: no pods, production DB, protected rows or mail."""
 import hashlib
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import autopickup as ap
 import v16_adoption as adoption
@@ -106,5 +107,74 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(ap.bind_raw_receipts({}, {'jevbench':'abc'}, paths), {paths['jevbench']:'abc'})
         with self.assertRaises(ap.PickupError):
             ap.bind_raw_receipts({paths['jevbench']:'old'}, {'jevbench':'abc'}, paths)
+
+class MeasuredDeliveryHandoffTests(unittest.TestCase):
+    def setUp(self):
+        self.rid = '8613b59f-3f88-4aeb-a0b1-35a3d6801c23'
+        self.now = datetime(2026, 12, 1, 9, tzinfo=timezone.utc)
+        self.row = {'id': self.rid, 'status': 'paid', 'stripe_mode': 'live', 'synthetic_test': False,
+                    'paid_at': (self.now - timedelta(hours=4)).isoformat(), 'evaluation_status': 'pending',
+                    'release_status': 'not_due', 'email': 'fixture@example.com'}
+        self.score = {'request_id': self.rid, 'verdict': 'PASS', 'inputs': {'generation': 'fresh'},
+                      'scores': {'jevbench': 76.34}}
+        self.state = {
+            'id': self.rid, 'official_measurement': self.score, 'v16_official_measurements': {'fresh': self.score},
+            'v16_profile_admission': {'verdict': 'ACCEPTED', 'receipt_sha256': 'admitted'},
+            'operational_hold': {'reason': 'v16_cohort_public_release_required', 'transient': False},
+            'steps': {'operational_handoff': {'status': 'done'}},
+        }
+        self.effects = Mock(spec=ap.Effects)
+        self.effects.last_board_entry = 101
+        self.effects.board.return_value = True
+        for name, options in (
+            ('save_state', {}), ('wake_owner', {'return_value': 'fastlane-test-owner'}),
+            ('ensure_native_owner', {'return_value': False}), ('alert', {}), ('post_gpu_capacity_handoff_once', {}),
+        ):
+            target = patch.object(ap, name, **options)
+            self.addCleanup(target.stop)
+            target.start()
+
+    def test_scored_order_wakes_delivery_owner_once_with_release_still_pending(self):
+        ap.manage_evaluation(self.row, self.state, self.effects, self.now)
+        ap.manage_evaluation(self.row, self.state, self.effects, self.now + timedelta(minutes=1))
+        self.effects.board.assert_called_once()
+        message, owner = self.effects.board.call_args.args
+        self.assertEqual(owner, 'fastlane-test-owner')
+        self.assertEqual(self.effects.board.call_args.kwargs, {'thread': ap.BOARD_HANDOFF_THREAD})
+        self.assertIn('Independently recompute', message)
+        self.assertIn('approved transactional result path', message)
+        self.assertIn('advance the release in parallel', message)
+        self.assertIn('results/OFFICIAL-SCORES.json', message)
+        self.assertNotIn('fixture@example.com', message)
+        self.assertNotIn('76.34', message)
+        self.effects.mail.assert_not_called()
+        ap.ensure_native_owner.assert_not_called()
+        ap.alert.assert_not_called()
+        self.assertEqual(self.state['steps']['v16_measured_delivery_handoff']['entry'], 101)
+
+    def test_stale_generation_and_ineligible_orders_never_get_a_delivery_handoff(self):
+        for updates in ({'result_delivered_at': self.now}, {'refund_decision': 'approved'},
+                        {'customer_hold_started_at': self.now}, {'synthetic_test': True}, {'stripe_mode': 'test'}):
+            with self.subTest(updates=updates):
+                row = {**self.row, **updates}
+                self.assertFalse(ap.handoff_v16_measured_delivery(row, self.state, self.effects, self.now))
+        self.state['v16_profile_admission']['generation'] = 'another-generation'
+        self.assertFalse(ap.handoff_v16_measured_delivery(self.row, self.state, self.effects, self.now))
+        self.effects.board.assert_not_called()
+
+    def test_orders_without_a_wakeable_owner_go_directly_to_sla(self):
+        ap.wake_owner.return_value = ap.WAKE_FALLBACK
+        ap.manage_evaluation(self.row, self.state, self.effects, self.now)
+        self.assertEqual(self.effects.board.call_args.args[1], ap.PAID_RESULT_FALLBACK_OWNER)
+
+    def test_unavailable_board_retries_then_keeps_normal_escalation(self):
+        self.effects.board.side_effect = [OSError('unavailable'), False, False]
+        for minutes in (0, 1, 5, 15):
+            ap.manage_evaluation(self.row, self.state, self.effects, self.now + timedelta(minutes=minutes))
+        self.assertEqual(self.effects.board.call_count, 3)
+        self.assertEqual(self.state['steps']['v16_measured_delivery_handoff']['status'], 'exhausted')
+        ap.alert.assert_called_once()
+        self.effects.mail.assert_not_called()
+
 
 if __name__ == '__main__': unittest.main()
