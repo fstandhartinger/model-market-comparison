@@ -289,13 +289,7 @@ MEASUREMENT_INVALID_REASONS = frozenset({
 
 # Reviewed aggregate validation and custody closure, keyed by SHA-256 of the order UUID and UTC payment time.
 # Neither receipt grants release or delivery authority. Data from the model runner is not a trust root.
-# Board #73814, #75170 and #75243.
-NATIVE_API_COMPLETIONS = {
-    "59e40ee293b1ff305321af6c02628431c7c794dee444745a3183f1e417fd6ada": {
-        "VALIDATION-1121.json": "17d7f3c71249ec84333cb3ba0d4a0a5411ebcc9a573183390c3266a19891e9cb",
-        "CONSUMED-1121.md": "abc984e78e71eaf1b32bbab843ce9180d50079720c5babf7c37254060d202d13",
-    },
-}
+NATIVE_API_COMPLETIONS: dict[str, dict[str, str]] = {}
 
 
 def native_api_measurement_completed(row: dict[str, Any], state: dict[str, Any]) -> bool:
