@@ -45,6 +45,10 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
 
 export class PrioritySubmissionConflict extends Error {}
 
+const UNDISPATCHED_CHECKOUT = `checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
+  AND checkout_url IS NULL AND checkout_expired_at IS NULL AND paid_at IS NULL AND payment_intent_id IS NULL
+  AND status IN ('checkout_pending','checkout_failed')`;
+
 export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer) {
   const p = await accountsDb();
   if (!offer) return preparePriorityRow(p, input, stripeMode);
@@ -61,6 +65,16 @@ export async function preparePriorityRequest(input: Submission, stripeMode: 'tes
     if (existing.rows[0]) {
       row = await reusePriorityRow(client, existing.rows[0], input, stripeMode, offer);
     } else {
+      // A restart before Stripe dispatch can leave a claim behind. An elapsed, undispatched
+      // row can be closed under the pool lock; a concurrent dispatch must pass its row fence.
+      await client.query(
+        `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
+         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2
+           AND ${UNDISPATCHED_CHECKOUT}
+           AND jsonb_typeof(ranked_checkout_offer->'expiresAt')='number'
+           AND (ranked_checkout_offer->'expiresAt') <= to_jsonb(floor(extract(epoch FROM statement_timestamp())))`,
+        [stripeMode, offer.capacityPoolId],
+      );
       const capacity = await client.query(
         `SELECT count(*) FILTER (WHERE paid_at IS NOT NULL OR checkout_expired_at IS NULL)::int AS used,
                 bool_or((ranked_checkout_offer->>'maxSessions') IS DISTINCT FROM $3::text) AS mismatched
@@ -229,8 +243,7 @@ export async function abandonTextCheckoutBeforeDispatch(requestId: string): Prom
   const p = await accountsDb();
   const result = await p.query(
     `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
-     WHERE id=$1 AND checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
-       AND checkout_expired_at IS NULL AND paid_at IS NULL AND status IN ('checkout_pending','checkout_failed')
+     WHERE id=$1 AND ${UNDISPATCHED_CHECKOUT}
        AND ranked_checkout_offer->>'capacityPoolId' IS NOT NULL`,
     [requestId],
   );
