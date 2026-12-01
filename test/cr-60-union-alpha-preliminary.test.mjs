@@ -121,7 +121,7 @@ test('the announcement posts carry the announced dates and claims (syndication p
 // supporting source 0f3cc9bd…19ee5be0. So the count below is 2 preliminary + 1 measured, not "no measured value".
 // What CR-60.2 actually requires is unchanged and is what the rest of this suite pins: the two *announced*
 // chart-read values stay preliminary and display-only, and no preliminary figure reaches a score. LiveBench is
-// not one of the seven Composite slots (lib/composite.mjs), so the model still has no composite.
+// not one of the five Composite slots (lib/composite.mjs), so the model still has no composite.
 test('Union Alpha\'s only non-preliminary input is LiveBench; aggregates have only honest inputs', () => {
   const mine = ds.benchmark_results.observations.filter((o) => o.subject.model_id === MODEL);
   assert.deepEqual(mine.map((o) => o.basis).sort(), ['derived', 'preliminary', 'preliminary']);

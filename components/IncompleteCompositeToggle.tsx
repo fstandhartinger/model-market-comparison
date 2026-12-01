@@ -7,7 +7,7 @@ import { useSettings } from "./SettingsContext";
 import { CompositeDot } from "./CompositeDot";
 
 /** CR-211: the one switch every Main Composite chart shows. Off: the chart plots only models whose Composite rests on
- *  all 7 inputs (exact + attached). On — the default since CR-213 (Florian 2026-09-29) — incomplete models are plotted
+ *  all 5 inputs (exact + attached). On — the default since CR-213 (Florian 2026-09-29) — incomplete models are plotted
  *  too, labelled "N/5" and marked by coverage: 4/5 half-filled, 3/5 or fewer hollow/dashed, 5/5 solid. They join a
  *  green Pareto line like any other model. The setting is shared, so every Composite chart follows the same choice; it
  *  never changes a score, a ranking or a table. Rendered only while the chart plots the Main Composite — other scores
@@ -29,7 +29,7 @@ export function IncompleteCompositeToggle({ score, hidden = 0, shown = 0, classN
     <span id={id} data-bh-incomplete-note>{note}.</span>
     {on && shown > 0 && <span className="inline-flex flex-wrap items-center gap-x-2" data-bh-composite-legend>
       <LegendDot marker="solid" label="5/5 inputs" />
-      <LegendDot marker="half" label="4–6/7" />
+      <LegendDot marker="half" label="4/5 inputs" />
       <LegendDot marker="hollow" label="3/5 or fewer" />
     </span>}
   </div>;

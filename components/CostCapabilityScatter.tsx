@@ -14,7 +14,7 @@ import { Toggle } from "./ui";
 import { PriceValue, PriceAssumptions, costTick, priceNumber } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
 import { GearIcon } from "./GearIcon";
-import { preferredVariantIds, collapseModels, collapsedName, selectableModels } from "../lib/variants";
+import { preferredVariantIds, collapseModels, collapsedName } from "../lib/variants";
 import { paretoFrontier } from "../lib/pareto.mjs";
 import { COST_AXIS, LABEL_LIMIT, QUADRANT_NOTE, annotationBox, attractiveQuadrant, costAxisCaption, FRONTIER_GRACE_NOTE, frontierGrace, labelCandidates, placeLabels, valueMapYDomain, comparableTaskCost, UNMEASURED_TASK_NOTE } from "../lib/value-map.mjs";
 import { AaCredit } from "./AaCredit";
@@ -166,7 +166,7 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
   const simplePair = compact && !advanced && !guided;
   const minScore = simplePair ? s.minScoreSimple : s.advancedMinScore;
   const maxCost = simplePair ? s.simpleMaxCost : s.maxCost;
-  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
 
   const idKey = ids?.join(",");

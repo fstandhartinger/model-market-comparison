@@ -5,6 +5,7 @@ import { BENCHMAXX_JAGGEDNESS_WEIGHT, benchmaxxingFamilySignals, benchmaxxingPri
 import { benchmaxxingLevelFor } from '../lib/benchmaxxing-levels.mjs';
 import { interpretBenchmaxxing } from '../lib/benchmaxxing-interpretation.mjs';
 import { buildBenchmarkView } from '../lib/benchmark-view.mjs';
+import { retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 
 // CR-78 (Florian 2026-09-17, after seeing the simulation): "mix that jaggedness back into the score".
 // The published score = the CR-69 headline − held-out gap (shrunk) + 0.3 × (within-topic jaggedness − the
@@ -79,7 +80,8 @@ test('CR-78.1: a model as jagged as the catalog average neither gains nor loses'
 });
 
 // --- the live catalog: the three level changes Florian was shown, and the frontier promise ---
-const view = buildBenchmarkView(JSON.parse(src('data/dataset.json')));
+const ds = retireLegacyAaFields(JSON.parse(src('data/dataset.json')));
+const view = buildBenchmarkView(ds);
 
 test('CR-78.3: the catalog mean jaggedness is the one the simulation was centred on', () => {
   const mean = benchmaxxingPrior(view).jaggednessMean;
@@ -152,25 +154,16 @@ test('CR-78.3: the three level changes from the simulation, and Hy3 moving down'
   // gives Muse Spark 1.1 13.51 — and the pins would block that day's publication on data that is not wrong.
   // On a newer AA snapshot only the contracts below are asserted and the test reports that a re-pin is due;
   // the next work iteration re-pins here, with its reason, against the published data. Tiers are never fudged.
-  const aaSnapshot = JSON.parse(src('data/raw/benchmarks/aa-observed-fields.json')).collected_at;
-  const pinned = aaSnapshot === '2026-09-10T21:47:16.627Z';
-  if (!pinned) t.diagnostic(`CR-78.3 point pins were written for AA snapshot 2026-09-10T21:47:16.627Z; data is ${aaSnapshot} — re-pin due`);
-  // CR-128 (2026-09-23): independent Opus/GPT-6 rows on existing boards move the catalog jaggedness mean to 13.24;
-  // Muse Spark's unchanged inputs now blend to 17.48, so its pin follows the rounded current result.
-  // D253 (2026-09-28): GDP.pdf (AA) and StepFun's copy were classified judged, so both left the capability
-  // axes (CR-38.3 — a judge's opinion is not a capability). That moves every gap over the headline/held-out
-  // pairs and re-pins all four rows against the published data: Muse Spark 1.1 17.22/19.79, Qwen3.7 Max
-  // 4.72/5.92 (medium → light, the blend no longer reaches +6.0), Gemini 3.6 Flash 5.51/6.69 (light →
-  // medium, it had been 0.08 under the line), and Hy3, which now has too few capability comparisons to be
-  // scored at all. Tiers follow the numbers; none was fudged to keep this suite green.
-  // CR-223 recovery: Epoch Furniture Assembly adds a held-out 0.233 result for Gemini 3.6 Flash;
-  // the measured gap rises to 7.90 and blend to 9.40 (medium). The arithmetic checks remain unchanged.
+  // CR-906: removing the legacy AA inputs changes the underlying published corpus.
+  // Reference numbers apply only to the 1 Dec 2026 retained-source capture.
+  const pinned = ds.generated_at === '2026-12-01T01:10:55.828Z';
+  if (!pinned) t.diagnostic(`Reference scores use the 1 Dec 2026 dataset; this capture is ${ds.generated_at}`);
   const expected = [
-    { id: 'muse-spark-1.1::xhigh', gap: 17.2, score: 19.8, before: 'strong', after: 'strong' },     // 11.69 → 14.03 → 18.08 → 17.87 → 17.48 → 19.79
+    { id: 'muse-spark-1.1::xhigh', gap: 17.4, score: 20.4, before: 'strong', after: 'strong' },     // 11.69 → 14.03 → 18.08 → 17.87 → 17.48 → 19.79
     // CR-634 (31 Oct): AA Intelligence v4.x values that AA has not rescored on v5.0 are estimates now, which the signal never uses;
     // Qwen3.7 Max's blend moves 5.92 → 6.00 and crosses the medium threshold by 0.0001.
-    { id: 'qwen3.7-max::default', gap: 4.7, score: 6.0, before: 'light', after: 'medium' },          // 5.38 → 6.78 → 6.56 → 5.92 → 6.00
-    { id: 'gemini-3.6-flash::high', gap: 7.9, score: 9.4, before: 'medium', after: 'medium' },       // 5.05 → 6.09 → 5.92 → 6.69
+    { id: 'qwen3.7-max::default', gap: 4.7, score: 6.1, before: 'light', after: 'medium' },          // 5.38 → 6.78 → 6.56 → 5.92 → 6.00
+    { id: 'gemini-3.6-flash::high', gap: 8.0, score: 9.6, before: 'medium', after: 'medium' },       // 5.05 → 6.09 → 5.92 → 6.69
     { id: 'hy3::default', unscored: 'insufficient-coverage' },                                       // 5.82 → 4.22 → 4.20 → 5.13 → unscored (D253)
   ];
   for (const row of expected) {

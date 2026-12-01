@@ -17,7 +17,7 @@ import { MenuDetails } from "./Nav";
 import { OptionsInline } from "./GlobalFilters";
 import { CostCapabilityScatter } from "./CostCapabilityScatter";
 import { SubscriptionsPanel } from "./SubscriptionsPanel";
-import { preferredVariantIds, collapsedName, selectableModels } from "../lib/variants";
+import { preferredVariantIds, collapsedName } from "../lib/variants";
 import { BENCHMAXX_LEVELS, BENCHMAXX_TAG_RULE_TEXT, BENCHMAXX_UNCERTAIN_MARK, BENCHMAXX_UNCERTAIN_TEXT, benchmaxxingLevelInfo, benchmaxxingThresholdText, type BenchmaxxingLevel } from "../lib/benchmaxxing-levels.mjs";
 import { capShortlist } from "../lib/shortlist.mjs";
 import { SIMPLE_LIMIT, SIMPLE_SCORE_CHOICES, activeCostMeasure, comparableTaskCost, costMeasureChoices, derivedMinScore, topCandidates } from "../lib/value-map.mjs";
@@ -92,7 +92,7 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
   const expandSimple = simplePair && !s.featuredTouched;
   const featuredOnly = expandSimple ? false : simple ? s.featured : s.featuredAdvanced;
 
-  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
+  const candidates = data.models;
   const orgs = useMemo(() => Array.from(new Set(candidates.map((m) => m.org))).sort(), [candidates]);
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
   const provByKey = useMemo(() => new Map(data.providers.map((p) => [p.key, p])), [data.providers]);

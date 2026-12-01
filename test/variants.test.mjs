@@ -1,6 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { compileTsModule, importTsModule } from "./helpers/transpile-ts.mjs";
 
 const clientModelModule = await compileTsModule(new URL("../lib/client-model.ts", import.meta.url));
@@ -66,26 +65,10 @@ test("collapsed representative fallback is deterministic and prefers a measured 
   }
 });
 
-test("hide-deprecated hides whole families, not individual variants", () => {
-  // AA deprecates individual effort rows when it re-benchmarks; a live family
-  // routinely keeps its strongest measurements on a deprecated row (GPT-5.4
-  // (xhigh)). Variants stay selectable as long as the FAMILY has any active row.
-  const deprecatedReasoning = { ...model("mixed", "reasoning", 90), deprecated: true };
-  const activeDefault = { ...model("mixed", "default", 70), deprecated: false };
-  const hidden = variants.selectableModels([deprecatedReasoning, activeDefault], true);
-
-  assert.deepEqual(hidden.map((row) => row.id).sort(), ["mixed::default", "mixed::reasoning"]);
-  assert.equal(variants.preferredVariantIds(hidden, "aa_coding_agent").get("mixed"), "mixed::reasoning");
-
-  const shown = variants.selectableModels([deprecatedReasoning, activeDefault], false);
-  assert.equal(variants.preferredVariantIds(shown, "aa_coding_agent").get("mixed"), "mixed::reasoning");
-});
-
-test("a fully deprecated family has no selectable model while hiding is active", () => {
-  const models = [
-    { ...model("retired", "reasoning", 80), deprecated: true },
-    { ...model("retired", "non-reasoning", 60), deprecated: true },
-  ];
-  assert.deepEqual(variants.selectableModels(models, true), []);
-  assert.equal(variants.selectableModels(models, false).length, 2);
+test("family collapse uses the strongest measurement even when legacy lifecycle metadata is present", () => {
+  const reasoning = { ...model("mixed", "reasoning", 90), deprecated: true };
+  const defaultEffort = { ...model("mixed", "default", 70), deprecated: false };
+  const rows = [reasoning, defaultEffort, model("unrelated", "default", 60)];
+  const preferred = variants.preferredVariantIds(rows, "aa_coding_agent");
+  assert.deepEqual(variants.collapseModels(rows, preferred).map(({ id }) => id), ["mixed::reasoning", "unrelated::default"]);
 });

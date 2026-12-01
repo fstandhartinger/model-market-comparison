@@ -1,12 +1,6 @@
 import { hasScoreEvidence, type ClientModel } from "./client-model";
 import type { ScoreKey } from "./types";
 
-/** Legacy AA lifecycle flags were retired on 2026-12-01. Catalog selection now
- *  uses only the reader's score, region, provider and other retained filters. */
-export function selectableModels<T extends ClientModel>(models: T[], _score?: ScoreKey): T[] { return models; }
-export function retiredFamilies(_models: ClientModel[]): Set<string> { return new Set(); }
-export function dropDeprecatedRows<T extends ClientModel>(models: T[], _score?: ScoreKey): T[] { return models; }
-
 /** For families that expose MULTIPLE variants (reasoning effort / thinking settings),
  *  choose one representative per family. Data-driven: any family_key with >1 variant is
  *  collapsible — no hardcoded lab list — so DeepSeek / MiniMax / Qwen collapse the same

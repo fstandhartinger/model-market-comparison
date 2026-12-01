@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 const root = new URL("..", import.meta.url);
 const { clientData, isThinComposite } = await import(new URL("lib/client-model.ts", root));
-const { preferredVariantIds, selectableModels } = await import(new URL("lib/variants.ts", root));
+const { preferredVariantIds } = await import(new URL("lib/variants.ts", root));
 const { buildBenchmarkView } = await import(new URL("lib/benchmark-view.mjs", root));
 const { benchmaxxingFamilySignals } = await import(new URL("lib/benchmax.mjs", root));
 const symmetric = process.argv.includes("--symmetric");
@@ -20,9 +20,8 @@ export function ranking(w, { featured = true } = {}) {
     const pen = s == null ? 0 : symmetric ? w * s : w * Math.max(0, s);
     return { ...m, signal: s, raw: c, scores: { ...m.scores, composite: Math.max(0, Math.min(100, c - pen)) } };
   });
-  let rows = selectableModels(models, true);
-  const pref = preferredVariantIds(rows, "composite");
-  rows = rows.filter((m) => (!pref.has(m.family_key) || pref.get(m.family_key) === m.id) && m.composite_coverage > 0 && (!featured || m.featured));
+  const pref = preferredVariantIds(models, "composite");
+  const rows = models.filter((m) => (!pref.has(m.family_key) || pref.get(m.family_key) === m.id) && m.composite_coverage > 0 && (!featured || m.featured));
   return rows.sort((a, b) => (Number(isThinComposite(a)) - Number(isThinComposite(b))) || (b.scores.composite - a.scores.composite) || a.id.localeCompare(b.id));
 }
 const rankOf = (rows, fam) => rows.findIndex((m) => m.family_key === fam);

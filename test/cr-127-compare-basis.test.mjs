@@ -29,7 +29,10 @@ test('the Compare table has vendor claims to mark: self-reported rows reach its 
 test('CR-126 and CR-123 launch rows are the case that was rendering unmarked', () => {
   for (const [modelId, min] of [['gpt-6-sol::max', 3], ['claude-opus-5.5::max', 10]]) {
     const picked = selectFamilyBenchmarkView(view, [modelId]);
-    const own = picked.axes.flatMap((a) => a.scores.filter((r) => r.modelId === modelId));
+    assert.equal(picked.picks.length, 1, `${modelId}: the source variant can still select its family`);
+    const [representative] = picked.picks;
+    const launchRows = (axis) => axis.scores.filter((r) => r.modelId === representative && r.variantId === modelId);
+    const own = picked.axes.flatMap(launchRows);
     const self = own.filter((r) => r.basis === 'self_reported');
     assert.ok(self.length >= min, `${modelId}: expected >= ${min} self-reported rows in the compare view, got ${self.length}`);
     // The complaint named the row subtitle: the sub-line does not tell a reader that the number is
@@ -38,7 +41,7 @@ test('CR-126 and CR-123 launch rows are the case that was rendering unmarked', (
     // F-165(a) then changed (2026-09-23) — a launch row's cohort now names the runner. The cell must
     // still carry the basis either way, so the assertion is that the sub-line alone never states it:
     // no cohort on a vendor-claim axis says "claim", "self-reported" or "developer".
-    const claimAxes = picked.axes.filter((a) => a.scores.some((r) => r.modelId === modelId && r.basis === 'self_reported'));
+    const claimAxes = picked.axes.filter((a) => launchRows(a).some((r) => r.basis === 'self_reported'));
     assert.ok(claimAxes.length > 0, `${modelId}: expected at least one vendor-claim axis in the compare view`);
     for (const a of claimAxes) {
       assert.doesNotMatch(String(a.cohort), /claim|self[- ]report|developer/i,

@@ -1640,7 +1640,7 @@ async function build() {
       rows: c.rows.map((r) => ({ id: r.id, name: r.name, version: r.version })) })) };
     console.log(`Category scores: ${resolved.map((c) => `${c.label} (${c.rows.length} anchors)`).join(", ")} for ${scores.size} model rows`);
   }
-  // Keep the staging artifact intact for the private daily worker qualification policy.
+  // Keep the staging artifact intact for the daily worker qualification policy.
   // `getDataset()` removes retired legacy-AA fields at the site/API boundary before any
   // model data reaches a public page, route, or client payload.
   await writeFile(OUT, JSON.stringify(dataset, null, 2));

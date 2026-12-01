@@ -59,7 +59,7 @@ export function ShortlistColumns({ data, ids, tableIds, names, onToggle, full = 
   const elo = score.startsWith("designarena");
   const unit = elo ? "Elo" : "points";
   // CR-211: on the Main Composite the chart draws only 5/5 models unless the reader includes incomplete ones, which are
-  // then labelled "N/5" and drawn half-filled (4–6/7) or dashed and hollow (3/5 or fewer) — CR-213. The shortlist table below is unchanged. Other scores are not gated.
+  // then labelled "N/5" and drawn half-filled (4/5) or dashed and hollow (3/5 or fewer) — CR-213. The shortlist table below is unchanged. Other scores are not gated.
   const { showIncompleteComposites } = useSettings();
   const coverageOf = useMemo(() => new Map(ids.map((id) => { const m = byId.get(id); return [id, m && hasScoreEvidence(m, score) ? compositeCoverageLabel(m, score) : null]; })), [ids, byId, score]);
   const shownIds = useMemo(() => ids.filter((id) => { const m = byId.get(id); return !m || compositeChartVisible(m, score, showIncompleteComposites) || !hasScoreEvidence(m, score); }), [ids, byId, score, showIncompleteComposites]);

@@ -60,19 +60,19 @@ test('label priority: Pareto members first, then by score', () => {
   assert.deepEqual(labelCandidates(pts, new Set(['c'])).map((p) => p.id), ['c', 'b', 'a']);
 });
 
-const model = (id, family_key, aa, eci) => ({ id, family_key, scores: { aa_intelligence_index: aa ?? null, epoch_eci: eci ?? null } });
+const model = (id, family_key, composite, eci) => ({ id, family_key, composite_coverage: composite == null ? 0 : 1, scores: { composite: composite ?? null, epoch_eci: eci ?? null } });
 
-test('30 candidates by AA Intelligence Index, then Epoch ECI for families AA has not measured — scales never mixed', () => {
+test('30 candidates by Composite, then Epoch ECI for families without a Composite — scales never mixed', () => {
   const models = [
-    ...Array.from({ length: 28 }, (_, i) => model(`aa${i}`, `fam-aa${i}`, 20 + i)),
+    ...Array.from({ length: 28 }, (_, i) => model(`composite${i}`, `fam-composite${i}`, 20 + i)),
     model('eci-high', 'fam-eci-high', null, 160), model('eci-low', 'fam-eci-low', null, 120), model('eci-mid', 'fam-eci-mid', null, 140),
     model('none', 'fam-none'),
   ];
   const ranked = expandedCandidateFamilies(models);
   assert.equal(SIMPLE_LIMIT, 30);
   assert.equal(ranked.length, 30);
-  assert.equal(ranked[0], 'fam-aa27');
-  assert.equal(ranked[27], 'fam-aa0', 'every AA-measured family ranks before any ECI-only family, even with ECI 160 > AA 47');
+  assert.equal(ranked[0], 'fam-composite27');
+  assert.equal(ranked[27], 'fam-composite0', 'every Composite family ranks before any ECI-only family, even with ECI 160 > Composite 47');
   assert.deepEqual(ranked.slice(28), ['fam-eci-high', 'fam-eci-mid']);
   assert.ok(!ranked.includes('fam-none'), 'no invented score');
   // A family counts once, with its best variant.
@@ -80,15 +80,25 @@ test('30 candidates by AA Intelligence Index, then Epoch ECI for families AA has
 });
 
 test('the 30-model step only narrows the pool the user filters already produced', () => {
-  const pool = Array.from({ length: 45 }, (_, i) => ({ m: { ...model(`m${i}`, `f${i}`, i), open_weights: i % 2 === 0 } }));
-  const openOnly = pool.filter((x) => x.m.open_weights); // a user filter, applied before the step
-  const kept = topCandidates(openOnly, (x) => x.m);
-  assert.equal(kept.length, 23, 'fewer than 30 open models: all of them, none added');
-  assert.ok(kept.every((x) => x.m.open_weights), 'the filter is preserved');
+  const pool = Array.from({ length: 45 }, (_, i) => ({ m: { ...model(`m${i}`, `f${i}`, i), org: i % 2 === 0 ? 'alpha' : 'beta' } }));
+  const selectedLab = pool.filter((x) => x.m.org === 'alpha'); // a user filter, applied before the step
+  const kept = topCandidates(selectedLab, (x) => x.m);
+  assert.equal(kept.length, 23, 'fewer than 30 models from the selected lab: all of them, none added');
+  assert.ok(kept.every((x) => x.m.org === 'alpha'), 'the filter is preserved');
   const all = topCandidates(pool, (x) => x.m);
   assert.equal(all.length, 30);
   assert.deepEqual(all.slice(0, 3).map((x) => x.m.id), ['m44', 'm43', 'm42']);
   // Variants expanded: several rows per family still cap at 30 rows.
   const variants = pool.flatMap((x) => [x, { m: { ...x.m, id: `${x.m.id}::low` } }]);
   assert.equal(topCandidates(variants, (x) => x.m).length, 30);
+});
+
+test('neutral fallback scores cannot use up shortlist places reserved for measured families', () => {
+  const rows = [
+    ...Array.from({ length: 30 }, (_, i) => ({ ...model(`unmeasured${i}`, `unmeasured${i}`, 50), composite_coverage: 0 })),
+    { ...model('eci-only', 'eci-only', 50, 160), composite_coverage: 0 },
+    model('measured', 'measured', 40),
+  ];
+  assert.deepEqual(expandedCandidateFamilies(rows), ['measured', 'eci-only']);
+  assert.deepEqual(topCandidates(rows, (row) => row, 1).map(({ id }) => id), ['measured']);
 });

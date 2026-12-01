@@ -7,8 +7,9 @@ export declare const QUADRANT_NOTE: string;
 export declare function annotationBox(offset: { left: number; top: number; width: number; height: number } | undefined | null, fontSize?: number): { l: number; t: number; r: number; b: number; x: number; y: number } | null;
 export declare function labelCandidates<T extends { id: string; y: number }>(points: T[], frontier: Set<string>, max?: number): T[];
 export declare function placeLabels(args: { labels: { id: string; name: string; cx: number; cy: number }[]; dots: { cx: number; cy: number }[]; offset: { left: number; top: number; width: number; height: number }; frontier: Set<string>; headroom?: number; max?: number }): { key: string; x: number; y: number; text: string }[];
-export declare function topCandidates<T>(items: T[], modelOf: (item: T) => { id: string; family_key: string; scores?: { composite?: number | null; epoch_eci?: number | null } }, n?: number): T[];
-export declare function expandedCandidateFamilies(models: { family_key: string; deprecated?: boolean; scores?: { composite?: number | null; epoch_eci?: number | null } }[], n?: number): string[];
+type CandidateModel = { family_key: string; composite_coverage: number; scores?: { composite?: number | null; epoch_eci?: number | null } };
+export declare function topCandidates<T>(items: T[], modelOf: (item: T) => CandidateModel & { id: string }, n?: number): T[];
+export declare function expandedCandidateFamilies(models: CandidateModel[], n?: number): string[];
 /** CR-77.3: the green line's grace band on the capability axis (0.5 points on the 0–100 scores; 0.5 % of the
  *  plotted range on Elo boards, which have no fixed scale). */
 export declare const FRONTIER_GRACE_NOTE: string;

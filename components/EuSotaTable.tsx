@@ -10,7 +10,7 @@ import {
   scopedCatalogOffers,
 } from "../lib/cost";
 import { PriceValue, PriceAssumptions } from "./PriceValue";
-import { preferredVariantIds, selectableModels } from "../lib/variants";
+import { preferredVariantIds } from "../lib/variants";
 import { useSettings } from "./SettingsContext";
 import { OfferChannel } from "./OfferChannel";
 
@@ -19,7 +19,7 @@ interface SotaRow { entry: SotaEntry; model: ClientModel | null; offers: ClientO
 
 export function EuSotaTable({ data, entries }: { data: ClientData; entries: SotaEntry[] }) {
   const s = useSettings();
-  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
+  const candidates = data.models;
   const preferredIds = useMemo(() => preferredVariantIds(candidates, s.score), [candidates, s.score]);
   const modelByFamily = useMemo(() => {
     const result = new Map<string, (typeof data.models)[number]>();

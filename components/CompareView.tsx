@@ -9,7 +9,7 @@ import { modelPrice, rankedOffers, scopedCatalogOffers, scopeFromSettings, price
 import { DataBar } from "./ui";
 import { PriceValue, PriceAssumptions } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
-import { preferredVariantIds, collapseModels, selectableModels } from "../lib/variants";
+import { preferredVariantIds, collapseModels } from "../lib/variants";
 import { OfferChannel } from "./OfferChannel";
 
 const METRICS: { key: ScoreKey | "cost"; label: string; lowerBetter?: boolean; digits?: number }[] = [
@@ -28,7 +28,7 @@ export function CompareView({ data }: { data: ClientData }) {
   const offerScope = useMemo(() => scopeFromSettings(s, data.providers), [s.excludedSet, s.hostedIn, s.providerBasedIn, data.providers, s.allowDataTraining]);
   const [q, setQ] = useState("");
   const [picks, setPicks] = useState<string[]>([]);
-  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, s.score), [candidates, s.score]);
 
   const models = useMemo(() => {

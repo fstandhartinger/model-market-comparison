@@ -7,7 +7,7 @@ import { scoreLabel, scoreVersion } from "../lib/score-label";
 import { useSettings } from "./SettingsContext";
 import { createScope, rankedOffers, scopedCatalogOffers, scoreOf, offerPrice, priceContext, priceLabel, type PriceSettings, type PriceResult } from "../lib/cost";
 import { PriceValue, PriceAssumptions } from "./PriceValue";
-import { collapseModels, preferredVariantIds, selectableModels } from "../lib/variants";
+import { collapseModels, preferredVariantIds } from "../lib/variants";
 import { OfferChannel } from "./OfferChannel";
 
 const fmt = (n: number | null) => (n == null ? "—" : `$${n.toFixed(n < 1 ? 3 : 2)}`);
@@ -20,7 +20,7 @@ const Badge = ({ children, cls }: { children: React.ReactNode; cls: string }) =>
 export function ProviderExplorer({ data }: { data: ClientData }) {
   const s = useSettings();
   const priceSettings = useMemo<PriceSettings>(() => ({ priceMode: s.priceMode, inputWeight: s.inputWeight, ioBasis: s.ioBasis }), [s.priceMode, s.inputWeight, s.ioBasis]);
-  const candidates = useMemo(() => selectableModels(data.models, s.score), [data.models, s.score]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, s.score), [candidates, s.score]);
   const [euOnly, setEuOnly] = useState(false);
   const [showEmpty, setShowEmpty] = useState(false);
