@@ -962,6 +962,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
     reservation = None
     strands_io = None
     quote_budget = {'remaining': 2} if quote_budget is None else quote_budget
+    if catalogue_readiness is not None and ttl * 3600 <= HOST_RUN_RESERVE_S:
+        raise measurement_dispatch.OperationalHold('decisio_readiness_ttl_margin_insufficient')
     if "host_staging" in recipe and ttl < HOST_MIN_TTL_HOURS:
         # Original caps leave this attempt too little TTL for build + stream + run: hold before any quote/reserve/create.
         raise measurement_dispatch.OperationalHold("host_staging_ttl_too_short")
@@ -1314,13 +1316,14 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             import decisio_catalogue_readiness as decisio
             readiness_container = decisio.start(provider, run_command, pod_id, public_staging_path, image)
             state['catalogue_readiness'] = decisio.prove(
-                run_command, pod_id, readiness_container, image, state['runtime_supplement'], recipe['weights'])
+                provider, run_command, pod_id, readiness_container, image,
+                state['runtime_supplement'], recipe['weights'], output)
             save_state()
         # Optional trusted context holds the canonical custody lock across upload.
         with pre_upload_gate() if pre_upload_gate is not None else nullcontext():
             if type(allocation_gate) is ScopedTopUp:
                 allocation_gate.check_created_hardware(pod_id, state)
-            if "host_staging" in recipe:
+            if "host_staging" in recipe or readiness_container is not None:
                 # Checked inside the custody lock, immediately before the sealed transfer becomes durable.
                 try:
                     started = datetime.fromisoformat(state['attempt_started_at'])
@@ -1328,6 +1331,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 except (KeyError, TypeError, ValueError):
                     ok = False
                 if not ok:
+                    if readiness_container is not None:
+                        raise measurement_dispatch.OperationalHold('decisio_readiness_ttl_margin_insufficient')
                     raise PodRunError("host_staging_ttl_margin_insufficient")
             if readiness_container is not None:
                 input_digest = candidate_pins['profile']['inputs']['jevbench']['items']['sha256']
@@ -1343,14 +1348,15 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             if readiness_container is not None:
                 provider.scp_to(pod_id, str(staging_path), decisio.PRIVATE_INPUT)
                 decisio.require_input_hash(run_command, decisio.PRIVATE_INPUT, input_digest)
-                run_command(['mv', '-T', '--', decisio.PRIVATE_INPUT, decisio.SCORED_INPUT])
+                decisio.publish_input(run_command)
             elif strands_e2b:
                 provider.scp_to(pod_id, str(staging_path), "/work/stage.tar", timeout=upload_timeout)
             else:
                 provider.scp_to(pod_id, str(staging_path), "/work/stage.tar")
         if readiness_container is not None:
             decisio.verify(run_command, pod_id, readiness_container, image, state['catalogue_readiness'])
-            decisio.require_input_hash(run_command, decisio.SCORED_INPUT, input_digest, container=readiness_container)
+            mounted_input = f"/proc/{state['catalogue_readiness']['container_pid']}/root/inputs/text/items.jsonl"
+            decisio.require_input_hash(run_command, mounted_input, input_digest)
             decisio.clean_output(run_command)
         else:
             run_command(["tar", "-xf", "/work/stage.tar", "-C", "/"])
@@ -1563,7 +1569,8 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
             allocation_gate('before_protected_read', {}))
     import decisio_catalogue_readiness as decisio
     if catalogue_readiness is not None or decisio.ORDER in (rid, Path(job_dir).name):
-        if (type(catalogue_readiness) is not decisio.Readiness or allocation_gate is not None
+        if (rid != decisio.ORDER or Path(job_dir).name != decisio.ORDER
+                or type(catalogue_readiness) is not decisio.Readiness or allocation_gate is not None
                 or fallback_providers or getattr(provider, 'name', None) != 'verda'
                 or getattr(provider, 'sealed_custody_ok', False) is not True):
             raise measurement_dispatch.OperationalHold(decisio.HOLD)
@@ -1581,7 +1588,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                                or _order_supplement_active(job_dir, recipe)):
         raise measurement_dispatch.OperationalHold(catalogue_runtime_supplement.HOLD)
     if catalogue_readiness is not None:
-        catalogue_readiness.require(rid, job_dir, accepted_catalogue, current, benchmarks, pre_upload_gate)
+        catalogue_readiness.require(rid, job_dir, recipe, accepted_catalogue, current, benchmarks, pre_upload_gate)
     if not benchmarks or len(set(benchmarks)) != len(benchmarks) or set(benchmarks) - {'jevbench', 'imagejevbench'}:
         raise measurement_dispatch.OperationalHold('unsupported_order_runtime')
     if ('imagejevbench' in benchmarks and recipe['kind'] != 'aplomb_native') or (recipe['kind'] == 'aplomb_native' and 'hourly_usd' not in recipe):

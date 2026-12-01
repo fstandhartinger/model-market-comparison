@@ -16,6 +16,7 @@ import tarfile
 import tempfile
 import unittest
 from contextlib import contextmanager
+from datetime import timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -40,9 +41,20 @@ OVERLAY = 'sha256:' + 'b' * 64
 DOWNLOADER = 'sha256:' + 'e' * 64
 CONTAINER = 'c' * 64
 MARKER = ('touch', '/work/readiness-control/start-score')
-MOVE = ('mv', '-T', '--', decisio.PRIVATE_INPUT, decisio.SCORED_INPUT)
+MOVE = ('python3', '-I', '-S', '-c', 'import os, sys; os.rename(*sys.argv[1:])',
+        decisio.PRIVATE_INPUT, decisio.SCORED_INPUT)
 FOREIGN_POD = 'someone-elses-pod'
 PROBE_BYTES = b'# synthetic public probe; never executed\n'
+PUBLIC_EVIDENCE = {
+    'raw.jsonl': ''.join(json.dumps({'probe': name, 'ok': True}) + '\n'
+                         for name in ('noul', 'choice', 'score')).encode(),
+    'receipt.json': (json.dumps({
+        'kind': 'public_synthetic_protocol_smoke', 'rows': 3,
+        'tagger_revision': '0887d2accdfa8c7f30134083e0d09b386577e03b',
+        'tagger_identity': 'sha256:98f184732c7a0149c5796724b58a9986df038726282ab97368eda3f00c1cd704',
+        'layout': 'header', 'noul_commit': True,
+    }) + '\n').encode(),
+}
 
 
 def bind(provider, destination):
@@ -102,7 +114,8 @@ class DecisioProvider(_FakeProvider):
         if command[0] == 'sha256sum':
             if command[1].startswith('/models/'):
                 return super().exec(pod_id, command, timeout)
-            return self._digest(command, command[1])
+            mounted = f"/proc/{self.container['Pid']}/root/inputs/text/items.jsonl" if self.container else None
+            return self._digest(command, decisio.SCORED_INPUT if command[1] == mounted else command[1])
         if command[0] == 'mkdir':
             return self._answer(command)
         if command[:2] == ['tar', '-xf']:
@@ -118,12 +131,15 @@ class DecisioProvider(_FakeProvider):
         if command[:3] == ['python3', '-I', '-c']:
             script = command[3]
             if script == decisio.PRESERVE_OUTPUT:
-                evidence = self.behavior.get('evidence', {'raw.jsonl': 'a' * 64, 'receipt.json': 'd' * 64})
+                evidence = self.behavior.get('evidence', {key: sha(data) for key, data in PUBLIC_EVIDENCE.items()})
                 return self._answer(command, json.dumps(evidence))
             if 'os.listdir("/work/inputs")' in script:
                 return self._answer(command, rc=int(any(p.startswith('/work/inputs/') for p in self.files)))
             if 'os.path.lexists' in script:
                 return self._answer(command, rc=int(bool(self.behavior.get('scored_output_left'))))
+        if command[:5] == ['python3', '-I', '-S', '-c', decisio.SERVICE_IDENTITY]:
+            valid = self.service and command[5:] == [self.container['Pid']]
+            return self._answer(command, self.service + '\n') if valid else self._answer(command, rc=1)
         if tuple(command) == MOVE:
             self.files[command[-1]] = self.files.pop(command[-2])
             self._hook('after_move')
@@ -142,7 +158,8 @@ class DecisioProvider(_FakeProvider):
                        'RW': not value.endswith(':ro')} for value in flags]
         self.container = {'Id': self.behavior.get('container_id', CONTAINER), 'Image': command[-2],
                           'Network': command[command.index('--network') + 1], 'Running': 'true',
-                          'RestartCount': '0', 'StartedAt': '2026-01-01T00:00:00Z'}
+                          'RestartCount': '0', 'ReadonlyRootfs': str('--read-only' in command).lower(),
+                          'StartedAt': '2026-01-01T00:00:00Z', 'Pid': '40'}
         return self._answer(command, self.container['Id'] + '\n')
 
     def _inspect(self, command):
@@ -153,18 +170,13 @@ class DecisioProvider(_FakeProvider):
             return self._answer(command, rc=1)
         if command[3] == '{{json .Mounts}}':
             return self._answer(command, json.dumps(self.binds))
-        keys = ('Id', 'Image', 'Network', 'Running', 'RestartCount', 'StartedAt')
+        keys = ('Id', 'Image', 'Network', 'Running', 'RestartCount', 'ReadonlyRootfs', 'StartedAt', 'Pid')
         return self._answer(command, ' '.join(self.container[key] for key in keys) + '\n')
 
     def _in_container(self, command):
-        if command[3:] == ['sha256sum', '/inputs/text/items.jsonl']:
-            source = next(b['Source'] for b in self.binds if b['Destination'] == '/inputs/text')
-            return self._digest(command, source + '/items.jsonl')
         if command[3:6] == ['python3', '-I', '-c']:
             if command[6] == decisio.WAIT_HTTP and command[7:] == [decisio.HEALTH_URL]:
                 return self._answer(command, rc=int(bool(self.behavior.get('never_ready'))))
-            if command[6] == decisio.SERVICE_IDENTITY:
-                return self._answer(command, self.service + '\n') if self.service else self._answer(command, rc=1)
         if command[3] == 'env' and command[-2:] == ['python3', '/driver/probe.py']:
             self._hook('during_probe')
             return self._answer(command, rc=int(bool(self.behavior.get('probe_fails'))))
@@ -187,6 +199,13 @@ class DecisioProvider(_FakeProvider):
             self._hook('during_transfer')
 
     def scp_from(self, pod_id, remote, local):
+        if Path(remote).parent == Path(decisio.EVIDENCE_DIR):
+            self.events.append(('scp_from_readiness', remote))
+            data = PUBLIC_EVIDENCE[Path(remote).name]
+            if self.behavior.get('corrupt_readiness_copy'):
+                data += b'changed'
+            Path(local).write_bytes(data)
+            return
         if not self.marked:  # nothing was scored, so the pod has no output to hand back
             self.calls.append(('scp_from', pod_id, remote))
             raise pod_runner.PodRunError('no such remote file')
@@ -207,6 +226,8 @@ MUTATIONS = {
     'container replaced': lambda p: p.container.update(Id='d' * 64),
     'container restarted': lambda p: p.container.update(StartedAt='2026-01-01T00:05:00Z'),
     'container restart count': lambda p: p.container.update(RestartCount='1'),
+    'container host pid': lambda p: p.container.update(Pid='41'),
+    'container root writable': lambda p: p.container.update(ReadonlyRootfs='false'),
     'container stopped': lambda p: p.container.update(Running='false'),
     'container image': lambda p: p.container.update(Image='sha256:' + 'f' * 64),
     'container network': lambda p: p.container.update(Network='bridge'),
@@ -319,21 +340,21 @@ class LifecycleTests(DecisioBase):
         self.private_path = decisio.stage_input(private)
         self.addCleanup(self.private_path.unlink, missing_ok=True)
 
-    def lifecycle(self, behavior=None, hooks=None, state=None, provider=None):
+    def lifecycle(self, behavior=None, hooks=None, state=None, provider=None, ttl=3.0):
         if provider is None:
             self.events = []
             provider = DecisioProvider(self.events, {'rows': 3, **(behavior or {})})
         provider.hooks.update(hooks or {})
         state = {'request_id': decisio.ORDER} if state is None else state
-        output = self.tmp / 'out'
-        output.mkdir(exist_ok=True)
+        output = Path(tempfile.mkdtemp(prefix='out-', dir=self.tmp))
+        self.lifecycle_output = output
 
         def save_state():
             self.events.append(('save', copy.deepcopy(state)))
 
         def call():
             return pod_runner._lifecycle(
-                provider, 'fastlane-eval-d44cc2ef', self.recipe, self.private_path, output, state, ('H100',), 3.0, 20.0,
+                provider, 'fastlane-eval-d44cc2ef', self.recipe, self.private_path, output, state, ('H100',), ttl, 20.0,
                 self.alerts.append, save_state, ('jevbench',), None, 3, self.gate, None, None, job_dir=self.job,
                 candidate_pins=self.pins, catalogue_selected=True, catalogue_readiness=self.ready,
                 public_staging_path=self.public_path)
@@ -361,6 +382,8 @@ class LifecycleTests(DecisioBase):
         self.assertNotIn(self.recipe['image'], run)
         self.assertEqual(run[run.index('--network') + 1], 'none')
         self.assertEqual(run[run.index('--name') + 1], 'jev-pod-run')
+        self.assertIn('--read-only', run)
+        self.assertEqual(run[run.index('--cap-drop') + 1], 'ALL')
         self.assertIn('/work/inputs:/inputs/text:ro', run)
         self.assertIn('/work/readiness-control:/readiness-control:ro', run)
         self.assertNotIn('/work/private-input', ' '.join(run))
@@ -374,6 +397,8 @@ class LifecycleTests(DecisioBase):
         download = self.index(lambda e: e[0] == 'exec' and e[1][:3] == ('docker', 'run', '--rm'))
         launch = self.index(lambda e: e[0] == 'exec' and e[1][:3] == ('docker', 'run', '-d'))
         probe = self.index(lambda e: e[0] == 'exec' and e[1][-1] == '/driver/probe.py')
+        proof_files = [self.index(lambda e: e == ('scp_from_readiness', decisio.EVIDENCE_DIR + '/' + name))
+                       for name in PUBLIC_EVIDENCE]
         proof_saved = self.index(lambda e: e[0] == 'save' and 'catalogue_readiness' in e[1])
         gate = self.index(lambda e: e == ('gate_enter',))
         dispatched = self.index(lambda e: e[0] == 'save' and e[1].get('input_dispatched') is True)
@@ -381,19 +406,18 @@ class LifecycleTests(DecisioBase):
         private_hash = self.index(lambda e: e == ('exec', ('sha256sum', decisio.PRIVATE_INPUT)))
         move = self.index(lambda e: e == ('exec', MOVE))
         gate_exit = self.index(lambda e: e == ('gate_exit',))
-        container_hash = self.index(lambda e: e[0] == 'exec' and e[1] == (
-            'docker', 'exec', CONTAINER, 'sha256sum', '/inputs/text/items.jsonl'))
+        scored_hash = self.index(lambda e: e == ('exec', ('sha256sum', '/proc/40/root/inputs/text/items.jsonl')))
         started = self.index(lambda e: e[0] == 'save' and e[1].get('execution_started') is True)
         marker = self.index(lambda e: e == ('exec', MARKER))
         wait = self.index(lambda e: e == ('exec', ('docker', 'wait', CONTAINER)))
-        sequence = [build, download, launch, probe, proof_saved, gate, dispatched, transfer, private_hash, move,
-                    gate_exit, container_hash, started, marker, wait]
+        sequence = [build, download, launch, probe, *proof_files, proof_saved, gate, dispatched, transfer,
+                    private_hash, move, gate_exit, scored_hash, started, marker, wait]
         self.assertEqual(sequence, sorted(sequence))
 
         # Same live ids: the container and service are re-read after the proof and again after the transfer.
         identity = lambda e: e[0] == 'exec' and e[1][:2] == ('docker', 'inspect') and e[1][-1] == CONTAINER \
             and '.State.StartedAt' in e[1][3]
-        service = lambda e: e[0] == 'exec' and e[1][-1] == decisio.SERVICE_IDENTITY
+        service = lambda e: e[0] == 'exec' and e[1][-2:] == (decisio.SERVICE_IDENTITY, '40')
         for check in (identity, service):
             self.assertTrue(proof_saved < self.index(check, gate) < dispatched)
             self.assertTrue(gate_exit < self.index(check, gate_exit) < marker)
@@ -406,6 +430,9 @@ class LifecycleTests(DecisioBase):
                          ('pod-1', CONTAINER, OVERLAY, '42 1000'))
         self.assertEqual(proof['overlay_lock_sha256'], decisio.LOCK_SHA)
         self.assertEqual(proof['probe_sha256'], sha(PROBE_BYTES))
+        self.assertEqual(proof['container_pid'], '40')
+        for name, data in PUBLIC_EVIDENCE.items():
+            self.assertEqual((self.lifecycle_output / 'readiness' / name).read_bytes(), data)
         self.assertEqual(proof['weights_sha256'], sha(catalogue_runtime_supplement.canonical_json(
             self.recipe['weights'])))
 
@@ -481,6 +508,27 @@ class LifecycleTests(DecisioBase):
         for name, behavior in faults.items():
             with self.subTest(name):
                 self.assert_refused_before_dispatch(*self.lifecycle(behavior))
+
+    def test_readiness_copy_corruption_and_insufficient_ttl_never_transfer(self):
+        for behavior, wait, hold in (({'corrupt_readiness_copy': True}, 0, decisio.HOLD),
+                                     ({}, 120, 'decisio_readiness_ttl_margin_insufficient')):
+            with self.subTest(hold=hold):
+                provider, state, call = self.lifecycle(behavior=behavior)
+                with mock.patch.object(pod_runner, '_utcnow',
+                                       return_value=pod_runner._utcnow() + timedelta(minutes=wait)):
+                    with self.assertRaisesRegex(measurement_dispatch.OperationalHold, hold):
+                        call()
+                self.assertFalse(state.get('input_dispatched'))
+                self.assertNotIn(decisio.PRIVATE_INPUT, provider.files)
+                self.assertNotIn(MARKER, provider.execs())
+                self.assert_exact_teardown(provider)
+
+    def test_short_ttl_refuses_before_rental(self):
+        provider, state, call = self.lifecycle(ttl=1)
+        with self.assertRaisesRegex(measurement_dispatch.OperationalHold, 'decisio_readiness_ttl_margin_insufficient'):
+            call()
+        self.assertFalse(state.get('input_dispatched'))
+        self.assertFalse(provider.provider_calls('reserve'))
 
     def test_wrong_overlay_never_transfers_protected_input(self):
         for key, value in (('lock_sha256', '0' * 64), ('image_id', 'vllm-0.30')):

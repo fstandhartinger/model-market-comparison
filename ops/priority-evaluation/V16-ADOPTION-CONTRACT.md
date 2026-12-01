@@ -107,7 +107,7 @@ order's reviewed launch path. The default v1.6 entry point does not supply an
 official provider for this order. The independently accepted admission
 `runtime_preflight` must exactly equal
 `decisio_catalogue_readiness.binding()` from the installed worker. Native
-places the pinned public probe at `review/DECISIO-READINESS-PROBE.py` in the
+places the pinned public probe at `review/DECISIO-PUBLIC-PROBE.py` in the
 order folder. The frozen recipe, runner manifest and catalogue overlay remain
 independently required.
 
@@ -116,7 +116,9 @@ against the service in the one scoring container under `--network none`.
 The label-free input directory is initially empty and mounted read-only.
 The existing v1.6 retirement lock authorizes transfer of just the exact
 profile input. The runner checks its hash before transfer, on arrival in
-private staging, and through the scoring container's mount. The driver
+private staging, and after placing it in the scoring container's read-only
+input directory. The receipt and three public probe rows are copied to a
+separate readiness directory before the protected transfer. The driver
 starts in the same container after the durable dispatch and execution records
 and a final identity check. A failed readiness probe stops before dispatch
 and uses the existing exact-VM teardown. The custody word, profile admission,
