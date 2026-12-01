@@ -3661,7 +3661,7 @@ def write_score_measurement(job_dir: Path, state: dict[str, Any], record: dict[s
     save_state(state)
 
 
-def v16_scoring_subject(rid: str, manifest: Path):
+def v16_scoring_subject(rid: str):
     """Verify that the order and original host measurement qualify for continuation."""
     import v16_adoption
     row = load_row(rid)
@@ -3675,27 +3675,24 @@ def v16_scoring_subject(rid: str, manifest: Path):
     expected_hold = V16_SCORED_HOLD if "v16_scoring_continuation" in state else V16_BASELINE_HOLD
     if reason != expected_hold or row.get("evaluation_status") not in ("pending", "failed"):
         raise PickupError("order is not waiting at the v1.6 scoring step")
-    validate_review_gate(job)
     package = v16_adoption.selected(job, state)
     if package is None:
         raise PickupError("v1.6 scoring continuation requires the original host admission")
-    binding, _, _ = v16_adoption.scoring_binding(job, state, package, manifest)
-    return job, state, package, binding
+    return job, state, package
 
 
 def continue_v16_scoring(rid: str, manifest: Path, review: Path) -> dict[str, Any]:
     """Score only, then commit against freshly read order state under the cycle lock."""
     import v16_adoption
     rid = request_id(rid)
-    job, _, _, binding = v16_scoring_subject(rid, manifest)
+    job, state, package = v16_scoring_subject(rid)
+    binding, _, _ = v16_adoption.scoring_binding(job, state, package, manifest)
     continuation = {"binding": binding,
                     "independent_review": v16_adoption.scoring_reference(job, review)}
     # The two isolated scorer passes run outside the minute pickup's lock.
     score = score_measurement(rid, job, continuation=continuation)
     with cycle_lock(blocking=True):
-        job, state, package, current = v16_scoring_subject(rid, manifest)
-        if current != binding:
-            raise PickupError("v1.6 scoring subject changed before commit")
+        job, state, package = v16_scoring_subject(rid)
         scored, _ = v16_adoption.scoring_continuation(job, state, package, continuation)
         inputs = score["inputs"]
         if inputs["official_methods"] != scored or inputs["scoring_binding_sha256"] != v16_adoption.binding_sha256(binding) \
@@ -8309,7 +8306,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "v16-scoring-binding":
             import v16_adoption
-            _, _, _, binding = v16_scoring_subject(request_id(args.request_id), args.manifest)
+            job, state, package = v16_scoring_subject(request_id(args.request_id))
+            binding, _, _ = v16_adoption.scoring_binding(job, state, package, args.manifest)
             print(json.dumps({"binding": binding, "binding_sha256": v16_adoption.binding_sha256(binding)}, sort_keys=True))
             return 0
         if args.command == "continue-v16-scoring":

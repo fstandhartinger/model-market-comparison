@@ -118,7 +118,8 @@ class ScoringContinuationTests(unittest.TestCase):
         pickup.update_row.reset_mock()
         self.initial_state = pickup.load_state(RID)
         self.review = root / "scoring-review.json"
-        _, _, _, self.binding = pickup.v16_scoring_subject(RID, self.manifest)
+        job, state, package = pickup.v16_scoring_subject(RID)
+        self.binding, _, _ = adoption.scoring_binding(job, state, package, self.manifest)
         self.peer = {"schema_version": 1, "verdict": "ACCEPTED", "reviewer_engine": "claude",
                      "binding_sha256": adoption.binding_sha256(self.binding)}
         write(self.review, self.peer)
