@@ -212,6 +212,31 @@ export async function markCheckoutFailed(requestId: string) {
   );
 }
 
+export async function beginTextCheckoutDispatch(requestId: string): Promise<boolean> {
+  const p = await accountsDb();
+  const result = await p.query(
+    `UPDATE bh_priority_evaluation_requests
+     SET checkout_dispatch_started_at=COALESCE(checkout_dispatch_started_at, now())
+     WHERE id=$1 AND checkout_expired_at IS NULL AND paid_at IS NULL
+       AND status IN ('checkout_pending','checkout_failed')
+       AND ranked_checkout_offer->>'capacityPoolId' IS NOT NULL`,
+    [requestId],
+  );
+  return result.rowCount === 1;
+}
+
+export async function abandonTextCheckoutBeforeDispatch(requestId: string): Promise<boolean> {
+  const p = await accountsDb();
+  const result = await p.query(
+    `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
+     WHERE id=$1 AND checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
+       AND checkout_expired_at IS NULL AND paid_at IS NULL AND status IN ('checkout_pending','checkout_failed')
+       AND ranked_checkout_offer->>'capacityPoolId' IS NOT NULL`,
+    [requestId],
+  );
+  return result.rowCount === 1;
+}
+
 export async function recordUnpaidCheckoutExpiry(
   requestId: string, mode: 'test' | 'live', eventAt: string, session: Record<string, unknown>,
 ) {

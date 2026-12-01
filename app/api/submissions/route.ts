@@ -4,7 +4,7 @@ import { isJsonRequest, publicOrigin, sameOrigin } from '../../../lib/account-sy
 import { insertSubmission, linkPriorityRequest, queuePosition } from '../../../lib/model-submission-db';
 import { submissionReference, toPriorityBody, validateModelSubmission } from '../../../lib/model-submission.mjs';
 import { activeStripeConfig, createCheckoutSession } from '../../../lib/priority-checkout';
-import { findRecentDuplicate, holdPriorityRequestForReview, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../lib/priority-evaluation-db';
+import { abandonTextCheckoutBeforeDispatch, beginTextCheckoutDispatch, findRecentDuplicate, holdPriorityRequestForReview, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../lib/priority-evaluation-db';
 import { acceptedTextCheckoutOffer, startPriorityCheckout, validatePrioritySubmission, type PrioritySubmission } from '../../../lib/priority-evaluation.mjs';
 import { runIntakeCheck } from '../../../lib/priority-intake.mjs';
 import { encryptApiKey, parsePublicKey } from '../../../lib/submission-crypto.mjs';
@@ -94,6 +94,8 @@ export async function POST(req: NextRequest) {
       }),
       saveSession: saveCheckoutSession,
       markFailed: markCheckoutFailed,
+      beginDispatch: beginTextCheckoutDispatch,
+      abandonBeforeDispatch: abandonTextCheckoutBeforeDispatch,
       isConflict: (error) => error instanceof PrioritySubmissionConflict,
       findDuplicate: findRecentDuplicate,
       checkIntake: (s) => runIntakeCheck(s),

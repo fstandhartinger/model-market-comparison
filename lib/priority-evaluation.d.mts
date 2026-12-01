@@ -26,6 +26,8 @@ export function startPriorityCheckout(input: {
   }) => Promise<{ id: string; url: string }>;
   saveSession: (requestId: string, sessionId: string, url: string) => Promise<unknown>;
   markFailed: (requestId: string) => Promise<unknown>;
+  beginDispatch?: (requestId: string) => Promise<boolean>;
+  abandonBeforeDispatch?: (requestId: string) => Promise<boolean>;
   isConflict: (error: unknown) => boolean;
   findDuplicate?: (submission: PrioritySubmission) => Promise<{ existing_status: string; created_at: string } | null>;
   checkIntake?: (submission: PrioritySubmission) => Promise<{ outcome: 'ok' | 'needs_review' | 'over_cap'; code: string; message: string }>;
