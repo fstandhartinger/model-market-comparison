@@ -36,6 +36,8 @@ to obtain the exact review subject. The independent Claude reviewer checks that
 subject and records schema version 1, verdict `ACCEPTED`, reviewer engine
 `claude`, and the reported `binding_sha256` in a host-side JSON receipt
 (`schema_version`, `verdict`, `reviewer_engine`, `binding_sha256`).
+The reviewer checks the scoring adapter against the original source gate and
+records the board entry for the acceptance in the same receipt.
 
 The host operator runs
 `jevbench-autopickup continue-v16-scoring <order> --manifest <absolute-host-path> --review <absolute-host-path>`

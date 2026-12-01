@@ -174,6 +174,14 @@ class ScoringContinuationTests(unittest.TestCase):
             pickup.continue_v16_scoring(RID, self.manifest, self.review)
         self.assertEqual(pickup.load_state(RID), self.initial_state)
 
+    def test_independent_hold_keeps_order_waiting_even_with_exact_binding(self):
+        write(self.review, {**self.peer, "verdict": "HOLD"})
+        with patch.object(adoption.official_scoring, "run") as score:
+            with self.assertRaisesRegex(ValueError, "acceptance missing or stale"):
+                pickup.continue_v16_scoring(RID, self.manifest, self.review)
+            score.assert_not_called()
+        self.assertEqual(pickup.load_state(RID), self.initial_state)
+
     def test_changed_gold_membership_is_refused(self):
         final = json.loads(self.manifest.read_text())
         files = final["profiles"]["jevbench"]["files"]
@@ -210,4 +218,17 @@ class ScoringContinuationTests(unittest.TestCase):
         state = pickup.load_state(RID)
         self.assertEqual(state["operational_hold"]["reason"], "fixture_owner_pause")
         self.assertNotIn("v16_scoring_continuation", state)
+        self.assertFalse((self.job / "results/OFFICIAL-SCORES.json").exists())
+
+    def test_commit_rechecks_the_adopted_raw_copy_after_scoring(self):
+        raw_copy = self.job / adoption.raw_paths({"generation": GENERATION})["jevbench"]
+
+        def finish_after_copy_change(*args, **kwargs):
+            raw_copy.write_text("changed synthetic adopted copy")
+            return {"system_key": "synthetic", "score": 0.5, "aggregate": {"status": {"rows": 1500}}}
+
+        with patch.object(adoption.official_scoring, "run", side_effect=finish_after_copy_change):
+            with self.assertRaisesRegex(pickup.PickupError, "scoring inputs changed before commit"):
+                pickup.continue_v16_scoring(RID, self.manifest, self.review)
+        self.assertEqual(pickup.load_state(RID), self.initial_state)
         self.assertFalse((self.job / "results/OFFICIAL-SCORES.json").exists())
