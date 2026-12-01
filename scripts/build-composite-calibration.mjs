@@ -2,13 +2,17 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { buildCompositeCalibration } from "../lib/composite.mjs";
+import { parseArgs } from "node:util";
+import { buildCompositeCalibration, COMPOSITE_DEFINITION } from "../lib/composite.mjs";
 import { retireLegacyAaFields } from "../lib/retired-aa-fields.mjs";
 import { compileTsModule } from "./lib/load-ts-module.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const fromRepo = (path) => pathToFileURL(resolve(root, path)).href;
-const datasetPath = resolve(root, "data/dataset.json");
+const { values: options } = parseArgs({
+  options: { check: { type: "boolean" }, dataset: { type: "string" } },
+});
+const datasetPath = options.dataset ? resolve(options.dataset) : resolve(root, "data/dataset.json");
 const calibrationPath = resolve(root, "lib/composite-calibration.mjs");
 const sourceBytes = await readFile(datasetPath);
 const dataset = retireLegacyAaFields(JSON.parse(sourceBytes));
@@ -36,6 +40,7 @@ if (adapter.capturedInputs.length !== dataset.models.length) {
 }
 
 const calibration = buildCompositeCalibration(adapter.capturedInputs);
+const sourceDatasetSha256 = createHash("sha256").update(sourceBytes).digest("hex");
 const capturedInputsSha256 = createHash("sha256")
   .update(JSON.stringify(adapter.capturedInputs))
   .digest("hex");
@@ -47,8 +52,8 @@ const artifact = [
   "// Runtime scoring uses this frozen reference and does not recalibrate from the current catalog.",
   "export default {",
   `  generatedAt: ${JSON.stringify(dataset.generated_at)},`,
-  '  version: "composite-v4-fixed-reference",',
-  `  sourceDatasetSha256: ${JSON.stringify(createHash("sha256").update(sourceBytes).digest("hex"))},`,
+  `  version: ${JSON.stringify(COMPOSITE_DEFINITION.version)},`,
+  `  sourceDatasetSha256: ${JSON.stringify(sourceDatasetSha256)},`,
   `  capturedInputsSha256: ${JSON.stringify(capturedInputsSha256)},`,
   `  calibrationSha256: ${JSON.stringify(calibrationSha256)},`,
   `  distributions: ${JSON.stringify(calibration.distributions)},`,
@@ -57,9 +62,9 @@ const artifact = [
   "",
 ].join("\n");
 
-if (process.argv.includes("--check")) {
+if (options.check) {
   const existing = await readFile(calibrationPath, "utf8");
-  if (existing !== artifact) throw new Error("composite calibration is stale; regenerate it without --check");
+  if (existing !== artifact) throw new Error("composite calibration does not match; use --check --dataset with the dated reference snapshot");
 } else {
   await writeFile(calibrationPath, artifact);
 }
@@ -67,11 +72,11 @@ if (process.argv.includes("--check")) {
 console.log(JSON.stringify({
   generatedAt: dataset.generated_at,
   models: adapter.capturedInputs.length,
-  sourceDatasetSha256: createHash("sha256").update(sourceBytes).digest("hex"),
+  sourceDatasetSha256,
   capturedInputsSha256,
   calibrationSha256,
   distinctValues: Object.fromEntries(Object.entries(calibration.distributions).map(([key, values]) => [key, values.length])),
   linkedSlots: Object.keys(calibration.links),
   calibrationBytes: Buffer.byteLength(artifact),
-  mode: process.argv.includes("--check") ? "check" : "write",
+  mode: options.check ? "check" : "write",
 }, null, 2));

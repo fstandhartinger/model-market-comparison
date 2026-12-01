@@ -665,12 +665,11 @@ test("CR-65.2: a selective board neither penalises nor rewards the models measur
 });
 
 test("CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average", async () => {
-  const datasetBytes = await readFile(new URL("../data/dataset.json", import.meta.url));
-  const dataset = JSON.parse(datasetBytes.toString("utf8"));
-  assert.equal(createHash("sha256").update(datasetBytes).digest("hex"), COMPOSITE_CALIBRATION.sourceDatasetSha256);
+  // The daily replaces this dataset. The calibration builder's --check verifies
+  // the source and captured-input digests against the separate dated reference.
+  const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
   const rows = await publicCompositeInputs(dataset);
   assert.equal(rows.length, dataset.models.length);
-  assert.equal(createHash("sha256").update(JSON.stringify(rows)).digest("hex"), COMPOSITE_CALIBRATION.capturedInputsSha256);
   const base = computeCompositeScoreDetails(rows).baseScores;
   for (const keys of [["designarena_frontend", "designarena_fullstack"], ["aa_coding_agent"]]) {
     const deltas = [];
