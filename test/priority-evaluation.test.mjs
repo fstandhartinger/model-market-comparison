@@ -568,13 +568,14 @@ test('every checkout entry point reads the same database-backed gate and the con
   assert.match(db, /paid_at IS NOT NULL/);
   assert.match(db, /result_delivered_at IS NULL/);
   assert.match(db, /status IN \('paid','review_passed','refund_due','refund_pending'\)/);
+  assert.match(db, /paid_at IS NULL AND ranked_checkout_offer IS NOT NULL AND checkout_expired_at IS NULL\s+AND status = 'checkout_pending' AND created_at > now\(\) - interval '24 hours'/);
   assert.match(db, /stripe_mode=\$1/);
   assert.match(db, /capacityPoolId','']\)? ?<> \$2|COALESCE\(ranked_checkout_offer->>'capacityPoolId',''\) <> \$2/);
   assert.match(db, /\}\)\(\)\.catch\(\(\) => null\)/); // every loader error is a closed gate
   assert.match(db, /export async function loadTextCheckoutOffer/);
 });
 
-test('migration 004 equals the runtime copy, runs at boot after the base schema and is append-only', async () => {
+test('migration 004 equals the runtime copy, runs only on the text gate path and is append-only', async () => {
   const { TEXT_ELIGIBILITY_SCHEMA_SQL } = await import('../lib/accounts-schema.mjs');
   const sql = fs.readFileSync(new URL('../db/accounts/004_text_eligibility.sql', import.meta.url), 'utf8');
   assert.equal(TEXT_ELIGIBILITY_SCHEMA_SQL, sql);
@@ -584,11 +585,15 @@ test('migration 004 equals the runtime copy, runs at boot after the base schema 
     'eligible_complete_orders integer NOT NULL CHECK (eligible_complete_orders >= 0)', 'valid_until timestamptz NOT NULL',
     'readback_sha256 char(64) NOT NULL', 'offer jsonb CHECK']) assert.ok(sql.includes(col), col);
   assert.match(sql, /BEFORE UPDATE OR DELETE OR TRUNCATE ON fastlane_text_eligibility/);
+  assert.doesNotMatch(sql, /DROP TRIGGER/); // re-apply must not take an exclusive lock on the table
   assert.match(sql, /CREATE INDEX IF NOT EXISTS fastlane_text_eligibility_published_idx/);
   assert.match(sql, /pg_try_advisory_xact_lock\(hashtext\('bh_accounts_priority_eval_schema'\)\)/);
   const dbSrc = fs.readFileSync(new URL('../lib/priority-evaluation-db.ts', import.meta.url), 'utf8');
   const readyChain = dbSrc.match(/ready \?\?= ([\s\S]*?);\n/);
   assert.ok(readyChain, 'accountsDb() ready chain not found');
-  assert.match(readyChain[1], /\.query\(TEXT_ELIGIBILITY_SCHEMA_SQL\)/);
-  assert.ok(readyChain[1].indexOf('TEXT_ELIGIBILITY_SCHEMA_SQL') > readyChain[1].indexOf('ACCOUNTS_SCHEMA_SQL'));
+  // A failing text-gate DDL must never break the shared pool used by image-only and free intake.
+  assert.doesNotMatch(readyChain[1], /TEXT_ELIGIBILITY_SCHEMA_SQL/);
+  const loader = dbSrc.slice(dbSrc.indexOf('export async function loadTextCheckoutOffer'));
+  assert.match(loader, /textGateReady \?\?= p\.query\(TEXT_ELIGIBILITY_SCHEMA_SQL\)/);
+  assert.ok(loader.indexOf('await accountsDb()') < loader.indexOf('TEXT_ELIGIBILITY_SCHEMA_SQL'));
 });

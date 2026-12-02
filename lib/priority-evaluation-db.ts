@@ -33,7 +33,7 @@ export async function accountsDb(): Promise<Pool> {
     });
   }
   ready ??= pool.query(ACCOUNTS_SCHEMA_SQL).then(() => pool!.query(MODEL_SUBMISSIONS_SCHEMA_SQL))
-    .then(() => pool!.query(INTAKE_REVIEW_SCHEMA_SQL)).then(() => pool!.query(TEXT_ELIGIBILITY_SCHEMA_SQL)).then(() => undefined).catch((err) => { ready = null; throw err; });
+    .then(() => pool!.query(INTAKE_REVIEW_SCHEMA_SQL)).then(() => undefined).catch((err) => { ready = null; throw err; });
   await ready;
   return pool;
 }
@@ -50,13 +50,18 @@ export class PrioritySubmissionConflict extends Error {}
 // CR-920 / N180: the paid-text gate. Newest readback first; published_at ties break on the append-only id.
 const LATEST_TEXT_ELIGIBILITY = `SELECT published_at, status, eligible_complete_orders, valid_until, readback_sha256, offer
   FROM fastlane_text_eligibility ORDER BY published_at DESC, id DESC LIMIT 1`;
-// Paid, undelivered JevBench text orders of other capacity pools. Statuses are the "open fast-lane request" set used by
-// the mail watcher and review tooling; refunded / completed / delivered orders no longer hold capacity. Orders sold from
-// the current readback's own pool are counted by the capacity lock in preparePriorityRequest, not here.
+// JevBench text orders of other capacity pools that still hold a draw: paid and undelivered (the "open fast-lane request"
+// status set used by the mail watcher and review tooling), or an unpaid checkout of an earlier pool that Stripe can still
+// complete (session not expired, created within Stripe's 24 h maximum). Orders of the current readback's own pool are
+// counted by the capacity lock in preparePriorityRequest, not here.
 const PENDING_PAID_TEXT = `SELECT count(*)::int AS n FROM bh_priority_evaluation_requests
-  WHERE stripe_mode=$1 AND paid_at IS NOT NULL AND 'jevbench' = ANY(benchmarks)
-    AND status IN ('paid','review_passed','refund_due','refund_pending') AND result_delivered_at IS NULL
-    AND COALESCE(ranked_checkout_offer->>'capacityPoolId','') <> $2`;
+  WHERE stripe_mode=$1 AND 'jevbench' = ANY(benchmarks)
+    AND COALESCE(ranked_checkout_offer->>'capacityPoolId','') <> $2
+    AND ((paid_at IS NOT NULL AND status IN ('paid','review_passed','refund_due','refund_pending') AND result_delivered_at IS NULL)
+      OR (paid_at IS NULL AND ranked_checkout_offer IS NOT NULL AND checkout_expired_at IS NULL
+          AND status = 'checkout_pending' AND created_at > now() - interval '24 hours'))`;
+// The table DDL runs once per process on this path only; a failure closes paid text and is retried on the next request.
+let textGateReady: Promise<void> | null = null;
 const TEXT_GATE_TIMEOUT_MS = 4_000;
 
 /** Current claiming text offer, or null (paused). Never throws; every error, timeout or missing config is a closed gate. */
@@ -67,6 +72,8 @@ export async function loadTextCheckoutOffer(): Promise<ClaimingTextCheckoutOffer
     const mode = activeStripeConfig()?.mode;
     if (!mode) return null;
     const p = await accountsDb();
+    textGateReady ??= p.query(TEXT_ELIGIBILITY_SCHEMA_SQL).then(() => undefined).catch((err) => { textGateReady = null; throw err; });
+    await textGateReady;
     return await resolveTextCheckoutOffer({
       readLatestRow: async () => (await p.query(LATEST_TEXT_ELIGIBILITY)).rows[0] ?? null,
       countPendingPaidText: async (row: { readback_sha256: string }) =>

@@ -3,6 +3,8 @@
 -- No row, an old row, 'no_eligible_draw' or any read error keeps paid text closed (fail closed). Append-only: rows are
 -- never updated or deleted, so the history of what checkout could see stays auditable.
 -- Idempotent; the runtime copy is TEXT_ELIGIBILITY_SCHEMA_SQL in lib/accounts-schema.mjs (test/priority-evaluation.test.mjs keeps them identical).
+-- Applied by psql before deploy; the app re-applies it only on the paid-text gate path (never in the shared accountsDb() boot),
+-- so a failure here closes paid text and nothing else.
 DO $$
 DECLARE schema_lock_acquired boolean := false;
 BEGIN
@@ -37,6 +39,12 @@ BEGIN
   RAISE EXCEPTION 'fastlane_text_eligibility is append-only' USING ERRCODE = '55000';
 END
 $fn$;
-DROP TRIGGER IF EXISTS fastlane_text_eligibility_no_change ON fastlane_text_eligibility;
-CREATE TRIGGER fastlane_text_eligibility_no_change BEFORE UPDATE OR DELETE OR TRUNCATE ON fastlane_text_eligibility
-  FOR EACH STATEMENT EXECUTE FUNCTION fastlane_text_eligibility_append_only();
+-- Created once; no DROP on re-apply, so an app boot never takes an exclusive lock on a table checkout is reading.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'fastlane_text_eligibility_no_change'
+                 AND tgrelid = 'fastlane_text_eligibility'::regclass) THEN
+    CREATE TRIGGER fastlane_text_eligibility_no_change BEFORE UPDATE OR DELETE OR TRUNCATE ON fastlane_text_eligibility
+      FOR EACH STATEMENT EXECUTE FUNCTION fastlane_text_eligibility_append_only();
+  END IF;
+END $$;
