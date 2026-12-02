@@ -4,6 +4,7 @@ import { ModelSubmissionForm } from '../../components/ModelSubmissionForm';
 import { currentTextCheckoutOffer, PRIORITY_PRICES_CENTS } from '../../lib/priority-evaluation.mjs';
 import { followupOptions } from '../../lib/submission-leaderboards.mjs';
 import { issueFormToken, submissionSecret } from '../../lib/submission-guard.mjs';
+import { loadTextCheckoutOffer } from '../../lib/priority-evaluation-db';
 import { PageJsonLd } from '../../components/PageJsonLd';
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function SubmitPage() {
   const secret = submissionSecret();
-  const textOffer = currentTextCheckoutOffer();
+  const textOffer = currentTextCheckoutOffer(await loadTextCheckoutOffer());
   const followups = await followupOptions();
   const testMode = process.env.STRIPE_MODE?.trim().toLowerCase() === 'test';
   return <article className="max-w-3xl text-[15px] leading-relaxed">

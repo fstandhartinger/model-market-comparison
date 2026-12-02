@@ -33,6 +33,8 @@ async function handle(req: NextRequest, id: string) {
     email: row.email, modelName: row.model_name, benchmarks: row.benchmarks, visibility: row.visibility,
     quote: { currency: 'usd', unitAmount: row.unit_amount, quantity: row.quantity, totalAmount: row.base_amount },
   } as unknown as PrioritySubmission;
+  // No text-offer loader on purpose: this row carries no ranked offer id, so a paid text order can never be accepted here and
+  // the link stays on the paused path whatever the eligibility state says (image-only links are unaffected).
   const result = await startPriorityCheckout({
     submission,
     stripeMode: config.mode,

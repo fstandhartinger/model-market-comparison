@@ -11,8 +11,22 @@ export type PrioritySubmission = {
 };
 export function quotePriorityEvaluation(input: { benchmarks: PriorityBenchmark[]; pricingTier: PriorityTier }): PriorityQuote | null;
 export function validatePrioritySubmission(body: unknown): { ok: true; value: PrioritySubmission } | { ok: false; error: string };
-export function currentTextCheckoutOffer(): TextCheckoutOffer | null;
-export function acceptedTextCheckoutOffer(input: Pick<PrioritySubmission, 'accessType' | 'apiUrl' | 'visibility' | 'rankedOfferId' | 'scoresOnly'>): ClaimingTextCheckoutOffer | null;
+export type TextEligibilityRow = {
+  published_at: Date | string; status: string; eligible_complete_orders: number; valid_until: Date | string;
+  readback_sha256: string; offer: unknown;
+};
+export type TextEligibilityDecision = { open: boolean; reason: string; offer?: ClaimingTextCheckoutOffer };
+export const TEXT_ELIGIBILITY_MAX_AGE_MS: number;
+export function evaluateTextEligibility(row: TextEligibilityRow | null | undefined, pendingPaidText: number, now?: number): TextEligibilityDecision;
+export function resolveTextCheckoutGate(deps: {
+  readLatestRow: () => Promise<TextEligibilityRow | null>;
+  countPendingPaidText: (row: TextEligibilityRow) => Promise<number>;
+  now?: number;
+}): Promise<TextEligibilityDecision>;
+export function resolveTextCheckoutOffer(deps: Parameters<typeof resolveTextCheckoutGate>[0]): Promise<ClaimingTextCheckoutOffer | null>;
+export function loadTextCheckoutOfferSafely(load?: () => Promise<ClaimingTextCheckoutOffer | null>): Promise<ClaimingTextCheckoutOffer | null>;
+export function currentTextCheckoutOffer(loaded: ClaimingTextCheckoutOffer | null | undefined): TextCheckoutOffer | null;
+export function acceptedTextCheckoutOffer(input: Pick<PrioritySubmission, 'accessType' | 'apiUrl' | 'visibility' | 'rankedOfferId' | 'scoresOnly'>, loaded: ClaimingTextCheckoutOffer | null | undefined): ClaimingTextCheckoutOffer | null;
 export function startPriorityCheckout(input: {
   submission: PrioritySubmission;
   stripeMode: 'test' | 'live';
@@ -29,6 +43,7 @@ export function startPriorityCheckout(input: {
   beginDispatch?: (requestId: string) => Promise<boolean>;
   abandonBeforeDispatch?: (requestId: string) => Promise<boolean>;
   isConflict: (error: unknown) => boolean;
+  loadTextOffer?: () => Promise<ClaimingTextCheckoutOffer | null>;
   findDuplicate?: (submission: PrioritySubmission) => Promise<{ existing_status: string; created_at: string } | null>;
   checkIntake?: (submission: PrioritySubmission) => Promise<{ outcome: 'ok' | 'needs_review' | 'over_cap'; code: string; message: string }>;
   holdForReview?: (submission: PrioritySubmission, mode: 'test' | 'live', intake: Record<string, unknown>) => Promise<unknown>;

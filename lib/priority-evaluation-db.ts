@@ -1,6 +1,9 @@
 import { Pool, type PoolClient } from 'pg';
 import type { ClaimingTextCheckoutOffer } from './submission-shared.mjs';
-import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL } from './accounts-schema.mjs';
+import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL, TEXT_ELIGIBILITY_SCHEMA_SQL } from './accounts-schema.mjs';
+import { activeStripeConfig } from './priority-checkout';
+import { resolveTextCheckoutOffer } from './priority-evaluation.mjs';
+import { checkTextCapacity, LATEST_TEXT_ELIGIBILITY, lockTextCapacity, PENDING_PAID_TEXT, UNDISPATCHED_CHECKOUT } from './text-capacity.mjs';
 import { DUPLICATE_STATUSES, DUPLICATE_WINDOW_HOURS, findDuplicate, payableRow } from './priority-intake.mjs';
 
 type Submission = {
@@ -45,9 +48,33 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
 
 export class PrioritySubmissionConflict extends Error {}
 
-const UNDISPATCHED_CHECKOUT = `checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
-  AND checkout_url IS NULL AND checkout_expired_at IS NULL AND paid_at IS NULL AND payment_intent_id IS NULL
-  AND status IN ('checkout_pending','checkout_failed')`;
+// The table DDL runs once per process on this path only; a failure closes paid text and is retried on the next request.
+let textGateReady: Promise<void> | null = null;
+const TEXT_GATE_TIMEOUT_MS = 4_000;
+
+/** Current claiming text offer, or null (paused). Never throws; every error, timeout or missing config is a closed gate. */
+export async function loadTextCheckoutOffer(): Promise<ClaimingTextCheckoutOffer | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const guard = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), TEXT_GATE_TIMEOUT_MS); });
+  const load = (async () => {
+    const mode = activeStripeConfig()?.mode;
+    if (!mode) return null;
+    const p = await accountsDb();
+    textGateReady ??= p.query(TEXT_ELIGIBILITY_SCHEMA_SQL).then(() => undefined).catch((err) => { textGateReady = null; throw err; });
+    await textGateReady;
+    return await resolveTextCheckoutOffer({
+      readLatestRow: async () => (await p.query(LATEST_TEXT_ELIGIBILITY)).rows[0] ?? null,
+      countPendingPaidText: async (row: { readback_sha256: string }) =>
+        Number((await p.query(PENDING_PAID_TEXT, [mode, row.readback_sha256])).rows[0].n),
+    }) as ClaimingTextCheckoutOffer | null;
+  })().catch((err) => {
+    // Closed either way; log only the error class/code so a permanently closed gate (e.g. DDL ownership) is visible.
+    console.warn('[text-gate] closed: loader error', (err as { code?: string })?.code ?? (err as Error)?.name ?? 'unknown');
+    return null;
+  });
+  try { return await Promise.race([load, guard]); } finally { clearTimeout(timer); }
+}
+
 
 export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer) {
   const p = await accountsDb();
@@ -56,34 +83,19 @@ export async function preparePriorityRequest(input: Submission, stripeMode: 'tes
   const client = await p.connect();
   try {
     await client.query('BEGIN ISOLATION LEVEL READ COMMITTED');
-    // Keep distinct submissions and concurrent site revisions on the same capacity pool in one queue.
-    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
-      [`bh:fastlane-capacity:${stripeMode}:${offer.capacityPoolId}`]);
+    // CR-920: ONE lock for every paid text claim in this Stripe mode (not per pool), so the cross-pool pending count and
+    // the reservation below are serialized; two pools can no longer both reserve against the same snapshot.
+    await lockTextCapacity(client, stripeMode);
     const existing = await client.query(
       'SELECT * FROM bh_priority_evaluation_requests WHERE submission_id=$1 FOR UPDATE', [input.submissionId]);
     let row;
     if (existing.rows[0]) {
       row = await reusePriorityRow(client, existing.rows[0], input, stripeMode, offer);
     } else {
-      // A restart before Stripe dispatch can leave a claim behind. An elapsed, undispatched
-      // row can be closed under the pool lock; a concurrent dispatch must pass its row fence.
-      await client.query(
-        `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
-         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2
-           AND ${UNDISPATCHED_CHECKOUT}
-           AND jsonb_typeof(ranked_checkout_offer->'expiresAt')='number'
-           AND (ranked_checkout_offer->'expiresAt') <= to_jsonb(floor(extract(epoch FROM statement_timestamp())))`,
-        [stripeMode, offer.capacityPoolId],
-      );
-      const capacity = await client.query(
-        `SELECT count(*) FILTER (WHERE paid_at IS NOT NULL OR checkout_expired_at IS NULL)::int AS used,
-                bool_or((ranked_checkout_offer->>'maxSessions') IS DISTINCT FROM $3::text) AS mismatched
-         FROM bh_priority_evaluation_requests
-         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2`,
-        [stripeMode, offer.capacityPoolId, String(offer.maxSessions)],
-      );
-      const { used, mismatched } = capacity.rows[0];
-      if (mismatched || used >= offer.maxSessions) {
+      // Under the lock: the readback must still be this pool, and own sessions + other pools' pending text < eligible.
+      // (An elapsed, undispatched claim of this pool is closed first; a concurrent dispatch must pass its row fence.)
+      const capacity = await checkTextCapacity(client, stripeMode, offer.capacityPoolId);
+      if (!capacity.ok) {
         throw new PrioritySubmissionConflict('This Fast Lane offer has reached capacity. The regular queue is available.');
       }
       row = await preparePriorityRow(client, input, stripeMode, offer);
@@ -126,7 +138,7 @@ async function reusePriorityRow(
   const savedOffer = row.ranked_checkout_offer as ClaimingTextCheckoutOffer | null;
   if (savedOffer?.id !== offer?.id || savedOffer?.comparisonDate !== offer?.comparisonDate
       || savedOffer?.expiresAt !== offer?.expiresAt || savedOffer?.mode !== offer?.mode
-      || savedOffer?.capacityPoolId !== offer?.capacityPoolId || savedOffer?.maxSessions !== offer?.maxSessions) {
+      || savedOffer?.capacityPoolId !== offer?.capacityPoolId) {
     throw new PrioritySubmissionConflict('This request has a different checkout offer. Refresh the page to start again.');
   }
   if (row.checkout_expired_at) throw new PrioritySubmissionConflict('This checkout session expired. Start a new submission.');

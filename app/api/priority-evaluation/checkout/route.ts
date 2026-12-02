@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isJsonRequest, publicOrigin, sameOrigin } from '../../../../lib/account-sync.mjs';
-import { abandonTextCheckoutBeforeDispatch, beginTextCheckoutDispatch, findRecentDuplicate, holdPriorityRequestForReview, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../../lib/priority-evaluation-db';
+import { abandonTextCheckoutBeforeDispatch, beginTextCheckoutDispatch, findRecentDuplicate, holdPriorityRequestForReview, loadTextCheckoutOffer, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../../lib/priority-evaluation-db';
 import { activeStripeConfig, createCheckoutSession } from '../../../../lib/priority-checkout';
 import { startPriorityCheckout, validatePrioritySubmission } from '../../../../lib/priority-evaluation.mjs';
 import { runIntakeCheck } from '../../../../lib/priority-intake.mjs';
@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
     createSession: createCheckoutSession,
     saveSession: saveCheckoutSession,
     markFailed: markCheckoutFailed,
+    loadTextOffer: loadTextCheckoutOffer,
     beginDispatch: beginTextCheckoutDispatch,
     abandonBeforeDispatch: abandonTextCheckoutBeforeDispatch,
     isConflict: (error) => error instanceof PrioritySubmissionConflict,
