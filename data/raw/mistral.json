@@ -1,8 +1,8 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-12-01",
-  "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing. Record those checks in docs_sources. See mistral.method.md.",
+  "collected_at": "2026-12-02",
+  "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing for an identified model. Record those checks and excluded family rows without an API endpoint in docs_sources. See mistral.method.md.",
   "models": [
     {
       "model_name": "Z.ai GLM 5.3 Flash",
@@ -89,14 +89,34 @@
       "source_name": "Ministral 3 (3B)"
     }
   ],
-  "response_sha256": "0878383a703bdb1301c839d0682d4dd59d7cdfff717416dcfcab4f124186c30a",
+  "response_sha256": "7e98b120ed5b4c97053d10ebbce75f160978e8ac4754dd8035fccf272d89d429",
   "diff": {
     "added": [],
-    "removed": [
-      "Codestral"
-    ],
+    "removed": [],
     "price_changed": [],
     "cache_read_dropped": []
   },
-  "docs_sources": []
+  "docs_sources": [
+    {
+      "model_name": "Mistral 7B",
+      "reason": "api_id",
+      "url": "https://docs.mistral.ai/models/mistral-7b",
+      "response_sha256": "eebd76e9fa64bd05dbc9c56856264e83246efadf3fb6140c6af1e54403b1f4c7",
+      "excluded_reason": "family_pricing_without_api_endpoint"
+    },
+    {
+      "model_name": "Magistral Small",
+      "reason": "api_id",
+      "url": "https://docs.mistral.ai/models/magistral-small",
+      "response_sha256": "634d3903f94d2b681cd014680a709f6fd5816b92bdb816662b4385ab17ae3ffa",
+      "excluded_reason": "family_pricing_without_api_endpoint"
+    },
+    {
+      "model_name": "Magistral Medium",
+      "reason": "api_id",
+      "url": "https://docs.mistral.ai/models/magistral-medium",
+      "response_sha256": "7cb2f4485302caf60a7634a6a119c42ec9895f9b14bac0619e5acbcd82b16eb6",
+      "excluded_reason": "family_pricing_without_api_endpoint"
+    }
+  ]
 }

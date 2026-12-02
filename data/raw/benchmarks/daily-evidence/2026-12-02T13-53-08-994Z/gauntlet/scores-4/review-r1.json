@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "e68264ca5b27afcbbcc8b664f64a8fe2f67b05345e9d5b5068fdaab677ec6f20",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "The artifact sets published_at to null; only retrieved_at is provided. The primary evidence also does not reveal the paper's publication date, so source date verification relies on retrieved_at (a retrieval date, not a publication date). This is noted as a methodological caveat, not a missing value.",
+    "The model identity description 'DeepSeek V3 (Dec '24)' and model_id 'deepseek-v3-dec-24::default' are derived from the arXiv ID 2412 and the paper version, while the table only labels the column 'DeepSeek V3'. This is an internal naming convention, not an alias inference from evidence."
+  ],
+  "missing_evidence": []
+}

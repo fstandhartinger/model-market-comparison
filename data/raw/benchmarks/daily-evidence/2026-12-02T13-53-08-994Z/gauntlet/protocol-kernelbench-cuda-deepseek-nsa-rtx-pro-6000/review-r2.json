@@ -1,0 +1,24 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 2,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 — version_guard and scoring.notes",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck' and notes cite excluded problem-04 cells (muse 04 'bug' 0.2056, deepseek-v4-pro 04 reward_hack, Opus 5 04 196.10%). SPEC.md (Source 3) states 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09'; Source 5 excluded map confirms all 04 runs excluded as 'problem 04 retired 2026-11-09'. A changed task set cannot silently reuse the existing identity (criterion c1).",
+      "repair": "Update version_guard and notes to the current three-problem deck (01, 02, 03); drop or clearly mark as historical the problem-04 cross-check claims."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "version_status 'published': the maintainer publishes the hardware board identity (leaderboard hardware 'RTX PRO 6000 Blackwell Workstation') and the row's version 'rtx-pro-6000' copies it; I read no release-identifier field for the board beyond this, so 'published' vs 'snapshot' rests on treating the hardware identifier as the published identity.",
+    "Notes' cross-check claims about problem-04 values (Opus 196.10%, muse 0.2056) are unverifiable from the packet since 04 data was removed; they are not scored fields for this board.",
+    "Row hash 89afb963... and transport/qualification checks are owner-executed; I cannot recompute them."
+  ],
+  "missing_evidence": []
+}

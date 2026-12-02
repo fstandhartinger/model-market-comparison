@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks field version_status=\"published\"",
+      "evidence": "Criterion c2 defines \"published\" as the maintainer publishing a release identifier for this board that the row's version copies. The row's version is \"40-tasks\". Neither the protocol page (SOURCE 1), app.js (SOURCE 2) nor the README (SOURCE 3) publishes any release/version identifier for the board; the README only states task counts (\"40 Real-Science Tasks\", badge Tasks-40), which is not a release identifier. Per c2, \"snapshot\" is the correct version_status when the page publishes no release identifier, and \"published\" is a mismatch in that case.",
+      "repair": "Set version_status to \"snapshot\" for this row. Note that c2 also defines \"snapshot\" as carrying a dated identity snapshot-<date>; if the registry retains the literal version \"40-tasks\", coordinate with the version field policy so the row is internally consistent, but version_status=\"published\" is unsupported by the packet."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Hashes (artifact/row/source sha256) and transport/qualification checks are owner-executed; I cannot recompute them and this limitation is not missing source evidence.",
+    "c1: unit \"points\" and range [0,100] are consistent with the served value-scale summary (21 finite values, 12.41–21.12, within 0–100) and with the README's 0–100 rubric tables; the scale summary cannot establish metric meaning or task-set continuity, and the version_guard's task-list continuity cannot be fully confirmed from excerpts (40 tasks / 10 domains / 4 per domain confirmed in README; the exact 40 task ids are not in the packet).",
+    "Row's scoring notes correctly report the page saying 100 = surpasses the paper (SOURCE 1) while the README says 70+ surpasses (SOURCE 3); the row discloses both, so no mismatch.",
+    "app.js mean-over-scored-tasks claim (SOURCE 2 getAverageAgentScore filters finite scores) is verified; Pass@1 default / Pass@5 best-of-five and the 33–40 coverage figure are README/row claims I could not fully verify from excerpts.",
+    "status=\"active\" is affirmatively supported by SOURCE 4 (10 changed model-row values in today's capture); superseded_by=null is not contradicted since no source names a successor board."
+  ],
+  "missing_evidence": []
+}

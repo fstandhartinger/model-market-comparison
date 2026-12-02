@@ -1,7 +1,7 @@
 {
   "source": "GitHub Copilot (current usage-based billing plus annual-plan legacy request billing)",
-  "collected_at": "2026-12-01",
-  "method": "scripts/fetch-github-copilot-catalog.mjs (2026-12-01): current_models[] = the intersection of the supported-models catalog table (https://docs.github.com/en/copilot/reference/ai-models/supported-models) and the per-token pricing tables (https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), matched by exact name after footnote markers are removed; Default and Long context tiers are folded into one row (long_context carries the threshold and higher price); promotion end dates come from the pricing footnotes. models[] = the legacy annual-plan multiplier table (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans) with effective USD per request = multiplier × per_premium_request_usd; the page's \"subject to change\" list sets the note. Plan allowances (plans[]) are documented on separate billing pages and keep plans_checked_at. See github-copilot.method.md.",
+  "collected_at": "2026-12-02",
+  "method": "scripts/fetch-github-copilot-catalog.mjs (2026-12-02): current_models[] = the intersection of the supported-models catalog table (https://docs.github.com/en/copilot/reference/ai-models/supported-models) and the per-token pricing tables (https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), matched by exact name after footnote markers are removed; Default and Long context tiers are folded into one row (long_context carries the threshold and higher price); promotion end dates come from the pricing footnotes. models[] = the legacy annual-plan multiplier table (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans) with effective USD per request = multiplier × per_premium_request_usd; the page's \"subject to change\" list sets the note. Plan allowances (plans[]) are documented on separate billing pages and keep plans_checked_at. See github-copilot.method.md.",
   "pricing_model": "ai_credits_per_token_with_legacy_per_premium_request",
   "ai_credit_usd": 0.01,
   "per_premium_request_usd": 0.04,
@@ -304,17 +304,6 @@
       "output_per_1m_usd": 25
     },
     {
-      "model_name": "Claude Opus 4.8 (fast mode) (preview)",
-      "provider_org": "Anthropic",
-      "release_status": "GA",
-      "category": "Powerful",
-      "input_per_1m_usd": 10,
-      "cached_input_per_1m_usd": 1,
-      "cache_write_per_1m_usd": 12.5,
-      "output_per_1m_usd": 50,
-      "feature_status": "research preview"
-    },
-    {
       "model_name": "Claude Opus 5.5",
       "provider_org": "Anthropic",
       "release_status": "GA",
@@ -558,6 +547,11 @@
   "plans_checked_at": "2026-09-24",
   "retirement_history": [
     {
+      "name": "Claude Opus 4.8 (fast mode) (preview)",
+      "retirement_date": "2026-11-30",
+      "alternative": "Latest Claude Opus model"
+    },
+    {
       "name": "Claude Opus 4.8",
       "retirement_date": "2026-11-16",
       "alternative": "Latest Claude Opus model"
@@ -787,13 +781,15 @@
     "Claude Sonnet 4.6 (2026-09-01)"
   ],
   "response_sha256": {
-    "supported": "ccd1af1427c06ac63f305582da09af19e58de6c661756c47b25af0acf7231fa7",
-    "pricing": "aca1db990655b7c21d257c7a96d25074d5efd13986dc474f665ff622f61643ec",
-    "multipliers": "49688050410ae281ec2ea6d28ce9b09e93d93f165d207f4c92ed4a1c081eec55"
+    "supported": "c23e3d9c192db29896502e7b75160c50d7777156c41b13142218835dc0dcf471",
+    "pricing": "8b6be80b1bae7b8b1da468e67c23ab6fd64b5f22594f2587709d4eee9fe64012",
+    "multipliers": "c8cf41f9d14e63c702a216d21785fef8a9ded8438f48a5a91798d4e3deddeb6f"
   },
   "diff": {
     "current_added": [],
-    "current_removed": [],
+    "current_removed": [
+      "Claude Opus 4.8 (fast mode) (preview)"
+    ],
     "current_price_changed": [],
     "legacy_added": [],
     "legacy_removed": [],

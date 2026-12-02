@@ -1,0 +1,35 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "b3e40fd778834d0a0497642e7f05abeb14ea54991165b3723e840b2bd1bdb6b1",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "row1-published_at-null",
+      "severity": "major",
+      "location": "source.published_at in row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "Primary source (sha256 65affd37c6723b1d5773472ed60267f2e1982c665cd3df3649841f548aa88ac6) states 'December 9, 2025' as the publication date; the row sets published_at to null.",
+      "repair": "Set published_at to \"2025-12-09\" to reflect the source date required by criterion c1."
+    },
+    {
+      "id": "row2-published_at-null",
+      "severity": "major",
+      "location": "source.published_at in row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "Same primary source states 'December 9, 2025'; the row sets published_at to null.",
+      "repair": "Set published_at to \"2025-12-09\" to reflect the source date required by criterion c1."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-computed hashes and transport/qualification checks were not independently executable by the reviewer.",
+    "The benchmark snapshot suffix and model id suffixes (2512, Instruct) are taken from REQUIRED_ROW_IDS; the blog source only names the models as 'Devstral 2'/'Devstral Small 2' and shows 'devstral-2512'.",
+    "Exact publication time is not available; only the date December 9, 2025 is present in the source."
+  ],
+  "missing_evidence": []
+}

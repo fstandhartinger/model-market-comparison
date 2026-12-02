@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "f7a3f41f366841a73d75f6d7debe2cd64f7a9bee5e0fb05db5a8e7b47fa441c7",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-only hash and transport/qualification checks are not independently executable in this read-only review; no numeric source evidence is missing for those checks.",
+    "The benchmark snapshot identifier 'snapshot-2026-09-10' is part of the fixed required row identity; the primary paper excerpt names only SWE-Bench Verified (OpenAI, 2024d), so independent snapshot confirmation from the excerpt is not possible, but no mismatch against the fixed identity is presented.",
+    "published_at is null in the source object and the paper excerpt does not state an explicit publication date; the 'December 2024' label is inferred from the arXiv ID and is not treated as a separate value mismatch."
+  ],
+  "missing_evidence": []
+}
