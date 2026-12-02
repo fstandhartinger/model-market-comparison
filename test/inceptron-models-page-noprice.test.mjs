@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, mkdtemp, mkdir, cp, writeFile } from "node:fs/promises";
+import { readFile, mkdtemp, mkdir, cp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -32,8 +32,9 @@ test("parseInceptronModelsPage keeps failing closed without any price", () => {
 });
 
 // Runs the real collector script in a temp copy of lib/ + scripts/ with fetch mocked via --import.
-async function runCollector(html, { listUrlHtml = html, previous } = {}) {
+async function runCollector(t, html, { listUrlHtml = html, previous } = {}) {
   const dir = await mkdtemp(join(tmpdir(), "inceptron-collector-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(join(dir, "data/raw"), { recursive: true });
   await cp(join(root, "lib"), join(dir, "lib"), { recursive: true });
   await cp(join(root, "scripts/fetch-inceptron-catalog.mjs"), join(dir, "scripts/fetch-inceptron-catalog.mjs"), { recursive: true }).catch(async () => {
@@ -51,8 +52,8 @@ const previous = { source: "Inceptron", collected_at: "2026-11-04", models: [
   { model_name: "GLM 5.3", provider_org: "Z.ai", api_model_id: "zai-org/GLM-5.3", input_per_1m_usd: 1.4, output_per_1m_usd: 4.4, cache_read_per_1m_usd: 0.26, region: "eu", notes: "zai-org/GLM-5.3" },
 ] };
 
-test("collector: withdrawn state succeeds, drops direct prices, writes availability, keeps api_catalog_price", async () => {
-  const { r, snapshot } = await runCollector(wrap(noPrice), { previous });
+test("collector: withdrawn state succeeds, drops direct prices, writes availability, keeps api_catalog_price", async (t) => {
+  const { r, snapshot } = await runCollector(t, wrap(noPrice), { previous });
   assert.equal(r.status, 0, r.stderr);
   const m = snapshot.models[0];
   assert.equal(m.input_per_1m_usd, undefined);
@@ -68,16 +69,16 @@ test("collector: withdrawn state succeeds, drops direct prices, writes availabil
   assert.match(snapshot.availability.note, /without prices/);
 });
 
-test("collector: page without cards still fails, snapshot untouched", async () => {
-  const { r, snapshot } = await runCollector(wrap("<p>maintenance</p>"), { previous });
+test("collector: page without cards still fails, snapshot untouched", async (t) => {
+  const { r, snapshot } = await runCollector(t, wrap("<p>maintenance</p>"), { previous });
   assert.equal(r.status, 1);
   assert.match(r.stderr, /no model cards/);
   assert.deepEqual(snapshot, previous);
 });
 
-test("collector: priced cards reappear -> direct price back, availability cleared", async () => {
+test("collector: priced cards reappear -> direct price back, availability cleared", async (t) => {
   const withdrawn = { ...previous, availability: { state: "list_prices_withdrawn_by_source" } };
-  const { r, snapshot } = await runCollector(wrap(`<p>${pricedCard}</p>`), { previous: withdrawn });
+  const { r, snapshot } = await runCollector(t, wrap(`<p>${pricedCard}</p>`), { previous: withdrawn });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(snapshot.availability, undefined);
   assert.equal(snapshot.models[0].input_per_1m_usd, 1);
