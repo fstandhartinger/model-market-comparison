@@ -52,14 +52,15 @@ const LATEST_TEXT_ELIGIBILITY = `SELECT published_at, status, eligible_complete_
   FROM fastlane_text_eligibility ORDER BY published_at DESC, id DESC LIMIT 1`;
 // JevBench text orders of other capacity pools that still hold a draw: paid and undelivered (the "open fast-lane request"
 // status set used by the mail watcher and review tooling), or an unpaid checkout of an earlier pool that Stripe can still
-// complete (session not expired, created within Stripe's 24 h maximum). Orders of the current readback's own pool are
+// complete (session not expired, created within Stripe's 24 h maximum; 'checkout_failed' included because a session created
+// before a failed save stays payable and the webhook accepts it). Orders of the current readback's own pool are
 // counted by the capacity lock in preparePriorityRequest, not here.
 const PENDING_PAID_TEXT = `SELECT count(*)::int AS n FROM bh_priority_evaluation_requests
   WHERE stripe_mode=$1 AND 'jevbench' = ANY(benchmarks)
     AND COALESCE(ranked_checkout_offer->>'capacityPoolId','') <> $2
     AND ((paid_at IS NOT NULL AND status IN ('paid','review_passed','refund_due','refund_pending') AND result_delivered_at IS NULL)
       OR (paid_at IS NULL AND ranked_checkout_offer IS NOT NULL AND checkout_expired_at IS NULL
-          AND status = 'checkout_pending' AND created_at > now() - interval '24 hours'))`;
+          AND status IN ('checkout_pending','checkout_failed') AND created_at > now() - interval '24 hours'))`;
 // The table DDL runs once per process on this path only; a failure closes paid text and is retried on the next request.
 let textGateReady: Promise<void> | null = null;
 const TEXT_GATE_TIMEOUT_MS = 4_000;
@@ -79,7 +80,11 @@ export async function loadTextCheckoutOffer(): Promise<ClaimingTextCheckoutOffer
       countPendingPaidText: async (row: { readback_sha256: string }) =>
         Number((await p.query(PENDING_PAID_TEXT, [mode, row.readback_sha256])).rows[0].n),
     }) as ClaimingTextCheckoutOffer | null;
-  })().catch(() => null);
+  })().catch((err) => {
+    // Closed either way; log only the error class/code so a permanently closed gate (e.g. DDL ownership) is visible.
+    console.warn('[text-gate] closed: loader error', (err as { code?: string })?.code ?? (err as Error)?.name ?? 'unknown');
+    return null;
+  });
   try { return await Promise.race([load, guard]); } finally { clearTimeout(timer); }
 }
 

@@ -359,7 +359,7 @@ test('text eligibility opens only for a fresh, unexpired, eligible readback with
   assert.equal(gate(eligibilityRow({ eligible_complete_orders: 3 }), 2).offer.maxSessions, 1);
   // ISO strings (not only Date objects) work, and scores-only offers keep their mode
   const scores = gate(eligibilityRow({
-    published_at: new Date(NOW - HOUR).toISOString(), valid_until: new Date(NOW + HOUR).toISOString(),
+    published_at: new Date(NOW - HOUR).toISOString(), valid_until: new Date(NOW + 2 * HOUR).toISOString(),
     offer: { id: 'c'.repeat(64), mode: 'scores_only', closesAt: new Date(NOW + 2 * HOUR).toISOString() },
   }));
   assert.equal(scores.open, true);
@@ -393,6 +393,8 @@ test('text eligibility refuses zero eligible, no headroom, stale, expired, no dr
   refused(eligibilityRow(), Number.NaN, 'invalid_pending_count');
   refused(eligibilityRow({ offer: null }), 0, 'invalid_offer');
   refused(eligibilityRow({ offer: { id: 'a'.repeat(64), comparisonDate: '2026-12-14', closesAt: new Date(NOW + 10 * 60_000).toISOString() } }), 0, 'invalid_offer'); // < 35 min
+  refused(eligibilityRow({ valid_until: new Date(NOW + HOUR) }), 0, 'offer_outlives_readback'); // session would outlive the readback
+  assert.equal(gate(eligibilityRow({ valid_until: new Date(NOW + 2 * HOUR) })).open, true); // closesAt == valid_until is fine
   refused(eligibilityRow({ offer: { id: 'x', comparisonDate: '2026-12-14', closesAt: new Date(NOW + 2 * HOUR).toISOString() } }), 0, 'invalid_offer');
 });
 
@@ -568,10 +570,10 @@ test('every checkout entry point reads the same database-backed gate and the con
   assert.match(db, /paid_at IS NOT NULL/);
   assert.match(db, /result_delivered_at IS NULL/);
   assert.match(db, /status IN \('paid','review_passed','refund_due','refund_pending'\)/);
-  assert.match(db, /paid_at IS NULL AND ranked_checkout_offer IS NOT NULL AND checkout_expired_at IS NULL\s+AND status = 'checkout_pending' AND created_at > now\(\) - interval '24 hours'/);
+  assert.match(db, /paid_at IS NULL AND ranked_checkout_offer IS NOT NULL AND checkout_expired_at IS NULL\s+AND status IN \('checkout_pending','checkout_failed'\) AND created_at > now\(\) - interval '24 hours'/);
   assert.match(db, /stripe_mode=\$1/);
   assert.match(db, /capacityPoolId','']\)? ?<> \$2|COALESCE\(ranked_checkout_offer->>'capacityPoolId',''\) <> \$2/);
-  assert.match(db, /\}\)\(\)\.catch\(\(\) => null\)/); // every loader error is a closed gate
+  assert.match(db, /\}\)\(\)\.catch\(\(err\) => \{[\s\S]*?console\.warn\('\[text-gate\] closed: loader error'[\s\S]*?return null;\s*\}\)/); // every loader error is a logged, closed gate
   assert.match(db, /export async function loadTextCheckoutOffer/);
 });
 
