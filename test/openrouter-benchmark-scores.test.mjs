@@ -137,6 +137,23 @@ test('CR-65.13: a run without a stated effort joins OpenRouter\'s default effort
   assert.equal(scores(other)[0].subject.model_id, 'multi::max');
 });
 
+test('a withdrawn catalog entry cannot make an unstated-effort run non-reasoning', () => {
+  const retired = [{ id: 'gem::non-reasoning', family_key: 'gem', variant: 'non-reasoning',
+    benchmarks: {}, offers: [offer('vendor/gem')] }];
+  const capture = { own_data: [row({ model_permaslug: 'vendor/gem' })] };
+  // The ingestion dataset still has yesterday's offer, but today's supplied
+  // catalog has withdrawn it. Retain both source observations without a join.
+  const result = buildOpenRouterBenchmarkObservations(capture, retired, SOURCE, VERSION, []);
+  assert.equal(result.observations.length, 2);
+  assert.deepEqual(result.observations.map((o) => o.subject.model_id), [null, null]);
+  assert.equal(result.rejected.length, 0);
+  assert.match(result.unmatched[0].reason, /no entry in the supplied model catalog/);
+  assert.match(result.observations[0].protocol, /reasoning configuration is unknown/);
+  // Omitting the optional catalog preserves the existing generic API contract.
+  const withoutCatalog = buildOpenRouterBenchmarkObservations(capture, retired, SOURCE, VERSION);
+  assert.deepEqual(withoutCatalog.observations.map((o) => o.subject.model_id), ['gem::non-reasoning', 'gem::non-reasoning']);
+});
+
 test('CR-65.13 live: no OpenRouter run sits on the non-reasoning rows of DeepSeek V4 Flash, Gemini 2.5 Flash or Qwen3.5-35B-A3B', async () => {
   const ds = JSON.parse(await readFile('data/dataset.json', 'utf8'));
   const hits = ds.benchmark_results.observations.filter((o) => o.benchmark_id.startsWith('openrouter-')
