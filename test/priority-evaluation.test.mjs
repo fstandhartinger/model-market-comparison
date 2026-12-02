@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac, randomUUID } from 'node:crypto';
+import fs from 'node:fs';
 import * as priorityEvaluation from '../lib/priority-evaluation.mjs';
 import { paidAtFromStripeEvent, quotePriorityEvaluation, validatePrioritySubmission, verifyStripeSignature } from '../lib/priority-evaluation.mjs';
 
@@ -332,4 +333,262 @@ test('scores-only terms have no comparison date and require an affirmative buyer
   assert.equal(textCheckoutOffer(offer, Date.parse(offer.closesAt)), null);
   assert.equal(validatePrioritySubmission(valid({ scoresOnly: true })).value.scoresOnly, true);
   assert.equal(validatePrioritySubmission(valid({ scoresOnly: 'true' })).value.scoresOnly, undefined);
+});
+
+// ---------- CR-920 / N180: state-driven paid text checkout gate ----------
+const HOUR = 3_600_000;
+const NOW = Date.parse('2026-12-10T12:00:00Z');
+const POOL = 'b'.repeat(64);
+const eligibilityRow = (over = {}) => ({
+  published_at: new Date(NOW - 1 * HOUR), status: 'eligible', eligible_complete_orders: 3,
+  valid_until: new Date(NOW + 6 * HOUR), readback_sha256: POOL,
+  offer: { id: 'a'.repeat(64), comparisonDate: '2026-12-14', closesAt: new Date(NOW + 2 * HOUR).toISOString() },
+  ...over,
+});
+const gate = (row, pending = 0, now = NOW) => priorityEvaluation.evaluateTextEligibility(row, pending, now);
+
+test('text eligibility opens only for a fresh, unexpired, eligible readback with headroom', () => {
+  const open = gate(eligibilityRow(), 1);
+  assert.equal(open.open, true);
+  assert.equal(open.reason, 'eligible');
+  assert.deepEqual(open.offer, {
+    id: 'a'.repeat(64), comparisonDate: '2026-12-14', expiresAt: (NOW + 2 * HOUR) / 1000,
+    capacityPoolId: POOL, maxSessions: 2,
+  });
+  assert.equal(gate(eligibilityRow({ eligible_complete_orders: 2 }), 0).offer.maxSessions, 2); // headroom 2
+  assert.equal(gate(eligibilityRow({ eligible_complete_orders: 3 }), 2).offer.maxSessions, 1);
+  // ISO strings (not only Date objects) work, and scores-only offers keep their mode
+  const scores = gate(eligibilityRow({
+    published_at: new Date(NOW - HOUR).toISOString(), valid_until: new Date(NOW + HOUR).toISOString(),
+    offer: { id: 'c'.repeat(64), mode: 'scores_only', closesAt: new Date(NOW + 2 * HOUR).toISOString() },
+  }));
+  assert.equal(scores.open, true);
+  assert.equal(scores.offer.mode, 'scores_only');
+});
+
+test('text eligibility refuses zero eligible, no headroom, stale, expired, no draw and malformed rows', () => {
+  const refused = (row, pending, reason) => {
+    const d = gate(row, pending);
+    assert.deepEqual([d.open, d.reason, d.offer], [false, reason, undefined]);
+  };
+  refused(eligibilityRow({ eligible_complete_orders: 0 }), 0, 'zero_eligible');
+  refused(eligibilityRow({ eligible_complete_orders: 2 }), 2, 'no_headroom'); // pending == eligible
+  refused(eligibilityRow({ eligible_complete_orders: 2 }), 5, 'no_headroom');
+  refused(eligibilityRow({ published_at: new Date(NOW - 12 * HOUR - 1000) }), 0, 'stale_readback'); // 12h + 1s
+  assert.equal(gate(eligibilityRow({ published_at: new Date(NOW - 12 * HOUR) })).open, true); // exactly 12h still counts
+  refused(eligibilityRow({ valid_until: new Date(NOW - 1) }), 0, 'expired_readback');
+  refused(eligibilityRow({ valid_until: new Date(NOW) }), 0, 'expired_readback'); // now < valid_until is strict
+  refused(eligibilityRow({ status: 'no_eligible_draw', offer: null, eligible_complete_orders: 0 }), 0, 'no_eligible_draw');
+  refused(eligibilityRow({ status: 'no_eligible_draw' }), 0, 'no_eligible_draw'); // a stray offer cannot reopen it
+  refused(eligibilityRow({ status: 'open' }), 0, 'invalid_status');
+  refused(null, 0, 'no_row');
+  refused(undefined, 0, 'no_row');
+  refused(eligibilityRow({ published_at: new Date(NOW + HOUR) }), 0, 'invalid_published_at');
+  refused(eligibilityRow({ published_at: 'not a date' }), 0, 'invalid_published_at');
+  refused(eligibilityRow({ valid_until: null }), 0, 'invalid_valid_until');
+  refused(eligibilityRow({ eligible_complete_orders: -1 }), 0, 'invalid_eligible_count');
+  refused(eligibilityRow({ eligible_complete_orders: '3' }), 0, 'invalid_eligible_count');
+  refused(eligibilityRow({ readback_sha256: 'short' }), 0, 'invalid_readback_hash');
+  refused(eligibilityRow(), -1, 'invalid_pending_count');
+  refused(eligibilityRow(), Number.NaN, 'invalid_pending_count');
+  refused(eligibilityRow({ offer: null }), 0, 'invalid_offer');
+  refused(eligibilityRow({ offer: { id: 'a'.repeat(64), comparisonDate: '2026-12-14', closesAt: new Date(NOW + 10 * 60_000).toISOString() } }), 0, 'invalid_offer'); // < 35 min
+  refused(eligibilityRow({ offer: { id: 'x', comparisonDate: '2026-12-14', closesAt: new Date(NOW + 2 * HOUR).toISOString() } }), 0, 'invalid_offer');
+});
+
+test('the async loader reads the latest row, counts pending live and fails closed on every error', async () => {
+  const load = (deps) => priorityEvaluation.resolveTextCheckoutOffer({ now: NOW, ...deps });
+  const counted = [];
+  const ok = await load({ readLatestRow: async () => eligibilityRow(), countPendingPaidText: async (row) => { counted.push(row.readback_sha256); return 1; } });
+  assert.equal(ok.maxSessions, 2);
+  assert.equal(ok.capacityPoolId, POOL);
+  assert.deepEqual(counted, [POOL]); // the count is told which pool is "ours"
+
+  const never = async () => assert.fail('must not count pending for a readback that is closed anyway');
+  assert.equal(await load({ readLatestRow: async () => null, countPendingPaidText: never }), null);
+  assert.equal(await load({ readLatestRow: async () => eligibilityRow({ status: 'no_eligible_draw' }), countPendingPaidText: never }), null);
+  assert.equal(await load({ readLatestRow: async () => eligibilityRow({ published_at: new Date(NOW - 12 * HOUR - 1000) }), countPendingPaidText: never }), null);
+  assert.equal(await load({ readLatestRow: async () => { throw new Error('db down'); }, countPendingPaidText: never }), null);
+  assert.equal(await load({ readLatestRow: async () => eligibilityRow(), countPendingPaidText: async () => { throw new Error('count failed'); } }), null);
+  assert.equal(await load({ readLatestRow: async () => eligibilityRow(), countPendingPaidText: async () => 3 }), null); // pending == eligible
+  assert.equal(await load({ readLatestRow: async () => eligibilityRow(), countPendingPaidText: async () => 'many' }), null);
+  assert.deepEqual(await priorityEvaluation.resolveTextCheckoutGate({ now: NOW, readLatestRow: async () => { throw new Error('x'); }, countPendingPaidText: never }),
+    { open: false, reason: 'loader_error' });
+});
+
+// A live offer for the whole checkout: built from the same gate, closing ~2h after real time.
+const liveOffer = () => priorityEvaluation.evaluateTextEligibility({
+  ...eligibilityRow({
+    published_at: new Date(Date.now() - HOUR), valid_until: new Date(Date.now() + 6 * HOUR),
+    offer: { id: 'a'.repeat(64), comparisonDate: '2099-01-01', closesAt: new Date(Date.now() + 2 * HOUR).toISOString() },
+  }),
+}, 0).offer;
+
+function checkoutRun(benchmarks, hooks = {}, overrides = {}) {
+  const calls = { prepare: [], stripe: [], loader: 0 };
+  const submission = validatePrioritySubmission(valid({ benchmarks, ...overrides })).value;
+  const run = () => priorityEvaluation.startPriorityCheckout({
+    submission, stripeMode: 'test', stripeKey: 'sk_test_unit_only', origin: 'https://benchmarkheaven.com', requestId: 'r',
+    prepareRequest: async (s, mode, offer) => { calls.prepare.push(offer); return { id: 'row1', checkoutUrl: null }; },
+    createSession: async (input) => { calls.stripe.push(input); return { id: 'cs_1', url: 'https://checkout.stripe.com/c/pay/cs_1' }; },
+    saveSession: async () => {}, markFailed: async () => {}, beginDispatch: async () => true, abandonBeforeDispatch: async () => true,
+    isConflict: () => false, logFailure: () => {},
+    ...hooks,
+  });
+  return { calls, run, submission };
+}
+
+test('paid text checkout opens only through the loader and passes the capacity claim to the order', async () => {
+  const offer = liveOffer();
+  let loads = 0;
+  const loadTextOffer = async () => { loads++; return offer; };
+  const text = checkoutRun(['jevbench'], { loadTextOffer }, { rankedOfferId: offer.id });
+  const result = await text.run();
+  assert.equal(result.status, 200);
+  assert.equal(result.body.url, 'https://checkout.stripe.com/c/pay/cs_1');
+  assert.equal(text.calls.prepare[0].capacityPoolId, POOL);
+  assert.equal(text.calls.prepare[0].maxSessions, 3);
+  assert.equal(text.calls.stripe[0].offer.expiresAt, offer.expiresAt);
+  assert.equal(loads, 3); // admit, again before the order is prepared, and again once it is prepared (before Stripe)
+
+  // wrong offer id, private visibility or an API endpoint never match the offer
+  for (const over of [{ rankedOfferId: 'f'.repeat(64) }, { rankedOfferId: offer.id, visibility: 'private' }, { rankedOfferId: offer.id, accessType: 'api_endpoint', apiUrl: 'https://api.example.com/v1' }, {}]) {
+    const refused = checkoutRun(['jevbench'], { loadTextOffer }, over);
+    const r = await refused.run();
+    assert.equal(r.status, 503, JSON.stringify(over));
+    assert.deepEqual([refused.calls.prepare.length, refused.calls.stripe.length], [0, 0]);
+  }
+});
+
+test('paid text checkout refuses in every closed gate state and when the loader throws', async () => {
+  const closed = {
+    'no loader at all': undefined,
+    'null offer (no row, stale, expired, no draw, no headroom)': async () => null,
+    'loader throws': async () => { throw new Error('accounts database down'); },
+    'loader returns junk': async () => ({ id: 'a'.repeat(64), maxSessions: 2 }),
+    'loader returns an offer without capacity': async () => { const { capacityPoolId, ...rest } = liveOffer(); return rest; },
+    'loader returns zero headroom': async () => ({ ...liveOffer(), maxSessions: 0 }),
+    'loader returns an offer that closes in 10 minutes': async () => ({ ...liveOffer(), expiresAt: Math.floor(Date.now() / 1000) + 600 }),
+  };
+  for (const [name, loadTextOffer] of Object.entries(closed)) {
+    for (const benchmarks of [['jevbench'], ['jevbench', 'imagejevbench']]) {
+      const { calls, run } = checkoutRun(benchmarks, { loadTextOffer, findDuplicate: async () => null, checkIntake: async () => ({ outcome: 'ok' }) }, { rankedOfferId: 'a'.repeat(64) });
+      const result = await run();
+      assert.equal(result.status, 503, name);
+      assert.equal(result.body.checkoutPaused, true, name);
+      assert.deepEqual([calls.prepare.length, calls.stripe.length], [0, 0], name);
+    }
+  }
+});
+
+test('the offer is re-checked before the order and again before Stripe: closing or switching pool refuses and abandons the claim', async () => {
+  const first = liveOffer();
+  const changed = [null, { ...first, capacityPoolId: 'c'.repeat(64) }, { ...first, id: 'd'.repeat(64) }];
+  for (const second of changed) {
+    // gate changes after the first read but before the order is prepared: nothing is stored
+    const early = [first, second];
+    const a = checkoutRun(['jevbench'], { loadTextOffer: async () => early.shift() ?? null }, { rankedOfferId: first.id });
+    assert.equal((await a.run()).status, 503);
+    assert.deepEqual([a.calls.prepare.length, a.calls.stripe.length], [0, 0]);
+
+    // gate changes while the order is being prepared: the claim is abandoned and Stripe is never called
+    const late = [first, first, second];
+    const abandoned = [];
+    const b = checkoutRun(['jevbench'], {
+      loadTextOffer: async () => late.shift() ?? null,
+      abandonBeforeDispatch: async (id) => { abandoned.push(id); return true; },
+    }, { rankedOfferId: first.id });
+    assert.equal((await b.run()).status, 503);
+    assert.equal(b.calls.prepare.length, 1);
+    assert.equal(b.calls.stripe.length, 0);
+    assert.deepEqual(abandoned, ['row1']);
+  }
+  // a changed headroom on the same readback keeps the order open (maxSessions is live state)
+  const answers = [first, first, { ...first, maxSessions: 1 }];
+  const { calls, run } = checkoutRun(['jevbench'], { loadTextOffer: async () => answers.shift() }, { rankedOfferId: first.id });
+  assert.equal((await run()).status, 200);
+  assert.equal(calls.stripe.length, 1);
+});
+
+test('image-only and free intake never depend on the text gate, whatever state it is in', async () => {
+  for (const loadTextOffer of [undefined, async () => null, async () => { throw new Error('boom'); }, async () => assert.fail('image-only must not read the text gate')]) {
+    const { calls, run } = checkoutRun(['imagejevbench'], { loadTextOffer });
+    const result = await run();
+    assert.equal(result.status, 200);
+    assert.equal(result.body.url, 'https://checkout.stripe.com/c/pay/cs_1');
+    assert.deepEqual([calls.prepare.length, calls.stripe.length], [1, 1]);
+    assert.equal(calls.prepare[0], undefined); // no capacity claim for image orders
+  }
+  // the public form helper and the safe loader never throw either
+  assert.equal(await priorityEvaluation.loadTextCheckoutOfferSafely(async () => { throw new Error('x'); }), null);
+  assert.equal(await priorityEvaluation.loadTextCheckoutOfferSafely(undefined), null);
+  assert.equal(priorityEvaluation.currentTextCheckoutOffer(null), null);
+  assert.equal(priorityEvaluation.currentTextCheckoutOffer({ bogus: true }), null);
+  const publicOffer = priorityEvaluation.currentTextCheckoutOffer(liveOffer());
+  assert.equal('capacityPoolId' in publicOffer || 'maxSessions' in publicOffer, false);
+});
+
+test('the legacy pay link cannot open paid text: it carries no ranked offer, so an open gate still leaves it paused', async () => {
+  const open = liveOffer();
+  // exactly what app/api/priority-evaluation/pay/[id] builds from a stored row (no accessType, visibility or rankedOfferId)
+  const row = { email: 'a@example.com', modelName: 'M', benchmarks: ['jevbench'], visibility: 'public', quote: { currency: 'usd', unitAmount: 4900, quantity: 1, totalAmount: 4900 } };
+  const result = await priorityEvaluation.startPriorityCheckout({
+    submission: row, stripeMode: 'test', stripeKey: 'sk_test_unit_only', origin: 'https://benchmarkheaven.com', requestId: 'r',
+    loadTextOffer: async () => open,
+    prepareRequest: async () => assert.fail('legacy text link must not prepare an order'),
+    createSession: async () => assert.fail('legacy text link must not reach Stripe'),
+    saveSession: async () => {}, markFailed: async () => {}, isConflict: () => false, logFailure: () => {},
+  });
+  assert.equal(result.status, 503);
+  const imageRow = { ...row, benchmarks: ['imagejevbench'] };
+  const image = await priorityEvaluation.startPriorityCheckout({
+    submission: imageRow, stripeMode: 'test', stripeKey: 'sk_test_unit_only', origin: 'https://benchmarkheaven.com', requestId: 'r',
+    prepareRequest: async () => ({ id: 'row1', checkoutUrl: null }),
+    createSession: async () => ({ id: 'cs_1', url: 'https://checkout.stripe.com/c/pay/cs_1' }),
+    saveSession: async () => {}, markFailed: async () => {}, isConflict: () => false, logFailure: () => {},
+  });
+  assert.equal(image.status, 200);
+  const pay = fs.readFileSync(new URL('../app/api/priority-evaluation/pay/[id]/route.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(pay, /loadTextOffer:|loadTextCheckoutOffer/);
+});
+
+test('every checkout entry point reads the same database-backed gate and the constant is gone', () => {
+  const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+  assert.doesNotMatch(read('lib/priority-evaluation.mjs'), /TEXT_CHECKOUT_OFFER\b/);
+  for (const p of ['app/api/submissions/route.ts', 'app/api/priority-evaluation/checkout/route.ts']) {
+    assert.match(read(p), /loadTextOffer: loadTextCheckoutOffer/, p);
+  }
+  const submissions = read('app/api/submissions/route.ts');
+  assert.match(submissions, /v\.fastLane && v\.benchmarks\.includes\('jevbench'\) \? await loadTextCheckoutOffer\(\) : null/);
+  assert.match(read('app/submit/page.tsx'), /currentTextCheckoutOffer\(await loadTextCheckoutOffer\(\)\)/);
+
+  const db = read('lib/priority-evaluation-db.ts');
+  assert.match(db, /ORDER BY published_at DESC, id DESC LIMIT 1/);
+  assert.match(db, /'jevbench' = ANY\(benchmarks\)/);
+  assert.match(db, /paid_at IS NOT NULL/);
+  assert.match(db, /result_delivered_at IS NULL/);
+  assert.match(db, /status IN \('paid','review_passed','refund_due','refund_pending'\)/);
+  assert.match(db, /stripe_mode=\$1/);
+  assert.match(db, /capacityPoolId','']\)? ?<> \$2|COALESCE\(ranked_checkout_offer->>'capacityPoolId',''\) <> \$2/);
+  assert.match(db, /\}\)\(\)\.catch\(\(\) => null\)/); // every loader error is a closed gate
+  assert.match(db, /export async function loadTextCheckoutOffer/);
+});
+
+test('migration 004 equals the runtime copy, runs at boot after the base schema and is append-only', async () => {
+  const { TEXT_ELIGIBILITY_SCHEMA_SQL } = await import('../lib/accounts-schema.mjs');
+  const sql = fs.readFileSync(new URL('../db/accounts/004_text_eligibility.sql', import.meta.url), 'utf8');
+  assert.equal(TEXT_ELIGIBILITY_SCHEMA_SQL, sql);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS fastlane_text_eligibility/);
+  for (const col of ['published_at timestamptz NOT NULL', 'source_entry text NOT NULL', 'route_id text NOT NULL',
+    "status text NOT NULL CHECK (status IN ('eligible', 'no_eligible_draw'))",
+    'eligible_complete_orders integer NOT NULL CHECK (eligible_complete_orders >= 0)', 'valid_until timestamptz NOT NULL',
+    'readback_sha256 char(64) NOT NULL', 'offer jsonb CHECK']) assert.ok(sql.includes(col), col);
+  assert.match(sql, /BEFORE UPDATE OR DELETE OR TRUNCATE ON fastlane_text_eligibility/);
+  assert.match(sql, /CREATE INDEX IF NOT EXISTS fastlane_text_eligibility_published_idx/);
+  assert.match(sql, /pg_try_advisory_xact_lock\(hashtext\('bh_accounts_priority_eval_schema'\)\)/);
+  const dbSrc = fs.readFileSync(new URL('../lib/priority-evaluation-db.ts', import.meta.url), 'utf8');
+  const readyChain = dbSrc.match(/ready \?\?= ([\s\S]*?);\n/);
+  assert.ok(readyChain, 'accountsDb() ready chain not found');
+  assert.match(readyChain[1], /\.query\(TEXT_ELIGIBILITY_SCHEMA_SQL\)/);
+  assert.ok(readyChain[1].indexOf('TEXT_ELIGIBILITY_SCHEMA_SQL') > readyChain[1].indexOf('ACCOUNTS_SCHEMA_SQL'));
 });

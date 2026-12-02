@@ -4,7 +4,7 @@ import { isJsonRequest, publicOrigin, sameOrigin } from '../../../lib/account-sy
 import { insertSubmission, linkPriorityRequest, queuePosition } from '../../../lib/model-submission-db';
 import { submissionReference, toPriorityBody, validateModelSubmission } from '../../../lib/model-submission.mjs';
 import { activeStripeConfig, createCheckoutSession } from '../../../lib/priority-checkout';
-import { abandonTextCheckoutBeforeDispatch, beginTextCheckoutDispatch, findRecentDuplicate, holdPriorityRequestForReview, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../lib/priority-evaluation-db';
+import { abandonTextCheckoutBeforeDispatch, beginTextCheckoutDispatch, findRecentDuplicate, holdPriorityRequestForReview, loadTextCheckoutOffer, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../lib/priority-evaluation-db';
 import { acceptedTextCheckoutOffer, startPriorityCheckout, validatePrioritySubmission, type PrioritySubmission } from '../../../lib/priority-evaluation.mjs';
 import { runIntakeCheck } from '../../../lib/priority-intake.mjs';
 import { encryptApiKey, parsePublicKey } from '../../../lib/submission-crypto.mjs';
@@ -36,9 +36,11 @@ export async function POST(req: NextRequest) {
   const ref = submissionReference(v.submissionId);
   const rankedOfferId = typeof body.rankedOfferId === 'string' ? body.rankedOfferId : undefined;
   const scoresOnly = body.scoresOnly === true ? true : undefined;
+  // The text gate is read only for paid text; free and image-only intake never wait on, or fail with, the loader.
+  const textOffer = v.fastLane && v.benchmarks.includes('jevbench') ? await loadTextCheckoutOffer() : null;
   if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks, Boolean(acceptedTextCheckoutOffer({
     accessType: v.apiUrl ? 'api_endpoint' : 'open_weights', apiUrl: v.apiUrl ?? '', visibility: v.visibility === 'public' ? 'public' : 'private', rankedOfferId, scoresOnly,
-  })))) {
+  }, textOffer)))) {
     return json({ checkoutPaused: true, error: TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
   }
 
@@ -94,6 +96,7 @@ export async function POST(req: NextRequest) {
       }),
       saveSession: saveCheckoutSession,
       markFailed: markCheckoutFailed,
+      loadTextOffer: loadTextCheckoutOffer,
       beginDispatch: beginTextCheckoutDispatch,
       abandonBeforeDispatch: abandonTextCheckoutBeforeDispatch,
       isConflict: (error) => error instanceof PrioritySubmissionConflict,

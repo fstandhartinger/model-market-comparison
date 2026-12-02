@@ -1,6 +1,8 @@
 import { Pool, type PoolClient } from 'pg';
 import type { ClaimingTextCheckoutOffer } from './submission-shared.mjs';
-import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL } from './accounts-schema.mjs';
+import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL, TEXT_ELIGIBILITY_SCHEMA_SQL } from './accounts-schema.mjs';
+import { activeStripeConfig } from './priority-checkout';
+import { resolveTextCheckoutOffer } from './priority-evaluation.mjs';
 import { DUPLICATE_STATUSES, DUPLICATE_WINDOW_HOURS, findDuplicate, payableRow } from './priority-intake.mjs';
 
 type Submission = {
@@ -31,7 +33,7 @@ export async function accountsDb(): Promise<Pool> {
     });
   }
   ready ??= pool.query(ACCOUNTS_SCHEMA_SQL).then(() => pool!.query(MODEL_SUBMISSIONS_SCHEMA_SQL))
-    .then(() => pool!.query(INTAKE_REVIEW_SCHEMA_SQL)).then(() => undefined).catch((err) => { ready = null; throw err; });
+    .then(() => pool!.query(INTAKE_REVIEW_SCHEMA_SQL)).then(() => pool!.query(TEXT_ELIGIBILITY_SCHEMA_SQL)).then(() => undefined).catch((err) => { ready = null; throw err; });
   await ready;
   return pool;
 }
@@ -44,6 +46,35 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
   row.visibility === input.visibility && Number(row.base_amount) === input.quote.totalAmount;
 
 export class PrioritySubmissionConflict extends Error {}
+
+// CR-920 / N180: the paid-text gate. Newest readback first; published_at ties break on the append-only id.
+const LATEST_TEXT_ELIGIBILITY = `SELECT published_at, status, eligible_complete_orders, valid_until, readback_sha256, offer
+  FROM fastlane_text_eligibility ORDER BY published_at DESC, id DESC LIMIT 1`;
+// Paid, undelivered JevBench text orders of other capacity pools. Statuses are the "open fast-lane request" set used by
+// the mail watcher and review tooling; refunded / completed / delivered orders no longer hold capacity. Orders sold from
+// the current readback's own pool are counted by the capacity lock in preparePriorityRequest, not here.
+const PENDING_PAID_TEXT = `SELECT count(*)::int AS n FROM bh_priority_evaluation_requests
+  WHERE stripe_mode=$1 AND paid_at IS NOT NULL AND 'jevbench' = ANY(benchmarks)
+    AND status IN ('paid','review_passed','refund_due','refund_pending') AND result_delivered_at IS NULL
+    AND COALESCE(ranked_checkout_offer->>'capacityPoolId','') <> $2`;
+const TEXT_GATE_TIMEOUT_MS = 4_000;
+
+/** Current claiming text offer, or null (paused). Never throws; every error, timeout or missing config is a closed gate. */
+export async function loadTextCheckoutOffer(): Promise<ClaimingTextCheckoutOffer | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const guard = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), TEXT_GATE_TIMEOUT_MS); });
+  const load = (async () => {
+    const mode = activeStripeConfig()?.mode;
+    if (!mode) return null;
+    const p = await accountsDb();
+    return await resolveTextCheckoutOffer({
+      readLatestRow: async () => (await p.query(LATEST_TEXT_ELIGIBILITY)).rows[0] ?? null,
+      countPendingPaidText: async (row: { readback_sha256: string }) =>
+        Number((await p.query(PENDING_PAID_TEXT, [mode, row.readback_sha256])).rows[0].n),
+    }) as ClaimingTextCheckoutOffer | null;
+  })().catch(() => null);
+  try { return await Promise.race([load, guard]); } finally { clearTimeout(timer); }
+}
 
 const UNDISPATCHED_CHECKOUT = `checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
   AND checkout_url IS NULL AND checkout_expired_at IS NULL AND paid_at IS NULL AND payment_intent_id IS NULL
@@ -76,14 +107,15 @@ export async function preparePriorityRequest(input: Submission, stripeMode: 'tes
         [stripeMode, offer.capacityPoolId],
       );
       const capacity = await client.query(
-        `SELECT count(*) FILTER (WHERE paid_at IS NOT NULL OR checkout_expired_at IS NULL)::int AS used,
-                bool_or((ranked_checkout_offer->>'maxSessions') IS DISTINCT FROM $3::text) AS mismatched
+        `SELECT count(*) FILTER (WHERE paid_at IS NOT NULL OR checkout_expired_at IS NULL)::int AS used
          FROM bh_priority_evaluation_requests
          WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2`,
-        [stripeMode, offer.capacityPoolId, String(offer.maxSessions)],
+        [stripeMode, offer.capacityPoolId],
       );
-      const { used, mismatched } = capacity.rows[0];
-      if (mismatched || used >= offer.maxSessions) {
+      // CR-920: maxSessions is derived from live state (headroom left after other pools' pending paid text), so it is not
+      // a fixed per-pool value any more; this pool's own sessions are counted here, never in that pending count.
+      const { used } = capacity.rows[0];
+      if (used >= offer.maxSessions) {
         throw new PrioritySubmissionConflict('This Fast Lane offer has reached capacity. The regular queue is available.');
       }
       row = await preparePriorityRow(client, input, stripeMode, offer);
@@ -126,7 +158,7 @@ async function reusePriorityRow(
   const savedOffer = row.ranked_checkout_offer as ClaimingTextCheckoutOffer | null;
   if (savedOffer?.id !== offer?.id || savedOffer?.comparisonDate !== offer?.comparisonDate
       || savedOffer?.expiresAt !== offer?.expiresAt || savedOffer?.mode !== offer?.mode
-      || savedOffer?.capacityPoolId !== offer?.capacityPoolId || savedOffer?.maxSessions !== offer?.maxSessions) {
+      || savedOffer?.capacityPoolId !== offer?.capacityPoolId) {
     throw new PrioritySubmissionConflict('This request has a different checkout offer. Refresh the page to start again.');
   }
   if (row.checkout_expired_at) throw new PrioritySubmissionConflict('This checkout session expired. Start a new submission.');
