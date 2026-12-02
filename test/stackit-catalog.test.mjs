@@ -99,6 +99,27 @@ test("every docs model must have a matching EU01 price row with the same billing
   assert.throws(() => parseStackitCatalog(ambiguous, product([...liveRows, priceRow("Meta Llama 3.3 8B Instruct")]), { models: [] }, fx), /matches 2 EU01 price rows/);
 });
 
+test("a new STACKIT public preview is deferred until the price table lists it", () => {
+  const model_id = "public-preview--Aleph-Alpha/Kolibri-1.1";
+  const model_name = "Kolibri 1.1 (Public Preview)";
+  const preview = (id, status) => docs(
+    section(model_name, id, { status }),
+    section("GPT-OSS 20B", "openai/gpt-oss-20b", { category: "LLM-Standard" }),
+  );
+  const html = preview(model_id, "Public Preview");
+  const { models, unpriced_previews } = parseStackitCatalog(html, liveProduct, previous, fx);
+  assert.deepEqual(models.map((row) => row.model_id), ["openai/gpt-oss-20b"]);
+  assert.deepEqual(unpriced_previews, [{ model_id, model_name }]);
+
+  const priced = parseStackitCatalog(html, product([...liveRows, priceRow("Kolibri 1.1")]), previous, fx);
+  assert.deepEqual(priced.diff.added, [model_id]);
+  assert.deepEqual(priced.unpriced_previews, []);
+  const prior = { models: [...previous.models, { model_id }] };
+  assert.throws(() => parseStackitCatalog(html, liveProduct, prior, fx), /no EU01 price row for Kolibri/);
+  assert.throws(() => parseStackitCatalog(preview(model_id, "Supported"), liveProduct, previous, fx), /no EU01 price row for Kolibri/);
+  assert.throws(() => parseStackitCatalog(preview("Aleph-Alpha/Kolibri-1.1", "Public Preview"), liveProduct, previous, fx), /no EU01 price row for Kolibri/);
+});
+
 test("refuses to replace the snapshot on a large model loss", () => {
   const grown = product([...liveRows, priceRow("Nova 9B")]);
   assert.throws(() => parseStackitCatalog(docs(section("Nova 9B", "nova/nova-9b")), grown, previous, fx), /refusing/);

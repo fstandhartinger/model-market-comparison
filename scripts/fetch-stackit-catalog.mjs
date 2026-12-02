@@ -29,7 +29,7 @@ try {
   const product = await get(productUrl);
   const ecb = await get(ecbUrl);
   const fx = parseEcbUsdRate(ecb);
-  const { models, tiers, docs_updated, diff } = parseStackitCatalog(docs, product, previous, fx);
+  const { models, tiers, docs_updated, diff, unpriced_previews } = parseStackitCatalog(docs, product, previous, fx);
   await captureLiveSource(docsUrl, docs);
   await captureLiveSource(productUrl, product);
   await captureLiveSource(ecbUrl, ecb);
@@ -46,10 +46,12 @@ try {
     usd_normalization: { status: "applied", eur_to_usd: fx.rate, fx_rate_date: fx.date, source: ecbUrl, rounding: "4 decimal places" },
     docs_last_updated: docs_updated,
     response_sha256: { docs: createHash("sha256").update(docs).digest("hex"), product: createHash("sha256").update(product).digest("hex") },
+    unpriced_previews,
     diff,
     models,
   });
   console.log(`STACKIT catalog: ${models.length} chat models at EUR/USD ${fx.rate} (${fx.date}); docs updated ${docs_updated} (added ${diff.added.length}, removed ${diff.removed.length}, category/status changes ${diff.category_or_status_changed.length}, EUR price changes ${diff.eur_price_changed.length})`);
+  if (unpriced_previews.length) console.log(`STACKIT catalog: awaiting EU01 prices for ${unpriced_previews.map((row) => row.model_name).join(", ")}`);
 } catch (error) {
   console.error(`STACKIT catalog refresh failed; previous snapshot preserved: ${error.message}`);
   process.exitCode = 1;
