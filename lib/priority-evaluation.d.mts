@@ -17,6 +17,7 @@ export type TextEligibilityRow = {
 };
 export type TextEligibilityDecision = { open: boolean; reason: string; offer?: ClaimingTextCheckoutOffer };
 export const TEXT_ELIGIBILITY_MAX_AGE_MS: number;
+export const TEXT_ELIGIBILITY_CLOCK_SKEW_MS: number;
 export function evaluateTextEligibility(row: TextEligibilityRow | null | undefined, pendingPaidText: number, now?: number): TextEligibilityDecision;
 export function resolveTextCheckoutGate(deps: {
   readLatestRow: () => Promise<TextEligibilityRow | null>;

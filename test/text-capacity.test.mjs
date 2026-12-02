@@ -5,8 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { ACCOUNTS_SCHEMA_SQL, TEXT_ELIGIBILITY_SCHEMA_SQL } from '../lib/accounts-schema.mjs';
-import { checkTextCapacity, lockTextCapacity, PENDING_PAID_TEXT, OWN_POOL_USED, LATEST_TEXT_ELIGIBILITY, textCapacityLockKey } from '../lib/text-capacity.mjs';
-import { TEXT_ELIGIBILITY_MAX_AGE_MS } from '../lib/priority-evaluation.mjs';
+import { checkTextCapacity, lockTextCapacity, PENDING_PAID_TEXT, OWN_POOL_USED, LATEST_TEXT_ELIGIBILITY, TEXT_CAPACITY_CLOCK_SKEW_MS, TEXT_CAPACITY_MAX_AGE_MS, textCapacityLockKey } from '../lib/text-capacity.mjs';
+import { evaluateTextEligibility, TEXT_ELIGIBILITY_CLOCK_SKEW_MS, TEXT_ELIGIBILITY_MAX_AGE_MS } from '../lib/priority-evaluation.mjs';
 
 const A = 'a'.repeat(64);
 const B = 'b'.repeat(64);
@@ -51,6 +51,27 @@ test('capacity counts own pool + other pools against eligible, inside one critic
   const c = fakeClient({ latest: row(), used: 0, pending: 0 });
   await checkTextCapacity(c, 'live', B);
   assert.deepEqual(c.calls.filter((x) => x.sql === PENDING_PAID_TEXT || x.sql === OWN_POOL_USED).map((x) => x.params), [['live', B], ['live', B]]);
+});
+
+// CR-921 / BUG-CR920-1 (codex-burst #109680, Deputy #109690): the locked recheck applies admission's published_at window,
+// so a backwards clock step cannot let the reservation accept a readback the loader rejects at the same instant.
+test('BUG-CR920-1: locked recheck rejects a publication beyond the admission clock-skew tolerance', async (t) => {
+  const NOW = Date.parse('2026-12-10T12:00:00Z');
+  t.mock.method(Date, 'now', () => NOW);
+  assert.equal(TEXT_CAPACITY_CLOCK_SKEW_MS, TEXT_ELIGIBILITY_CLOCK_SKEW_MS);
+  assert.equal(TEXT_CAPACITY_MAX_AGE_MS, TEXT_ELIGIBILITY_MAX_AGE_MS);
+  const at = (published) => ({ readback_sha256: B, status: 'eligible', eligible_complete_orders: 7, published_at: new Date(published),
+    valid_until: new Date(NOW + 6 * HOUR), offer: { id: 'a'.repeat(64), mode: 'scores_only', closesAt: new Date(NOW + 2 * HOUR).toISOString() } });
+  const beyond = at(NOW + TEXT_ELIGIBILITY_CLOCK_SKEW_MS + 1);
+  assert.deepEqual(evaluateTextEligibility(beyond, 0, NOW), { open: false, reason: 'invalid_published_at' });
+  assert.deepEqual(await checkTextCapacity(fakeClient({ latest: beyond }), 'live', B), { ok: false, reason: 'invalid_published_at' });
+  // At the boundary both sides still accept; a malformed timestamp is refused by both.
+  const edge = at(NOW + TEXT_ELIGIBILITY_CLOCK_SKEW_MS);
+  assert.equal(evaluateTextEligibility(edge, 0, NOW).open, true);
+  assert.equal((await checkTextCapacity(fakeClient({ latest: edge }), 'live', B)).ok, true);
+  const bad = at(NaN);
+  assert.equal(evaluateTextEligibility(bad, 0, NOW).reason, 'invalid_published_at');
+  assert.equal((await checkTextCapacity(fakeClient({ latest: bad }), 'live', B)).reason, 'invalid_published_at');
 });
 
 test('preparePriorityRequest takes the shared lock before the existing-row lookup and the capacity check', async () => {
