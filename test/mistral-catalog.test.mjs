@@ -165,6 +165,28 @@ test("November docs data binds the linked page and preserves a verified curated 
   assert.throws(() => parseMistralDocsModel(flight([prices[0], price("Output", "output", 0.9, "/Min")]), { path, expectedId }), /invalid output USD token price/);
 });
 
+test("family pricing without a documented endpoint does not freeze verified Mistral prices", () => {
+  const path = "/models/mistral-7b";
+  const summary = { href: path, version: null, modelIds: [], aliases: [], endpoints: [] };
+  const flight = (model) => `<script>self.__next_f.push(${JSON.stringify([1, `24:${JSON.stringify({ model })}\n`])})</script>`;
+  const excluded = parseMistralDocsModel(flight(summary), { path });
+  assert.deepEqual(excluded, { excluded_reason: "family_pricing_without_api_endpoint" });
+
+  const family = row("Mistral 7B", 0.25, null, 0.25, "mistral-7b");
+  const html = page(chat(family, row("Mistral Large 3", 0.55, null, 1.5)));
+  const docs = new Map([["mistral7b", excluded]]);
+  const snapshot = { models: [previous.models[0]] };
+  const { models, diff } = parseMistralPricing(html, snapshot, { docs });
+  assert.deepEqual(models.map((model) => model.api_model_id), ["mistral-large-latest"]);
+  assert.deepEqual(diff.price_changed, ["mistral-large-latest"]);
+  assert.throws(() => parseMistralPricing(html, snapshot), /no API id for "Mistral 7B"/);
+  assert.throws(() => parseMistralPricing(page(chat(family)), { models: [] }, { docs }), /no priced chat models with an API id/);
+  assert.throws(() => parseMistralDocsModel(flight(summary), { path, expectedId: "open-mistral-7b" }), /no unambiguous API id/);
+  assert.throws(() => parseMistralDocsModel(flight({ ...summary, aliases: ["open-mistral-7b"] }), { path }), /no unambiguous API id/);
+  const other = "/models/another-family";
+  assert.throws(() => parseMistralDocsModel(flight({ ...summary, href: other }), { path: other }), /no unambiguous API id/);
+});
+
 test("identity is the normalized name (or the name the page last used) against the snapshot; duplicates must agree", () => {
   const html = page(
     chat(row("Mistral Large 3", 0.5, 0.05, 1.5), row("Ministral 3 (3B)", 0.1, null, 0.12)),
