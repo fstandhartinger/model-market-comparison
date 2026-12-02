@@ -4,6 +4,7 @@ export declare const PENDING_PAID_TEXT: string;
 export declare const OWN_POOL_USED: string;
 export declare const UNDISPATCHED_CHECKOUT: string;
 export declare const TEXT_CAPACITY_MAX_AGE_MS: number;
+export declare const TEXT_CAPACITY_CLOCK_SKEW_MS: number;
 export declare function textCapacityLockKey(stripeMode: 'test' | 'live'): string;
 export declare function lockTextCapacity(client: Queryable, stripeMode: 'test' | 'live'): Promise<void>;
 export declare function checkTextCapacity(client: Queryable, stripeMode: 'test' | 'live', poolId: string): Promise<
