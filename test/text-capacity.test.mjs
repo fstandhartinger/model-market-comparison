@@ -84,13 +84,14 @@ test('real Postgres: simultaneous claims across distinct pool hashes never excee
     // Latest readback: pool B with 3 eligible complete orders -> exactly 2 new sessions may exist in total.
     await pool.query(`INSERT INTO fastlane_text_eligibility (published_at, source_entry, route_id, status, eligible_complete_orders, valid_until, readback_sha256)
       VALUES (now(), 't', 'r', 'eligible', 3, now() + interval '6 hours', $1)`, [B]);
-    const claim = async (poolId, holdMs = 20) => {
+    const claim = async (poolId, holdMs = 20, afterCheck = () => {}) => {
       const c = await pool.connect();
       try {
         await c.query('BEGIN ISOLATION LEVEL READ COMMITTED');
         await lockTextCapacity(c, 'live');
         const cap = await checkTextCapacity(c, 'live', poolId);
         if (!cap.ok) { await c.query('ROLLBACK'); return cap.reason; }
+        afterCheck();
         await c.query('SELECT pg_sleep($1)', [holdMs / 1000]); // widen the window a real checkout has between count and insert
         await insertOrder(c, poolId);
         await c.query('COMMIT');
@@ -115,8 +116,10 @@ test('real Postgres: simultaneous claims across distinct pool hashes never excee
       eligible_complete_orders, valid_until, readback_sha256) VALUES (now() + make_interval(secs => $2), 't', 'r', 'eligible', 4,
       now() + interval '6 hours', $1)`, [h, offsetS]);
     await publish(P1, 2);
-    const first = claim(P1, 400);
-    await new Promise((r) => setTimeout(r, 100));
+    // Deterministic: P2 is published only after the P1 claim has passed its capacity check (and before it commits).
+    let checked; const passedCheck = new Promise((r) => { checked = r; });
+    const first = claim(P1, 400, () => checked());
+    await passedCheck;
     await publish(P2, 3);
     const interleaved = await Promise.all([first, claim(P2, 0)]);
     assert.equal(interleaved.filter((r) => r === 'claimed').length, 1, JSON.stringify(interleaved));
