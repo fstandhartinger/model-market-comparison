@@ -3,6 +3,7 @@ import type { ClaimingTextCheckoutOffer } from './submission-shared.mjs';
 import { ACCOUNTS_SCHEMA_SQL, INTAKE_REVIEW_SCHEMA_SQL, MODEL_SUBMISSIONS_SCHEMA_SQL, TEXT_ELIGIBILITY_SCHEMA_SQL } from './accounts-schema.mjs';
 import { activeStripeConfig } from './priority-checkout';
 import { resolveTextCheckoutOffer } from './priority-evaluation.mjs';
+import { checkTextCapacity, LATEST_TEXT_ELIGIBILITY, lockTextCapacity, PENDING_PAID_TEXT, UNDISPATCHED_CHECKOUT } from './text-capacity.mjs';
 import { DUPLICATE_STATUSES, DUPLICATE_WINDOW_HOURS, findDuplicate, payableRow } from './priority-intake.mjs';
 
 type Submission = {
@@ -47,20 +48,6 @@ const sameSubmission = (row: Record<string, unknown>, input: Submission) =>
 
 export class PrioritySubmissionConflict extends Error {}
 
-// CR-920 / N180: the paid-text gate. Newest readback first; published_at ties break on the append-only id.
-const LATEST_TEXT_ELIGIBILITY = `SELECT published_at, status, eligible_complete_orders, valid_until, readback_sha256, offer
-  FROM fastlane_text_eligibility ORDER BY published_at DESC, id DESC LIMIT 1`;
-// JevBench text orders of other capacity pools that still hold a draw: paid and undelivered (the "open fast-lane request"
-// status set used by the mail watcher and review tooling), or an unpaid checkout of an earlier pool that Stripe can still
-// complete (session not expired, created within Stripe's 24 h maximum; 'checkout_failed' included because a session created
-// before a failed save stays payable and the webhook accepts it). Orders of the current readback's own pool are
-// counted by the capacity lock in preparePriorityRequest, not here.
-const PENDING_PAID_TEXT = `SELECT count(*)::int AS n FROM bh_priority_evaluation_requests
-  WHERE stripe_mode=$1 AND 'jevbench' = ANY(benchmarks)
-    AND COALESCE(ranked_checkout_offer->>'capacityPoolId','') <> $2
-    AND ((paid_at IS NOT NULL AND status IN ('paid','review_passed','refund_due','refund_pending') AND result_delivered_at IS NULL)
-      OR (paid_at IS NULL AND ranked_checkout_offer IS NOT NULL AND checkout_expired_at IS NULL
-          AND status IN ('checkout_pending','checkout_failed') AND created_at > now() - interval '24 hours'))`;
 // The table DDL runs once per process on this path only; a failure closes paid text and is retried on the next request.
 let textGateReady: Promise<void> | null = null;
 const TEXT_GATE_TIMEOUT_MS = 4_000;
@@ -88,9 +75,6 @@ export async function loadTextCheckoutOffer(): Promise<ClaimingTextCheckoutOffer
   try { return await Promise.race([load, guard]); } finally { clearTimeout(timer); }
 }
 
-const UNDISPATCHED_CHECKOUT = `checkout_dispatch_started_at IS NULL AND checkout_session_id IS NULL
-  AND checkout_url IS NULL AND checkout_expired_at IS NULL AND paid_at IS NULL AND payment_intent_id IS NULL
-  AND status IN ('checkout_pending','checkout_failed')`;
 
 export async function preparePriorityRequest(input: Submission, stripeMode: 'test' | 'live', offer?: ClaimingTextCheckoutOffer) {
   const p = await accountsDb();
@@ -99,35 +83,19 @@ export async function preparePriorityRequest(input: Submission, stripeMode: 'tes
   const client = await p.connect();
   try {
     await client.query('BEGIN ISOLATION LEVEL READ COMMITTED');
-    // Keep distinct submissions and concurrent site revisions on the same capacity pool in one queue.
-    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
-      [`bh:fastlane-capacity:${stripeMode}:${offer.capacityPoolId}`]);
+    // CR-920: ONE lock for every paid text claim in this Stripe mode (not per pool), so the cross-pool pending count and
+    // the reservation below are serialized; two pools can no longer both reserve against the same snapshot.
+    await lockTextCapacity(client, stripeMode);
     const existing = await client.query(
       'SELECT * FROM bh_priority_evaluation_requests WHERE submission_id=$1 FOR UPDATE', [input.submissionId]);
     let row;
     if (existing.rows[0]) {
       row = await reusePriorityRow(client, existing.rows[0], input, stripeMode, offer);
     } else {
-      // A restart before Stripe dispatch can leave a claim behind. An elapsed, undispatched
-      // row can be closed under the pool lock; a concurrent dispatch must pass its row fence.
-      await client.query(
-        `UPDATE bh_priority_evaluation_requests SET checkout_expired_at=now(), status='checkout_failed', updated_at=now()
-         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2
-           AND ${UNDISPATCHED_CHECKOUT}
-           AND jsonb_typeof(ranked_checkout_offer->'expiresAt')='number'
-           AND (ranked_checkout_offer->'expiresAt') <= to_jsonb(floor(extract(epoch FROM statement_timestamp())))`,
-        [stripeMode, offer.capacityPoolId],
-      );
-      const capacity = await client.query(
-        `SELECT count(*) FILTER (WHERE paid_at IS NOT NULL OR checkout_expired_at IS NULL)::int AS used
-         FROM bh_priority_evaluation_requests
-         WHERE stripe_mode=$1 AND ranked_checkout_offer->>'capacityPoolId'=$2`,
-        [stripeMode, offer.capacityPoolId],
-      );
-      // CR-920: maxSessions is derived from live state (headroom left after other pools' pending paid text), so it is not
-      // a fixed per-pool value any more; this pool's own sessions are counted here, never in that pending count.
-      const { used } = capacity.rows[0];
-      if (used >= offer.maxSessions) {
+      // Under the lock: the readback must still be this pool, and own sessions + other pools' pending text < eligible.
+      // (An elapsed, undispatched claim of this pool is closed first; a concurrent dispatch must pass its row fence.)
+      const capacity = await checkTextCapacity(client, stripeMode, offer.capacityPoolId);
+      if (!capacity.ok) {
         throw new PrioritySubmissionConflict('This Fast Lane offer has reached capacity. The regular queue is available.');
       }
       row = await preparePriorityRow(client, input, stripeMode, offer);

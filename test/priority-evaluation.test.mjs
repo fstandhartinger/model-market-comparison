@@ -564,7 +564,12 @@ test('every checkout entry point reads the same database-backed gate and the con
   assert.match(submissions, /v\.fastLane && v\.benchmarks\.includes\('jevbench'\) \? await loadTextCheckoutOffer\(\) : null/);
   assert.match(read('app/submit/page.tsx'), /currentTextCheckoutOffer\(await loadTextCheckoutOffer\(\)\)/);
 
-  const db = read('lib/priority-evaluation-db.ts');
+  const dbSrc = read('lib/priority-evaluation-db.ts');
+  // The gate SQL lives in lib/text-capacity.mjs (shared with the locked reservation); the loader must use those constants.
+  assert.match(dbSrc, /import \{[^}]*LATEST_TEXT_ELIGIBILITY[^}]*PENDING_PAID_TEXT[^}]*\} from '\.\/text-capacity\.mjs'/);
+  assert.match(dbSrc, /p\.query\(LATEST_TEXT_ELIGIBILITY\)/);
+  assert.match(dbSrc, /p\.query\(PENDING_PAID_TEXT, \[mode, row\.readback_sha256\]\)/);
+  const db = read('lib/text-capacity.mjs') + dbSrc;
   assert.match(db, /ORDER BY published_at DESC, id DESC LIMIT 1/);
   assert.match(db, /'jevbench' = ANY\(benchmarks\)/);
   assert.match(db, /paid_at IS NOT NULL/);
