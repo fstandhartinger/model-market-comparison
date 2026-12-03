@@ -91,7 +91,7 @@ def caption(row: dict, deadline: str, delay_eta: datetime | None = None, *, eta_
     if owner_managed(row):
         raise ValueError("40h decision is owner-managed; no generic ETA card")
     amount = row.get("amount_total")
-    money = f"USD {int(amount) / 100:.2f}" if isinstance(amount, int) and not isinstance(amount, bool) else "den vollen Betrag"
+    money = f"USD {int(amount) / 100:.2f}" if isinstance(amount, int) and not isinstance(amount, bool) else "den Betrag"
     from autopickup import ETA_FORMAT, decision_context_line, eur_phrase, plan_delay_eta, utcnow
     eur = (eur_phrase(amount) or "").replace("about ", "ca. ")
     if delay_eta is None and not eta_planned:
@@ -103,7 +103,7 @@ def caption(row: dict, deadline: str, delay_eta: datetime | None = None, *, eta_
                                     ).replace(" für the customer,", " für den Kunden,")
     return (f"🧑 DU BIST DRAN\n{context}\n\n🧑 Für dich\n"
             "- Vorschlag: Verspätungsmail.\n"
-            f"  Effect: Verspätungsmail (empfohlen) = {delay_choice} {REFUND_OFFER}, kostenlos. "
+            f"  Effect: Verspätungsmail (empfohlen) = {delay_choice}, {REFUND_OFFER}, kostenlos. "
             f"Zurückzahlen = {money}, endgültig. Nichts tun = nichts geht raus.\n"
             f"  Why: Der Kunde wartet seit {SLA_DECISION_HOURS} h; die Frist endet {deadline}.\n"
             "  Steps:\n  1. Tippe Verspätungsmail, Zurückzahlen oder Nichts tun.\n"
