@@ -1413,8 +1413,12 @@ def request_endpoint_matches(runtime_endpoint: object, access_raw: object) -> bo
 
 def text_checkout_commitment(row: dict[str, Any]) -> dict[str, Any] | None:
     offer = row.get("ranked_checkout_offer")
-    if not isinstance(offer, dict) or row.get("benchmarks") != ["jevbench"] \
-            or row.get("access_type") != "open_weights" or row.get("visibility") != "public":
+    if not isinstance(offer, dict) or row.get("benchmarks") != ["jevbench"] or row.get("visibility") != "public":
+        return None
+    # CR-931: API-served orders carry a text offer only under a scores-only offer with apiEndpoints true.
+    api_offer = (row.get("access_type") == "api_endpoint" and offer.get("mode") == "scores_only"
+                 and offer.get("apiEndpoints") is True)
+    if row.get("access_type") != "open_weights" and not api_offer:
         return None
     offer_id, expires_at = offer.get("id"), offer.get("expiresAt")
     if not isinstance(offer_id, str) or not re.fullmatch(r"[a-f0-9]{64}", offer_id) \

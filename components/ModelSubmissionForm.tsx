@@ -53,7 +53,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode, te
   const fastBenchmarks = fastLaneSubset(benchmarks);
   const audioTicked = benchmarks.includes('audiojevbench');
   const audioOnly = benchmarks.length > 0 && fastBenchmarks.length === 0;
-  const textOffer = benchmarks.includes('jevbench') && !apiUrl.trim() ? textCheckoutOffer : null;
+  const apiTextOffer = textCheckoutOffer?.mode === 'scores_only' && textCheckoutOffer.apiEndpoints === true;
+  const textOffer = benchmarks.includes('jevbench') && (!apiUrl.trim() || apiTextOffer) ? textCheckoutOffer : null;
   const scoresOnly = textOffer?.mode === 'scores_only';
   const checkoutPaused = isPriorityCheckoutPaused(benchmarks, Boolean(textOffer));
   const fastActive = fastLane && !audioOnly && !checkoutPaused;
@@ -208,7 +209,7 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode, te
       <label className="block text-sm font-medium">GitHub link<input className={field} name="githubUrl" type="url" maxLength={2048} placeholder="https://github.com/…" {...bad('githubUrl')} /></label>
       <label className="block text-sm font-medium">Hugging Face link<input className={field} name="huggingfaceUrl" type="url" maxLength={2048} placeholder="https://huggingface.co/…" {...bad('huggingfaceUrl')} /></label>
       <label className="block text-sm font-medium sm:col-span-2">API URL<input className={field} name="apiUrl" type="url" maxLength={2048} placeholder="https://api.example.com/v1" value={apiUrl} onChange={(e) => {
-        if (textOffer && fastLane && e.target.value.trim()) clearFastLane();
+        if (textOffer && !apiTextOffer && fastLane && e.target.value.trim()) clearFastLane();
         setApiUrl(e.target.value);
       }} {...bad('apiUrl')} /></label>
       <p className="bh-muted -mt-2 text-xs sm:col-span-2">Add at least one of the three. An API URL must be a public https address.</p>
@@ -218,7 +219,9 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode, te
       </label>
       {fastActive && apiUrl.trim() && !apiKey.trim() && <label className="flex gap-3 text-sm sm:col-span-2" data-bh-api-public>
         <input className="mt-1 accent-current" type="checkbox" checked={apiPublic} onChange={(e) => setApiPublic(e.target.checked)} />
-        <span>Endpoint is public, no key needed<span className="bh-muted block text-xs">We test it once before payment. Without this we review your endpoint first and email you a payment link.</span></span>
+        <span>Endpoint is public, no key needed<span className="bh-muted block text-xs">We test it once before payment. {textOffer
+          ? 'For JevBench Fast Lane, add a key or tick this box so the endpoint can be checked automatically.'
+          : 'Without this we review your endpoint first and email you a payment link.'}</span></span>
       </label>}
       <label className="block text-sm font-medium sm:col-span-2">Description / notes (optional)<textarea className={field} name="description" rows={4} maxLength={2000} placeholder="Anything we should know: model version, serving setup, rate limits, special prompts." {...bad('description')} /></label>
       <label className="block text-sm font-medium">Contact email<input className={field} name="email" type="email" autoComplete="email" maxLength={254} required {...bad('email')} /></label>

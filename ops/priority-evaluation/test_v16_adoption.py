@@ -178,6 +178,20 @@ class MeasuredDeliveryHandoffTests(unittest.TestCase):
             with self.subTest(row=row):
                 self.assertNotIn("ranked_checkout_offer", json.loads(ap.request_data_json(row)))
 
+    def test_cr931_api_endpoint_scores_only_offer_needs_the_api_flag(self):
+        offer = {"id": "b" * 64, "mode": "scores_only", "expiresAt": 1796155200}
+        api = {**self.row, "benchmarks": ["jevbench"], "access_type": "api_endpoint", "visibility": "public"}
+        exported = json.loads(ap.request_data_json({**api, "ranked_checkout_offer": {**offer, "apiEndpoints": True}}))
+        self.assertEqual(exported["scores_only_checkout_offer"], offer)
+        ranked = {"id": "a" * 64, "comparisonDate": "2026-12-10", "expiresAt": 1796155200, "apiEndpoints": True}
+        for bad in ({**offer}, {**offer, "apiEndpoints": "true"}, {**offer, "apiEndpoints": 1}, ranked):
+            with self.subTest(offer=bad):
+                data = json.loads(ap.request_data_json({**api, "ranked_checkout_offer": bad}))
+                self.assertNotIn("scores_only_checkout_offer", data)
+                self.assertNotIn("ranked_checkout_offer", data)
+        weights = {**api, "access_type": "open_weights", "ranked_checkout_offer": offer}
+        self.assertEqual(json.loads(ap.request_data_json(weights))["scores_only_checkout_offer"], offer)
+
     def test_stale_generation_and_ineligible_orders_never_get_a_delivery_handoff(self):
         for updates in ({'result_delivered_at': self.now}, {'refund_decision': 'approved'},
                         {'customer_hold_started_at': self.now}, {'synthetic_test': True}, {'stripe_mode': 'test'}):
