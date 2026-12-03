@@ -1,0 +1,25 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "3a56e5a71e3fd48359d6f05dcf1e30c66768ebe9f42ea2cfb15156b03aeeb306",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": ["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10", "c1"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10, benchmark_id and row id",
+      "evidence": "Primary source (arXiv 2412.19437v2 Table 6) does not mention or support the snapshot version 'snapshot-2026-09-10'. The artifact's benchmark_id and row id claim this version without any evidence. The paper only reports 'Aider-Polyglot (Acc.)' and gives no benchmark version. Per criterion c1, benchmark version must be verified; unsupported claim causes ambiguity.",
+      "repair": "Remove the unsupported snapshot suffix from benchmark_id and row id, or provide evidence for that snapshot version, or explicitly mark it as an internal pipeline label distinct from a source-declared benchmark version."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "published_at is null; retrieved_at is provided and matches evidence, so source date is taken as retrieval date.",
+    "The string 'snapshot-2026-09-10' could be an internal pipeline identifier rather than a benchmark version, but it appears in the benchmark_id and is claimed; the source does not substantiate it."
+  ],
+  "missing_evidence": [
+    "Benchmark version evidence for 'snapshot-2026-09-10' (not present in primary source)."
+  ]
+}

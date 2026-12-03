@@ -1,0 +1,42 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 3,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "c2-version-status-unpublished",
+      "severity": "major",
+      "location": "researchclawbench::40-tasks.version_status / version",
+      "evidence": "Row sets version_status \"published\" and version \"40-tasks\". SOURCE 1 and SOURCE 3 contain no release identifier for this board; README has only descriptive badges Tasks-40/Domains-10 and an AAAI-27 acceptance, not a released version. Per c2, a board whose page publishes no release identifier needs version_status \"snapshot\", not \"published\".",
+      "repair": "Set version_status to \"snapshot\" and version to snapshot-<date>, or supply evidence of a published release identifier that the version field copies."
+    },
+    {
+      "id": "notes-unsupported-coverage-and-pass",
+      "severity": "minor",
+      "location": "researchclawbench::40-tasks.scoring.notes",
+      "evidence": "Notes claim \"coverage differs (33 to 40 of 40 on 2026-09-21)\" and \"Pass@1 view (the page's default; its Pass@5 view takes the best of five attempts)\". SOURCE 1-5 do not support the 2026-09-21 date/count or the default/best-of-five details; README only mentions Pass@5 being added 2026-07-01 and a 33-task update dated 2026-10-28.",
+      "repair": "Remove the unsupported date/count and Pass@1/P@5 characterization, or cite the captured payload field that supports them."
+    },
+    {
+      "id": "leaderboard-keys-unverified",
+      "severity": "minor",
+      "location": "researchclawbench::40-tasks.version_guard",
+      "evidence": "version_guard asserts leaderboard.json keeps keys {tasks, agents, scores, frontier} and exact row fields. SOURCE 4 is the leaderboard.json capture but the packet only contains generated summaries, not its keys/rows, so these structural assertions cannot be checked against primary evidence.",
+      "repair": "Provide an exact projection of leaderboard.json keys/row fields, or narrow version_guard to the claims actually supported by the packet."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash, transport and qualification checks were not executable by this critic; row sha and source hashes are taken as given.",
+    "SOURCE 1 includes a 'No scored runs yet.' element; this was treated as UI placeholder state, not as evidence against 'active' given SOURCE 4's 10-changed-values activity summary.",
+    "Ambiguity whether the maintainer's 'Tasks-40' badge could be construed as a release identifier; no explicit release identifier was found in the protocol text."
+  ],
+  "missing_evidence": [
+    "The claimed coverage count/date '33 to 40 of 40 on 2026-09-21' in scoring.notes",
+    "The claimed 'Pass@1 view is the page's default; Pass@5 takes the best of five attempts' in scoring.notes",
+    "The exact leaderboard.json key/row structure asserted by version_guard"
+  ]
+}

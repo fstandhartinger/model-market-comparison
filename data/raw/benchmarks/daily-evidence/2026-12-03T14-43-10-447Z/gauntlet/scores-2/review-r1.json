@@ -1,0 +1,26 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "33eb80baee733c4cfb88295b9951cc0c080346c2d54c1b7163b7073273a383fe",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "benchmark_id",
+      "evidence": "Artifact claims benchmark_id 'swe-bench-verified::snapshot-2026-09-10' but the primary evidence (arXiv 2412.19437v2 Table 6, page 31) only lists 'SWE Verified (Resolved)' with no version or snapshot date. No source or explicit mapping supports the 'snapshot-2026-09-10' marker; it is an unverified added label not present in the evidence.",
+      "repair": "Remove the '::snapshot-2026-09-10' suffix from benchmark_id (and from any derived identifiers) to match the source, or provide explicit evidence that this snapshot identifier is the correct versioning used in the source. Without such evidence the claimed benchmark version cannot be verified."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The owner separately executes hash and transport verification; I cannot recompute or verify the row SHA-256 or the artifact SHA-256, and I have not executed the producer receipt check. This is a limitation of the review, not a numeric deficiency.",
+    "The artifact's 'published_at' is null while the arXiv paper has a publication date; the packet did not include a publication date for the specific v2 PDF, so I did not treat this as an error because it is not a claimed value."
+  ],
+  "missing_evidence": []
+}

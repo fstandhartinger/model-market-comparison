@@ -1,0 +1,51 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "8b831b8902a00f0be1ff9366b55d05ea00da6bfaa3de415e4111fe962615fd2b",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "row1-benchmark-version",
+      "severity": "blocker",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 / benchmark_id",
+      "evidence": "Primary evidence (SOURCE 1) only states 'SWE-bench Verified' without any snapshot/version. Candidate claims 'swe-bench-verified::snapshot-2026-09-10' but no source date or version component supports this snapshot.",
+      "repair": "Add source evidence explicitly naming the snapshot/version, or align benchmark_id to what the source states (e.g., remove snapshot component)."
+    },
+    {
+      "id": "row2-benchmark-version",
+      "severity": "blocker",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 / benchmark_id",
+      "evidence": "Primary evidence (SOURCE 2) only states 'SWE-bench Verified' without any snapshot/version. Candidate claims 'swe-bench-verified::snapshot-2026-09-10' but the source provides no such version.",
+      "repair": "Add source evidence explicitly naming the snapshot/version, or align benchmark_id to what the source states (e.g., remove snapshot component)."
+    },
+    {
+      "id": "row1-published-date",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 / source.published_at",
+      "evidence": "Primary evidence (SOURCE 1) contains 'December 9, 2025' as the article date, but candidate sets published_at to null. Source date is a required verification field per criterion c1.",
+      "repair": "Set published_at to '2025-12-09' or document why it is omitted despite the article date being present."
+    },
+    {
+      "id": "row2-published-date",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 / source.published_at",
+      "evidence": "Primary evidence (SOURCE 2) contains 'December 9, 2025' as the article date, but candidate sets published_at to null. Source date is a required verification field per criterion c1.",
+      "repair": "Set published_at to '2025-12-09' or document why it is omitted despite the article date being present."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute SHA-256 hashes or perform transport/qualification checks; those are owner-executed and outside my read-only scope.",
+    "The source article may imply a particular SWE-bench Verified snapshot, but no explicit snapshot is provided in the packet, so I treat the claimed snapshot-2026-09-10 as unsupported.",
+    "The internal model_id strings (e.g., devstral-2-123b::default) are not explicitly present in the article, but the human-readable names (Devstral 2, Devstral Small 2) match exactly; I did not flag this as an error."
+  ],
+  "missing_evidence": [
+    "Explicit source specification of the SWE-bench Verified snapshot/version 'snapshot-2026-09-10' for either row"
+  ]
+}

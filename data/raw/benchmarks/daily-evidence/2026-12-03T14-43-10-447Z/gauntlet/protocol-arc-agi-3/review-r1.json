@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-arc-agi-3",
+  "artifact_sha256": "95716ef98d721e5a0c3f9c69bd5024d97b8aa40916a61e38fdf901ea9069d450",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["arc-agi::3", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row arc-agi::3, scoring.metric",
+      "evidence": "The metric string claims 'Semi-private interactive game action efficiency relative to the human baseline'. Neither source supports 'semi-private': SOURCE 1 (human-dataset blog) describes public demo environments and a public leaderboard, and SOURCE 2 shows the publicly served ARC-AGI-3 Standard/Provider adapter leaderboard; neither text uses or implies a semi-private task set. The rest of the metric description is supported: the blog states efficiency 'relative to the human baseline', the median-player baseline change, and the 115% per-level cap, matching the row's notes; unit percent and range [0,null] are consistent with SOURCE 3's served scale (153 values, 0.01 to 100).",
+      "repair": "Correct scoring.metric to drop the unsupported 'Semi-private' qualifier, e.g. 'Interactive game action efficiency relative to the human baseline', unless a separate primary source establishing a semi-private component is supplied."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row identity and version: SOURCE 2 lists 'ARC-AGI-3 · Standard v3 · Standard' and 'v3 · Adapter', supporting version '3' as a published release identifier, so version_status 'published' and version_guard are consistent; the row does not distinguish Standard vs Provider adapter as separate boards and neither source requires it.",
+    "c2 lifecycle: SOURCE 2 actively serves ARC-AGI-3 results for 127 model rows, supporting status 'active'; no successor board is named in either source, consistent with superseded_by null.",
+    "Notes correctly transcribe the blog's scoring updates (median per-level baseline, cap raised 100% to 115%, ~+0.5pp shift); the row's range [0,null] declines an upper bound and is not contradicted by the served max of 100.",
+    "Owner hash and transport/qualification checks (row sha256 c77722bf...f02, payload sha256s, producer receipt) are outside what I can execute; their absence from my checks is a limitation, not missing source evidence.",
+    "Description's 'cost-per-task' framing matches SOURCE 2's leaderboard text."
+  ],
+  "missing_evidence": []
+}

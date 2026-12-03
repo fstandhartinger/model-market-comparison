@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "089b7cf5349796d7f41f1d05e2c59c1b738815e16f4ac6de91710b9e93c1336e",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently execute SHA-256 hashing or transport/qualification checks in this read-only review; reliance on owner-provided hashes is a limitation, not missing numeric source evidence.",
+    "The file path data/raw/benchmarks/daily-evidence/... appears only in the row, not in the primary capture; treated as internal artifact metadata rather than a source-claimed value.",
+    "The row sets published_at to null, but the source date is inferable from the arXiv identifier 2412.19437v2 in the source URL; no separate published_at value is present in the capture."
+  ],
+  "missing_evidence": []
+}
