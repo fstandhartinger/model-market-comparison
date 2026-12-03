@@ -4094,15 +4094,24 @@ class Sla36EtaTests(DatabaseTestCase):
         deadline = ap.deadline_for(row(rid)).strftime("%d %b %H:%M UTC")
         eta = self.eta_in(30)
         text = ap.sla_decision.caption(row(rid), deadline, eta)
-        self.assertIn(f"Verspätungsmail (empfohlen) = neuer Termin {self.fmt(eta)}, kostenlos.", text)
+        self.assertIn(f"Verspätungsmail (empfohlen) = neuer Termin {self.fmt(eta)}, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", text)
         self.assertEqual(text.count(self.fmt(eta)), 1)  # CR-834: the German CEO card names the date once
         self.assertNotIn("deadline + 24 h", text)
         self.assertIn(f"die Frist endet {deadline}", text)
         # A preview shows status-only until a valid owner ETA is available.
         plain = ap.sla_decision.caption(row(rid), deadline)
-        self.assertIn("Verspätungsmail (empfohlen) = Statusmail ohne neuen Termin, kostenlos.", plain)
+        self.assertIn("Verspätungsmail (empfohlen) = Statusmail ohne neuen Termin, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", plain)
         ap.set_eta(rid, ap.iso(eta))
-        self.assertIn(f"Verspätungsmail (empfohlen) = neuer Termin {self.fmt(eta)}, kostenlos.", ap.sla_decision.caption(row(rid), deadline))
+        self.assertIn(f"Verspätungsmail (empfohlen) = neuer Termin {self.fmt(eta)}, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", ap.sla_decision.caption(row(rid), deadline))
+
+    def test_caption_refund_offer_matches_both_delay_templates(self):  # Telegram #20790
+        # The card promises that the delay mail offers a full refund; both templates must keep saying so.
+        rid = insert_order(paid_ago="37 hours", received_ago="37 hours")
+        for eta in (None, self.eta_in(30)):
+            body = ap.delay_note_message(row(rid), eta)[1]
+            self.assertIn("refund", body)
+            self.assertIn("in full" if eta is not None else "full refund", body)
+            self.assertIn("reply to this email", body)
 
     def test_caption_survives_an_unreadable_request_state_or_eta_file(self):  # S6
         rid = insert_order(paid_ago="37 hours", received_ago="37 hours")
@@ -4112,7 +4121,7 @@ class Sla36EtaTests(DatabaseTestCase):
         ap.owner_eta_path(rid).parent.mkdir(parents=True, exist_ok=True)
         ap.owner_eta_path(rid).write_text("{broken")
         text = ap.sla_decision.caption(row(rid), deadline)
-        self.assertIn("Verspätungsmail (empfohlen) = Statusmail ohne neuen Termin, kostenlos.", text)
+        self.assertIn("Verspätungsmail (empfohlen) = Statusmail ohne neuen Termin, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", text)
 
     # -- owner-managed orders keep their behaviour ----------------------------------------------------------------
 
@@ -4232,7 +4241,7 @@ class Sla36CardFlowTests(DatabaseTestCase):
         ap.sla_decisions(None, ap.JOB_ROOT, fx)
         card = self.card(rid)
         self.assertEqual((card["delay_eta"], card["delay_eta_source"]), (ap.iso(eta), "owner"))
-        self.assertIn(f"Verspätungsmail (empfohlen) = neuer Termin {self.fmt(eta)}, kostenlos.", self.captions[0])
+        self.assertIn(f"Verspätungsmail (empfohlen) = neuer Termin {self.fmt(eta)}, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", self.captions[0])
         self.assertNotIn(self.fmt(ap.deadline_for(row(rid)) + timedelta(hours=24)), self.captions[0])
         self.tap(rid)
         ap.sla_decisions(None, ap.JOB_ROOT, fx)
@@ -4250,7 +4259,7 @@ class Sla36CardFlowTests(DatabaseTestCase):
         ap.set_eta(rid, ap.iso(eta))  # no card is open yet, so the owner may still set it
         ap.sla_decisions(None, ap.JOB_ROOT, FakeEffects())
         self.assertEqual(self.card(rid)["delay_eta"], ap.iso(eta))
-        self.assertIn(f"neuer Termin {self.fmt(eta)}, kostenlos.", self.captions[0])
+        self.assertIn(f"neuer Termin {self.fmt(eta)}, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", self.captions[0])
 
     def test_tap_after_the_named_owner_eta_is_close_sends_nothing(self):  # critic probe 1, reverse case
         rid = insert_order(paid_ago="37 hours", received_ago="37 hours")
@@ -4258,7 +4267,7 @@ class Sla36CardFlowTests(DatabaseTestCase):
         ap.set_eta(rid, ap.iso(eta))
         fx = FakeEffects()
         ap.sla_decisions(None, ap.JOB_ROOT, fx)
-        self.assertIn(f"neuer Termin {self.fmt(eta)}, kostenlos.", self.captions[0])
+        self.assertIn(f"neuer Termin {self.fmt(eta)}, " + ap.sla_decision.REFUND_OFFER + ", kostenlos.", self.captions[0])
         self.tap(rid)
         later = eta - timedelta(minutes=30)  # Florian taps the next morning; the date is now < 1 h away
         with mock.patch.object(ap, "utcnow", return_value=later):

@@ -1,5 +1,6 @@
 """Approval cards reach notify with their own exact buttons; Telegram and the board are mocked."""
 from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime, timezone
 import importlib.machinery
 import importlib.util
 import io
@@ -379,6 +380,9 @@ class ApprovalCardSend(unittest.TestCase):
         for row in rows:
             cards = [rf.caption(row, kind, '2026-10-12 12:00 UTC') for kind in rf.REASONS]
             cards += [sd.caption(row, '2026-10-12 12:00 UTC')]
+            # the card with an owner ETA is one character longer than the status-only card (CR-927 review)
+            cards += [sd.caption(row, '2026-10-12 12:00 UTC', datetime(2026, 10, 13, 12, 0, tzinfo=timezone.utc),
+                                 eta_planned=True)]
             cards += [ra.approval_caption(row, kind) for kind in ra.KINDS]
             # Without a known amount no EUR value exists; notify then only warns (money-eur).
             captions += [(text, row.get('amount_total') is not None) for text in cards]
