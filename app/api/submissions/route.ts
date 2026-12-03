@@ -10,7 +10,7 @@ import { runIntakeCheck } from '../../../lib/priority-intake.mjs';
 import { encryptApiKey, parsePublicKey } from '../../../lib/submission-crypto.mjs';
 import { clientIp, ipHash, submissionSecret, verifyFormToken } from '../../../lib/submission-guard.mjs';
 import { followupOptions } from '../../../lib/submission-leaderboards.mjs';
-import { isPriorityCheckoutPaused, TEXT_CHECKOUT_PAUSED_MESSAGE } from '../../../lib/submission-shared.mjs';
+import { isPriorityCheckoutPaused, SPLIT_FAST_LANE_MESSAGE, TEXT_CHECKOUT_PAUSED_MESSAGE } from '../../../lib/submission-shared.mjs';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -38,10 +38,11 @@ export async function POST(req: NextRequest) {
   const scoresOnly = body.scoresOnly === true ? true : undefined;
   // The text gate is read only for paid text; free and image-only intake never wait on, or fail with, the loader.
   const textOffer = v.fastLane && v.benchmarks.includes('jevbench') ? await loadTextCheckoutOffer() : null;
-  if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks, Boolean(acceptedTextCheckoutOffer({
+  const acceptedOffer = acceptedTextCheckoutOffer({
     accessType: v.apiUrl ? 'api_endpoint' : 'open_weights', apiUrl: v.apiUrl ?? '', visibility: v.visibility === 'public' ? 'public' : 'private', rankedOfferId, scoresOnly,
-  }, textOffer)))) {
-    return json({ checkoutPaused: true, error: TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
+  }, textOffer);
+  if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks, Boolean(acceptedOffer))) {
+    return json({ checkoutPaused: true, error: acceptedOffer ? SPLIT_FAST_LANE_MESSAGE : TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
   }
 
   // Everything that can fail cheaply is checked before anything is stored.

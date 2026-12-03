@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, TEXT_CHECKOUT_PAUSED_MESSAGE,
+  BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, SPLIT_FAST_LANE_MESSAGE, TEXT_CHECKOUT_PAUSED_MESSAGE,
   type FollowupBenchmark, type FollowupOption, type TextCheckoutOffer,
 } from '../lib/submission-shared.mjs';
 
@@ -257,8 +257,10 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode, te
       </label>
       {audioOnly && <p className="bh-muted mt-2 text-sm">{FAST_NOTE_AUDIO}.</p>}
       {checkoutPaused && <p className="bh-muted mt-2 text-sm" role="status">
-        {TEXT_CHECKOUT_PAUSED_MESSAGE}{' '}
-        <a className="text-accent underline" href="mailto:info@decisionmodels.io?subject=JevBench%20text%20evaluation%20interest">Register interest by email</a>.
+        {textOffer ? SPLIT_FAST_LANE_MESSAGE : <>
+          {TEXT_CHECKOUT_PAUSED_MESSAGE}{' '}
+          <a className="text-accent underline" href="mailto:info@decisionmodels.io?subject=JevBench%20text%20evaluation%20interest">Register interest by email</a>.
+        </>}
       </p>}
       {fastActive && <div className="mt-4 space-y-4">
         {audioTicked && <p className="text-sm" role="status">{FAST_NOTE_AUDIO}. You are charged only for {fastBenchmarks.map((b) => BENCHMARK_LABELS[b]).join(' and ')}.</p>}

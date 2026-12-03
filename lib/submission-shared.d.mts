@@ -3,6 +3,7 @@ export type FollowupOption = { benchmark: FollowupBenchmark; key: string; name: 
 export const FOLLOWUP_BENCHMARKS: readonly FollowupBenchmark[];
 export const BENCHMARK_LABELS: Readonly<Record<FollowupBenchmark, string>>;
 export const FAST_LANE_BENCHMARKS: readonly ('jevbench' | 'imagejevbench')[];
+export const SPLIT_FAST_LANE_MESSAGE: string;
 export const TEXT_CHECKOUT_PAUSED_MESSAGE: string;
 export type TextCheckoutOffer =
   | { id: string; comparisonDate: string; expiresAt: number; mode?: never }
