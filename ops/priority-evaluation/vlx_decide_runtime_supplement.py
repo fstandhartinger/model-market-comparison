@@ -1,4 +1,4 @@
-"""Fixed-order offline runtime supplement for VLX-Decide-1.0-27B (paid fast-lane order 9dcbe84d), CR-929.
+"""Fixed-order offline runtime supplement for VLX-Decide-1.0-27B (paid fast-lane order 9dcbe84d), CR-929; PEP 668 pip fix CR-930.
 
 A Qwen3.5-27B package (omlab/VLX-Decide-1.0-27B) read out through a trained pointer head (no generation), served by the customer's
 own stdlib-HTTP vlx_decide_server.py (POST /v1/systemone) on one GPU. The author's recorded reference stack (README "Software" row,
@@ -16,7 +16,8 @@ The digest-pinned official PyTorch 2.10.0 CUDA 12.6 devel image (Python 3.12 in 
 * triton 3.8.0 (PyPI cp312 wheel, sha256 e91ffa46...): the README's Triton; it replaces the base's 3.6.0 (torch 2.10.0 metadata pins
   3.6.0, so this is the author's own override). flash-linear-attention's Gated DeltaNet kernels are Triton-compiled.
 The customer code is mounted from the model repository by the trusted runner; this host module imports no model stack and executes no
-customer code. Admission is the exact order id (no wildcard, no repository match) or a host-registry admission (`fastlane-admit`).
+customer code. The base's python3 is Ubuntu's apt Python 3.12 with /usr/lib/python3.12/EXTERNALLY-MANAGED (PEP 668), so the Dockerfile runs
+the one offline pip install with PIP_BREAK_SYSTEM_PACKAGES=1, as catalogue_runtime_supplement does on this image family. Admission is the exact order id (no wildcard, no repository match) or a host-registry admission (`fastlane-admit`).
 """
 import hashlib
 import re
@@ -31,9 +32,9 @@ ORDER = '9dcbe84d-b36f-425e-b47a-e693c93a249b'
 ORDERS = frozenset({ORDER})  # exact paid order only, never a pattern
 BASE_IMAGE = 'pytorch/pytorch:2.10.0-cuda12.6-cudnn9-devel@sha256:df80e10d07cd114c5f33380e3df7b6c5a3caab8481f68509ea652a7c0908316e'
 CONTEXT = Path('/home/flori/jobs/fastlane-native-9dcbe84d/supplement/PUBLIC-BUILD-CONTEXT.tar')
-CONTEXT_SHA = '139e8f8db166d2a41d189af706eae5177f1e3218484ce64e4511ec7a3d847504'
+CONTEXT_SHA = 'dbfa5974e5ddaa5de0d1de749cfbbce33e9be896cacbf45de354a42f78386913'
 FILES = {
-    "Dockerfile.runtime-supplement": "51a777ee727dfd466f6fcd291616b60b734595de1ec73ffe7a12bfecfce691e8",
+    "Dockerfile.runtime-supplement": "dcfe93eb57638ffa5a989ea7b71ac9de54a0964f12a0718fb14269aaeabfd296",
     "runtime-supplement-requirements.lock.txt": "d505da1b195f13f8535ec6e257887a1dbdb4532baa714fbfd3671ded136dcf6a",
     "wheels/accelerate-1.15.0-py3-none-any.whl": "97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec",
     "wheels/annotated_doc-0.0.7-py3-none-any.whl": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
