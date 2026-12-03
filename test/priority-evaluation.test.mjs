@@ -453,6 +453,13 @@ test('paid text checkout opens only through the loader and passes the capacity c
   assert.equal(text.calls.stripe[0].offer.expiresAt, offer.expiresAt);
   assert.equal(loads, 3); // admit, again before the order is prepared, and again once it is prepared (before Stripe)
 
+  const mixed = checkoutRun(['jevbench', 'imagejevbench'], { loadTextOffer }, { rankedOfferId: offer.id });
+  const blocked = await mixed.run();
+  assert.equal(blocked.status, 503);
+  assert.equal(blocked.body.checkoutPaused, true);
+  assert.match(blocked.body.error, /Place separate Fast Lane orders for JevBench and ImageJevBench/);
+  assert.deepEqual([mixed.calls.prepare.length, mixed.calls.stripe.length], [0, 0]);
+
   // wrong offer id, private visibility or an API endpoint never match the offer
   for (const over of [{ rankedOfferId: 'f'.repeat(64) }, { rankedOfferId: offer.id, visibility: 'private' }, { rankedOfferId: offer.id, accessType: 'api_endpoint', apiUrl: 'https://api.example.com/v1' }, {}]) {
     const refused = checkoutRun(['jevbench'], { loadTextOffer }, over);
