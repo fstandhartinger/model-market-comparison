@@ -192,6 +192,25 @@ class MeasuredDeliveryHandoffTests(unittest.TestCase):
         weights = {**api, "access_type": "open_weights", "ranked_checkout_offer": offer}
         self.assertEqual(json.loads(ap.request_data_json(weights))["scores_only_checkout_offer"], offer)
 
+    def test_cr931_release_plan_accepts_api_endpoint_only_for_scores_only(self):
+        import ranked_release_plan as rrp
+        offer_id = "b" * 64
+        binding = {"mode": "scores_only", "expiresAt": 1796155200, "drawRelease": "v1.6-regular-20261203",
+                   "scoringProfileSha256": "c" * 64, "drawFreezeSha256": "d" * 64,
+                   "scoringEligibilityReceiptSha256": "e" * 64, "synthetic": False}
+        request = {"id": "r1", "benchmarks": ["jevbench"], "access_type": "api_endpoint", "visibility": "public",
+                   "scores_only_checkout_offer": {"id": offer_id, "mode": "scores_only", "expiresAt": 1796155200}}
+        plan = rrp.text_release_plan(request, {offer_id: binding}, "2026-12-06T00:00:00+00:00")
+        self.assertEqual((plan["mode"], plan["drawRelease"]), ("scores_only", "v1.6-regular-20261203"))
+        ranked = {"id": "r2", "benchmarks": ["jevbench"], "access_type": "api_endpoint", "visibility": "public",
+                  "ranked_checkout_offer": {"id": offer_id, "comparisonDate": "2026-12-10", "expiresAt": 1796155200}}
+        for bad in (ranked, {**request, "visibility": "private"}, {**request, "access_type": "other"}):
+            with self.subTest(request=bad):
+                with self.assertRaises(ValueError):
+                    rrp.text_release_plan(bad, {offer_id: {**binding, "mode": "ranked", "comparisonDate": "2026-12-10"}}
+                                          if "ranked_checkout_offer" in bad else {offer_id: binding},
+                                          "2026-12-06T00:00:00+00:00")
+
     def test_stale_generation_and_ineligible_orders_never_get_a_delivery_handoff(self):
         for updates in ({'result_delivered_at': self.now}, {'refund_decision': 'approved'},
                         {'customer_hold_started_at': self.now}, {'synthetic_test': True}, {'stripe_mode': 'test'}):
