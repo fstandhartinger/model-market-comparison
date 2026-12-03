@@ -46,7 +46,7 @@ test('actual isolated daily transaction cannot alter main or remote after a part
       'data/raw/aa-efficiency-v4.json': JSON.stringify({ index: '4.x', fixture: true }),
       'data/raw/artificialanalysis.json': 'ACCEPTED_FIXTURE_BYTES\n',
       'data/raw/aa-efficiency.json': JSON.stringify({ fixture: true }),
-      'ops/rebuild-2026-09/bin/pick-worker-models.mjs': `console.log(JSON.stringify({free_verified:[],cheap_verified:[{id:'deepseek/fixture',family:'deepseek',aa_intelligence_index:34,input_per_1m:0,output_per_1m:0},{id:'z-ai/fixture',family:'z-ai',aa_intelligence_index:34,input_per_1m:0,output_per_1m:0}]}));`,
+      'ops/rebuild-2026-09/bin/pick-worker-models.mjs': `console.log(JSON.stringify({free_verified:[],cheap_verified:[{id:'deepseek/fixture',family:'deepseek',epoch_eci:155,input_per_1m:0,output_per_1m:0},{id:'z-ai/fixture',family:'z-ai',epoch_eci:155,input_per_1m:0,output_per_1m:0}]}));`,
       'ops/daily/phase-step.mjs': `import {writeFileSync} from 'node:fs';import {join} from 'node:path';if(process.argv[2] !== 'capture') throw new Error('unexpected review');writeFileSync(join(process.argv[3], 'reports/captured-before-failure.json'), JSON.stringify({capture_only:true}));`,
       'scripts/fetch-live.mjs': `import {writeFileSync} from 'node:fs';writeFileSync('data/raw/artificialanalysis.json','PARTIAL_STAGED_FIXTURE');throw new Error('synthetic incomplete collection');`,
     };

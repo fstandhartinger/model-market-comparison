@@ -72,14 +72,35 @@ test('a failed worker is excluded while the next cheapest still needs AA qualifi
   assert.throws(() => selectModel(catalog, data, options), /No supported viable/);
 });
 
+test('scheduled qualification needs an exact vendor and model family with one ECI score', () => {
+  const id = 'deepseek/deepseek-v4-flash-0731';
+  const route = catalogRow(id);
+  const row = { id: 'deepseek-v4-flash-0731::max', family_key: 'deepseek-v4-flash-0731', org: 'DeepSeek', benchmarks: { epoch_eci: 152.78 } };
+  const unscoredSibling = { ...row, id: 'deepseek-v4-flash-0731::low', benchmarks: {} };
+  const dataset = { models: [row, unscoredSibling] };
+  const opts = { scheduled: true };
+  const assessed = assessModel(route, dataset, opts);
+  assert.equal(assessed.epoch_eci, 152.78);
+  assert.deepEqual(assessed.matched_model_ids, [row.id]);
+  assert.equal(selectModel([route], dataset, opts).id, id);
+  assert.equal(assessModel(catalogRow('deepseek/deepseek-v4-flash'), dataset, opts).epoch_eci, null);
+  assert.equal(assessModel(catalogRow('other/deepseek-v4-flash-0731'), dataset, opts).epoch_eci, null);
+  assert.equal(assessModel(route, { models: [row, { ...row, id: 'duplicate' }] }, opts).epoch_eci, null);
+  assert.throws(() => selectModel([route], { models: [{ ...row, benchmarks: { aa_intelligence_index: 99 } }] }, opts), /No supported viable/);
+  assert.throws(() => selectModel([route], { models: [{ ...row, benchmarks: { epoch_eci: 152.77 } }] }, { ...opts, model: id }), /below Epoch ECI/);
+  assert.throws(() => selectModel([catalogRow(id, { prompt: '0.0000001', completion: '0.000016' })], dataset, { ...opts, model: id }), /price exceeds/);
+  assert.throws(() => candidateList([route], dataset, 152.77, 2, opts), /at least 152.78/);
+});
+
 test('scheduled selection filters the whitelist before choosing the cheapest fallback', () => {
   const unauthorized = catalogRow('google/reviewer', { prompt: '0.0000001', completion: '0.0000001' });
   const authorized = catalogRow('nex-agi/nex-n2.5-pro', { prompt: '0.0000002', completion: '0.0000002' });
   const data = { models: [
-    aaRow('google/reviewer', 40, { family_key: 'google/reviewer', aa_metadata: { openrouter_api_id: unauthorized.id } }),
-    aaRow('nex-agi/nex-n2.5-pro', 40, { family_key: 'nex-agi/nex-n2.5-pro', aa_metadata: { openrouter_api_id: authorized.id } }),
+    { id: 'reviewer::default', family_key: 'reviewer', org: 'Google', benchmarks: { epoch_eci: 160 } },
+    { id: 'nex-n2.5-pro::default', family_key: 'nex-n2.5-pro', org: 'Nex AGI', benchmarks: { epoch_eci: 155 } },
   ] };
   assert.equal(selectModel([unauthorized, authorized], data, { scheduled: true }).id, authorized.id);
+  assert.equal(candidateList([unauthorized, authorized], data, undefined, 1, { scheduled: true }).cheap_verified[0].id, authorized.id);
   assert.throws(() => selectModel([unauthorized], { models: [data.models[0]] }, { scheduled: true }), /No supported viable/);
 });
 
@@ -87,8 +108,8 @@ test('critic retry reuses an excluded family only when no other scheduled candid
   const deepseek = catalogRow('deepseek/deepseek-v4-flash-0731');
   const zai = catalogRow('z-ai/glm-5.3-flash');
   const data = { models: [
-    aaRow('deepseek/deepseek-v4-flash-0731', 40, { family_key: deepseek.id, aa_metadata: { openrouter_api_id: deepseek.id } }),
-    aaRow('z-ai/glm-5.3-flash', 40, { family_key: zai.id, aa_metadata: { openrouter_api_id: zai.id } }),
+    { id: 'deepseek-v4-flash-0731::max', family_key: 'deepseek-v4-flash-0731', org: 'DeepSeek', benchmarks: { epoch_eci: 154.45 } },
+    { id: 'glm-5.3-flash::default', family_key: 'glm-5.3-flash', org: 'Z.ai', benchmarks: { epoch_eci: 153.76 } },
   ] };
   assert.equal(selectModelForWorker([deepseek, zai], data, {
     scheduled: true, critic: true, producers: [zai.id], excludeModels: [deepseek.id],

@@ -4,18 +4,17 @@ import assert from 'node:assert/strict';
 import { FREE_ROUTER_WORKERS, freeRouterCandidates, selectModel, selectModelForWorker } from '../ops/rebuild-2026-09/bin/worker-policy.mjs';
 import { selectProducerCritic } from '../ops/daily/policy.mjs';
 
-const aa = (id, score) => ({ id, aa_model_id: id, family_key: id.split('::')[0], org: 'Example', benchmarks: { aa_intelligence_index: score } });
-// Real variant scores (17 Sep 2026): Kimi K3 max 43.8 / low 30.5, Qwen3.8 27B xhigh 33.9, Union Alpha unscored; GLM-5.3 Flash on OpenRouter.
-const dataset = { models: [aa('kimi-k3::max', 43.8), aa('kimi-k3::low', 30.5), aa('qwen3.8-27b::xhigh', 33.9), { id: 'union-alpha::default', family_key: 'union-alpha', benchmarks: {} },
-  { ...aa('glm-5.3-flash::default', 41.9), aa_metadata: { openrouter_api_id: 'z-ai/glm-5.3-flash' } }] };
+const eci = (id, org, score) => ({ id, org, family_key: id.split('::')[0], benchmarks: { epoch_eci: score } });
+const dataset = { models: [eci('kimi-k3::max', 'Moonshot AI', 158.55), eci('kimi-k3::low', 'Moonshot AI'),
+  eci('qwen3.8-27b::xhigh', 'Qwen', 152.69), eci('union-alpha::default', 'Stealth'), eci('glm-5.3-flash::default', 'Z.ai', 153.76)] };
 const catalog = [{ id: 'z-ai/glm-5.3-flash', pricing: { prompt: '0.00000009', completion: '0.0000003' } }];
 const healthy = { models: { 'kimi-k3': { usable: true, rank: 0 }, 'qwen3.8-27b': { usable: true, rank: 1 } }, union_alpha: { available: true, ranked_api: [{ key: 'ua-openrouter', health: 'healthy' }] } };
 
-test('CR-66.3: a free router worker qualifies by the AA score of the variant it runs, and only while healthy', () => {
+test('CR-66.3: a free router worker qualifies by its exact family ECI, and only while healthy', () => {
   const free = freeRouterCandidates(dataset, healthy);
-  // Kimi K3 runs at max (Moonshot's documented default, sent explicitly) → 43.8, not the family minimum 30.5.
-  assert.deepEqual(free.map((c) => [c.id, c.aa_intelligence_index, c.reasoning_effort, c.input_per_1m + c.output_per_1m]), [['chutes/moonshotai/Kimi-K3-TEE', 43.8, 'max', 0]]);
-  // Qwen3.8 27B (33.9 < 34) and Union Alpha (no AA index) stay out although healthy.
+  // The ECI is family-level. The runner still sends the configured max effort.
+  assert.deepEqual(free.map((c) => [c.id, c.epoch_eci, c.reasoning_effort, c.input_per_1m + c.output_per_1m]), [['chutes/moonshotai/Kimi-K3-TEE', 158.55, 'max', 0]]);
+  // Qwen3.8 27B (152.69 < 152.78) and Union Alpha (no Epoch ECI) stay out although healthy.
   assert.equal(FREE_ROUTER_WORKERS.length, 3);
   assert.deepEqual(freeRouterCandidates(dataset, { ...healthy, models: { 'kimi-k3': { usable: false, rank: 0 } } }), []);
   assert.deepEqual(freeRouterCandidates(dataset, null), []);
@@ -48,12 +47,12 @@ test('CR-66.3 + CR-73.4: the free route is spent on the critic; the producer sta
   assert.equal(selectModelForWorker(catalog, dataset, { scheduled: true, freeRouter, excludeModels: ['chutes/moonshotai/Kimi-K3-TEE'] }).id, 'z-ai/glm-5.3-flash');
   // Unhealthy free workers: the paid pool as before. Unscheduled or pinned calls never get a router worker.
   assert.equal(selectModel(catalog, dataset, { scheduled: true, freeRouter: freeRouterCandidates(dataset, {}) }).id, 'z-ai/glm-5.3-flash');
-  assert.equal(selectModel(catalog, dataset, { scheduled: false, freeRouter }).id, 'z-ai/glm-5.3-flash');
+  assert.throws(() => selectModel(catalog, dataset, { scheduled: false, freeRouter }), /No supported viable/);
 });
 
 test('CR-66.3 + CR-73.4: the daily run report pairs a paid producer with the free different-family critic', () => {
   const free_router = freeRouterCandidates(dataset, healthy);
-  const paid = [{ id: 'deepseek/deepseek-v4-flash-0731', family: 'deepseek', aa_intelligence_index: 34.5, input_per_1m: 0.06, output_per_1m: 0.12 }];
+  const paid = [{ id: 'deepseek/deepseek-v4-flash-0731', family: 'deepseek', epoch_eci: 154.45, input_per_1m: 0.06, output_per_1m: 0.12 }];
   const pair = selectProducerCritic({ free_router, free_verified: [], cheap_verified: paid });
   // The report must name the pair the selector takes (CR-73.4), not the one CR-66.3 took.
   assert.deepEqual([pair.producer.id, pair.critic.id], ['deepseek/deepseek-v4-flash-0731', 'chutes/moonshotai/Kimi-K3-TEE']);
@@ -61,13 +60,13 @@ test('CR-66.3 + CR-73.4: the daily run report pairs a paid producer with the fre
     ['chutes/moonshotai/Kimi-K3-TEE', 'deepseek/deepseek-v4-flash-0731']);
   // Only the free route is viable at all: it produces, and there is no different-family critic — fail closed.
   assert.throws(() => selectProducerCritic({ free_router, free_verified: [], cheap_verified: [] }), /no different-family critic/);
-  assert.equal(selectProducerCritic({ free_router: [], free_verified: [], cheap_verified: [...paid, { id: 'z-ai/glm-5.3-flash', family: 'z-ai', aa_intelligence_index: 41.9, input_per_1m: 0.09, output_per_1m: 0.3 }] }).producer.id, 'deepseek/deepseek-v4-flash-0731');
+  assert.equal(selectProducerCritic({ free_router: [], free_verified: [], cheap_verified: [...paid, { id: 'z-ai/glm-5.3-flash', family: 'z-ai', epoch_eci: 153.76, input_per_1m: 0.09, output_per_1m: 0.3 }] }).producer.id, 'deepseek/deepseek-v4-flash-0731');
 });
 
 test('CR-67.3: the critic fallback re-offers excluded paid models but never a free route that already failed in this run', () => {
   const freeRouter = freeRouterCandidates(dataset, healthy);
   const deepseek = { id: 'deepseek/deepseek-v4-flash-0731', pricing: { prompt: '0.00000006', completion: '0.00000012' } };
-  const data = { models: [...dataset.models, { ...aa('deepseek-v4-flash-0731::default', 34.5), aa_metadata: { openrouter_api_id: deepseek.id } }] };
+  const data = { models: [...dataset.models, eci('deepseek-v4-flash-0731::default', 'DeepSeek', 154.45)] };
   // Producer GLM (z-ai); Kimi (free) and DeepSeek (paid) both failed earlier in the run → DeepSeek is retried, not Kimi.
   const critic = selectModelForWorker([...catalog, deepseek], data, { scheduled: true, critic: true, freeRouter, producers: ['z-ai/glm-5.3-flash'],
     excludeModels: ['chutes/moonshotai/Kimi-K3-TEE', deepseek.id] });

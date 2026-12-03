@@ -16,7 +16,7 @@ async function mockRunner(args) {
   } : { rows: [{ id: 'fixture:1', status: 'mismatch', note: 'synthetic disagreement requiring resolution' }] };
   const body = JSON.stringify(object) + '\n';
   await writeFile(out, body);
-  await writeFile(out + '.meta.json', JSON.stringify({ actual_model: critic ? 'z-ai/fixture' : 'deepseek/fixture', output_sha256: sha256(body), qualification: { id: critic ? 'z-ai/fixture' : 'deepseek/fixture', aa_intelligence_index: 34, input_per_1m: 0, output_per_1m: 0 } }));
+  await writeFile(out + '.meta.json', JSON.stringify({ actual_model: critic ? 'z-ai/fixture' : 'deepseek/fixture', output_sha256: sha256(body), qualification: { id: critic ? 'z-ai/fixture' : 'deepseek/fixture', epoch_eci: 155, input_per_1m: 0, output_per_1m: 0 } }));
 }
 
 test('a critic pass quarantines producer disagreement without retrying or blacklisting a careful producer', async () => {
@@ -64,13 +64,17 @@ test('one disputed source row is dropped while independently checked neighbors c
 test('same-family critic and below-gate receipt cannot produce an acceptance fingerprint', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'bh-gauntlet-qualification-'));
   try {
-    for (const mode of ['same-family', 'unqualified']) {
+    for (const mode of ['same-family', 'unqualified', 'legacy-only']) {
       const runner = async (args) => {
         await mockRunner(args);
         const path = args[args.indexOf('--out') + 1] + '.meta.json';
         const meta = JSON.parse(await readFile(path, 'utf8'));
         if (mode === 'same-family' && args.includes('--critic')) { meta.actual_model = 'deepseek/other'; meta.qualification.id = meta.actual_model; }
-        if (mode === 'unqualified') meta.qualification.aa_intelligence_index = 22.9; // CR-634: v5.0 floor 23
+        if (mode === 'unqualified') meta.qualification.epoch_eci = 152.77;
+        if (mode === 'legacy-only') {
+          delete meta.qualification.epoch_eci;
+          meta.qualification.aa_intelligence_index = 99;
+        }
         await writeFile(path, JSON.stringify(meta));
       };
       const result = await reviewArtifact({ runDir: dir, artifactId: mode, rows, sources, criteria: ['fixture'], runner, maxRounds: 1 });

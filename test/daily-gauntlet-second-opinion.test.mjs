@@ -34,7 +34,7 @@ function scriptedRunner(producers, calls, critics = []) {
     }
     const body = JSON.stringify(object) + '\n';
     await writeFile(out, body);
-    await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body), qualification: { id: model, aa_intelligence_index: 40, input_per_1m: 0.1, output_per_1m: 0.5 } }));
+    await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body), qualification: { id: model, epoch_eci: 155, input_per_1m: 0.1, output_per_1m: 0.5 } }));
   };
 }
 const producerCalls = (calls) => calls.filter((a) => !a.includes('--critic'));
@@ -101,7 +101,7 @@ test('worker selection honours avoidFamilies', () => {
   const catalog = [GLM, DEEPSEEK].map((id) => ({ id, pricing: { prompt: '0.0000001', completion: '0.0000002' }, supported_parameters: ['response_format'] }));
   const base = (id) => id.split('/')[1];
   const dataset = { models: catalog.map(({ id }) => ({ id: `${base(id)}::default`, aa_model_id: `${base(id)}::default`,
-    family_key: base(id), org: 'Example', aa_metadata: { openrouter_api_id: id }, benchmarks: { aa_intelligence_index: 40 } })) };
+    family_key: base(id), org: id.split('/')[0], aa_metadata: { openrouter_api_id: id }, benchmarks: { aa_intelligence_index: 40, epoch_eci: 155 } })) };
   const first = selectModel(catalog, dataset, { scheduled: true, freeRouter: [] }).id;
   const other = selectModel(catalog, dataset, { scheduled: true, freeRouter: [], avoidFamilies: [first.split('/')[0]] }).id;
   assert.notEqual(other.split('/')[0], first.split('/')[0]);
