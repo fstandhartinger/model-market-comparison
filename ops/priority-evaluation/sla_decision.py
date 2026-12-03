@@ -80,6 +80,12 @@ STRAY_REASONS = ("delivered", "decided_elsewhere", "order_changed")
 CLOSEOUT_TRIES = 12  # close-out steps after a final decision are retried each cycle, at most this often (~1 h)
 
 
+# Both delay templates (autopickup-delay-template.txt, autopickup-delay-status-template.txt) already offer the
+# customer a full refund on reply; the card says so (Telegram #20790, 2 Dec 2026). The rendered card must stay
+# <= 500 characters (notify card v2; test_approval_card_send checks it with the real CLI).
+REFUND_OFFER = "mit Rückzahlungsangebot"
+
+
 def caption(row: dict, deadline: str, delay_eta: datetime | None = None, *, eta_planned: bool = False) -> str:
     """Show the persisted plan. A preview without a plan looks up the current owner ETA."""
     if owner_managed(row):
@@ -97,8 +103,8 @@ def caption(row: dict, deadline: str, delay_eta: datetime | None = None, *, eta_
                                     ).replace(" für the customer,", " für den Kunden,")
     return (f"🧑 DU BIST DRAN\n{context}\n\n🧑 Für dich\n"
             "- Vorschlag: Verspätungsmail.\n"
-            f"  Effect: Verspätungsmail (empfohlen) = {delay_choice}, kostenlos. "
-            f"Zurückzahlen = {money} zurück, endgültig. Nichts tun = nichts geht raus.\n"
+            f"  Effect: Verspätungsmail (empfohlen) = {delay_choice} {REFUND_OFFER}, kostenlos. "
+            f"Zurückzahlen = {money}, endgültig. Nichts tun = nichts geht raus.\n"
             f"  Why: Der Kunde wartet seit {SLA_DECISION_HOURS} h; die Frist endet {deadline}.\n"
             "  Steps:\n  1. Tippe Verspätungsmail, Zurückzahlen oder Nichts tun.\n"
             "  Time: 1 Minute. Die Buttons laufen nach 24 h ab, damit eine alte Karte nie handelt; "
