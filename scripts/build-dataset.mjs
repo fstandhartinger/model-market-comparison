@@ -31,10 +31,17 @@ function stripVendor(s) {
   // allow-list: a fixed list previously split 18 benchmark/price identities
   // such as stepfun/step-3.7-flash and inclusionai/ling-2.6.
   if (x.includes("/")) x = x.slice(x.indexOf("/") + 1);
-  return x.replace(/:free$/i, "");
+  return x.replace(OPENROUTER_SERVING_SUFFIX_RE, "");
 }
 
-const stableOpenRouterId = (id) => String(id || "").replace(/^~/, "").replace(/:free$/i, "");
+// OpenRouter lists ":free" and (since 2026-12-03) ":tee" SKUs as separate catalog entries of the SAME model: same
+// canonical_slug and repository, served free of charge or inside a confidential-compute enclave. They are serving
+// tiers, not other models, so the identity strips them (CR-923, daily self-heal 2026-12-03: z-ai/glm-5.3-flash:tee
+// lost its only offer because its id never matched the AA row's exact alias, and deepseek/deepseek-v4.1-flash-1017:tee
+// minted a phantom "-tee" family). Offers keep the raw SKU id (see the provider-scope key below), and the tee flag
+// still follows TEE_OR_PROVIDERS only: a SKU name is not a reviewed confidential-compute claim.
+const OPENROUTER_SERVING_SUFFIX_RE = /:(?:free|tee)$/i;
+const stableOpenRouterId = (id) => String(id || "").replace(/^~/, "").replace(OPENROUTER_SERVING_SUFFIX_RE, "");
 
 const REASONING_CONFIG_RE = /\b(?:non[- ]?reasoning|reasoning|adaptive|thinking|x\s?high|xhigh|high|medium|low|minimal|max)(?:\s+effort)?\b/i;
 const SERVING_ANNOTATION_RE = /^(?:fireworks|azure direct|eu data zone|short context|long context|fast mode|none)$/i;
