@@ -1,6 +1,6 @@
 // Fable pass 31 (2026-09-22): the surfaces that changed after pass 30 — the launch-day model pages (CR-123–CR-126), the preliminary
 // Union Alpha page (CR-127.4) and the Compare page's "not measured yet" state (CR-122). F-161: a Composite built on fewer than three
-// of its seven inputs wears the Overview's "◔ Thin data · n/7" tag beside the number, and with no input at all no number is printed.
+// of its inputs wears the Overview's "◔ Thin data · n/<slot count>" tag beside the number (CR-906: the denominator is COMPOSITE_DEFINITION.slotCount), and with no input at all no number is printed.
 // F-162: a model whose only offer carries no price never gets a card headed "Top 0 cheapest providers". F-166: the "not measured yet"
 // panel says only what the page head does not. Source-level pins, like test/fable-pass30.test.mjs.
 import { test } from 'node:test';
@@ -25,7 +25,8 @@ test('CR-139.4: attached-only evidence does not qualify a model-specific Composi
 });
 
 test('F-161: a thin Composite carries the Overview\'s tag beside the number, outside the value element', () => {
-  assert.match(page, /tag=\{isThinComposite\(clientModel\) \? <span className="bh-thin-tag" data-bh-composite-thin data-composite-inputs=\{compositeInputs\} title=\{thinCompositeNote\(clientModel\)\}><span aria-hidden="true">◔<\/span>&nbsp;Thin data · \{compositeInputs\}\/7<span className="sr-only">\{thinCompositeNote\(clientModel\)\}<\/span><\/span> : undefined\}/);
+  assert.match(page, /tag=\{isThinComposite\(clientModel\) \? <span className="bh-thin-tag" data-bh-composite-thin data-composite-inputs=\{compositeInputs\} title=\{thinCompositeNote\(clientModel\)\}><span aria-hidden="true">◔<\/span>&nbsp;Thin data · \{compositeInputs\}\/\{COMPOSITE_DEFINITION\.slotCount\}<span className="sr-only">\{thinCompositeNote\(clientModel\)\}<\/span><\/span> : undefined\}/);
+  assert.match(page, /import \{ COMPOSITE_DEFINITION \} from "\.\.\/\.\.\/\.\.\/lib\/composite\.mjs";/, 'the denominator comes from the one Composite definition');
   assert.match(value, /tag\?: ReactNode/);
   assert.match(value, /<div className="flex flex-wrap items-baseline gap-x-2"><p className="text-4xl font-bold tabular" data-bh-composite-value>\{num\(shown\)\}<\/p>\{tag\}<\/div>/, 'the tag is a sibling of the value, so data-bh-composite-value stays a bare number');
 });
