@@ -1,0 +1,14 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "a1772b849a7a86c1e3d7fccf587e691261244043ec0764b429cc417ef0715e69",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:DeepSeek-V3:longbench::2", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Read-only review cannot independently recompute row or artifact hashes or re-execute transport and qualification checks; those owner-side checks are assumed per the packet."
+  ],
+  "missing_evidence": []
+}

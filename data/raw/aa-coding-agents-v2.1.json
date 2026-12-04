@@ -25,32 +25,6 @@
   "completeness_note": "Complete v2.1 benchmarkRows only. v1.4, v1.5 and v2.0 remain separate dated snapshots (v1.4 feeds the unchanged Composite); versions use different components and must never be combined or compared as one scale.",
   "rows": [
     {
-      "source_id": "3a3258eaf545a337b6138a06e5e7f743",
-      "model_name": "GPT-6 Luna (Max)",
-      "harness": "Claude Code",
-      "score": 0.222159313565765,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.221381818181818,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.344086021505376,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.101010101010101,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
       "source_id": "bee6601c0f98dfc96670b3f571896461",
       "model_name": "GLM-5.3-Flash (Max)",
       "harness": "Qwen Code",
@@ -415,32 +389,6 @@
       ]
     },
     {
-      "source_id": "e00a520b90336304cd56ead289bb59f2",
-      "model_name": "Beam 1.0",
-      "harness": "Mirror",
-      "score": 0.154770250896058,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.0475626262626263,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.376344086021506,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.0404040404040404,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
       "source_id": "ccbc84fee48d3dad8838002184be5448",
       "model_name": "GLM-5.3-Flash",
       "harness": "Devin CLI",
@@ -462,6 +410,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.363636363636364,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "e00a520b90336304cd56ead289bb59f2",
+      "model_name": "Beam 1.0",
+      "harness": "Mirror",
+      "score": 0.154770250896058,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.0475626262626263,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.376344086021506,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.0404040404040404,
           "weight": 0.333333333333333
         }
       ]
@@ -1377,27 +1351,27 @@
       ]
     },
     {
-      "source_id": "8af1e279b720966f0d7d0edb8de49b56",
-      "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "Pi",
-      "score": 0.29843260834148,
+      "source_id": "3a3258eaf545a337b6138a06e5e7f743",
+      "model_name": "GPT-6 Luna (Max)",
+      "harness": "Claude Code",
+      "score": 0.222159313565765,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.154502777777778,
+          "score": 0.221381818181818,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.473118279569893,
+          "score": 0.344086021505376,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.267676767676768,
+          "score": 0.101010101010101,
           "weight": 0.333333333333333
         }
       ]
@@ -1424,6 +1398,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.646464646464647,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "8af1e279b720966f0d7d0edb8de49b56",
+      "model_name": "GLM-5.3-Flash (Max)",
+      "harness": "Pi",
+      "score": 0.29843260834148,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.154502777777778,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.473118279569893,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.267676767676768,
           "weight": 0.333333333333333
         }
       ]

@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "b01b449485833ce6955dd8272fc1fbef8afe1dcf7d8a050ca7e50e76eb5f7a9f",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner executes SHA-256, transport and qualification checks; I cannot recompute hashes or run commands in this read-only review.",
+    "Source.published_at is null because the captured source packet does not include a publication date field; I verified source date via retrieved_at and the arXiv 2412 identifier rather than a published_at value.",
+    "The snapshot-2026-09-10 suffix in benchmark_id is part of the fixed required row identity; the paper source names SWE-Bench Verified without a snapshot, so I treated it as an internal label rather than a source-published benchmark version."
+  ],
+  "missing_evidence": []
+}

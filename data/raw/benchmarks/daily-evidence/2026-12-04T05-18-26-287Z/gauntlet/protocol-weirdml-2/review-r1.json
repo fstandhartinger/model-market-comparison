@@ -1,0 +1,46 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "weirdml::2-version-identity",
+      "severity": "blocker",
+      "location": "row weirdml::2 version, version_guard, version_status, status",
+      "evidence": "SOURCE 1 (https://htihle.github.io/weirdml.html) states 'WeirdML v3' and 'WeirdML (v3) is an agentic benchmark featuring 11 complex hand-made tasks', with 'Previous versions: WeirdML v2 · WeirdML v1'. The row claims version '2', version_guard 'Verify the published version 2 before reading results', status 'active', version_status 'published'. The current published protocol is v3, not v2; v2 appears only as a previous-version link, so the row's claimed current published identity is contradicted and a changed release version cannot silently reuse the existing identity.",
+      "repair": "Update the row to WeirdML v3 (version '3', v3 metric/description, superseded_by null), or if this row is intentionally the v2 board, mark it as historical/retained, set superseded_by to our registry id for the WeirdML v3 successor, and supply v2-specific protocol evidence for its metric and description."
+    },
+    {
+      "id": "weirdml::2-metric",
+      "severity": "blocker",
+      "location": "row weirdml::2 scoring.metric",
+      "evidence": "SOURCE 1 defines the official score as '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value', with each of '11 tasks' weighted equally, effective scores including normalization and hint penalties and 'not raw accuracy'. The row's metric 'Average Max Accuracy: ... maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks' does not match this scoring rule and names 17 tasks instead of 11. Source 3's value-scale summary is admissible only for unit/range and cannot establish this metric.",
+      "repair": "Replace scoring.metric with the actual protocol scoring rule for the board being registered (for v3, the 80/20 normalized-area-over-11-tasks rule), or provide the WeirdML v2 protocol text if this row is intentionally the v2 board."
+    },
+    {
+      "id": "weirdml::2-description",
+      "severity": "major",
+      "location": "row weirdml::2 description",
+      "evidence": "SOURCE 1 describes WeirdML v3 as an 'agentic benchmark featuring 11 complex hand-made tasks' to 'explore and understand unfamiliar data, develop machine learning and data analysis pipelines and produce appropriate results despite limited data, unspecified goals and/or very limited feedback'. The row's description adds 'write, run, and iteratively improve PyTorch code under fixed compute and time limits', which is not in the protocol excerpt and is a different description.",
+      "repair": "Align description to the protocol text for the actual board version, or provide the v2 protocol page if the row is intentionally the v2 board."
+    },
+    {
+      "id": "weirdml::2-superseded_by",
+      "severity": "major",
+      "location": "row weirdml::2 superseded_by",
+      "evidence": "SOURCE 1 names WeirdML v3 as the current board and lists 'Previous versions: WeirdML v2 · WeirdML v1'. For a row identifying WeirdML v2, superseded_by: null is a mismatch because the protocol names a successor. Source 2's 9 changed avg_acc values can support status 'active', but supersession is read independently: a board can be superseded and still reported.",
+      "repair": "Set superseded_by to our registry id for the WeirdML v3 successor board (the exact registry id is not supplied in the packet), or change the row to the current v3 board where superseded_by null would be correct."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I could not recompute hashes or execute the owner's transport/qualification checks; row binding sha256 and owner checks are accepted as stated.",
+    "The packet does not state whether weirdml::2 is intended as the WeirdML v2 board or as a current WeirdML row with an erroneous version; either way the row is inconsistent with SOURCE 1, and the exact repair depends on that intent.",
+    "Source 2 and Source 3 are generated summaries, not maintainer text; per the criteria I used them only for status-active and unit/range judgements respectively, not for metric, version, or description.",
+    "The successor board's registry id is not supplied, so the repair cannot name the exact superseded_by value."
+  ],
+  "missing_evidence": []
+}

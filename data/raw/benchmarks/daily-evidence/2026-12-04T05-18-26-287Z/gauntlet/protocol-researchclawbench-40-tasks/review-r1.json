@@ -1,0 +1,25 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "researchclawbench::40-tasks",
+      "severity": "major",
+      "location": "version / version_status",
+      "evidence": "Row declares version_status='published' and version='40-tasks'. The provided protocol excerpts (Source 1 home page, Source 3 README) publish no release identifier for this board: only task-count badges ('Tasks-40', '40 tasks total'), the conference acceptance 'AAAI 2027', and an arXiv id; Source 2 app.js and Source 4/5 leaderboard summaries expose no version field. Per criterion c2, a board whose protocol publishes no release identifier is 'snapshot', with a dated snapshot-<date> version, so 'published' is a mismatch.",
+      "repair": "Set version_status to 'snapshot' and set version to a dated snapshot identity based on the packet retrieval date (e.g., snapshot-2026-12-04), or cite a concrete maintainer-published release identifier from the full protocol if one exists outside the excerpts."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently recompute owner SHA-256 hashes or execute transport/qualification checks; the supplied owner hashes and producer receipt are accepted as binding.",
+    "The version_status finding rests on the absence of a release identifier in the bounded protocol excerpts; a release identifier in the unexcerpted full page would require re-review.",
+    "The notes field includes details (Pass@1 as the page default; coverage 33-40 of 40 on 2026-09-21) not directly verifiable from the provided excerpts; I treated them as retained context rather than fresh claims, so they do not affect the verdict.",
+    "The home page excerpt's 'No scored runs yet.' text appears to be a static placeholder and was not treated as contradicting the leaderboard payload summary."
+  ],
+  "missing_evidence": []
+}

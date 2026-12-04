@@ -1,0 +1,49 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "d85ac11c07257cd5f86fa0db683e1c0a1347bdb57e922f18826eb44ff6233825",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 source.published_at",
+      "evidence": "Artifact sets source.published_at to null, but the captured source header explicitly states 'Introducing: Devstral 2 and Mistral Vibe CLI. December 9, 2025 By Mistral'.",
+      "repair": "Set source.published_at to 2025-12-09, or document why the explicit blog publication date is not used."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 source.published_at",
+      "evidence": "Artifact sets source.published_at to null, but the captured source header explicitly states 'Introducing: Devstral 2 and Mistral Vibe CLI. December 9, 2025 By Mistral'.",
+      "repair": "Set source.published_at to 2025-12-09, or document why the explicit blog publication date is not used."
+    },
+    {
+      "id": "f3",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 benchmark_id / benchmark version",
+      "evidence": "Artifact benchmark_id is 'swe-bench-verified::snapshot-2026-09-10', but the captured source only says 'SWE-bench Verified' and contains no 'snapshot' or '2026-09-10' text.",
+      "repair": "Supply primary evidence identifying snapshot-2026-09-10, or remove/adjust the unsupported snapshot suffix so benchmark version is exactly what the source supports."
+    },
+    {
+      "id": "f4",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 benchmark_id / benchmark version",
+      "evidence": "Artifact benchmark_id is 'swe-bench-verified::snapshot-2026-09-10', but the captured source only says 'SWE-bench Verified' and contains no 'snapshot' or '2026-09-10' text.",
+      "repair": "Supply primary evidence identifying snapshot-2026-09-10, or remove/adjust the unsupported snapshot suffix so benchmark version is exactly what the source supports."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-side SHA-256, transport, and qualification checks are outside my read-only review; I treat the supplied row hashes as binding.",
+    "Exact source_id/model_id strings such as 'mistralai/Devstral-2-123B-Instruct-2512' and 'devstral-2-123b::default' are not verbatim in the blog; blog text 'Devstral 2', 'Devstral Small 2', 123B/24B, and 'devstral-2512' support the identity, but the registry mapping is not independently evidenced.",
+    "The blog date 'December 9, 2025' is human-readable; I assume the ISO mapping 2025-12-09 for repair purposes."
+  ],
+  "missing_evidence": []
+}
