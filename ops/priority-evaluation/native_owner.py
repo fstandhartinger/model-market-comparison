@@ -108,6 +108,11 @@ SUPPLEMENTS: tuple[dict[str, Any], ...] = (
      # Exact-order native-owner routing only (ORDERS); not a pre-payment intake classification for repeat orders (CR-929).
      "intake_admission": False,
      "precedents": ("fastlane-native-9dcbe84d", "fastlane-native-3613f4c1")},
+    {"family": "apus_reflex", "module": "apus_reflex_runtime_supplement.py",
+     "repos": ("huggingface.co/gump2049/apus_reflex2.2",),
+     # Exact-order native-owner routing only (ORDERS); not a pre-payment intake classification for repeat orders (CR-932).
+     "intake_admission": False,
+     "precedents": ("fastlane-native-7aa24bfa", "fastlane-native-9d598cb6")},
     {"family": "minimodels_decision", "module": "minimodels_decision_runtime_supplement.py",
      "repos": ("huggingface.co/minimodels-ai/decision-1.0",),
      "precedents": ("fastlane-native-f62aeab1",)},
