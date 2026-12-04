@@ -236,10 +236,13 @@ def test_confirmation_sent_once_per_recipient_and_template(env):
     assert f"Reference: {site_ref(env['db'], a)}" in body and "Benchmarks: JevBench, AudioJevBench" in body and "Position in the regular queue: 3" in body
     assert "The top 10 are re-evaluated with every release; other models on a slower schedule." in body
     assert "We apologise" in body and "ranked #14" in body
-    assert "https://benchmarkheaven.com/submit" in body and "If you did not submit this, ignore this email." in body
+    assert "If you did not submit this, ignore this email." in body
+    assert "fast lane" not in body.lower() and "https://benchmarkheaven.com/submit" not in body  # N183: no text-lane promise
     assert body.rstrip().endswith("— Florian, Benchmark Heaven") and "{{" not in body
     _, body2 = ib.render_confirmation({"id": a, "submission_id": sql(env["db"], f"SELECT submission_id FROM bh_model_submissions WHERE id='{a}'"), "model_name": "Mine", "benchmarks": ["jevbench"], "followup_rank": 4}, 1)
     assert "apologise" not in body2
+    _, body3 = ib.render_confirmation({"id": a, "submission_id": "x", "model_name": "Pic", "benchmarks": ["jevbench", "imagejevbench"], "followup_rank": None}, 2)
+    assert "If you need ImageJevBench results sooner, a paid fast lane is available at https://benchmarkheaven.com/submit" in body3
 
 
 def test_cooldown_defers_receipt_until_it_lapses(env):

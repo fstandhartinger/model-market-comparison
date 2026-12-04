@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, SPLIT_FAST_LANE_MESSAGE, TEXT_CHECKOUT_PAUSED_MESSAGE,
+  BENCHMARK_LABELS, FOLLOWUP_BENCHMARKS, fastLaneSubset, followupValue, isPriorityCheckoutPaused, slowScheduleNotice, SPLIT_FAST_LANE_MESSAGE, TEXT_CHECKOUT_PAUSED_MESSAGE, textOfferAdmitsApi, textOfferForSubmission,
   type FollowupBenchmark, type FollowupOption, type TextCheckoutOffer,
 } from '../lib/submission-shared.mjs';
 
@@ -53,8 +53,8 @@ export function ModelSubmissionForm({ followups, formToken, prices, testMode, te
   const fastBenchmarks = fastLaneSubset(benchmarks);
   const audioTicked = benchmarks.includes('audiojevbench');
   const audioOnly = benchmarks.length > 0 && fastBenchmarks.length === 0;
-  const apiTextOffer = textCheckoutOffer?.mode === 'scores_only' && textCheckoutOffer.apiEndpoints === true;
-  const textOffer = benchmarks.includes('jevbench') && (!apiUrl.trim() || apiTextOffer) ? textCheckoutOffer : null;
+  const apiTextOffer = textOfferAdmitsApi(textCheckoutOffer);
+  const textOffer = textOfferForSubmission(textCheckoutOffer, { benchmarks, apiUrl }); // N183: same rule as checkout
   const scoresOnly = textOffer?.mode === 'scores_only';
   const checkoutPaused = isPriorityCheckoutPaused(benchmarks, Boolean(textOffer));
   const fastActive = fastLane && !audioOnly && !checkoutPaused;
