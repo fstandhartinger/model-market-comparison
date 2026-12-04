@@ -2,13 +2,11 @@
 // Merge all raw data sources into a single normalized dataset.json.
 // Output shape is documented in data/SCHEMA.md and consumed by the DB seeder
 // (scripts/seed-db.mjs) and as the app's bundled fallback dataset.
-import { aaKeyFrozen, stickyAaFamilyKey } from "../lib/aa-identity.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { cacheReadPriceOutliers } from "../lib/effective-cost.mjs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { aaSpeed } from "../lib/aa-speed.mjs";
 import { collapseDuplicateEndpoints, perMillion } from "../lib/openrouter-endpoints.mjs";
 import { normalizeOpenRouterPriceOverrides } from "../lib/openrouter-pricing.mjs";
 import { deterministicFamilyRepresentative } from "../lib/family-representative.mjs";
@@ -405,36 +403,8 @@ const isOpenWeights = (org, key) => {
   return !CLOSED_ORGS.has(org);
 };
 
-// The public AA feed currently contains two demonstrably incorrect repository
-// URLs (the model names and repository sizes disagree). Preserve the source URL
-// for auditability, but use the verified checkpoint identity for joins and for
-// the generated dataset so an 8B/12B checkpoint cannot contaminate a 70B/4B row.
-const AA_HF_URL_CORRECTIONS = {
-  "aa83359a-d804-4f0b-b5bf-dc637711c26f": {
-    url: "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct",
-    reason: "AA source points Llama 3 Instruct 70B at the 8B repository",
-  },
-  "222fb320-6e55-4672-846a-b6d5a24a45f4": {
-    url: "https://huggingface.co/google/gemma-3-4b-it",
-    reason: "AA source points Gemma 3 4B Instruct at the 12B repository",
-  },
-  "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb": {
-    url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
-    license_name: "MIT",
-    license_url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/README.md",
-    reason: "AA had not yet published repository/licence metadata at release; Xiaomi's official model card declares MIT",
-  },
-};
-
-// Release-day cross-catalog corrections are keyed by AA UUID and require an
-// exact OpenRouter product id. This avoids family/name joins, which would also
-// match the separately priced UltraSpeed and Flash products.
-const AA_OPENROUTER_ID_CORRECTIONS = {
-  "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb": {
-    id: "xiaomi/mimo-v2.6-pro",
-    reason: "AA had not yet published its OpenRouter id at release; OpenRouter's public catalog lists the exact MiMo-V2.6-Pro product",
-  },
-};
+// CR-933: the AA-UUID-keyed Hugging Face / OpenRouter corrections are applied in data/raw/model-identity.json
+// (exported from the corrected build), so they no longer live here.
 
 // These source feeds publish a bare product identity even though AA's model
 // leaderboard names the same default-thinking configuration explicitly. Keep
@@ -553,19 +523,14 @@ async function build() {
   // Discovery artifacts must retain valid version identities and source evidence
   // even before phase 05 adds their scores to the consumer dataset.
   await import('./validate-benchmark-registry.mjs');
-  const aa = await readJSON("artificialanalysis.json");
-  // CR-634: AA Intelligence Index v5.0 (Florian, card #19017). The v4.x snapshot of 2026-10-27 is frozen beside it: it feeds
-  // the labelled v4→v5 estimates for models AA has not rescored, and the Coding/Math Index AA withdrew with v5.
-  const aaV4 = await readJSON("artificialanalysis-v4.json");
-  const aaEfficiencyV4 = await readJSON("aa-efficiency-v4.json");
-  const { aaIntelligenceRecords, frozenV4IndexValues } = await import("../lib/aa-index-surrogate.mjs");
-  const aaIntelligence = aaIntelligenceRecords({ current: aa, frozenV4: aaV4 });
-  const aaFrozenV4 = frozenV4IndexValues(aaV4);
-  if (!aaIntelligence.fit.comparable) console.warn(`! AA v4→v5 fit failed its gate (${aaIntelligence.fit.reason}); v4-only models get no AA Intelligence value`);
-  console.log(`AA Intelligence Index v${aa.index_version}: ${[...aaIntelligence.byId.values()].filter((r) => r.status === "measured").length} measured, ${[...aaIntelligence.byId.values()].filter((r) => r.status === "estimated").length} estimated from v4 (isotonic fit on ${aaIntelligence.fit.bridge_count} models, leave-one-out MAE ${aaIntelligence.fit.loo?.mae?.toFixed(2) ?? "n/a"})`);
+  // CR-933 (CR-906 follow-up): the retired legacy AA model feed is no longer read. The catalog rows it used to create
+  // keep their published identity through data/raw/model-identity.json (ids, names, exact OpenRouter/HF join ids).
+  const modelIdentity = await readJSON("model-identity.json");
+  if (modelIdentity.schema !== "model-identity/1" || modelIdentity.rows?.length !== modelIdentity.count || !modelIdentity.count) {
+    throw new Error("data/raw/model-identity.json is missing or invalid");
+  }
   const da = await readJSON("designarena.json");
   const or = await readJSON("openrouter.json");
-  const aaEfficiency = await readJSON("aa-efficiency.json");
   const openrouterEfficiency = await readJSON("openrouter-efficiency.json");
   const chutesEfficiency = await readJSON("chutes-efficiency.json");
   const aws = await readJSON("aws-bedrock.json");
@@ -601,141 +566,41 @@ async function build() {
   const copilot = await readJSON("github-copilot.json");
   const claude = await readJSON("claude-code.json");
 
-  // --- ArtificialAnalysis: benchmark + reference pricing, per exact variant ---
-  // The public leaderboard metadata is authoritative for weights/licensing and
-  // for its exact OpenRouter id. Never infer those fields from the lab name.
+  // --- Catalog identity (CR-933): rows formerly created by the legacy AA model feed ---
+  // Same row skeleton as before, without any AA field. `catalog_identity` is internal (joins only) and is
+  // removed before the dataset is written.
   const aaOrCandidates = new Map();
   const aaHfCandidates = new Map();
-  // AA renames keep the published id (lib/aa-identity.mjs, 17 Sep 2026).
-  const aaNaturalKey = (m) => {
-    const meta = m.metadata || {};
-    const named = normalizeFamily(m.name, m.model_creator?.name, { aaAnnotationIdentity: true });
-    const routed = meta.openrouter_api_id ? normalizeFamily(meta.openrouter_api_id, m.model_creator?.name) : null;
-    return routed && /(?:^|-)(?:thinking|instruct)(?:-|$)/.test(routed.familyKey) ? routed.familyKey : named.familyKey;
-  };
-  const publishedAa = new Map(); // AA UUID → { family_key, display_name } as last published
-  const publishedFreezes = new Map(); // AA UUID → the recorded freeze of a renamed model's key
-  let knownFreezes = false;
-  try {
-    const published = JSON.parse(await readFile(OUT, "utf8"));
-    for (const row of published.models || []) if (row.aa_model_id && row.family_key) publishedAa.set(row.aa_model_id, { family_key: row.family_key, display_name: row.display_name });
-    knownFreezes = Array.isArray(published.aa_key_freezes);
-    for (const freeze of published.aa_key_freezes || []) publishedFreezes.set(freeze.aa_model_id, freeze);
-  } catch { /* first build: nothing published yet */ }
-  const stickyRowIds = new Set();
-  const naturalRowIds = new Map(aa.models.map((m) => [`${aaNaturalKey(m)}::${detectVariant(m.name)}`, m.id]));
-  const aaRenames = [];
-  const aaKeyFreezes = [];
-  for (const m of aa.models) {
-    const meta = m.metadata || {};
-    const hfCorrection = AA_HF_URL_CORRECTIONS[m.id] || null;
-    const openRouterCorrection = AA_OPENROUTER_ID_CORRECTIONS[m.id] || null;
-    const openRouterId = openRouterCorrection?.id || meta.openrouter_api_id || null;
-    const huggingfaceUrl = hfCorrection?.url || meta.huggingface_url || null;
-    const named = normalizeFamily(m.name, m.model_creator?.name, { aaAnnotationIdentity: true });
-    const routed = meta.openrouter_api_id ? normalizeFamily(meta.openrouter_api_id, m.model_creator?.name) : null;
-    // AA sometimes writes a serving checkpoint as a parenthetical config while
-    // OpenRouter exposes it as the product id. Thinking/Instruct are priced as
-    // distinct SKUs, so use that exact identity when the source provides it.
-    const routeDefinesProduct = routed && /(?:^|-)(?:thinking|instruct)(?:-|$)/.test(routed.familyKey);
-    let familyKey = routeDefinesProduct ? routed.familyKey : named.familyKey;
-    const org = named.org;
-    const variant = detectVariant(m.name);
-    // Only a rename by AA sticks: the published name differs. Our own normalization/alias changes and a route-defined
-    // Thinking/Instruct product still take effect; an id already taken this build falls back to the natural key.
-    const published = publishedAa.get(m.id);
-    const frozen = aaKeyFrozen({ publishedKey: published?.family_key, publishedName: published?.display_name, currentName: m.name,
-      publishedNaturalKey: published ? normalizeFamily(published.display_name, m.model_creator?.name, { aaAnnotationIdentity: true }).familyKey : null,
-      publishedFreeze: publishedFreezes.get(m.id), knownFreezes });
-    if (frozen && !routeDefinesProduct && !stickyRowIds.has(`${published.family_key}::${variant}`)) {
-      const stickyKey = stickyAaFamilyKey({ aaId: m.id, naturalKey: familyKey, variant, publishedKey: published.family_key, naturalRowIds });
-      if (stickyKey !== familyKey) {
-        aaRenames.push(`${m.name}: ${familyKey} → ${stickyKey}`); 
-        // The freeze is recorded, not re-inferred next time: once AA's name and the key agree again
-        // (the name is published as it now reads), nothing in the data would show the rename.
-        aaKeyFreezes.push({ aa_model_id: m.id, family_key: stickyKey, natural_key: familyKey, aa_name: m.name,
-          frozen_since: publishedFreezes.get(m.id)?.frozen_since ?? new Date().toISOString().slice(0, 10) });
-        familyKey = stickyKey; stickyRowIds.add(`${stickyKey}::${variant}`);
-      }
-    }
-    const rowId = `${familyKey}::${variant}`;
-    const ev = m.evaluations || {};
-    const pr = m.pricing || {};
-    const fam = family(familyKey, org, { openWeights: meta.is_open_weights === true });
-    if (models.has(rowId)) {
-      throw new Error(`Artificial Analysis normalization collision: ${rowId} (${models.get(rowId).display_name} / ${m.name})`);
-    }
+  for (const m of modelIdentity.rows) {
+    const familyKey = m.family_key;
+    const rowId = m.id;
+    const fam = family(familyKey, m.org);
+    if (models.has(rowId)) throw new Error(`Catalog identity collision: ${rowId}`);
     models.set(rowId, {
       id: rowId,
       family_key: familyKey,
       family_name: fam.familyName,
-      display_name: m.name,
-      org,
-      variant,
-      open_weights: meta.is_open_weights === true,
-      release_date: m.release_date || null,
-      deprecated: meta.deprecated === true,
-      aa_model_id: m.id || null,
-      aa_metadata: {
-        available: typeof meta.is_open_weights === "boolean",
-        is_open_weights: meta.is_open_weights ?? null,
-        deprecated: meta.deprecated ?? null,
-        is_reasoning: typeof meta.is_reasoning === "boolean" ? meta.is_reasoning : null,
-        commercial_allowed: typeof meta.commercial_allowed === "boolean" ? meta.commercial_allowed : null,
-        license_name: hfCorrection?.license_name || meta.license_name || null,
-        license_url: hfCorrection?.license_url || meta.license_url || null,
-        huggingface_url: huggingfaceUrl,
-        source_huggingface_url: hfCorrection ? (meta.huggingface_url || null) : undefined,
-        metadata_correction: hfCorrection?.reason,
-        openrouter_api_id: openRouterId,
-        source_openrouter_api_id: openRouterCorrection ? (meta.openrouter_api_id || null) : undefined,
-        openrouter_metadata_correction: openRouterCorrection?.reason,
-        context_window_tokens: num(meta.context_window_tokens),
-        ...(meta.retained_fields ? { retained_fields: meta.retained_fields } : {}),
-      },
-      benchmarks: {
-        // CR-634: v5.0 measured, else the labelled v4→v5 estimate (row.aa_intelligence says which); Coding and Math
-        // Index are the frozen v4.x measurements (AA withdrew both with v5.0).
-        aa_intelligence_index: aaIntelligence.byId.get(m.id)?.value ?? null,
-        aa_coding_index: aaFrozenV4.get(m.id)?.aa_coding_index ?? null,
-        aa_math_index: aaFrozenV4.get(m.id)?.aa_math_index ?? null,
-        aa_livecodebench: num(ev.livecodebench),
-        aa_scicode: num(ev.scicode),
-        aa_terminalbench_hard: num(ev.terminalbench_hard),
-        aa_tau2: num(ev.tau2),
-        aa_gpqa: num(ev.gpqa),
-        aa_mmlu_pro: num(ev.mmlu_pro),
-        // Newer AA evaluation suites (2026-07): kept alongside the legacy fields
-        // so recent models (e.g. Kimi K3) don't lose their only measured values.
-        aa_terminalbench_v2_1: num(ev.terminalbench_v2_1),
-        aa_hle: num(ev.hle),
-        aa_lcr: num(ev.lcr),
-        aa_tau_banking: num(ev.tau_banking),
-      },
-      aa_intelligence: aaIntelligence.byId.get(m.id) ?? null,
-      aa_reference_price: {
-        input_per_1m: num(pr.price_1m_input_tokens),
-        output_per_1m: num(pr.price_1m_output_tokens),
-        blended_3to1: num(pr.price_1m_blended_3_to_1),
-      },
-      // AA's 0 / 0 marks "not speed-tested"; it must not render as "0 t/s".
-      aa_speed: aaSpeed(m),
+      display_name: m.display_name,
+      org: m.org,
+      variant: m.variant,
+      release_date: null,
+      catalog_identity: { openrouter_api_id: m.openrouter_api_id ?? null, huggingface_url: m.huggingface_url ?? null },
+      benchmarks: {},
       offers: [],
       designarena: {},
       copilot: null,
     });
-    if (openRouterId) {
-      const orId = stableOpenRouterId(openRouterId);
+    if (m.openrouter_api_id) {
+      const orId = stableOpenRouterId(m.openrouter_api_id);
       if (!aaOrCandidates.has(orId)) aaOrCandidates.set(orId, new Set());
       aaOrCandidates.get(orId).add(familyKey);
     }
-    if (huggingfaceUrl) {
-      const hfId = stableHuggingFaceId(huggingfaceUrl);
+    if (m.huggingface_url) {
+      const hfId = stableHuggingFaceId(m.huggingface_url);
       if (!aaHfCandidates.has(hfId)) aaHfCandidates.set(hfId, new Set());
       aaHfCandidates.get(hfId).add(familyKey);
     }
   }
-  if (aaRenames.length) console.warn(`! AA renamed ${aaRenames.length} published model(s); kept their published ids: ${aaRenames.join("; ")}`);
 
   // Use an AA → OpenRouter join only when all AA rows agree on one product
   // identity. Known upstream ambiguities (for example GPT-5.2 vs Codex and
@@ -1156,8 +1021,8 @@ async function build() {
     const row = models.get(modelId);
     row.coding_agent_results = results;
     row.benchmarks.aa_coding_agent_index = medianToTenth(results.map((result) => result.score));
-    if (row.aa_model_id || row.display_name !== results[0].source_model_name) continue;
-    const sibling = [...models.values()].find((m) => m.family_key === row.family_key && m.aa_model_id && SIBLING_EFFORT_NAME.test(m.display_name));
+    if (row.catalog_identity || row.display_name !== results[0].source_model_name) continue;
+    const sibling = [...models.values()].find((m) => m.family_key === row.family_key && m.catalog_identity && SIBLING_EFFORT_NAME.test(m.display_name));
     if (!sibling) continue;
     const [, base, suffix = ""] = sibling.display_name.match(SIBLING_EFFORT_NAME);
     if (EFFORT_VARIANTS.has(row.variant)) row.display_name = `${base} (Adaptive Reasoning, ${row.variant[0].toUpperCase()}${row.variant.slice(1)} Effort${suffix})`;
@@ -1168,12 +1033,12 @@ async function build() {
     stableOpenRouterId(route.id), stableOpenRouterId(route.canonicalSlug),
   ].filter(Boolean));
   const sourceAliasesForRow = (row) => new Set([
-    stableOpenRouterId(row.aa_metadata?.openrouter_api_id),
+    stableOpenRouterId(row.catalog_identity?.openrouter_api_id),
     stableOpenRouterId(row.openrouter_metadata?.id),
     stableOpenRouterId(row.openrouter_metadata?.canonical_slug),
   ].filter(Boolean));
   const huggingFaceForRow = (row) => stableHuggingFaceId(
-    row.aa_metadata?.huggingface_url || row.openrouter_metadata?.hugging_face_id,
+    row.catalog_identity?.huggingface_url || row.openrouter_metadata?.hugging_face_id,
   );
   const aliasesOverlap = (a, b) => [...a].some((value) => b.has(value));
 
@@ -1191,7 +1056,7 @@ async function build() {
     const routeHf = stableHuggingFaceId(route.huggingFaceId);
     const exact = rows.some((row) => aliasesOverlap(aliases, sourceAliasesForRow(row))
       || (routeHf && sameHuggingFaceModel(huggingFaceForRow(row), routeHf)));
-    const generic = rows.some((row) => !row.aa_model_id && !row.openrouter_metadata);
+    const generic = rows.some((row) => !row.catalog_identity && !row.openrouter_metadata);
     // When no row in the family carries any OpenRouter/HuggingFace linkage at
     // all (AA hasn't linked the model yet — common right after a release), the
     // route unambiguously belongs to this family; a separate "::openrouter" row
@@ -1351,7 +1216,7 @@ async function build() {
     const hasScore = Object.values(row.benchmarks || {}).some((value) => value != null);
     const hasDesign = Object.keys(row.designarena || {}).length > 0;
     const benchmarkSubject = families.get(row.family_key)?.benchmarkSubjectOnly && benchmarkJoinTargets.has(row.id);
-    if (!row.aa_model_id && !row.coding_agent_results?.length
+    if (!row.catalog_identity && !row.coding_agent_results?.length
         && !hasScore && !hasDesign && !row.offers.length && !row.copilot) {
       if (benchmarkSubject) {
         row.benchmark_subject_only = true;
@@ -1365,30 +1230,10 @@ async function build() {
   // CR-34.4: AA Agentic Index, relayed by OpenRouter's Benchmarks API (AA's own free API has
   // no agentic field). One value per model, measured by AA on its primary configuration;
   // attached once per family to the deterministic representative row (Epoch-ECI discipline).
+  // CR-933: joined through the committed, reviewed relay → family map (no legacy AA model feed).
   const aaAgentic = await (async () => {
-    const { loadLockedAgenticRelay, buildAgenticAttachment } = await import("../lib/aa-agentic-index.mjs");
-    const { familyIndex } = await import("../lib/openrouter-benchmark-scores.mjs");
-    const lock = await readJSON("benchmarks/ingestion-lock.json");
-    const { relay, sha256 } = loadLockedAgenticRelay(lock.openrouter_aa_relay);
-    const familyByAaId = new Map();
-    for (const r of modelRows) {
-      if (!r.aa_model_id) continue;
-      const prev = familyByAaId.get(r.aa_model_id);
-      if (prev && prev !== r.family_key) throw new Error(`AA model ${r.aa_model_id} spans two catalog families (${prev}, ${r.family_key})`);
-      familyByAaId.set(r.aa_model_id, r.family_key);
-    }
-    const rowsByFamily = new Map();
-    for (const r of modelRows) {
-      if (!rowsByFamily.has(r.family_key)) rowsByFamily.set(r.family_key, []);
-      rowsByFamily.get(r.family_key).push(r);
-    }
-    const slugFamilies = familyIndex(modelRows);
-    const attachment = buildAgenticAttachment({
-      relay, aaModels: aa.models,
-      familyOfAaId: (id) => familyByAaId.get(id) ?? null,
-      familyRows: (familyKey) => rowsByFamily.get(familyKey) ?? [],
-      aaFamilyOfSlug: (slug) => slugFamilies.get(slug) ?? null,
-    });
+    const { agenticAttachmentFromIdentity } = await import("../lib/aa-agentic-index.mjs");
+    const attachment = await agenticAttachmentFromIdentity({ rawDir: RAW, modelRows });
     for (const [rowId, hit] of attachment.byRepRowId) {
       const row = modelRows.find((r) => r.id === rowId);
       if (row.benchmarks.aa_agentic_index != null && row.benchmarks.aa_agentic_index !== hit.value) {
@@ -1397,7 +1242,7 @@ async function build() {
       row.benchmarks.aa_agentic_index = hit.value;
       row.aa_agentic_attachment_note = hit.note;
     }
-    return { ...attachment, retrieved_at: lock.openrouter_aa_relay.retrieved_at, snapshot_date: lock.openrouter_aa_relay.snapshot_date, sha256 };
+    return attachment;
   })();
   if (aaAgentic.byRepRowId.size < 90) throw new Error(`AA Agentic Index joined only ${aaAgentic.byRepRowId.size} families (expected >= 90); refusing to publish a partial attachment`);
   const featuredSelection = selectFeaturedFamilies(modelRows);
@@ -1441,8 +1286,8 @@ async function build() {
   if (attachedAgentResults !== expectedAgentResults) {
     throw new Error(`Coding Agent result loss: expected ${expectedAgentResults}, attached ${attachedAgentResults}`);
   }
-  if (modelRows.filter((row) => row.aa_model_id).length !== aa.models.length) {
-    throw new Error(`Artificial Analysis row loss: expected ${aa.models.length}`);
+  if (modelRows.filter((row) => row.catalog_identity).length !== modelIdentity.count) {
+    throw new Error(`Catalog identity row loss: expected ${modelIdentity.count}`);
   }
 
   // distinct providers / platforms summary
@@ -1492,7 +1337,7 @@ async function build() {
 
   const generated_at = new Date().toISOString();
   const { attachEfficiency } = await import("../lib/efficiency.mjs");
-  const efficiency = attachEfficiency(modelRows, { aa, aaEfficiency, aaEfficiencyV4, openrouter: or, openrouterEfficiency, chutesEfficiency, now: generated_at });
+  const efficiency = attachEfficiency(modelRows, { openrouter: or, openrouterEfficiency, chutesEfficiency, now: generated_at });
   const benchmarkRegistry = await readJSON("benchmarks/registry.json");
   const benchmarkScores = await readJSON("benchmarks/scores.json");
   const { verifyScoreEvidence } = await import("../lib/benchmark-score-evidence.mjs");
@@ -1500,10 +1345,10 @@ async function build() {
   const { buildHeadlineObservations } = await import("../lib/headline-history.mjs");
   const { readHistory } = await import("./build-benchmark-history.mjs");
   await verifyScoreEvidence(benchmarkScores, benchmarkRegistry, { approvals: await readJSON("benchmarks/score-approvals.json") });
-  const benchmarkHistory = await readHistory();
+  const { rekeyRetainedAgenticRows } = await import("../lib/benchmark-history.mjs");
+  const retainedHistory = await readHistory();
+  const benchmarkHistory = { ...retainedHistory, states: rekeyRetainedAgenticRows(retainedHistory.states, aaAgentic.nameToKey) };
   const headlineObservations = buildHeadlineObservations({
-    artificialanalysis: { ...aa, sha256: await rawFileSha256("artificialanalysis.json") },
-    artificialanalysisV4: { ...aaV4, sha256: await rawFileSha256("artificialanalysis-v4.json") },
     designarena: { ...da, sha256: await rawFileSha256("designarena.json") },
     epochEci,
     modelRows,
@@ -1526,14 +1371,12 @@ async function build() {
   benchmark_results.judged_benchmarks = Object.keys((await readData("benchmark-caveats.json")).judged).sort();
   const dataset = {
     benchmark_results,
-    // AA UUIDs whose published family key is kept although AA renamed the model (lib/aa-identity.mjs).
-    aa_key_freezes: aaKeyFreezes.sort((a, b) => a.family_key.localeCompare(b.family_key)),
     generated_at,
     efficiency,
     counts: { models: modelRows.length, families: new Set(modelRows.map((row) => row.family_key)).size, providers: providers.length,
               offers: modelRows.reduce((s, r) => s + r.offers.length, 0) },
     sources: {
-      openrouter: or.collected_at, artificialanalysis: aa.collected_at, artificialanalysis_v4: aaV4.collected_at, designarena: da.collected_at,
+      openrouter: or.collected_at, designarena: da.collected_at,
       aws_bedrock: aws.collected_at, azure_foundry: azure.collected_at,
       google_vertex: vertex.collected_at, nebius: nebius.collected_at, inceptron: inceptron.collected_at,
       scaleway: scaleway.collected_at, ionos: ionos.collected_at, mistral: mistral.collected_at, tensorx: tensorx.collected_at,
@@ -1545,27 +1388,12 @@ async function build() {
       aa_coding_agents_v2_0: frozenCodingAgentsV20.collected_at,
       aa_coding_agents_v2_1: currentCodingAgents.collected_at,
       provider_meta: providerMeta.collected_at,
-      aa_efficiency: aaEfficiency.collected_at,
-      aa_efficiency_v4: aaEfficiencyV4.collected_at,
       openrouter_efficiency: openrouterEfficiency.collected_at,
       chutes_efficiency: chutesEfficiency.collected_at,
       epoch_eci: epochEci.collected_at,
       openrouter_aa_relay: aaAgentic.snapshot_date,
     },
     source_status: {
-      // CR-634: which AA index version each AA headline value is on, and how the v4→v5 estimates were fitted.
-      aa_intelligence_index: {
-        version: aa.index_version, status: "collected", collected_at: aa.collected_at, path: "data/raw/artificialanalysis.json",
-        measured: [...aaIntelligence.byId.values()].filter((r) => r.status === "measured").length,
-        estimated: [...aaIntelligence.byId.values()].filter((r) => r.status === "estimated").length,
-        estimate_fit: aaIntelligence.fit,
-        note: `Artificial Analysis moved to Intelligence Index v5 on 2026-10-28 (this snapshot: v${aa.index_version}). Models AA has rescored show the measured v${aa.index_version} value. Every other model shows an estimate of its v${aa.index_version} value from its frozen v4.x value (isotonic fit over the models measured on both versions), labelled "estimated from v4" with its interval; an estimate is never shown as a measurement and is replaced once AA rescores the model.`,
-      },
-      aa_index_v4: {
-        version: "4.x", status: "retained", collected_at: aaV4.collected_at, path: "data/raw/artificialanalysis-v4.json",
-        efficiency_path: "data/raw/aa-efficiency-v4.json", efficiency_collected_at: aaEfficiencyV4.collected_at,
-        note: "The last Intelligence Index v4.x capture, frozen with its own date. AA withdrew the Coding Index and the Math Index with v5.0; they are shown as these frozen v4.x measurements and never estimated.",
-      },
       aa_coding_agents: {
         version: "1.4", status: "retained", collected_at: codingAgents.collected_at,
         note: "AA now publishes v2.1. This dated v1.4 snapshot preserves the existing Composite definition; v1.5, v2.0 and v2.1 are separate identities and never mixed into it.",
@@ -1605,10 +1433,9 @@ async function build() {
     },
     build_diagnostics: {
       cache_read_price_outliers: cacheReadOutliers,
-      artificialanalysis_rows_input: aa.models.length,
-      artificialanalysis_rows_output: modelRows.filter((row) => row.aa_model_id).length,
-      artificialanalysis_openrouter_ambiguous_ids: ambiguousAaOrIds,
-      artificialanalysis_huggingface_ambiguous_ids: ambiguousAaHfIds,
+      catalog_identity_rows: modelIdentity.count,
+      catalog_identity_openrouter_ambiguous_ids: ambiguousAaOrIds,
+      catalog_identity_huggingface_ambiguous_ids: ambiguousAaHfIds,
       openrouter_source_models: or.models.length,
       openrouter_ids_by_merged_family: [...orIdsByFamily.entries()]
         .filter(([, ids]) => ids.size > 1)
@@ -1647,10 +1474,12 @@ async function build() {
       rows: c.rows.map((r) => ({ id: r.id, name: r.name, version: r.version })) })) };
     console.log(`Category scores: ${resolved.map((c) => `${c.label} (${c.rows.length} anchors)`).join(", ")} for ${scores.size} model rows`);
   }
-  // Keep the staging artifact intact for the daily worker qualification policy.
-  // `getDataset()` removes retired legacy-AA fields at the site/API boundary before any
-  // model data reaches a public page, route, or client payload.
-  await writeFile(OUT, JSON.stringify(dataset, null, 2));
+  // CR-933: write only the public projection. The worker qualification no longer reads an AA index (CR-926, Epoch
+  // ECI), so the staged dataset is the published one and the daily push guard (7 Dec 2026 onwards) accepts it.
+  // `getDataset()` still applies the same projection at the site/API boundary.
+  for (const row of modelRows) delete row.catalog_identity;
+  const { publicDataset, retireLegacyAaFields } = await import("../lib/retired-aa-fields.mjs");
+  await writeFile(OUT, JSON.stringify(publicDataset(retireLegacyAaFields(dataset)), null, 2));
   console.log("✓ dataset.json", dataset.counts);
 }
 

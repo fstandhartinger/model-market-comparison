@@ -591,7 +591,10 @@ test("GLM-5.2 stays above contenders it dominates on retained Composite evidence
   const inputs = inputsFromDataset(dataset);
   const scores = await publicCompositeScores(dataset);
   const glm = "glm-5.2::max";
-  const contenders = ["minimax-m3::default", "deepseek-v4-pro::max", "kimi-k2.7-code::default"];
+  // CR-933: family-scope evidence sits on the deterministic family representative. Since CR-906 that rule no longer
+  // uses the retired AA indexes, so DeepSeek V4 Pro's retained Epoch ECI moved from ::max to the row it now selects.
+  const familyEvidenceRow = (family) => inputs.find((row) => row.id.startsWith(`${family}::`) && compositeEvidenceCount(row) > 0)?.id;
+  const contenders = ["minimax-m3::default", familyEvidenceRow("deepseek-v4-pro"), "kimi-k2.7-code::default"];
   for (const id of contenders) {
     const row = inputs.find((candidate) => candidate.id === id);
     assert.ok(row && compositeEvidenceCount(row) > 0, `${id} has a retained score`);

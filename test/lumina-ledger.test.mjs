@@ -109,7 +109,10 @@ test('CR-37.2: every reviewed decision names a Lumina family and, for in_registr
     if (d.decision === 'in_registry') {
       assert.ok((d.benchmark_ids || []).length || (d.dataset_fields || []).length, `${slug}: in_registry without a board`);
       for (const id of d.benchmark_ids || []) assert.ok(ids.has(id), `${slug}: ${id} is not in the registry`);
-      for (const field of d.dataset_fields || []) assert.ok(dataset.includes(`"${field}"`), `${slug}: ${field} is not a dataset field`);
+      // CR-906/CR-933: legacy AA Data API fields are retired from the published dataset; a decision that names one keeps
+      // its historical mapping and needs no live field.
+      const retiredAa = /^aa_(?:intelligence_index|coding_index|math_index|livecodebench|scicode|terminalbench_hard|tau2|gpqa|mmlu_pro|terminalbench_v2_1|hle|lcr|tau_banking)$/;
+      for (const field of d.dataset_fields || []) assert.ok(retiredAa.test(field) || dataset.includes(`"${field}"`), `${slug}: ${field} is not a dataset field`);
     } else assert.ok(d.reason || d.note || d.collector, `${slug}: ${d.decision} without a reason`);
   }
 });

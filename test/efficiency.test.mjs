@@ -58,15 +58,8 @@ test("built efficiency observations match dated raw identities, exact values and
     assert.ok(Number.isFinite(ratio.value) && ratio.value >= 0);
     assert.ok(ratio.url && ratio.source && ratio.collected_at);
     assert.equal(ratio.basis, ratio.fallback ? "assumed" : "derived");
-    if (item.aa.tokens_per_task) {
-      // CR-634: the v5.0 row when AA published one for this exact configuration, else the frozen v4.x row, each with its version.
-      const current = aa.get(model.aa_model_id), frozen = aaV4.get(model.aa_model_id);
-      assert.deepEqual(item.aa.tokens_per_task.value, (current ?? frozen).tokens_per_task);
-      assert.equal(item.aa.tokens_per_task.collected_at, current ? source.aaEfficiency.collected_at : source.aaEfficiencyV4.collected_at);
-      assert.equal(item.aa.index_version, current ? source.aaEfficiency.index_version : "4.x");
-      assert.equal(item.aa.tokens_per_task.index_version, item.aa.index_version);
-      assert.equal(item.aa.benchmark_input_output_ratio.interpretation, "benchmark_proxy");
-    }
+    // CR-906/CR-933: AA benchmark token counts came from the retired legacy efficiency snapshots; none is published.
+    assert.equal("aa" in item, false, model.id);
   }
   const registry = dataset.efficiency.openrouter_endpoints;
   let observed = 0;
@@ -84,7 +77,6 @@ test("built efficiency observations match dated raw identities, exact values and
   }
   assert.equal(observed, dataset.efficiency.coverage.endpoint_pairs_with_cache_hit_rate);
   assert.equal(dataset.efficiency.coverage.openrouter_empirical_models + dataset.efficiency.coverage.global_fallback_models, dataset.models.length);
-  assert.equal(dataset.efficiency.coverage.aa_matched_dataset_models + dataset.efficiency.aa_unmatched.value.length, source.aaEfficiency.count);
-  assert.equal(dataset.efficiency.coverage.aa_frozen_v4_models, dataset.models.filter((m) => m.token_efficiency.aa.index_version === "4.x").length);
-  assert.ok(dataset.efficiency.coverage.aa_frozen_v4_models > 0);
+  assert.equal("aa_unmatched" in dataset.efficiency, false);
+  assert.equal(Object.keys(dataset.efficiency.coverage).some((key) => key.startsWith("aa_")), false);
 });

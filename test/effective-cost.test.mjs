@@ -133,9 +133,10 @@ test('CR-65.9: cache-read prices outside the provider band are flagged; document
 
 test('CR-65.9 live: the committed dataset records its cache-read outliers, exceptions marked as documented', async () => {
   const { readFile } = await import('node:fs/promises');
-  const { CACHE_READ_RATIO_EXCEPTIONS } = await import('../lib/effective-cost.mjs');
+  const { CACHE_READ_RATIO_EXCEPTIONS, cacheReadPriceOutliers } = await import('../lib/effective-cost.mjs');
   const ds = JSON.parse(await readFile(new URL('../data/dataset.json', import.meta.url), 'utf8'));
-  const outliers = ds.build_diagnostics.cache_read_price_outliers;
+  // CR-933: builder diagnostics are internal and not published; the same outlier rule runs on the published offers.
+  const outliers = cacheReadPriceOutliers(ds.models);
   assert.ok(Array.isArray(outliers));
   for (const o of outliers) assert.equal(o.documented != null, Object.keys(CACHE_READ_RATIO_EXCEPTIONS).some((f) => o.model_id.startsWith(`${f}::`)), o.model_id);
 });

@@ -110,12 +110,12 @@ const ds = read('data/dataset.json');
 const raw = read('data/raw/artificialanalysis.json');
 const rawV4 = read('data/raw/artificialanalysis-v4.json');
 
+// CR-933: the published dataset no longer carries the AA Intelligence Index or its source status (CR-906 retired them
+// and the build no longer reads the legacy AA feed). The fit itself stays reproducible from the frozen snapshots.
 test('real fit: the retained leave-one-out error is reproducible and within the gate', () => {
-  const status = ds.source_status.aa_intelligence_index;
-  assert.equal(status.version, raw.index_version);
-  assert.equal(String(status.version).split('.')[0], '5');
+  assert.equal(ds.source_status.aa_intelligence_index, undefined);
+  assert.equal(String(raw.index_version).split('.')[0], '5');
   const { fit } = aaIntelligenceRecords({ current: raw, frozenV4: rawV4 });
-  assert.deepEqual(status.estimate_fit, JSON.parse(JSON.stringify(fit)));
   assert.equal(fit.method, 'bridge-isotonic');
   assert.ok(fit.bridge_count >= ISOTONIC_BRIDGE_POLICY.minBridges);
   assert.ok(fit.loo.mae <= ISOTONIC_BRIDGE_POLICY.maxLooMae, `LOO MAE ${fit.loo.mae}`);
@@ -127,33 +127,25 @@ test('real fit: the retained leave-one-out error is reproducible and within the 
   assert.equal(ratios.length, fit.bridge_count);
 });
 
-test('real data: every AA Intelligence value is v5 measured or a labelled estimate, never an unlabelled v4 value', () => {
-  const v5 = new Map(raw.models.map((m) => [m.id, m.evaluations[AA_V5_FIELD]]));
-  const v4 = new Map(rawV4.models.map((m) => [m.id, m.evaluations[AA_V5_FIELD]]));
-  let estimated = 0;
+test('real data: the published dataset carries no AA Intelligence, Coding or Math Index value (CR-906/CR-933)', () => {
   for (const m of ds.models) {
-    const value = m.benchmarks.aa_intelligence_index;
-    if (value == null) { assert.equal(m.aa_intelligence ?? null, null, m.id); continue; }
-    assert.equal(m.aa_intelligence.value, value, m.id);
-    if (m.aa_intelligence.status === 'measured') assert.equal(v5.get(m.aa_model_id), value, `${m.id} measured equals the v5 raw value`);
-    else {
-      estimated += 1;
-      assert.equal(m.aa_intelligence.status, 'estimated', m.id);
-      assert.equal(v5.get(m.aa_model_id) ?? null, null, `${m.id}: an estimate only where AA has no v5 value`);
-      assert.equal(m.aa_intelligence.v4_value, v4.get(m.aa_model_id), m.id);
-      for (const key of ['label', 'method', 'bridge_count', 'loo_mae', 'interval', 'v4_collected_at']) assert.ok(m.aa_intelligence[key] != null, `${m.id} ${key}`);
-    }
-    // Coding and Math Index are the frozen v4.x measurements, never estimated.
-    const frozen = rawV4.models.find((o) => o.id === m.aa_model_id)?.evaluations;
-    assert.equal(m.benchmarks.aa_coding_index, frozen?.artificial_analysis_coding_index ?? null, m.id);
-    assert.equal(m.benchmarks.aa_math_index, frozen?.artificial_analysis_math_index ?? null, m.id);
+    for (const key of ['aa_intelligence_index', 'aa_coding_index', 'aa_math_index']) assert.equal(key in (m.benchmarks ?? {}), false, `${m.id} ${key}`);
+    assert.equal('aa_intelligence' in m, false, m.id);
+  }
+  // The v4→v5 records are still a pure function of the frozen snapshots: measured where AA has a v5 value, else labelled.
+  const { byId } = aaIntelligenceRecords({ current: raw, frozenV4: rawV4 });
+  const v5 = new Map(raw.models.map((m) => [m.id, m.evaluations[AA_V5_FIELD]]));
+  let estimated = 0;
+  for (const [id, record] of byId) {
+    if (record.status === 'measured') assert.equal(v5.get(id), record.value, id);
+    else { estimated += 1; assert.equal(record.status, 'estimated', id); assert.equal(v5.get(id) ?? null, null, id); }
   }
   assert.ok(estimated > 0);
 });
 
 test('real data: private history keeps estimate provenance and public axes omit retired scores', () => {
   // Raw: the v5 snapshot is AA's response passed through; it holds no value for an estimated model.
-  const estimatedIds = new Set(ds.models.filter((m) => m.aa_intelligence?.status === 'estimated').map((m) => m.aa_model_id));
+  const estimatedIds = new Set([...aaIntelligenceRecords({ current: raw, frozenV4: rawV4 }).byId].filter(([, r]) => r.status === 'estimated').map(([id]) => id));
   for (const m of raw.models) if (estimatedIds.has(m.id)) assert.equal(m.evaluations[AA_V5_FIELD], null);
   // Headline history: the v5 board holds measured AA values only.
   for (const o of ds.benchmark_results.observations.filter((o) => o.benchmark_id === 'aa-intelligence-index-v5::5.0')) {
@@ -235,9 +227,9 @@ test('critic r2 F7: an adoption run needs broad Intelligence Index coverage; an 
 
 // Merge-queue gate 15:51Z 31 Oct: the build's own validator recomputed the headline observations without the frozen v4.x
 // snapshot and refused the dataset. Every caller of buildHeadlineObservations must pass it, and the validator must pass.
-test('every headline-observation caller passes the frozen v4.x snapshot; the build validator accepts the dataset', async () => {
+test('no headline-observation caller reads the legacy AA snapshots (CR-933); the build validator accepts the dataset', async () => {
   for (const file of ['scripts/build-dataset.mjs', 'scripts/validate-benchmark-scores.mjs', 'scripts/build-benchmark-history.mjs']) {
-    assert.match(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /artificialanalysisV4:/, file);
+    assert.doesNotMatch(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /artificialanalysisV4:|artificialanalysis:/, file);
   }
   const { execFileSync } = await import('node:child_process');
   const root = new URL('..', import.meta.url).pathname;

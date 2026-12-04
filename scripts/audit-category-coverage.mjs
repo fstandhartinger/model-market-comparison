@@ -4,10 +4,11 @@ import { createHash } from 'node:crypto';
 import { buildBenchmarkView } from '../lib/benchmark-view.mjs';
 import { buildBenchmarkMatrix } from '../lib/benchmark-matrix.mjs';
 import { auditCategoryCoverage } from '../lib/category-coverage.mjs';
+import { withClientFeatured } from './lib/client-featured.mjs';
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const path = process.argv[2] ?? new URL('../data/dataset.json', import.meta.url);
 const bytes = readFileSync(path);
-const dataset = JSON.parse(bytes);
+const dataset = await withClientFeatured(JSON.parse(bytes));
 const anchors = read('../data/category-score-anchors.json');
 const matrix = buildBenchmarkMatrix(buildBenchmarkView(dataset), dataset,
   read('../data/benchmark-taxonomy.json'), read('../data/benchmark-caveats.json'));

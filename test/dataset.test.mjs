@@ -114,35 +114,15 @@ test("moving aliases and safe provider prefixes do not split model families", ()
   ], "provider-prefix joins");
 });
 
-test("open-weights filter metadata excludes audited proprietary families", () => {
-  const isOpen = (family) => ds.models.find((model) => model.family_key === family)?.open_weights;
-  assert.equal(isOpen("nova-pro"), false);
-  assert.equal(isOpen("magistral-medium-1.2"), false);
-  assert.equal(isOpen("codestral-2"), false);
-  assert.equal(isOpen("mistral-medium-3"), false);
-  assert.equal(isOpen("mistral-medium-3.5"), true);
-  assert.equal(isOpen("mistral-large-3"), true);
-  // AA now publishes official open-weight releases for Command A / A+.
-  assert.equal(isOpen("command-a"), true);
-  assert.equal(isOpen("command-a+"), true);
-  assert.equal(isOpen("sonar"), false);
-  assert.equal(isOpen("sonar-pro"), false);
-  assert.equal(isOpen("palmyra-x5"), false);
-  // composer-2 returned on 2026-07-22: AA publishes a complete Cursor-CLI
-  // Coding-Agent row (3/3 eval components) for it again.
-  // composer-2 comes and goes with AA's Cursor-CLI board rows; assert only when present.
-  for (const family of ["composer-2.5", "composer-2.5-fast", "grok-4.5"]) {
-    assert.equal(isOpen(family), false, family);
-  }
-  // 2026-09-08: Raptor Mini retired from Copilot and no longer has a catalog source.
-  assert.equal(isOpen("raptor-mini"), undefined);
-  if (isOpen("composer-2") !== undefined) assert.equal(isOpen("composer-2"), false, "composer-2");
+// CR-906/CR-933: the model-level open-weights flag came from the retired legacy AA feed (and the filters it powered
+// were retired with it), so the published dataset carries none. The family/org guarantees below are independent.
+test("open-weights flags are retired; org and alias guarantees still hold", () => {
+  assert.deepEqual(ds.models.filter((model) => "open_weights" in model || "deprecated" in model).map((model) => model.id), []);
+  assert.equal(ds.models.some((model) => model.family_key === "raptor-mini"), false);
   assert.equal(ds.models.some((model) => model.family_key === "yoda"), false, "registry alias yoda must join Grok 4.5");
-
   const grok = ds.models.filter((model) => model.family_key.startsWith("grok"));
   assert.ok(grok.length > 0);
   assert.ok(grok.every((model) => model.org === "xAI"));
-  assert.deepEqual(grok.filter((model) => model.open_weights).map((model) => model.family_key).sort(), ["grok-1", "grok-2-dec-24"]);
   assert.equal(ds.models.some((model) => model.org === "SpaceXAI"), false);
   // 2026-11-20: OpenRouter renamed its "SpaceXAI:" name prefix to "SpaceXSI:".
   assert.equal(ds.models.some((model) => model.org === "SpaceXSI"), false);
@@ -155,49 +135,28 @@ test("OpenRouter aliases merge free tiers and exclude router/music pseudo-models
   assert.equal([...families].some((family) => family.includes("lyria")), false);
 });
 
-// R4.4: the featured set follows the AA Intelligence Index chart instead of a
-// hand-kept list, so the test re-derives the rule from the data rather than naming
-// families that a single release would invalidate.
-test("featured set is the AA Intelligence top 20 plus the explicit pins", () => {
-  const selection = ds.build_diagnostics.featured_selection;
-  assert.equal(selection.top_n, 20);
-
-  const best = new Map();
-  for (const m of ds.models) {
-    if (m.deprecated === true) continue;
-    const v = m.benchmarks?.aa_intelligence_index;
-    if (v == null) continue;
-    if (!best.has(m.family_key) || best.get(m.family_key) < v) best.set(m.family_key, v);
-  }
-  const ranked = [...best.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k);
-  const expected = new Set(ranked.slice(0, selection.top_n));
-  for (const pin of selection.pins) if (best.has(pin)) expected.add(pin);
-
-  const featured = new Set(ds.models.filter((m) => m.featured).map((m) => m.family_key));
-  assert.deepEqual([...featured].sort(), [...expected].sort());
-  assert.deepEqual(selection.families.map((f) => f.family_key).sort(), [...expected].sort());
-});
-
-test("featured models are current, scored and explicitly named where Florian asked", () => {
-  const featured = ds.models.filter((m) => m.featured);
-  assert.ok(featured.length > 0);
-  // A recommendation shortlist must not recommend a retired model, and every featured
-  // family has to carry the index that put it on the list.
-  for (const m of featured) assert.notEqual(m.deprecated, true, `deprecated but featured: ${m.family_key}`);
-  const families = new Set(featured.map((m) => m.family_key));
-  for (const family of families) {
-    const rows = ds.models.filter((m) => m.family_key === family);
-    assert.ok(rows.some((m) => m.benchmarks?.aa_intelligence_index != null), `no AA index: ${family}`);
-  }
-  // R4.4, Florian verbatim: "Ich vermisse bisschen DeepSeek V4.1 Flash, denke das sollte da mit rein".
-  assert.ok(families.has("deepseek-v4.1-flash"), "DeepSeek V4.1 Flash must be featured");
+// R4.4 / CR-906 / CR-933: `featured` was derived from the retired AA Intelligence Index. The published dataset no longer
+// carries it or the builder diagnostics; the site derives the featured set from the retained Composite
+// (lib/client-model.ts), so the guarantees are checked on that derivation.
+test("featured set is derived from the retained Composite, not stored in the dataset", async () => {
+  assert.equal(ds.models.some((m) => "featured" in m), false);
+  assert.equal("build_diagnostics" in ds, false);
+  const { withClientFeatured } = await import("../scripts/lib/client-featured.mjs");
+  const families = new Set((await withClientFeatured(ds)).models.filter((m) => m.featured).map((m) => m.family_key));
+  assert.ok(families.size > 0);
+  // R4.4 (Florian: DeepSeek V4.1 Flash belongs in the set): lib/client-model.ts pins it whenever the family has
+  // retained Composite evidence; that rule lives with the client derivation, not in the dataset.
   assert.ok(families.size <= 24, `"roughly the top 20" must stay roughly 20, got ${families.size}`);
 });
 
 test("benchmarks never silently coerce null to 0", () => {
-  // The Pro variants have no AA coding index — they must be null, not 0.
+  // A benchmark value is a finite number or absent/null, never a silent 0 standing in for "not measured".
+  // (CR-933: the former AA Coding Index example is retired with the legacy feed.)
   const pro = ds.models.find((m) => m.display_name.includes("GPT-5.5 Pro"));
-  if (pro) assert.equal(pro.benchmarks.aa_coding_index, null);
+  if (pro) assert.equal(pro.benchmarks.aa_coding_index ?? null, null);
+  for (const m of ds.models) for (const [key, value] of Object.entries(m.benchmarks || {})) {
+    assert.ok(value === null || (typeof value === "number" && Number.isFinite(value)), `${m.id} ${key}`);
+  }
 });
 
 test("offers carry numeric per-1M pricing or are explicitly null", () => {
@@ -587,17 +546,9 @@ test("freshly built dataset attaches Coding Agent scores only to exact variants"
 test("GLM-5.2 keeps all qualified source evidence on the reasoning max row", () => {
   const glm = ds.models.find((model) => model.id === "glm-5.2::max");
   assert.ok(glm);
-  assert.equal(glm.benchmarks.aa_coding_index, 68.8);
+  // CR-906/CR-933: the AA Intelligence/Coding Index values are retired from the dataset; the retained evidence stays.
+  for (const key of ["aa_coding_index", "aa_intelligence_index"]) assert.equal(key in glm.benchmarks, false, key);
   assert.equal(glm.benchmarks.aa_coding_agent_index, 43.3); // 2026-08-26: AA re-scored
-  // AA periodically re-scores this row (34 -> 33.7 on 2026-09-20). Pin the attachment to
-  // today's exact source value instead of making normal source churn break publication.
-  // CR-634: v5.0 when AA rescored the row, else the labelled estimate from its frozen v4.x value.
-  const aaGlm = aa.models.find((model) => model.slug === "glm-5-2" && model.name.toLowerCase() === "glm-5.2 (max)");
-  const aaGlmV4 = aaV4.models.find((model) => model.id === aaGlm?.id);
-  assert.ok(aaGlm && aaGlmV4);
-  const v5 = aaGlm.evaluations.artificial_analysis_intelligence_index;
-  if (v5 != null) assert.deepEqual([glm.benchmarks.aa_intelligence_index, glm.aa_intelligence.status], [v5, "measured"]);
-  else assert.deepEqual([glm.aa_intelligence.status, glm.aa_intelligence.v4_value, glm.benchmarks.aa_intelligence_index], ["estimated", aaGlmV4.evaluations.artificial_analysis_intelligence_index, glm.aa_intelligence.value]);
   assert.equal(glm.designarena.frontend?.modelId, "glm-5.2");
   assert.equal(glm.designarena.fullstack?.modelId, "glm-5.2");
   assert.ok(glm.designarena.frontend?.battles >= 500);
@@ -605,12 +556,9 @@ test("GLM-5.2 keeps all qualified source evidence on the reasoning max row", () 
   assert.equal(ds.models.some((model) => model.id === "glm-5.2::designarena"), false);
 
   const nonReasoning = ds.models.find((model) => model.id === "glm-5.2::non-reasoning");
-  assert.equal(nonReasoning?.benchmarks.aa_coding_index, 46.5);
-  // 2026-09-09: AA re-scored the non-reasoning row 26.5 -> 22.4 alongside the max row.
-  assert.equal(nonReasoning?.aa_intelligence?.v4_value, 22.4);
-  assert.equal(nonReasoning?.aa_intelligence?.status, "estimated");
-  assert.equal(nonReasoning?.benchmarks.aa_coding_agent_index ?? null, null);
-  assert.deepEqual(nonReasoning?.designarena || {}, {});
+  assert.ok(nonReasoning);
+  assert.equal(nonReasoning.benchmarks.aa_coding_agent_index ?? null, null);
+  assert.deepEqual(nonReasoning.designarena || {}, {});
 });
 
 test("family-scoped Intelligence.ai evidence attaches once to deterministic Overview representatives", () => {
@@ -679,7 +627,11 @@ test("family-scoped Intelligence.ai evidence attaches once to deterministic Over
   assert.deepEqual(ds.models.filter((model) => model.family_key === "claude-sonnet-5" && model.designarena.frontend)
     .map((model) => model.id), [sonnetOwner]);
   assert.equal(ds.models.find((model) => model.id === sonnetOwner)?.designarena.frontend?.modelId, "claude-sonnet-5");
-  assert.equal(ds.models.find((model) => model.id === "gpt-5.5::high")?.designarena.frontend?.modelId, "gpt-5.5");
+  // CR-906 (#752) chooses the representative without the retired AA indexes, so the family row that owns GPT-5.5's
+  // family-scope DesignArena evidence is whatever that deterministic rule selects; it is exactly one row.
+  const gpt55 = ds.models.filter((model) => model.family_key === "gpt-5.5");
+  const gpt55Owners = gpt55.filter((model) => model.designarena.frontend?.modelId === "gpt-5.5").map((model) => model.id);
+  assert.equal(gpt55Owners.length, 1, `gpt-5.5 frontend owners: ${gpt55Owners.join(", ")}`);
 });
 
 test("DeepSeek V4 Pro DesignArena rows mirror the source and sit on the max representative only", () => {
@@ -729,37 +681,22 @@ test("Intelligence.ai registry display names resolve opaque and revisioned leade
   assert.equal(ds.models.some((model) => model.family_key === "grok-4.20-0309-reasoning"), false);
 });
 
-test("all Artificial Analysis rows and official weight flags survive exactly once", () => {
-  const output = ds.models.filter((model) => model.aa_model_id);
-  assert.equal(output.length, aa.models.length);
-  assert.equal(new Set(output.map((model) => model.aa_model_id)).size, aa.models.length);
-  const rawById = new Map(aa.models.map((model) => [model.id, model]));
-  for (const model of output) {
-    const raw = rawById.get(model.aa_model_id);
-    assert.ok(raw, model.aa_model_id);
-    assert.equal(model.display_name, raw.name, model.id);
-    assert.equal(model.open_weights, raw.metadata.is_open_weights === true, model.id);
-    assert.equal(model.deprecated, raw.metadata.deprecated === true, model.id);
+// CR-933: rows formerly created by the legacy AA feed survive exactly once through data/raw/model-identity.json, and
+// the audited Hugging Face corrections (Llama 3 70B, Gemma 3 4B) are applied in that file's join ids.
+test("all catalog identity rows survive exactly once with their published names", async () => {
+  const identity = JSON.parse(await readFile(join(__dirname, "..", "data", "raw", "model-identity.json"), "utf8"));
+  const byId = new Map(ds.models.map((model) => [model.id, model]));
+  for (const row of identity.rows) {
+    const model = byId.get(row.id);
+    assert.ok(model, row.id);
+    assert.equal(model.display_name, row.display_name, row.id);
+    assert.equal(model.family_key, row.family_key, row.id);
   }
-});
-
-test("audited upstream repository corrections preserve source provenance", () => {
-  const expected = new Map([
-    ["aa83359a-d804-4f0b-b5bf-dc637711c26f", {
-      corrected: "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct",
-      source: "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
-    }],
-    ["222fb320-6e55-4672-846a-b6d5a24a45f4", {
-      corrected: "https://huggingface.co/google/gemma-3-4b-it",
-      source: "https://huggingface.co/google/gemma-3-12b-it",
-    }],
-  ]);
-  for (const [id, urls] of expected) {
-    const model = ds.models.find((row) => row.aa_model_id === id);
-    assert.equal(model?.aa_metadata?.huggingface_url, urls.corrected, id);
-    assert.equal(model?.aa_metadata?.source_huggingface_url, urls.source, id);
-    assert.ok(model?.aa_metadata?.metadata_correction, id);
-  }
+  assert.equal(ds.models.some((model) => "aa_model_id" in model || "aa_metadata" in model), false);
+  const hf = new Map(identity.rows.map((row) => [row.id, row.huggingface_url]));
+  assert.ok([...hf.values()].includes("https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct"));
+  assert.ok([...hf.values()].includes("https://huggingface.co/google/gemma-3-4b-it"));
+  assert.ok(![...hf.values()].includes("https://huggingface.co/google/gemma-3-12b-it") || [...hf.entries()].filter(([, url]) => url === "https://huggingface.co/google/gemma-3-12b-it").every(([id]) => /12b/.test(id)));
 });
 
 test("audited provider checkpoint aliases join their benchmark families", () => {
@@ -873,7 +810,7 @@ test("AA rows receive only their exact OpenRouter SKU or a repository-verified r
   }
 });
 
-test("all published providers have metadata and no generated normalization ghosts remain", () => {
+test("all published providers have metadata and no generated normalization ghosts remain", async () => {
   for (const provider of ds.providers.filter((row) => !row.coming_soon)) {
     // 17 Sep 2026: a provider new to OpenRouter publishes marked unverified instead of failing the daily run.
     if (provider.metadata_unverified) {
@@ -887,7 +824,9 @@ test("all published providers have metadata and no generated normalization ghost
   // CR-788: a row whose every OpenRouter route was withdrawn stays as an unpriced benchmark subject when
   // published observations join it; such a row must carry observations and must not be a ghost otherwise.
   const observed = new Set(ds.benchmark_results.observations.map((o) => o.subject?.model_id));
-  const ghosts = ds.models.filter((model) => !model.aa_model_id && !model.coding_agent_results?.length
+  // CR-933: catalog identity rows (formerly created by the legacy AA feed) are listed models, not normalization ghosts.
+  const identityIds = new Set(JSON.parse(await readFile(join(__dirname, "..", "data", "raw", "model-identity.json"), "utf8")).rows.map((row) => row.id));
+  const ghosts = ds.models.filter((model) => !identityIds.has(model.id) && !model.coding_agent_results?.length
     && !Object.values(model.benchmarks || {}).some((value) => value != null)
     && !Object.keys(model.designarena || {}).length && !model.offers.length && !model.copilot
     && !(model.benchmark_subject_only && observed.has(model.id)));

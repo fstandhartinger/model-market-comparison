@@ -1,0 +1,854 @@
+{
+ "schema": "agentic-relay-identity/1",
+ "note": "Reviewed relay row → catalog family map for the AA Agentic Index relayed by OpenRouter (CR-906/CR-933). Exported once from the join that used the retired legacy AA model feed; family_key null = not attached.",
+ "relay_sha256": "d05928a5c8a059f5db394d7170a69be01e08b4b9a46d4bf84a8ebce3d0b3ec06",
+ "exported_from_generated_at": "2026-12-04T05:11:51.496Z",
+ "attached": 96,
+ "count": 102,
+ "rows": [
+  {
+   "key": "openrouter-aa-agentic:7fc718cf547d3f23043cf245067b86ec5b29efb6cf6d029d55b921d53e94e6ec",
+   "name": "Claude 4.5 Haiku (Reasoning)",
+   "permaslug": "anthropic/claude-4.5-haiku-20251001",
+   "family_key": "claude-haiku-4.5",
+   "catalog_model_id": "claude-haiku-4.5::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:4c04734ac5987f74104e388352190c66c0a64522a25a2365378102b4b2f17dc9",
+   "name": "Claude 4.5 Sonnet (Reasoning)",
+   "permaslug": "anthropic/claude-4.5-sonnet-20250929",
+   "family_key": "claude-sonnet-4.5",
+   "catalog_model_id": "claude-sonnet-4.5::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:18af083182b4970a0654308b87956d2a1636ab1ccbac3989c25d5c8c84874a40",
+   "name": "Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback)",
+   "permaslug": "anthropic/claude-5-fable-20260609",
+   "family_key": "claude-fable-5",
+   "catalog_model_id": "claude-fable-5::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:8e0789c2377a00f8067336c7de6b4c40f1cc576e9c46f004dca3c70924b397fe",
+   "name": "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
+   "permaslug": "anthropic/claude-fable-5.1-20260831",
+   "family_key": "claude-fable-5.1",
+   "catalog_model_id": "claude-fable-5.1::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:5bc32029099df12c6549eb460d5bffaf6eb67fddc754578a9d0036615fe3e1e2",
+   "name": "Claude Opus 4.7 (Adaptive Reasoning, Max Effort)",
+   "permaslug": "anthropic/claude-4.7-opus-20260416",
+   "family_key": "claude-opus-4.7",
+   "catalog_model_id": "claude-opus-4.7::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:766512bb991f6c30207cefa544f933954a9760c413036699b67b2178ab8f8c6a",
+   "name": "Claude Opus 4.8 (Adaptive Reasoning, Max Effort)",
+   "permaslug": "anthropic/claude-4.8-opus-20260528",
+   "family_key": "claude-opus-4.8",
+   "catalog_model_id": "claude-opus-4.8::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:a429cb0e96db17a0feca083da43ee09ac95c077872ad20c8fb7240c960e37685",
+   "name": "Claude Opus 5 (Adaptive Reasoning, Max Effort)",
+   "permaslug": "anthropic/claude-opus-5-20260723",
+   "family_key": "claude-opus-5",
+   "catalog_model_id": "claude-opus-5::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:1e54d4dd9518da6ed239f33911393a884dd2b5e050141279cbb5ed809623759d",
+   "name": "Claude Sonnet 4.6 (Adaptive Reasoning, Max Effort)",
+   "permaslug": "anthropic/claude-4.6-sonnet-20260217",
+   "family_key": "claude-sonnet-4.6",
+   "catalog_model_id": "claude-sonnet-4.6::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:eeac8a2a9ba1d1fbb576b38410210bfa19e9ee48ab13dd80843feaa2fb9c7ad9",
+   "name": "Claude Sonnet 5 (Adaptive Reasoning, Max Effort)",
+   "permaslug": "anthropic/claude-sonnet-5-20260630",
+   "family_key": "claude-sonnet-5",
+   "catalog_model_id": "claude-sonnet-5::max",
+   "via": "relabelled-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:f1760f0801c2dd48013b89a2af52e773d79c0034e0d0f32335c11c2d4fdcc75d",
+   "name": "Command A+",
+   "permaslug": "cohere/command-a-03-2025",
+   "family_key": "command-a+",
+   "catalog_model_id": "command-a+::default",
+   "via": "exact-name",
+   "permaslug_exception": true,
+   "source_identity_exception": "relay slug cohere/command-a-03-2025 is Command A; the display name and the published attachment are Command A+ (board #113258)"
+  },
+  {
+   "key": "openrouter-aa-agentic:45f54adc53c2db257edcf2cc524b2745ba6944444badb9a63788a5b8742d0d90",
+   "name": "DeepSeek R1 (Jan '25)",
+   "permaslug": "deepseek/deepseek-r1",
+   "family_key": "deepseek-r1-jan-25",
+   "catalog_model_id": "deepseek-r1-jan-25::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:1f19e38ee1a6bcbf4818225f3fbd1f56a2b27e116c296fd67c27f989801ad1fa",
+   "name": "DeepSeek V3 (Dec '24)",
+   "permaslug": "deepseek/deepseek-chat",
+   "family_key": "deepseek-v3-dec-24",
+   "catalog_model_id": "deepseek-v3-dec-24::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:1accf24f35a96f0b87cb21e59d03cdd5e753a49ae544a5e39dc255b12b39230a",
+   "name": "DeepSeek V3 0324",
+   "permaslug": "deepseek/deepseek-chat-v3-0324",
+   "family_key": "deepseek-v3-0324",
+   "catalog_model_id": "deepseek-v3-0324::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:3d0e2ec506420d4118155820e46a6792393edd88e33ffd11865f5b89de86088a",
+   "name": "DeepSeek V3.1 Terminus (Reasoning)",
+   "permaslug": "deepseek/deepseek-v3.1-terminus",
+   "family_key": "deepseek-v3.1-terminus",
+   "catalog_model_id": "deepseek-v3.1-terminus::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:2db899d8422a83830c850e5bf1292c00d7515d9ae5368b645ac0bce4bd7197e1",
+   "name": "DeepSeek V4 Flash (Reasoning, High Effort)",
+   "permaslug": "deepseek/deepseek-v4-flash-20260423",
+   "family_key": null,
+   "catalog_model_id": null,
+   "via": null,
+   "rejected": "AA name \"DeepSeek V4 Flash (Reasoning, High Effort)\" not in the current AA snapshot; permaslug family deepseek-v4-flash has 0 AA configurations with this effort suffix"
+  },
+  {
+   "key": "openrouter-aa-agentic:214c43b02e91e71b950e6b943461b30c2ddb9f8b97079617466b1889400a5e40",
+   "name": "DeepSeek V4 Flash 0731 (Reasoning, Max Effort)",
+   "permaslug": "deepseek/deepseek-v4-flash-20260731",
+   "family_key": null,
+   "catalog_model_id": null,
+   "via": null,
+   "rejected": "AA name \"DeepSeek V4 Flash 0731 (Reasoning, Max Effort)\" not in the current AA snapshot; permaslug family deepseek-v4-flash-0731 has 0 AA configurations with this effort suffix"
+  },
+  {
+   "key": "openrouter-aa-agentic:a95ad0bf7e336f7c322487febcb480d8a0598d2aa4b2435227231174dfbc79c3",
+   "name": "DeepSeek V4 Pro (Reasoning, Max Effort)",
+   "permaslug": "deepseek/deepseek-v4-pro-20260423",
+   "family_key": null,
+   "catalog_model_id": null,
+   "via": null,
+   "rejected": "AA name \"DeepSeek V4 Pro (Reasoning, Max Effort)\" not in the current AA snapshot; permaslug family deepseek-v4-pro has 0 AA configurations with this effort suffix"
+  },
+  {
+   "key": "openrouter-aa-agentic:09d70f5309d42187a310732d24045353385d0dbc38ce7ba3abfa5f033c667570",
+   "name": "DeepSeek V4 Pro 0813 (Reasoning, Max Effort)",
+   "permaslug": "deepseek/deepseek-v4-pro-20260813",
+   "family_key": null,
+   "catalog_model_id": null,
+   "via": null,
+   "rejected": "AA name \"DeepSeek V4 Pro 0813 (Reasoning, Max Effort)\" not in the current AA snapshot; permaslug family deepseek-v4-pro-0813 has 0 AA configurations with this effort suffix"
+  },
+  {
+   "key": "openrouter-aa-agentic:65595483f911a73500630e627a854d5ba6d23d58b38d033d1512811ae2bda90f",
+   "name": "Devstral 2",
+   "permaslug": "mistralai/devstral-2512",
+   "family_key": "devstral-2-123b",
+   "catalog_model_id": "devstral-2-123b::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:81339a97c735973803b60f96266da8f4803ed97b7ccaf9b8ba13a892a84a75ad",
+   "name": "Devstral Small 2",
+   "permaslug": "mistralai/devstral-small-2507",
+   "family_key": "devstral-small-2",
+   "catalog_model_id": "devstral-small-2::default",
+   "via": "exact-name",
+   "permaslug_exception": true,
+   "source_identity_exception": "relay slug mistralai/devstral-small-2507 is Devstral Small 1.1; the display name and the published attachment are Devstral Small 2 (board #113258)"
+  },
+  {
+   "key": "openrouter-aa-agentic:790861ca958126aff29b5caadf5be66d7bbbe391d784074e2af9d0dfd9b2c724",
+   "name": "Gemini 2.5 Pro",
+   "permaslug": "google/gemini-2.5-pro",
+   "family_key": "gemini-2.5-pro",
+   "catalog_model_id": "gemini-2.5-pro::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:8908b8c23e19a177c0a1d33d0ff5a648dbfe796a00a040594b5e59fabaed31ad",
+   "name": "Gemini 3.1 Flash-Lite",
+   "permaslug": "google/gemini-3.1-flash-lite-preview-20260303",
+   "family_key": "gemini-3.1-flash-lite",
+   "catalog_model_id": "gemini-3.1-flash-lite::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:30d6e676f6183cfb7d1249bf452c450ebee024db12fd69852d856f7548d7cce3",
+   "name": "Gemini 3.1 Pro Preview",
+   "permaslug": "google/gemini-3.1-pro-preview-20260219",
+   "family_key": "gemini-3.1-pro-preview",
+   "catalog_model_id": "gemini-3.1-pro-preview::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:b5c41be00f4383feab537795e5812328841b8ae74fb3267ac2f4a55e85ac6174",
+   "name": "Gemini 3.5 Flash (high)",
+   "permaslug": "google/gemini-3.5-flash-20260519",
+   "family_key": "gemini-3.5-flash",
+   "catalog_model_id": "gemini-3.5-flash::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:1c731cef18e72a47bd3c0ceba01b861cd3170266a3f9a7b00b9841dc02e58167",
+   "name": "Gemini 3.5 Flash-Lite",
+   "permaslug": "google/gemini-3.5-flash-lite-20260721",
+   "family_key": "gemini-3.5-flash-lite",
+   "catalog_model_id": "gemini-3.5-flash-lite::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:9925eb950a49c861cc41474f3ca60e319a463a7e86bfa5239f9ef87e85cab43e",
+   "name": "Gemini 3.6 Flash (high)",
+   "permaslug": "google/gemini-3.6-flash-20260721",
+   "family_key": "gemini-3.6-flash",
+   "catalog_model_id": "gemini-3.6-flash::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:864d94a389de5db8f628d251d38093e200d08fb55e5e30c12064970c5ce4fcba",
+   "name": "Gemini 3.7 Flash (high)",
+   "permaslug": "google/gemini-3.7-flash-20260813",
+   "family_key": "gemini-3.7-flash",
+   "catalog_model_id": "gemini-3.7-flash::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:fd784a7125244d60a06415839bfa9072fb50dffa93320696c6127dd44c92e21f",
+   "name": "Gemini 3.8 Flash (high)",
+   "permaslug": "google/gemini-3.8-flash-20260902",
+   "family_key": "gemini-3.8-flash",
+   "catalog_model_id": "gemini-3.8-flash::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:13b5c5ac17451b6649407dde2c342b333be9316864968734c91c6e3bfb7250e0",
+   "name": "Gemma 3 12B Instruct",
+   "permaslug": "google/gemma-3-12b-it",
+   "family_key": "gemma-3-12b-instruct",
+   "catalog_model_id": "gemma-3-12b-instruct::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:67aceaba39c24d242177051c9e377e3a69276385cfe39fd360278f2dcf4366ba",
+   "name": "Gemma 3 27B Instruct",
+   "permaslug": "google/gemma-3-27b-it",
+   "family_key": "gemma-3-27b-instruct",
+   "catalog_model_id": "gemma-3-27b-instruct::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:d98a4defc4b11f8f580b88b2c39d8d0a793154bdfa3c4bb78637c9bb706270da",
+   "name": "Gemma 4 31B (Reasoning)",
+   "permaslug": "google/gemma-4-31b-it-20260402",
+   "family_key": "gemma-4-31b-it",
+   "catalog_model_id": "gemma-4-31b-it::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:bc0d2df582730008173bd717504355f8eff840663b4aadd7bf40626dcee42e30",
+   "name": "GLM-5.1 (Reasoning)",
+   "permaslug": "z-ai/glm-5.1-20260406",
+   "family_key": "glm-5.1",
+   "catalog_model_id": "glm-5.1::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:6887f7c5f77f525d3bc431641d1cc403432ba44a09004ee16eac0d571802d84f",
+   "name": "GLM-5.2 (max)",
+   "permaslug": "z-ai/glm-5.2-20260616",
+   "family_key": "glm-5.2",
+   "catalog_model_id": "glm-5.2::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:259c69e263f7c4e2b23689228ddcdb8c34021d3d55b39e549e6cd23130ce078d",
+   "name": "GLM-5.3 (max)",
+   "permaslug": "z-ai/glm-5.3-20260816",
+   "family_key": "glm-5.3",
+   "catalog_model_id": "glm-5.3::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:8400e6947e82b7bab460c291d711899a150a08f02e3592007519db34b5e13d80",
+   "name": "GLM-5.3-Flash",
+   "permaslug": "z-ai/glm-5.3-flash-20260826",
+   "family_key": "glm-5.3-flash",
+   "catalog_model_id": "glm-5.3-flash::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:1e7678da1471d588bbf0e7d530ae12a475a8f8d675de0c52ce9d36943507bea5",
+   "name": "GPT-5 mini (high)",
+   "permaslug": "openai/gpt-5-mini-2025-08-07",
+   "family_key": "gpt-5-mini",
+   "catalog_model_id": "gpt-5-mini::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:38afa53748bddd05f2a958602e4e7b7c021202a04f434149ff768784734f3444",
+   "name": "GPT-5.4 mini (xhigh)",
+   "permaslug": "openai/gpt-5.4-mini-20260317",
+   "family_key": "gpt-5.4-mini",
+   "catalog_model_id": "gpt-5.4-mini::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:45193a3bdaec0b83ba66da6dfd2d4bd86da2e2872f9c7061dc602c864521d51d",
+   "name": "GPT-5.4 nano (xhigh)",
+   "permaslug": "openai/gpt-5.4-nano-20260317",
+   "family_key": "gpt-5.4-nano",
+   "catalog_model_id": "gpt-5.4-nano::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:4e884f78648e253df28490493f1d6126b45e7acb26be5d8cfb72c4dd2b4c051e",
+   "name": "GPT-5.5 (xhigh)",
+   "permaslug": "openai/gpt-5.5-20260423",
+   "family_key": "gpt-5.5",
+   "catalog_model_id": "gpt-5.5::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:e95e681285f9559a25785b5309fd62ebc9c41d45a074750a7571228ee2e363a6",
+   "name": "GPT-5.6 Luna (max)",
+   "permaslug": "openai/gpt-5.6-luna-20260709",
+   "family_key": "gpt-5.6-luna",
+   "catalog_model_id": "gpt-5.6-luna::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:184f35024b517d8a7fa295c878009891c374ffb17678e947fb7e1e904974e680",
+   "name": "GPT-5.6 Sol (max)",
+   "permaslug": "openai/gpt-5.6-sol-20260709",
+   "family_key": "gpt-5.6-sol",
+   "catalog_model_id": "gpt-5.6-sol::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:9cb89a332fd5e8d5d64eeeb97ee5b67e875a8d137e58fc54523afd7c5644c9ab",
+   "name": "GPT-5.6 Terra (max)",
+   "permaslug": "openai/gpt-5.6-terra-20260709",
+   "family_key": "gpt-5.6-terra",
+   "catalog_model_id": "gpt-5.6-terra::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:9b59fd180204079d629ea0117e80652808d0b7678b65b58177ce6d9892d582a1",
+   "name": "GPT-6 Astra (max)",
+   "permaslug": "openai/gpt-6-astra-20260903",
+   "family_key": "gpt-6-astra",
+   "catalog_model_id": "gpt-6-astra::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:a2360b223e14fcf05f469c1d52397d813d994ca8b641ba6b179b0dfe68574c1d",
+   "name": "gpt-oss-120b (high)",
+   "permaslug": "openai/gpt-oss-120b",
+   "family_key": "gpt-oss-120b",
+   "catalog_model_id": "gpt-oss-120b::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:2b24c1a930bf5ed93ed6f52c68de887a41709370a02a95352c874e12f229a0af",
+   "name": "gpt-oss-20b (high)",
+   "permaslug": "openai/gpt-oss-20b",
+   "family_key": "gpt-oss-20b",
+   "catalog_model_id": "gpt-oss-20b::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:609c4e0e624ee4e136d5554e91ac6ea16d5594ae7a036c29524e0109e9a4b7da",
+   "name": "Granite 4.2 8B",
+   "permaslug": "ibm-granite/granite-4.2-8b-20260831",
+   "family_key": "granite-4.2-8b",
+   "catalog_model_id": "granite-4.2-8b::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:f74460713572a52d84411bd730344ef0eea4d397b2264662c94c254414207532",
+   "name": "Grok 4.3 (high)",
+   "permaslug": "x-ai/grok-4.3-20260430",
+   "family_key": "grok-4.3",
+   "catalog_model_id": "grok-4.3::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:b6701ed51d0cbb835cf5ef3ebfb9b312dd8bdad469b89ee0f7278b159c50e406",
+   "name": "Grok 4.5 (high)",
+   "permaslug": "x-ai/grok-4.5-20260708",
+   "family_key": "grok-4.5",
+   "catalog_model_id": "grok-4.5::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:d08adb5836daf351d35d84ae75b96af192fcf31cfbe7dfbf1a42e6d2adb9193e",
+   "name": "Grok 4.6 (high)",
+   "permaslug": "x-ai/grok-4.6-20260810",
+   "family_key": "grok-4.6",
+   "catalog_model_id": "grok-4.6::high",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:31a98b34196d34f809d80e5a5beca31d2baf3ac4e3fa66cac4259f4360760ab0",
+   "name": "Hy3",
+   "permaslug": "tencent/hy3-preview-20260421",
+   "family_key": "hy3",
+   "catalog_model_id": "hy3::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:7bd85c20a7aa328a8af7eeaf753dfa03e94aef1b139ee7b2149ea7859611d0df",
+   "name": "Inkling (xhigh)",
+   "permaslug": "thinkingmachines/inkling-20260715",
+   "family_key": "inkling",
+   "catalog_model_id": "inkling::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:75429fe5ee4294a6ebe62f2a9dd8a6657b7a7a83d3af18e8ff7a59f451611ea9",
+   "name": "Inkling Small",
+   "permaslug": "thinkingmachines/inkling-small-20260730",
+   "family_key": "inkling-small",
+   "catalog_model_id": "inkling-small::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:19467e94cdabceb6921f97b4d70e61b253349665be9555709e82031d3711f718",
+   "name": "Kimi K2.6",
+   "permaslug": "moonshotai/kimi-k2.6-20260420",
+   "family_key": null,
+   "catalog_model_id": null,
+   "via": null,
+   "rejected": "AA name \"Kimi K2.6\" not in the current AA snapshot; permaslug family kimi-k2.6 has 0 AA configurations with this effort suffix"
+  },
+  {
+   "key": "openrouter-aa-agentic:374df2cb06b4471570ae58aac734fb7ae0744ece0831bb4c3de5ae2968ae09f6",
+   "name": "Kimi K2.7 Code",
+   "permaslug": "moonshotai/kimi-k2.7-code-20260612",
+   "family_key": "kimi-k2.7-code",
+   "catalog_model_id": "kimi-k2.7-code::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:3a3b9d4761b8ffde4fc348236f26859579a6c6af6adf39d0f765feffecd9ece4",
+   "name": "Kimi K3 (max)",
+   "permaslug": "moonshotai/kimi-k3-20260715",
+   "family_key": "kimi-k3",
+   "catalog_model_id": "kimi-k3::max",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:770234b0a940d2016f0f2e72b7c76baafd31ea5f2b662956883ed2d8765119fe",
+   "name": "Ling 3.0 Flash",
+   "permaslug": "inclusionai/ling-3.0-flash-20260723",
+   "family_key": "ling-3.0-flash",
+   "catalog_model_id": "ling-3.0-flash::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:695e7004fe1fdaddd846bcd0d51cd32fd87aac0a32d851665d083fb168e82aef",
+   "name": "Ling 3.0 Tiny",
+   "permaslug": "inclusionai/ling-3.0-tiny-20260806",
+   "family_key": "ling-3.0-tiny",
+   "catalog_model_id": "ling-3.0-tiny::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:dc0d9ee903294c99a2cca0f0f6a72fdd3cfdaedf6f02cfc452dcfe1a85fe0962",
+   "name": "Ling-3.0-flash-Fin",
+   "permaslug": "inclusionai/ling-3.0-flash-fin-20260827",
+   "family_key": "ling-3.0-flash-fin",
+   "catalog_model_id": "ling-3.0-flash-fin::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:2740b92c4142458e807a36049191b195260a144b2d5833228b7a2d6f89a3048f",
+   "name": "Ling-3.0-flash-VL",
+   "permaslug": "inclusionai/ling-3.0-flash-vl-20260910",
+   "family_key": "ling-3.0-flash-vl",
+   "catalog_model_id": "ling-3.0-flash-vl::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:6a228c08543236c0c8bb1f25a64cfd1267d38ef6558ff62cf98155d7eb080ac5",
+   "name": "Llama 4 Maverick",
+   "permaslug": "meta-llama/llama-4-maverick-17b-128e-instruct",
+   "family_key": "llama-4-maverick",
+   "catalog_model_id": "llama-4-maverick::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:90908a8957b598e0e76fd74c53a3a6075c02a25e2255cd28946800c54664da68",
+   "name": "Llama 4 Scout",
+   "permaslug": "meta-llama/llama-4-scout-17b-16e-instruct",
+   "family_key": "llama-4-scout",
+   "catalog_model_id": "llama-4-scout::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:ec6b7ada422d8cde1401aa51bcb7dc451d062f3dd2b7b5c417be2225a80ce442",
+   "name": "LongCat 2.0",
+   "permaslug": "meituan/longcat-2.0-20260720",
+   "family_key": "longcat-2.0",
+   "catalog_model_id": "longcat-2.0::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:163d9f7d8607732208c44531d6835892d6e617fc42fc13615db52ae04bfdaa6e",
+   "name": "Mercury 2",
+   "permaslug": "inception/mercury-2-20260304",
+   "family_key": "mercury-2",
+   "catalog_model_id": "mercury-2::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:5da3799f4fa932d1305dd62c7bd5a86c5285e68d76b9fb9527303614b2c76222",
+   "name": "MiMo-V2.5",
+   "permaslug": "xiaomi/mimo-v2.5-20260422",
+   "family_key": "mimo-v2.5",
+   "catalog_model_id": "mimo-v2.5::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:4c36be997100a90b7029f6f5ca3976970706f7f2fc8650d94baa8273bc7d316c",
+   "name": "MiMo-V2.5-Pro",
+   "permaslug": "xiaomi/mimo-v2.5-pro-20260422",
+   "family_key": null,
+   "catalog_model_id": null,
+   "via": null,
+   "rejected": "AA name \"MiMo-V2.5-Pro\" not in the current AA snapshot"
+  },
+  {
+   "key": "openrouter-aa-agentic:dc5db83e5bd0b5407dd82995fd1a7b098a3302bf3758359c53da8cd260c20ba8",
+   "name": "MiniMax-M2.7",
+   "permaslug": "minimax/minimax-m2.7-20260318",
+   "family_key": "minimax-m2.7",
+   "catalog_model_id": "minimax-m2.7::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:fd60b36f351050ac433e17eafee98f3285c3eb1ff41d6bfa2f09f58b60a6247e",
+   "name": "MiniMax-M3",
+   "permaslug": "minimax/minimax-m3-20260531",
+   "family_key": "minimax-m3",
+   "catalog_model_id": "minimax-m3::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:d9f463151c20acb28d088aa82a8b25f6f5c29f8beacd8d7d8ec2c11e66f6ac12",
+   "name": "Ministral 3 14B",
+   "permaslug": "mistralai/ministral-14b-2512",
+   "family_key": "ministral-3-14b",
+   "catalog_model_id": "ministral-3-14b::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:44c4be517ce588b621d1b7568f703b96a96949e7aa69c5090a9ccc6c94c61164",
+   "name": "Ministral 3 3B",
+   "permaslug": "mistralai/ministral-3b-2512",
+   "family_key": "ministral-3-3b",
+   "catalog_model_id": "ministral-3-3b::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:d3f3704538d55321df6d183c7a5dcf321dbae29fae846d5776fe3a5d36b827b0",
+   "name": "Ministral 3 8B",
+   "permaslug": "mistralai/ministral-8b-2512",
+   "family_key": "ministral-3-8b",
+   "catalog_model_id": "ministral-3-8b::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:5abdc7a5d11b8206c3d250834a630529784712fbb126bf44bff0664dff06423e",
+   "name": "Mistral Large 3",
+   "permaslug": "mistralai/mistral-large-2512",
+   "family_key": "mistral-large-3",
+   "catalog_model_id": "mistral-large-3::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:00b163f643f98b105325b64c0d94000efcead69ab491c9bf845eaccca2b7831d",
+   "name": "Mistral Medium 3.1",
+   "permaslug": "mistralai/mistral-medium-3.1",
+   "family_key": "mistral-medium-3.1",
+   "catalog_model_id": "mistral-medium-3.1::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:28d77c8268fddf24ba12d74b1911ee70d5abbb8feebe9ef610b30d4be5020043",
+   "name": "Mistral Medium 3.5",
+   "permaslug": "mistralai/mistral-medium-3.5-20260430",
+   "family_key": "mistral-medium-3.5",
+   "catalog_model_id": "mistral-medium-3.5::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:5e02863fdd7b8c342a396e33878c9210158f5200635723aa34e260caf764222d",
+   "name": "Mistral Small 3.1",
+   "permaslug": "mistralai/mistral-small",
+   "family_key": "mistral-small-3.1-24b-instruct",
+   "catalog_model_id": "mistral-small-3.1-24b-instruct::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:8697714a07d7be25ca3604180ae7daf082ef803ad74b79305857a97003406658",
+   "name": "Mistral Small 4 (Reasoning)",
+   "permaslug": "mistralai/mistral-small-2603",
+   "family_key": "mistral-small-4",
+   "catalog_model_id": "mistral-small-4::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:3d431441fe11ffc3fdfa4a5179a9c6f5e662d7faf58a18ff4d1cd5c8f15d9678",
+   "name": "Muse Spark 1.1 (xhigh)",
+   "permaslug": "meta/muse-spark-1.1-20260709",
+   "family_key": "muse-spark-1.1",
+   "catalog_model_id": "muse-spark-1.1::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:5c75884aed184c2b3e7aace8239f4e6f4d5ab3ffd725bcac85eaf3ab707078ce",
+   "name": "Muse Spark 1.2 (xhigh)",
+   "permaslug": "meta/muse-spark-1.2-20260805",
+   "family_key": "muse-spark-1.2",
+   "catalog_model_id": "muse-spark-1.2::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:50619f2b2a0001b1c0f852a45c8886421961fc308b0460ab798a8a99e6e1659b",
+   "name": "Nemotron 3 Super 120B A12B (Reasoning)",
+   "permaslug": "nvidia/nemotron-3-super-120b-a12b-20230311",
+   "family_key": "nemotron-3-super-120b-a12b",
+   "catalog_model_id": "nemotron-3-super-120b-a12b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:4f710811df94e35a05da7b476cd323eae00e6b1facdac3b1005e7d406f472beb",
+   "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+   "permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+   "family_key": "nemotron-3-ultra-550b-a55b",
+   "catalog_model_id": "nemotron-3-ultra-550b-a55b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:2ab3a0776557a3299b510d52d68d16c063e5b593278647fe35f5c9aed09e2000",
+   "name": "Nemotron 3.5 Lightning",
+   "permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+   "family_key": "nemotron-3.5-lightning",
+   "catalog_model_id": "nemotron-3.5-lightning::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:ec97f38c0da17ed3122a1e43c105565ab0555bc63af4e6191b0f4c271d9b316b",
+   "name": "North Mini Code",
+   "permaslug": "cohere/north-mini-code-20260617",
+   "family_key": "north-mini-code",
+   "catalog_model_id": "north-mini-code::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:17ebbcd3b9522c30930c194e14647b8af94ab019529115cf480761c41ee004b4",
+   "name": "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
+   "permaslug": "nvidia/nemotron-3-nano-30b-a3b",
+   "family_key": "nemotron-3-nano-30b-a3b",
+   "catalog_model_id": "nemotron-3-nano-30b-a3b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:93f25923f17c4d7cc269a11723879b6ce5f5b628b7cbbf1943b3681575005334",
+   "name": "o3-mini (high)",
+   "permaslug": "openai/o3-mini-high-2025-01-31",
+   "family_key": "o3-mini",
+   "catalog_model_id": "o3-mini::high",
+   "via": "normalized-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:e896a38a29b2b93dbbdb0f88b522e88fa1e928d82a4b8be98ab1f0b990d0f09b",
+   "name": "Qwen3 14B (Reasoning)",
+   "permaslug": "qwen/qwen3-14b-04-28",
+   "family_key": "qwen3-14b",
+   "catalog_model_id": "qwen3-14b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:818e4d9f79a00df6f5358bab9830613736f8f19478cb9d7ef8e512b32926d74b",
+   "name": "Qwen3 235B A22B 2507 (Reasoning)",
+   "permaslug": "qwen/qwen3-235b-a22b-thinking-2507",
+   "family_key": "qwen3-235b-a22b-thinking-2507",
+   "catalog_model_id": "qwen3-235b-a22b-thinking-2507::reasoning",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:7caac685fb4fb1e11483db1d3842610af1e3b5a56f33c771cf38c373f2ee848d",
+   "name": "Qwen3 30B A3B 2507 (Reasoning)",
+   "permaslug": "qwen/qwen3-30b-a3b-thinking-2507",
+   "family_key": "qwen3-30b-a3b-thinking-2507",
+   "catalog_model_id": "qwen3-30b-a3b-thinking-2507::reasoning",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:02030c75b2276f61397d1efcad3b409c07fcd1bb68c6816529006947e039dd4e",
+   "name": "Qwen3 32B (Reasoning)",
+   "permaslug": "qwen/qwen3-32b-04-28",
+   "family_key": "qwen3-32b",
+   "catalog_model_id": "qwen3-32b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:61af352acf7921177faf6d282fda6db73531efcc75e4407884dd1dfac81f714b",
+   "name": "Qwen3 8B (Reasoning)",
+   "permaslug": "qwen/qwen3-8b-04-28",
+   "family_key": "qwen3-8b",
+   "catalog_model_id": "qwen3-8b::reasoning",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:1bbb82e57d2bad624388ac8b7773940be4c8cdd4c12c5616f64ed2fdaf04a4dc",
+   "name": "Qwen3 Coder Next",
+   "permaslug": "qwen/qwen3-coder-next-2025-02-03",
+   "family_key": "qwen3-coder-next",
+   "catalog_model_id": "qwen3-coder-next::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:e697a1554e2fd4d17571a78f3300a345979ca58a0a4c989b24630f017acdfa1a",
+   "name": "Qwen3.5 122B A10B (Reasoning)",
+   "permaslug": "qwen/qwen3.5-122b-a10b-20260224",
+   "family_key": "qwen3.5-122b-a10b",
+   "catalog_model_id": "qwen3.5-122b-a10b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:b05c3f4904703cac31bc1dbdfd9cf67494a23ef9e8dcb81fd7742b7cc9f6aca8",
+   "name": "Qwen3.5 397B A17B (Reasoning)",
+   "permaslug": "qwen/qwen3.5-397b-a17b-20260216",
+   "family_key": "qwen3.5-397b-a17b",
+   "catalog_model_id": "qwen3.5-397b-a17b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:f6d907d4e4342b273d95d58b88fdc0dc6d38b4a172717b7527ab4abb06e381a1",
+   "name": "Qwen3.6 27B (Reasoning)",
+   "permaslug": "qwen/qwen3.6-27b-20260422",
+   "family_key": "qwen3.6-27b",
+   "catalog_model_id": "qwen3.6-27b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:80d6cb933ae22a28dbe63b3cdd91f08f0baa18f3692b84a93e3f7257b20da022",
+   "name": "Qwen3.6 35B A3B (Reasoning)",
+   "permaslug": "qwen/qwen3.6-35b-a3b-20260415",
+   "family_key": "qwen3.6-35b-a3b",
+   "catalog_model_id": "qwen3.6-35b-a3b::reasoning",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:bfaaaac336c61592dbba96ca4b9e0b6fcb1f5e63c97f77419b7f011404fec14a",
+   "name": "Qwen3.7 Max",
+   "permaslug": "qwen/qwen3.7-max-20260520",
+   "family_key": "qwen3.7-max",
+   "catalog_model_id": "qwen3.7-max::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:77279f8e511f9f46b36ef0c031635f63a5c4a43edc0a6d99aae66532963f4bc1",
+   "name": "Qwen3.7 Plus",
+   "permaslug": "qwen/qwen3.7-plus-20260602",
+   "family_key": "qwen3.7-plus",
+   "catalog_model_id": "qwen3.7-plus::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:429c41174366ac698f40dad6bf4e44bc2a1ddea6cb67c0e7d291b0d6686458ea",
+   "name": "Qwen3.8 2.4T A95B",
+   "permaslug": "qwen/qwen3.8-2.4t-a95b-20260812",
+   "family_key": "qwen3.8-2.4t-a95b",
+   "catalog_model_id": "qwen3.8-2.4t-a95b::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:d9b5e109acfd9c592bd05d4fa2121c933dac939e1665aa76ef8843777806c197",
+   "name": "Qwen3.8 27B (xhigh)",
+   "permaslug": "qwen/qwen3.8-27b-20260814",
+   "family_key": "qwen3.8-27b",
+   "catalog_model_id": "qwen3.8-27b::xhigh",
+   "via": "normalized-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:0db31d8661d90f9561d19088342cd8fcf12f6f11ce10b5b55a741abcaabd4466",
+   "name": "Qwen3.8 Max",
+   "permaslug": "qwen/qwen3.8-max-20260803",
+   "family_key": "qwen3.8-max",
+   "catalog_model_id": "qwen3.8-max::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:22f92c67c067454c28d5f4f0765553b680d5ebc365702f37d56681a796964bcc",
+   "name": "Qwen3.8 Max (0902)",
+   "permaslug": "qwen/qwen3.8-max-20260902",
+   "family_key": "qwen3.8-max-0902",
+   "catalog_model_id": "qwen3.8-max-0902::default",
+   "via": "exact-name"
+  },
+  {
+   "key": "openrouter-aa-agentic:a43cf1ee02cb6f6f97d9783f426e8013bde60d50af75afa86be59c25e1c87c0d",
+   "name": "Ring-2.6-1T",
+   "permaslug": "inclusionai/ring-2.6-1t-20260508",
+   "family_key": "ring-2.6-1t",
+   "catalog_model_id": "ring-2.6-1t::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:8301a90dc06da9bdde1af909d0dbf17db3c54709053c73e7a55126cfa960331d",
+   "name": "Solar Pro 3",
+   "permaslug": "upstage/solar-pro-3",
+   "family_key": "solar-pro-3",
+   "catalog_model_id": "solar-pro-3::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  },
+  {
+   "key": "openrouter-aa-agentic:c43f3b52f3ac36553a60893fc376825221a8d027068e068582c995be5689ab32",
+   "name": "Trinity Large Thinking",
+   "permaslug": "arcee-ai/trinity-large-thinking",
+   "family_key": "trinity-large-thinking",
+   "catalog_model_id": "trinity-large-thinking::default",
+   "via": "exact-name",
+   "permaslug_exception": true
+  }
+ ]
+}

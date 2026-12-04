@@ -97,5 +97,7 @@ test('public serializer removes retired AA fields and IDs from the current datas
   };
   walk(exported.benchmark_results);
   assert.deepEqual(ids, []);
-  assert.ok(internal.models.some((model) => model.aa_model_id), 'internal identity joins remain for the worker/build pipeline');
+  // CR-933: the build now writes the projection itself, so the committed dataset is already public and idempotent.
+  assert.equal(raw.models.some((model) => Object.hasOwn(model, 'aa_model_id')), false, 'committed dataset carries no legacy AA crosswalk');
+  assert.deepEqual(exported, raw, 'the committed dataset equals its own public projection');
 });

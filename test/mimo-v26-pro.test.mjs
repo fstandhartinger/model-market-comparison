@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -13,11 +14,13 @@ const model = dataset.models.find((row) => row.id === 'mimo-v2.6-pro::default');
 test('CR-117: MiMo-V2.6-Pro identity, licence and exact standard route are source-backed', () => {
   assert.ok(model);
   assert.equal(model.org, 'Xiaomi');
-  assert.equal(model.open_weights, true);
-  assert.equal(model.release_date, '2026-09-21');
-  assert.equal(model.aa_metadata.license_name, 'MIT');
-  assert.equal(model.aa_metadata.huggingface_url, 'https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL');
-  assert.equal(model.aa_metadata.openrouter_api_id, 'xiaomi/mimo-v2.6-pro');
+  // CR-906/CR-933: licence, weights flag and release date came from the retired legacy AA feed and are no longer
+  // published. The audited checkpoint and route ids stay in the catalog identity, where joins read them.
+  for (const key of ['open_weights', 'aa_metadata']) assert.equal(key in model, false, key);
+  assert.equal(model.release_date, null);
+  const identity = JSON.parse(readFileSync(new URL('../data/raw/model-identity.json', import.meta.url), 'utf8')).rows.find((row) => row.id === model.id);
+  assert.equal(identity?.huggingface_url, 'https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL');
+  assert.equal(identity?.openrouter_api_id, 'xiaomi/mimo-v2.6-pro');
   // Every route must be the exact standard OpenRouter identity, never a borrowed one. The routes are
   // live facts and come and go (2026-09-23 DeepInfra joined Xiaomi's own endpoint, both under
   // xiaomi/mimo-v2.6-pro): each exists exactly while OpenRouter lists it, at the raw price (R9.1).
@@ -40,24 +43,11 @@ test('CR-117: MiMo-V2.6-Pro identity, licence and exact standard route are sourc
   }
 });
 
-test('CR-117: AA values and efficiency attach by exact UUID, never by a borrowed model identity', () => {
-  // CR-634: AA rescored MiMo-V2.6-Pro on Intelligence Index v5.0 (46.3 on v4.x), so the values are AA's
-  // live numbers: the row carries them exactly while AA lists them, and the efficiency join follows the
-  // AA efficiency page by the same UUID (R9.1).
-  const aa = rawCatalog('artificialanalysis.json').models.find((row) => row.id === '24d8fdfe-6241-424e-b7b7-1b6efb06e4fb');
-  const evaluations = aa?.evaluations ?? {};
-  const scored = evaluations.artificial_analysis_intelligence_index != null;
-  assertJoinParity(assert, model.benchmarks.aa_intelligence_index != null, scored && aa, 'MiMo AA Intelligence Index');
-  if (scored) {
-    assert.equal(model.benchmarks.aa_intelligence_index, evaluations.artificial_analysis_intelligence_index);
-    assert.equal(model.aa_intelligence.status, 'measured');
-    for (const [field, key] of [['aa_hle', 'hle'], ['aa_scicode', 'scicode'], ['aa_lcr', 'lcr']]) assert.equal(model.benchmarks[field] ?? null, evaluations[key] ?? null, field);
-  }
-  const efficiency = rawCatalog('aa-efficiency.json').rows.find((row) => row.source_id === '24d8fdfe-6241-424e-b7b7-1b6efb06e4fb');
-  if (assertJoinParity(assert, model.token_efficiency.aa.status === 'available', efficiency, 'MiMo AA efficiency')) {
-    assert.equal(model.token_efficiency.aa.source_model_id, efficiency.source_id);
-    assert.equal(model.token_efficiency.aa.source_slug, efficiency.slug);
-  }
+test('CR-117 / CR-933: no AA value or AA efficiency block is borrowed onto the row', () => {
+  // The legacy AA values and efficiency rows are retired (CR-906); nothing may reappear under another identity.
+  for (const field of ['aa_intelligence_index', 'aa_hle', 'aa_scicode', 'aa_lcr']) assert.equal(field in model.benchmarks, false, field);
+  assert.equal('aa_intelligence' in model, false);
+  assert.equal('aa' in (model.token_efficiency ?? {}), false);
 });
 
 test('CR-117: all 17 Xiaomi claims remain self-reported with reviewable provenance', () => {
