@@ -98,8 +98,8 @@ export default async function AboutPage() {
       <h2 id="sources" className="mt-6 mb-2 font-semibold">Sources</h2>
       <ul className="space-y-2 text-sm text-gray-300">
         <li><b>OpenRouter</b> — model catalog and per-provider endpoint pricing (live API).</li>
-        <li><b>Artificial Analysis</b> — the separately captured Coding Agent Index v1.4, plus Agentic Index results relayed by OpenRouter&apos;s Benchmarks API.</li>
-        <li><b>AA Coding Agent Index</b> — Composite retains v1.4, last collected {ds.sources.aa_coding_agents}. AA now publishes v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); the last v1.5 capture ({ds.sources.aa_coding_agents_v1_5}) and the last v2.0 capture ({ds.sources.aa_coding_agents_v2_0}) are retained. Each version is a separate benchmark with different components; we never mix or compare them as one scale.</li>
+        <li><b>Artificial Analysis</b> — the separately captured Coding Agent Index v2.1, plus Agentic Index results relayed by OpenRouter&apos;s Benchmarks API.</li>
+        <li><b>AA Coding Agent Index</b> — Composite uses v2.1, last collected {ds.sources.aa_coding_agents_v2_1}. This version uses FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA; the dated v1.4 capture ({ds.sources.aa_coding_agents}), the last v1.5 capture ({ds.sources.aa_coding_agents_v1_5}) and the last v2.0 capture ({ds.sources.aa_coding_agents_v2_0}) are retained. Each version is a separate benchmark with different components; we never mix or compare them as one scale.</li>
 
         <li><b>DesignArena</b> (Arcada Labs) — agentic Web Apps &amp; Full-Stack Elo leaderboards, read from
           the site&apos;s own public leaderboard endpoint. DesignArena publishes no API documentation or data licence,
@@ -281,7 +281,7 @@ export default async function AboutPage() {
       <p className="text-sm text-gray-400">
         Benchmarks are not on a common scale, so we do not average raw scores. Each result becomes a
         <b> percentile on one common scale</b>, and those are averaged. The Composite has five equal slots:
-        the separately captured Coding Agent Index v1.4, Epoch general ECI, Epoch Software Engineering ECI,
+        the separately captured Coding Agent Index v2.1, Epoch general ECI, Epoch Software Engineering ECI,
         DesignArena Web Apps (agentic) and DesignArena Full-Stack. Coding Agent values are compared within
         their published cohort; the other slots are linked to that cohort through models measured on both,
         so a selective board does not penalize a model simply for having fewer eligible results. Missing slots

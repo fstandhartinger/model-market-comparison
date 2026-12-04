@@ -190,7 +190,7 @@ test('client projection carries the optional Overview Benchmaxxing signal withou
 test('Composite coverage separates exact inputs from family- or product-attached values', () => {
   const projected = client.clientData(dataset);
   const slots = [
-    ['aa_coding_agent', 'aa_coding_agent_index'],
+    ['aa_coding_agent', 'aa_coding_agent_index_v2_1'],
     ['epoch_eci', 'epoch_eci'],
     ['epoch_eci_software', 'epoch_eci_software'],
     ['designarena_frontend', 'frontend'],
@@ -228,7 +228,7 @@ test('Composite coverage separates exact inputs from family- or product-attached
   assert.equal(dataset.benchmark_results.observations.filter((o) => o.subject.model_id === fable.id
     && dataset.benchmark_results.registry.find((e) => e.id === o.benchmark_id)?.category === 'Efficiency').length, 5,
     'joined cost rows exist for this configuration and are excluded from #benchmarks');
-  assert.equal(fable.composite_coverage, 1);
+  assert.equal(fable.composite_coverage, 0); // CR-922: this high effort has v1.4 evidence only; v2.1 never falls back.
   // CR-65.1: AA measures per effort setting, so `::high` no longer shows `::max`'s AA indices; the family-scope
   // Epoch and DesignArena results are still shared.
   assert.equal(fable.composite_attachments.aa_coding_agent, undefined);
@@ -244,7 +244,7 @@ const familyFixture = (maxIntelligence, extra = {}) => {
     display_name: `Fixture (${variant})`, variant, benchmarks, designarena: {}, offers: [], featured: false, deprecated: false, ...over });
   return retireLegacyAaFields({ ...dataset, models: [...dataset.models,
     row('max', { aa_intelligence_index: maxIntelligence, aa_coding_index: 70, epoch_eci: 150 }),
-    row('non-reasoning', { aa_coding_agent_index: 40 }),
+    row('non-reasoning', { aa_coding_agent_index_v2_1: 40 }),
     ...(extra.rows ?? []).map(([variant, benchmarks, over]) => row(variant, benchmarks, over))] });
 };
 test('CR-65.1: effort-specific AA results never move to a sibling configuration; family-scope ECI does', () => {

@@ -2,6 +2,8 @@
 // Merge all raw data sources into a single normalized dataset.json.
 // Output shape is documented in data/SCHEMA.md and consumed by the DB seeder
 // (scripts/seed-db.mjs) and as the app's bundled fallback dataset.
+import { COMPOSITE_DEFINITION } from "../lib/composite.mjs";
+import { singleCodingAgentProduct } from "../lib/coding-agent-join.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { cacheReadPriceOutliers } from "../lib/effective-cost.mjs";
 import { createHash } from "node:crypto";
@@ -551,7 +553,7 @@ async function build() {
   const dataPolicy = await readJSON("openrouter-data-policy.json").catch(() => ({ providers: [] }));
   const epochEci = await readJSON("epoch-eci.json");
   const codingAgents = await readJSON("aa-coding-agents.json").catch(() => ({ rows: [] }));
-  // CR-545/CR-760: four separate dated identities. v1.4 feeds the Composite, v1.5 and v2.0 are frozen at
+  // CR-545/CR-760: four separate dated identities. v2.1 feeds the Composite, v1.4, v1.5 and v2.0 are frozen at
   // their last captures, v2.1 is the current board. None is ever combined with another.
   const frozenCodingAgents = await readJSON("aa-coding-agents-v1.5.json");
   const frozenCodingAgentsV20 = await readJSON("aa-coding-agents-v2.0.json");
@@ -561,7 +563,7 @@ async function build() {
     || frozenCodingAgents.rows.length !== frozenCodingAgents.count
     || frozenCodingAgentsV20.rows.length !== frozenCodingAgentsV20.count
     || currentCodingAgents.rows.length !== currentCodingAgents.count) {
-    throw new Error("Coding Agent snapshot versions/counts are invalid; Composite requires the retained v1.4 snapshot");
+    throw new Error("Coding Agent snapshot versions/counts are invalid; Composite requires the v2.1 snapshot");
   }
   const copilot = await readJSON("github-copilot.json");
   const claude = await readJSON("claude-code.json");
@@ -972,40 +974,52 @@ async function build() {
   // product+effort identity. The displayed summary is the median across harnesses;
   // taking the maximum rewarded models merely for having more submitted harnesses.
   const agentResults = new Map();
-  for (const r of codingAgents.rows || []) {
-    const sc = num(r.score);
-    if (sc == null) continue;
-    // PARTIAL indices are not comparable: AA computes the Coding-Agent Index from a
-    // fixed set of component benchmarks; a row whose evalCount is below the component
-    // count (e.g. "Opus 4.6 (medium)" at 2/3) hasn't been run on every component. AA's
-    // own visible chart omits such rows — the RSC payload still carries them, and
-    // ingesting one gave Opus 4.6 a phantom 71.1 that outranked Opus 4.8 (medium).
-    if (r.complete === false) continue;
-    const normalizedAgent = normalizeFamily(r.model_name);
-    const codingAgentFamilyAliases = {
-      // AA labels the Fable harness run by its documented Opus fallback path;
-      // it is still the Claude Fable 5 max product/configuration.
-      "fable-5-with-fallback": "claude-fable-5",
-      "fable-5.1-with-fallback": "claude-fable-5.1",
-    };
-    const familyKey = codingAgentFamilyAliases[normalizedAgent.familyKey] || normalizedAgent.familyKey;
-    const org = normalizedAgent.org;
-    // AA calls the no-reasoning GPT-5.6 setting "none" in the Coding-Agent feed.
-    const sourceVariant = /\(\s*none\s*\)/i.test(r.model_name) ? "non-reasoning" : detectVariant(r.model_name);
-    const variant = sourceVariant === "default"
-      ? (BARE_BENCHMARK_VARIANT_TARGETS.get(familyKey) || sourceVariant)
-      : sourceVariant;
-    const modelId = `${familyKey}::${variant}`;
-    const fam = family(familyKey, org);
-    if (!models.has(modelId)) {
-      models.set(modelId, emptyModel({ familyKey, fam, id: modelId, displayName: r.model_name, variant }));
+  const currentAgentResults = new Map();
+  for (const [snapshot, target] of [[codingAgents, agentResults], [currentCodingAgents, currentAgentResults]]) {
+    for (const r of snapshot.rows || []) {
+      const sc = num(r.score);
+      if (sc == null) continue;
+      // PARTIAL indices are not comparable: AA computes the Coding-Agent Index from a
+      // fixed set of component benchmarks; a row whose evalCount is below the component
+      // count (e.g. "Opus 4.6 (medium)" at 2/3) hasn't been run on every component. AA's
+      // own visible chart omits such rows — the RSC payload still carries them, and
+      // ingesting one gave Opus 4.6 a phantom 71.1 that outranked Opus 4.8 (medium).
+      if (r.complete === false) continue;
+      if (snapshot === currentCodingAgents && (r.complete !== true || !singleCodingAgentProduct(r.model_name))) continue;
+      const normalizedAgent = normalizeFamily(r.model_name);
+      const codingAgentFamilyAliases = {
+        // AA labels the Fable harness run by its documented Opus fallback path;
+        // it is still the Claude Fable 5 max product/configuration.
+        "fable-5-with-fallback": "claude-fable-5",
+        "fable-5.1-with-fallback": "claude-fable-5.1",
+      };
+      const familyKey = codingAgentFamilyAliases[normalizedAgent.familyKey] || normalizedAgent.familyKey;
+      const org = normalizedAgent.org;
+      // AA calls the no-reasoning GPT-5.6 setting "none" in the Coding-Agent feed.
+      const sourceVariant = /\(\s*none\s*\)/i.test(r.model_name) ? "non-reasoning" : detectVariant(r.model_name);
+      const variant = sourceVariant === "default"
+        ? (BARE_BENCHMARK_VARIANT_TARGETS.get(familyKey) || sourceVariant)
+        : sourceVariant;
+      const modelId = `${familyKey}::${variant}`;
+      const fam = family(familyKey, org);
+      // A family that previously had only offers/billing would receive a default row
+      // below. Keep that identity when v2.1 introduces its first effort rows, so
+      // unrelated published observations of the unspecified configuration survive.
+      if (snapshot === currentCodingAgents && (fam.offers.length || fam.copilot)
+          && ![...models.values()].some((row) => row.family_key === familyKey)) {
+        const defaultRow = emptyModel({ familyKey, fam });
+        models.set(defaultRow.id, defaultRow);
+      }
+      if (!models.has(modelId)) {
+        models.set(modelId, emptyModel({ familyKey, fam, id: modelId, displayName: r.model_name, variant }));
+      }
+      if (!target.has(modelId)) target.set(modelId, []);
+      target.get(modelId).push({
+        harness: r.harness || "Unknown",
+        score: Math.round(sc * 1000) / 10,
+        source_model_name: r.model_name,
+      });
     }
-    if (!agentResults.has(modelId)) agentResults.set(modelId, []);
-    agentResults.get(modelId).push({
-      harness: r.harness || "Unknown",
-      score: Math.round(sc * 1000) / 10,
-      source_model_name: r.model_name,
-    });
   }
   const medianToTenth = (values) => {
     const sorted = values.map((value) => Math.round(value * 10)).sort((a, b) => a - b);
@@ -1017,16 +1031,21 @@ async function build() {
   // ("Claude Opus 4.7 (Adaptive Reasoning, Medium Effort)"), not by AA's short agent label.
   const EFFORT_VARIANTS = new Set(["low", "medium", "high", "xhigh", "max"]);
   const SIBLING_EFFORT_NAME = /^(.*) \(Adaptive Reasoning, \w+ Effort(, [^)]*)?\)$/;
-  for (const [modelId, results] of agentResults) {
-    const row = models.get(modelId);
-    row.coding_agent_results = results;
-    row.benchmarks.aa_coding_agent_index = medianToTenth(results.map((result) => result.score));
-    if (row.catalog_identity || row.display_name !== results[0].source_model_name) continue;
-    const sibling = [...models.values()].find((m) => m.family_key === row.family_key && m.catalog_identity && SIBLING_EFFORT_NAME.test(m.display_name));
-    if (!sibling) continue;
-    const [, base, suffix = ""] = sibling.display_name.match(SIBLING_EFFORT_NAME);
-    if (EFFORT_VARIANTS.has(row.variant)) row.display_name = `${base} (Adaptive Reasoning, ${row.variant[0].toUpperCase()}${row.variant.slice(1)} Effort${suffix})`;
-    else if (row.variant === "non-reasoning") row.display_name = `${base} (Non-reasoning)`;
+  for (const [sourceResults, resultsField, scoreField] of [
+    [agentResults, "coding_agent_results", "aa_coding_agent_index"],
+    [currentAgentResults, "coding_agent_results_v2_1", "aa_coding_agent_index_v2_1"],
+  ]) {
+    for (const [modelId, results] of sourceResults) {
+      const row = models.get(modelId);
+      row[resultsField] = results;
+      row.benchmarks[scoreField] = medianToTenth(results.map((result) => result.score));
+      if (row.catalog_identity || row.display_name !== results[0].source_model_name) continue;
+      const sibling = [...models.values()].find((m) => m.family_key === row.family_key && m.catalog_identity && SIBLING_EFFORT_NAME.test(m.display_name));
+      if (!sibling) continue;
+      const [, base, suffix = ""] = sibling.display_name.match(SIBLING_EFFORT_NAME);
+      if (EFFORT_VARIANTS.has(row.variant)) row.display_name = `${base} (Adaptive Reasoning, ${row.variant[0].toUpperCase()}${row.variant.slice(1)} Effort${suffix})`;
+      else if (row.variant === "non-reasoning") row.display_name = `${base} (Non-reasoning)`;
+    }
   }
 
   const routeAliases = (route) => new Set([
@@ -1216,7 +1235,7 @@ async function build() {
     const hasScore = Object.values(row.benchmarks || {}).some((value) => value != null);
     const hasDesign = Object.keys(row.designarena || {}).length > 0;
     const benchmarkSubject = families.get(row.family_key)?.benchmarkSubjectOnly && benchmarkJoinTargets.has(row.id);
-    if (!row.catalog_identity && !row.coding_agent_results?.length
+    if (!row.catalog_identity && !row.coding_agent_results?.length && !row.coding_agent_results_v2_1?.length
         && !hasScore && !hasDesign && !row.offers.length && !row.copilot) {
       if (benchmarkSubject) {
         row.benchmark_subject_only = true;
@@ -1257,7 +1276,7 @@ async function build() {
     r.org = canonOrg(r.org);
     r.featured = featuredSelection.featured.has(r.family_key);
     const b = r.benchmarks || {};
-    r.has_benchmark = b.aa_coding_index != null || b.aa_intelligence_index != null || b.aa_coding_agent_index != null ||
+    r.has_benchmark = b.aa_coding_index != null || b.aa_intelligence_index != null || b.aa_coding_agent_index != null || b.aa_coding_agent_index_v2_1 != null ||
       b.epoch_eci != null || b.epoch_eci_software != null ||
       (r.designarena && (r.designarena.frontend || r.designarena.fullstack));
     r.has_pricing = r.offers.some((o) => o.input_per_1m != null || o.output_per_1m != null || o.input_per_1m_eur != null || o.output_per_1m_eur != null);
@@ -1285,6 +1304,11 @@ async function build() {
   const expectedAgentResults = (codingAgents.rows || []).filter((row) => num(row.score) != null && row.complete !== false).length;
   if (attachedAgentResults !== expectedAgentResults) {
     throw new Error(`Coding Agent result loss: expected ${expectedAgentResults}, attached ${attachedAgentResults}`);
+  }
+  const expectedCurrentAgentResults = currentCodingAgents.rows.filter((row) => num(row.score) != null && row.complete === true && singleCodingAgentProduct(row.model_name)).length;
+  const attachedCurrentAgentResults = modelRows.reduce((sum, row) => sum + (row.coding_agent_results_v2_1?.length || 0), 0);
+  if (attachedCurrentAgentResults !== expectedCurrentAgentResults) {
+    throw new Error(`Coding Agent v2.1 result loss: expected ${expectedCurrentAgentResults}, attached ${attachedCurrentAgentResults}`);
   }
   if (modelRows.filter((row) => row.catalog_identity).length !== modelIdentity.count) {
     throw new Error(`Catalog identity row loss: expected ${modelIdentity.count}`);
@@ -1359,8 +1383,8 @@ async function build() {
   // a catalog id this build no longer has and the whole day's build threw. Score rows are keyed to the catalog id of the
   // build that ingested them; after the evidence check above, re-key them through the stable AA UUID, and withhold (with a
   // warning) only rows whose model can no longer be resolved at all.
-  const { reconcileScoreModelIds, restoreReviewedMeasuredJoins } = await import("../lib/benchmark-scores.mjs");
-  const reconciled = reconcileScoreModelIds(restoreReviewedMeasuredJoins(benchmarkScores, modelRows, benchmarkIdentityMap), modelRows);
+  const { prepareBenchmarkScoreSnapshot } = await import("../lib/benchmark-score-joins.mjs");
+  const reconciled = prepareBenchmarkScoreSnapshot(benchmarkScores, modelRows, benchmarkIdentityMap);
   if (reconciled.remapped.length) console.warn(`! Benchmark score rows re-keyed to renamed catalog ids: ${reconciled.remapped.join(", ")}`);
   if (reconciled.withheld.length) console.warn(`! Benchmark score rows withheld (model no longer in the catalog): ${reconciled.withheld.length} — ${reconciled.withheld.slice(0, 10).join(", ")}`);
   const benchmark_results = buildBenchmarkResults(reconciled.snapshot, benchmarkRegistry, modelRows, benchmarkHistory.states.length ? benchmarkHistory : null, headlineObservations);
@@ -1396,7 +1420,7 @@ async function build() {
     source_status: {
       aa_coding_agents: {
         version: "1.4", status: "retained", collected_at: codingAgents.collected_at,
-        note: "AA now publishes v2.1. This dated v1.4 snapshot preserves the existing Composite definition; v1.5, v2.0 and v2.1 are separate identities and never mixed into it.",
+        note: "Dated historical v1.4 snapshot. The Composite reads only v2.1; this value is never a fallback for missing v2.1 evidence.",
       },
       aa_coding_agents_v1_5: {
         version: frozenCodingAgents.version, status: "retained", count: frozenCodingAgents.count, collected_at: frozenCodingAgents.collected_at,
@@ -1409,7 +1433,8 @@ async function build() {
         note: "AA replaced v2.0 with v2.1 in November 2026 (FrontierCode-AA 2.0 replaces FrontierCode v1.1; Terminal-Bench 4.1 replaces 4.0). This is the last v2.0 capture with its own date; it is not refreshed and never compared with v2.1.",
       },
       aa_coding_agents_v2_1: {
-        version: currentCodingAgents.version, status: "collected_separately", count: currentCodingAgents.count,
+        version: currentCodingAgents.version, status: "collected", count: currentCodingAgents.count, collected_at: currentCodingAgents.collected_at,
+        note: "Composite coding input: median across complete v2.1 harness results per exact product and effort; no fallback to older versions.",
         path: "data/raw/aa-coding-agents-v2.1.json", url: currentCodingAgents.endpoint,
       },
       provider_meta: {
@@ -1426,9 +1451,9 @@ async function build() {
         note: "General ECI is source-published; software engineering ECI is refit from Epoch's official performance and difficulty exports with a two-benchmark minimum. Source rows are retained even when no current catalog family matches.",
       },
       composite: {
-        version: "composite-v2-epoch-eci-aa5", status: "recompute_required_on_definition_change",
+        version: COMPOSITE_DEFINITION.version, status: "recompute_required_on_definition_change",
         collected_at: generated_at,
-        note: "Composite definition v2 adds general and Software Engineering ECI as equal percentile slots. CR-634: the AA Intelligence slot is on Intelligence Index v5.0 (measured, or estimated from v4.x where AA has not rescored); the AA Coding Index slot keeps the frozen v4.x values. Historical Composite values are never bridged; recompute from common source slots when comparing definitions.",
+        note: "Five equally weighted slots: Coding Agent Index v2.1 (exact effort, median across complete harnesses), general and Software Engineering ECI, DesignArena Web Apps (agentic) and Full-Stack. Uses a frozen v2.1 coding reference; missing v2.1 inputs never fall back to older versions. Historical Composite definitions are never bridged.",
       },
     },
     build_diagnostics: {
@@ -1442,6 +1467,9 @@ async function build() {
         .map(([family_key, ids]) => ({ family_key, source_ids: [...ids].sort() })),
       coding_agent_results_input: expectedAgentResults,
       coding_agent_results_output: attachedAgentResults,
+      coding_agent_results_v2_1_input: expectedCurrentAgentResults,
+      coding_agent_results_v2_1_output: attachedCurrentAgentResults,
+      coding_agent_results_v2_1_unjoined: currentCodingAgents.rows.filter((row) => !singleCodingAgentProduct(row.model_name)).map((row) => ({ source_id: row.source_id, model_name: row.model_name, reason: "Mixed-model entry" })),
       epoch_eci_attachment: {
         source_models: epochEci.models?.length ?? 0,
         mapped_families: epochEciAttachment.mapped.length,

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Deterministic offline ingestion of captured sources. Changed methodology needs a reviewed lock.
+import { codingAgentV21ModelIds } from '../lib/coding-agent-join.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
@@ -41,6 +42,8 @@ if (!aaModels.size) {
   for (const m of prior.missing ?? []) learn(String(m.source?.locator ?? '').match(/^model UUID ([0-9a-f-]{36});/i)?.[1], m.model_id);
   for (const [sourceId, modelId] of joins) if (modelId && byId.has(modelId)) aaModels.set(sourceId, byId.get(modelId));
 }
+const codingV21Ids = codingAgentV21ModelIds(models);
+const catalogById = new Map(models.map(model => [model.id, model]));
 const exactNames = new Map();
 const foldedDefaultNames = new Map();
 for (const m of models) {
@@ -123,7 +126,7 @@ for (const version of ['1.4', '1.5', '2.0', '2.1']) {
     // The dataset build joins AA's short agent labels ("Opus 5 (max)") to the catalog
     // configuration and keeps the label as source_model_name; a unique label reuses it.
     const agentName = models.filter((m) => m.coding_agent_results?.some((r) => r.source_model_name === row.model_name));
-    const model = (legacy.length === 1 ? legacy : exact.length === 1 ? exact : agentName.length === 1 ? agentName : [])[0];
+    const model = version === '2.1' ? catalogById.get(codingV21Ids.get(row.model_name)) : (legacy.length === 1 ? legacy : exact.length === 1 ? exact : agentName.length === 1 ? agentName : [])[0];
     observations.push({ id: `aa-coding:${version}:${row.source_id ?? index}`, benchmark_id,
       subject: { source_id: row.source_id ?? `${row.model_name}/${row.harness}`, name: row.model_name,
         model_id: model?.id ?? null, variant: model?.variant ?? null, harness: row.harness },
@@ -135,7 +138,7 @@ for (const version of ['1.4', '1.5', '2.0', '2.1']) {
       comparison_key: null });
   }
   collections.push({ benchmark_id, status: 'collected', source_url: 'https://artificialanalysis.ai/agents/coding-agents',
-    reason: `Reviewed ${version} snapshot. ${version === '1.4' ? 'Historical date retained; unchanged Composite source.' : version === '1.5' ? 'Frozen last v1.5 capture (AA moved to v2.0); separate registry observations; no Composite attachment.' : version === '2.0' ? 'Frozen last v2.0 capture (AA moved to v2.1); separate registry observations; no Composite attachment.' : 'Separate registry observations; no Composite attachment.'}` });
+    reason: `Reviewed ${version} snapshot. ${version === '1.4' ? 'Historical date retained; no Composite attachment.' : version === '1.5' ? 'Frozen last v1.5 capture (AA moved to v2.0); separate registry observations; no Composite attachment.' : version === '2.0' ? 'Frozen last v2.0 capture (AA moved to v2.1); separate registry observations; no Composite attachment.' : 'Composite coding input: v2.1 median across complete harnesses per exact product and effort.'}` });
 }
 {
   const spec = lock.realswe;

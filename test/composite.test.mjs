@@ -6,6 +6,7 @@ import { compileTsModule, importTsModule } from "./helpers/transpile-ts.mjs";
 import COMPOSITE_CALIBRATION from "../lib/composite-calibration.mjs";
 import {
   buildCompositeCalibration,
+  COMPOSITE_DEFINITION,
   compositeEvidenceCount,
   computeCompositeScoreDetails,
   computeCompositeScores,
@@ -55,7 +56,7 @@ test("joining a tie is monotone in every retained input under one fixed calibrat
 const inputsFromDataset = (dataset) => dataset.models.map((model) => ({
   id: model.id,
   scores: {
-    aa_coding_agent: model.benchmarks?.aa_coding_agent_index ?? null,
+    aa_coding_agent: model.benchmarks?.aa_coding_agent_index_v2_1 ?? null,
     epoch_eci: model.benchmarks?.epoch_eci ?? null,
     epoch_eci_software: model.benchmarks?.epoch_eci_software ?? null,
     designarena_frontend: model.designarena?.frontend?.elo ?? null,
@@ -605,25 +606,28 @@ test("GLM-5.2 stays above contenders it dominates on retained Composite evidence
   }
 });
 
-test("GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2", async () => {
+test("Gemini 4 Hydrogen Xhigh ranks above Gemini 4 Argon High on retained evidence", async () => {
   const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const solRow = dataset.models.find((model) => model.id === "gpt-5.6-sol::high");
-  const glmRow = dataset.models.find((model) => model.id === "glm-5.2::max");
-  assert.ok(solRow && glmRow);
-  assert.ok(solRow.benchmarks.aa_coding_agent_index > glmRow.benchmarks.aa_coding_agent_index,
-    "GPT-5.6 Sol's measured Coding Agent Index leads GLM-5.2");
+  // Both configurations have exact v2.1 coding scores. They have different
+  // coverage across the other inputs, exercising the observed-input mean.
+  const hydrogenRow = dataset.models.find((model) => model.id === "gemini-4-hydrogen::xhigh");
+  const argonRow = dataset.models.find((model) => model.id === "gemini-4-argon::high");
+  assert.ok(hydrogenRow && argonRow);
+  for (const row of [hydrogenRow, argonRow]) assert.ok(Number.isFinite(row.benchmarks.aa_coding_agent_index_v2_1), row.id);
+  assert.ok(hydrogenRow.benchmarks.aa_coding_agent_index_v2_1 > argonRow.benchmarks.aa_coding_agent_index_v2_1,
+    "Hydrogen Xhigh's measured v2.1 Coding Agent Index leads Argon High");
 
   const scores = await publicCompositeScores(dataset);
-  const sol = scores.get("gpt-5.6-sol::high");
-  const glm = scores.get("glm-5.2::max");
+  const hydrogen = scores.get(hydrogenRow.id);
+  const argon = scores.get(argonRow.id);
 
   // The actual percentile is sensitive to other models' results. Guard the retained
   // evidence and placement in the scored population instead of a fixed absolute band.
   const ranked = [...scores.values()].filter(Number.isFinite);
-  const above = ranked.filter((score) => score > sol).length;
+  const above = ranked.filter((score) => score > hydrogen).length;
   assert.ok(ranked.length >= 100, `expected a real scored population, got ${ranked.length}`);
-  assert.ok(above < ranked.length / 10, `expected GPT-5.6 Sol (${sol}) in the top decile, but ${above} of ${ranked.length} score higher`);
-  assert.ok(sol > glm, `expected GPT-5.6 Sol (${sol}) above GLM-5.2 (${glm})`);
+  assert.ok(above < ranked.length / 10, `expected Hydrogen Xhigh (${hydrogen}) in the top decile, but ${above} of ${ranked.length} score higher`);
+  assert.ok(hydrogen > argon, `expected Hydrogen Xhigh (${hydrogen}) above Argon High (${argon})`);
 });
 
 test("Fable 5's exact max evidence and family-scoped high evidence both stay above GLM-5.2", async () => {
@@ -678,7 +682,7 @@ test("CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent resul
     const deltas = [];
     for (const row of rows) {
       if (!keys.some((k) => row.scores[k] != null) || !(base.get(row.id) < 88)) continue;
-      if (!Object.entries(row.scores).some(([k, v]) => v != null && !keys.includes(k))) continue;
+      if (!COMPOSITE_DEFINITION.slots.some((k) => !keys.includes(k) && row.scores[k] != null)) continue;
       const without = rows.map((x) => (x.id === row.id ? { ...x, scores: Object.fromEntries(Object.entries(x.scores).map(([k, v]) => [k, keys.includes(k) ? null : v])) } : x));
       deltas.push(computeCompositeScoreDetails(without).baseScores.get(row.id) - base.get(row.id));
     }

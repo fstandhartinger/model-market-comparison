@@ -63,11 +63,13 @@ test('CR-545: v2.0 never joins the v1.4/v1.5 best-of row', () => {
   assert.deepEqual(current.byModel.get('a'), [0.58, 0]);
 });
 
-test('CR-545: the published dataset keeps versions apart and the Composite on v1.4', async () => {
+test('CR-545: the published dataset keeps versions apart and the Composite on v2.1', async () => {
   const taxonomy = await json('data/benchmark-taxonomy.json');
   assert.deepEqual(taxonomy.best_of.across_versions, [{ key: 'aa-coding-agent-index', versions: ['1.4', '1.5'] }]);
   const ds = await json('data/dataset.json');
-  assert.equal(ds.source_status.aa_coding_agents.version, '1.4');
+  assert.equal(ds.source_status.aa_coding_agents.version, '1.4'); // historical identity retained
+  assert.equal(ds.source_status.aa_coding_agents_v2_1.version, '2.1');
+  assert.match(ds.source_status.aa_coding_agents_v2_1.note, /Composite coding input/);
   assert.equal(ds.source_status.aa_coding_agents_v1_5.status, 'retained');
   assert.equal(ds.source_status.aa_coding_agents_v2_0.version, '2.0');
   const observations = ds.benchmark_results.observations.filter((o) => o.benchmark_id === 'aa-coding-agent-index::2.0');

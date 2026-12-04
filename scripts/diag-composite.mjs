@@ -21,7 +21,7 @@ const rows = ds.models.map((m) => ({
   featured: m.featured,
   scores: {
     aa_coding_index: m.benchmarks?.aa_coding_index ?? null,
-    aa_coding_agent: m.benchmarks?.aa_coding_agent_index ?? null,
+    aa_coding_agent: m.benchmarks?.aa_coding_agent_index_v2_1 ?? null,
     aa_intelligence_index: m.benchmarks?.aa_intelligence_index ?? null,
     designarena_frontend: m.designarena?.frontend?.elo ?? null,
     designarena_fullstack: m.designarena?.fullstack?.elo ?? null,

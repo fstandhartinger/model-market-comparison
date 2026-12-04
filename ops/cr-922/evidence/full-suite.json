@@ -1,0 +1,20 @@
+{
+  "command": "NODE_OPTIONS=--max-old-space-size=1024 nice -n 10 timeout 900 node --test --test-concurrency=12 test/",
+  "node": "20.20.2",
+  "exit_code": 124,
+  "completed": false,
+  "reported_root_subtests": 709,
+  "reported_pass": 704,
+  "reported_fail": 5,
+  "warning": "These are only emitted root subtests before timeout, not a complete full-suite tally. Run began before the default-preservation fix; final targeted gates were rerun after it.",
+  "failed_tests": [
+    "an AA SKU named inside an effort annotation gets its own family instead of colliding",
+    "every internal link on the benchmark pages opens a page or an element that exists",
+    "scores remain bounded for extreme valid inputs",
+    "GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2",
+    "CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average"
+  ],
+  "output": "full-tests-incomplete.log",
+  "transcript_format": "Tool output with trailing whitespace normalized for repository hygiene.",
+  "original_output_sha256": "8e5bac2730e6d71b7cbc89ce2bcb4e75f0da4f3f89eb2d26ee1676eeb8fb241a"
+}
