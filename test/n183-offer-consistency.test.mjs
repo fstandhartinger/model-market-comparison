@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as pe from '../lib/priority-evaluation.mjs';
+import { submissionReference, textOfferCheckInput, toPriorityBody, validateModelSubmission } from '../lib/model-submission.mjs';
 import { isPriorityCheckoutPaused, textOfferForSubmission } from '../lib/submission-shared.mjs';
 
 const HOUR = 3_600_000;
@@ -33,29 +34,37 @@ const OFFERS = {
   'scores-only, apiEndpoints true': { id: 'e'.repeat(64), mode: 'scores_only', apiEndpoints: true },
 };
 
-// What the form posts once the customer uses the offer it shows (ModelSubmissionForm send(): visibility forced public,
-// rankedOfferId = offer id, scoresOnly true after the required scores-only tick).
-const formFields = (offer) => ({ visibility: 'public', rankedOfferId: offer.id, ...(offer.mode === 'scores_only' ? { scoresOnly: true } : {}) });
+// The body the form posts once the customer uses the offer it shows (ModelSubmissionForm send(): visibility forced public,
+// rankedOfferId = offer id, scoresOnly true after the required scores-only tick), then the route's own steps:
+// validateModelSubmission -> textOfferCheckInput -> acceptedTextCheckoutOffer, and toPriorityBody for the checkout.
+const formBody = (offer, apiUrl) => ({
+  submissionId: randomUUID(), formToken: 'x', modelName: 'Example Jev', githubUrl: 'https://github.com/example/jev', huggingfaceUrl: '',
+  apiUrl, apiKey: '', description: '', email: 'author@example.com', xHandle: '', benchmarks: ['jevbench'], followup: '',
+  fastLane: true, pricingTier: 'api_or_small_open', visibility: 'public', rankedOfferId: offer.id,
+  ...(offer.mode === 'scores_only' ? { scoresOnly: true } : {}), termsAccepted: true, apiPublic: Boolean(apiUrl.trim()), website: '',
+});
+function routeView(claiming, offer, apiUrl) {
+  const body = formBody(offer, apiUrl);
+  const validated = validateModelSubmission(body);
+  assert.equal(validated.ok, true, validated.error);
+  const input = textOfferCheckInput(validated.value, body);
+  return { v: validated.value, input, admitted: Boolean(pe.acceptedTextCheckoutOffer(input, claiming)) };
+}
 
 function formView(claiming, apiUrl) {
   const shown = textOfferForSubmission(pe.currentTextCheckoutOffer(claiming), { benchmarks: ['jevbench'], apiUrl });
   return { shown, enabled: !isPriorityCheckoutPaused(['jevbench'], Boolean(shown)) };
 }
 
-async function reachesStripe(claiming, accessType, apiUrl, fields) {
-  const submission = pe.validatePrioritySubmission({
-    submissionId: randomUUID(), email: 'author@example.com', modelName: 'Example Jev',
-    modelLink: 'https://huggingface.co/example/jev', codeLink: 'https://github.com/example/jev',
-    accessType, ...(apiUrl ? { apiUrl } : {}), accessInstructions: 'Public.', notes: '', pricingTier: 'api_or_small_open',
-    benchmarks: ['jevbench'], termsAccepted: true, ...fields,
-  });
+async function reachesStripe(claiming, { v, input }) {
+  const submission = pe.validatePrioritySubmission({ ...toPriorityBody(v, submissionReference(v.submissionId)), rankedOfferId: input.rankedOfferId, scoresOnly: input.scoresOnly });
   assert.equal(submission.ok, true, submission.error);
   const stripe = [];
   const r = await pe.startPriorityCheckout({
     submission: submission.value, stripeMode: 'test', stripeKey: 'sk_test_unit_only', origin: 'https://benchmarkheaven.com', requestId: 'r',
     loadTextOffer: async () => claiming,
     prepareRequest: async () => ({ id: 'row1', checkoutUrl: null }),
-    createSession: async (input) => { stripe.push(input); return { id: 'cs_1', url: 'https://checkout.stripe.com/c/pay/cs_1' }; },
+    createSession: async (x) => { stripe.push(x); return { id: 'cs_1', url: 'https://checkout.stripe.com/c/pay/cs_1' }; },
     saveSession: async () => {}, markFailed: async () => {}, beginDispatch: async () => true, abandonBeforeDispatch: async () => true,
     isConflict: () => false, logFailure: () => {},
   });
@@ -70,14 +79,16 @@ test('N183: /submit shows paid JevBench Fast Lane exactly when checkout admits t
     for (const [accessType, apiUrl] of Object.entries(SUBMISSION_TYPES)) {
       const label = `${offerLabel} / ${accessType}`;
       const { shown, enabled } = formView(claiming, apiUrl);
-      // The server predicate, fed the most favourable fields the form could post (the shown offer, or the live offer).
+      // The route's predicate on the most favourable body the form could post (the shown offer, or the live offer).
       const target = shown ?? pe.currentTextCheckoutOffer(claiming);
-      const admitted = Boolean(target && pe.acceptedTextCheckoutOffer({ accessType, apiUrl, ...formFields(target) }, claiming));
+      const route = target ? routeView(claiming, target, apiUrl) : null;
+      const admitted = Boolean(route?.admitted);
+      if (route) assert.equal(route.input.accessType, accessType, label);
       assert.equal(enabled, admitted, `${label}: form option ${enabled ? 'on' : 'off'} but checkout predicate ${admitted ? 'admits' : 'refuses'}`);
       // The route refuses with checkoutPaused unless the predicate admits; with it, the full checkout reaches Stripe.
       assert.equal(isPriorityCheckoutPaused(['jevbench'], admitted), !admitted, label);
       if (admitted) {
-        assert.equal(await reachesStripe(claiming, accessType, apiUrl, formFields(shown)), true, `${label}: shown option must reach Stripe`);
+        assert.equal(await reachesStripe(claiming, route), true, `${label}: shown option must reach Stripe`);
         admittedCells.push(label);
       }
     }
@@ -94,7 +105,8 @@ test('N183: an API URL typed into /submit switches the shown option off unless t
   const off = loaded(OFFERS['scores-only, flag absent']);
   const on = loaded(OFFERS['scores-only, apiEndpoints true']);
   assert.equal(formView(off, API_URL).enabled, false);
-  assert.equal(formView(off, '   ').enabled, true); // whitespace is no API URL, as on the server
+  assert.equal(formView(off, '   ').enabled, true); // whitespace is no API URL ...
+  assert.equal(routeView(off, pe.currentTextCheckoutOffer(off), '   ').admitted, true); // ... on the route either
   assert.equal(formView(on, API_URL).enabled, true);
   // Image-only submissions never depend on the text offer.
   assert.equal(textOfferForSubmission(pe.currentTextCheckoutOffer(on), { benchmarks: ['imagejevbench'], apiUrl: '' }), null);

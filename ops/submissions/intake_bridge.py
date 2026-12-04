@@ -235,7 +235,8 @@ def recently_mailed(address: str, hours: int = 24) -> bool:
 
 
 def fast_lane_note(row) -> str:
-    """N183: the receipt names the fast lane only where it is always open: ImageJevBench. Paid JevBench text checkout
+    """N183: the receipt names the fast lane only for ImageJevBench, whose checkout has no offer gate (it can still be
+    unavailable while Stripe is unconfigured; /submit then says so). Paid JevBench text checkout
     opens only in reviewed offer windows, and API-served models qualify only when the offer says so (CR-931); the bridge
     cannot see that offer when it mails, so it never promises the text lane (Inola BF38CC72, #116536)."""
     if "imagejevbench" in (row.get("benchmarks") or []):
