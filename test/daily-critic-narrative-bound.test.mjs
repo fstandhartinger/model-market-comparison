@@ -35,7 +35,7 @@ test('a formally passing oversized critic cannot mint fingerprints or become una
       const body = JSON.stringify(value), model = critic ? 'z-ai/fixture' : 'deepseek/fixture';
       await writeFile(out, body);
       await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body),
-        qualification: { id: model, aa_intelligence_index: 34, input_per_1m: 0, output_per_1m: 0 } }));
+        qualification: { id: model, epoch_eci: 155, input_per_1m: 0, output_per_1m: 0 } }));
     };
     const result = await reviewArtifact({ runDir, artifactId: 'fixture', rows: [{ id: 'row', value: 0 }],
       sources: [{ url: 'https://example.test', sha256: sha256('0'), fetched_at: '2026-09-29', content: 'row = 0' }],

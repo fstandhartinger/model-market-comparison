@@ -7,7 +7,7 @@
 // never to "everything is fine".
 
 import { unreviewedFacts } from '../../lib/source-quarantine.mjs';
-import { MIN_INDEX } from '../rebuild-2026-09/bin/worker-policy.mjs';
+import { MAX_SCHEDULED_WORKER_PRICE, MIN_WORKER_ECI } from '../rebuild-2026-09/bin/worker-policy.mjs';
 
 // --- Tunables (master brief §6 + phase 08 contract) ------------------------
 export const TOP_N = 5; // Composite top-N family watchlist
@@ -15,8 +15,7 @@ export const NOTABLE_AA_INDEX = 53; // "meaningful new major model": AA index >=
 export const DIVERGENCE_ALERT_PP = 10; // ... or new exact divergence >= 10 percentage points
 export const FAILURE_ALERT_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000; // failure alert at most once / 7d
 export const ESCALATION_THRESHOLD = 3; // consecutive failures before an escalation request
-export const MAX_WORKER_USD_PER_MTOK = 4; // daily workers: <= $4 per million prompt AND completion
-export const MIN_WORKER_AA_INDEX = MIN_INDEX; // hard gate, same as worker-policy.mjs (23 on the v5.0 scale, CR-634)
+export const MAX_WORKER_USD_PER_MTOK = MAX_SCHEDULED_WORKER_PRICE; // daily workers: <= $4 per million prompt AND completion
 export const COMMIT_TRAILER = 'Co-Authored-By: Codex GPT-6 Astra (Sandy rebuild) <noreply@openai.com>';
 // A daily commit may contain data, and only explicitly declared new source
 // evidence (refreshBenchmarks reports those paths). Nothing else. Ever.
@@ -421,24 +420,24 @@ export function planNotifications({
 
 // --- Cheap worker selection (producer + different-family critic) ------------
 // Input: parsed output of `node ops/rebuild-2026-09/bin/pick-worker-models.mjs --json`
-// (which already enforces the AA >= MIN_INDEX gate (23 on v5.0) against our own dataset). We
+// (which already enforces the Epoch ECI gate against our own dataset). We
 // defensively re-check the gate and additionally cap cost at <= $4 per million
 // prompt AND completion tokens. The critic must come from a different vendor
 // family than the producer. Astra (Codex) is never a daily worker.
-export function selectProducerCritic(catalog, { maxUsdPerMtok = MAX_WORKER_USD_PER_MTOK, minAa = MIN_WORKER_AA_INDEX, freeRouteRole = 'critic' } = {}) {
-  if (!Number.isFinite(minAa) || minAa < MIN_INDEX || !Number.isFinite(maxUsdPerMtok) || maxUsdPerMtok <= 0 || maxUsdPerMtok > MAX_WORKER_USD_PER_MTOK) throw new Error('Invalid daily worker qualification/cost limits');
+export function selectProducerCritic(catalog, { maxUsdPerMtok = MAX_WORKER_USD_PER_MTOK, minEci = MIN_WORKER_ECI, freeRouteRole = 'critic' } = {}) {
+  if (!Number.isFinite(minEci) || minEci < MIN_WORKER_ECI || !Number.isFinite(maxUsdPerMtok) || maxUsdPerMtok <= 0 || maxUsdPerMtok > MAX_WORKER_USD_PER_MTOK) throw new Error('Invalid daily worker qualification/cost limits');
   if (!catalog || typeof catalog !== 'object') throw new Error('worker catalog missing');
   // CR-66.3: qualified free router workers (health order) come before the OpenRouter pool; paid models stay the fallback.
   const free = catalog.free_router ?? [];
   const pool = [...free, ...(catalog.free_verified ?? []), ...(catalog.cheap_verified ?? [])];
   const viable = pool.filter((m) => m && typeof m.id === 'string'
-    && Number.isFinite(m.aa_intelligence_index) && m.aa_intelligence_index >= minAa
+    && Number.isFinite(m.epoch_eci) && m.epoch_eci >= minEci
     && Number.isFinite(m.input_per_1m) && Number.isFinite(m.output_per_1m)
     && m.input_per_1m >= 0 && m.output_per_1m >= 0
     && m.input_per_1m <= maxUsdPerMtok && m.output_per_1m <= maxUsdPerMtok
     && typeof m.family === 'string' && m.family)
     .sort((a, b) => (a.input_per_1m + a.output_per_1m) - (b.input_per_1m + b.output_per_1m) || (free.includes(b) - free.includes(a)));
-  if (!viable.length) throw new Error(`no viable daily worker (AA >= ${minAa}, <= $${maxUsdPerMtok}/Mtok prompt+completion)`);
+  if (!viable.length) throw new Error(`no viable daily worker (Epoch ECI >= ${minEci}, <= $${maxUsdPerMtok}/Mtok prompt+completion)`);
   // CR-73.4: the run report must name the pair the selector will actually take. A free route is spent on the critic
   // (90.9 min and every paid critic call in the 17 Sep baseline) rather than on the producer (5.8 min), so the
   // producer is the cheapest *non-free-route* model whenever one is viable and leaves a different-family critic.

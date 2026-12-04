@@ -44,7 +44,7 @@ for (const failure of [null, 'missing-row', 'wrong-hash', 'missing-coverage']) {
         const model = critic ? 'z-ai/fixture' : 'deepseek/fixture';
         await writeFile(out, text);
         await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(text),
-          qualification: { id: model, aa_intelligence_index: 34, input_per_1m: 0, output_per_1m: 0 } }));
+          qualification: { id: model, epoch_eci: 155, input_per_1m: 0, output_per_1m: 0 } }));
       };
       const result = await reviewArtifact({ runDir: dir, artifactId: 'mixed-fixture', rows,
         sources: [{ url: 'https://example.test/fixture', content: JSON.stringify(rows), sha256: sha256(JSON.stringify(rows)) }],

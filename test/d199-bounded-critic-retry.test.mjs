@@ -67,8 +67,8 @@ test('D199: the last-resort retry re-offers a soft-excluded critic and not a har
     supported_parameters: ['response_format'] }));
   const base = (id) => id.split('/')[1];
   const dataset = { models: catalog.map(({ id }) => ({ id: `${base(id)}::default`, aa_model_id: `${base(id)}::default`,
-    family_key: base(id), org: 'Example', aa_metadata: { openrouter_api_id: id },
-    benchmarks: { aa_intelligence_index: 40 } })) };
+    family_key: base(id), org: id.split('/')[0], aa_metadata: { openrouter_api_id: id },
+    benchmarks: { aa_intelligence_index: 40, epoch_eci: 155 } })) };
   const pick = (options) => selectModelForWorker(catalog, dataset, {
     critic: true, scheduled: true, producers: [DEEPSEEK], freeRouter: [], ...options });
 

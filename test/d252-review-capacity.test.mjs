@@ -74,9 +74,10 @@ test('the health view carries the count and the markdown says the review did not
 // reconstructed from a health file that had since been rewritten.
 test('every free router route that is not offered says why, in the catalog', async () => {
   const { freeRouterRejections, FREE_ROUTER_WORKERS } = await import('../ops/rebuild-2026-09/bin/worker-policy.mjs');
-  const dataset = { models: [{ id: 'kimi-k3::max', benchmarks: { aa_intelligence_index: 43.8 } },
-    // CR-634: AA Intelligence Index v5.0 scale (Qwen3.8 27B Xhigh measured 20.1 on v5.0; the floor is 23).
-    { id: 'qwen3.8-27b::xhigh', benchmarks: { aa_intelligence_index: 20.1 } }] };
+  // CR-926: scheduled routes qualify on the exact family's Epoch ECI (floor 152.78), not the AA index.
+  // Kimi K3 158.55 and Qwen3.8 27B 152.69 are the 1 Dec 2026 Epoch values.
+  const dataset = { models: [{ id: 'kimi-k3::max', family_key: 'kimi-k3', org: 'Moonshot AI', benchmarks: { epoch_eci: 158.55 } },
+    { id: 'qwen3.8-27b::xhigh', family_key: 'qwen3.8-27b', org: 'Qwen', benchmarks: { epoch_eci: 152.69 } }] };
   const healthy = { models: { 'kimi-k3': { usable: true, rank: 0 }, 'qwen3.8-27b': { usable: true, rank: 1 } } };
   // A qualified, healthy route is not a rejection and says nothing.
   const kimi = (r) => r.find((x) => x.id === 'chutes/moonshotai/Kimi-K3-TEE');
@@ -90,10 +91,13 @@ test('every free router route that is not offered says why, in the catalog', asy
     { id: 'chutes/moonshotai/Kimi-K3-TEE', reasons: ['route not healthy in models.kimi-k3'] });
   // Qwen is kept out by the rule, not by an omission (CR-66.3), and both halves of that are named.
   const qwen = freeRouterRejections(dataset, healthy).find((x) => x.id === 'chutes/Qwen/Qwen3.8-27B-TEE');
-  assert.deepEqual(qwen.reasons, ["not on Florian's scheduled-worker whitelist", 'qwen3.8-27b::xhigh AA 20.1 below 23']);
-  // A route with no AA measurement at all is distinguished from one measured too low.
+  assert.deepEqual(qwen.reasons, ["not on Florian's scheduled-worker whitelist", 'qwen3.8-27b Epoch ECI 152.69 below 152.78']);
+  // A route with no Epoch ECI at all is distinguished from one measured too low.
   const unscored = freeRouterRejections({ models: [] }, healthy)
     .find((x) => x.id === 'chutes/moonshotai/Kimi-K3-TEE');
-  assert.deepEqual(unscored.reasons, ['no AA index for kimi-k3::max']);
+  assert.deepEqual(unscored.reasons, ['no Epoch ECI for kimi-k3']);
+  const low = freeRouterRejections({ models: [{ ...dataset.models[0], benchmarks: { epoch_eci: 150 } }] }, healthy)
+    .find((x) => x.id === 'chutes/moonshotai/Kimi-K3-TEE');
+  assert.deepEqual(low.reasons, ['kimi-k3 Epoch ECI 150 below 152.78']);
   assert.ok(FREE_ROUTER_WORKERS.length >= 3, 'every declared route is considered, so none drops out silently');
 });

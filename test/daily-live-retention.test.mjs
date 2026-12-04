@@ -27,7 +27,7 @@ async function disputeRunner(args) {
   const body = JSON.stringify(object) + '\n';
   await writeFile(out, body);
   const model = critic ? 'z-ai/glm-5.3-flash' : 'deepseek/deepseek-v4-flash-0731';
-  await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body), qualification: { id: model, aa_intelligence_index: critic ? 41.9 : 34.5, input_per_1m: 0.1, output_per_1m: 0.3 } }));
+  await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body), qualification: { id: model, epoch_eci: 155, input_per_1m: 0.1, output_per_1m: 0.3 } }));
 }
 
 test('CR-67.1: the producer claim was an arithmetic mix-up — both staged scores equal their own component means', () => {
@@ -92,7 +92,7 @@ async function malformedRunner(args) {
   const body = 'Sure! Here is my review: {"verdict": pass'; // not JSON
   await writeFile(out, body);
   const model = args.includes('--critic') ? 'z-ai/glm-5.3-flash' : 'moonshotai/kimi-k3';
-  await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body), qualification: { id: model, aa_intelligence_index: 40, input_per_1m: 0.1, output_per_1m: 0.3 } }));
+  await writeFile(out + '.meta.json', JSON.stringify({ actual_model: model, output_sha256: sha256(body), qualification: { id: model, epoch_eci: 155, input_per_1m: 0.1, output_per_1m: 0.3 } }));
 }
 
 test('17 Sep: reviewer models that only return malformed output fall back to the deterministic verification', async () => {
@@ -126,14 +126,14 @@ test('17 Sep: a substantive objection is never treated as an unavailable reviewe
       const out = args[args.indexOf('--out') + 1];
       const body = JSON.stringify({ verdict: 'revise', errors_found: 2, findings: [{ id: 'f1', severity: 'major', location: 'x', evidence: 'cache price is not published' }] });
       await writeFile(out, body);
-      await writeFile(out + '.meta.json', JSON.stringify({ actual_model: 'z-ai/glm-5.3-flash', output_sha256: sha256(body), qualification: { id: 'z-ai/glm-5.3-flash', aa_intelligence_index: 40, input_per_1m: 0.1, output_per_1m: 0.3 } }));
+      await writeFile(out + '.meta.json', JSON.stringify({ actual_model: 'z-ai/glm-5.3-flash', output_sha256: sha256(body), qualification: { id: 'z-ai/glm-5.3-flash', epoch_eci: 155, input_per_1m: 0.1, output_per_1m: 0.3 } }));
     };
     const good = async (args) => {
       if (args.includes('--critic')) return miscounted(args);
       const out = args[args.indexOf('--out') + 1];
       const body = JSON.stringify({ rows: [{ id: 'or_efficiency', status: 'match', note: 'ok' }] });
       await writeFile(out, body);
-      await writeFile(out + '.meta.json', JSON.stringify({ actual_model: 'moonshotai/kimi-k3', output_sha256: sha256(body), qualification: { id: 'moonshotai/kimi-k3', aa_intelligence_index: 40, input_per_1m: 0.1, output_per_1m: 0.3 } }));
+      await writeFile(out + '.meta.json', JSON.stringify({ actual_model: 'moonshotai/kimi-k3', output_sha256: sha256(body), qualification: { id: 'moonshotai/kimi-k3', epoch_eci: 155, input_per_1m: 0.1, output_per_1m: 0.3 } }));
     };
     const content = JSON.stringify({ cache_hit_rate: 0.42 });
     const review = await reviewArtifact({ runDir: dir2, artifactId: 'live-contract-or_efficiency', rows: [{ id: 'or_efficiency', mapping: 'cache hit rate' }],

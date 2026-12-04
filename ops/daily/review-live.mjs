@@ -22,7 +22,7 @@
 // or re-derives. buildLiveEvidence() returns bounded packets: numbered row
 // ids, source locators + sha256, exact named-field source extracts — never a
 // whole multi-MB HTML page. ops/daily/gauntlet.mjs wires the packets into
-// ops/rebuild-2026-09/bin/worker.sh (cheap AA >= MIN_INDEX (23 on v5.0, was 34 on v4.x) producer, different-family
+// ops/rebuild-2026-09/bin/worker.sh (cheap Epoch ECI-qualified producer, different-family
 // critic, at most 3 rounds). Malformed input or zero coverage is an error.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';

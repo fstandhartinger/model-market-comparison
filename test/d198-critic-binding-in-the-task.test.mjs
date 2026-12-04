@@ -63,7 +63,7 @@ test('D198: a critic that reads its binding only from the instructions is now ac
       await writeFile(out, body);
       await writeFile(out + '.meta.json', JSON.stringify({ actual_model: critic ? 'z-ai/fixture' : 'deepseek/fixture',
         output_sha256: sha256(body), qualification: { id: critic ? 'z-ai/fixture' : 'deepseek/fixture',
-          aa_intelligence_index: 34, input_per_1m: 0, output_per_1m: 0 } }));
+          epoch_eci: 155, input_per_1m: 0, output_per_1m: 0 } }));
     };
     const result = await reviewArtifact({ runDir: dir, artifactId: 'fixture', rows, sources,
       criteria: ['Verify exact value against the supplied fixture source'], runner });

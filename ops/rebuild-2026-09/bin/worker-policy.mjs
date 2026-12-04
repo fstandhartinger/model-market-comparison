@@ -5,6 +5,10 @@
 // the estimate near the boundary would admit six models below 34 on v4); an estimate never qualifies by itself.
 export const MIN_INDEX = 23;
 export const V4_MIN_INDEX = 34;
+// The 1 Dec 2026 frozen overlap reproduced 43 of 44 AA qualification decisions.
+// The one additional model above this floor was outside the scheduled allowlist.
+export const MIN_WORKER_ECI = 152.78;
+export const MAX_SCHEDULED_WORKER_PRICE = 4;
 /** The value a worker is qualified on: the measured v5 value, or (estimated rows) the estimate only when its v4.x value met V4_MIN_INDEX. */
 export function qualifyingAaIndex(row) {
   const value = row?.benchmarks?.aa_intelligence_index;
@@ -22,12 +26,30 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9.]+/g, '-').r
 const orgKey = (s) => vendorFamily(s).replace(/[^a-z0-9]/g, '');
 const price = (value) => ['string', 'number'].includes(typeof value) && String(value).trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) * 1e6 : null;
 
-export function assessModel(model, dataset) {
+// Epoch scores a model family and attaches its score to one representative row.
+// Match the exact family and vendor, including any date in the OpenRouter SKU.
+function assessEpochFamily(dataset, familyKey, vendor) {
+  const familyRows = (dataset?.models ?? []).filter((row) => row.family_key === familyKey);
+  const scored = familyRows.filter((row) => Number.isFinite(row.benchmarks?.epoch_eci));
+  const row = scored.length === 1 && familyRows.every((item) => orgKey(item.org) === orgKey(vendor)) ? scored[0] : null;
+  return {
+    epoch_eci: row?.benchmarks.epoch_eci ?? null,
+    epoch_eci_source: row ? 'exact_family' : 'unknown',
+    matched_model_ids: row ? [row.id] : [],
+  };
+}
+
+export function assessModel(model, dataset, { scheduled = false } = {}) {
   const id = model.id;
   if (typeof id !== 'string' || !id.includes('/') || (id.includes(':') && !id.endsWith(':free'))) return null;
   const input = price(model.pricing?.prompt), output = price(model.pricing?.completion);
   if (input === null || output === null) return null;
   const base = modelBase(id);
+  const route = {
+    id, family: vendorFamily(id), free: input === 0 && output === 0,
+    input_per_1m: input, output_per_1m: output, context: model.context_length ?? null,
+  };
+  if (scheduled) return { ...route, ...assessEpochFamily(dataset, base.split('/').pop(), base) };
   const exact = dataset.models.filter((m) => m.aa_metadata?.openrouter_api_id && modelBase(m.aa_metadata.openrouter_api_id) === base);
   let matches, join;
   if (exact.length) {
@@ -45,29 +67,37 @@ export function assessModel(model, dataset) {
   const scores = matches.map(qualifyingAaIndex).filter((v) => typeof v === 'number' && Number.isFinite(v));
   const index = scores.length && scores.length === matches.length ? Math.min(...scores) : null;
   return {
-    id, family: vendorFamily(id), free: input === 0 && output === 0,
-    input_per_1m: input, output_per_1m: output, context: model.context_length ?? null,
+    ...route,
     aa_intelligence_index: index, aa_source: join,
     matched_model_ids: matches.map((m) => m.id).sort(),
     aa_variant_scores: matches.map((m) => ({ id: m.id, index: m.benchmarks?.aa_intelligence_index ?? null, ...(m.aa_intelligence?.status === 'estimated' ? { estimated_from_v4: m.aa_intelligence.v4_value } : {}) })),
   };
 }
 
-export function candidateList(catalog, dataset, minimum = MIN_INDEX, limit = 10) {
-  if (!Number.isFinite(minimum) || minimum < MIN_INDEX) throw new Error(`Minimum AA index must be at least ${MIN_INDEX}`);
+export function candidateList(catalog, dataset, minimum, limit = 10, { scheduled = false } = {}) {
+  const floor = scheduled ? MIN_WORKER_ECI : MIN_INDEX;
+  const metric = scheduled ? 'Epoch ECI' : 'AA index';
+  if (minimum === undefined) minimum = floor;
+  if (!Number.isFinite(minimum) || minimum < floor) throw new Error(`Minimum ${metric} must be at least ${floor}`);
   if (!Number.isSafeInteger(limit) || limit < 1) throw new Error('Limit must be a positive integer');
   if (!Array.isArray(catalog) || !catalog.length || !Array.isArray(dataset.models) || !dataset.models.length) throw new Error('Empty or invalid catalog/dataset');
-  const candidates = catalog.map((m) => assessModel(m, dataset)).filter(Boolean);
-  const eligible = candidates.filter((m) => m.aa_intelligence_index !== null && m.aa_intelligence_index >= minimum);
-  const cost = (m) => m.input_per_1m + m.output_per_1m;
-  eligible.sort((a, b) => cost(a) - cost(b) || b.aa_intelligence_index - a.aa_intelligence_index || a.id.localeCompare(b.id));
+  const score = (candidate) => scheduled ? candidate.epoch_eci : candidate.aa_intelligence_index;
+  const candidates = catalog
+    .filter((model) => !scheduled || FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(modelBase(model.id)))
+    .map((model) => assessModel(model, dataset, { scheduled })).filter(Boolean);
+  const eligible = candidates.filter((model) => score(model) !== null && score(model) >= minimum
+    && (!scheduled || (model.input_per_1m <= MAX_SCHEDULED_WORKER_PRICE && model.output_per_1m <= MAX_SCHEDULED_WORKER_PRICE)));
+  const cost = (model) => model.input_per_1m + model.output_per_1m;
+  eligible.sort((a, b) => cost(a) - cost(b) || score(b) - score(a) || a.id.localeCompare(b.id));
   return {
-    min_index: minimum, generated_at: new Date().toISOString(),
-    free_verified: eligible.filter((m) => m.free).slice(0, limit),
-    cheap_verified: eligible.filter((m) => !m.free).slice(0, limit),
-    free_unverified: candidates.filter((m) => m.free && m.aa_intelligence_index === null).slice(0, limit),
-    excluded_too_weak: candidates.filter((m) => m.aa_intelligence_index !== null && m.aa_intelligence_index < minimum && m.free).slice(0, limit),
-    note: 'AA gate uses the conservative minimum across matched variants. Unknown models are never eligible for unattended work. :batch and other unsupported variants are excluded. Family fallback is explicitly labelled; no dated-SKU guesswork.',
+    metric, min_index: minimum, generated_at: new Date().toISOString(),
+    free_verified: eligible.filter((model) => model.free).slice(0, limit),
+    cheap_verified: eligible.filter((model) => !model.free).slice(0, limit),
+    free_unverified: candidates.filter((model) => model.free && score(model) === null).slice(0, limit),
+    excluded_too_weak: candidates.filter((model) => model.free && score(model) !== null && score(model) < minimum).slice(0, limit),
+    note: scheduled
+      ? 'Scheduled routes need an allowlisted SKU and a verified Epoch ECI from its exact vendor and model family.'
+      : 'AA gate uses the conservative minimum across matched variants. Unknown models are never eligible for unattended work. :batch and other unsupported variants are excluded. Family fallback is explicitly labelled; no dated-SKU guesswork.',
   };
 }
 
@@ -78,7 +108,6 @@ export const FLORIAN_ALLOWED_SCHEDULED_WORKERS = [
   'nex-agi/nex-n2.5-pro',
   'deepseek/deepseek-v4-flash-0731',
   'deepseek/deepseek-v4.1-flash',
-  'deepseek/deepseek-v4-flash-0731',
   'z-ai/glm-5.3-flash',
   'z-ai/glm-5.3-flash-0731',
   'moonshotai/kimi-k3',
@@ -89,7 +118,7 @@ export function composeFlorianGate({ agent = false } = {}) {
     additionalRules:
       'Florian whitelist 2026-09-11: any paid OpenRouter candidate must be in ' +
       FLORIAN_ALLOWED_SCHEDULED_WORKERS + '. Free OpenRouter without a verified ' +
-      'AA score is not enough — verified free (Nex 2.5 Pro) is preferred. Rarely ' +
+      'Epoch ECI is not enough — verified free (Nex 2.5 Pro) is preferred. Rarely ' +
       'use standout price/performance (DeepSeek V4.1 Flash, GLM-5.3 Flash). Kimi K3 ' +
       'over Chutes is the normal path (free, unlimited, not oversubscribed). ' +
       'x-ai/* is NEVER allowed unattended without explicit per-run approval.',
@@ -97,13 +126,9 @@ export function composeFlorianGate({ agent = false } = {}) {
   };
 }
 
-// CR-66.3 (2026-09-17): free workers behind the local LiteLLM router (127.0.0.1:4010), tried before the paid
-// OpenRouter pool. Qualification is the AA Intelligence Index of the exact variant the call runs — never the family
-// minimum — and the router route must be healthy in ~/.llm-health.json. Kimi K3: Moonshot's model card documents
-// `reasoning_effort` low/high/max with default "max", and the call sends "max", so it runs kimi-k3::max whether Chutes
-// forwards the field or applies the template default. Qwen3.8 27B (best variant xhigh, AA 33.9) and Union Alpha (no
-// AA index) are listed so the rule, not an omission, keeps them out; they qualify automatically once AA measures them
-// at >= MIN_INDEX (23 on v5.0; 34 on v4.x). `allowed_as` is the whitelist entry (Florian 2026-09-11: "Kimi K3 over Chutes is the normal path").
+// Free routes need the same allowlist and family ECI as paid routes, plus live router health.
+// The configured reasoning effort still controls the actual request. Epoch's family score
+// does not measure that individual effort setting.
 export const FREE_ROUTER_WORKERS = [
   { id: 'chutes/moonshotai/Kimi-K3-TEE', router_model: 'fw-kimi-k3', provider_model: 'moonshotai/Kimi-K3-TEE', health: ['models', 'kimi-k3'], variant_model_id: 'kimi-k3::max', reasoning_effort: 'max', allowed_as: 'moonshotai/kimi-k3' },
   { id: 'chutes/Qwen/Qwen3.8-27B-TEE', router_model: 'fw-qwen3.8-27b', provider_model: 'Qwen/Qwen3.8-27B-TEE', health: ['models', 'qwen3.8-27b'], variant_model_id: 'qwen3.8-27b::xhigh', reasoning_effort: 'xhigh', allowed_as: null },
@@ -132,36 +157,32 @@ export function routerRouteHealthy(health, [block, key]) {
 // producer as well and the producer path — unlike the critic's — has no last-resort retry. The
 // misclassification is fixed in `gauntlet.mjs` (`workerFailureClass`); the two-family pool behind it is
 // an owner decision and is recorded as D254.1 in PROGRESS.md.
-export function freeRouterRejections(dataset, health, { workers = FREE_ROUTER_WORKERS, minimum = MIN_INDEX } = {}) {
-  const models = new Map((dataset?.models ?? []).map((m) => [m.id, m]));
+export function freeRouterRejections(dataset, health, { workers = FREE_ROUTER_WORKERS, minimum = MIN_WORKER_ECI } = {}) {
   const out = [];
   for (const w of workers) {
-    const row = models.get(w.variant_model_id), index = row?.benchmarks?.aa_intelligence_index;
-    const qualifying = qualifyingAaIndex(row);
+    const familyKey = w.variant_model_id.split('::')[0];
+    const { epoch_eci: index } = assessEpochFamily(dataset, familyKey, w.allowed_as ?? w.id);
     const reasons = [];
     if (!routerRouteHealthy(health, w.health)) reasons.push(`route not healthy in ${w.health.join('.')}`);
     if (!w.allowed_as) reasons.push('not on Florian\'s scheduled-worker whitelist');
     else if (!FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(w.allowed_as)) reasons.push(`${w.allowed_as} not on Florian's scheduled-worker whitelist`);
-    if (typeof index !== 'number' || !Number.isFinite(index)) reasons.push(`no AA index for ${w.variant_model_id}`);
-    else if (row.aa_intelligence?.status === 'estimated' && qualifying === null) reasons.push(`${w.variant_model_id} AA estimated from v4 ${row.aa_intelligence.v4_value} below ${V4_MIN_INDEX} on v4.x`);
-    else if (qualifying < minimum) reasons.push(`${w.variant_model_id} AA ${index} below ${minimum}`);
+    if (index === null) reasons.push(`no Epoch ECI for ${familyKey}`);
+    else if (index < minimum) reasons.push(`${familyKey} Epoch ECI ${index} below ${minimum}`);
     if (reasons.length) out.push({ id: w.id, reasons });
   }
   return out;
 }
 
 /** CR-66.3: qualified, healthy free router workers in health order; each shaped like an OpenRouter candidate plus `transport`. */
-export function freeRouterCandidates(dataset, health, { workers = FREE_ROUTER_WORKERS, minimum = MIN_INDEX } = {}) {
-  const models = new Map((dataset?.models ?? []).map((m) => [m.id, m]));
+export function freeRouterCandidates(dataset, health, { workers = FREE_ROUTER_WORKERS, minimum = MIN_WORKER_ECI } = {}) {
   const rank = (w) => (w.health[0] === 'models' ? health?.models?.[w.health[1]]?.rank ?? 99 : -1);
   return workers.map((w) => {
-    const index = qualifyingAaIndex(models.get(w.variant_model_id));
+    const familyKey = w.variant_model_id.split('::')[0];
     return { id: w.id, family: vendorFamily(w.id), free: true, input_per_1m: 0, output_per_1m: 0, context: null,
-      aa_intelligence_index: typeof index === 'number' && Number.isFinite(index) ? index : null, aa_source: 'exact_variant',
-      matched_model_ids: [w.variant_model_id], aa_variant_scores: [{ id: w.variant_model_id, index: index ?? null }],
+      ...assessEpochFamily(dataset, familyKey, w.allowed_as ?? w.id),
       transport: 'router', router_model: w.router_model, provider_model: w.provider_model, reasoning_effort: w.reasoning_effort, allowed_as: w.allowed_as,
       healthy: routerRouteHealthy(health, w.health), _rank: rank(w) };
-  }).filter((c) => c.healthy && c.allowed_as && FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(c.allowed_as) && c.aa_intelligence_index !== null && c.aa_intelligence_index >= minimum)
+  }).filter((c) => c.healthy && c.allowed_as && FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(c.allowed_as) && c.epoch_eci !== null && c.epoch_eci >= minimum)
     .sort((a, b) => a._rank - b._rank || a.id.localeCompare(b.id))
     .map(({ _rank, ...c }) => c);
 }
@@ -202,23 +223,26 @@ export function selectModel(catalog, dataset, { model, critic = false, producers
   if (critic && (!producers.length || producers.some((id) => !id.includes('/')))) throw new Error('Critic requires explicit producer model IDs (or valid last-successful producer state)');
   if (critic && smokeTest) throw new Error('Smoke tests cannot certify a critic round');
   if (smokeTest && !model) throw new Error('Smoke tests require an explicitly pinned model');
-  const candidates = candidateList(catalog, dataset, MIN_INDEX, catalog.length);
+  const floor = scheduled ? MIN_WORKER_ECI : MIN_INDEX;
+  const candidates = candidateList(catalog, dataset, floor, catalog.length, { scheduled });
+  if (scheduled) maxPricePer1M = Math.min(maxPricePer1M, MAX_SCHEDULED_WORKER_PRICE);
   // CR-66.3: qualified free router workers are offered only to scheduled calls with no pinned model.
   // CR-73.4: with `freeRouteRole: 'critic'` (the default) a producer sees them last instead of first, so the one
   // qualifying free route stays available to the critic it saves 40x more time on. Nothing is removed from the pool.
   if (!FREE_ROUTE_ROLES.includes(role)) throw new Error(`Unsupported free-route role ${role}`);
-  const offeredFree = scheduled && !model ? freeRouter : [];
+  const offeredFree = scheduled && !model ? freeRouter.filter((route) => route.transport === 'router'
+    && FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(route.allowed_as) && Number.isFinite(route.epoch_eci) && route.epoch_eci >= floor) : [];
   const freeFirst = role === 'any' || critic;
-  const rankedCandidates = [...(freeFirst ? offeredFree : []), ...candidates.free_verified, ...candidates.cheap_verified, ...(freeFirst ? [] : offeredFree)]
-    .filter((m) => !scheduled || m.transport === 'router' || FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(modelBase(m.id)));
-  const candidate = model ? assessModel(catalog.find((m) => m.id === model) || {}, dataset)
+  const rankedCandidates = [...(freeFirst ? offeredFree : []), ...candidates.free_verified, ...candidates.cheap_verified, ...(freeFirst ? [] : offeredFree)];
+  const candidate = model ? assessModel(catalog.find((m) => m.id === model) || {}, dataset, { scheduled })
     : rankedCandidates.find((m) => !excluded.has(m.id) && m.input_per_1m <= maxPricePer1M && m.output_per_1m <= maxPricePer1M && (!critic || !avoid.has(m.family)) && !avoidFamily.has(m.family));
   if (!candidate) throw new Error('No supported viable worker model found');
   if (avoidFamily.has(candidate.family)) throw new Error('Worker belongs to a vendor family this call must avoid');
   if (candidate.input_per_1m > maxPricePer1M || candidate.output_per_1m > maxPricePer1M) throw new Error('Worker price exceeds configured ceiling');
   if (critic && avoid.has(candidate.family)) throw new Error('Critic must belong to a different vendor family than every producer');
-  if (candidate.aa_intelligence_index !== null && candidate.aa_intelligence_index < MIN_INDEX) throw new Error(`Model is below AA ${MIN_INDEX}`);
-  if (candidate.aa_intelligence_index === null && !smokeTest) throw new Error('Unscored model: only the fixed known-answer --smoke-test is allowed');
+  const score = scheduled ? candidate.epoch_eci : candidate.aa_intelligence_index;
+  if (score !== null && score < floor) throw new Error(`Model is below ${scheduled ? 'Epoch ECI' : 'AA'} ${floor}`);
+  if (!Number.isFinite(score) && !smokeTest) throw new Error('Unscored model: only the fixed known-answer --smoke-test is allowed');
   if (smokeTest && (candidate.input_per_1m > 2 || candidate.output_per_1m > 2)) throw new Error('Smoke-test price exceeds the $2 per million token ceiling');
   if (scheduled && !FLORIAN_ALLOWED_SCHEDULED_WORKERS.includes(candidate.transport === 'router' ? candidate.allowed_as : modelBase(candidate.id))) {
     throw new Error(`Scheduled model ${candidate.id} not in Florian's authorized scheduled-worker set`);

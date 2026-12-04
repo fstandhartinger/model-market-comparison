@@ -81,10 +81,10 @@ test('CR-73.4: the free-route role is explicit, validated and legible on the rec
 });
 
 test('CR-73.4: an unhealthy or unqualified free route is never treated as a valid route', () => {
-  const aa = (id, score) => ({ id, aa_model_id: id, family_key: id.split('::')[0], benchmarks: { aa_intelligence_index: score } });
-  const dataset = { models: [aa('kimi-k3::max', 43.8), aa('qwen3.8-27b::xhigh', 33.9), { id: 'union-alpha::default', family_key: 'union-alpha', benchmarks: {} },
-    { ...aa('deepseek-v4-flash-0731::default', 34.5), aa_metadata: { openrouter_api_id: PAID } },
-    { ...aa('glm-5.3-flash::default', 41.9), aa_metadata: { openrouter_api_id: 'z-ai/glm-5.3-flash' } }] };
+  const eci = (id, org, score) => ({ id, org, family_key: id.split('::')[0], benchmarks: { epoch_eci: score } });
+  const dataset = { models: [eci('kimi-k3::max', 'Moonshot AI', 158.55), eci('qwen3.8-27b::xhigh', 'Qwen', 152.69),
+    eci('union-alpha::default', 'Stealth'), eci('deepseek-v4-flash-0731::default', 'DeepSeek', 154.45),
+    eci('glm-5.3-flash::default', 'Z.ai', 153.76)] };
   const catalog = [{ id: PAID, pricing: { prompt: '0.000000065', completion: '0.00000018' } },
     { id: 'z-ai/glm-5.3-flash', pricing: { prompt: '0.00000009', completion: '0.0000003' } }];
   const healthy = { models: { 'kimi-k3': { usable: true, rank: 0 }, 'qwen3.8-27b': { usable: true, rank: 1 } }, union_alpha: { available: true, ranked_api: [{ key: 'ua-openrouter', health: 'healthy' }] } };
@@ -96,7 +96,7 @@ test('CR-73.4: an unhealthy or unqualified free route is never treated as a vali
   // Health file missing or malformed → nothing free is offered at all.
   assert.deepEqual(freeRouterCandidates(dataset, null), []);
   assert.deepEqual(freeRouterCandidates(dataset, 'not an object'), []);
-  // Qualified only by the exact variant it runs: Qwen3.8 27B (33.9 < 34) and the unscored Union Alpha stay out
+  // Qualified only by its model family: Qwen3.8 27B (152.69 < 152.78) and the unscored Union Alpha stay out
   // although both routes are healthy.
   assert.deepEqual(freeRouterCandidates(dataset, healthy).map((c) => c.id), [KIMI]);
   // And the different-family rule still wins over the free route: a Kimi producer gets a paid critic.
@@ -110,9 +110,8 @@ const mock = `
 import { createRequire, syncBuiltinESMExports } from 'node:module';
 const require = createRequire(import.meta.url), fs = require('node:fs/promises'), originalRead = fs.readFile;
 const dataset = JSON.stringify({ models: [
-  { id: 'kimi-k3::max', aa_model_id: 'kimi-k3::max', family_key: 'kimi-k3', benchmarks: { aa_intelligence_index: 43.8 } },
-  { id: 'deepseek-v4-flash-0731::default', aa_model_id: 'deepseek-v4-flash-0731::default', family_key: 'deepseek-v4-flash-0731',
-    aa_metadata: { openrouter_api_id: 'deepseek/deepseek-v4-flash-0731' }, benchmarks: { aa_intelligence_index: 34.5 } }] });
+  { id: 'kimi-k3::max', family_key: 'kimi-k3', org: 'Moonshot AI', benchmarks: { epoch_eci: 158.55 } },
+  { id: 'deepseek-v4-flash-0731::default', family_key: 'deepseek-v4-flash-0731', org: 'DeepSeek', benchmarks: { epoch_eci: 154.45 } }] });
 fs.readFile = async (path, ...rest) => String(path).endsWith('/data/dataset.json') ? dataset : originalRead(path, ...rest);
 syncBuiltinESMExports();
 globalThis.fetch = async (url, options) => {

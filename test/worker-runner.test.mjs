@@ -11,7 +11,7 @@ const mock = `
 import { createRequire, syncBuiltinESMExports } from 'node:module';
 const require = createRequire(import.meta.url), fs = require('node:fs/promises'), originalRead = fs.readFile;
 fs.readFile = async (path, ...rest) => String(path).endsWith('/data/dataset.json')
-  ? JSON.stringify({models:[{id:'fixture-model',family_key:'fixture-family',aa_model_id:'fixture-aa',aa_metadata:{openrouter_api_id:'deepseek/deepseek-v4-flash-0731'},benchmarks:{aa_intelligence_index:34.5}}]})
+  ? JSON.stringify({models:[{id:'deepseek-v4-flash-0731::max',family_key:'deepseek-v4-flash-0731',org:'DeepSeek',benchmarks:{epoch_eci:154.45}}]})
   : originalRead(path, ...rest);
 syncBuiltinESMExports();
 globalThis.fetch = async (url, options) => {
