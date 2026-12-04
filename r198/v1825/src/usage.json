@@ -1,0 +1,57 @@
+{
+ "apus-reflex-v2.3": {
+  "architecture_class": "dense gemma, 31B active",
+  "binding": "gpu",
+  "cost_all": 0.05945456064054565,
+  "gpu_below_list": true,
+  "list_reference": "google/gemma-4-31b-it at OpenRouter",
+  "n_items": 1500,
+  "rule": "v1.8.0 min(list, GPU-time) over all 1,500 items of the draw; GPU-time leg: RTX PRO 6000, USD 1.5235/hour, 70% load, architecture-class throughput",
+  "scorer_cost_kind": "estimate",
+  "usage_estimated_rows": 0,
+  "usd_per_1000_4dp": "0.0595"
+ },
+ "apus-reflex2-2-d1203": {
+  "binding": null,
+  "cost_all": null,
+  "n_items": 1500,
+  "public_cost": null,
+  "rule": "public cost null: no public tariff or per-1,000-decision price (apus-sizeclass-cost-basis); the private result carries a labelled base-model estimate"
+ },
+ "cue-reflex-4b-v0.3": {
+  "architecture_class": "small gemma, 4B active",
+  "binding": "gpu",
+  "cost_all": 0.0057345159967708,
+  "gpu_below_list": true,
+  "list_reference": "google/gemma-4-E4B-it at DeepInfra",
+  "n_items": 1500,
+  "rule": "v1.8.0 min(list, GPU-time) over all 1,500 items of the draw; GPU-time leg: RTX PRO 6000, USD 1.5235/hour, 70% load, architecture-class throughput",
+  "scorer_cost_kind": "estimate",
+  "usage_estimated_rows": 0,
+  "usd_per_1000_4dp": "0.0057"
+ },
+ "starlord-4b-v2.3-preview": {
+  "architecture_class": "small qwen, 4B active",
+  "binding": "gpu",
+  "cost_all": 0.009275430420378003,
+  "gpu_below_list": true,
+  "list_reference": "Qwen/Qwen3.5-4B at DeepInfra",
+  "n_items": 1500,
+  "rule": "v1.8.0 min(list, GPU-time) over all 1,500 items of the draw; GPU-time leg: RTX PRO 6000, USD 1.5235/hour, 70% load, architecture-class throughput",
+  "scorer_cost_kind": "estimate",
+  "usage_estimated_rows": 0,
+  "usd_per_1000_4dp": "0.0093"
+ },
+ "vlx-decide-1.0-27b": {
+  "architecture_class": "dense qwen, 27B active",
+  "binding": "gpu",
+  "cost_all": 0.04852402804822043,
+  "gpu_below_list": true,
+  "list_reference": "qwen/qwen3.5-27b at OpenRouter",
+  "n_items": 1500,
+  "rule": "v1.8.0 min(list, GPU-time) over all 1,500 items of the draw; GPU-time leg: RTX PRO 6000, USD 1.5235/hour, 70% load, architecture-class throughput",
+  "scorer_cost_kind": "estimated",
+  "usage_estimated_rows": 1500,
+  "usd_per_1000_4dp": "0.0485"
+ }
+}
