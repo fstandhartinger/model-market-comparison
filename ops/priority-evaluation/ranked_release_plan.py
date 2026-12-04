@@ -21,10 +21,12 @@ def text_release_plan(request, bindings, payment_deadline):
     offer = scores_only_offer if scores_only else ranked_offer
     if not isinstance(offer, dict):
         raise ValueError("invalid text checkout offer")
-    if (request.get("benchmarks"), request.get("access_type"), request.get("visibility")) != (
-        ["jevbench"], "open_weights", "public"
+    # CR-931: API-served orders reach here only with a scores-only offer the pickup exported under apiEndpoints true.
+    access = request.get("access_type")
+    if (request.get("benchmarks"), request.get("visibility")) != (["jevbench"], "public") or not (
+        access == "open_weights" or (access == "api_endpoint" and scores_only)
     ):
-        raise ValueError("checkout offer is outside the public self-hosted text route")
+        raise ValueError("checkout offer is outside the public text route")
 
     offer_id = offer.get("id")
     if not isinstance(offer_id, str) or not SHA256.fullmatch(offer_id):

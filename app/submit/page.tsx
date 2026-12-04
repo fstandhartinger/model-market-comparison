@@ -9,7 +9,7 @@ import { PageJsonLd } from '../../components/PageJsonLd';
 
 export const metadata: Metadata = {
   title: 'Submit a model',
-  description: 'Submit your model for free on JevBench, ImageJevBench or AudioJevBench. Paid fast-lane evaluation is available for ImageJevBench.',
+  description: 'Submit your model for free on JevBench, ImageJevBench or AudioJevBench. Paid fast-lane evaluation is available for ImageJevBench and eligible JevBench submissions.',
   alternates: { canonical: '/submit' },
 };
 
@@ -34,7 +34,9 @@ export default async function SubmitPage() {
         <li><b>The regular queue is free.</b> Submissions are evaluated in the order we receive them.</li>
         <li><b>Top-10 models are re-evaluated with every release;</b> the rest of the leaderboard is re-evaluated less often.</li>
         <li><b>Fast lane:</b> available for ImageJevBench. {textOffer
-          ? 'Paid JevBench text checkout is available for eligible public open-weight submissions.'
+          ? (textOffer.mode === 'scores_only' && textOffer.apiEndpoints === true
+            ? 'Paid JevBench text checkout is available for eligible public open-weight and API-served submissions.'
+            : 'Paid JevBench text checkout is available for eligible public open-weight submissions.')
           : 'Paid JevBench text evaluations are temporarily paused.'} The free queue remains open.</li>
       </ul>
     </section>

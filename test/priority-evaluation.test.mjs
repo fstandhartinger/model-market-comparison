@@ -469,6 +469,52 @@ test('paid text checkout opens only through the loader and passes the capacity c
   }
 });
 
+test('CR-931: API-served JevBench orders open paid text only under a scores-only offer with apiEndpoints true', async () => {
+  const { textCheckoutOffer } = await import('../lib/submission-shared.mjs');
+  const now = Date.parse('2026-12-01T12:00:00Z');
+  const base = { id: 'c'.repeat(64), mode: 'scores_only', closesAt: '2026-12-01T13:00:00Z' };
+  assert.equal(textCheckoutOffer({ ...base, apiEndpoints: true }, now).apiEndpoints, true);
+  for (const flag of [undefined, false, 'true', 1]) {
+    assert.equal(Object.hasOwn(textCheckoutOffer({ ...base, apiEndpoints: flag }, now), 'apiEndpoints'), false, String(flag));
+  }
+  // a ranked (comparison-date) offer never carries the API flag
+  const ranked = { id: 'd'.repeat(64), comparisonDate: '2026-12-05', closesAt: '2026-12-01T13:00:00Z', apiEndpoints: true };
+  assert.equal(Object.hasOwn(textCheckoutOffer(ranked, now) ?? {}, 'apiEndpoints'), false);
+
+  const scoresOnlyOffer = (apiEndpoints) => priorityEvaluation.evaluateTextEligibility({
+    ...eligibilityRow({
+      published_at: new Date(Date.now() - HOUR), valid_until: new Date(Date.now() + 6 * HOUR),
+      offer: { id: 'e'.repeat(64), mode: 'scores_only', closesAt: new Date(Date.now() + 2 * HOUR).toISOString(),
+        ...(apiEndpoints === undefined ? {} : { apiEndpoints }) },
+    }),
+  }, 0).offer;
+  const api = { accessType: 'api_endpoint', apiUrl: 'https://api.example.com/v1', scoresOnly: true };
+  const open = scoresOnlyOffer(true);
+  assert.equal(priorityEvaluation.currentTextCheckoutOffer(open).apiEndpoints, true);
+
+  const accepted = checkoutRun(['jevbench'], { loadTextOffer: async () => open }, { ...api, rankedOfferId: open.id });
+  const ok = await accepted.run();
+  assert.equal(ok.status, 200);
+  assert.equal(accepted.calls.prepare[0].apiEndpoints, true);
+  assert.equal(accepted.calls.stripe[0].offer.mode, 'scores_only');
+  // open weights still qualify under the same offer
+  const weights = checkoutRun(['jevbench'], { loadTextOffer: async () => open }, { rankedOfferId: open.id, scoresOnly: true });
+  assert.equal((await weights.run()).status, 200);
+
+  for (const [label, offer, over] of [
+    ['default offer (flag absent)', scoresOnlyOffer(undefined), api],
+    ['flag false', scoresOnlyOffer(false), api],
+    ['private visibility', open, { ...api, visibility: 'private' }],
+    ['api_endpoint without a URL', open, { ...api, apiUrl: '' }],
+    ['not scores-only', open, { ...api, scoresOnly: undefined }],
+  ]) {
+    const refused = checkoutRun(['jevbench'], { loadTextOffer: async () => offer }, { ...over, rankedOfferId: offer.id });
+    const r = await refused.run();
+    assert.equal(r.status, 503, label);
+    assert.deepEqual([refused.calls.prepare.length, refused.calls.stripe.length], [0, 0], label);
+  }
+});
+
 test('paid text checkout refuses in every closed gate state and when the loader throws', async () => {
   const closed = {
     'no loader at all': undefined,
