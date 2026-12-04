@@ -299,7 +299,7 @@ def test_receipt_defers_to_paid_reply_slot_claim(env):
     r = insert(env["db"], model_name="Routine")
     env["env"].update(STUB_MAIL_CLAIM="1", STUB_MAIL_ENV_LOG=str(env["tmp"] / "mailenv.log"), MAIL_SLOT_CLAIM="inherited-claim")
     out = bridge(env)
-    assert out["confirm_claim_deferred"] == 1 and "confirm_sent" not in out and "confirm_deferred" not in out
+    assert out["confirm_claim_deferred"] == 1 and out.get("confirm_sent", 0) == 0 and out.get("confirm_deferred", 0) == 0
     assert sql(env["db"], f"SELECT confirmation_status||confirmation_attempts FROM bh_model_submissions WHERE id='{r}'") == "pending0"
     # The bridge opts in to deferral and never acts as the claimant, even if its own environment carries a claim.
     assert (env["tmp"] / "mailenv.log").read_text().splitlines() == ["1\t-"]
@@ -313,8 +313,11 @@ def test_slot_lock_busy_is_counted_apart_and_keeps_the_attempt(env):
     r = insert(env["db"], model_name="Busy")
     env["env"]["STUB_MAIL_BUSY"] = "1"
     out = bridge(env)
-    assert out["confirm_lock_busy"] == 1 and "confirm_claim_deferred" not in out and "confirm_deferred" not in out
+    assert out["confirm_lock_busy"] == 1 and out.get("confirm_claim_deferred", 0) == 0 and out.get("confirm_deferred", 0) == 0
     assert sql(env["db"], f"SELECT confirmation_status||confirmation_attempts FROM bh_model_submissions WHERE id='{r}'") == "pending0"
+    env["env"].pop("STUB_MAIL_BUSY")  # lock released
+    assert bridge(env)["confirm_sent"] == 1
+    assert sql(env["db"], f"SELECT confirmation_status||confirmation_attempts FROM bh_model_submissions WHERE id='{r}'") == "sent0"
 
 
 def test_audit_pending_send_is_final_and_flagged(env):
@@ -330,15 +333,13 @@ def test_audit_pending_send_is_final_and_flagged(env):
 
 def test_send_mail_without_opt_in_never_exports_deferral(env, monkeypatch):
     # Urgent / user-action callers keep the default: no MAIL_DEFER_TO_CLAIMS, even if the caller's env had one.
-    import importlib
-    for k, v in env["env"].items():
-        if k.startswith(("BH_", "STUB_", "GMAIL_")):
-            monkeypatch.setenv(k, v)
+    import intake_bridge as ib
+    monkeypatch.setattr(ib, "MAIL_TOOL", env["tmp"] / "mail/mail_tool.py")  # no reload: module paths stay intact for later tests
+    monkeypatch.setattr(ib, "LOG", env["tmp"] / "bridge.log")
+    monkeypatch.setenv("STUB_MAIL_LOG", str(env["tmp"] / "mail.log"))
     monkeypatch.setenv("STUB_MAIL_ENV_LOG", str(env["tmp"] / "mailenv.log"))
     monkeypatch.setenv("MAIL_DEFER_TO_CLAIMS", "1")
     monkeypatch.setenv("STUB_MAIL_CLAIM", "1")
-    import intake_bridge as ib
-    ib = importlib.reload(ib)
     assert ib.send_mail("owner@example.invalid", "s", "b", True) == (True, "ok")
     assert ib.send_mail("owner@example.invalid", "s", "b", True, defer_to_claims=True) == (False, "claim_deferred")
     assert (env["tmp"] / "mailenv.log").read_text().splitlines() == ["-\t-", "1\t-"]
