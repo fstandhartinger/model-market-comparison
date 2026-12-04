@@ -786,6 +786,68 @@ def defer_attempt(state: dict[str, Any], name: str, reason: str) -> None:
     save_state(state)
 
 
+GATE_REFUSAL_REASON_RE = re.compile(r"[a-z][a-z0-9_]{0,39}")
+GATE_POLL_SECONDS = 15 * 60       # bounded polling for may_clear_earlier refusals (slot claims)
+GATE_MIN_DEFER_SECONDS = 60       # never retry sooner than this, even if recheck_at is already past
+GATE_MAX_DEFER_SECONDS = 72 * 3600
+GATE_MAX_DEFERRALS = 48
+
+
+def sanitize_gate_refusal(value: Any) -> dict[str, Any] | None:
+    """Validate mail_tool's LAST_REFUSAL (contract v1, #116548). Anything unexpected returns None (= not retryable)."""
+    if not isinstance(value, dict) or type(value.get("v")) is not int or value.get("v") != 1:
+        return None
+    kind, reason = value.get("class"), value.get("reason")
+    if kind not in ("temporary", "permanent") or not isinstance(reason, str) or not GATE_REFUSAL_REASON_RE.fullmatch(reason):
+        return None
+    recheck_raw = value.get("recheck_at")
+    recheck = parse_ts(recheck_raw) if isinstance(recheck_raw, str) else None
+    if recheck_raw is not None and recheck is None:
+        return None
+    return {"v": 1, "class": kind, "reason": reason, "recheck_at": iso(recheck) if recheck else None,
+            "may_clear_earlier": value.get("may_clear_earlier") is True}
+
+
+def gate_retry_at(refusal: dict[str, Any] | None, now: datetime) -> datetime | None:
+    """Earliest retry time for a temporary gate refusal, or None when the caller must not wait for it."""
+    if not refusal or refusal.get("class") != "temporary":
+        return None
+    recheck = parse_ts(refusal.get("recheck_at"))
+    if recheck is None:
+        return None
+    if refusal.get("may_clear_earlier"):
+        recheck = min(recheck, now + timedelta(seconds=GATE_POLL_SECONDS))
+    if recheck - now > timedelta(seconds=GATE_MAX_DEFER_SECONDS):
+        return None
+    return max(recheck, now + timedelta(seconds=GATE_MIN_DEFER_SECONDS))
+
+
+def defer_until(state: dict[str, Any], name: str, when: datetime, reason: str) -> bool:
+    """Give back the attempt a temporary gate refusal used and retry at `when`. False once the deferral bound is spent."""
+    item = step(state, name)
+    deferrals = int(item.get("gate_deferrals") or 0)
+    if deferrals >= GATE_MAX_DEFERRALS:
+        return False
+    item["gate_deferrals"] = deferrals + 1
+    item["attempts"] = max(0, int(item.get("attempts") or 0) - 1)
+    item["status"] = "retry"
+    item["next_at"] = iso(when)
+    item["deferred_reason"] = reason[:120]
+    save_state(state)
+    return True
+
+
+def permanent_gate_refusal(state: dict[str, Any], name: str, reason: str, refusal: dict[str, Any] | None) -> str:
+    """A permanent or unclassified gate refusal uses up the step budget now: escalate, never retry (#116548).
+
+    Returns the error to record; any other failure reason is returned unchanged and keeps the normal backoff."""
+    if reason != "gate_refused" or (refusal is not None and refusal.get("class") != "permanent"):
+        return reason
+    item = step(state, name)
+    item["attempts"] = max(int(item.get("attempts") or 0), STEP_LIMITS[name])
+    return f"gate_permanent:{(refusal or {}).get('reason', 'unclassified')}"
+
+
 def finish_fail(state: dict[str, Any], name: str, error: str) -> bool:
     """Record a failed attempt. Returns True when the step has now exhausted its bound."""
     item = step(state, name)
@@ -841,6 +903,8 @@ class Effects:
     dry_run: bool = False
     log: list[dict[str, Any]] = field(default_factory=list)
     last_board_entry: int | None = None  # id of the entry the last successful board() call posted, when known
+    # CR-935: sanitized mail-gate refusal of the last mail() call (mail_tool LAST_REFUSAL contract v1, #116548), else None.
+    last_refusal: dict[str, Any] | None = None
 
     def record(self, effect: str, **data: Any) -> None:
         self.log.append({"kind": effect, **data})
@@ -920,6 +984,7 @@ class Effects:
 
     # -- customer mail through the shared mail tool, in-process ---------------
     def mail(self, to: str, subject: str, body: str, *, outbox_id: str | None = None) -> tuple[bool, str]:
+        self.last_refusal = None
         if not MAIL_RE.fullmatch(to):
             return False, "invalid_recipient"
         # Binding policy: the exact outbound text passes the host author guard before the mail
@@ -941,6 +1006,7 @@ class Effects:
             overrides["GMAIL_APP_PASSWORD"] = gmail_app_password()
         saved = {key: os.environ.get(key) for key in (*overrides, "AGENT_VENTURE")}
         out, err = io.StringIO(), io.StringIO()
+        module = None
         try:
             os.environ.update(overrides)
             os.environ.pop("AGENT_VENTURE", None)
@@ -952,7 +1018,12 @@ class Effects:
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 module.cmd_send(args)
         except SystemExit:
-            self.record("mail", subject=subject, dry_run=self.dry_run, ok=False, error="gate_refused")
+            # The reason string stays "gate_refused" for every caller; the typed record is extra (CR-935).
+            self.last_refusal = sanitize_gate_refusal(getattr(module, "LAST_REFUSAL", None))
+            refusal = self.last_refusal or {}
+            self.record("mail", subject=subject, dry_run=self.dry_run, ok=False, error="gate_refused",
+                        refusal_class=refusal.get("class"), refusal_reason=refusal.get("reason"),
+                        recheck_at=refusal.get("recheck_at"))
             return False, "gate_refused"
         except Exception as exc:
             self.record("mail", subject=subject, dry_run=self.dry_run, ok=False, error=type(exc).__name__)
@@ -5479,14 +5550,23 @@ def advance_refund_notice(row: dict[str, Any], state: dict[str, Any], effects: E
         recipient = str(row.get("email") or "")
         subject = f"Benchmark Heaven evaluation order {order_ref(rid)}: full refund"
         body = fill_template(read_template("autopickup-refund-template.txt"), {"ORDER_REF": order_ref(rid)})
-        if not effects.dry_run and mail_already_sent(recipient, subject, parse_ts(item.get("last_attempt_at"))):
+        # CR-935: look back to the refund itself, so a notice sent before the worker's first attempt (or by hand
+        # during a gate deferral) is found too; the first attempt used to skip the audit check (since=None).
+        since = parse_ts(row.get("refunded_at")) or parse_ts(item.get("last_attempt_at"))
+        if not effects.dry_run and mail_already_sent(recipient, subject, since):
             finish_ok(state, "refund_notice", now, recovered_from_audit=True)
         else:
             begin_attempt(state, "refund_notice", now)
             ok, reason = effects.mail(recipient, subject, body)
+            refusal = effects.last_refusal if reason == "gate_refused" else None
+            retry_at = None if ok else gate_retry_at(refusal, now)
             if ok:
                 finish_ok(state, "refund_notice", now)
-            elif finish_fail(state, "refund_notice", reason):
+            elif retry_at is not None and defer_until(state, "refund_notice", retry_at, f"gate_temporary:{refusal['reason']}"):
+                # CR-935: a temporary gate refusal (cooldown, cap, slot claim) waits for its recheck time and does not
+                # use up the retry budget (d44cc2ef, #116307/#116490).
+                pass
+            elif finish_fail(state, "refund_notice", permanent_gate_refusal(state, "refund_notice", reason, refusal)):
                 alert(state, "refund_notice_exhausted", effects, digest=True, text=(
                     agent_status_card(row, 'needs follow-up: the refund email failed', 'The approved refund completed; agents must repair the customer notification.', urgent=False)))
     if step(state, "refund_notice")["status"] in ("done", "exhausted"):

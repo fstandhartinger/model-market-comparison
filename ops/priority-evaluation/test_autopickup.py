@@ -860,6 +860,244 @@ class SlaTests(DatabaseTestCase):
         self.assertEqual(row(rid)["status"], "refund_pending")
 
 
+class GateRefusalEffects(FakeEffects):
+    """FakeEffects whose mail() replays a scripted list of outcomes: "ok", "smtp" or a LAST_REFUSAL-style dict."""
+
+    def __init__(self, script):
+        super().__init__()
+        self.script = list(script)
+
+    def mail(self, to, subject, body, **kwargs):
+        self.mails.append((to, subject, body))
+        self.last_refusal = None
+        outcome = self.script.pop(0) if self.script else "ok"
+        if outcome == "ok":
+            return True, "ok"
+        if outcome == "smtp":
+            return False, "smtp_failed"
+        self.last_refusal = ap.sanitize_gate_refusal(outcome)
+        return False, "gate_refused"
+
+
+def gate_refusal(kind="temporary", reason="domain_cooldown", recheck_in=None, may_clear_earlier=False):
+    recheck = None if recheck_in is None else ap.iso(datetime.now(timezone.utc) + recheck_in)
+    return {"v": 1, "class": kind, "reason": reason, "recheck_at": recheck, "may_clear_earlier": may_clear_earlier}
+
+
+class RefundNoticeGateRefusalTests(DatabaseTestCase):
+    """CR-935: refund_notice honours the mail gate's typed refusal record (LAST_REFUSAL, #116548; incident #116307)."""
+
+    def refunded_order(self):
+        set_cutover(datetime.now(timezone.utc) - timedelta(days=5))  # the paid event is older than the default cutover
+        rid = insert_order(paid_ago="49 hours", received_ago="49 hours")
+        ap.apply_refund_decision(row(rid), "approved", "telegram:16300:900001", FakeEffects())
+        ap.sql(f"UPDATE {ap.TABLE} SET status='refunded', refund_status='succeeded', refunded_at=now() WHERE id='{rid}'")
+        return rid
+
+    def notice_step(self, rid):
+        return ap.load_state(rid)["steps"]["refund_notice"]
+
+    def run_due(self, rid, fx, times=1):
+        for _ in range(times):
+            make_due(rid, "refund_notice")
+            ap.cycle(fx)
+
+    def refund_mails(self, fx):
+        return [mail for mail in fx.mails if "full refund" in mail[1]]
+
+    def test_temporary_refusals_wait_for_recheck_and_do_not_use_the_retry_budget(self):
+        rid = self.refunded_order()
+        limit = ap.STEP_LIMITS["refund_notice"]
+        fx = GateRefusalEffects([gate_refusal(recheck_in=timedelta(hours=2))] * (limit + 2) + ["ok"])
+        self.run_due(rid, fx)
+        item = self.notice_step(rid)
+        self.assertEqual((item["status"], item["attempts"], item["gate_deferrals"]), ("retry", 0, 1))
+        self.assertEqual(item["deferred_reason"], "gate_temporary:domain_cooldown")
+        wait = ap.parse_ts(item["next_at"]) - datetime.now(timezone.utc)
+        self.assertGreater(wait, timedelta(hours=1, minutes=55))
+        self.assertLessEqual(wait, timedelta(hours=2))
+        self.run_due(rid, fx, times=limit + 2)  # more refusals than the old budget of 10
+        item = self.notice_step(rid)
+        self.assertEqual(item["status"], "done")
+        self.assertEqual(len(self.refund_mails(fx)), limit + 3)
+        self.assertEqual(row(rid)["pickup_status"], "done")
+        self.assertFalse([note for note in fx.notes if "refund email failed" in note[2]])
+
+    def test_d44cc2ef_replay_slot_claim_then_domain_cooldown_then_one_send(self):
+        rid = self.refunded_order()
+        fx = GateRefusalEffects([
+            gate_refusal(reason="slot_claim_domain", recheck_in=timedelta(hours=3), may_clear_earlier=True),
+            gate_refusal(reason="domain_cooldown", recheck_in=timedelta(hours=1)),
+            "ok",
+        ])
+        self.run_due(rid, fx)
+        item = self.notice_step(rid)
+        wait = ap.parse_ts(item["next_at"]) - datetime.now(timezone.utc)
+        self.assertLessEqual(wait, timedelta(seconds=ap.GATE_POLL_SECONDS))  # bounded polling, not the 3 h expiry
+        self.assertEqual(item["deferred_reason"], "gate_temporary:slot_claim_domain")
+        self.run_due(rid, fx)
+        item = self.notice_step(rid)
+        self.assertGreater(ap.parse_ts(item["next_at"]) - datetime.now(timezone.utc), timedelta(minutes=55))
+        self.assertEqual(item["deferred_reason"], "gate_temporary:domain_cooldown")
+        self.run_due(rid, fx, times=3)
+        item = self.notice_step(rid)
+        self.assertEqual((item["status"], item["attempts"], item["gate_deferrals"]), ("done", 1, 2))
+        self.assertEqual(len(self.refund_mails(fx)), 3)  # two refused attempts, exactly one send
+
+    def test_not_due_before_recheck(self):
+        rid = self.refunded_order()
+        fx = GateRefusalEffects([gate_refusal(recheck_in=timedelta(hours=1)), "ok"])
+        self.run_due(rid, fx)
+        ap.sql(f"UPDATE {ap.TABLE} SET last_pickup_attempt_at = now() - interval '1 hour' WHERE id='{rid}'")
+        ap.cycle(fx)  # next_at kept: the step is not due yet
+        self.assertEqual(len(self.refund_mails(fx)), 1)
+        self.assertEqual(self.notice_step(rid)["status"], "retry")
+
+    def test_recheck_in_the_past_still_waits_the_minimum(self):
+        rid = self.refunded_order()
+        fx = GateRefusalEffects([gate_refusal(recheck_in=-timedelta(minutes=5))])
+        self.run_due(rid, fx)
+        wait = ap.parse_ts(self.notice_step(rid)["next_at"]) - datetime.now(timezone.utc)
+        self.assertGreater(wait, timedelta(seconds=ap.GATE_MIN_DEFER_SECONDS - 5))
+
+    def test_permanent_or_unclassified_refusal_escalates_once_and_never_retries(self):
+        for label, outcome in (("permanent", gate_refusal(kind="permanent", reason="recipient_blocked")),
+                               ("unclassified", {"v": 1, "class": "temporary", "reason": "BAD REASON", "recheck_at": None}),
+                               ("bad_version", {"v": 2, "class": "temporary", "reason": "domain_cooldown",
+                                                "recheck_at": "2026-12-04T10:00:00Z"}),
+                               ("bool_version", {"v": True, "class": "temporary", "reason": "domain_cooldown",
+                                                 "recheck_at": "2026-12-04T10:00:00Z"})):
+            with self.subTest(case=label):
+                self.setUp()
+                rid = self.refunded_order()
+                fx = GateRefusalEffects([outcome, "ok"])
+                self.run_due(rid, fx, times=3)
+                item = self.notice_step(rid)
+                self.assertEqual(item["status"], "exhausted")
+                self.assertTrue(item["last_error"].startswith("gate_permanent:"))
+                self.assertEqual(len(self.refund_mails(fx)), 1)
+                self.assertEqual(len([n for n in fx.notes if "refund email failed" in n[2]]), 1)
+                self.assertEqual(row(rid)["pickup_status"], "done")
+
+    def test_temporary_without_recheck_or_far_away_uses_the_old_bounded_backoff(self):
+        for label, outcome in (("no_recheck", gate_refusal(recheck_in=None)),
+                               ("too_far", gate_refusal(reason="daily_cap", recheck_in=timedelta(days=5)))):
+            with self.subTest(case=label):
+                self.setUp()
+                rid = self.refunded_order()
+                fx = GateRefusalEffects([outcome])
+                self.run_due(rid, fx)
+                item = self.notice_step(rid)
+                self.assertEqual((item["status"], item["attempts"]), ("retry", 1))
+                self.assertNotIn("gate_deferrals", item)
+                self.assertEqual(item["last_error"], "gate_refused")
+
+    def test_non_gate_failure_keeps_the_old_budget(self):
+        rid = self.refunded_order()
+        limit = ap.STEP_LIMITS["refund_notice"]
+        fx = GateRefusalEffects(["smtp"] * (limit + 2))
+        self.run_due(rid, fx, times=limit + 2)
+        item = self.notice_step(rid)
+        self.assertEqual((item["status"], item["attempts"]), ("exhausted", limit))
+        self.assertEqual(len(self.refund_mails(fx)), limit)
+
+    def test_deferral_bound_falls_back_to_the_retry_budget(self):
+        rid = self.refunded_order()
+        state = ap.load_state(rid)
+        ap.step(state, "refund_notice")["gate_deferrals"] = ap.GATE_MAX_DEFERRALS
+        ap.save_state(state)
+        fx = GateRefusalEffects([gate_refusal(recheck_in=timedelta(minutes=30))])
+        self.run_due(rid, fx)
+        item = self.notice_step(rid)
+        self.assertEqual((item["status"], item["attempts"], item["gate_deferrals"]), ("retry", 1, ap.GATE_MAX_DEFERRALS))
+
+    def test_real_audit_row_after_the_refund_prevents_any_worker_mail(self):
+        rid = self.refunded_order()
+        ap.sql(f"UPDATE {ap.TABLE} SET refunded_at = now() - interval '30 minutes' WHERE id='{rid}'")
+        tool_dir = TMP / f"audit-{rid[:8]}"
+        tool_dir.mkdir()
+        subject = f"Benchmark Heaven evaluation order {ap.order_ref(rid)}: full refund"
+        sent = datetime.now(timezone.utc) - timedelta(minutes=5)  # e.g. a manual guarded send before the first attempt
+        (tool_dir / "sent-audit.log").write_text(f"{sent.timestamp()}\tgmail\tinfo\tauthor@example.com\t{subject}\n")
+        fx = GateRefusalEffects(["ok"])
+        with mock.patch.object(ap, "MAIL_TOOL", tool_dir / "mail_tool.py"):
+            self.run_due(rid, fx)
+        item = self.notice_step(rid)
+        self.assertEqual(item["status"], "done")
+        self.assertTrue(item.get("recovered_from_audit"))
+        self.assertEqual(self.refund_mails(fx), [])
+
+    def test_audited_send_after_a_deferral_is_recovered_without_a_second_mail(self):
+        rid = self.refunded_order()
+        fx = GateRefusalEffects([gate_refusal(recheck_in=timedelta(minutes=10)), "ok"])
+        self.run_due(rid, fx)
+        with mock.patch.object(ap, "mail_already_sent", return_value=True) as audit:
+            self.run_due(rid, fx)
+        audit.assert_called()
+        item = self.notice_step(rid)
+        self.assertEqual(item["status"], "done")
+        self.assertTrue(item.get("recovered_from_audit"))
+        self.assertEqual(len(self.refund_mails(fx)), 1)
+
+
+class EffectsMailRefusalRecordTests(unittest.TestCase):
+    """CR-935: Effects.mail keeps returning "gate_refused" and exposes the sanitized LAST_REFUSAL record."""
+
+    def fake_tool(self, body: str) -> Path:
+        tool = TMP / f"fake_refusing_mail_tool_{uuid.uuid4().hex[:8]}.py"
+        tool.write_text("LAST_REFUSAL = None\n" + body)
+        return tool
+
+    def run_mail(self, tool):
+        guard = TMP / "guard-pass-cr935"
+        guard.write_text("#!/bin/sh\nexit 0\n")
+        guard.chmod(0o700)
+        with mock.patch.object(ap, "AUTHOR_MESSAGE_GUARD", guard), mock.patch.object(ap, "MAIL_TOOL", tool), \
+                mock.patch.object(ap, "gmail_app_password", return_value="x"):
+            effects = ap.Effects(dry_run=False)
+            result = effects.mail("author@example.com", "S", "B")
+        return effects, result
+
+    def test_typed_temporary_refusal_is_exposed_sanitized(self):
+        tool = self.fake_tool(
+            "def cmd_send(args):\n"
+            "    global LAST_REFUSAL\n"
+            "    LAST_REFUSAL = {'v': 1, 'class': 'temporary', 'reason': 'domain_cooldown',\n"
+            "                    'recheck_at': '2026-12-04T17:53:42Z', 'may_clear_earlier': False, 'extra': 'x@y.z'}\n"
+            "    raise SystemExit(3)\n")
+        effects, result = self.run_mail(tool)
+        self.assertEqual(result, (False, "gate_refused"))
+        self.assertEqual(effects.last_refusal, {"v": 1, "class": "temporary", "reason": "domain_cooldown",
+                                                "recheck_at": ap.iso(ap.parse_ts("2026-12-04T17:53:42Z")),
+                                                "may_clear_earlier": False})
+        self.assertEqual(effects.log[-1]["refusal_reason"], "domain_cooldown")
+        self.assertNotIn("x@y.z", json.dumps(effects.log))
+
+    def test_missing_or_malformed_record_is_none(self):
+        for label, body in (("none", "def cmd_send(args):\n    raise SystemExit(3)\n"),
+                            ("malformed", "def cmd_send(args):\n    global LAST_REFUSAL\n"
+                                          "    LAST_REFUSAL = {'v': 1, 'class': 'temporary', 'reason': 'x', 'recheck_at': 'soon'}\n"
+                                          "    raise SystemExit(3)\n"),
+                            ("import_exit", "raise SystemExit(3)\n")):
+            with self.subTest(case=label):
+                effects, result = self.run_mail(self.fake_tool(body))
+                self.assertEqual(result, (False, "gate_refused"))
+                self.assertIsNone(effects.last_refusal)
+
+    def test_success_clears_an_earlier_refusal(self):
+        effects = ap.Effects(dry_run=False)
+        effects.last_refusal = {"v": 1, "class": "temporary", "reason": "domain_cooldown", "recheck_at": None,
+                                "may_clear_earlier": False}
+        tool = self.fake_tool("def cmd_send(args):\n    print('sent from x to y')\n")
+        guard = TMP / "guard-pass-cr935"
+        guard.write_text("#!/bin/sh\nexit 0\n")
+        guard.chmod(0o700)
+        with mock.patch.object(ap, "AUTHOR_MESSAGE_GUARD", guard), mock.patch.object(ap, "MAIL_TOOL", tool), \
+                mock.patch.object(ap, "gmail_app_password", return_value="x"):
+            self.assertEqual(effects.mail("author@example.com", "S", "B"), (True, "ok"))
+        self.assertIsNone(effects.last_refusal)
+
+
 class PublicPrTests(DatabaseTestCase):
     def test_open_and_poll_keep_the_full_jobs_ref(self):
         rid = insert_order()
