@@ -1,0 +1,169 @@
+{
+  "artifact_id": "scores-8",
+  "rounds_used": 1,
+  "rows": {
+    "total": 15,
+    "accepted": [
+      "public:d642f7197a1b062dde33b56f",
+      "public:75e6f6cc8b6e7deb745a66c7",
+      "public:85a753465e2ba022eee3ef61",
+      "public:040be19d42e890da4d90e95f",
+      "public:5a66616fd273bf4edac53195",
+      "public:5f9785779758476807ed3888",
+      "public:8de4ced7dfcf7bcee220ee19",
+      "public:93f34d832832a20ccab16b6e",
+      "public:17c060b4c91732e0b445d1c7",
+      "public:c90cd391ba95e9b374b85d65",
+      "public:3bba519f2ed8bd5823af5aa6",
+      "public:2fce3c680e43279c2e7cdb41",
+      "public:d5e23672da6637a22c8730fe",
+      "public:c7025131b6d18e25b59e60a6",
+      "public:cdc727c8b178e6c315c5446e"
+    ],
+    "quarantined": []
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "z-ai/glm-5.3-flash",
+      "rows_covered": 15
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 15,
+      "criteria_covered": 1,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.000972534123,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-04T00-42-28-894Z/gauntlet/scores-8/producer-r1.json",
+      "output_sha256": "82a134571c456c8fe722094f1a88df0aaf58bae91e130a5a18d578a050d564c7",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.5,
+        "context": 1048576,
+        "aa_intelligence_index": 27.8,
+        "aa_source": "exact_id_and_variants",
+        "matched_model_ids": [
+          "glm-5.3-flash::default"
+        ],
+        "aa_variant_scores": [
+          {
+            "id": "glm-5.3-flash::default",
+            "index": 27.8
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 24908,
+        "completion_tokens": 1191,
+        "total_tokens": 26099,
+        "cost": 0.000972534123,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0009823577,
+          "upstream_inference_prompt_cost": 0.0008852912,
+          "upstream_inference_completions_cost": 0.0000970665
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.002447771832,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-04T00-42-28-894Z/gauntlet/scores-8/review-r1.json",
+      "output_sha256": "0cb9200beb992cb84990c5c292cf11243009859134bd48c04ce89052c516f758",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.13,
+        "output_per_1m": 0.22999999999999998,
+        "context": 1048576,
+        "aa_intelligence_index": 24.1,
+        "aa_source": "exact_id_and_variants",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ],
+        "aa_variant_scores": [
+          {
+            "id": "deepseek-v4-flash-0731::max",
+            "index": 24.1,
+            "estimated_from_v4": 34.3
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 25078,
+        "completion_tokens": 4922,
+        "total_tokens": 30000,
+        "cost": 0.002447771832,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0024724968,
+          "upstream_inference_prompt_cost": 0.0011435568,
+          "upstream_inference_completions_cost": 0.00132894
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4470,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

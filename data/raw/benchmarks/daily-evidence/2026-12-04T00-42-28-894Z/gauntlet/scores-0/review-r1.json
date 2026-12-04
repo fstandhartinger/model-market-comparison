@@ -1,0 +1,35 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "6e5e9264c35e7547bca48d3cd722eeee6ba4414a5f47d69f88ab181b802b6690",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:a13367cb0b7237573f0619de",
+    "public:98747530dfb9a27c31cb3fa2",
+    "public:bf1149fddf5524efefad40c1",
+    "public:6f5922161a7c904a81f8f303",
+    "public:1de1a842f44d0cb7115e6e5e",
+    "public:12e682962d519243014e5249",
+    "public:cb44ce549be8c91757de83a5",
+    "public:1d8776411ab9478b6f5db878",
+    "public:52dc7cc48ed6d96141fcafc6",
+    "public:0da57c6840b7d78f2965bd88",
+    "public:128ea58f9af5668243d5a237",
+    "public:c01bc490ba25641d2870a74a",
+    "public:dd8835949051623270e5c72c",
+    "public:f9ab52f5c970c3e537a63520",
+    "public:7bf453ca603ec36244ebec0d",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Source evidence does not include an explicit basis field; 'measured' is inferred from the published leaderboard protocol and benchmark description, not from an explicit source label.",
+    "Row hashes and transport/qualification checks are owner-executed; as a read-only reviewer I could not independently recompute them.",
+    "For rows 7 and 11 the protocol field embeds the source-row display_badges_stripped context; backslash escaping in the embedded regex differs between the candidate JSON text and the parsed evidence value, which I treat as a formatting quibble rather than a substantive mismatch.",
+    "Source published_at is null and not present in the primary evidence; the source date used for verification is retrieved_at.",
+    "The internal source.file path is not part of the primary evidence and was not used for source verification."
+  ],
+  "missing_evidence": []
+}

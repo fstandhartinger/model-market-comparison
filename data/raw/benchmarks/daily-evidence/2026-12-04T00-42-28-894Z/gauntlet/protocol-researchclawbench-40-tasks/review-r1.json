@@ -1,0 +1,15 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash, transport and qualification checks were not executable in this read-only review; row and source hashes are taken as supplied.",
+    "The full leaderboard.json payload is not reproduced in the packet, so the version_guard's key and row-label requirements were treated as constraints rather than current-state claims; the generated activity and value-scale summaries were used only for the c2 active-status and c1 unit/range judgements, as instructed."
+  ],
+  "missing_evidence": []
+}

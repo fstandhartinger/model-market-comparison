@@ -1,0 +1,33 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "780fe2cc2a8c15b4d8f069279d43f6521d5d635371e7d7cd5e542001a4606d70",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:27837f3bf1d6f1f45dedc690",
+    "public:e8abb432083ff4fbfefc385b",
+    "public:4c039eab879add9501304915",
+    "public:f68a7a20b4788452ed8f7adc",
+    "public:bd51a7cd79123f7ba6d87559",
+    "public:864126efd2cc53befa44c8b4",
+    "public:b900fe83c7ac0bdda4d5ea3f",
+    "public:615efcaa8e33887174ff8d54",
+    "public:ad1f7f5c684d3f49403ab277",
+    "public:1e4c73f96c8f6ce534f52bfb",
+    "public:2f8827a60a71ffb95c73ac6a",
+    "public:c5cf9b5a59a43f08d0586fe5",
+    "public:d69d59dc7c88cde284bd4c38",
+    "public:fb63620b4a9161750caa0193",
+    "public:e4bc13baa5fac9cc33156a2d",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row and artifact SHA-256, transport, and qualification checks are owner-executed; as a read-only critic I could not recompute or rerun them.",
+    "model_id values for rows e8abb432083ff4fbfefc385b, f68a7a20b4788452ed8f7adc, bd51a7cd79123f7ba6d87559, ad1f7f5c684d3f49403ab277, and e4bc13baa5fac9cc33156a2d rely on retained catalog metadata not included in this packet; accepted as prior context per instructions and not independently re-verifiable here.",
+    "Primary evidence is a bounded projection of the captured source; full capture contents were not inspected, but all supplied fields for the 15 rows match the projections."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,25 @@
+{
+  "artifact_id": "protocol-arc-agi-3",
+  "artifact_sha256": "95716ef98d721e5a0c3f9c69bd5024d97b8aa40916a61e38fdf901ea9069d450",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["arc-agi::3", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "arc-agi::3.scoring.metric",
+      "evidence": "SOURCE 1 describes the metric as action efficiency relative to the human baseline ('how many actions it took relative to the human baseline'; baseline is median per level) and SOURCE 2 describes ARC-AGI-3 as novel interactive environments; neither source contains the qualifier 'semi-private'.",
+      "repair": "Remove the unsupported 'Semi-private interactive game' qualifier or add protocol evidence for it; align the metric label to 'Action efficiency relative to the human baseline' with unit percent."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently recompute row hashes or owner transport/qualification checks; those checks are outside this read-only review.",
+    "Source 2 publishes the release identifier as 'v3'; row version '3' is a normalized form. If exact copying of 'v3' is required, adjust the version and guard; otherwise this is not a substantive mismatch.",
+    "Sources name both ARC Prize Foundation and ARC Prize, Inc.; the row's maintainer matches the footer/source 3 usage, so I did not treat this as a mismatch.",
+    "Source 2 frames cost-per-task as the leaderboard X-axis; the row description says 'scored against cost-per-task', which may be imprecise wording rather than a substantive mismatch."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,24 @@
+{
+  "artifact_id": "scores-7",
+  "artifact_sha256": "4bf96e4d1e9e243373090f91c326609e622420ea3d3d755b449af880741e9a36",
+  "round": 2,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:0ec785b632244e0adafd06d1",
+    "public:4708a81d865dc36196fcfe5a",
+    "public:17eb8c98015b719613012986",
+    "public:cc79aaa9435504c952a2f6bf",
+    "public:672283f915bbdc956f4f104a",
+    "public:e6e17b7d987f98afe5b8ec07",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner separately executes hash, transport and qualification checks; I could not recompute row hashes or verify file integrity/TLS from this packet.",
+    "Source HTML notes models are typically evaluated via openrouter with temp=0.7 and min_p=0.1, but no explicit harness field is published in the primary source; rows therefore keep harness=null and comparison_key=null, consistent with the criterion's unknown-configuration rule.",
+    "Star-prefixed model names were compared using the source's own documented name-marker mapping, which defines the stripped name as the identity used by the board; I did not independently re-execute that renderer."
+  ],
+  "missing_evidence": []
+}

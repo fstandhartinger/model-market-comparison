@@ -1,0 +1,18 @@
+{
+  "artifact_id": "protocol-blueprint-bench-2",
+  "artifact_sha256": "722df570d1b42099388a6368ad394968faac31c042a5cbb3e7fca39eaa4378bc",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["blueprint-bench::2", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently recompute owner hashes or execute transport/qualification checks; per the instructions that is an owner-executed limitation, not missing source evidence.",
+    "The page contains a stale Key findings passage naming GPT 5.5, Gemini 3.1 Pro and Claude Opus 4.7 as top three, inconsistent with the current leaderboard; the row does not rely on that passage, and title, eval description, scoring and leaderboard establish the Blueprint-Bench 2 identity.",
+    "higher_better: true is inferred from the stated normalisation (random baseline 0, perfect 1) and the descending leaderboard; the source has no explicit higher-is-better phrase.",
+    "version_status published is based on the published board name Blueprint-Bench 2 and its 2 release identifier; the source does not use our vocabulary.",
+    "The row's statement that the human baseline is not collected is registry policy rather than a source claim; Source 4's 41-value count includes the Human* value but is used only for scale, so there is no conflict."
+  ],
+  "missing_evidence": []
+}

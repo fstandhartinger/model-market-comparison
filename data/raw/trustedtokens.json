@@ -91,24 +91,6 @@
       "notes": "trustedtokens.eu/api/public/models nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B; 262144 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
-      "model_name": "Qwen3.8 27B",
-      "provider_org": "Alibaba",
-      "api_model_id": "Qwen/Qwen3.8-27B",
-      "model_id": "Qwen/Qwen3.8-27B",
-      "input_per_1m_eur": 0.4,
-      "output_per_1m_eur": 2.7,
-      "input_per_1m_usd": 0.43,
-      "output_per_1m_usd": 2.92,
-      "cache_read_per_1m_eur": 0.08,
-      "cache_read_per_1m_usd": 0.09,
-      "context_length": 1000000,
-      "status": "unknown",
-      "eu_hosted": true,
-      "hosting_class": "sovereign_germany",
-      "region": "eu",
-      "notes": "trustedtokens.eu/api/public/models Qwen/Qwen3.8-27B; 1000000 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
-    },
-    {
       "model_name": "DeepSeek TNG R1T2 Chimera",
       "provider_org": "TNG Technology Consulting",
       "api_model_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
@@ -125,6 +107,24 @@
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "notes": "trustedtokens.eu/api/public/models tngtech/DeepSeek-TNG-R1T2-Chimera; 65536 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
+    },
+    {
+      "model_name": "Qwen3.8 27B",
+      "provider_org": "Alibaba",
+      "api_model_id": "Qwen/Qwen3.8-27B",
+      "model_id": "Qwen/Qwen3.8-27B",
+      "input_per_1m_eur": 0.4,
+      "output_per_1m_eur": 2.7,
+      "input_per_1m_usd": 0.43,
+      "output_per_1m_usd": 2.92,
+      "cache_read_per_1m_eur": 0.08,
+      "cache_read_per_1m_usd": 0.09,
+      "context_length": 1000000,
+      "status": "unknown",
+      "eu_hosted": true,
+      "hosting_class": "sovereign_germany",
+      "region": "eu",
+      "notes": "trustedtokens.eu/api/public/models Qwen/Qwen3.8-27B; 1000000 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
       "model_name": "Inkling 2 Mini",
@@ -198,8 +198,8 @@
     }
   ],
   "source": "TrustedTokens — trustedtokens.eu/api/public/models (first-party, public; the endpoint the /models page itself loads)",
-  "collected_at": "2026-12-03",
-  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-03): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
+  "collected_at": "2026-12-04",
+  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-04): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
   "currency": "EUR",
   "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-03: 1 EUR = 1.0827 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
   "usd_normalization": {
@@ -209,7 +209,7 @@
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "782eb9e02a60299ddd43248507800d103905a10fd4f3ed6ed9c42b7b3ea2de09",
+  "response_sha256": "00eb4ad653629d380f547b7d6bfd982f16619efb2044a1787442f06de0964ae1",
   "skipped": [
     "auto"
   ],

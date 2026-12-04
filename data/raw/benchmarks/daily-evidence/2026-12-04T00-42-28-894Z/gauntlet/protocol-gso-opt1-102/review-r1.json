@@ -1,0 +1,25 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "gso::opt1-102-version_status",
+      "severity": "major",
+      "location": "row gso::opt1-102, fields version and version_status",
+      "evidence": "Row states version='opt1-102' and version_status='published'. SOURCE 1 (protocol page) and SOURCE 2 (leaderboard.json) contain no maintainer-published release identifier for this board: page header names the benchmark and counts (102 tasks/10 codebases/5 languages), and leaderboard metadata has only last_updated='2026-09-27' and total_tasks=102. Criterion c2 says 'published' requires the maintainer to publish a release identifier that the version copies; with no such identifier the supported value is 'snapshot'.",
+      "repair": "Set version_status to 'snapshot' and version to the dated identity snapshot-<retrieval date> (e.g., snapshot-2026-12-04), or supply evidence of a maintainer-published release identifier that 'opt1-102' copies."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute the owner's hash verification or transport checks; the supplied row and source sha256 values are taken as given.",
+    "SOURCE 1 is an excerpt; the full page might contain additional text, but the excerpt includes the protocol statements used for identity, metric, changelog and lifecycle checks.",
+    "Generated summaries (SOURCES 3 and 4) were used only for the permitted status-active and unit/range judgements.",
+    "The version_status finding depends on the absence of any release identifier in the supplied protocol excerpts; if the full page publishes one, the repair would instead be to copy that identifier."
+  ],
+  "missing_evidence": []
+}

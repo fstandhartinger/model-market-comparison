@@ -1,7 +1,7 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-12-03",
+  "collected_at": "2026-12-04",
   "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing for an identified model. Record those checks and excluded family rows without an API endpoint in docs_sources. See mistral.method.md.",
   "models": [
     {
@@ -102,20 +102,12 @@
   ],
   "response_sha256": "08523208d8c97daed931e42cf89db1166b8a4c3e138ef76ef8e4ce1739c48d0e",
   "diff": {
-    "added": [
-      "zai-glm-5-4"
-    ],
+    "added": [],
     "removed": [],
     "price_changed": [],
     "cache_read_dropped": []
   },
   "docs_sources": [
-    {
-      "model_name": "GLM-5.4",
-      "reason": "api_id",
-      "url": "https://docs.mistral.ai/models/zai-glm-5-4",
-      "response_sha256": "9028fed84bd4f159481912064bb529413fa61de47861f6cfebae943b22b3c8cb"
-    },
     {
       "model_name": "Mistral 7B",
       "reason": "api_id",

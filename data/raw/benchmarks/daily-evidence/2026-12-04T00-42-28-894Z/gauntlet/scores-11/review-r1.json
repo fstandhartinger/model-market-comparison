@@ -1,0 +1,35 @@
+{
+  "artifact_id": "scores-11",
+  "artifact_sha256": "f93acc8c1ea69a26e904f54b0343ad19c7388537fcb586a3905419a2bd582e6f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "published-at-null-row1",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 row source.published_at",
+      "evidence": "Primary source shows the blog date 'December 9, 2025'; candidate row has \"published_at\":null.",
+      "repair": "Set source.published_at to 2025-12-09 (or equivalent ISO date) and re-verify the source date per criterion c1."
+    },
+    {
+      "id": "published-at-null-row2",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 row source.published_at",
+      "evidence": "Primary source header shows 'December 9, 2025'; candidate row has \"published_at\":null.",
+      "repair": "Set source.published_at to 2025-12-09 (or equivalent ISO date) and re-verify the source date per criterion c1."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Could not recompute row or source SHA-256; owner-provided hashes accepted as binding.",
+    "Could not execute transport or qualification checks; owner receipt accepted as given.",
+    "Source text names only 'SWE-bench Verified'; snapshot-2026-09-10 in benchmark_id is treated as the required catalog id rather than a source-derived claim."
+  ],
+  "missing_evidence": []
+}

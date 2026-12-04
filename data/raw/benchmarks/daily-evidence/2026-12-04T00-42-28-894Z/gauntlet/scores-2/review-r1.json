@@ -1,0 +1,35 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "9a21c3d16992741e4f9813b4c10a72df5eb0f1bdbced7b3b6f135c9ea60eb5fb",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:9e01aaa1c04e717db8f7dac4",
+    "public:25253905ec547ce69e407531",
+    "public:9d2db6d93c659bede2d68441",
+    "public:1a1595703bd847fbfc5cd6b1",
+    "public:325493d4ae8aab2ac93e3aca",
+    "public:8aaaddd1a6113618197f6176",
+    "public:ff42373b7c7ce7ae8ca191a4",
+    "public:77cd7b3a765625ad97c0c321",
+    "public:1ddb67680fd8019c0dcb75e0",
+    "public:5d0c559dbf1d8e446e59c1a2",
+    "public:479d56e7c833f25bf2a27946",
+    "public:59f7dac8fa6208f84a93db87",
+    "public:e2f30d699ee777cd6725827f",
+    "public:3aece25800c11ff57193c34a",
+    "public:89336cdb803a5134e75c7cf5",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row public:3aece25800c11ff57193c34a carries model_id 'kimi-k2::default' from retained catalog metadata cited in join_note; that metadata is not in this packet, so the mapping is accepted as prior context rather than independently re-verified here.",
+    "Basis 'measured' is inferred from the EQ-Bench leaderboard being an independent LLM-judged benchmark; the source does not literally contain the word 'measured'.",
+    "Row public:9e01aaa1c04e717db8f7dac4 source model_name is '*gemini-4-carbon'; artifact uses the star-stripped identity 'gemini-4-carbon', consistent with the source renderer note in protocol.",
+    "The embedded display_badges_stripped note in row public:9e01aaa1c04e717db8f7dac4's protocol shows an extra backslash in the regex compared with the source JSON; this is explanatory text and does not change the verified protocol/locator.",
+    "Owner hash/transport/qualification checks and source.file path existence are not executable in this read-only review; row and source hashes are taken from the packet as supplied."
+  ],
+  "missing_evidence": []
+}

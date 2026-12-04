@@ -1,0 +1,20 @@
+{
+  "artifact_id": "scores-10",
+  "artifact_sha256": "d8d4266f853787347cc8a121f30363a85585fbbb7c82544c1d05b7e3aeff8cdd",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Read-only review cannot recompute row SHA-256 hashes or execute transport/qualification checks; those owner-side checks are outside this critic's execution scope.",
+    "Protocol sampling parameters (temperature 0.6, TopP 0.95, TopK 20, MinP 0) are taken from the README Best Practices section using 'suggest' wording; the README does not explicitly state these exact settings were used in the TAU2 evaluations, while the output-length footnote is explicit. Treated as a wording caveat, not a numeric or value mismatch."
+  ],
+  "missing_evidence": []
+}

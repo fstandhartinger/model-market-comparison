@@ -1,0 +1,33 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "70a9176e459be3292ca03b9242182d4d2e62e80fa03eac1e2623b9df225519e1",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:38cc47b5a5093029533e6bc4",
+    "public:d8b505954a7f00fde41ed759",
+    "public:ff454281975fb38458e25820",
+    "public:2c0bf59734572a5f909871a2",
+    "public:33373f2f698998e460c53917",
+    "public:267a17e79b99421b279b4bca",
+    "public:8817bf4e64726f3c8da8f0a6",
+    "public:6e7c229af28361a3e60049b6",
+    "public:34555ad7625ce9466b183e4b",
+    "public:9dacd03742dc6ba38e2b867e",
+    "public:102ef6ac03c745b000097615",
+    "public:2fed4d9d79bfc9fe0f6f0dd8",
+    "public:5bb2e576679b427c2f9a4032",
+    "public:c3491d938488c2c079ff2bd0",
+    "public:d21a4143f4d49e7d5cc91e24",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot recompute per-row SHA-256 or transport/qualification hashes; owner-executed checks accepted as limitation.",
+    "Primary evidence does not explicitly label basis; 'measured' accepted as consistent with EQ-Bench leaderboard Elo scores rather than self-reported.",
+    "model_id values on some rows derive from retained catalog metadata via join_notes, not from the served row; treated as prior accepted context per instructions."
+  ],
+  "missing_evidence": []
+}

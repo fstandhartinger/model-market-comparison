@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row weirdml::2, scoring.metric and version_guard",
+      "evidence": "SOURCE 1 (current protocol page, retrieved 2026-12-04) describes 'WeirdML v3 ... 11 complex hand-made tasks' with a scoring rule of 80% normalized area under the best-so-far curve plus 20% final value. The row claims version '2' with metric 'Average Max Accuracy ... maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks'. No primary evidence in the packet supports the v2 scoring rule, 17 tasks, or 5 iterations; the excerpt cannot establish that v2 was scored this way, and a changed release version cannot silently reuse the identity (c1).",
+      "repair": "Supply the WeirdML v2 protocol page (linked as a previous version from the current page) and verify the row's metric, task count, and version transcription against it, or correct the row to match actual v2 primary evidence."
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "location": "row weirdml::2, unit/range",
+      "evidence": "SOURCE 3 reports 162 served 'avg_acc' values with lowest 1.729411764705882 and highest 93.57264705882352, which the row's unit 'percent' and range [0,100] describe consistently; this point passes, but only the scale is settled — the metric's meaning for v2 remains unverified per F1.",
+      "repair": "No change needed for unit/range; resolve F1 to settle metric semantics."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "SOURCE 2's activity summary (9 changed/added 'avg_acc' values) supports status 'active' for the board it captured, but the packet does not explicitly bind that payload to the v2 board rather than the current v3 board; treated as affirmative-but-ambiguous evidence for status.",
+    "version_status 'published' for version '2' is plausible since SOURCE 1 names 'WeirdML v2' as a previous version, but the v2 page itself is absent, so the transcription of the release identifier could not be directly verified.",
+    "The owner executes hash and transport checks; I could not recompute sha256 values — this is a limitation, not missing numeric evidence.",
+    "The scoring description mismatch could alternatively be resolved by reidentifying the row against the current v3 protocol, but that would be a content change for the producer, not a QA fix."
+  ],
+  "missing_evidence": [
+    "WeirdML v2 protocol page excerpt establishing the v2 scoring rule, task count, iteration structure, and release identity (packet contains only the v3 page)"
+  ]
+}

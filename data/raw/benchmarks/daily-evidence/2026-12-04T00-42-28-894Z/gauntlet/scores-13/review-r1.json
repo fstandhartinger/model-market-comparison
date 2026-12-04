@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-13",
+  "artifact_sha256": "13d37059ff5ddcbe430182c20d0e70c6bb72e7163a35bc823832b54b075efb25",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10, benchmark_id and id",
+      "evidence": "Primary source Table 6 line reads 'Aider-Polyglot (Acc.)' with no snapshot or version. The candidate row claims benchmark_id 'aider-polyglot::snapshot-2026-09-10', and the source is arXiv 2412.19437v2 (December 2024), which contains no identifier matching 'snapshot-2026-09-10'.",
+      "repair": "Remove the unsupported 'snapshot-2026-09-10' from benchmark_id and row id, or supply primary evidence identifying that Aider-Polyglot snapshot. Align the benchmark version with the source's stated 'Aider-Polyglot'."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot recompute SHA-256 hashes or execute transport/qualification checks; relies on owner-provided hashes and receipt.",
+    "Source metadata 'published_at' is null in both packet and row; not independently verifiable from the provided PDF pages."
+  ],
+  "missing_evidence": [
+    "Aider-Polyglot benchmark snapshot/version identifier matching 'snapshot-2026-09-10' is absent from the primary source."
+  ]
+}

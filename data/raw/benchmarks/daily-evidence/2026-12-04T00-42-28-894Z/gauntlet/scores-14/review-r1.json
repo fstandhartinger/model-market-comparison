@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-14",
+  "artifact_sha256": "8b2c477c57b9ca41ffffc972af2335d896f32349ef4b9affc394e6bcee98d1ef",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "The captured excerpt does not include the paper title page, so the exact publication date is not independently shown; I relied on the supplied retrieved_at and the arXiv ID 2412 in the URL as source-date evidence, and the artifact's published_at is null.",
+    "Owner-side hash verification, transport checks and producer qualification execution cannot be performed by me; I used the supplied row sha256, source sha256 and producer receipt as bindings.",
+    "The protocol string's 'overall' descriptor and the 'Dec '24' label are inferred from the table metric 'LongBench v2 (Acc.)' and the arXiv ID, not verbatim in the excerpt."
+  ],
+  "missing_evidence": []
+}

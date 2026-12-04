@@ -1,0 +1,33 @@
+{
+  "artifact_id": "scores-5",
+  "artifact_sha256": "55b1db7b801bd536fc41fda55c37e7671ec99671b15aefb7dfcce315fe650475",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:eb50d97bc55ea3be6dfd057c",
+    "public:34c65b4acb64ade1d1b0889d",
+    "public:8f6f3d942cce87735697f9d1",
+    "public:9238cadd9933d21e539fee66",
+    "public:f2570c7343c3536e13fcedeb",
+    "public:dbd92f84441908982e744cb0",
+    "public:1ebf35580659c8394ebf442f",
+    "public:062dd2b49cea0eb31494b26e",
+    "public:fab7a3535e310b0f953f62d8",
+    "public:46282c0b32f7d399ca98cc87",
+    "public:d21c23406ad8ecb550a8f352",
+    "public:700611e8f14e140f80322692",
+    "public:476f576ebe61d4b6546c876f",
+    "public:53a40b6bcf4b0e34b3191d98",
+    "public:cdcfde63a59cad83d419c696",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot recompute SHA-256 hashes or execute transport/qualification checks in this read-only review; owner-side hash and transport verification is assumed per the instructions.",
+    "Basis 'measured' is not literally labeled in the source rows; it is inferred from the source being an externally judged LLM benchmark leaderboard (EQ-Bench Creative Writing v3).",
+    "Rows with non-null model_id (public:9238cadd9933d21e539fee66, public:1ebf35580659c8394ebf442f, public:062dd2b49cea0eb31494b26e, public:53a40b6bcf4b0e34b3191d98) rely on join_notes citing retained identity maps not present in this packet; treated as immutable retained context per the instructions."
+  ],
+  "missing_evidence": []
+}
