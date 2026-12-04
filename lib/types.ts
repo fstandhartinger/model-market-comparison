@@ -1,7 +1,9 @@
 import type { BenchmarkResults } from "./benchmark-scores.mjs";
 export interface Benchmarks {
   aa_agentic_index?: number | null;
+  /** Historical v1.4 only. */
   aa_coding_agent_index?: number | null;
+  aa_coding_agent_index_v2_1?: number | null;
   epoch_eci?: number | null;
   epoch_eci_software?: number | null;
 }
@@ -182,6 +184,7 @@ export interface ModelRow {
   };
   /** CR-827: OpenRouter identity of a fully withdrawn model kept as an unpriced benchmark subject (no offer). */
   openrouter_withdrawn_identities?: { id: string; canonical_slug: string | null }[];
+  coding_agent_results_v2_1?: { harness: string; score: number; source_model_name?: string }[];
   coding_agent_results?: { harness: string; score: number; source_model_name?: string }[];
   featured: boolean;
   has_benchmark: boolean;
@@ -246,7 +249,7 @@ export type ScoreKey =
  *  parentheses under the "Score" column header, where it must stay a name, not a sentence. */
 export const SCORE_SHORT_LABELS: Record<ScoreKey, string> = {
   composite: "Composite",
-  aa_coding_agent: "AA Coding Agent v1.4",
+  aa_coding_agent: "AA Coding Agent v2.1",
   aa_agentic_index: "AA Agentic",
   epoch_eci: "Epoch ECI",
   epoch_eci_software: "Epoch Software ECI",
@@ -262,7 +265,7 @@ export const SCORE_SHORT_LABELS: Record<ScoreKey, string> = {
  *  never the source-prefixed registry labels ("ArtificialAnalysis — …"). */
 export const SCORE_PICKER_LABELS: Record<ScoreKey, string> = {
   composite: "Benchmark Heaven Score (Main Composite)",
-  aa_coding_agent: "AA Coding Agent Index v1.4 (pinned snapshot)",
+  aa_coding_agent: "AA Coding Agent Index v2.1",
   aa_agentic_index: "AA Agentic Index",
   epoch_eci: "Epoch ECI",
   epoch_eci_software: "Epoch Software ECI",
@@ -276,7 +279,7 @@ export const SCORE_PICKER_LABELS: Record<ScoreKey, string> = {
 
 export const SCORE_LABELS: Record<ScoreKey, string> = {
   composite: "Composite (coverage-neutral, dominance-safe percentiles, 0–100)",
-  aa_coding_agent: "ArtificialAnalysis — Coding Agent Index v1.4 (median harness; pinned snapshot, AA now publishes v2.1)",
+  aa_coding_agent: "ArtificialAnalysis — Coding Agent Index v2.1 (median across complete harnesses; exact model and effort)",
   aa_agentic_index: "ArtificialAnalysis — Agentic Index (relayed via OpenRouter)",
   epoch_eci: "Epoch AI — Capabilities Index (ECI)",
   epoch_eci_software: "Epoch AI — Software Engineering ECI",

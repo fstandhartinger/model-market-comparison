@@ -54,7 +54,7 @@ export function scoreTip(score: ScoreKey): React.ReactNode {
   if (score === "epoch_eci" || score === "epoch_eci_software") {
     return <>An Epoch AI Capabilities Index. General ECI is copied from Epoch’s published model scores; Software Engineering ECI is refit from Epoch’s published software-benchmark performance and difficulty exports, requiring at least two benchmarks. Epoch publishes the index on a 100–170-ish capability scale; the Composite percentile-normalizes it. Source and date are shown below the table. <EpochCredit className="mt-1 block text-gray-400" /></>;
   }
-  return <>The retained Coding Agent Index v1.4 is the median across complete harness results in its dated snapshot. Newer versions have different components and remain separate. <AaCredit className="mt-1 block text-gray-400" /></>;
+  return <>Coding Agent Index v2.1 is the median across complete harness results for the exact model and effort. Earlier versions have different components and remain separate; missing v2.1 results never fall back to them. <AaCredit className="mt-1 block text-gray-400" /></>;
 }
 
 /** Short pointer to the full method; deliberately understated (R1.6). */

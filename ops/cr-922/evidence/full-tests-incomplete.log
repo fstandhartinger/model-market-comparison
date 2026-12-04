@@ -1,0 +1,3662 @@
+TAP version 13
+# Subtest: an AA SKU named inside an effort annotation gets its own family instead of colliding
+not ok 1 - an AA SKU named inside an effort annotation gets its own family instead of colliding
+  ---
+  duration_ms: 22657.013512
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/aa-annotation-identity.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: /home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node scripts/build-dataset.mjs
+    ! AA renamed 8 published model(s); kept their published ids: DeepSeek V4 Flash 0420 (High): deepseek-v4-flash-0420 → deepseek-v4-flash; DeepSeek V4 Flash 0420 (Max): deepseek-v4-flash-0420 → deepseek-v4-flash; DeepSeek V4 Flash 0420 (Non-reasoning): deepseek-v4-flash-0420 → deepseek-v4-flash; DeepSeek V4 Pro 0424 (High): deepseek-v4-pro-0424 → deepseek-v4-pro; DeepSeek V4 Pro 0424 (Max): deepseek-v4-pro-0424 → deepseek-v4-pro; DeepSeek V4 Pro 0424 (Non-reasoning): deepseek-v4-pro-0424 → deepseek-v4-pro; INTELLECT-3 (Based on GLM-4.5-Air): intellect-3-based-on-glm-4.5-air → intellect-3; Nex-N2-Pro (Based on Qwen3.5-397B-A17B): nex-n2-pro-based-on-qwen3.5-397b-a17b → nex-n2-pro
+    ! 93 cache-read price(s) outside their provider's usual band: deepseek-v4.1-flash-1017::max @ Mistral::Mistral 0.0233 vs 0.1; kimi-k3.1-pro::default @ OpenRouter::AkashML 0.1029 vs 0.5; deepseek-v4.1-flash-1017::max @ OpenRouter::Alibaba 0.02 vs 0.125; deepseek-v4.1-flash::max @ OpenRouter::Alibaba 0.02 vs 0.125; gpt-4o-aug-24::default @ OpenRouter::Azure 0.5 vs 0.1; gpt-4o-mini::default @ OpenRouter::Azure 0.5 vs 0.1; deepseek-v4.1-flash-1017::max @ OpenRouter::Baidu 0.0214 vs 0.1; deepseek-v4.1-flash::max @ OpenRouter::Baidu 0.02 vs 0.1
+    ! Unverified provider metadata (offers published, excluded from EU/non-US filters): Ant Digital, Doubleword, Featherless, Inferact vLLM, KT, Pareto Inference, Particle AI, Pearl Research, PrimaLabs, Recursive, River, ScaleDown
+
+    <--- Last few GCs --->
+
+    [423349:0x2cf2c1a0]    20760 ms: Scavenge 989.6 (1040.3) -> 989.5 (1040.3) MB, 7.06 / 0.00 ms  (average mu = 0.265, current mu = 0.206) allocation failure;
+    [423349:0x2cf2c1a0]    21764 ms: Mark-Compact (reduce) 1033.2 (1068.9) -> 1033.0 (1052.1) MB, 518.02 / 0.01 ms  (+ 306.4 ms in 244 steps since start of marking, biggest step 6.1 ms, walltime since start of marking 950 ms) (average mu = 0.221, current mu =
+
+    <--- JS stacktrace --->
+
+    FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+    ----- Native stack trace -----
+
+     1: 0xb78db3 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     2: 0xee8300 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     3: 0xee85e7 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     4: 0x10fb205  [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     5: 0x1113088 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     6: 0x10e91f1 v8::internal::HeapAllocator::AllocateRawWithLightRetrySlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     7: 0x10ea385 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     8: 0x10c69a6 v8::internal::Factory::AllocateRaw(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+     9: 0x10b7e4a v8::internal::FactoryBase<v8::internal::Factory>::AllocateRawArray(int, v8::internal::AllocationType, v8::internal::AllocationAlignment) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    10: 0x10b7fb4 v8::internal::FactoryBase<v8::internal::Factory>::NewFixedArrayWithFiller(v8::internal::Handle<v8::internal::Map>, int, v8::internal::Handle<v8::internal::Oddball>, v8::internal::AllocationType) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    11: 0x10d4c75 v8::internal::Factory::NewJSArrayStorage(v8::internal::ElementsKind, int, v8::internal::ArrayStorageAllocationMode) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    12: 0x10d4d7e v8::internal::Factory::NewJSArray(v8::internal::ElementsKind, int, int, v8::internal::ArrayStorageAllocationMode, v8::internal::AllocationType) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    13: 0x12268b9 v8::internal::JsonParser<unsigned short>::BuildJsonArray(v8::internal::JsonParser<unsigned short>::JsonContinuation const&, v8::base::SmallVector<v8::internal::Handle<v8::internal::Object>, 16ul, std::allocator<v8::internal::Handle<v8::internal::Object> > > const&) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    14: 0x12322de  [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    15: 0x1234849 v8::internal::JsonParser<unsigned short>::ParseJson(v8::internal::Handle<v8::internal::Object>) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    16: 0xf7a80e v8::internal::Builtin_JsonParse(int, unsigned long*, v8::internal::Isolate*) [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+    17: 0x195e376  [/home/flori/.npm/_npx/ebaba8b9e55fd0a9/node_modules/node/bin/node]
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:984:15)
+    wrappedFn (node:internal/errors:538:14)
+    ChildProcess.exithandler (node:child_process:422:12)
+    ChildProcess.emit (node:events:524:28)
+    maybeClose (node:internal/child_process:1104:16)
+    ChildProcess._handle.onexit (node:internal/child_process:304:5)
+  ...
+# Subtest: full Coding Agent board resolves Flight references and preserves exact model/harness names
+ok 2 - full Coding Agent board resolves Flight references and preserves exact model/harness names
+  ---
+  duration_ms: 9.009154
+  ...
+# Subtest: Coding Agent rejects partial, malformed, ambiguous, changed-version and invalid-score payloads
+ok 3 - Coding Agent rejects partial, malformed, ambiguous, changed-version and invalid-score payloads
+  ---
+  duration_ms: 17.535798
+  ...
+# Subtest: CR-285: Coding Agent version comes from the stable index subtitle when AA drops the change badge
+ok 4 - CR-285: Coding Agent version comes from the stable index subtitle when AA drops the change badge
+  ---
+  duration_ms: 3.736214
+  ...
+# Subtest: failed live fetch or partial parse never overwrites the previous snapshot
+ok 5 - failed live fetch or partial parse never overwrites the previous snapshot
+  ---
+  duration_ms: 23.484665
+  ...
+# Subtest: metadata parsing does not depend on first key or erase escaped quotes
+ok 6 - metadata parsing does not depend on first key or erase escaped quotes
+  ---
+  duration_ms: 0.53783
+  ...
+# Subtest: efficiency parse extracts slug, UUID, variant, measured fields and derived ratios
+ok 7 - efficiency parse extracts slug, UUID, variant, measured fields and derived ratios
+  ---
+  duration_ms: 24.949347
+  ...
+# Subtest: efficiency parse resolves Flight references for efficiency fields
+ok 8 - efficiency parse resolves Flight references for efficiency fields
+  ---
+  duration_ms: 6.620867
+  ...
+# Subtest: efficiency parse rejects missing, malformed, partial and invalid payloads
+ok 9 - efficiency parse rejects missing, malformed, partial and invalid payloads
+  ---
+  duration_ms: 27.985225
+  ...
+# Subtest: failed or partial refresh never overwrites the previous snapshot
+ok 10 - failed or partial refresh never overwrites the previous snapshot
+  ---
+  duration_ms: 5052.502871
+  ...
+# Subtest: live fetcher records attempts and only accepts the first successful probe
+ok 11 - live fetcher records attempts and only accepts the first successful probe
+  ---
+  duration_ms: 2532.065472
+  ...
+# Subtest: live refresh accepts a smaller AA population only after a second page confirms the exact rows
+ok 12 - live refresh accepts a smaller AA population only after a second page confirms the exact rows
+  ---
+  duration_ms: 2523.304209
+  ...
+# Subtest: live refresh refuses a shrink when the confirming page disagrees
+ok 13 - live refresh refuses a shrink when the confirming page disagrees
+  ---
+  duration_ms: 2522.893978
+  ...
+# Subtest: live refresh fails closed, and stops probing, when no page can confirm the shrink
+ok 14 - live refresh fails closed, and stops probing, when no page can confirm the shrink
+  ---
+  duration_ms: 5034.08041
+  ...
+# Subtest: AA stops on restrictive robots and 429 without probing alternate pages
+ok 15 - AA stops on restrictive robots and 429 without probing alternate pages
+  ---
+  duration_ms: 5.723364
+  ...
+# Subtest: CR-634: the efficiency snapshot names the page's index version and refuses any other major version
+ok 16 - CR-634: the efficiency snapshot names the page's index version and refuses any other major version
+  ---
+  duration_ms: 17.002107
+  ...
+# Subtest: CR-634: a v4.x snapshot's row count never floors a v5 snapshot; the adoption floor and a v5 count do
+ok 17 - CR-634: a v4.x snapshot's row count never floors a v5 snapshot; the adoption floor and a v5 count do
+  ---
+  duration_ms: 15.924743
+  ...
+# Subtest: AA Elo fields: the unrated 0 [0, 0] placeholder never becomes an observation
+ok 18 - AA Elo fields: the unrated 0 [0, 0] placeholder never becomes an observation
+  ---
+  duration_ms: 323.627012
+  ...
+# Subtest: history: a retained AA Elo 0 is never read as a value; other Elo sources and non-zero AA Elo are
+ok 19 - history: a retained AA Elo 0 is never read as a value; other Elo sources and non-zero AA Elo are
+  ---
+  duration_ms: 13.988845
+  ...
+# Subtest: real offline ingester preserves a retained AA observation and advances its accepted sibling
+ok 20 - real offline ingester preserves a retained AA observation and advances its accepted sibling
+  ---
+  duration_ms: 5315.50187
+  ...
+# Subtest: a newly published API model keeps scores with explicitly unknown metadata
+ok 21 - a newly published API model keeps scores with explicitly unknown metadata
+  ---
+  duration_ms: 4.011586
+  ...
+# Subtest: broken leaderboard parsing or widespread drift cannot replace a good snapshot
+ok 22 - broken leaderboard parsing or widespread drift cannot replace a good snapshot
+  ---
+  duration_ms: 1.28984
+  ...
+# Subtest: slug metadata joins UUID API rows; retained fields keep their original provenance across refreshes
+ok 23 - slug metadata joins UUID API rows; retained fields keep their original provenance across refreshes
+  ---
+  duration_ms: 1.942011
+  ...
+# Subtest: CR-505: a row already published as deprecated may leave the leaderboard page; other absences still count
+ok 24 - CR-505: a row already published as deprecated may leave the leaderboard page; other absences still count
+  ---
+  duration_ms: 1.293918
+  ...
+# Subtest: self-heal 2026-10-24: rows last published as live may leave the page when the page lists their release as deprecated
+ok 25 - self-heal 2026-10-24: rows last published as live may leave the page when the page lists their release as deprecated
+  ---
+  duration_ms: 1.67292
+  ...
+# Subtest: AA review evidence preserves native renamed keys, zero, null and resolved structures
+ok 26 - AA review evidence preserves native renamed keys, zero, null and resolved structures
+  ---
+  duration_ms: 4.056036
+  ...
+# Subtest: legacy same-name AA fields remain literal and ambiguous or missing fields fail closed
+ok 27 - legacy same-name AA fields remain literal and ambiguous or missing fields fail closed
+  ---
+  duration_ms: 0.797822
+  ...
+# BENCHMARK RETAINED aa-refused::1: aa-refused::1: protocol not approved: fixture rejection
+# BENCHMARK RETAINED openrouter-benchmarks: no successful own-run capture in this run
+# WARN vendor reuse disabled: ENOENT: no such file or directory, open 'ops/daily/gauntlet.mjs'
+# Benchmark refresh: 6 checks; 0/0 changed score rows accepted; 2 explicit retained failures
+# BENCHMARK RETAINED aa-refused::1: aa-refused::1: protocol not approved: fixture rejection
+# BENCHMARK RETAINED openrouter-benchmarks: no successful own-run capture in this run
+# WARN vendor reuse disabled: ENOENT: no such file or directory, open 'ops/daily/gauntlet.mjs'
+# Benchmark refresh: 6 checks; 0/0 changed score rows accepted; 2 explicit retained failures
+# BENCHMARK RETAINED openrouter-benchmarks: no successful own-run capture in this run
+# WARN vendor reuse disabled: ENOENT: no such file or directory, open 'ops/daily/gauntlet.mjs'
+# Benchmark refresh: 6 checks; 0/0 changed score rows accepted; 1 explicit retained failures
+# Subtest: AA refresh isolates a protocol rejection; raw-row acceptance=true
+ok 28 - AA refresh isolates a protocol rejection; raw-row acceptance=true
+  ---
+  duration_ms: 991.605407
+  ...
+# BENCHMARK RETAINED aa-benchmark-fields: AA changed fields not completely approved
+# BENCHMARK RETAINED openrouter-benchmarks: no successful own-run capture in this run
+# WARN vendor reuse disabled: ENOENT: no such file or directory, open 'ops/daily/gauntlet.mjs'
+# Benchmark refresh: 6 checks; 0/0 changed score rows accepted; 2 explicit retained failures
+# Subtest: AA refresh isolates a protocol rejection; raw-row acceptance=false
+ok 29 - AA refresh isolates a protocol rejection; raw-row acceptance=false
+  ---
+  duration_ms: 322.643026
+  ...
+# Subtest: a rejected AA protocol does not prevent an independent neighbour review
+ok 30 - a rejected AA protocol does not prevent an independent neighbour review
+  ---
+  duration_ms: 3.84376
+  ...
+# Subtest: a refused field keeps its original value, capture date and source while its neighbour advances
+ok 31 - a refused field keeps its original value, capture date and source while its neighbour advances
+  ---
+  duration_ms: 1.327235
+  ...
+# Subtest: repeated rejection retains the oldest effective lock; only explicit success releases it
+ok 32 - repeated rejection retains the oldest effective lock; only explicit success releases it
+  ---
+  duration_ms: 0.405855
+  ...
+# Subtest: tampered or misbound retained snapshots fail closed
+ok 33 - tampered or misbound retained snapshots fail closed
+  ---
+  duration_ms: 1.221553
+  ...
+# Subtest: AA speed: the unmeasured 0 / 0 placeholder becomes null, measured values pass through
+ok 34 - AA speed: the unmeasured 0 / 0 placeholder becomes null, measured values pass through
+  ---
+  duration_ms: 3.173293
+  ...
+# Subtest: dataset: no model carries a speed or first-token time of 0
+ok 35 - dataset: no model carries a speed or first-token time of 0
+  ---
+  duration_ms: 677.905893
+  ...
+# Subtest: CR-5.4 first sign-in in a browser merges local presets into the account; nothing is lost
+ok 36 - CR-5.4 first sign-in in a browser merges local presets into the account; nothing is lost
+  ---
+  duration_ms: 21.291922
+  ...
+# Subtest: CR-5.4 merging identical presets pushes nothing
+ok 37 - CR-5.4 merging identical presets pushes nothing
+  ---
+  duration_ms: 0.486888
+  ...
+# Subtest: CR-5.2 after the first merge the account is authoritative (a deletion elsewhere is not resurrected)
+ok 38 - CR-5.2 after the first merge the account is authoritative (a deletion elsewhere is not resurrected)
+  ---
+  duration_ms: 0.515826
+  ...
+# Subtest: CR-5.2 account presets are sanitised before they reach the browser
+ok 39 - CR-5.2 account presets are sanitised before they reach the browser
+  ---
+  duration_ms: 0.369793
+  ...
+# Subtest: CR-5.2 settings: the account copy wins; an empty account adopts this browser
+ok 40 - CR-5.2 settings: the account copy wins; an empty account adopts this browser
+  ---
+  duration_ms: 0.381657
+  ...
+# Subtest: CR-5.2 PUT payload validation
+ok 41 - CR-5.2 PUT payload validation
+  ---
+  duration_ms: 0.63739
+  ...
+# Subtest: CR-5.1 CSRF guard: Origin must match the host the request was sent to
+ok 42 - CR-5.1 CSRF guard: Origin must match the host the request was sent to
+  ---
+  duration_ms: 0.695236
+  ...
+# Subtest: CR-5.2 the committed migration and the runtime schema are identical
+ok 43 - CR-5.2 the committed migration and the runtime schema are identical
+  ---
+  duration_ms: 3.478316
+  ...
+# Subtest: CR-5.1 sign-in callbacks use the visitor host only when it is one of ours
+ok 44 - CR-5.1 sign-in callbacks use the visitor host only when it is one of ours
+  ---
+  duration_ms: 0.440104
+  ...
+# Subtest: CR-38.4: the aggregator list covers the aggregators data/SCRAPING.md names
+ok 45 - CR-38.4: the aggregator list covers the aggregators data/SCRAPING.md names
+  ---
+  duration_ms: 1.771498
+  ...
+# Subtest: CR-38.4: no observation in data/raw/benchmarks/scores.json cites an aggregator as its source
+ok 46 - CR-38.4: no observation in data/raw/benchmarks/scores.json cites an aggregator as its source
+  ---
+  duration_ms: 32.460492
+  ...
+# Subtest: CR-38.4: one result enters data/raw/benchmarks/scores.json through one source only
+ok 47 - CR-38.4: one result enters data/raw/benchmarks/scores.json through one source only
+  ---
+  duration_ms: 52.810683
+  ...
+# Subtest: CR-38.4: no observation in data/raw/benchmarks/public-observations.json cites an aggregator as its source
+ok 48 - CR-38.4: no observation in data/raw/benchmarks/public-observations.json cites an aggregator as its source
+  ---
+  duration_ms: 19.99099
+  ...
+# Subtest: CR-38.4: one result enters data/raw/benchmarks/public-observations.json through one source only
+ok 49 - CR-38.4: one result enters data/raw/benchmarks/public-observations.json through one source only
+  ---
+  duration_ms: 3.620942
+  ...
+# Subtest: CR-38.4: the dedupe check fails on a result that arrives twice
+ok 50 - CR-38.4: the dedupe check fails on a result that arrives twice
+  ---
+  duration_ms: 0.649675
+  ...
+# Subtest: CR-177.2: a 0-page-view day with events is an alert that names the defect
+ok 51 - CR-177.2: a 0-page-view day with events is an alert that names the defect
+  ---
+  duration_ms: 20.183586
+  ...
+# Subtest: CR-177.2: a day with page views is quiet, and silence on both counters is still an alert
+ok 52 - CR-177.2: a day with page views is quiet, and silence on both counters is still an alert
+  ---
+  duration_ms: 0.310393
+  ...
+# Subtest: CR-178.3: page views with at most one visitor is an alert, including the observed live counts
+ok 53 - CR-178.3: page views with at most one visitor is an alert, including the observed live counts
+  ---
+  duration_ms: 0.226915
+  ...
+# Subtest: CR-177.2: the reader asks Umami for one day with Bearer auth and sums the event rows
+ok 54 - CR-177.2: the reader asks Umami for one day with Bearer auth and sums the event rows
+  ---
+  duration_ms: 3.355539
+  ...
+# Subtest: CR-177.2: the check is skipped without credentials and an unreadable Umami is an alert
+ok 55 - CR-177.2: the check is skipped without credentials and an unreadable Umami is an alert
+  ---
+  duration_ms: 0.784877
+  ...
+# Subtest: ApprenticeBench vite_board_runs parser collects both boards and fails closed
+ok 56 - ApprenticeBench vite_board_runs parser collects both boards and fails closed
+  ---
+  duration_ms: 1526.120399
+  ...
+# Subtest: ARC Prize verified results-page parser reads every planned page and fails closed
+ok 57 - ARC Prize verified results-page parser reads every planned page and fails closed
+  ---
+  duration_ms: 3069.816247
+  ...
+# Subtest: table strings map to the three preview groups
+ok 58 - table strings map to the three preview groups
+  ---
+  duration_ms: 1.991169
+  ...
+# Subtest: Jev-class reasons follow METHOD §4 limits and tolerate nulls
+ok 59 - Jev-class reasons follow METHOD §4 limits and tolerate nulls
+  ---
+  duration_ms: 3.16681
+  ...
+# Subtest: view groups the committed data and survives an empty or null input
+ok 60 - view groups the committed data and survives an empty or null input
+  ---
+  duration_ms: 21.201471
+  ...
+# Subtest: examples are public only; a sealed item throws
+ok 61 - examples are public only; a sealed item throws
+  ---
+  duration_ms: 2.651024
+  ...
+# Subtest: display names cover every committed system
+ok 62 - display names cover every committed system
+  ---
+  duration_ms: 1.805155
+  ...
+# Subtest: CR-214: capability numbers go to Jev-class full rows only; the committed top five
+ok 63 - CR-214: capability numbers go to Jev-class full rows only; the committed top five
+  ---
+  duration_ms: 2.474459
+  ...
+# Subtest: CR-214: public page is indexable, canonical, in the sitemap and nav, and keeps the section order
+ok 64 - CR-214: public page is indexable, canonical, in the sitemap and nav, and keeps the section order
+  ---
+  duration_ms: 1.050319
+  ...
+# Subtest: CR-214: the old hidden route redirects to the public page and nothing links to the hidden segment
+ok 65 - CR-214: the old hidden route redirects to the public page and nothing links to the hidden segment
+  ---
+  duration_ms: 13002.873418
+  ...
+# Subtest: indexPriceList: 1K meters x 1000, 1M meters as is, Marketplace meters keyed by servicename, hourly units skipped
+ok 66 - indexPriceList: 1K meters x 1000, 1M meters as is, Marketplace meters keyed by servicename, hourly units skipped
+  ---
+  duration_ms: 3.934752
+  ...
+# Subtest: re-prices mapped rows per offer and region, keeps unmetered rows, reports changes
+ok 67 - re-prices mapped rows per offer and region, keeps unmetered rows, reports changes
+  ---
+  duration_ms: 0.996762
+  ...
+# Subtest: vanished meters drop their row; swapped prices keep the old row; a missing index or mass loss fails closed
+ok 68 - vanished meters drop their row; swapped prices keep the old row; a missing index or mass loss fails closed
+  ---
+  duration_ms: 2.112482
+  ...
+# Subtest: committed snapshot: every row except the Bedrock Mantle GPT-5.x models names its Price List meters
+ok 69 - committed snapshot: every row except the Bedrock Mantle GPT-5.x models names its Price List meters
+  ---
+  duration_ms: 2.566905
+  ...
+# Subtest: indexRetailMeters: Consumption token units only, first billing region by preference
+ok 70 - indexRetailMeters: Consumption token units only, first billing region by preference
+  ---
+  duration_ms: 1.819073
+  ...
+# Subtest: re-prices mapped rows from their named meters, converts 1K meters, keeps unmapped rows, reports new meters
+ok 71 - re-prices mapped rows from their named meters, converts 1K meters, keeps unmapped rows, reports new meters
+  ---
+  duration_ms: 3.045967
+  ...
+# Subtest: a vanished meter drops its row; swapped input/output keeps the previous prices; mass loss fails closed
+ok 72 - a vanished meter drops its row; swapped input/output keeps the previous prices; mass loss fails closed
+  ---
+  duration_ms: 1.983324
+  ...
+# Subtest: committed snapshot: every priced row except documented non-Retail billing names its meters
+ok 73 - committed snapshot: every priced row except documented non-Retail billing names its meters
+  ---
+  duration_ms: 2.013043
+  ...
+# Subtest: 429 with Retry-After then 200: waits the hinted time and returns the page
+ok 74 - 429 with Retry-After then 200: waits the hinted time and returns the page
+  ---
+  duration_ms: 86.097816
+  ...
+# Subtest: 429 without Retry-After backs off exponentially; Retry-After is capped at maxDelayMs
+ok 75 - 429 without Retry-After backs off exponentially; Retry-After is capped at maxDelayMs
+  ---
+  duration_ms: 1.330482
+  ...
+# Subtest: gives up after maxRetries and when the total wait budget is exhausted
+ok 76 - gives up after maxRetries and when the total wait budget is exhausted
+  ---
+  duration_ms: 2.72373
+  ...
+# Subtest: network errors are retried; other 4xx fail immediately without retry
+ok 77 - network errors are retried; other 4xx fail immediately without retry
+  ---
+  duration_ms: 1.331734
+  ...
+# Subtest: retryAfterMs parses seconds and HTTP dates
+ok 78 - retryAfterMs parses seconds and HTTP dates
+  ---
+  duration_ms: 0.253149
+  ...
+# Subtest: CR-38.3: every judged classification quotes its own source verbatim
+ok 79 - CR-38.3: every judged classification quotes its own source verbatim
+  ---
+  duration_ms: 5.254093
+  ...
+# Subtest: CR-38.2: every freshness entry quotes its own source verbatim
+ok 80 - CR-38.2: every freshness entry quotes its own source verbatim
+  ---
+  duration_ms: 1.486495
+  ...
+# Subtest: CR-38.2: the freshness fields exist for every benchmark, stating the unknown when it is unknown
+ok 81 - CR-38.2: the freshness fields exist for every benchmark, stating the unknown when it is unknown
+  ---
+  duration_ms: 1.264449
+  ...
+# Subtest: CR-38.2: a versioned edition keeps its own task window, never another edition's
+ok 82 - CR-38.2: a versioned edition keeps its own task window, never another edition's
+  ---
+  duration_ms: 0.214692
+  ...
+# Subtest: CR-38.2: scaleCeiling only accepts bounded, higher-is-better scales
+ok 83 - CR-38.2: scaleCeiling only accepts bounded, higher-is-better scales
+  ---
+  duration_ms: 0.246375
+  ...
+# Subtest: CR-38.2: saturation is measured, and "not assessable" is not "not saturated"
+ok 84 - CR-38.2: saturation is measured, and "not assessable" is not "not saturated"
+  ---
+  duration_ms: 0.399022
+  ...
+# Subtest: F-98: the two caveat tags join the existing tag set, last, and both are declared
+ok 85 - F-98: the two caveat tags join the existing tag set, last, and both are declared
+  ---
+  duration_ms: 0.353049
+  ...
+# Subtest: F-98: the (i) second line names the version, the read date and a known task window
+ok 86 - F-98: the (i) second line names the version, the read date and a known task window
+  ---
+  duration_ms: 0.471818
+  ...
+# Subtest: CR-38.3: a judged row never averages with task accuracy in a category composite
+ok 87 - CR-38.3: a judged row never averages with task accuracy in a category composite
+  ---
+  duration_ms: 0.596929
+  ...
+# Subtest: CR-38.3: a category whose qualifying rows are all judged gets a judged composite, and says so
+ok 88 - CR-38.3: a category whose qualifying rows are all judged gets a judged composite, and says so
+  ---
+  duration_ms: 0.407528
+  ...
+# Subtest: CR-38.3: one task-accuracy row plus judged rows gives no composite, and says how many were left out
+ok 89 - CR-38.3: one task-accuracy row plus judged rows gives no composite, and says how many were left out
+  ---
+  duration_ms: 0.311786
+  ...
+# Subtest: CR-38.2: a saturated row still counts, at half weight, and the composite reports it
+ok 90 - CR-38.2: a saturated row still counts, at half weight, and the composite reports it
+  ---
+  duration_ms: 0.400915
+  ...
+# Subtest: CR-38.3: no selectable category score rests on a judged benchmark
+ok 91 - CR-38.3: no selectable category score rests on a judged benchmark
+  ---
+  duration_ms: 1313.521312
+  ...
+# Subtest: CR-38.2: the live dataset's saturated benchmarks are the ones at their ceiling, and no Composite slot is one
+ok 92 - CR-38.2: the live dataset's saturated benchmarks are the ones at their ceiling, and no Composite slot is one
+  ---
+  duration_ms: 1208.009236
+  ...
+# Subtest: CR-38.2: category scores weigh a saturated anchor half
+ok 93 - CR-38.2: category scores weigh a saturated anchor half
+  ---
+  duration_ms: 1310.900169
+  ...
+# Subtest: CR-65.15 D9: source-change notes reach the row tag, its hover text and the version line
+ok 94 - CR-65.15 D9: source-change notes reach the row tag, its hover text and the version line
+  ---
+  duration_ms: 1210.954402
+  ...
+# Subtest: CR-1.8: every matrix row, including the Epoch ECI model-field rows, links to the result detail page
+ok 95 - CR-1.8: every matrix row, including the Epoch ECI model-field rows, links to the result detail page
+  ---
+  duration_ms: 440.073539
+  ...
+# Subtest: H3 prefers measured values, keeps bridges approximate, and omits missing models
+ok 96 - H3 prefers measured values, keeps bridges approximate, and omits missing models
+  ---
+  duration_ms: 4.746623
+  ...
+# Subtest: H3 category medians normalize each benchmark and preserve sparse coverage
+ok 97 - H3 category medians normalize each benchmark and preserve sparse coverage
+  ---
+  duration_ms: 2.027622
+  ...
+# Subtest: H3 discloses how a bridged reference was reached: snapshot, anchors, hops, spread
+ok 98 - H3 discloses how a bridged reference was reached: snapshot, anchors, hops, spread
+  ---
+  duration_ms: 1.039428
+  ...
+# Subtest: F-86: comparison labels are unique — version where versions differ, else the cohort
+ok 99 - F-86: comparison labels are unique — version where versions differ, else the cohort
+  ---
+  duration_ms: 0.842853
+  ...
+# Subtest: a harness cohort and a cost twin are rows of one board, a version is a board of its own
+ok 100 - a harness cohort and a cost twin are rows of one board, a version is a board of its own
+  ---
+  duration_ms: 1.840216
+  ...
+# Subtest: the hero number is the catalog board count, and it is smaller than the row count
+ok 101 - the hero number is the catalog board count, and it is smaller than the row count
+  ---
+  duration_ms: 0.874447
+  ...
+# Subtest: hero, Simple's section 2 and the Benchmarks page count the same thing
+ok 102 - hero, Simple's section 2 and the Benchmarks page count the same thing
+  ---
+  duration_ms: 8.195139
+  ...
+# Subtest: the registry is at least as large as the board count, and the difference is versions without a current result or cost twins
+ok 103 - the registry is at least as large as the board count, and the difference is versions without a current result or cost twins
+  ---
+  duration_ms: 1.5187
+  ...
+# Subtest: unreachable current board bounds bridge searches as retained states accumulate
+ok 104 - unreachable current board bounds bridge searches as retained states accumulate
+  ---
+  duration_ms: 23.599657
+  ...
+# Subtest: two-hop ratio chain: S0 and current share no model, S1 links them (x2 then x3)
+ok 105 - two-hop ratio chain: S0 and current share no model, S1 links them (x2 then x3)
+  ---
+  duration_ms: 22.918198
+  ...
+# Subtest: a comparable direct hop is preferred over a chain
+ok 106 - a comparable direct hop is preferred over a chain
+  ---
+  duration_ms: 1.69794
+  ...
+# Subtest: a chain whose hop is too uneven is refused, with the direct cause kept
+ok 107 - a chain whose hop is too uneven is refused, with the direct cause kept
+  ---
+  duration_ms: 1.408088
+  ...
+# Subtest: chains are capped at BRIDGE_POLICY.maxHops hops
+ok 108 - chains are capped at BRIDGE_POLICY.maxHops hops
+  ---
+  duration_ms: 2.139527
+  ...
+# Subtest: summed hop spread above maxChainIqrRelative refuses the chain
+ok 109 - summed hop spread above maxChainIqrRelative refuses the chain
+  ---
+  duration_ms: 0.549774
+  ...
+# Subtest: multi-hop across re-based versions: v1 -> v2 -> v3 when v1 and v3 share no model
+ok 110 - multi-hop across re-based versions: v1 -> v2 -> v3 when v1 and v3 share no model
+  ---
+  duration_ms: 2.204608
+  ...
+# Subtest: Elo boards chain rank shifts and keep the historical order
+ok 111 - Elo boards chain rank shifts and keep the historical order
+  ---
+  duration_ms: 3.238814
+  ...
+# Subtest: rank shift places a value that is not on the board by interpolation, not at the bottom
+ok 112 - rank shift places a value that is not on the board by interpolation, not at the bottom
+  ---
+  duration_ms: 0.464383
+  ...
+# Subtest: renamed harness-only catalog ids map to the catalog configuration
+ok 113 - renamed harness-only catalog ids map to the catalog configuration
+  ---
+  duration_ms: 2.15597
+  ...
+# Subtest: a retained row under a renamed id is not a drop-out
+ok 114 - a retained row under a renamed id is not a drop-out
+  ---
+  duration_ms: 22.458565
+  ...
+# Subtest: a row retained unmatched is not a drop-out once the same source row is joined
+ok 115 - a row retained unmatched is not a drop-out once the same source row is joined
+  ---
+  duration_ms: 1.029347
+  ...
+# Subtest: a configuration that really vanished still gets an estimate
+ok 116 - a configuration that really vanished still gets an estimate
+  ---
+  duration_ms: 1.236534
+  ...
+# Subtest: a joined row whose catalog model was merged away is not a drop-out while its label is still published
+ok 117 - a joined row whose catalog model was merged away is not a drop-out while its label is still published
+  ---
+  duration_ms: 1.208777
+  ...
+# Subtest: retained source id keeps a "|" inside the source id and drops only harness and variant
+ok 118 - retained source id keeps a "|" inside the source id and drops only harness and variant
+  ---
+  duration_ms: 1.974806
+  ...
+# Subtest: bridge ratio is exact: a uniform factor-2 board doubles the retained historical value
+ok 119 - bridge ratio is exact: a uniform factor-2 board doubles the retained historical value
+  ---
+  duration_ms: 24.380134
+  ...
+# Subtest: naive old/new juxtaposition is impossible: no bridges means no number
+ok 120 - naive old/new juxtaposition is impossible: no bridges means no number
+  ---
+  duration_ms: 1.523379
+  ...
+# Subtest: a wide bridge spread is refused instead of published as a number
+ok 121 - a wide bridge spread is refused instead of published as a number
+  ---
+  duration_ms: 1.433219
+  ...
+# Subtest: every refusal exposes a machine-readable cause with its concrete value
+ok 122 - every refusal exposes a machine-readable cause with its concrete value
+  ---
+  duration_ms: 1.091923
+  ...
+# Subtest: zero old values are floored out of ratio bridges (no division blow-up)
+ok 123 - zero old values are floored out of ratio bridges (no division blow-up)
+  ---
+  duration_ms: 0.251795
+  ...
+# Subtest: Elo / battle boards shift ranks instead of scaling values
+ok 124 - Elo / battle boards shift ranks instead of scaling values
+  ---
+  duration_ms: 2.001109
+  ...
+# Subtest: rank shift drops bridge pairs whose values are absent from the published boards
+ok 125 - rank shift drops bridge pairs whose values are absent from the published boards
+  ---
+  duration_ms: 0.271405
+  ...
+# Subtest: derived/composite indices are recompute-required, never bridged
+ok 126 - derived/composite indices are recompute-required, never bridged
+  ---
+  duration_ms: 0.537209
+  ...
+# Subtest: cross-version estimate cites the source row provenance, not another target row
+ok 127 - cross-version estimate cites the source row provenance, not another target row
+  ---
+  duration_ms: 0.578342
+  ...
+# Subtest: same version number: the retained identity is never the target its active successor is bridged into
+ok 128 - same version number: the retained identity is never the target its active successor is bridged into
+  ---
+  duration_ms: 0.655196
+  ...
+# Subtest: a value moved to the same-family successor identity is not "no longer published"
+ok 129 - a value moved to the same-family successor identity is not "no longer published"
+  ---
+  duration_ms: 0.979508
+  ...
+# Subtest: a vanished value is never deleted: a new ingestion keeps the retained state
+ok 130 - a vanished value is never deleted: a new ingestion keeps the retained state
+  ---
+  duration_ms: 46.150086
+  ...
+# Subtest: real states: a superseded model gets a labelled estimate; an incomparable one gets none
+ok 131 - real states: a superseded model gets a labelled estimate; an incomparable one gets none
+  ---
+  duration_ms: 647.661311
+  ...
+# Subtest: real view: a historical model appears only as an estimate, never among measured scores
+ok 132 - real view: a historical model appears only as an estimate, never among measured scores
+  ---
+  duration_ms: 963.784002
+  ...
+# Subtest: model key keeps catalog identity, harness and effort apart
+ok 133 - model key keeps catalog identity, harness and effort apart
+  ---
+  duration_ms: 0.379652
+  ...
+# Subtest: identity churn is not a drop-out: a retained row whose source UUID is still published gets no estimate
+ok 134 - identity churn is not a drop-out: a retained row whose source UUID is still published gets no estimate
+  ---
+  duration_ms: 1.496316
+  ...
+# Subtest: CR-545: older versions are never bridged onto a version that declares a definition change
+ok 135 - CR-545: older versions are never bridged onto a version that declares a definition change
+  ---
+  duration_ms: 664.977569
+  ...
+# Subtest: CR-1.5 bars: proportional for ratio units, inverted for lower-is-better, none when missing
+ok 136 - CR-1.5 bars: proportional for ratio units, inverted for lower-is-better, none when missing
+  ---
+  duration_ms: 2.635924
+  ...
+# Subtest: CR-1.5 bars: Elo uses min–max with a floor, direction-aware
+ok 137 - CR-1.5 bars: Elo uses min–max with a floor, direction-aware
+  ---
+  duration_ms: 0.367618
+  ...
+# Subtest: CR-1.9 chart scale: fixed 0–100 % bars, nice ceiling for points, none when empty
+ok 138 - CR-1.9 chart scale: fixed 0–100 % bars, nice ceiling for points, none when empty
+  ---
+  duration_ms: 0.477018
+  ...
+# Subtest: CR-1.9 chart scale: > 20× spread becomes a log position, zeros pinned left
+ok 139 - CR-1.9 chart scale: > 20× spread becomes a log position, zeros pinned left
+  ---
+  duration_ms: 0.301215
+  ...
+# Subtest: CR-1.9 chart scale: Elo is a position between the padded row min and max, never from zero
+ok 140 - CR-1.9 chart scale: Elo is a position between the padded row min and max, never from zero
+  ---
+  duration_ms: 0.263549
+  ...
+# Subtest: CR-1.9 chart rows: important rows only, at least two values
+ok 141 - CR-1.9 chart rows: important rows only, at least two values
+  ---
+  duration_ms: 0.331686
+  ...
+# Subtest: CR-7.1 importantMatrix keeps Important rows only, re-indexes values, optionally per model
+ok 142 - CR-7.1 importantMatrix keeps Important rows only, re-indexes values, optionally per model
+  ---
+  duration_ms: 0.630606
+  ...
+# Subtest: CR-1.6 winners: ties, lower-is-better, missing values, fewer than two values
+ok 143 - CR-1.6 winners: ties, lower-is-better, missing values, fewer than two values
+  ---
+  duration_ms: 0.271836
+  ...
+# Subtest: CR-1.8 resultHref round-trips axis, model, compared models and pin state
+ok 144 - CR-1.8 resultHref round-trips axis, model, compared models and pin state
+  ---
+  duration_ms: 1.285382
+  ...
+# Subtest: formatValue keeps units honest
+ok 145 - formatValue keeps units honest
+  ---
+  duration_ms: 10.549477
+  ...
+# Subtest: CR-1.3 every registry benchmark lands in exactly one known group
+ok 146 - CR-1.3 every registry benchmark lands in exactly one known group
+  ---
+  duration_ms: 1.770406
+  ...
+# Subtest: CR-1.4 independently collected AA results stay in the matrix after legacy index removal
+ok 147 - CR-1.4 independently collected AA results stay in the matrix after legacy index removal
+  ---
+  duration_ms: 0.565986
+  ...
+# Subtest: matrix cells trace to data: every row has a value, every value is finite and on a catalog model
+ok 148 - matrix cells trace to data: every row has a value, every value is finite and on a catalog model
+  ---
+  duration_ms: 7.638191
+  ...
+# Subtest: CR-1.7 every tier key names a real row and a defined tag
+ok 149 - CR-1.7 every tier key names a real row and a defined tag
+  ---
+  duration_ms: 4.255376
+  ...
+# Subtest: 2026-09-15 category composite: mean of shared 0–100 results, missing and incompatible rows excluded
+ok 150 - 2026-09-15 category composite: mean of shared 0–100 results, missing and incompatible rows excluded
+  ---
+  duration_ms: 0.681218
+  ...
+# Subtest: 2026-09-15 category composite: fewer than two shared rows is no composite, never a fabricated one
+ok 151 - 2026-09-15 category composite: fewer than two shared rows is no composite, never a fabricated one
+  ---
+  duration_ms: 0.284592
+  ...
+# Subtest: 2026-09-15 category composite follows the compared models and the chosen rows
+ok 152 - 2026-09-15 category composite follows the compared models and the chosen rows
+  ---
+  duration_ms: 0.369031
+  ...
+# Subtest: 2026-09-15 Benchmark Heaven Score row: "Main Composite Score" only for the Composite, never for another score
+ok 153 - 2026-09-15 Benchmark Heaven Score row: "Main Composite Score" only for the Composite, never for another score
+  ---
+  duration_ms: 0.64699
+  ...
+# Subtest: CR-63.6: small values keep one decimal count; formatNative names Elo and matches formatValue otherwise
+ok 154 - CR-63.6: small values keep one decimal count; formatNative names Elo and matches formatValue otherwise
+  ---
+  duration_ms: 0.735166
+  ...
+# Subtest: CR-63.21: phone rows cap visible chips at two behind a "+N" toggle; every chip stays reachable
+ok 155 - CR-63.21: phone rows cap visible chips at two behind a "+N" toggle; every chip stays reachable
+  ---
+  duration_ms: 0.785918
+  ...
+# Subtest: CR-65.15: the DesignArena frontend board is labelled Web Apps (agentic) and links its exact board
+ok 156 - CR-65.15: the DesignArena frontend board is labelled Web Apps (agentic) and links its exact board
+  ---
+  duration_ms: 23.150154
+  ...
+# Subtest: every internal link on the benchmark pages opens a page or an element that exists
+not ok 157 - every internal link on the benchmark pages opens a page or an element that exists
+  ---
+  duration_ms: 821.861128
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/benchmark-model-links.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Production server exited:    ▲ Next.js 15.5.25
+       - Local:        http://127.0.0.1:43707
+       - Network:      http://127.0.0.1:43707
+
+     ✓ Starting...
+    [Error: Could not find a production build in the '.next' directory. Try building your app with 'next build' before starting the production server. https://nextjs.org/docs/messages/production-start-no-build-id]
+
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    startNextServer (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/helpers/next-server.mjs:47:40)
+    async TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/benchmark-model-links.test.mjs:15:28)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: AA discovery preserves exact identity, zero, null, negative score, version fields and references
+ok 158 - AA discovery preserves exact identity, zero, null, negative score, version fields and references
+  ---
+  duration_ms: 3.652034
+  ...
+# Subtest: AA discovery reads the reviewed Terminal-Bench renames into the registry field names, and refuses a page carrying both
+ok 159 - AA discovery reads the reviewed Terminal-Bench renames into the registry field names, and refuses a page carrying both
+  ---
+  duration_ms: 0.925699
+  ...
+# Subtest: AA discovery rejects incomplete, conflicting and nonnumeric source data
+ok 160 - AA discovery rejects incomplete, conflicting and nonnumeric source data
+  ---
+  duration_ms: 1.482678
+  ...
+# Subtest: AA source continuity rejects field loss even when model count is unchanged
+ok 161 - AA source continuity rejects field loss even when model count is unchanged
+  ---
+  duration_ms: 1.857771
+  ...
+# Subtest: AA source continuity accepts the reviewed omniscienceBreakdown restructure only while its successors carry it
+ok 162 - AA source continuity accepts the reviewed omniscienceBreakdown restructure only while its successors carry it
+  ---
+  duration_ms: 16.576782
+  ...
+# Subtest: accepted registry is complete and exact version lookup never falls back to family
+ok 163 - accepted registry is complete and exact version lookup never falls back to family
+  ---
+  duration_ms: 80.102024
+  ...
+# Subtest: Coding Agent legacy observation date and current source version remain isolated
+ok 164 - Coding Agent legacy observation date and current source version remain isolated
+  ---
+  duration_ms: 5.222048
+  ...
+# Subtest: AA re-versioned fields: one identity per collection window, never both, never overlapping
+ok 165 - AA re-versioned fields: one identity per collection window, never both, never overlapping
+  ---
+  duration_ms: 65.310687
+  ...
+# Subtest: AA methodology evidence: every active AA identity quotes a passage present in the capture it names
+ok 166 - AA methodology evidence: every active AA identity quotes a passage present in the capture it names
+  ---
+  duration_ms: 453.051464
+  ...
+# Subtest: schema rejects sourceless, nonfinite, mismatched-scale and unversioned scores
+ok 167 - schema rejects sourceless, nonfinite, mismatched-scale and unversioned scores
+  ---
+  duration_ms: 3.193323
+  ...
+# Subtest: divergence isolates versions, effort, harness, audited compatibility and sources
+ok 168 - divergence isolates versions, effort, harness, audited compatibility and sources
+  ---
+  duration_ms: 1.875596
+  ...
+# Subtest: sparse cells do not infer not-tested from absence; coverage counts cells once
+ok 169 - sparse cells do not infer not-tested from absence; coverage counts cells once
+  ---
+  duration_ms: 1.460543
+  ...
+# Subtest: source and critic receipts must match; any edited self-report loses approval
+ok 170 - source and critic receipts must match; any edited self-report loses approval
+  ---
+  duration_ms: 28.536341
+  ...
+# Subtest: Composite slot list and v1.4 source identity are explicit; registry scores cannot enter it
+ok 171 - Composite slot list and v1.4 source identity are explicit; registry scores cannot enter it
+  ---
+  duration_ms: 2.98713
+  ...
+# Subtest: the actual npm build hook refuses a score without a source before Next runs
+ok 172 - the actual npm build hook refuses a score without a source before Next runs
+  ---
+  duration_ms: 260.443466
+  ...
+# Subtest: two rows of one source with different values for one model are both unjoined and recorded as withheld
+ok 173 - two rows of one source with different values for one model are both unjoined and recorded as withheld
+  ---
+  duration_ms: 2.955496
+  ...
+# Subtest: an exact duplicate stays joined; vendor sub-scores (self-reported) are out of scope
+ok 174 - an exact duplicate stays joined; vendor sub-scores (self-reported) are out of scope
+  ---
+  duration_ms: 0.264642
+  ...
+# Subtest: a withheld benchmark × model pair does not come back as a historical estimate from a retained state
+ok 175 - a withheld benchmark × model pair does not come back as a historical estimate from a retained state
+  ---
+  duration_ms: 3.14142
+  ...
+# Subtest: build check: no two measured rows of one source map to one model with different values
+ok 176 - build check: no two measured rows of one source map to one model with different values
+  ---
+  duration_ms: 811.874633
+  ...
+# Subtest: CR-65.15 (D10): Harvey LAB-AA and Vals HLAB each say they are not the same run as the other
+ok 177 - CR-65.15 (D10): Harvey LAB-AA and Vals HLAB each say they are not the same run as the other
+  ---
+  duration_ms: 19.885166
+  ...
+# Subtest: radar preserves zero, reverses lower-better, and withholds missing or uninformative ranges
+ok 178 - radar preserves zero, reverses lower-better, and withholds missing or uninformative ranges
+  ---
+  duration_ms: 2.003273
+  ...
+# Subtest: observation selection prefers measured and latest, never highest or vendor-derived claims
+ok 179 - observation selection prefers measured and latest, never highest or vendor-derived claims
+  ---
+  duration_ms: 0.402679
+  ...
+# Subtest: preliminary scores stay visible but never enter rank, position, or ranking scale
+ok 180 - preliminary scores stay visible but never enter rank, position, or ranking scale
+  ---
+  duration_ms: 1.741808
+  ...
+# Subtest: peer distribution excludes unmatched identities, claims, low battle counts, and duplicate source identities
+ok 181 - peer distribution excludes unmatched identities, claims, low battle counts, and duplicate source identities
+  ---
+  duration_ms: 0.669555
+  ...
+# Subtest: profile flags require both relative strength and peer deviation and expose independently computable inputs
+ok 182 - profile flags require both relative strength and peer deviation and expose independently computable inputs
+  ---
+  duration_ms: 4.510519
+  ...
+# Subtest: tiny peer groups, narrow family coverage, and insufficient model profile never trigger flags
+ok 183 - tiny peer groups, narrow family coverage, and insufficient model profile never trigger flags
+  ---
+  duration_ms: 2.826236
+  ...
+# Subtest: explicit CoT settings, dataset splits, and harnesses create separate evaluation axes
+ok 184 - explicit CoT settings, dataset splits, and harnesses create separate evaluation axes
+  ---
+  duration_ms: 0.792231
+  ...
+# Subtest: two harnesses of one model stay separate axes and rows, never merged
+ok 185 - two harnesses of one model stay separate axes and rows, never merged
+  ---
+  duration_ms: 17.099503
+  ...
+# Subtest: public view preserves retained registry identities, values and dated snapshots without mutating data
+ok 186 - public view preserves retained registry identities, values and dated snapshots without mutating data
+  ---
+  duration_ms: 3305.40041
+  ...
+# Subtest: Real-SWE lower-bound provenance is attached to both quality and cost rows
+ok 187 - Real-SWE lower-bound provenance is attached to both quality and cost rows
+  ---
+  duration_ms: 1065.245917
+  ...
+# Subtest: compare families: one entry per model, representative = strongest current variant, variant detail dropped from the name
+ok 188 - compare families: one entry per model, representative = strongest current variant, variant detail dropped from the name
+  ---
+  duration_ms: 1.745756
+  ...
+# Subtest: family view: best-of per benchmark, direction-aware, measured before claims, variant named, one entry per picked model
+ok 189 - family view: best-of per benchmark, direction-aware, measured before claims, variant named, one entry per picked model
+  ---
+  duration_ms: 1.681157
+  ...
+# Subtest: a stale dated snapshot axis resolves to the current day of the same axis (old result links 404ed)
+ok 190 - a stale dated snapshot axis resolves to the current day of the same axis (old result links 404ed)
+  ---
+  duration_ms: 0.477559
+  ...
+# Subtest: groupedRadarProfile keeps semantic topic neighbors adjacent and leaves missing scores as gaps
+ok 191 - groupedRadarProfile keeps semantic topic neighbors adjacent and leaves missing scores as gaps
+  ---
+  duration_ms: 19.784224
+  ...
+# Subtest: scoreBenchmaxxing reports insufficient coverage instead of synthesizing a score
+ok 192 - scoreBenchmaxxing reports insufficient coverage instead of synthesizing a score
+  ---
+  duration_ms: 3.120317
+  ...
+# Subtest: real dataset: Benchmaxxing tag rate does not fall as coverage grows
+ok 193 - real dataset: Benchmaxxing tag rate does not fall as coverage grows
+  ---
+  duration_ms: 3685.995125
+  ...
+# Subtest: CR-65.7: two boards with the same order but different cohorts give a zero gap and no signal
+ok 194 - CR-65.7: two boards with the same order but different cohorts give a zero gap and no signal
+  ---
+  duration_ms: 1.328328
+  ...
+# Subtest: fitPair recovers an exact linear relationship
+ok 195 - fitPair recovers an exact linear relationship
+  ---
+  duration_ms: 1.592478
+  ...
+# Subtest: fitPair rejects degenerate and non-finite inputs
+ok 196 - fitPair rejects degenerate and non-finite inputs
+  ---
+  duration_ms: 0.183529
+  ...
+# Subtest: prediction interval contracts to zero on a perfect fit and widens on noise
+ok 197 - prediction interval contracts to zero on a perfect fit and widens on noise
+  ---
+  duration_ms: 0.227888
+  ...
+# Subtest: computePairStats keeps only gated pairs in both directions
+ok 198 - computePairStats keeps only gated pairs in both directions
+  ---
+  duration_ms: 0.538652
+  ...
+# Subtest: fitPair recovers an exact linear relationship
+ok 199 - fitPair recovers an exact linear relationship
+  ---
+  duration_ms: 0.306376
+  ...
+# Subtest: prediction interval contracts to zero on a perfect fit and widens on noise
+ok 200 - prediction interval contracts to zero on a perfect fit and widens on noise
+  ---
+  duration_ms: 0.288389
+  ...
+# Subtest: predictForModel estimates an exact value and honors evidence and gates
+ok 201 - predictForModel estimates an exact value and honors evidence and gates
+  ---
+  duration_ms: 3.541403
+  ...
+# Subtest: predictForModel suppresses an extrapolated point outside a target’s documented score range
+ok 202 - predictForModel suppresses an extrapolated point outside a target’s documented score range
+  ---
+  duration_ms: 0.79675
+  ...
+# Subtest: real Gemma prediction omits the impossible bounded Coding Agent v1.4 point
+ok 203 - real Gemma prediction omits the impossible bounded Coding Agent v1.4 point
+  ---
+  duration_ms: 12.923986
+  ...
+# Subtest: predictForAxis predicts only models without evidence and rejects unknown axes
+ok 204 - predictForAxis predicts only models without evidence and rejects unknown axes
+  ---
+  duration_ms: 1.252445
+  ...
+# Subtest: bottomDecileTags enforces peer count, direction, and family diversity
+ok 205 - bottomDecileTags enforces peer count, direction, and family diversity
+  ---
+  duration_ms: 2.157504
+  ...
+# Subtest: bottomDecileTags is measured-only, direction-adjusted, and peer-gated
+ok 206 - bottomDecileTags is measured-only, direction-adjusted, and peer-gated
+  ---
+  duration_ms: 0.658282
+  ...
+# Subtest: topPairs ranks strongest signals and respects minimum samples
+ok 207 - topPairs ranks strongest signals and respects minimum samples
+  ---
+  duration_ms: 0.629394
+  ...
+# Subtest: topPredictions emits only gated, version-locked, finite estimates
+ok 208 - topPredictions emits only gated, version-locked, finite estimates
+  ---
+  duration_ms: 3060.788541
+  ...
+# Subtest: predictForModel and predictForAxis return null on unknown identifiers
+ok 209 - predictForModel and predictForAxis return null on unknown identifiers
+  ---
+  duration_ms: 12.648042
+  ...
+# Subtest: real-data predictions expose gates, uncertainty and provenance on every row
+ok 210 - real-data predictions expose gates, uncertainty and provenance on every row
+  ---
+  duration_ms: 2416.761411
+  ...
+# Subtest: bottom-decile aggregates on the real dataset honor all qualifications
+ok 211 - bottom-decile aggregates on the real dataset honor all qualifications
+  ---
+  duration_ms: 7.271644
+  ...
+# Subtest: topPredictions emits only gated, version-locked, finite estimates
+ok 212 - topPredictions emits only gated, version-locked, finite estimates
+  ---
+  duration_ms: 2428.721143
+  ...
+# Subtest: every benchmark has an explicit kind in the taxonomy, and every cost board is marked
+ok 213 - every benchmark has an explicit kind in the taxonomy, and every cost board is marked
+  ---
+  duration_ms: 6.281024
+  ...
+# Subtest: no cost or efficiency axis reaches a profile, a signal or the decile tags
+ok 214 - no cost or efficiency axis reaches a profile, a signal or the decile tags
+  ---
+  duration_ms: 4074.711938
+  ...
+# Subtest: the Claude Fable 5.1 report no longer carries the Vals cost-per-test spike
+ok 215 - the Claude Fable 5.1 report no longer carries the Vals cost-per-test spike
+  ---
+  duration_ms: 0.500756
+  ...
+# Subtest: harness runs of one board merge into one row holding each model's best, with its source run
+ok 216 - harness runs of one board merge into one row holding each model's best, with its source run
+  ---
+  duration_ms: 4.877937
+  ...
+# Subtest: boards listed across_versions merge versions too; name drops the version, boards still count twice
+ok 217 - boards listed across_versions merge versions too; name drops the version, boards still count twice
+  ---
+  duration_ms: 0.594263
+  ...
+# Subtest: a cost twin follows the run its score row picked, never another agent's cost; lower is better otherwise
+ok 218 - a cost twin follows the run its score row picked, never another agent's cost; lower is better otherwise
+  ---
+  duration_ms: 0.716239
+  ...
+# Subtest: different units or directions, other cohorts and single runs never merge
+ok 219 - different units or directions, other cohorts and single runs never merge
+  ---
+  duration_ms: 0.455525
+  ...
+# Subtest: on the committed dataset: every merged value is its picked run's raw value and the best of its runs; board count unchanged
+ok 220 - on the committed dataset: every merged value is its picked run's raw value and the best of its runs; board count unchanged
+  ---
+  duration_ms: 1547.135267
+  ...
+# Subtest: CR-65.10: best-of prefers a measured result over a higher self-reported or preliminary one
+ok 221 - CR-65.10: best-of prefers a measured result over a higher self-reported or preliminary one
+  ---
+  duration_ms: 0.59787
+  ...
+# Subtest: Blueprint-Bench 2 parser reads every model row, skips the human baseline, keeps the ** floor marker and fails closed
+ok 222 - Blueprint-Bench 2 parser reads every model row, skips the human baseline, keeps the ** floor marker and fails closed
+  ---
+  duration_ms: 341.706984
+  ...
+# Subtest: Blueprint-Bench 2 joins: a product name without a setting joins only a single default configuration
+ok 223 - Blueprint-Bench 2 joins: a product name without a setting joins only a single default configuration
+  ---
+  duration_ms: 13.754735
+  ...
+# Subtest: Blueprint-Bench 2 is registered as its own versioned benchmark on the source scale, with tiers
+ok 224 - Blueprint-Bench 2 is registered as its own versioned benchmark on the source scale, with tiers
+  ---
+  duration_ms: 404.285073
+  ...
+# Subtest: a higher-is-better ranking whose best shown value is 0 draws no bar, never a full one
+ok 225 - a higher-is-better ranking whose best shown value is 0 draws no bar, never a full one
+  ---
+  duration_ms: 0.532058
+  ...
+# Subtest: Bosun cells exactly match independently verified official aggregate metadata
+ok 226 - Bosun cells exactly match independently verified official aggregate metadata
+  ---
+  duration_ms: 4.109113
+  ...
+# Subtest: All 23 languages, 7 topics and 20 use cases meet actual answered thresholds
+ok 227 - All 23 languages, 7 topics and 20 use cases meet actual answered thresholds
+  ---
+  duration_ms: 4.547673
+  ...
+# Subtest: The displayed basis keeps S81, P299 and the genuine missing response explicit
+ok 228 - The displayed basis keeps S81, P299 and the genuine missing response explicit
+  ---
+  duration_ms: 0.241415
+  ...
+# Subtest: Published handoff contains aggregates, never question, gold or native answer bodies
+ok 229 - Published handoff contains aggregates, never question, gold or native answer bodies
+  ---
+  duration_ms: 0.587069
+  ...
+# Subtest: BU Bench V1 parser reads one row per run file and fails closed on schema, task count or task-set text
+ok 230 - BU Bench V1 parser reads one row per run file and fails closed on schema, task count or task-set text
+  ---
+  duration_ms: 139.588455
+  ...
+# Subtest: BullshitBench csv parser collects both suites and fails closed on header or question count
+ok 231 - BullshitBench csv parser collects both suites and fails closed on header or question count
+  ---
+  duration_ms: 171.754927
+  ...
+# Subtest: module discovery: relative
+ok 232 - module discovery: relative
+  ---
+  duration_ms: 131.458407
+  ...
+# Subtest: module discovery: absolute
+ok 233 - module discovery: absolute
+  ---
+  duration_ms: 131.741586
+  ...
+# Subtest: module discovery: external
+ok 234 - module discovery: external
+  ---
+  duration_ms: 130.797981
+  ...
+# Subtest: module discovery: ambiguous
+ok 235 - module discovery: ambiguous
+  ---
+  duration_ms: 123.203738
+  ...
+# Subtest: declared script 429 stops the host
+ok 236 - declared script 429 stops the host
+  ---
+  duration_ms: 145.50597
+  ...
+# Subtest: declared script 403 stops the host
+ok 237 - declared script 403 stops the host
+  ---
+  duration_ms: 120.31157
+  ...
+# Subtest: declared script challenge stops the host
+ok 238 - declared script challenge stops the host
+  ---
+  duration_ms: 135.555475
+  ...
+# Subtest: capture: a zip member is its own source; non-deflate, oversized and missing members are refused
+ok 239 - capture: a zip member is its own source; non-deflate, oversized and missing members are refused
+  ---
+  duration_ms: 841.550874
+  ...
+# Subtest: no benchmark-less twin family is left beside its canonical family
+ok 240 - no benchmark-less twin family is left beside its canonical family
+  ---
+  duration_ms: 2.578779
+  ...
+# Subtest: the twins' offers and Epoch ECI now belong to the canonical family
+ok 241 - the twins' offers and Epoch ECI now belong to the canonical family
+  ---
+  duration_ms: 3.801615
+  ...
+# Subtest: board rows labelled Nemotron 3 Ultra without a setting stay unjoined, not withheld
+ok 242 - board rows labelled Nemotron 3 Ultra without a setting stay unjoined, not withheld
+  ---
+  duration_ms: 7.781178
+  ...
+# Subtest: CR-244: every offered category qualifies on the built dataset and every withdrawn anchor is audited
+ok 243 - CR-244: every offered category qualifies on the built dataset and every withdrawn anchor is audited
+  ---
+  duration_ms: 13.659323
+  ...
+# Subtest: CR-244: withdrawn category alerts exactly at 60%, without restoring any scores
+ok 244 - CR-244: withdrawn category alerts exactly at 60%, without restoring any scores
+  ---
+  duration_ms: 0.792611
+  ...
+# Subtest: CR-244: current thin version, judged, unmeasured and missing anchors cannot requalify
+ok 245 - CR-244: current thin version, judged, unmeasured and missing anchors cannot requalify
+  ---
+  duration_ms: 0.575505
+  ...
+# Subtest: CR-244: active category fails when an anchor is thin; a qualifying withdrawn anchor cannot substitute
+ok 246 - CR-244: active category fails when an anchor is thin; a qualifying withdrawn anchor cannot substitute
+  ---
+  duration_ms: 0.421597
+  ...
+# Subtest: CR-244: featured families are deduplicated and deprecated/unfeatured models do not count
+ok 247 - CR-244: featured families are deduplicated and deprecated/unfeatured models do not count
+  ---
+  duration_ms: 0.690046
+  ...
+# Subtest: category anchors: newest version per benchmark, categories without all anchors are dropped
+ok 248 - category anchors: newest version per benchmark, categories without all anchors are dropped
+  ---
+  duration_ms: 2.98761
+  ...
+# Subtest: a model scores only with a result on every anchor; fractions count as percentages
+ok 249 - a model scores only with a result on every anchor; fractions count as percentages
+  ---
+  duration_ms: 0.557129
+  ...
+# Subtest: CR-65.10: only measured results enter a category score; a preliminary anchor changes nobody else
+ok 250 - CR-65.10: only measured results enter a category score; a preliminary anchor changes nobody else
+  ---
+  duration_ms: 0.705668
+  ...
+# Subtest: CR-65.10: the latest-score pick ranks measured, then self-reported, then preliminary — never the higher value
+ok 251 - CR-65.10: the latest-score pick ranks measured, then self-reported, then preliminary — never the higher value
+  ---
+  duration_ms: 0.787352
+  ...
+# Subtest: CR-65.16: the published method texts match the category-score and composite code
+ok 252 - CR-65.16: the published method texts match the category-score and composite code
+  ---
+  duration_ms: 15.021819
+  ...
+# Subtest: CharXiv: the CSV gives reasoning accuracy by position, baselines are skipped, and the guards fail closed
+ok 253 - CharXiv: the CSV gives reasoning accuracy by position, baselines are skipped, and the guards fail closed
+  ---
+  duration_ms: 225.658295
+  ...
+# Subtest: CharXiv joins: a stated level joins exactly, a dated label its release, ambiguous labels never
+ok 254 - CharXiv joins: a stated level joins exactly, a dated label its release, ambiguous labels never
+  ---
+  duration_ms: 18.98078
+  ...
+# Subtest: Chutes catalog keeps curated names by exact id and strips float noise
+ok 255 - Chutes catalog keeps curated names by exact id and strips float noise
+  ---
+  duration_ms: 3.547324
+  ...
+# Subtest: Chutes catalog marks new ids as derived and reports removals and price changes
+ok 256 - Chutes catalog marks new ids as derived and reports removals and price changes
+  ---
+  duration_ms: 0.489193
+  ...
+# Subtest: Chutes catalog fails closed on missing prices, missing TEE flag, empty data or large id loss
+ok 257 - Chutes catalog fails closed on missing prices, missing TEE flag, empty data or large id loss
+  ---
+  duration_ms: 0.823604
+  ...
+# Subtest: unpriced non-TEE rows are skipped by name; malformed prices and a mostly unpriced catalog still fail
+ok 258 - unpriced non-TEE rows are skipped by name; malformed prices and a mostly unpriced catalog still fail
+  ---
+  duration_ms: 2.006089
+  ...
+# Subtest: context length falls back to max_model_len, then the previous value, never blank
+ok 259 - context length falls back to max_model_len, then the previous value, never blank
+  ---
+  duration_ms: 0.350403
+  ...
+# Subtest: derived model names drop vendor prefix, TEE and quant suffixes
+ok 260 - derived model names drop vendor prefix, TEE and quant suffixes
+  ---
+  duration_ms: 0.170482
+  ...
+# Subtest: Chutes sums paired token counts, excludes zero-token rows, preserves zero and scope
+ok 261 - Chutes sums paired token counts, excludes zero-token rows, preserves zero and scope
+  ---
+  duration_ms: 2.804362
+  ...
+# Subtest: Chutes rejects empty, malformed, duplicate, incomplete and impossible aggregates
+ok 262 - Chutes rejects empty, malformed, duplicate, incomplete and impossible aggregates
+  ---
+  duration_ms: 1.109879
+  ...
+# Subtest: Chutes uses seven completed UTC days across month/year boundaries
+ok 263 - Chutes uses seven completed UTC days across month/year boundaries
+  ---
+  duration_ms: 1.605434
+  ...
+# Subtest: reads price tables with footnote markers and availability labels
+ok 264 - reads price tables with footnote markers and availability labels
+  ---
+  duration_ms: 7.7671
+  ...
+# Subtest: reads lifecycle, stated multipliers and the Enterprise seat line
+ok 265 - reads lifecycle, stated multipliers and the Enterprise seat line
+  ---
+  duration_ms: 3.848138
+  ...
+# Subtest: reads current Enterprise support terms and preserves dates on a layout change
+ok 266 - reads current Enterprise support terms and preserves dates on a layout change
+  ---
+  duration_ms: 0.763773
+  ...
+# Subtest: reads Anthropic's grouped pricing tables and current status badges
+ok 267 - reads Anthropic's grouped pricing tables and current status badges
+  ---
+  duration_ms: 2.313346
+  ...
+# Subtest: keeps curated rows, excludes retired ones, derives new models and dates the Enterprise check honestly
+ok 268 - keeps curated rows, excludes retired ones, derives new models and dates the Enterprise check honestly
+  ---
+  duration_ms: 3.706594
+  ...
+# Subtest: fails closed on a missing batch price, inconsistent write ratios and large loss
+ok 269 - fails closed on a missing batch price, inconsistent write ratios and large loss
+  ---
+  duration_ms: 3.399177
+  ...
+# Subtest: cache-hit exceptions are a list the page may extend, and each still has to be stated
+ok 270 - cache-hit exceptions are a list the page may extend, and each still has to be stated
+  ---
+  duration_ms: 5.479605
+  ...
+# Subtest: prompt-length tiers: the lower tier is the headline price, the higher one is kept in long_context
+ok 271 - prompt-length tiers: the lower tier is the headline price, the higher one is kept in long_context
+  ---
+  duration_ms: 8.02643
+  ...
+# Subtest: CR-123: Claude Opus 5.5 is in the catalog at its evaluated configuration and official price
+ok 272 - CR-123: Claude Opus 5.5 is in the catalog at its evaluated configuration and official price
+  ---
+  duration_ms: 2.979674
+  ...
+# Subtest: CR-123: all 16 Anthropic claims stay self-reported with reviewable provenance
+ok 273 - CR-123: all 16 Anthropic claims stay self-reported with reviewable provenance
+  ---
+  duration_ms: 8.521123
+  ...
+# Subtest: CR-123: the effort the vendor names is disclosed, not silently folded into the max row
+ok 274 - CR-123: the effort the vendor names is disclosed, not silently folded into the max row
+  ---
+  duration_ms: 3.015336
+  ...
+# Subtest: CR-123: no Opus 5.5 claim reaches a composite or a measured cohort
+ok 275 - CR-123: no Opus 5.5 claim reaches a composite or a measured cohort
+  ---
+  duration_ms: 7.375893
+  ...
+# Subtest: DeepSWE ids: model slug and stated effort; dashed versions become dotted catalog versions
+ok 276 - DeepSWE ids: model slug and stated effort; dashed versions become dotted catalog versions
+  ---
+  duration_ms: 4.89457
+  ...
+# Subtest: Scale labels: reviewed model names, harness and effort in either position, refusal asterisk ignored
+ok 277 - Scale labels: reviewed model names, harness and effort in either position, refusal asterisk ignored
+  ---
+  duration_ms: 0.704425
+  ...
+# Subtest: joins need the exact configuration; no effort only for single-configuration families; duplicates join nothing
+ok 278 - joins need the exact configuration; no effort only for single-configuration families; duplicates join nothing
+  ---
+  duration_ms: 0.817131
+  ...
+# Subtest: self-reported boards: FrontierCode ids, CursorBench "Extra High", SWE-Bench Pro harness asterisk
+ok 279 - self-reported boards: FrontierCode ids, CursorBench "Extra High", SWE-Bench Pro harness asterisk
+  ---
+  duration_ms: 1.322005
+  ...
+# Subtest: reviewed self-reported join: value approval binds the unjoined row; the receipt must be independent and cover the join
+ok 280 - reviewed self-reported join: value approval binds the unjoined row; the receipt must be independent and cover the join
+  ---
+  duration_ms: 37.959927
+  ...
+# Subtest: identity receipt: the committed Kimi verdict covers every self-reported join; a tampered verdict fails closed
+ok 281 - identity receipt: the committed Kimi verdict covers every self-reported join; a tampered verdict fails closed
+  ---
+  duration_ms: 678.214966
+  ...
+# Subtest: the collector reproduces the committed observations from the committed evidence alone
+ok 282 - the collector reproduces the committed observations from the committed evidence alone
+  ---
+  duration_ms: 385.209633
+  ...
+# Subtest: a changed page identity or CSV header fails closed instead of importing
+ok 283 - a changed page identity or CSV header fails closed instead of importing
+  ---
+  duration_ms: 512.161238
+  ...
+# Subtest: DeepSWE is a reviewed manual snapshot the daily refresh never fetches; SWE Atlas boards stay in the daily refresh
+ok 284 - DeepSWE is a reviewed manual snapshot the daily refresh never fetches; SWE Atlas boards stay in the daily refresh
+  ---
+  duration_ms: 26.123485
+  ...
+# Subtest: registry provenance: measured maintainers, dated identities, committed evidence and robots receipts
+ok 285 - registry provenance: measured maintainers, dated identities, committed evidence and robots receipts
+  ---
+  duration_ms: 10.828729
+  ...
+# Subtest: identity map: exact existing configurations; measured joins visible; self-reported joins only with a review receipt
+ok 286 - identity map: exact existing configurations; measured joins visible; self-reported joins only with a review receipt
+  ---
+  duration_ms: 1744.874573
+  ...
+# Subtest: slug boards: every join re-derives from the label, and the refusals are the honest ones
+ok 287 - slug boards: every join re-derives from the label, and the refusals are the honest ones
+  ---
+  duration_ms: 803.225163
+  ...
+# Subtest: a known variant id resolves to its family representative
+ok 288 - a known variant id resolves to its family representative
+  ---
+  duration_ms: 4.757695
+  ...
+# Subtest: id variants resolve to the same model (case, dots, dashes, vendor prefix, date suffix)
+ok 289 - id variants resolve to the same model (case, dots, dashes, vendor prefix, date suffix)
+  ---
+  duration_ms: 2.697739
+  ...
+# Subtest: an unknown id is kept as pending with a readable name, not dropped
+ok 290 - an unknown id is kept as pending with a readable name, not dropped
+  ---
+  duration_ms: 1.571776
+  ...
+# Subtest: the same URL resolves to real numbers once the id exists in the data
+ok 291 - the same URL resolves to real numbers once the id exists in the data
+  ---
+  duration_ms: 0.438119
+  ...
+# Subtest: readable names for the ids a launch bot would write
+ok 292 - readable names for the ids a launch bot would write
+  ---
+  duration_ms: 0.675777
+  ...
+# Subtest: junk parameters and duplicates never reach the page
+ok 293 - junk parameters and duplicates never reach the page
+  ---
+  duration_ms: 0.644815
+  ...
+# Subtest: at most four models, in the order of the URL
+ok 294 - at most four models, in the order of the URL
+  ---
+  duration_ms: 0.510275
+  ...
+# Subtest: normalisation keys are stable
+ok 295 - normalisation keys are stable
+  ---
+  duration_ms: 0.385625
+  ...
+# Subtest: the preview text names both models and never implies a number for a pending one
+ok 296 - the preview text names both models and never implies a number for a pending one
+  ---
+  duration_ms: 1.348929
+  ...
+# Subtest: the compare page builds its preview tags and image from the URL on the server
+ok 297 - the compare page builds its preview tags and image from the URL on the server
+  ---
+  duration_ms: 4.24746
+  ...
+# Subtest: CR-218: a vendor product id resolves to the model it runs on, never to a same-named catalog family
+ok 298 - CR-218: a vendor product id resolves to the model it runs on, never to a same-named catalog family
+  ---
+  duration_ms: 0.616588
+  ...
+# Subtest: an improved benchmark score cannot lower Composite when it joins a tie
+ok 299 - an improved benchmark score cannot lower Composite when it joins a tie
+  ---
+  duration_ms: 21.450982
+  ...
+# Subtest: joining a tie is monotone in every retained input under one fixed calibration
+ok 300 - joining a tie is monotone in every retained input under one fixed calibration
+  ---
+  duration_ms: 2.077302
+  ...
+# Subtest: the frozen percentile line maps its endpoints to exact continuous-tail headroom
+ok 301 - the frozen percentile line maps its endpoints to exact continuous-tail headroom
+  ---
+  duration_ms: 0.523632
+  ...
+# Subtest: the frozen calibration digest binds its exact distributions and links
+ok 302 - the frozen calibration digest binds its exact distributions and links
+  ---
+  duration_ms: 1.151883
+  ...
+# Subtest: the live frozen reference maps every input monotonically through its actual ties
+ok 303 - the live frozen reference maps every input monotonically through its actual ties
+  ---
+  duration_ms: 15.775874
+  ...
+# Subtest: a tied link reference with zero IQR uses its finite range as the tail scale
+ok 304 - a tied link reference with zero IQR uses its finite range as the tail scale
+  ---
+  duration_ms: 1.442938
+  ...
+# Subtest: extreme finite values remain finite and within the published 0–100 bounds
+ok 305 - extreme finite values remain finite and within the published 0–100 bounds
+  ---
+  duration_ms: 0.738543
+  ...
+# Subtest: observed slots use per-source percentiles and clamp Coding Agent values
+ok 306 - observed slots use per-source percentiles and clamp Coding Agent values
+  ---
+  duration_ms: 0.599594
+  ...
+# Subtest: all-missing and non-finite rows receive the neutral fallback
+ok 307 - all-missing and non-finite rows receive the neutral fallback
+  ---
+  duration_ms: 0.723524
+  ...
+# Subtest: Epoch general and software ECI are independent Composite percentile slots
+ok 308 - Epoch general and software ECI are independent Composite percentile slots
+  ---
+  duration_ms: 0.574243
+  ...
+# Subtest: unreliable DesignArena boards are omitted before model-mean imputation
+ok 309 - unreliable DesignArena boards are omitted before model-mean imputation
+  ---
+  duration_ms: 0.42825
+  ...
+# Subtest: DesignArena boards are independent percentile slots instead of a variable average
+ok 310 - DesignArena boards are independent percentile slots instead of a variable average
+  ---
+  duration_ms: 0.649705
+  ...
+# Subtest: missing slots inherit the model's mean observed percentile
+ok 311 - missing slots inherit the model's mean observed percentile
+  ---
+  duration_ms: 0.687931
+  ...
+# Subtest: the mean-imputed base stays exact while the one-sided projection fixes a coverage inversion
+ok 312 - the mean-imputed base stays exact while the one-sided projection fixes a coverage inversion
+  ---
+  duration_ms: 1.140611
+  ...
+# Subtest: the dominance guard also covers a model with exactly one reliable result
+ok 313 - the dominance guard also covers a model with exactly one reliable result
+  ---
+  duration_ms: 0.605546
+  ...
+# Subtest: long dominance-like catalogs cannot add recursive score margins
+ok 314 - long dominance-like catalogs cannot add recursive score margins
+  ---
+  duration_ms: 163.560279
+  ...
+# Subtest: an exact clone cannot move any existing score
+ok 315 - an exact clone cannot move any existing score
+  ---
+  duration_ms: 0.98578
+  ...
+# Subtest: calibration links preserve sorted marginal distributions and ignore exact clones
+ok 316 - calibration links preserve sorted marginal distributions and ignore exact clones
+  ---
+  duration_ms: 1.888273
+  ...
+# Subtest: row order cannot affect composite scores
+ok 317 - row order cannot affect composite scores
+  ---
+  duration_ms: 1.014909
+  ...
+# Subtest: improving an observed score never lowers the model's composite
+ok 318 - improving an observed score never lowers the model's composite
+  ---
+  duration_ms: 2001.286693
+  ...
+# Subtest: scores remain bounded for extreme valid inputs
+not ok 319 - scores remain bounded for extreme valid inputs
+  ---
+  duration_ms: 1.114148
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:536:1'
+  failureType: 'testCodeFailure'
+  error: '98.9613624786811'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:563:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: the public client path scores every catalog row with the frozen Composite reference
+ok 320 - the public client path scores every catalog row with the frozen Composite reference
+  ---
+  duration_ms: 1253.72265
+  ...
+# Subtest: DeepSeek V4 Pro ranks above Flash on the retained Composite inputs
+ok 321 - DeepSeek V4 Pro ranks above Flash on the retained Composite inputs
+  ---
+  duration_ms: 1017.161638
+  ...
+# Subtest: GLM-5.2 stays above contenders it dominates on retained Composite evidence
+ok 322 - GLM-5.2 stays above contenders it dominates on retained Composite evidence
+  ---
+  duration_ms: 1117.976843
+  ...
+# Subtest: GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2
+not ok 323 - GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2
+  ---
+  duration_ms: 1039.356013
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:605:1'
+  failureType: 'testCodeFailure'
+  error: 'expected GPT-5.6 Sol (33.823256798595835) in the top decile, but 694 of 962 score higher'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:622:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: Fable 5's exact max evidence and family-scoped high evidence both stay above GLM-5.2
+ok 324 - Fable 5's exact max evidence and family-scoped high evidence both stay above GLM-5.2
+  ---
+  duration_ms: 963.478303
+  ...
+# Subtest: CR-65.2: a selective board neither penalises nor rewards the models measured on it
+ok 325 - CR-65.2: a selective board neither penalises nor rewards the models measured on it
+  ---
+  duration_ms: 468.212836
+  ...
+# Subtest: CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average
+not ok 326 - CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average
+  ---
+  duration_ms: 15786.739413
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:667:1'
+  failureType: 'testCodeFailure'
+  error: 'designarena_frontend+designarena_fullstack: mean change 2.58 over 146 models'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:683:12)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: CR-65.3: adding a thin dominated row never changes any other row's final score
+ok 327 - CR-65.3: adding a thin dominated row never changes any other row's final score
+  ---
+  duration_ms: 1.901178
+  ...
+# Subtest: CR-65.3: the projection never raises a score on the live catalog
+ok 328 - CR-65.3: the projection never raises a score on the live catalog
+  ---
+  duration_ms: 903.740374
+  ...
+# Subtest: Context Arena parser scores the 8-needle 128k cumulative average, reproduces it from the bins, and fails closed
+ok 329 - Context Arena parser scores the 8-needle 128k cumulative average, reproduces it from the bins, and fails closed
+  ---
+  duration_ms: 645.989285
+  ...
+# Subtest: Context Arena ids join only on an exact catalog family and a stated, reviewed setting
+ok 330 - Context Arena ids join only on an exact catalog family and a stated, reviewed setting
+  ---
+  duration_ms: 0.951561
+  ...
+# Subtest: committed Context Arena rows are the derived percent of the source fraction and ride their capture
+ok 331 - committed Context Arena rows are the derived percent of the source fraction and ride their capture
+  ---
+  duration_ms: 141.811841
+  ...
+# Subtest: EU scope filters the route before deduplicating a provider
+ok 332 - EU scope filters the route before deduplicating a provider
+  ---
+  duration_ms: 3.572154
+  ...
+# Subtest: EU policy equivalence admits a Global offer without relabeling technical residency
+ok 333 - EU policy equivalence admits a Global offer without relabeling technical residency
+  ---
+  duration_ms: 0.410304
+  ...
+# Subtest: real client projection keeps only EU-eligible Azure routes after retiring AA weights flags
+ok 334 - real client projection keeps only EU-eligible Azure routes after retiring AA weights flags
+  ---
+  duration_ms: 201.61636
+  ...
+# Subtest: EU plus TEE requires both flags on the same offer
+ok 335 - EU plus TEE requires both flags on the same offer
+  ---
+  duration_ms: 1.866809
+  ...
+# Subtest: provider exclusions are honored before price ranking
+ok 336 - provider exclusions are honored before price ranking
+  ---
+  duration_ms: 0.691238
+  ...
+# Subtest: non-US filtering composes with offer-level EU filtering
+ok 337 - non-US filtering composes with offer-level EU filtering
+  ---
+  duration_ms: 1.52855
+  ...
+# Subtest: scoped catalog listings retain active unpriced models without entering price ranks
+ok 338 - scoped catalog listings retain active unpriced models without entering price ranks
+  ---
+  duration_ms: 0.669745
+  ...
+# Subtest: provider-level dedicated capability never turns a non-EU offer into an EU offer
+ok 339 - provider-level dedicated capability never turns a non-EU offer into an EU offer
+  ---
+  duration_ms: 0.447198
+  ...
+# Subtest: CR-139.2: adjusted cost uses the matching OpenRouter prompt tier and cache rates
+ok 340 - CR-139.2: adjusted cost uses the matching OpenRouter prompt tier and cache rates
+  ---
+  duration_ms: 13.943644
+  ...
+# Subtest: CR-139.2: exact OpenRouter cache observations require the route model, tag, and provider
+ok 341 - CR-139.2: exact OpenRouter cache observations require the route model, tag, and provider
+  ---
+  duration_ms: 1.037374
+  ...
+# Subtest: CR-139.4: attached-only Composite inputs do not qualify a model-specific score
+ok 342 - CR-139.4: attached-only Composite inputs do not qualify a model-specific score
+  ---
+  duration_ms: 0.272597
+  ...
+# Subtest: CR-139.2: client projection retains OpenRouter schedules and cloud cache provenance
+ok 343 - CR-139.2: client projection retains OpenRouter schedules and cloud cache provenance
+  ---
+  duration_ms: 151.164454
+  ...
+# Subtest: client projection includes exact effort tokens and shared endpoint observations
+ok 344 - client projection includes exact effort tokens and shared endpoint observations
+  ---
+  duration_ms: 149.201902
+  ...
+# Subtest: client projection carries the optional Overview Benchmaxxing signal without inventing one
+ok 345 - client projection carries the optional Overview Benchmaxxing signal without inventing one
+  ---
+  duration_ms: 134.234753
+  ...
+# Subtest: Composite coverage separates exact inputs from family- or product-attached values
+ok 346 - Composite coverage separates exact inputs from family- or product-attached values
+  ---
+  duration_ms: 155.067654
+  ...
+# Subtest: CR-65.1: effort-specific AA results never move to a sibling configuration; family-scope ECI does
+ok 347 - CR-65.1: effort-specific AA results never move to a sibling configuration; family-scope ECI does
+  ---
+  duration_ms: 4484.143918
+  ...
+# Subtest: CR-65.1: no family maximum; public projections omit legacy AA model flags
+ok 348 - CR-65.1: no family maximum; public projections omit legacy AA model flags
+  ---
+  duration_ms: 2027.100274
+  ...
+# Subtest: F-41: thin Composite counts exact plus attached inputs
+ok 349 - F-41: thin Composite counts exact plus attached inputs
+  ---
+  duration_ms: 156.23613
+  ...
+# Subtest: CR-74.3: thin Composite rows sort in place by value in both directions and carry the uncertainty note
+ok 350 - CR-74.3: thin Composite rows sort in place by value in both directions and carry the uncertainty note
+  ---
+  duration_ms: 159.399533
+  ...
+# Subtest: adjusted "as used on OpenRouter" uses per-model OR ratio before the global fallback
+ok 351 - adjusted "as used on OpenRouter" uses per-model OR ratio before the global fallback
+  ---
+  duration_ms: 1.059438
+  ...
+# Subtest: model I/O fallback selects global usage evidence and ignores retired AA proxy data
+ok 352 - model I/O fallback selects global usage evidence and ignores retired AA proxy data
+  ---
+  duration_ms: 1.067514
+  ...
+# Subtest: CR-65.8: the default adjusted cost prices one common workload — same prices and tokens per task give the same cost whatever the usage mix
+ok 353 - CR-65.8: the default adjusted cost prices one common workload — same prices and tokens per task give the same cost whatever the usage mix
+  ---
+  duration_ms: 1.184298
+  ...
+# Subtest: cache rates require platform + exact SKU + exact endpoint + same provider, with no stale borrowing
+ok 354 - cache rates require platform + exact SKU + exact endpoint + same provider, with no stale borrowing
+  ---
+  duration_ms: 0.839847
+  ...
+# Subtest: alternate route representative changes with actual adjusted price, retaining EU scope
+ok 355 - alternate route representative changes with actual adjusted price, retaining EU scope
+  ---
+  duration_ms: 0.635647
+  ...
+# Subtest: retired AA task tokens do not set a task price; raw mode ignores telemetry; scoped reference does not leak
+ok 356 - retired AA task tokens do not set a task price; raw mode ignores telemetry; scoped reference does not leak
+  ---
+  duration_ms: 0.595677
+  ...
+# Subtest: privateDataOnly drops providers that train or retain, and keeps unknown ones
+ok 357 - privateDataOnly drops providers that train or retain, and keeps unknown ones
+  ---
+  duration_ms: 0.364753
+  ...
+# Subtest: allowing data training restores the excluded routes and the cheapest price with them
+ok 358 - allowing data training restores the excluded routes and the cheapest price with them
+  ---
+  duration_ms: 0.55285
+  ...
+# Subtest: the data-policy filter composes with the other scope dimensions instead of replacing them
+ok 359 - the data-policy filter composes with the other scope dimensions instead of replacing them
+  ---
+  duration_ms: 0.262167
+  ...
+# Subtest: 2026-09-15 cost modal semantics: exact proxy wording, proxy only for the global I/O fallback, cache basis recorded
+ok 360 - 2026-09-15 cost modal semantics: exact proxy wording, proxy only for the global I/O fallback, cache basis recorded
+  ---
+  duration_ms: 28.487574
+  ...
+# Subtest: 2026-09-15 typical cache-hit baseline replaces 0 % only where no endpoint observation exists
+ok 361 - 2026-09-15 typical cache-hit baseline replaces 0 % only where no endpoint observation exists
+  ---
+  duration_ms: 1.426826
+  ...
+# Subtest: CR-65.9: the typical cache baseline applies to any route with a cache-read price (documented), never to a route without one
+ok 362 - CR-65.9: the typical cache baseline applies to any route with a cache-read price (documented), never to a route without one
+  ---
+  duration_ms: 0.672781
+  ...
+# Subtest: CR-65.9: a published write price above input adds the write surcharge on the uncached share, only when reads are credited
+ok 363 - CR-65.9: a published write price above input adds the write surcharge on the uncached share, only when reads are credited
+  ---
+  duration_ms: 0.768524
+  ...
+# Subtest: CR-25.4: the positive regional lists give exactly the former switches' results on the real providers
+ok 364 - CR-25.4: the positive regional lists give exactly the former switches' results on the real providers
+  ---
+  duration_ms: 2.990847
+  ...
+# Subtest: CR-25.4: 'Hosted in' filters per offer by hosting bucket; EU needs EU evidence
+ok 365 - CR-25.4: 'Hosted in' filters per offer by hosting bucket; EU needs EU evidence
+  ---
+  duration_ms: 1.030329
+  ...
+# Subtest: CR-50.1: free routes are recognised by the :free SKU or a zero price in both directions
+ok 366 - CR-50.1: free routes are recognised by the :free SKU or a zero price in both directions
+  ---
+  duration_ms: 0.288509
+  ...
+# Subtest: CR-50.1: a current free route next to paid routes — the ranking and price use the cheapest paid route
+ok 367 - CR-50.1: a current free route next to paid routes — the ranking and price use the cheapest paid route
+  ---
+  duration_ms: 0.480575
+  ...
+# Subtest: CR-50.1: a vanished free endpoint leaves the paid price unchanged
+ok 368 - CR-50.1: a vanished free endpoint leaves the paid price unchanged
+  ---
+  duration_ms: 0.229742
+  ...
+# Subtest: CR-50.1: a model whose only route is free has no paid route and never prices at $0
+ok 369 - CR-50.1: a model whose only route is free has no paid route and never prices at $0
+  ---
+  duration_ms: 0.160492
+  ...
+# Subtest: CR-50.1: in the real dataset no model's price comes from a free route
+ok 370 - CR-50.1: in the real dataset no model's price comes from a free route
+  ---
+  duration_ms: 317.089715
+  ...
+# Subtest: CR-50.1: an AA reference price of $0 is not used as the fallback price
+ok 371 - CR-50.1: an AA reference price of $0 is not used as the fallback price
+  ---
+  duration_ms: 236.02664
+  ...
+# Subtest: retired AA task-token measurements never enter public adjusted-cost sources
+ok 372 - retired AA task-token measurements never enter public adjusted-cost sources
+  ---
+  duration_ms: 0.474323
+  ...
+# Subtest: counted() reads one thing in the singular and everything else in the plural
+ok 373 - counted() reads one thing in the singular and everything else in the plural
+  ---
+  duration_ms: 1.448189
+  ...
+# Subtest: the counted surfaces all take their noun from the helper
+ok 374 - the counted surfaces all take their noun from the helper
+  ---
+  duration_ms: 10.364085
+  ...
+# Subtest: no counted surface prints a bare plural after a number again
+ok 375 - no counted surface prints a bare plural after a number again
+  ---
+  duration_ms: 5.714487
+  ...
+# Subtest: the ranking sentence about unmatched rows agrees with its own number
+ok 376 - the ranking sentence about unmatched rows agrees with its own number
+  ---
+  duration_ms: 1.748181
+  ...
+# Subtest: a one-row board and a one-value sheet read as English
+ok 377 - a one-row board and a one-value sheet read as English
+  ---
+  duration_ms: 3.030706
+  ...
+# Subtest: the Compare table has vendor claims to mark: self-reported rows reach its axes
+ok 378 - the Compare table has vendor claims to mark: self-reported rows reach its axes
+  ---
+  duration_ms: 3.995414
+  ...
+# Subtest: CR-126 and CR-123 launch rows are the case that was rendering unmarked
+ok 379 - CR-126 and CR-123 launch rows are the case that was rendering unmarked
+  ---
+  duration_ms: 26.4445
+  ...
+# Subtest: the measured-basis gate is what keeps a non-measured value out of the percentile and the tint
+ok 380 - the measured-basis gate is what keeps a non-measured value out of the percentile and the tint
+  ---
+  duration_ms: 15.572214
+  ...
+# Subtest: Compare prefers a measured row over the same model's vendor claim
+ok 381 - Compare prefers a measured row over the same model's vendor claim
+  ---
+  duration_ms: 0.227427
+  ...
+# Subtest: the collapsed Compare cell marks a developer's own report with † and names it
+ok 382 - the collapsed Compare cell marks a developer's own report with † and names it
+  ---
+  duration_ms: 0.322518
+  ...
+# Subtest: only a measured value is normalized, so the tint stays what the legend calls it
+ok 383 - only a measured value is normalized, so the tint stays what the legend calls it
+  ---
+  duration_ms: 0.175262
+  ...
+# Subtest: the Compare legend explains †, because a phone reader cannot reach the mark's title
+ok 384 - the Compare legend explains †, because a phone reader cannot reach the mark's title
+  ---
+  duration_ms: 0.204601
+  ...
+# Subtest: axis cells are shaded by their standing in the column; price and latency count lower as better
+ok 385 - axis cells are shaded by their standing in the column; price and latency count lower as better
+  ---
+  duration_ms: 1.574672
+  ...
+# Subtest: the chart offers View by and sortable, keyboard-reachable headings; the table sorts with aria-sort
+ok 386 - the chart offers View by and sortable, keyboard-reachable headings; the table sorts with aria-sort
+  ---
+  duration_ms: 0.310002
+  ...
+# Subtest: both views filter by name, type, openness, API flag and new-in-release
+ok 387 - both views filter by name, type, openness, API flag and new-in-release
+  ---
+  duration_ms: 0.35343
+  ...
+# Subtest: the fairness sentence compares within the top five and the axes table follows the compare view
+ok 388 - the fairness sentence compares within the top five and the axes table follows the compare view
+  ---
+  duration_ms: 0.263128
+  ...
+# Subtest: CR-19.3: default compare radar uses DesignArena Full-Stack, not Frontend, and no duplicate DesignArena axis
+ok 389 - CR-19.3: default compare radar uses DesignArena Full-Stack, not Frontend, and no duplicate DesignArena axis
+  ---
+  duration_ms: 1.451826
+  ...
+# Subtest: CR-22.1: two variants of one model are no cohort — no percentile, so no fake 0 on the radar
+ok 390 - CR-22.1: two variants of one model are no cohort — no percentile, so no fake 0 on the radar
+  ---
+  duration_ms: 1.480553
+  ...
+# Subtest: CR-22.1: the report tooltip formats a raw fraction instead of printing 15 digits
+ok 391 - CR-22.1: the report tooltip formats a raw fraction instead of printing 15 digits
+  ---
+  duration_ms: 0.221846
+  ...
+# Subtest: CR-19.2: the pair window drops the empty centre, labels its rings honestly and keeps half the scale
+ok 392 - CR-19.2: the pair window drops the empty centre, labels its rings honestly and keeps half the scale
+  ---
+  duration_ms: 1.283407
+  ...
+# Subtest: CR-190.1: the board is exactly the 17 rows Figure 5(a) prints, at the values it prints
+ok 393 - CR-190.1: the board is exactly the 17 rows Figure 5(a) prints, at the values it prints
+  ---
+  duration_ms: 3.964423
+  ...
+# Subtest: CR-190.1: no row asserts a reasoning effort the paper never states
+ok 394 - CR-190.1: no row asserts a reasoning effort the paper never states
+  ---
+  duration_ms: 0.675537
+  ...
+# Subtest: CR-190.1: OpenAI's own 95% intervals cover the 15 models its announcement chart publishes
+ok 395 - CR-190.1: OpenAI's own 95% intervals cover the 15 models its announcement chart publishes
+  ---
+  duration_ms: 0.522219
+  ...
+# Subtest: CR-190.1: every row is bound to the retained captures and to its own critic approval
+ok 396 - CR-190.1: every row is bound to the retained captures and to its own critic approval
+  ---
+  duration_ms: 24.884407
+  ...
+# Subtest: CR-190.1: the paper stays a carried document, so a collector rebuild cannot drop the board
+ok 397 - CR-190.1: the paper stays a carried document, so a collector rebuild cannot drop the board
+  ---
+  duration_ms: 0.531357
+  ...
+# Subtest: CR-205: the live board and all frozen v1.5 pages render the complete release page
+ok 398 - CR-205: the live board and all frozen v1.5 pages render the complete release page
+  ---
+  duration_ms: 2.548459
+  ...
+# Subtest: CR-205: the v1.5 release page keeps every required section, in the v1.4.2.2 order
+ok 399 - CR-205: the v1.5 release page keeps every required section, in the v1.4.2.2 order
+  ---
+  duration_ms: 0.999166
+  ...
+# Subtest: CR-209: v1.5.1 ranks every full-coverage addendum and preserves the frozen v1.5.0 artifact
+ok 400 - CR-209: v1.5.1 ranks every full-coverage addendum and preserves the frozen v1.5.0 artifact
+  ---
+  duration_ms: 6.737341
+  ...
+# Subtest: v1.5.2 adds the verified Nemotron A3 row and leaves every top five unchanged
+ok 401 - v1.5.2 adds the verified Nemotron A3 row and leaves every top five unchanged
+  ---
+  duration_ms: 2.824202
+  ...
+# Subtest: CR-205: the frozen v1.4.2.2 page keeps its complete structure
+ok 402 - CR-205: the frozen v1.4.2.2 page keeps its complete structure
+  ---
+  duration_ms: 0.371767
+  ...
+# Subtest: CR-205: every older versioned page keeps its board and disclosures
+ok 403 - CR-205: every older versioned page keeps its board and disclosures
+  ---
+  duration_ms: 0.638152
+  ...
+# Subtest: CR-205: fresh native v1.6.2 uses the complete shared board, both radars and historical catalogue
+ok 404 - CR-205: fresh native v1.6.2 uses the complete shared board, both radars and historical catalogue
+  ---
+  duration_ms: 25.305022
+  ...
+# Subtest: CR-205: fail-closed v1.6.3 addendum uses the complete shared board, wrappers below it and the historical catalogue
+ok 405 - CR-205: fail-closed v1.6.3 addendum uses the complete shared board, wrappers below it and the historical catalogue
+  ---
+  duration_ms: 1.906829
+  ...
+# Subtest: CR-205: v1.6.4 retains shared board, both wrappers below ranking, method and full history
+ok 406 - CR-205: v1.6.4 retains shared board, both wrappers below ranking, method and full history
+  ---
+  duration_ms: 1.362356
+  ...
+# Subtest: CR-205: fail-closed v1.6.5 regular draw uses the shared board, its own method notes and the full history
+ok 407 - CR-205: fail-closed v1.6.5 regular draw uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 3.087661
+  ...
+# Subtest: CR-205: fail-closed v1.6.6 same-draw addition uses the shared board, its own method notes and the full history
+ok 408 - CR-205: fail-closed v1.6.6 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 2.665212
+  ...
+# Subtest: CR-205: fail-closed v1.6.7 same-draw addition uses the shared board, its own method notes and the full history
+ok 409 - CR-205: fail-closed v1.6.7 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.192886
+  ...
+# Subtest: CR-205: fail-closed v1.6.8 same-draw addition uses the shared board, its own method notes and the full history
+ok 410 - CR-205: fail-closed v1.6.8 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.44926
+  ...
+# Subtest: CR-205: fail-closed v1.6.9 same-draw addition uses the shared board, its own method notes and the full history
+ok 411 - CR-205: fail-closed v1.6.9 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 2.077122
+  ...
+# Subtest: CR-205: fail-closed v1.6.10 first release on the second regular draw uses the shared board, its own method notes and the full history
+ok 412 - CR-205: fail-closed v1.6.10 first release on the second regular draw uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.639353
+  ...
+# Subtest: CR-205: fail-closed v1.6.11 same-draw addition uses the shared board, its own method notes and the full history
+ok 413 - CR-205: fail-closed v1.6.11 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.273608
+  ...
+# Subtest: CR-205: fail-closed v1.6.12 same-draw addition uses the shared board, its own method notes and the full history
+ok 414 - CR-205: fail-closed v1.6.12 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.147114
+  ...
+# Subtest: CR-205: fail-closed v1.6.13 same-draw addition uses the shared board, its own method notes and the full history
+ok 415 - CR-205: fail-closed v1.6.13 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.272095
+  ...
+# Subtest: CR-205: fail-closed v1.6.14 same-draw addition uses the shared board, its own method notes and the full history
+ok 416 - CR-205: fail-closed v1.6.14 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.121342
+  ...
+# Subtest: CR-205: fail-closed v1.6.15 three-row same-draw addition uses the shared board, its own method notes and the full history
+ok 417 - CR-205: fail-closed v1.6.15 three-row same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.21454
+  ...
+# Subtest: CR-205: fail-closed v1.6.16 one-row same-draw addition uses the shared board, its own method notes and the full history
+ok 418 - CR-205: fail-closed v1.6.16 one-row same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.141703
+  ...
+# Subtest: CR-205: fail-closed v1.6.17 same-draw addition uses the shared board, its own method notes and the full history
+ok 419 - CR-205: fail-closed v1.6.17 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.060229
+  ...
+# Subtest: CR-205: fail-closed v1.6.18 same-draw addition uses the shared board, its own method notes and the full history
+ok 420 - CR-205: fail-closed v1.6.18 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.039538
+  ...
+# Subtest: CR-205: fail-closed v1.6.20 price-only addendum uses the shared board, its own method notes and the full history
+ok 421 - CR-205: fail-closed v1.6.20 price-only addendum uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.483519
+  ...
+# Subtest: CR-205: fail-closed v1.6.21 same-draw addition uses the shared board, its own method notes and the full history
+ok 422 - CR-205: fail-closed v1.6.21 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.156714
+  ...
+# Subtest: CR-205: fail-closed v1.6.22 same-draw addition uses the shared board, its own method notes and the full history
+ok 423 - CR-205: fail-closed v1.6.22 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.093205
+  ...
+# Subtest: CR-205: fail-closed v1.6.23 price-only addendum uses the shared board, its own method notes and the full history
+ok 424 - CR-205: fail-closed v1.6.23 price-only addendum uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.067594
+  ...
+# Subtest: CR-205: fail-closed v1.6.24 same-draw addition uses the shared board, its own method notes and the full history
+ok 425 - CR-205: fail-closed v1.6.24 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.036873
+  ...
+# Subtest: CR-205: fail-closed v1.6.25 same-draw addition uses the shared board, its own method notes and the full history
+ok 426 - CR-205: fail-closed v1.6.25 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.168467
+  ...
+# Subtest: CR-205: fail-closed v1.6.26 same-draw addition uses the shared board, its own method notes and the full history
+ok 427 - CR-205: fail-closed v1.6.26 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.382837
+  ...
+# Subtest: CR-205: fail-closed v1.6.27 same-draw addition uses the shared board, its own method notes and the full history
+ok 428 - CR-205: fail-closed v1.6.27 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.032584
+  ...
+# Subtest: CR-205: fail-closed v1.6.28 same-draw addition uses the shared board, its own method notes and the full history
+ok 429 - CR-205: fail-closed v1.6.28 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.227706
+  ...
+# Subtest: CR-205: fail-closed v1.6.29 same-draw addition uses the shared board, its own method notes and the full history
+ok 430 - CR-205: fail-closed v1.6.29 same-draw addition uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.23435
+  ...
+# Subtest: CR-205: fail-closed v1.6.30 cost-rule release uses the shared board, its own method notes and the full history
+ok 431 - CR-205: fail-closed v1.6.30 cost-rule release uses the shared board, its own method notes and the full history
+  ---
+  duration_ms: 1.139679
+  ...
+# Subtest: CR-205: v1.7.1 same-draw additions retain the complete shared board, method notes and history
+ok 432 - CR-205: v1.7.1 same-draw additions retain the complete shared board, method notes and history
+  ---
+  duration_ms: 1.042233
+  ...
+# Subtest: CR-205: v1.7.2 same-draw additions retain the complete shared board, method notes and history
+ok 433 - CR-205: v1.7.2 same-draw additions retain the complete shared board, method notes and history
+  ---
+  duration_ms: 3.772606
+  ...
+# Subtest: CR-205: v1.7.3 GPU replacement retains the shared board, method notes and history
+ok 434 - CR-205: v1.7.3 GPU replacement retains the shared board, method notes and history
+  ---
+  duration_ms: 2.844102
+  ...
+# Subtest: CR-205: v1.7.4 self-hosted addition retains shared board, method notes and history
+ok 435 - CR-205: v1.7.4 self-hosted addition retains shared board, method notes and history
+  ---
+  duration_ms: 1.37935
+  ...
+# Subtest: CR-205: every versioned JevBench route is covered by this test
+ok 436 - CR-205: every versioned JevBench route is covered by this test
+  ---
+  duration_ms: 2.529309
+  ...
+# Subtest: CR-205: the board sections are fed by the pinned v1.5 release artifact
+ok 437 - CR-205: the board sections are fed by the pinned v1.5 release artifact
+  ---
+  duration_ms: 28.664329
+  ...
+# Subtest: CR-205: v1.7.5 self-hosted addition retains shared board, method notes and history
+ok 438 - CR-205: v1.7.5 self-hosted addition retains shared board, method notes and history
+  ---
+  duration_ms: 1.185321
+  ...
+# Subtest: CR-205: v1.7.6 self-hosted addition retains shared board, method notes and history
+ok 439 - CR-205: v1.7.6 self-hosted addition retains shared board, method notes and history
+  ---
+  duration_ms: 0.708232
+  ...
+# Subtest: CR-205: v1.7.7 self-hosted addition retains shared board, method notes and history
+ok 440 - CR-205: v1.7.7 self-hosted addition retains shared board, method notes and history
+  ---
+  duration_ms: 0.813002
+  ...
+# Subtest: CR-205: v1.7.8 self-hosted addition retains shared board, method notes and history
+ok 441 - CR-205: v1.7.8 self-hosted addition retains shared board, method notes and history
+  ---
+  duration_ms: 1.429421
+  ...
+# Subtest: CR-205: v1.7.9 addendum retains shared board, method notes and history
+ok 442 - CR-205: v1.7.9 addendum retains shared board, method notes and history
+  ---
+  duration_ms: 0.978746
+  ...
+# Subtest: CR-21.1: one Benchmaxxing row per model family; variants share the verdict
+ok 443 - CR-21.1: one Benchmaxxing row per model family; variants share the verdict
+  ---
+  duration_ms: 2948.521943
+  ...
+# Subtest: CR-213: 5/5 solid, 4/5 half-filled, 3/7 or fewer hollow
+ok 444 - CR-213: 5/5 solid, 4/5 half-filled, 3/7 or fewer hollow
+  ---
+  duration_ms: 2.349879
+  ...
+# Subtest: CR-213: incomplete Composites are plotted by default, and the old stored opt-out is dropped
+ok 445 - CR-213: incomplete Composites are plotted by default, and the old stored opt-out is dropped
+  ---
+  duration_ms: 12.353521
+  ...
+# Subtest: CR-213: the Pareto line connects across incomplete models
+ok 446 - CR-213: the Pareto line connects across incomplete models
+  ---
+  duration_ms: 2.641075
+  ...
+# Subtest: CR-213: the value map puts incomplete points on the green line and explains the markers
+ok 447 - CR-213: the value map puts incomplete points on the green line and explains the markers
+  ---
+  duration_ms: 3.428686
+  ...
+# Subtest: CR-225 preserves all existing measurements and all three top fives
+ok 448 - CR-225 preserves all existing measurements and all three top fives
+  ---
+  duration_ms: 42.081926
+  ...
+# Subtest: CR-225 partial Decision-4B has no score/rank/axes and is distinct from FlyMyJev
+ok 449 - CR-225 partial Decision-4B has no score/rank/axes and is distinct from FlyMyJev
+  ---
+  duration_ms: 0.420605
+  ...
+# Subtest: CR-225 binds independent mmBERT release adoption and honest API/CPU disclosures
+ok 450 - CR-225 binds independent mmBERT release adoption and honest API/CPU disclosures
+  ---
+  duration_ms: 6.548592
+  ...
+# Subtest: CR-228 preserves all existing measurements and all three top fives
+ok 451 - CR-228 preserves all existing measurements and all three top fives
+  ---
+  duration_ms: 43.224721
+  ...
+# Subtest: CR-228 binds complete native Manchego coverage, exposure, estimated cost and independent provenance
+ok 452 - CR-228 binds complete native Manchego coverage, exposure, estimated cost and independent provenance
+  ---
+  duration_ms: 4.403674
+  ...
+# Subtest: CR-241: every benchmark page renders inside the Benchmark Heaven layout and is in the menu
+ok 453 - CR-241: every benchmark page renders inside the Benchmark Heaven layout and is in the menu
+  ---
+  duration_ms: 10.529397
+  ...
+# Subtest: CR-241: the public ImageJevBench page keeps the full v0.1.4 structure and model list
+ok 454 - CR-241: the public ImageJevBench page keeps the full v0.1.4 structure and model list
+  ---
+  duration_ms: 117.573962
+  ...
+# Subtest: CR-241: ImageJevBench v0.2 stays on the hidden noindex preview only
+ok 455 - CR-241: ImageJevBench v0.2 stays on the hidden noindex preview only
+  ---
+  duration_ms: 3.433376
+  ...
+# Subtest: CR-248: legacy classifier output stays byte-identical to 0f399889
+ok 456 - CR-248: legacy classifier output stays byte-identical to 0f399889
+  ---
+  duration_ms: 62.779986
+  ...
+# Subtest: CR-248: explicit limits need no reference row and use both cap boundaries
+ok 457 - CR-248: explicit limits need no reference row and use both cap boundaries
+  ---
+  duration_ms: 1.734974
+  ...
+# Subtest: CR-248: traffic lights include the reference in green and cap in amber
+ok 458 - CR-248: traffic lights include the reference in green and cap in amber
+  ---
+  duration_ms: 0.251034
+  ...
+# Subtest: CR-248: Spearman averages tied ranks and ignores missing pairs
+ok 459 - CR-248: Spearman averages tied ranks and ignores missing pairs
+  ---
+  duration_ms: 8.799333
+  ...
+# Subtest: CR-248: generic headline renders JevBench Capability Score by default and separate accessible bars
+ok 460 - CR-248: generic headline renders JevBench Capability Score by default and separate accessible bars
+  ---
+  duration_ms: 0.867793
+  ...
+# Subtest: CR-248: alternative cost is rescored live and ranked against other current scores
+ok 461 - CR-248: alternative cost is rescored live and ranked against other current scores
+  ---
+  duration_ms: 2.342464
+  ...
+# Subtest: CR-250: Wity-1 keeps its API price and stays inside the cost cap at the base-model price
+ok 462 - CR-250: Wity-1 keeps its API price and stays inside the cost cap at the base-model price
+  ---
+  duration_ms: 9.368315
+  ...
+# Subtest: CR-250: capability rows show the API tag and the base-price eligibility note with a tooltip
+ok 463 - CR-250: capability rows show the API tag and the base-price eligibility note with a tooltip
+  ---
+  duration_ms: 0.45814
+  ...
+# Subtest: CR-251 validation: a minimal submission is accepted and normalised
+ok 464 - CR-251 validation: a minimal submission is accepted and normalised
+  ---
+  duration_ms: 5.274433
+  ...
+# Subtest: CR-251 validation: model name, links and the at-least-one-link rule
+ok 465 - CR-251 validation: model name, links and the at-least-one-link rule
+  ---
+  duration_ms: 1.43885
+  ...
+# Subtest: CR-251 validation: API URL must be a public https host
+ok 466 - CR-251 validation: API URL must be a public https host
+  ---
+  duration_ms: 1.380182
+  ...
+# Subtest: CR-251 validation: an API key needs an API URL and stays within 4096
+ok 467 - CR-251 validation: an API key needs an API URL and stays within 4096
+  ---
+  duration_ms: 0.468651
+  ...
+# Subtest: CR-251 validation: secrets in the description are rejected
+ok 468 - CR-251 validation: secrets in the description are rejected
+  ---
+  duration_ms: 0.395875
+  ...
+# Subtest: CR-251 validation: email, X handle, benchmarks, honeypot, id
+ok 469 - CR-251 validation: email, X handle, benchmarks, honeypot, id
+  ---
+  duration_ms: 0.717241
+  ...
+# Subtest: CR-251 validation: a follow-up must be one of the current leaderboard options
+ok 470 - CR-251 validation: a follow-up must be one of the current leaderboard options
+  ---
+  duration_ms: 0.442929
+  ...
+# Subtest: CR-251 fast lane: subset, pricing, audio exclusion, required choices
+ok 471 - CR-251 fast lane: subset, pricing, audio exclusion, required choices
+  ---
+  duration_ms: 0.623202
+  ...
+# Subtest: CR-251 fast lane: the mapped priority request passes the existing validator and carries no secret
+ok 472 - CR-251 fast lane: the mapped priority request passes the existing validator and carries no secret
+  ---
+  duration_ms: 1.925186
+  ...
+# Subtest: CR-251 form token: too fast, expired, tampered, wrong secret
+ok 473 - CR-251 form token: too fast, expired, tampered, wrong secret
+  ---
+  duration_ms: 1.585283
+  ...
+# Subtest: CR-251 ip hash: salted, per day, first forwarded address
+ok 474 - CR-251 ip hash: salted, per day, first forwarded address
+  ---
+  duration_ms: 1.013486
+  ...
+# Subtest: CR-251 API-key encryption: round trip, no plaintext, tamper fails, PEM with literal \\n
+ok 475 - CR-251 API-key encryption: round trip, no plaintext, tamper fails, PEM with literal \\n
+  ---
+  duration_ms: 427.235748
+  ...
+# Submission follow-ups: 2 current ranked JevBench rows
+# Subtest: CR-251 follow-up options read the built current board without replaying the release chain
+ok 476 - CR-251 follow-up options read the built current board without replaying the release chain
+  ---
+  duration_ms: 185.666717
+  ...
+# Subtest: CR-630 snapshot generation refuses empty, invalid or duplicate ranked rows
+ok 477 - CR-630 snapshot generation refuses empty, invalid or duplicate ranked rows
+  ---
+  duration_ms: 0.984848
+  ...
+# Subtest: CR-251 slow-schedule notice: not at rank 10, shown from rank 11
+ok 478 - CR-251 slow-schedule notice: not at rank 10, shown from rank 11
+  ---
+  duration_ms: 0.493742
+  ...
+# Subtest: CR-251 site wiring: sitemap, menus, benchmark-page links and the re-evaluation paragraph
+ok 479 - CR-251 site wiring: sitemap, menus, benchmark-page links and the re-evaluation paragraph
+  ---
+  duration_ms: 4.269114
+  ...
+# Subtest: CR-251 schema: the runtime copy equals the migration and stays idempotent
+ok 480 - CR-251 schema: the runtime copy equals the migration and stays idempotent
+  ---
+  duration_ms: 2.015468
+  ...
+# Subtest: CR-903 rejects paused paid text submissions before storing the request or encrypting an API key
+ok 481 - CR-903 rejects paused paid text submissions before storing the request or encrypting an API key
+  ---
+  duration_ms: 1.097164
+  ...
+# Subtest: CR-251 admin access: only listed emails, case-insensitive
+ok 482 - CR-251 admin access: only listed emails, case-insensitive
+  ---
+  duration_ms: 0.415785
+  ...
+# Subtest: top 10 are always re-measured on a refresh
+ok 483 - top 10 are always re-measured on a refresh
+  ---
+  duration_ms: 4.578496
+  ...
+# Subtest: rank 11 is carried on refresh 1 and 2 and due on the 3rd
+ok 484 - rank 11 is carried on refresh 1 and 2 and due on the 3rd
+  ---
+  duration_ms: 1.247766
+  ...
+# Subtest: a row older than 30 days is due even on refresh 1
+ok 485 - a row older than 30 days is due even on refresh 1
+  ---
+  duration_ms: 0.525886
+  ...
+# Subtest: method_change re-measures every row and resets the cadence
+ok 486 - method_change re-measures every row and resets the cadence
+  ---
+  duration_ms: 0.341245
+  ...
+# Subtest: addendum measures nothing but paid and new entrants, and leaves the counter alone
+ok 487 - addendum measures nothing but paid and new entrants, and leaves the counter alone
+  ---
+  duration_ms: 0.687621
+  ...
+# Subtest: paid rows are re-measured in a refresh even if they would be carried
+ok 488 - paid rows are re-measured in a refresh even if they would be carried
+  ---
+  duration_ms: 0.358991
+  ...
+# Subtest: new entrants: fast lane first, then FIFO
+ok 489 - new entrants: fast lane first, then FIFO
+  ---
+  duration_ms: 1.36413
+  ...
+# Subtest: never-measured rows are measured
+ok 490 - never-measured rows are measured
+  ---
+  duration_ms: 0.357999
+  ...
+# Subtest: ledger update marks measured rows and new entrants, keeps carried rows, does not mutate its input
+ok 491 - ledger update marks measured rows and new entrants, keeps carried rows, does not mutate its input
+  ---
+  duration_ms: 0.854616
+  ...
+# Subtest: invalid input is rejected
+ok 492 - invalid input is rejected
+  ---
+  duration_ms: 0.635907
+  ...
+# Subtest: real data: every benchmark plans with exactly min(10, n) top_n rows and a seeded ledger
+ok 493 - real data: every benchmark plans with exactly min(10, n) top_n rows and a seeded ledger
+  ---
+  duration_ms: 43.964447
+  ...
+# Subtest: policy file is the binding lead decision
+ok 494 - policy file is the binding lead decision
+  ---
+  duration_ms: 1.061112
+  ...
+# Subtest: CR-254 fallbacks require a cited label and never infer missing bases or inherited keys
+ok 495 - CR-254 fallbacks require a cited label and never infer missing bases or inherited keys
+  ---
+  duration_ms: 4.240897
+  ...
+# Subtest: CR-254 rendered citations survive undisclosed status, and author notes remain visible
+ok 496 - CR-254 rendered citations survive undisclosed status, and author notes remain visible
+  ---
+  duration_ms: 11.126887
+  ...
+# Subtest: CR-254 metadata covers current text and Image rosters, with citations on every disclosed base
+ok 497 - CR-254 metadata covers current text and Image rosters, with citations on every disclosed base
+  ---
+  duration_ms: 162.182783
+  ...
+# Subtest: CR-254 separate provenance API exposes both scopes and leaves exact hashed result bytes intact
+ok 498 - CR-254 separate provenance API exposes both scopes and leaves exact hashed result bytes intact
+  ---
+  duration_ms: 375.919556
+  ...
+# Subtest: CR-254 every Image detail route renders published rank, axes, cost, latency and cited provenance
+ok 499 - CR-254 every Image detail route renders published rank, axes, cost, latency and cited provenance
+  ---
+  duration_ms: 17190.746355
+  ...
+# Subtest: CR-254 every text detail branch and shared leaderboard surface includes the display
+ok 500 - CR-254 every text detail branch and shared leaderboard surface includes the display
+  ---
+  duration_ms: 3.45554
+  ...
+# Subtest: CR-254 shared Image chart and table preserve scope, source and detail links for all rows
+ok 501 - CR-254 shared Image chart and table preserve scope, source and detail links for all rows
+  ---
+  duration_ms: 114.178865
+  ...
+# Subtest: CR-254 all current text rows, including unranked listings, keep scoped provenance
+ok 502 - CR-254 all current text rows, including unranked listings, keep scoped provenance
+  ---
+  duration_ms: 76.861046
+  ...
+# Subtest: CR-254 Image Capability tooltips render scoped provenance and citations for the entire roster
+ok 503 - CR-254 Image Capability tooltips render scoped provenance and citations for the entire roster
+  ---
+  duration_ms: 94.77788
+  ...
+# Subtest: CR-256: URL defaults are omitted, aliases parse, and unrelated params and hash survive
+ok 504 - CR-256: URL defaults are omitted, aliases parse, and unrelated params and hash survive
+  ---
+  duration_ms: 5.668815
+  ...
+# Subtest: CR-256: invalid and out-of-range URLs default; slider clamping and labels are stable
+ok 505 - CR-256: invalid and out-of-range URLs default; slider clamping and labels are stable
+  ---
+  duration_ms: 0.411817
+  ...
+# Subtest: CR-256: cost 3.2 admits a 3× system without relaxing latency
+ok 506 - CR-256: cost 3.2 admits a 3× system without relaxing latency
+  ---
+  duration_ms: 18.902964
+  ...
+# Subtest: CR-256: independent factors include boundaries and report the correct axis cap
+ok 507 - CR-256: independent factors include boundaries and report the correct axis cap
+  ---
+  duration_ms: 1.57382
+  ...
+# Subtest: CR-256: no caps admit known measurements and Speed fallbacks, excluding missing data
+ok 508 - CR-256: no caps admit known measurements and Speed fallbacks, excluding missing data
+  ---
+  duration_ms: 0.902703
+  ...
+# Subtest: CR-256: no-cap traffic lights never become red; unknown remains unknown
+ok 509 - CR-256: no-cap traffic lights never become red; unknown remains unknown
+  ---
+  duration_ms: 0.304602
+  ...
+# Subtest: CR-256: ImageJev absolute limits retain the anchor and scale each selected factor
+ok 510 - CR-256: ImageJev absolute limits retain the anchor and scale each selected factor
+  ---
+  duration_ms: 124.536134
+  ...
+# Subtest: CR-256: official defaults omit new keys and preserve the published classifier hashes
+ok 511 - CR-256: official defaults omit new keys and preserve the published classifier hashes
+  ---
+  duration_ms: 65.890202
+  ...
+# Subtest: CR-256: client ranking exposes caps, custom notes, and URL reads/writes; server view is separate
+ok 512 - CR-256: client ranking exposes caps, custom notes, and URL reads/writes; server view is separate
+  ---
+  duration_ms: 2.32541
+  ...
+# Subtest: CR-256: the screenshot numbers are the harmonic mean times the weight-0 Cost gate
+ok 513 - CR-256: the screenshot numbers are the harmonic mean times the weight-0 Cost gate
+  ---
+  duration_ms: 4.25212
+  ...
+# Subtest: CR-256: shown gates explain every score exactly, for presets and custom weights, both scorers
+ok 514 - CR-256: shown gates explain every score exactly, for presets and custom weights, both scorers
+  ---
+  duration_ms: 33.729782
+  ...
+# Subtest: CR-256: "Intelligence only" equals the Intelligence column except for rows with a shown gate
+ok 515 - CR-256: "Intelligence only" equals the Intelligence column except for rows with a shown gate
+  ---
+  duration_ms: 1.721517
+  ...
+# Subtest: CR-256: the v1.4 scorer drops a gate together with its weight-0 axis
+ok 516 - CR-256: the v1.4 scorer drops a gate together with its weight-0 axis
+  ---
+  duration_ms: 0.247527
+  ...
+# Subtest: CR-256: the board names the gates in the row tag, the weights panel and the method notes
+ok 517 - CR-256: the board names the gates in the row tag, the weights panel and the method notes
+  ---
+  duration_ms: 1.873853
+  ...
+# Subtest: CR-257: every JevBench release page from v1.5.0 on is covered by a category artifact
+ok 518 - CR-257: every JevBench release page from v1.5.0 on is covered by a category artifact
+  ---
+  duration_ms: 12.735528
+  ...
+# Subtest: CR-257: the live JevBench release has category values for every ranked system
+ok 519 - CR-257: the live JevBench release has category values for every ranked system
+  ---
+  duration_ms: 309.995075
+  ...
+# Subtest: CR-257: the live ImageJevBench release has category values for every ranked system
+ok 520 - CR-257: the live ImageJevBench release has category values for every ranked system
+  ---
+  duration_ms: 91.373201
+  ...
+# Subtest: CR-257: both compare views receive the categories and draw the two category radars
+ok 521 - CR-257: both compare views receive the categories and draw the two category radars
+  ---
+  duration_ms: 2.559972
+  ...
+# Subtest: CR-257: category artifacts are aggregate-only and internally consistent
+ok 522 - CR-257: category artifacts are aggregate-only and internally consistent
+  ---
+  duration_ms: 8.572557
+  ...
+# Subtest: ImageJevBench v0.3 publishes image-type and use-case cells only with at least 30 scored items
+ok 523 - ImageJevBench v0.3 publishes image-type and use-case cells only with at least 30 scored items
+  ---
+  duration_ms: 4.342812
+  ...
+# Subtest: every withheld cell carries the row's last measurement date on the compare radars
+ok 524 - every withheld cell carries the row's last measurement date on the compare radars
+  ---
+  duration_ms: 1.734082
+  ...
+# Subtest: the gate catches an under-floor cell and an unrecorded gap
+ok 525 - the gate catches an under-floor cell and an unrecorded gap
+  ---
+  duration_ms: 31.576928
+  ...
+# Subtest: v1.8.11: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 526 - v1.8.11: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 15649.758107
+  ...
+# Subtest: v1.8.11: candidate display JSON removes small row breakdowns without changing the stored release
+ok 527 - v1.8.11: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 16227.322453
+  ...
+# Subtest: v1.8.11: precomputed All-data JSON has no small row breakdowns
+ok 528 - v1.8.11: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 61.974859
+  ...
+# Subtest: v1.8.11: published All-data input has no small row breakdowns
+ok 529 - v1.8.11: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 169.084216
+  ...
+# Subtest: v1.8.12: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 530 - v1.8.12: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 15747.082502
+  ...
+# Subtest: v1.8.12: candidate display JSON removes small row breakdowns without changing the stored release
+ok 531 - v1.8.12: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 17489.995589
+  ...
+# Subtest: v1.8.12: precomputed All-data JSON has no small row breakdowns
+ok 532 - v1.8.12: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 137.40885
+  ...
+# Subtest: v1.8.12: published All-data input has no small row breakdowns
+ok 533 - v1.8.12: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 193.4688
+  ...
+# Subtest: v1.8.12: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 534 - v1.8.12: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 16018.142832
+  ...
+# Subtest: v1.8.13: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 535 - v1.8.13: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 16818.455596
+  ...
+# Subtest: v1.8.13: candidate display JSON removes small row breakdowns without changing the stored release
+ok 536 - v1.8.13: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 16597.781839
+  ...
+# Subtest: v1.8.13: precomputed All-data JSON has no small row breakdowns
+ok 537 - v1.8.13: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 106.753883
+  ...
+# Subtest: v1.8.13: published All-data input has no small row breakdowns
+ok 538 - v1.8.13: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 164.777917
+  ...
+# Subtest: v1.8.13: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 539 - v1.8.13: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 16188.615439
+  ...
+# Subtest: v1.8.14: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 540 - v1.8.14: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 17937.623216
+  ...
+# Subtest: v1.8.14: candidate display JSON removes small row breakdowns without changing the stored release
+ok 541 - v1.8.14: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 18629.367264
+  ...
+# Subtest: v1.8.14: precomputed All-data JSON has no small row breakdowns
+ok 542 - v1.8.14: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 124.87632
+  ...
+# Subtest: v1.8.14: published All-data input has no small row breakdowns
+ok 543 - v1.8.14: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 206.662428
+  ...
+# Subtest: v1.8.14: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 544 - v1.8.14: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 17562.239467
+  ...
+# Subtest: v1.8.15: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 545 - v1.8.15: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 16959.204095
+  ...
+# Subtest: v1.8.15: candidate display JSON removes small row breakdowns without changing the stored release
+ok 546 - v1.8.15: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 19188.071023
+  ...
+# Subtest: v1.8.15: precomputed All-data JSON has no small row breakdowns
+ok 547 - v1.8.15: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 121.78953
+  ...
+# Subtest: v1.8.15: published All-data input has no small row breakdowns
+ok 548 - v1.8.15: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 194.832779
+  ...
+# Subtest: v1.8.15: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 549 - v1.8.15: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 16589.082916
+  ...
+# Subtest: v1.8.16: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 550 - v1.8.16: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 18059.645021
+  ...
+# Subtest: v1.8.16: candidate display JSON removes small row breakdowns without changing the stored release
+ok 551 - v1.8.16: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 18567.721675
+  ...
+# Subtest: v1.8.16: precomputed All-data JSON has no small row breakdowns
+ok 552 - v1.8.16: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 102.762407
+  ...
+# Subtest: v1.8.16: published All-data input has no small row breakdowns
+ok 553 - v1.8.16: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 217.451316
+  ...
+# Subtest: v1.8.16: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 554 - v1.8.16: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 17047.530756
+  ...
+# Subtest: v1.8.17: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 555 - v1.8.17: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 18598.983258
+  ...
+# Subtest: v1.8.17: candidate display JSON removes small row breakdowns without changing the stored release
+ok 556 - v1.8.17: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 19976.231003
+  ...
+# Subtest: v1.8.17: precomputed All-data JSON has no small row breakdowns
+ok 557 - v1.8.17: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 102.319037
+  ...
+# Subtest: v1.8.17: published All-data input has no small row breakdowns
+ok 558 - v1.8.17: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 164.301913
+  ...
+# Subtest: v1.8.17: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 559 - v1.8.17: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 17980.038322
+  ...
+# Subtest: v1.8.18: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 560 - v1.8.18: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 18804.999452
+  ...
+# Subtest: v1.8.18: candidate display JSON removes small row breakdowns without changing the stored release
+ok 561 - v1.8.18: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 19283.853557
+  ...
+# Subtest: v1.8.18: precomputed All-data JSON has no small row breakdowns
+ok 562 - v1.8.18: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 96.900885
+  ...
+# Subtest: v1.8.18: published All-data input has no small row breakdowns
+ok 563 - v1.8.18: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 187.554884
+  ...
+# Subtest: v1.8.18: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 564 - v1.8.18: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 18029.108454
+  ...
+# Subtest: v1.8.19: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 565 - v1.8.19: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 19429.894293
+  ...
+# Subtest: v1.8.19: candidate display JSON removes small row breakdowns without changing the stored release
+ok 566 - v1.8.19: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 19234.756449
+  ...
+# Subtest: v1.8.19: precomputed All-data JSON has no small row breakdowns
+ok 567 - v1.8.19: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 85.325557
+  ...
+# Subtest: v1.8.19: published All-data input has no small row breakdowns
+ok 568 - v1.8.19: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 160.057518
+  ...
+# Subtest: v1.8.19: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 569 - v1.8.19: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 17375.187977
+  ...
+# Subtest: v1.8.20: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 570 - v1.8.20: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 20766.664641
+  ...
+# Subtest: v1.8.20: candidate display JSON removes small row breakdowns without changing the stored release
+ok 571 - v1.8.20: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 18176.268757
+  ...
+# Subtest: v1.8.20: precomputed All-data JSON has no small row breakdowns
+ok 572 - v1.8.20: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 95.482356
+  ...
+# Subtest: v1.8.20: published All-data input has no small row breakdowns
+ok 573 - v1.8.20: published All-data input has no small row breakdowns
+  ---
+  duration_ms: 173.112117
+  ...
+# Subtest: v1.8.20: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 574 - v1.8.20: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 19049.044605
+  ...
+# Subtest: v1.8.21: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 575 - v1.8.21: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 18587.927107
+  ...
+# Subtest: v1.8.21: candidate display JSON removes small row breakdowns without changing the stored release
+ok 576 - v1.8.21: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 19944.54338
+  ...
+# Subtest: v1.8.21: precomputed All-data JSON has no small row breakdowns
+ok 577 - v1.8.21: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 124.550185
+  ...
+# Subtest: v1.8.21: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 578 - v1.8.21: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 18453.203279
+  ...
+# Subtest: v1.8.22: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 579 - v1.8.22: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 20495.481901
+  ...
+# Subtest: v1.8.22: candidate display JSON removes small row breakdowns without changing the stored release
+ok 580 - v1.8.22: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 19863.931619
+  ...
+# Subtest: v1.8.22: precomputed All-data JSON has no small row breakdowns
+ok 581 - v1.8.22: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 111.426389
+  ...
+# Subtest: v1.8.22: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 582 - v1.8.22: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 19426.498483
+  ...
+# Subtest: v1.8.23: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 583 - v1.8.23: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 20637.341938
+  ...
+# Subtest: v1.8.23: candidate display JSON removes small row breakdowns without changing the stored release
+ok 584 - v1.8.23: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 20040.916387
+  ...
+# Subtest: v1.8.23: precomputed All-data JSON has no small row breakdowns
+ok 585 - v1.8.23: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 149.539375
+  ...
+# Subtest: v1.8.23: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 586 - v1.8.23: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 20820.175363
+  ...
+# Subtest: v1.8.24: no listed row displays any topic, use-case or language cell below 30 scored items
+ok 587 - v1.8.24: no listed row displays any topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 21210.839869
+  ...
+# Subtest: v1.8.24: the two new hosted API rows display no family, topic, use-case or language cell below 30 scored items
+ok 588 - v1.8.24: the two new hosted API rows display no family, topic, use-case or language cell below 30 scored items
+  ---
+  duration_ms: 19290.206568
+  ...
+# Subtest: v1.8.24: candidate display JSON removes small row breakdowns without changing the stored release
+ok 589 - v1.8.24: candidate display JSON removes small row breakdowns without changing the stored release
+  ---
+  duration_ms: 20471.727179
+  ...
+# Subtest: v1.8.24: precomputed All-data JSON has no small row breakdowns
+ok 590 - v1.8.24: precomputed All-data JSON has no small row breakdowns
+  ---
+  duration_ms: 152.521537
+  ...
+# Subtest: v1.8.24: previous breakdowns are filtered at arbitrary depth in every dimension
+ok 591 - v1.8.24: previous breakdowns are filtered at arbitrary depth in every dimension
+  ---
+  duration_ms: 20649.356335
+  ...
+# Subtest: CR-268: theme tokens are defined as the dropdowns assume them
+ok 592 - CR-268: theme tokens are defined as the dropdowns assume them
+  ---
+  duration_ms: 10.251268
+  ...
+# Subtest: CR-268: JevCompareV14 SystemCombobox listbox is opaque, bordered, shadowed and stacked above the page
+ok 593 - CR-268: JevCompareV14 SystemCombobox listbox is opaque, bordered, shadowed and stacked above the page
+  ---
+  duration_ms: 2.106361
+  ...
+# Subtest: CR-268: ImageJevRadar SystemPicker listbox stays opaque and stacks at z-50
+ok 594 - CR-268: ImageJevRadar SystemPicker listbox stays opaque and stacks at z-50
+  ---
+  duration_ms: 2.807028
+  ...
+# Subtest: CR-268: the accent tint resolves through a registered Tailwind theme token
+ok 595 - CR-268: the accent tint resolves through a registered Tailwind theme token
+  ---
+  duration_ms: 2.693349
+  ...
+# Subtest: CR-269: the all-data table is absent from the rendered DOM while its disclosure is closed
+ok 596 - CR-269: the all-data table is absent from the rendered DOM while its disclosure is closed
+  ---
+  duration_ms: 9.072251
+  ...
+# Subtest: CR-269: the grid maps one row per artifact system plus not-measured roster rows
+ok 597 - CR-269: the grid maps one row per artifact system plus not-measured roster rows
+  ---
+  duration_ms: 15.799592
+  ...
+# Subtest: CR-269: cells carry the exact published values for a known ranked row
+ok 598 - CR-269: cells carry the exact published values for a known ranked row
+  ---
+  duration_ms: 10.949641
+  ...
+# Subtest: CR-269: every ranked row maps rank and score from its own artifact record
+ok 599 - CR-269: every ranked row maps rank and score from its own artifact record
+  ---
+  duration_ms: 11.934519
+  ...
+# Subtest: CR-269: category columns are dynamic from the supplied view, value and n per category
+ok 600 - CR-269: category columns are dynamic from the supplied view, value and n per category
+  ---
+  duration_ms: 11.144973
+  ...
+# Subtest: CR-269: a synthetic future language dimension appears as its own group
+ok 601 - CR-269: a synthetic future language dimension appears as its own group
+  ---
+  duration_ms: 11.314363
+  ...
+# Subtest: CR-269: missing values stay null and reasons are preserved, never invented
+ok 602 - CR-269: missing values stay null and reasons are preserved, never invented
+  ---
+  duration_ms: 9.842588
+  ...
+# Subtest: CR-269: eligibility and ratios come only from the supplied Jev-class metadata
+ok 603 - CR-269: eligibility and ratios come only from the supplied Jev-class metadata
+  ---
+  duration_ms: 35.038701
+  ...
+# Subtest: CR-269: first added comes from explicit metadata or previous-release keys, never invented
+ok 604 - CR-269: first added comes from explicit metadata or previous-release keys, never invented
+  ---
+  duration_ms: 35.14749
+  ...
+# Subtest: CR-269: family and row-level notes links require explicit metadata
+ok 605 - CR-269: family and row-level notes links require explicit metadata
+  ---
+  duration_ms: 7.156383
+  ...
+# Subtest: CR-269: metadata-driven price and parameter columns stay null without explicit values
+ok 606 - CR-269: metadata-driven price and parameter columns stay null without explicit values
+  ---
+  duration_ms: 4.925432
+  ...
+# Subtest: CR-269: multi-column sort is stable and empty cells sort last in both directions
+ok 607 - CR-269: multi-column sort is stable and empty cells sort last in both directions
+  ---
+  duration_ms: 2.313035
+  ...
+# Subtest: CR-269: text and numeric filters combine; missing cells never match an active filter
+ok 608 - CR-269: text and numeric filters combine; missing cells never match an active filter
+  ---
+  duration_ms: 25.083647
+  ...
+# Subtest: CR-269: CSV escapes per RFC 4180 and keeps missing cells empty
+ok 609 - CR-269: CSV escapes per RFC 4180 and keeps missing cells empty
+  ---
+  duration_ms: 1.052745
+  ...
+# Subtest: CR-269: every visible-by-default column is a real published value or an explicit optional field
+ok 610 - CR-269: every visible-by-default column is a real published value or an explicit optional field
+  ---
+  duration_ms: 9.94343
+  ...
+# Subtest: CR-269: filter metadata maps exact release fields and preserves missing parameter counts
+ok 611 - CR-269: filter metadata maps exact release fields and preserves missing parameter counts
+  ---
+  duration_ms: 3.290288
+  ...
+# Subtest: CR-269: documented base-model price floors and alternate tariffs remain distinct
+ok 612 - CR-269: documented base-model price floors and alternate tariffs remain distinct
+  ---
+  duration_ms: 0.807392
+  ...
+# Subtest: CR-269: eligibility uses caller-supplied cap result and keeps its reason
+ok 613 - CR-269: eligibility uses caller-supplied cap result and keeps its reason
+  ---
+  duration_ms: 1.687208
+  ...
+# Subtest: CR-269: addendum version and revision links are derived from artifact metadata
+ok 614 - CR-269: addendum version and revision links are derived from artifact metadata
+  ---
+  duration_ms: 0.723664
+  ...
+# Subtest: CR-269: not-measured roster entries are present without fabricated scores
+ok 615 - CR-269: not-measured roster entries are present without fabricated scores
+  ---
+  duration_ms: 0.645868
+  ...
+# Subtest: CR-269: equal weights preserve official scores/order and have no reset control
+ok 616 - CR-269: equal weights preserve official scores/order and have no reset control
+  ---
+  duration_ms: 133.458236
+  ...
+# Subtest: CR-269: every preset updates both slider groups, scores and normalized percentages
+ok 617 - CR-269: every preset updates both slider groups, scores and normalized percentages
+  ---
+  duration_ms: 409.534416
+  ...
+# Subtest: CR-269: restored 95/0/5/0 retains the Luna 57.3 and Canvas 75.3 weight-zero gates
+ok 618 - CR-269: restored 95/0/5/0 retains the Luna 57.3 and Canvas 75.3 weight-zero gates
+  ---
+  duration_ms: 100.299881
+  ...
+# Subtest: CR-269: non-100 totals normalize displayed shares to 100 without changing scoring ratios
+ok 619 - CR-269: non-100 totals normalize displayed shares to 100 without changing scoring ratios
+  ---
+  duration_ms: 117.699818
+  ...
+# Subtest: CR-269: rejecting all-zero keeps scores, URL and synchronized sliders with an accessible announcement
+ok 620 - CR-269: rejecting all-zero keeps scores, URL and synchronized sliders with an accessible announcement
+  ---
+  duration_ms: 239.211481
+  ...
+# Subtest: CR-269: custom and axis rows show consecutive visible positions and separately label unchanged official ranks
+ok 621 - CR-269: custom and axis rows show consecutive visible positions and separately label unchanged official ranks
+  ---
+  duration_ms: 400.118425
+  ...
+# Subtest: CR-269: reset buttons restore 25/25/25/25 and remove only w, preserving view, other query, hash and history state
+ok 622 - CR-269: reset buttons restore 25/25/25/25 and remove only w, preserving view, other query, hash and history state
+  ---
+  duration_ms: 257.966608
+  ...
+# Subtest: CR-269: URL restoration handles navigation between custom/axis and official states, rejecting invalid zero URLs
+ok 623 - CR-269: URL restoration handles navigation between custom/axis and official states, rejecting invalid zero URLs
+  ---
+  duration_ms: 182.829895
+  ...
+# Subtest: CR-277 v1.5.6 adds only the measured Vansa-3.4 row; every v1.5.5 row keeps its numbers
+ok 624 - CR-277 v1.5.6 adds only the measured Vansa-3.4 row; every v1.5.5 row keeps its numbers
+  ---
+  duration_ms: 18.329623
+  ...
+# Subtest: CR-277 Vansa row carries the delivered paid fast-lane aggregate exactly
+ok 625 - CR-277 Vansa row carries the delivered paid fast-lane aggregate exactly
+  ---
+  duration_ms: 1.430994
+  ...
+# Subtest: CR-277 Vansa is priced at its stated API price with a labelled base-reference alternative
+ok 626 - CR-277 Vansa is priced at its stated API price with a labelled base-reference alternative
+  ---
+  duration_ms: 4.91922
+  ...
+# Subtest: CR-277 base model is shown as developer self-reported, never as a cited public disclosure
+ok 627 - CR-277 base model is shown as developer self-reported, never as a cited public disclosure
+  ---
+  duration_ms: 0.647451
+  ...
+# Subtest: CR-277 both category radars include Vansa from the stored per-item aggregation
+ok 628 - CR-277 both category radars include Vansa from the stored per-item aggregation
+  ---
+  duration_ms: 15.078243
+  ...
+# Subtest: current feed shares the live page release pointer and exactly its published result keys
+ok 629 - current feed shares the live page release pointer and exactly its published result keys
+  ---
+  duration_ms: 10.653957
+  ...
+# Subtest: feed preserves published axes, composite ranks and price basis, and uses page Capability policy
+ok 630 - feed preserves published axes, composite ranks and price basis, and uses page Capability policy
+  ---
+  duration_ms: 2.644321
+  ...
+# Subtest: projection cannot publish item data or arbitrary nested draft fields
+ok 631 - projection cannot publish item data or arbitrary nested draft fields
+  ---
+  duration_ms: 26.22505
+  ...
+# Subtest: llms guidance advertises the current feed and compare keys; legacy response is marked
+ok 632 - llms guidance advertises the current feed and compare keys; legacy response is marked
+  ---
+  duration_ms: 6.056053
+  ...
+# Subtest: CR-281 adds exactly one measured row and preserves all prior values and protocol
+ok 633 - CR-281 adds exactly one measured row and preserves all prior values and protocol
+  ---
+  duration_ms: 172.72967
+  ...
+# Subtest: CR-281 exact ranks, eligibility, source hashes and unchanged top fives
+ok 634 - CR-281 exact ranks, eligibility, source hashes and unchanged top fives
+  ---
+  duration_ms: 14.450983
+  ...
+# Subtest: CR-281 Open-Jev retains its disclosed base reference
+ok 635 - CR-281 Open-Jev retains its disclosed base reference
+  ---
+  duration_ms: 0.606458
+  ...
+# Subtest: CR-281 radars retain prior systems and verify all 24 split/type/tier cells of each new row
+ok 636 - CR-281 radars retain prior systems and verify all 24 split/type/tier cells of each new row
+  ---
+  duration_ms: 12.649314
+  ...
+# Subtest: CR-29.3: a clear leader and a clear laggard get one tag each; ordinary max/min do not
+ok 637 - CR-29.3: a clear leader and a clear laggard get one tag each; ordinary max/min do not
+  ---
+  duration_ms: 2.750684
+  ...
+# Subtest: CR-29.3: direction-aware, ties, missing values and short rows
+ok 638 - CR-29.3: direction-aware, ties, missing values and short rows
+  ---
+  duration_ms: 0.376656
+  ...
+# Subtest: CR-31.2: every row gets a non-empty score-type sentence
+ok 639 - CR-31.2: every row gets a non-empty score-type sentence
+  ---
+  duration_ms: 0.479463
+  ...
+# Subtest: CR-33.1/33.2: shortlist columns sort high → low, keep models without a value as no data (never zero), Elo on a position scale
+ok 640 - CR-33.1/33.2: shortlist columns sort high → low, keep models without a value as no data (never zero), Elo on a position scale
+  ---
+  duration_ms: 0.790237
+  ...
+# Subtest: CR-28.1: the model-scoped matrix keeps every row any of those models has, re-indexed, and reports the catalog size
+ok 641 - CR-28.1: the model-scoped matrix keeps every row any of those models has, re-indexed, and reports the catalog size
+  ---
+  duration_ms: 0.52821
+  ...
+# Subtest: CR-40.2/40.3: the shortlist axis is zoomed by default with a stated range, zero baseline on request
+ok 642 - CR-40.2/40.3: the shortlist axis is zoomed by default with a stated range, zero baseline on request
+  ---
+  duration_ms: 0.740357
+  ...
+# Subtest: gate annotations name the reason without a false zero
+ok 643 - gate annotations name the reason without a false zero
+  ---
+  duration_ms: 2.566194
+  ...
+# Subtest: all ranking inline percentages use the shared three-decimal formatter
+ok 644 - all ranking inline percentages use the shared three-decimal formatter
+  ---
+  duration_ms: 0.620136
+  ...
+# Subtest: caps captions reflect each page’s chart wiring
+ok 645 - caps captions reflect each page’s chart wiring
+  ---
+  duration_ms: 0.564964
+  ...
+# Subtest: Image bubble weights use measured axes and preserve official scores and ranks
+ok 646 - Image bubble weights use measured axes and preserve official scores and ranks
+  ---
+  duration_ms: 11.767674
+  ...
+# Subtest: narrow detail modal accepts every button activation and returns focus on close
+ok 647 - narrow detail modal accepts every button activation and returns focus on close
+  ---
+  duration_ms: 0.7168
+  ...
+# Subtest: method heading has its own accessible id and the anchor stays on the section
+ok 648 - method heading has its own accessible id and the anchor stays on the section
+  ---
+  duration_ms: 0.415585
+  ...
+# Subtest: release hash wraps and history uses evergreen wording
+ok 649 - release hash wraps and history uses evergreen wording
+  ---
+  duration_ms: 0.591488
+  ...
+# Subtest: language coverage states the Sage public-only exception from the artifact
+ok 650 - language coverage states the Sage public-only exception from the artifact
+  ---
+  duration_ms: 0.375535
+  ...
+# Subtest: Core track labels include all core sources
+ok 651 - Core track labels include all core sources
+  ---
+  duration_ms: 0.39813
+  ...
+# Subtest: all-data families use disclosures while unknown rows retain their text and Wity stays private
+ok 652 - all-data families use disclosures while unknown rows retain their text and Wity stays private
+  ---
+  duration_ms: 15.031129
+  ...
+# Subtest: separator labels switch anchor when the full label cannot fit left
+ok 653 - separator labels switch anchor when the full label cannot fit left
+  ---
+  duration_ms: 0.347528
+  ...
+# Subtest: radarShape: complete = polygon, sparse = points, half with a run of 3 = lines along the run only
+ok 654 - radarShape: complete = polygon, sparse = points, half with a run of 3 = lines along the run only
+  ---
+  duration_ms: 3.768639
+  ...
+# Subtest: presentRuns finds maximal circular runs
+ok 655 - presentRuns finds maximal circular runs
+  ---
+  duration_ms: 0.279121
+  ...
+# Subtest: category radars plot only categories with at least 30 items; the rest are low-sample rows, "Other" never
+ok 656 - category radars plot only categories with at least 30 items; the rest are low-sample rows, "Other" never
+  ---
+  duration_ms: 1.900818
+  ...
+# Subtest: Jev 1.13.0 on the v1.6.0 use-case radar is points only (values on under half the spokes)
+ok 657 - Jev 1.13.0 on the v1.6.0 use-case radar is points only (values on under half the spokes)
+  ---
+  duration_ms: 0.473441
+  ...
+# Subtest: the compare view wires the rules: cell threshold, low-sample table, one-line note, no bridging
+ok 658 - the compare view wires the rules: cell threshold, low-sample table, one-line note, no bridging
+  ---
+  duration_ms: 1.696777
+  ...
+# Subtest: a well-measured category where one system answered fewer than 30 items is listed in the low-sample table
+ok 659 - a well-measured category where one system answered fewer than 30 items is listed in the low-sample table
+  ---
+  duration_ms: 0.627611
+  ...
+# Subtest: older radars (v1.2 topic radar, v1.4 compare) use the same n>=30 topic rule and the points-only note
+ok 660 - older radars (v1.2 topic radar, v1.4 compare) use the same n>=30 topic rule and the points-only note
+  ---
+  duration_ms: 0.669484
+  ...
+# Subtest: compare radars resolve system colours like the ranking and bubbles (no llm-baseline fallback)
+ok 661 - compare radars resolve system colours like the ranking and bubbles (no llm-baseline fallback)
+  ---
+  duration_ms: 1.004989
+  ...
+# Subtest: every cap URL edge case yields a finite bubble domain and valid tick arrays
+ok 662 - every cap URL edge case yields a finite bubble domain and valid tick arrays
+  ---
+  duration_ms: 3.776315
+  ...
+# Subtest: an uncapped limit neither draws a line nor widens the domain
+ok 663 - an uncapped limit neither draws a line nor widens the domain
+  ---
+  duration_ms: 2.879162
+  ...
+# Subtest: publicly documented base models are cited; wity stays undisclosed at the author request
+ok 664 - publicly documented base models are cited; wity stays undisclosed at the author request
+  ---
+  duration_ms: 0.879366
+  ...
+# Subtest: the two cap sliders sit in a wide grid whose labels never wrap
+ok 665 - the two cap sliders sit in a wide grid whose labels never wrap
+  ---
+  duration_ms: 0.480045
+  ...
+# Subtest: ImageJevBench uses the shared architecture axis and retains artifact classes
+ok 666 - ImageJevBench uses the shared architecture axis and retains artifact classes
+  ---
+  duration_ms: 10.310667
+  ...
+# Subtest: radars leave missing spokes as gaps marked n/a and never bridge or zero them
+ok 667 - radars leave missing spokes as gaps marked n/a and never bridge or zero them
+  ---
+  duration_ms: 0.631238
+  ...
+# Subtest: the language table draws no all-empty column and names the hidden languages
+ok 668 - the language table draws no all-empty column and names the hidden languages
+  ---
+  duration_ms: 0.750247
+  ...
+# Subtest: German page renders with German H1, lang wrapper and every top-15 key
+ok 669 - German page renders with German H1, lang wrapper and every top-15 key
+  ---
+  duration_ms: 2.876748
+  ...
+# Subtest: numbers use de-DE formatting
+ok 670 - numbers use de-DE formatting
+  ---
+  duration_ms: 0.367779
+  ...
+# Subtest: hreflang pair is reciprocal with x-default
+ok 671 - hreflang pair is reciprocal with x-default
+  ---
+  duration_ms: 27.290264
+  ...
+# Subtest: JSON-LD is valid German FAQPage/BreadcrumbList/Dataset
+ok 672 - JSON-LD is valid German FAQPage/BreadcrumbList/Dataset
+  ---
+  duration_ms: 0.766159
+  ...
+# Subtest: sitemap and llms.txt carry the German page
+ok 673 - sitemap and llms.txt carry the German page
+  ---
+  duration_ms: 0.588392
+  ...
+# Subtest: the API rule follows the measurement lane, flag or hosted endpoint
+ok 674 - the API rule follows the measurement lane, flag or hosted endpoint
+  ---
+  duration_ms: 1.844144
+  ...
+# Subtest: open scope: every system stays, API offerings and Jev are unranked, open weights re-numbered without gaps
+ok 675 - open scope: every system stays, API offerings and Jev are unranked, open weights re-numbered without gaps
+  ---
+  duration_ms: 248.861091
+  ...
+# Subtest: api scope: only hosted offerings plus Jev, ranked among themselves
+ok 676 - api scope: only hosted offerings plus Jev, ranked among themselves
+  ---
+  duration_ms: 159.529609
+  ...
+# Subtest: toggle keys cover every API row once and never the Jev reference
+ok 677 - toggle keys cover every API row once and never the Jev reference
+  ---
+  duration_ms: 139.406143
+  ...
+# Subtest: pages: /jev-models keeps its canonical and renders the open scope; /jev-models/api has its own canonical; sitemap and llms.txt list it
+ok 678 - pages: /jev-models keeps its canonical and renders the open scope; /jev-models/api has its own canonical; sitemap and llms.txt list it
+  ---
+  duration_ms: 1.35931
+  ...
+# Subtest: CR-292 (v1.6.30 display change): the main board says the only API models kept are two unranked Jev reference rows (\#10601, \#21825)
+ok 679 - CR-292 (v1.6.30 display change): the main board says the only API models kept are two unranked Jev reference rows (\#10601, \#21825)
+  ---
+  duration_ms: 0.219982
+  ...
+# Subtest: CR-292: the API toggle pill never shrinks on narrow screens
+ok 680 - CR-292: the API toggle pill never shrinks on narrow screens
+  ---
+  duration_ms: 0.315584
+  ...
+# Subtest: 1: the Jev reference row reads exactly as Florian asked
+ok 681 - 1: the Jev reference row reads exactly as Florian asked
+  ---
+  duration_ms: 2.023774
+  ...
+# Subtest: 2: ranking headings name the board (open weights / API offerings)
+ok 682 - 2: ranking headings name the board (open weights / API offerings)
+  ---
+  duration_ms: 0.598482
+  ...
+# Subtest: 3: the open board has one visible sentence on the split (API link + toggle) with an expandable why
+ok 683 - 3: the open board has one visible sentence on the split (API link + toggle) with an expandable why
+  ---
+  duration_ms: 0.467038
+  ...
+# Subtest: 4: the API board leads with the Composite and lists every API offering
+ok 684 - 4: the API board leads with the Composite and lists every API offering
+  ---
+  duration_ms: 277.412063
+  ...
+# Subtest: 5: long base-model notes become numbered footnotes; routine notes stay tooltips
+ok 685 - 5: long base-model notes become numbered footnotes; routine notes stay tooltips
+  ---
+  duration_ms: 2.129587
+  ...
+# Subtest: v1.7.2: the roster says why carried API rows were not re-run, without extrapolated scores
+ok 686 - v1.7.2: the roster says why carried API rows were not re-run, without extrapolated scores
+  ---
+  duration_ms: 0.339642
+  ...
+# Subtest: revision history names board v1.7.1 first; scores untouched (display-only files)
+ok 687 - revision history names board v1.7.1 first; scores untouched (display-only files)
+  ---
+  duration_ms: 0.37879
+  ...
+# Subtest: 1: API rows carry no base-model price alternative on the API board, but keep it on the open board
+ok 688 - 1: API rows carry no base-model price alternative on the API board, but keep it on the open board
+  ---
+  duration_ms: 236.02437
+  ...
+# Subtest: 2: display order interleaves unranked reference / API rows by score and keeps ranked order
+ok 689 - 2: display order interleaves unranked reference / API rows by score and keeps ranked order
+  ---
+  duration_ms: 0.444442
+  ...
+# Subtest: 3: on the open board with the toggle on, Jev and every API offering sit at their score position
+ok 690 - 3: on the open board with the toggle on, Jev and every API offering sit at their score position
+  ---
+  duration_ms: 181.560495
+  ...
+# Subtest: 4: the shared sort keeps interleaved listings in place; the board uses the display order; method + revision say so
+ok 691 - 4: the shared sort keeps interleaved listings in place; the board uses the display order; method + revision say so
+  ---
+  duration_ms: 2.4546
+  ...
+# Subtest: 5: the Fastino GLiNER-2.5-Decide footnote says why the score is low (model, not our request) in short
+ok 692 - 5: the Fastino GLiNER-2.5-Decide footnote says why the score is low (model, not our request) in short
+  ---
+  duration_ms: 2.883952
+  ...
+# Subtest: 1: public-set rows are complete, dated and above the answer floor; anchors are ranked v1.6.1 API rows
+ok 693 - 1: public-set rows are complete, dated and above the answer floor; anchors are ranked v1.6.1 API rows
+  ---
+  duration_ms: 214.42525
+  ...
+# Subtest: 2: anchors use the published Intelligence on public items (I_open) of the release
+ok 694 - 2: anchors use the published Intelligence on public items (I_open) of the release
+  ---
+  duration_ms: 146.856335
+  ...
+# Subtest: 3: shown only on the API board, unranked, linked from carried roster rows; ranking code does not read it
+ok 695 - 3: shown only on the API board, unranked, linked from carried roster rows; ranking code does not read it
+  ---
+  duration_ms: 1.58814
+  ...
+# Subtest: 4: demo endpoints use the rankings cost basis and x2 latency adjustment; pending rows are named
+ok 696 - 4: demo endpoints use the rankings cost basis and x2 latency adjustment; pending rows are named
+  ---
+  duration_ms: 153.288434
+  ...
+# Subtest: 1: one preliminary row per carried/new public-set row, unranked, with the data figures
+ok 697 - 1: one preliminary row per carried/new public-set row, unranked, with the data figures
+  ---
+  duration_ms: 236.424414
+  ...
+# Subtest: 2: ranked rows keep their order and ranks with preliminary and pending rows added
+ok 698 - 2: ranked rows keep their order and ranks with preliminary and pending rows added
+  ---
+  duration_ms: 188.51835
+  ...
+# Subtest: 3: the board wires extras into the API charts only, not the compare view; labels and revision
+ok 699 - 3: the board wires extras into the API charts only, not the compare view; labels and revision
+  ---
+  duration_ms: 1.524813
+  ...
+# Subtest: 1: every A4 row is added once with the lane figures unchanged; only the wrapper is unranked
+ok 700 - 1: every A4 row is added once with the lane figures unchanged; only the wrapper is unranked
+  ---
+  duration_ms: 2.425421
+  ...
+# Subtest: 2: API board ranks follow scores in every option and in Capability
+ok 701 - 2: API board ranks follow scores in every option and in Capability
+  ---
+  duration_ms: 2.380281
+  ...
+# Subtest: 3: the open-weights board is unchanged and A4 rows only appear there as toggled API offerings
+ok 702 - 3: the open-weights board is unchanged and A4 rows only appear there as toggled API offerings
+  ---
+  duration_ms: 9.880384
+  ...
+# Subtest: 4: measured rows leave the preliminary set; the route skips archived pages
+ok 703 - 4: measured rows leave the preliminary set; the route skips archived pages
+  ---
+  duration_ms: 3.631934
+  ...
+# Subtest: CR-303 impl-ui: 3D view follows the hidden-keys filter and its caption count
+ok 704 - CR-303 impl-ui: 3D view follows the hidden-keys filter and its caption count
+  ---
+  duration_ms: 2.516264
+  ...
+# Subtest: CR-303 impl-ui: compare labels api_offering and reference instead of "Partial run"
+ok 705 - CR-303 impl-ui: compare labels api_offering and reference instead of "Partial run"
+  ---
+  duration_ms: 1.711508
+  ...
+# Subtest: CR-303 impl-ui: ranking counts and Spearman n use the visible rows
+ok 706 - CR-303 impl-ui: ranking counts and Spearman n use the visible rows
+  ---
+  duration_ms: 0.471767
+  ...
+# Subtest: CR-303 impl-ui: selected release tab has a dedicated readable colour pair
+ok 707 - CR-303 impl-ui: selected release tab has a dedicated readable colour pair
+  ---
+  duration_ms: 0.951451
+  ...
+# Subtest: CR-303 impl-ui: cost chart last tick is end-anchored and the cap caption sits at the line foot
+ok 708 - CR-303 impl-ui: cost chart last tick is end-anchored and the cap caption sits at the line foot
+  ---
+  duration_ms: 0.420595
+  ...
+# Subtest: feed carries board and open-board rank next to the unchanged combined rank
+ok 709 - feed carries board and open-board rank next to the unchanged combined rank
+  ---
+  duration_ms: 583931.640353
+  ...

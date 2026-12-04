@@ -1,0 +1,505 @@
+{
+  "before_counts": {
+    "models": 949,
+    "families": 728,
+    "providers": 99,
+    "offers": 3023
+  },
+  "after_counts": {
+    "models": 968,
+    "families": 728,
+    "providers": 99,
+    "offers": 3159
+  },
+  "added_model_ids": [
+    "claude-fable-5.2::high",
+    "claude-fable-5.2::low",
+    "claude-fable-5.2::max",
+    "claude-fable-5.2::medium",
+    "claude-fable-5.2::xhigh",
+    "gemini-4-hydrogen::xhigh",
+    "gemini-4-neon::xhigh",
+    "glm-5.3-flash::max",
+    "gpt-6.2-astra::high",
+    "gpt-6.2-astra::low",
+    "gpt-6.2-astra::max",
+    "gpt-6.2-astra::medium",
+    "gpt-6.2-astra::xhigh",
+    "gpt-6.2-sol::high",
+    "gpt-6.2-sol::low",
+    "gpt-6.2-sol::max",
+    "gpt-6.2-sol::medium",
+    "gpt-6.2-sol::xhigh",
+    "muse-ember::max"
+  ],
+  "removed_model_ids": [],
+  "existing_model_changed_field_counts": {
+    "benchmarks": 50,
+    "coding_agent_results_v2_1": 23,
+    "aa_agentic_attachment_note": 15,
+    "designarena": 23,
+    "designarena_attachment_note": 23,
+    "epoch_eci_attachment_note": 35,
+    "has_benchmark": 8,
+    "token_efficiency": 3
+  },
+  "existing_model_changes": [
+    {
+      "model_id": "beam-1.0::default",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "claude-fable-5.1::high",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-fable-5.1::max",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-fable-5.2::default",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "claude-haiku-5.5::high",
+      "changed_fields": [
+        "benchmarks",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-haiku-5.5::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-opus-4.7::max",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-opus-4.7::medium",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5.5::high",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5.5::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5::high",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5::non-reasoning",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-4.6::max",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-4.6::medium",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5.5::high",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5.5::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1017::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "gemini-2.5-pro::default",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks"
+      ]
+    },
+    {
+      "model_id": "gemini-2.5-pro::openrouter",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks"
+      ]
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite::default",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gemini-3.1-flash-lite::openrouter",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "gemini-4-argon::high",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "gemini-4-carbon::high",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "gemini-4-hydrogen::default",
+      "changed_fields": [
+        "benchmarks",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "gemini-4-neon::default",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "glm-5.3-flash::default",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "glm-5.3::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "gpt-4.1-nano::default",
+      "changed_fields": [
+        "token_efficiency"
+      ]
+    },
+    {
+      "model_id": "gpt-4o-may-24::default",
+      "changed_fields": [
+        "token_efficiency"
+      ]
+    },
+    {
+      "model_id": "gpt-4o::default",
+      "changed_fields": [
+        "token_efficiency"
+      ]
+    },
+    {
+      "model_id": "gpt-5.2-codex::openrouter",
+      "changed_fields": [
+        "designarena",
+        "designarena_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "gpt-5.2-codex::xhigh",
+      "changed_fields": [
+        "designarena",
+        "designarena_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6-astra::high",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6-astra::max",
+      "changed_fields": [
+        "aa_agentic_attachment_note",
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6-luna::high",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6-luna::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6.1-sol::high",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6.1-sol::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6.1-terra::high",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6.1-terra::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "gpt-6.2-astra::default",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "gpt-6.2-sol::default",
+      "changed_fields": [
+        "benchmarks",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "grok-4.7::high",
+      "changed_fields": [
+        "benchmarks",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "grok-4.7::xhigh",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "kimi-k2.6::default",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "kimi-k2.6::reasoning",
+      "changed_fields": [
+        "benchmarks",
+        "designarena",
+        "designarena_attachment_note",
+        "epoch_eci_attachment_note"
+      ]
+    },
+    {
+      "model_id": "kimi-k3.1-pro::default",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "mistral-large-4::high",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "mistral-large-4::medium",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "muse-ember::default",
+      "changed_fields": [
+        "benchmarks",
+        "epoch_eci_attachment_note",
+        "has_benchmark"
+      ]
+    },
+    {
+      "model_id": "muse-spark-1.3::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "muse-wonder-full::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "muse-wonder::max",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "qwen3.8-max::default",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    },
+    {
+      "model_id": "step-5-preview::default",
+      "changed_fields": [
+        "benchmarks",
+        "coding_agent_results_v2_1"
+      ]
+    }
+  ],
+  "observations_added": [],
+  "observations_removed": []
+}

@@ -52,7 +52,7 @@ Training on JevBench's public split is allowed and should be declared with each 
   **Featured**, **Exclude Chinese providers**, **EU-hosted / approved equivalent only**, **Non-US provider only**,
   **TEE / confidential only**, plus
   provider- and model-checklist filters.
-- **Selectable scores**: **Composite** (five percentile slots: retained Coding Agent v1.4, general and Software Engineering ECI, and two DesignArena boards, with model-mean imputation plus a dominance-safe projection, 0–100, default), current **Coding Agent Index** (median across published harnesses for the exact model/effort variant), the OpenRouter-relayed **Agentic Index**, category scores, and DesignArena **Frontend** / **Full-Stack** Elo.
+- **Selectable scores**: **Composite** (five percentile slots: Coding Agent v2.1, general and Software Engineering ECI, and two DesignArena boards, with model-mean imputation plus a dominance-safe projection, 0–100, default), current **Coding Agent Index** (median across published harnesses for the exact model/effort variant), the OpenRouter-relayed **Agentic Index**, category scores, and DesignArena **Frontend** / **Full-Stack** Elo.
 - **Overview** — fully sortable table with per-column filters, **Has benchmark evidence**
   for Composite (or **Has score** for a direct metric) / **Has provider**
   toggles, and Excel-style **data bars** on score & cost.
@@ -144,7 +144,7 @@ audited per offer/model/region; an EU-capable provider does not make its US or g
 routes EU-hosted. Separately, `eu_policy_equivalent` admits only Azure Direct Global
 DeepSeek V4 Pro and Kimi K2.7 Code to the EU filter under this company&apos;s legal/business
 classification; inference may occur outside the EU and the flag is not a technical residency
-guarantee. The Composite uses five capability slots: retained AA Coding Agent v1.4,
+guarantee. The Composite uses five capability slots: AA Coding Agent v2.1,
 Epoch general ECI, Epoch Software Engineering ECI, DesignArena Frontend and DesignArena
 Full-Stack. Epoch ECI stays on its native scale in its own score view and is percentile-normalized
 inside the Composite. A DesignArena board qualifies with at least

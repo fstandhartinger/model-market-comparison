@@ -1,6 +1,6 @@
 // CR-760 (2026-11-16): Artificial Analysis Coding Agent Index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1,
 // SWE-Atlas-QnA-AA) is its own registry identity. v2.0 is frozen at its last capture (2026-11-13) like v1.4 and v1.5,
-// and no earlier value is ever merged, bridged or ranked with a v2.1 value. The Composite stays on v1.4.
+// and no earlier value is ever merged, bridged or ranked with a v2.1 value. The Composite uses v2.1 (CR-922).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -73,9 +73,11 @@ test('CR-760: the v2.1 collector refuses a v2.0 page, and the reviewed v2.1 page
   assert.throws(() => parseCodingAgents(html, v20snapshot), /never replace a different benchmark version/);
 });
 
-test('CR-760: the published dataset keeps v2.0 and v2.1 apart and the Composite on v1.4', async () => {
+test('CR-760: the published dataset keeps v2.0 and v2.1 apart and the Composite on v2.1', async () => {
   const ds = await json('data/dataset.json');
-  assert.equal(ds.source_status.aa_coding_agents.version, '1.4');
+  assert.equal(ds.source_status.aa_coding_agents.version, '1.4'); // historical identity retained
+  assert.equal(ds.source_status.aa_coding_agents_v2_1.version, '2.1');
+  assert.match(ds.source_status.aa_coding_agents_v2_1.note, /Composite coding input/);
   assert.equal(ds.source_status.aa_coding_agents_v2_0.status, 'retained');
   assert.equal(ds.source_status.aa_coding_agents_v2_0.collected_at, '2026-11-13');
   assert.equal(ds.source_status.aa_coding_agents_v2_1.version, '2.1');

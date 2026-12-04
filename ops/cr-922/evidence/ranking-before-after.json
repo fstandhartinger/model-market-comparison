@@ -1,0 +1,1848 @@
+{
+  "baseline_commit": "ed80c1d56",
+  "before": {
+    "generated_at": "2026-12-01T01:10:55.828Z",
+    "scorer": "composite-v4-fixed-reference",
+    "observations": {
+      "total": 66,
+      "joined": 35,
+      "unjoined": [
+        {
+          "name": "GPT-6.2 Sol (Medium)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Sol (Max)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Sol (Xhigh)",
+          "harness": "Codex"
+        },
+        {
+          "name": "Gemini 4 Neon (Xhigh)",
+          "harness": "Antigravity CLI"
+        },
+        {
+          "name": "GPT-6.2 Astra (Low)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Astra (High)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Astra (Max)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Astra (Medium)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Astra (Xhigh)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Sol (Low)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GPT-6.2 Sol (High)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Kimi Code CLI"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Claude Code"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Muse Code"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Copilot CLI"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Codex"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Mistral Vibe"
+        },
+        {
+          "name": "Gemini 4 Hydrogen (Xhigh)",
+          "harness": "Antigravity CLI"
+        },
+        {
+          "name": "Claude Fable 5.2 (Max, Default Fallback)",
+          "harness": "Claude Code"
+        },
+        {
+          "name": "Muse Ember (Max)",
+          "harness": "Muse Code"
+        },
+        {
+          "name": "Claude Fable 5.2 (Medium, Default Fallback)",
+          "harness": "Claude Code"
+        },
+        {
+          "name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+          "harness": "Claude Code"
+        },
+        {
+          "name": "Claude Fable 5.2 (Low, Default Fallback)",
+          "harness": "Claude Code"
+        },
+        {
+          "name": "Claude Fable 5.2 (High, Default Fallback)",
+          "harness": "Claude Code"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "mini-swe-agent"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Opencode"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Qwen Code"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Pi"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "Grok Build"
+        },
+        {
+          "name": "Claude Opus 5.5 Max + GPT-6 Luna High",
+          "harness": "Devin Fusion CLI"
+        },
+        {
+          "name": "GLM-5.3-Flash (Max)",
+          "harness": "DeepSeek Harness"
+        }
+      ]
+    },
+    "top20": [
+      {
+        "family_key": "claude-fable-5.1",
+        "name": "Claude Fable 5.1",
+        "composite": 97.7,
+        "model_id": "claude-fable-5.1::max",
+        "variant": "max",
+        "score_unrounded": 97.71533062623544,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 97.71533062623544,
+          "aa_coding_agent": 70.4,
+          "aa_agentic_index": null,
+          "epoch_eci": 166.94,
+          "epoch_eci_software": 168.56343062891645,
+          "designarena_frontend": 1307,
+          "designarena_fullstack": 1372,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "claude-fable-5.1::high",
+            "label": "Epoch ECI",
+            "note": "Attached from Claude Fable 5.1 (High, Default Fallback); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5.1::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "claude-fable-5.1::high",
+            "label": "Software ECI",
+            "note": "Attached from Claude Fable 5.1 (High, Default Fallback); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5.1::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "claude-fable-5.1::high",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Claude Fable 5.1 (High, Default Fallback); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5.1::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "claude-fable-5.1::high",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Claude Fable 5.1 (High, Default Fallback); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5.1::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-6-astra",
+        "name": "GPT 6 Astra",
+        "composite": 97.7,
+        "model_id": "gpt-6-astra::max",
+        "variant": "max",
+        "score_unrounded": 97.67667627943183,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 97.67667627943183,
+          "aa_coding_agent": 67,
+          "aa_agentic_index": null,
+          "epoch_eci": 169.09,
+          "epoch_eci_software": 168.47981471973418,
+          "designarena_frontend": 1351,
+          "designarena_fullstack": 1401,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-6-astra::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-6 Astra (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6-astra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "gpt-6-astra::high",
+            "label": "Software ECI",
+            "note": "Attached from GPT-6 Astra (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6-astra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (max), so it is attached to gpt-6-astra::max, exactly that catalog configuration."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "gpt-6-astra::xhigh",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from GPT-6 Astra (Xhigh); Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (xhigh), so it is attached to gpt-6-astra::xhigh, exactly that catalog configuration."
+          }
+        }
+      },
+      {
+        "family_key": "claude-opus-5",
+        "name": "Claude Opus 5",
+        "composite": 90.9,
+        "model_id": "claude-opus-5::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 90.8854545454482,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 90.8854545454482,
+          "aa_coding_agent": 68.1,
+          "aa_agentic_index": null,
+          "epoch_eci": 164.63,
+          "epoch_eci_software": 166.69350055217004,
+          "designarena_frontend": 1234,
+          "designarena_fullstack": 1357,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "claude-opus-5::non-reasoning",
+            "label": "Epoch ECI",
+            "note": "Attached from Opus 5 (none); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-5::non-reasoning, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "claude-opus-5::non-reasoning",
+            "label": "Software ECI",
+            "note": "Attached from Opus 5 (none); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-5::non-reasoning, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "claude-opus-5::non-reasoning",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Opus 5 (none); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-opus-5::non-reasoning, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "claude-opus-5::non-reasoning",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Opus 5 (none); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-opus-5::non-reasoning, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-fable-5",
+        "name": "Claude Fable 5",
+        "composite": 82,
+        "model_id": "claude-fable-5::max",
+        "variant": "max",
+        "score_unrounded": 82.02090909090005,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 82.02090909090005,
+          "aa_coding_agent": 67.2,
+          "aa_agentic_index": null,
+          "epoch_eci": 164.12,
+          "epoch_eci_software": 165.01864039196406,
+          "designarena_frontend": 1228,
+          "designarena_fullstack": 1327,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "claude-fable-5::high",
+            "label": "Epoch ECI",
+            "note": "Attached from Fable 5 (high) (with fallback); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "claude-fable-5::high",
+            "label": "Software ECI",
+            "note": "Attached from Fable 5 (high) (with fallback); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "claude-fable-5::high",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Fable 5 (high) (with fallback); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "claude-fable-5::high",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Fable 5 (high) (with fallback); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-5.6-sol",
+        "name": "GPT 5.6 Sol",
+        "composite": 76.8,
+        "model_id": "gpt-5.6-sol::max",
+        "variant": "max",
+        "score_unrounded": 76.83484848484848,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 76.83484848484848,
+          "aa_coding_agent": 65.1,
+          "aa_agentic_index": null,
+          "epoch_eci": 162.97,
+          "epoch_eci_software": 159.33611869796914,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-5.6-sol::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-5.6 Sol (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.6-sol::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "gpt-5.6-sol::high",
+            "label": "Software ECI",
+            "note": "Attached from GPT-5.6 Sol (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.6-sol::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "muse-spark-1.3",
+        "name": "Muse Spark 1.3",
+        "composite": 74.8,
+        "model_id": "muse-spark-1.3::max",
+        "variant": "max",
+        "score_unrounded": 74.81883542286869,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 74.81883542286869,
+          "aa_coding_agent": 68,
+          "aa_agentic_index": null,
+          "epoch_eci": 158.2,
+          "epoch_eci_software": 159.34853178743123,
+          "designarena_frontend": 1264,
+          "designarena_fullstack": 1341,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-spark-1.3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-spark-1.3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "muse-spark-1.3::xhigh",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Muse Spark 1.3 (Xhigh); Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (xhigh), so it is attached to muse-spark-1.3::xhigh, exactly that catalog configuration."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "muse-spark-1.3::xhigh",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Muse Spark 1.3 (Xhigh); Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (xhigh), so it is attached to muse-spark-1.3::xhigh, exactly that catalog configuration."
+          }
+        }
+      },
+      {
+        "family_key": "kimi-k3",
+        "name": "Kimi K3",
+        "composite": 73.8,
+        "model_id": "kimi-k3::default",
+        "variant": "default",
+        "score_unrounded": 73.76685904576493,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 73.76685904576493,
+          "aa_coding_agent": 62.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 158.55,
+          "epoch_eci_software": 160.87298934934088,
+          "designarena_frontend": 1265,
+          "designarena_fullstack": 1359,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "kimi-k3::max",
+            "label": "Epoch ECI",
+            "note": "Attached from Kimi K3 (Max); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to kimi-k3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "kimi-k3::max",
+            "label": "Software ECI",
+            "note": "Attached from Kimi K3 (Max); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to kimi-k3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "kimi-k3::max",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Kimi K3 (Max); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to kimi-k3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "kimi-k3::max",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Kimi K3 (Max); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to kimi-k3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-opus-4.8",
+        "name": "Claude Opus 4.8",
+        "composite": 66.2,
+        "model_id": "claude-opus-4.8::max",
+        "variant": "max",
+        "score_unrounded": 66.24693347722308,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 66.24693347722308,
+          "aa_coding_agent": 62.1,
+          "aa_agentic_index": null,
+          "epoch_eci": 159.87,
+          "epoch_eci_software": 163.7722947667262,
+          "designarena_frontend": 1199,
+          "designarena_fullstack": 1296,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "claude-opus-4.8::high",
+            "label": "Epoch ECI",
+            "note": "Attached from Opus 4.8 (high); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-4.8::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "claude-opus-4.8::high",
+            "label": "Software ECI",
+            "note": "Attached from Opus 4.8 (high); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-4.8::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "claude-opus-4.8::high",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Opus 4.8 (high); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-opus-4.8::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "claude-opus-4.8::high",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Opus 4.8 (high); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-opus-4.8::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-5.6-terra",
+        "name": "GPT 5.6 Terra",
+        "composite": 41.4,
+        "model_id": "gpt-5.6-terra::max",
+        "variant": "max",
+        "score_unrounded": 41.36499173670129,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 41.36499173670129,
+          "aa_coding_agent": 60.4,
+          "aa_agentic_index": null,
+          "epoch_eci": 160.74,
+          "epoch_eci_software": 159.32796855724487,
+          "designarena_frontend": 1086,
+          "designarena_fullstack": 1109,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-5.6-terra::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-5.6 Terra (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.6-terra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "gpt-5.6-terra::high",
+            "label": "Software ECI",
+            "note": "Attached from GPT-5.6 Terra (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.6-terra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "gpt-5.6-terra::high",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from GPT-5.6 Terra (High); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-5.6-terra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "gpt-5.6-terra::high",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from GPT-5.6 Terra (High); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-5.6-terra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "composite": 41.2,
+        "model_id": "gemini-3.8-flash::high",
+        "variant": "high",
+        "score_unrounded": 41.214633296092885,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 41.214633296092885,
+          "aa_coding_agent": 60.2,
+          "aa_agentic_index": 41.1,
+          "epoch_eci": 158.8,
+          "epoch_eci_software": 158.13093533420886,
+          "designarena_frontend": 1205,
+          "designarena_fullstack": 1286,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.8-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.8-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-3.8-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-3.8-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-5.5",
+        "name": "GPT 5.5",
+        "composite": 38.4,
+        "model_id": "gpt-5.5::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 38.42181818182723,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 38.42181818182723,
+          "aa_coding_agent": 61,
+          "aa_agentic_index": null,
+          "epoch_eci": 160.19,
+          "epoch_eci_software": 159.03326344535603,
+          "designarena_frontend": 1083,
+          "designarena_fullstack": 1136,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-5.5::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-5.5 (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "gpt-5.5::high",
+            "label": "Software ECI",
+            "note": "Attached from GPT-5.5 (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "gpt-5.5::high",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from GPT-5.5 (High); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-5.5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "gpt-5.5::high",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from GPT-5.5 (High); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-5.5::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-opus-4.7",
+        "name": "Claude Opus 4.7",
+        "composite": 35.2,
+        "model_id": "claude-opus-4.7::max",
+        "variant": "max",
+        "score_unrounded": 35.22575757575758,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 35.22575757575758,
+          "aa_coding_agent": 51.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 157.48,
+          "epoch_eci_software": 157.62344553526475,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "claude-opus-4.7::medium",
+            "label": "Epoch ECI",
+            "note": "Attached from Opus 4.7 (medium); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-4.7::medium, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "claude-opus-4.7::medium",
+            "label": "Software ECI",
+            "note": "Attached from Opus 4.7 (medium); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-4.7::medium, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-5.6-luna",
+        "name": "GPT 5.6 Luna",
+        "composite": 33.4,
+        "model_id": "gpt-5.6-luna::max",
+        "variant": "max",
+        "score_unrounded": 33.416666666666664,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 33.416666666666664,
+          "aa_coding_agent": 57.2,
+          "aa_agentic_index": null,
+          "epoch_eci": 156.73,
+          "epoch_eci_software": 153.55083891211484,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-5.6-luna::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-5.6 Luna (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.6-luna::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "gpt-5.6-luna::high",
+            "label": "Software ECI",
+            "note": "Attached from GPT-5.6 Luna (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-5.6-luna::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "glm-5.2",
+        "name": "GLM 5.2",
+        "composite": 33.2,
+        "model_id": "glm-5.2::max",
+        "variant": "max",
+        "score_unrounded": 33.17545454545907,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 33.17545454545907,
+          "aa_coding_agent": 43.3,
+          "aa_agentic_index": 39.4,
+          "epoch_eci": 153.05,
+          "epoch_eci_software": 154.25213960700228,
+          "designarena_frontend": 1190,
+          "designarena_fullstack": 1287,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to glm-5.2::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to glm-5.2::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to glm-5.2::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to glm-5.2::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "composite": 31.9,
+        "model_id": "gemini-3.7-flash::high",
+        "variant": "high",
+        "score_unrounded": 31.853224481670658,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 31.853224481670658,
+          "aa_coding_agent": 58.1,
+          "aa_agentic_index": 36.4,
+          "epoch_eci": 158.39,
+          "epoch_eci_software": 157.78004425169385,
+          "designarena_frontend": 1194,
+          "designarena_fullstack": 1252,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.7-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.7-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-3.7-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-3.7-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "deepseek-v4-pro-0813",
+        "name": "DeepSeek V4 Pro 0813",
+        "composite": 23.2,
+        "model_id": "deepseek-v4-pro-0813::max",
+        "variant": "max",
+        "score_unrounded": 23.165151515151518,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 23.165151515151518,
+          "aa_coding_agent": 42.8,
+          "aa_agentic_index": null,
+          "epoch_eci": 155.98,
+          "epoch_eci_software": 154.62841469440775,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to deepseek-v4-pro-0813::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to deepseek-v4-pro-0813::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-sonnet-4.6",
+        "name": "Claude Sonnet 4.6",
+        "composite": 22.7,
+        "model_id": "claude-sonnet-4.6::medium",
+        "variant": "medium",
+        "score_unrounded": 22.743030303024273,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 22.743030303024273,
+          "aa_coding_agent": 38.6,
+          "aa_agentic_index": 33.1,
+          "epoch_eci": 152.88,
+          "epoch_eci_software": 151.39520418550822,
+          "designarena_frontend": 1156,
+          "designarena_fullstack": 1259,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-sonnet-4.6::medium, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-sonnet-4.6::medium, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-sonnet-4.6::medium, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-sonnet-4.6::medium, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-3.1-pro",
+        "name": "Gemini 3.1 Pro",
+        "composite": 18.3,
+        "model_id": "gemini-3.1-pro::high",
+        "variant": "high",
+        "score_unrounded": 18.34090909090909,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 18.34090909090909,
+          "aa_coding_agent": 32.9,
+          "aa_agentic_index": null,
+          "epoch_eci": 156.26,
+          "epoch_eci_software": 153.95017976688516,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.1-pro::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.1-pro::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "composite": 17,
+        "model_id": "gemini-3.6-flash::high",
+        "variant": "high",
+        "score_unrounded": 17.039451192862906,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 17.039451192862906,
+          "aa_coding_agent": 47.2,
+          "aa_agentic_index": 30.2,
+          "epoch_eci": 155.25,
+          "epoch_eci_software": 152.05286368642882,
+          "designarena_frontend": 1164,
+          "designarena_fullstack": 1225,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.6-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-3.6-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-3.6-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-3.6-flash::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "deepseek-v4-flash-0731",
+        "name": "DeepSeek V4 Flash 0731",
+        "composite": 16.5,
+        "model_id": "deepseek-v4-flash-0731::max",
+        "variant": "max",
+        "score_unrounded": 16.53181818181818,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 16.53181818181818,
+          "aa_coding_agent": 49.8,
+          "aa_agentic_index": null,
+          "epoch_eci": 154.45,
+          "epoch_eci_software": 150.2053272113185,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to deepseek-v4-flash-0731::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to deepseek-v4-flash-0731::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      }
+    ],
+    "top10_ties_within_0_1": [
+      {
+        "a": "claude-fable-5.1::max",
+        "b": "gpt-6-astra::max",
+        "difference": 0.038654346803610906
+      }
+    ],
+    "dataset_sha256": "abd33415fe08780bfefb94db335661cc205052817b028a7d040ea0407de536ab"
+  },
+  "after": {
+    "generated_at": "2026-12-02T20:16:43.810Z",
+    "scorer": "composite-v5-coding-agent-v2.1",
+    "observations": {
+      "total": 66,
+      "joined": 65,
+      "unjoined": [
+        {
+          "name": "Claude Opus 5.5 Max + GPT-6 Luna High",
+          "harness": "Devin Fusion CLI"
+        }
+      ]
+    },
+    "top20": [
+      {
+        "family_key": "claude-fable-5.2",
+        "name": "Claude Fable 5.2",
+        "composite": 90,
+        "model_id": "claude-fable-5.2::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 89.99509803921492,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 89.99509803921492,
+          "aa_coding_agent": 58.5,
+          "aa_agentic_index": null,
+          "epoch_eci": 173.16,
+          "epoch_eci_software": 172.73000832115557,
+          "designarena_frontend": 1334,
+          "designarena_fullstack": 1473,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "claude-fable-5.2::high",
+            "label": "Epoch ECI",
+            "note": "Attached from Claude Fable 5.2 (High, Default Fallback); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5.2::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "claude-fable-5.2::high",
+            "label": "Software ECI",
+            "note": "Attached from Claude Fable 5.2 (High, Default Fallback); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5.2::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "claude-fable-5.2::high",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Claude Fable 5.2 (High, Default Fallback); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5.2::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "claude-fable-5.2::high",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Claude Fable 5.2 (High, Default Fallback); Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5.2::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-4-carbon",
+        "name": "Gemini 4 Carbon",
+        "composite": 80.2,
+        "model_id": "gemini-4-carbon::high",
+        "variant": "high",
+        "score_unrounded": 80.24019607843138,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 80.24019607843138,
+          "aa_coding_agent": 55.5,
+          "aa_agentic_index": null,
+          "epoch_eci": 169.1,
+          "epoch_eci_software": 168.7274385693131,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-carbon::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-carbon::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-opus-5.5",
+        "name": "Claude Opus 5.5",
+        "composite": 80.1,
+        "model_id": "claude-opus-5.5::max",
+        "variant": "max",
+        "score_unrounded": 80.1426470588247,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 80.1426470588247,
+          "aa_coding_agent": 58.2,
+          "aa_agentic_index": null,
+          "epoch_eci": 168.51,
+          "epoch_eci_software": 169.86325645665931,
+          "designarena_frontend": 1307,
+          "designarena_fullstack": 1449,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-opus-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-opus-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-opus-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "composite": 78.1,
+        "model_id": "gemini-4-neon::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 78.09411764704478,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 78.09411764704478,
+          "aa_coding_agent": 58.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 171.79,
+          "epoch_eci_software": 166.7476170471219,
+          "designarena_frontend": 1298,
+          "designarena_fullstack": 1383,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-neon::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-neon::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-4-neon::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-4-neon::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-6-astra",
+        "name": "GPT 6 Astra",
+        "composite": 76.6,
+        "model_id": "gpt-6-astra::max",
+        "variant": "max",
+        "score_unrounded": 76.58210784313101,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 76.58210784313101,
+          "aa_coding_agent": 53.1,
+          "aa_agentic_index": 51.5,
+          "epoch_eci": 169.09,
+          "epoch_eci_software": 168.47981471973418,
+          "designarena_frontend": 1351,
+          "designarena_fullstack": 1401,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6-astra::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6-astra::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (max), so it is attached to gpt-6-astra::max, exactly that catalog configuration."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "gpt-6-astra::xhigh",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from GPT-6 Astra (Xhigh); Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (xhigh), so it is attached to gpt-6-astra::xhigh, exactly that catalog configuration."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-6.2-astra",
+        "name": "GPT 6.2 Astra",
+        "composite": 74,
+        "model_id": "gpt-6.2-astra::max",
+        "variant": "max",
+        "score_unrounded": 73.99705882352649,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 73.99705882352649,
+          "aa_coding_agent": 53.5,
+          "aa_agentic_index": null,
+          "epoch_eci": 171.64,
+          "epoch_eci_software": 166.07073445550677,
+          "designarena_frontend": 1337,
+          "designarena_fullstack": 1436,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-6.2-astra::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-6.2 Astra (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.2-astra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": "gpt-6.2-astra::high",
+            "label": "Software ECI",
+            "note": "Attached from GPT-6.2 Astra (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.2-astra::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (max), so it is attached to gpt-6.2-astra::max, exactly that catalog configuration."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (max), so it is attached to gpt-6.2-astra::max, exactly that catalog configuration."
+          }
+        }
+      },
+      {
+        "family_key": "claude-sonnet-5.5",
+        "name": "Claude Sonnet 5.5",
+        "composite": 71.5,
+        "model_id": "claude-sonnet-5.5::max",
+        "variant": "max",
+        "score_unrounded": 71.46078431373621,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 71.46078431373621,
+          "aa_coding_agent": 56.3,
+          "aa_agentic_index": null,
+          "epoch_eci": 166.43,
+          "epoch_eci_software": 168.37421385990598,
+          "designarena_frontend": 1291,
+          "designarena_fullstack": 1432,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-sonnet-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-sonnet-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-sonnet-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-sonnet-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-fable-5.1",
+        "name": "Claude Fable 5.1",
+        "composite": 67.8,
+        "model_id": "claude-fable-5.1::max",
+        "variant": "max",
+        "score_unrounded": 67.83190441769631,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 67.83190441769631,
+          "aa_coding_agent": 52.5,
+          "aa_agentic_index": 58,
+          "epoch_eci": 166.94,
+          "epoch_eci_software": 168.56343062891645,
+          "designarena_frontend": 1307,
+          "designarena_fullstack": 1372,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5.1::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-fable-5.1::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5.1::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to claude-fable-5.1::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "composite": 61.7,
+        "model_id": "gemini-4-hydrogen::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 61.705882352941174,
+        "own_coverage": 1,
+        "attached_coverage": 1,
+        "total_slots": 5,
+        "slots": {
+          "composite": 61.705882352941174,
+          "aa_coding_agent": 52.3,
+          "aa_agentic_index": null,
+          "epoch_eci": 166.53,
+          "epoch_eci_software": null,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-hydrogen::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-6.1-sol",
+        "name": "GPT 6.1 Sol",
+        "composite": 56.4,
+        "model_id": "gpt-6.1-sol::max",
+        "variant": "max",
+        "score_unrounded": 56.435983833896344,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 56.435983833896344,
+          "aa_coding_agent": 52.2,
+          "aa_agentic_index": null,
+          "epoch_eci": 168.49,
+          "epoch_eci_software": 166.69822884338842,
+          "designarena_frontend": 1267,
+          "designarena_fullstack": 1306,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.1-sol::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.1-sol::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-6.1-sol::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-6.1-sol::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-6.2-sol",
+        "name": "GPT 6.2 Sol",
+        "composite": 54.4,
+        "model_id": "gpt-6.2-sol::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 54.38970588235294,
+        "own_coverage": 1,
+        "attached_coverage": 1,
+        "total_slots": 5,
+        "slots": {
+          "composite": 54.38970588235294,
+          "aa_coding_agent": 49.8,
+          "aa_agentic_index": null,
+          "epoch_eci": 162.63,
+          "epoch_eci_software": null,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": "gpt-6.2-sol::high",
+            "label": "Epoch ECI",
+            "note": "Attached from GPT-6.2 Sol (High); Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.2-sol::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "composite": 52.8,
+        "model_id": "gemini-4-argon::high",
+        "variant": "high",
+        "score_unrounded": 52.7504362844385,
+        "own_coverage": 1,
+        "attached_coverage": 3,
+        "total_slots": 5,
+        "slots": {
+          "composite": 52.7504362844385,
+          "aa_coding_agent": 45.5,
+          "aa_agentic_index": null,
+          "epoch_eci": 166.52,
+          "epoch_eci_software": 165.55505684837615,
+          "designarena_frontend": 1279,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-argon::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gemini-4-argon::high, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gemini-4-argon::high, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "gpt-6.1-terra",
+        "name": "GPT 6.1 Terra",
+        "composite": 51.8,
+        "model_id": "gpt-6.1-terra::max",
+        "variant": "max",
+        "score_unrounded": 51.84917251565953,
+        "own_coverage": 1,
+        "attached_coverage": 3,
+        "total_slots": 5,
+        "slots": {
+          "composite": 51.84917251565953,
+          "aa_coding_agent": 48.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 167.35,
+          "epoch_eci_software": 167.16464829950604,
+          "designarena_frontend": null,
+          "designarena_fullstack": 1255,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.1-terra::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to gpt-6.1-terra::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to gpt-6.1-terra::max, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "kimi-k3.1-pro",
+        "name": "Kimi K3.1 Pro",
+        "composite": 48.3,
+        "model_id": "kimi-k3.1-pro::default",
+        "variant": "default",
+        "score_unrounded": 48.34166666666628,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 48.34166666666628,
+          "aa_coding_agent": 48.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 161.11,
+          "epoch_eci_software": 158.7079064931298,
+          "designarena_frontend": 1293,
+          "designarena_fullstack": 1391,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to kimi-k3.1-pro::default, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to kimi-k3.1-pro::default, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": null,
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to kimi-k3.1-pro::default, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": null,
+            "label": "DesignArena Full-Stack",
+            "note": "Intelligence.ai (formerly DesignArena) publishes this result at product/family scope without an effort setting. It is attached exactly once to kimi-k3.1-pro::default, the deterministic family representative used by collapsed comparisons; this does not assert that Intelligence.ai tested this specific effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "muse-wonder",
+        "name": "Muse Wonder",
+        "composite": 39.3,
+        "model_id": "muse-wonder::max",
+        "variant": "max",
+        "score_unrounded": 39.26960784313726,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 39.26960784313726,
+          "aa_coding_agent": 44.5,
+          "aa_agentic_index": null,
+          "epoch_eci": 161.84,
+          "epoch_eci_software": 160.80907414322186,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-wonder::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-wonder::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "muse-spark-1.3",
+        "name": "Muse Spark 1.3",
+        "composite": 29.4,
+        "model_id": "muse-spark-1.3::max",
+        "variant": "max",
+        "score_unrounded": 29.391004882835915,
+        "own_coverage": 1,
+        "attached_coverage": 4,
+        "total_slots": 5,
+        "slots": {
+          "composite": 29.391004882835915,
+          "aa_coding_agent": 36.8,
+          "aa_agentic_index": null,
+          "epoch_eci": 158.2,
+          "epoch_eci_software": 159.34853178743123,
+          "designarena_frontend": 1264,
+          "designarena_fullstack": 1341,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-spark-1.3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-spark-1.3::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "designarena_frontend": {
+            "sourceModelId": "muse-spark-1.3::xhigh",
+            "label": "DesignArena Web Apps (agentic)",
+            "note": "Attached from Muse Spark 1.3 (Xhigh); Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (xhigh), so it is attached to muse-spark-1.3::xhigh, exactly that catalog configuration."
+          },
+          "designarena_fullstack": {
+            "sourceModelId": "muse-spark-1.3::xhigh",
+            "label": "DesignArena Full-Stack",
+            "note": "Attached from Muse Spark 1.3 (Xhigh); Intelligence.ai (formerly DesignArena) names the tested effort for this result in its own model registry (xhigh), so it is attached to muse-spark-1.3::xhigh, exactly that catalog configuration."
+          }
+        }
+      },
+      {
+        "family_key": "muse-ember",
+        "name": "Muse Ember",
+        "composite": 28.1,
+        "model_id": "muse-ember::max",
+        "variant": "max",
+        "score_unrounded": 28.051470588235297,
+        "own_coverage": 1,
+        "attached_coverage": 1,
+        "total_slots": 5,
+        "slots": {
+          "composite": 28.051470588235297,
+          "aa_coding_agent": 39.7,
+          "aa_agentic_index": null,
+          "epoch_eci": 158.7,
+          "epoch_eci_software": null,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to muse-ember::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "grok-4.7",
+        "name": "Grok 4.7",
+        "composite": 27.6,
+        "model_id": "grok-4.7::xhigh",
+        "variant": "xhigh",
+        "score_unrounded": 27.563725490196077,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 27.563725490196077,
+          "aa_coding_agent": 41.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 156.38,
+          "epoch_eci_software": 160.63518105644218,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to grok-4.7::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to grok-4.7::xhigh, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "deepseek-v4.1-flash-1017",
+        "name": "DeepSeek V4.1 Flash 1017",
+        "composite": 26.6,
+        "model_id": "deepseek-v4.1-flash-1017::max",
+        "variant": "max",
+        "score_unrounded": 26.588235294117645,
+        "own_coverage": 1,
+        "attached_coverage": 1,
+        "total_slots": 5,
+        "slots": {
+          "composite": 26.588235294117645,
+          "aa_coding_agent": 36.8,
+          "aa_agentic_index": null,
+          "epoch_eci": 159.39,
+          "epoch_eci_software": null,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to deepseek-v4.1-flash-1017::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      },
+      {
+        "family_key": "claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "composite": 26.6,
+        "model_id": "claude-haiku-5.5::max",
+        "variant": "max",
+        "score_unrounded": 26.58823529411764,
+        "own_coverage": 1,
+        "attached_coverage": 2,
+        "total_slots": 5,
+        "slots": {
+          "composite": 26.58823529411764,
+          "aa_coding_agent": 29.6,
+          "aa_agentic_index": null,
+          "epoch_eci": 160.19,
+          "epoch_eci_software": 164.2320786977158,
+          "designarena_frontend": null,
+          "designarena_fullstack": null,
+          "cat_coding": null,
+          "cat_agentic": null,
+          "cat_science": null,
+          "cat_long_context": null
+        },
+        "attachments": {
+          "epoch_eci": {
+            "sourceModelId": null,
+            "label": "Epoch ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-haiku-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          },
+          "epoch_eci_software": {
+            "sourceModelId": null,
+            "label": "Software ECI",
+            "note": "Epoch AI publishes ECI at model/family scope. General ECI and the software-engineering refit are attached once to claude-haiku-5.5::max, the deterministic family representative used by collapsed comparisons; this does not assert that Epoch tested this exact effort setting."
+          }
+        }
+      }
+    ],
+    "top10_ties_within_0_1": [
+      {
+        "a": "gemini-4-carbon::high",
+        "b": "claude-opus-5.5::max",
+        "difference": 0.09754901960667439
+      }
+    ],
+    "dataset_sha256": "a526dfa02d1926cd50e5f3566ca671d06aab4feb1f4da187fdd7c65ca28a3591"
+  },
+  "notes": [
+    "Before is the retained dataset at ed80c1d56, generated 2026-12-01T01:10:55.828Z. After is the offline rebuild from byte-identical raw files.",
+    "Catalog: 949 -> 968 rows (19 new efforts); no baseline model removed. Families remain 728. Offers 3023 -> 3159. Registry observations remain 20643; no baseline observation removed.",
+    "Top 20 follows scripts/top5.mjs public default: family collapse, pricing scope, coverage, dominance projection and Benchmaxxing adjustment. Exact selected model IDs and own/attached coverage are included.",
+    "Baseline capture used Node 24.22.0; final capture and required checks use production-major Node 20.20.2.",
+    "Three preserved Composite regression assertions fail; these are candidate rankings, with no release approval implied."
+  ]
+}
