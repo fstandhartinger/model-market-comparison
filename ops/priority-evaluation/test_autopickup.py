@@ -964,7 +964,9 @@ class RefundNoticeGateRefusalTests(DatabaseTestCase):
         for label, outcome in (("permanent", gate_refusal(kind="permanent", reason="recipient_blocked")),
                                ("unclassified", {"v": 1, "class": "temporary", "reason": "BAD REASON", "recheck_at": None}),
                                ("bad_version", {"v": 2, "class": "temporary", "reason": "domain_cooldown",
-                                                "recheck_at": "2026-12-04T10:00:00Z"})):
+                                                "recheck_at": "2026-12-04T10:00:00Z"}),
+                               ("bool_version", {"v": True, "class": "temporary", "reason": "domain_cooldown",
+                                                 "recheck_at": "2026-12-04T10:00:00Z"})):
             with self.subTest(case=label):
                 self.setUp()
                 rid = self.refunded_order()
@@ -1008,6 +1010,22 @@ class RefundNoticeGateRefusalTests(DatabaseTestCase):
         self.run_due(rid, fx)
         item = self.notice_step(rid)
         self.assertEqual((item["status"], item["attempts"], item["gate_deferrals"]), ("retry", 1, ap.GATE_MAX_DEFERRALS))
+
+    def test_real_audit_row_after_the_refund_prevents_any_worker_mail(self):
+        rid = self.refunded_order()
+        ap.sql(f"UPDATE {ap.TABLE} SET refunded_at = now() - interval '30 minutes' WHERE id='{rid}'")
+        tool_dir = TMP / f"audit-{rid[:8]}"
+        tool_dir.mkdir()
+        subject = f"Benchmark Heaven evaluation order {ap.order_ref(rid)}: full refund"
+        sent = datetime.now(timezone.utc) - timedelta(minutes=5)  # e.g. a manual guarded send before the first attempt
+        (tool_dir / "sent-audit.log").write_text(f"{sent.timestamp()}\tgmail\tinfo\tauthor@example.com\t{subject}\n")
+        fx = GateRefusalEffects(["ok"])
+        with mock.patch.object(ap, "MAIL_TOOL", tool_dir / "mail_tool.py"):
+            self.run_due(rid, fx)
+        item = self.notice_step(rid)
+        self.assertEqual(item["status"], "done")
+        self.assertTrue(item.get("recovered_from_audit"))
+        self.assertEqual(self.refund_mails(fx), [])
 
     def test_audited_send_after_a_deferral_is_recovered_without_a_second_mail(self):
         rid = self.refunded_order()

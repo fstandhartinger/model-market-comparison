@@ -795,7 +795,7 @@ GATE_MAX_DEFERRALS = 48
 
 def sanitize_gate_refusal(value: Any) -> dict[str, Any] | None:
     """Validate mail_tool's LAST_REFUSAL (contract v1, #116548). Anything unexpected returns None (= not retryable)."""
-    if not isinstance(value, dict) or value.get("v") != 1:
+    if not isinstance(value, dict) or type(value.get("v")) is not int or value.get("v") != 1:
         return None
     kind, reason = value.get("class"), value.get("reason")
     if kind not in ("temporary", "permanent") or not isinstance(reason, str) or not GATE_REFUSAL_REASON_RE.fullmatch(reason):
@@ -5550,7 +5550,10 @@ def advance_refund_notice(row: dict[str, Any], state: dict[str, Any], effects: E
         recipient = str(row.get("email") or "")
         subject = f"Benchmark Heaven evaluation order {order_ref(rid)}: full refund"
         body = fill_template(read_template("autopickup-refund-template.txt"), {"ORDER_REF": order_ref(rid)})
-        if not effects.dry_run and mail_already_sent(recipient, subject, parse_ts(item.get("last_attempt_at"))):
+        # CR-935: look back to the refund itself, so a notice sent before the worker's first attempt (or by hand
+        # during a gate deferral) is found too; the first attempt used to skip the audit check (since=None).
+        since = parse_ts(row.get("refunded_at")) or parse_ts(item.get("last_attempt_at"))
+        if not effects.dry_run and mail_already_sent(recipient, subject, since):
             finish_ok(state, "refund_notice", now, recovered_from_audit=True)
         else:
             begin_attempt(state, "refund_notice", now)
