@@ -3,6 +3,7 @@ import { JevArchitectureBadge } from './JevArchitecture';
 import { jevRowArch } from './jevTypes';
 import Link from 'next/link';
 import { JevBenchRelatedLinks } from './JevBenchRelatedLinks';
+import { JevReaxCta } from './JevReaxCta';
 import { BaseModelDisplay } from './BaseModelDisplay';
 import { JevCompareV14, type JevCompareRow } from './JevCompareV14';
 import { jevSourceUrl } from './jevSystemLinks';
@@ -84,6 +85,7 @@ export function JevV141SystemDetail({ row, revision, generated, ranked, note = n
       <BaseModelDisplay systemKey={row.key} className="mt-2 block text-sm" />
       <JevBenchRelatedLinks systemKey={row.key} />
     </header>
+    <JevReaxCta group="detail" slot="a" systemKey={row.key} />
 
     <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
       <div className="min-w-0 space-y-8">
@@ -109,6 +111,8 @@ export function JevV141SystemDetail({ row, revision, generated, ranked, note = n
         <JevCompareV14 rows={[row, ...(reference ? [reference] : [])].map(compareRow)} sealedDecisions={308} hardDecisions={sealedFamilyN ? 220 : 47} hardFamilyN={hardFamilyN} sealedFamilyN={sealedFamilyN} fixedPair heading={reference ? `Against ${short(reference.display)}` : 'Accuracy per tier, incl. sealed'} />
       </section>
     </div>
+
+    <JevReaxCta group="detail" slot="b" systemKey={row.key} />
 
     <section className="bh-panel mt-8 p-5" aria-labelledby="jev-v141-system-evidence">
       <h2 id="jev-v141-system-evidence" className="text-xl font-semibold">Availability and evidence</h2>
