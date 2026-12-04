@@ -234,6 +234,16 @@ def recently_mailed(address: str, hours: int = 24) -> bool:
     return False
 
 
+def fast_lane_note(row) -> str:
+    """N183: the receipt names the fast lane only for ImageJevBench, whose checkout has no offer gate (it can still be
+    unavailable while Stripe is unconfigured; /submit then says so). Paid JevBench text checkout
+    opens only in reviewed offer windows, and API-served models qualify only when the offer says so (CR-931); the bridge
+    cannot see that offer when it mails, so it never promises the text lane (Inola BF38CC72, #116536)."""
+    if "imagejevbench" in (row.get("benchmarks") or []):
+        return "\nIf you need ImageJevBench results sooner, a paid fast lane is available at https://benchmarkheaven.com/submit\n"
+    return ""
+
+
 def render_confirmation(row, position: int) -> tuple[str, str]:
     raw = TEMPLATE.read_text(encoding="utf-8")
     subject_line, _, body = raw.partition("\n")
@@ -246,7 +256,7 @@ def render_confirmation(row, position: int) -> tuple[str, str]:
                 "submissions and our short release cycles.\n")
     values = {"MODEL": re.sub(r"\s+", " ", row.get("model_name") or "your model").strip()[:120],
               "REFERENCE": (row.get("submission_id") or row["id"])[:8].upper(), "BENCHMARKS": benchmarks_label(row), "POSITION": str(position),
-              "FOLLOWUP_NOTE": note}
+              "FOLLOWUP_NOTE": note, "FAST_LANE_NOTE": fast_lane_note(row)}
     def fill(text):
         return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: values[m.group(1)], text)
     subject = fill(subject_line).removeprefix("Subject:").strip()

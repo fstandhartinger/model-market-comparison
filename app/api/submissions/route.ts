@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isJsonRequest, publicOrigin, sameOrigin } from '../../../lib/account-sync.mjs';
 import { insertSubmission, linkPriorityRequest, queuePosition } from '../../../lib/model-submission-db';
-import { submissionReference, toPriorityBody, validateModelSubmission } from '../../../lib/model-submission.mjs';
+import { submissionReference, textOfferCheckInput, toPriorityBody, validateModelSubmission } from '../../../lib/model-submission.mjs';
 import { activeStripeConfig, createCheckoutSession } from '../../../lib/priority-checkout';
 import { abandonTextCheckoutBeforeDispatch, beginTextCheckoutDispatch, findRecentDuplicate, holdPriorityRequestForReview, loadTextCheckoutOffer, markCheckoutFailed, preparePriorityRequest, PrioritySubmissionConflict, saveCheckoutSession } from '../../../lib/priority-evaluation-db';
 import { acceptedTextCheckoutOffer, startPriorityCheckout, validatePrioritySubmission, type PrioritySubmission } from '../../../lib/priority-evaluation.mjs';
@@ -34,13 +34,11 @@ export async function POST(req: NextRequest) {
   if (!validated.ok) return json({ error: validated.error, ...(validated.field ? { field: validated.field } : {}) }, 400);
   const v = validated.value;
   const ref = submissionReference(v.submissionId);
-  const rankedOfferId = typeof body.rankedOfferId === 'string' ? body.rankedOfferId : undefined;
-  const scoresOnly = body.scoresOnly === true ? true : undefined;
+  const textCheck = textOfferCheckInput(v, body); // N183: the same mapping test/n183-offer-consistency checks
+  const { rankedOfferId, scoresOnly } = textCheck;
   // The text gate is read only for paid text; free and image-only intake never wait on, or fail with, the loader.
   const textOffer = v.fastLane && v.benchmarks.includes('jevbench') ? await loadTextCheckoutOffer() : null;
-  const acceptedOffer = acceptedTextCheckoutOffer({
-    accessType: v.apiUrl ? 'api_endpoint' : 'open_weights', apiUrl: v.apiUrl ?? '', visibility: v.visibility === 'public' ? 'public' : 'private', rankedOfferId, scoresOnly,
-  }, textOffer);
+  const acceptedOffer = acceptedTextCheckoutOffer(textCheck, textOffer);
   if (v.fastLane && isPriorityCheckoutPaused(v.benchmarks, Boolean(acceptedOffer))) {
     return json({ checkoutPaused: true, error: acceptedOffer ? SPLIT_FAST_LANE_MESSAGE : TEXT_CHECKOUT_PAUSED_MESSAGE }, 409);
   }

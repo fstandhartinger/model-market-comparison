@@ -13,6 +13,8 @@ export function textCheckoutOffer(
   offer: ({ id: string; closesAt: string } & ({ comparisonDate: string } | { mode: 'scores_only'; apiEndpoints?: boolean })) | null,
   now?: number,
 ): TextCheckoutOffer | null;
+export function textOfferAdmitsApi(offer: TextCheckoutOffer | null | undefined): boolean;
+export function textOfferForSubmission<T extends TextCheckoutOffer>(offer: T | null | undefined, submission: { benchmarks: readonly string[]; apiUrl?: string }): T | null;
 export function isPriorityCheckoutPaused(benchmarks: readonly string[], textOfferAccepted?: boolean): boolean;
 export const TOP_RANK_CUTOFF: number;
 export function fastLaneSubset(benchmarks: readonly string[]): ('jevbench' | 'imagejevbench')[];
