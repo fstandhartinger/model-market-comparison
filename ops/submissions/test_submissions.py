@@ -43,11 +43,20 @@ CREATE TABLE bh_model_submissions (
 STUB_MAIL = '''
 import os, sys
 def cmd_send(args):
+    if os.environ.get("STUB_MAIL_ENV_LOG"):  # N128: what the bridge exported to the gate for this send
+        with open(os.environ["STUB_MAIL_ENV_LOG"], "a") as fh:
+            fh.write(os.environ.get("MAIL_DEFER_TO_CLAIMS", "-") + "\\t" + os.environ.get("MAIL_SLOT_CLAIM", "-") + "\\n")
     if os.environ.get("STUB_MAIL_REFUSE") == "1":
         print("BLOCKED BY OUTBOUND GATE", file=sys.stderr); sys.exit(3)
+    if os.environ.get("STUB_MAIL_CLAIM") == "1" and os.environ.get("MAIL_DEFER_TO_CLAIMS") == "1":
+        print("BLOCKED BY OUTBOUND GATE\\ndeferred: a paid-reply slot claim is active. N128.", file=sys.stderr); sys.exit(3)
+    if os.environ.get("STUB_MAIL_BUSY") == "1":
+        print("BLOCKED BY OUTBOUND GATE\\nbusy: another send holds the slot-claim lock; retry shortly. N128.", file=sys.stderr); sys.exit(3)
     with open(os.environ["STUB_MAIL_LOG"], "a") as fh:
         fh.write(args.to + "\\t" + args.subject + "\\t" + ("dry" if args.dry_run else "real") + "\\t" + args.sender_from + "\\t" + args.reply_to + "\\n")
     print("DRY RUN" if args.dry_run else "sent from stub to " + args.to)
+    if os.environ.get("STUB_MAIL_AUDIT_FAIL") == "1" and not args.dry_run:
+        print("WARNING: audit append failed. Do NOT resend; resolve the in-flight record.", file=sys.stderr)
 '''
 
 
@@ -99,7 +108,8 @@ def env(cluster, tmp_path):
         "BH_SUBMISSION_PRIVATE_KEY": str(tmp_path / "keys/private.pem"), "BH_JOBS_ROOT": str(jobs),
         "HOME": str(tmp_path),
     }
-    e.pop("STUB_MAIL_REFUSE", None)
+    for k in ("STUB_MAIL_REFUSE", "STUB_MAIL_CLAIM", "STUB_MAIL_BUSY", "STUB_MAIL_AUDIT_FAIL", "MAIL_DEFER_TO_CLAIMS", "MAIL_SLOT_CLAIM"):
+        e.pop(k, None)
     return {"db": cluster, "tmp": tmp_path, "env": e, "jobs": jobs}
 
 
@@ -281,6 +291,58 @@ def test_fast_lane_skipped_and_gate_refusal_defers_then_fails(env):
     sql(env["db"], f"UPDATE bh_model_submissions SET confirmation_attempts=95 WHERE id='{r}'")
     assert bridge(env)["confirm_failed"] == 1
     assert sql(env["db"], f"SELECT confirmation_status FROM bh_model_submissions WHERE id='{r}'") == "failed"
+
+
+def test_receipt_defers_to_paid_reply_slot_claim(env):
+    # N128 (DECISIONS fastlane-mail-slot-claim-deferral-policy-1118): a routine receipt yields to an active paid-reply
+    # slot claim without burning an attempt, and is sent on a later tick once the claim is gone.
+    r = insert(env["db"], model_name="Routine")
+    env["env"].update(STUB_MAIL_CLAIM="1", STUB_MAIL_ENV_LOG=str(env["tmp"] / "mailenv.log"), MAIL_SLOT_CLAIM="inherited-claim")
+    out = bridge(env)
+    assert out["confirm_claim_deferred"] == 1 and "confirm_sent" not in out and "confirm_deferred" not in out
+    assert sql(env["db"], f"SELECT confirmation_status||confirmation_attempts FROM bh_model_submissions WHERE id='{r}'") == "pending0"
+    # The bridge opts in to deferral and never acts as the claimant, even if its own environment carries a claim.
+    assert (env["tmp"] / "mailenv.log").read_text().splitlines() == ["1\t-"]
+    assert '"result": "claim_deferred"' in (env["tmp"] / "bridge.log").read_text()
+    env["env"].pop("STUB_MAIL_CLAIM")  # claim consumed / released / expired
+    assert bridge(env)["confirm_sent"] == 1
+    assert sql(env["db"], f"SELECT confirmation_status||confirmation_attempts FROM bh_model_submissions WHERE id='{r}'") == "sent0"  # a deferral never burned an attempt
+
+
+def test_slot_lock_busy_is_counted_apart_and_keeps_the_attempt(env):
+    r = insert(env["db"], model_name="Busy")
+    env["env"]["STUB_MAIL_BUSY"] = "1"
+    out = bridge(env)
+    assert out["confirm_lock_busy"] == 1 and "confirm_claim_deferred" not in out and "confirm_deferred" not in out
+    assert sql(env["db"], f"SELECT confirmation_status||confirmation_attempts FROM bh_model_submissions WHERE id='{r}'") == "pending0"
+
+
+def test_audit_pending_send_is_final_and_flagged(env):
+    # SMTP accepted the mail but the audit append failed: it went out, so the row is sent and never retried.
+    r = insert(env["db"], model_name="AuditGap")
+    env["env"]["STUB_MAIL_AUDIT_FAIL"] = "1"
+    out = bridge(env)
+    assert out["confirm_sent"] == 1 and out["confirm_audit_pending"] == 1
+    assert sql(env["db"], f"SELECT confirmation_status FROM bh_model_submissions WHERE id='{r}'") == "sent"
+    assert '"result": "sent_audit_pending"' in (env["tmp"] / "bridge.log").read_text()
+    assert bridge(env).get("confirm_sent", 0) == 0 and len((env["tmp"] / "mail.log").read_text().splitlines()) == 1
+
+
+def test_send_mail_without_opt_in_never_exports_deferral(env, monkeypatch):
+    # Urgent / user-action callers keep the default: no MAIL_DEFER_TO_CLAIMS, even if the caller's env had one.
+    import importlib
+    for k, v in env["env"].items():
+        if k.startswith(("BH_", "STUB_", "GMAIL_")):
+            monkeypatch.setenv(k, v)
+    monkeypatch.setenv("STUB_MAIL_ENV_LOG", str(env["tmp"] / "mailenv.log"))
+    monkeypatch.setenv("MAIL_DEFER_TO_CLAIMS", "1")
+    monkeypatch.setenv("STUB_MAIL_CLAIM", "1")
+    import intake_bridge as ib
+    ib = importlib.reload(ib)
+    assert ib.send_mail("owner@example.invalid", "s", "b", True) == (True, "ok")
+    assert ib.send_mail("owner@example.invalid", "s", "b", True, defer_to_claims=True) == (False, "claim_deferred")
+    assert (env["tmp"] / "mailenv.log").read_text().splitlines() == ["-\t-", "1\t-"]
+    assert os.environ["MAIL_DEFER_TO_CLAIMS"] == "1"  # caller env restored
 
 
 def test_at_most_ten_mails_per_run(env):
