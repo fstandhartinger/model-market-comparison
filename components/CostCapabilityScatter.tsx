@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import {
   ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, ResponsiveContainer, Label, Customized,
 } from "recharts";
-import { aaEstimateNote, compositeChartVisible, compositeCoverageLabel, coverageMarker, hasScoreEvidence, type ClientData, type ClientModel } from "../lib/client-model";
-import { SCORE_SHORT_LABELS, type AaIntelligenceRecord } from "../lib/types";
+import { compositeChartVisible, compositeCoverageLabel, coverageMarker, hasScoreEvidence, type ClientData, type ClientModel } from "../lib/client-model";
+import { SCORE_SHORT_LABELS } from "../lib/types";
 import { scoreChartLabel } from "../lib/score-label";
 import { orgColor, counted } from "../lib/format";
 import { modelPrice, scopeFromSettings, priceLabel, type PriceResult, type PriceSettings } from "../lib/cost";
@@ -14,7 +14,7 @@ import { Toggle } from "./ui";
 import { PriceValue, PriceAssumptions, costTick, priceNumber } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
 import { GearIcon } from "./GearIcon";
-import { preferredVariantIds, collapseModels, collapsedName, selectableModels } from "../lib/variants";
+import { preferredVariantIds, collapseModels, collapsedName } from "../lib/variants";
 import { paretoFrontier } from "../lib/pareto.mjs";
 import { COST_AXIS, LABEL_LIMIT, QUADRANT_NOTE, annotationBox, attractiveQuadrant, costAxisCaption, FRONTIER_GRACE_NOTE, frontierGrace, labelCandidates, placeLabels, valueMapYDomain, comparableTaskCost, UNMEASURED_TASK_NOTE } from "../lib/value-map.mjs";
 import { AaCredit } from "./AaCredit";
@@ -40,13 +40,12 @@ function AttractiveQuadrant(props: { offset?: PlotOffset; gradientId: string; fo
   </g>;
 }
 
-// CR-211: a Main Composite built on fewer than 7 of 7 inputs is never drawn solid. CR-213: 4/7–6/7 is half-filled,
-// 3/7 or fewer hollow with a dashed outline.
-function PointShape(props: { cx?: number; cy?: number; fill?: string; payload?: { open?: boolean; coverage?: string | null } }) {
+// CR-211: a Main Composite built on fewer than 5 of 5 inputs is never drawn solid. CR-213: 4/5 is half-filled,
+// 3/5 or fewer hollow with a dashed outline.
+function PointShape(props: { cx?: number; cy?: number; fill?: string; payload?: { coverage?: string | null } }) {
   const { cx, cy, fill, payload } = props;
   if (cx == null || cy == null) return <g />;
-  if (payload?.coverage) return <CompositeDot cx={cx} cy={cy} r={payload.open ? 4.5 : 5} square={payload.open} color={fill ?? "rgb(var(--accent))"} marker={coverageMarker(payload.coverage) as "half" | "hollow"} coverage={payload.coverage} />;
-  if (payload?.open) return <rect x={cx - 4.5} y={cy - 4.5} width={9} height={9} fill={fill} stroke="#0e1116" strokeWidth={0.5} />;
+  if (payload?.coverage) return <CompositeDot cx={cx} cy={cy} r={5} square={false} color={fill ?? "rgb(var(--accent))"} marker={coverageMarker(payload.coverage) as "half" | "hollow"} coverage={payload.coverage} />;
   return <circle cx={cx} cy={cy} r={5} fill={fill} stroke="#0e1116" strokeWidth={0.5} />;
 }
 
@@ -142,11 +141,9 @@ function logTicks(min: number, max: number): number[] {
 
 /** `advanced` marks the compact map when it is embedded outside Simple (Charts): it follows
  *  Advanced's score minimum and keeps a readable height on phones. */
-/** `measuredOnly` (Simple): the map must plot exactly the pool the list ranks — models whose
- *  task-token usage is measured. Without it the map shows an "assumed task" point the list refuses. */
 /** `ids` (Simple): the exact models the overview table considers; the map then plots only those. */
 /** `wide` (Charts, CR-26.1): the compact map at full card width — taller, named like Simple's map, one caption line. */
-export function CostCapabilityScatter({ data, compact = false, advanced = false, guided = false, measuredOnly = false, wide = false, ids }: { data: ClientData; compact?: boolean; advanced?: boolean; guided?: boolean; measuredOnly?: boolean; wide?: boolean; ids?: string[] }) {
+export function CostCapabilityScatter({ data, compact = false, advanced = false, guided = false, wide = false, ids }: { data: ClientData; compact?: boolean; advanced?: boolean; guided?: boolean; wide?: boolean; ids?: string[] }) {
   const router = useRouter();
   const s = useSettings();
   const score = s.score;
@@ -169,7 +166,7 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
   const simplePair = compact && !advanced && !guided;
   const minScore = simplePair ? s.minScoreSimple : s.advancedMinScore;
   const maxCost = simplePair ? s.simpleMaxCost : s.maxCost;
-  const candidates = useMemo(() => selectableModels(data.models, s.hideDeprecated, s.score), [data.models, s.hideDeprecated, s.score]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
 
   const idKey = ids?.join(",");
@@ -178,19 +175,14 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
     const only = idKey != null ? new Set(idKey ? idKey.split(",") : []) : null;
     if (only) pool = pool.filter((m) => only.has(m.id));
     if (s.collapse) pool = collapseModels(pool, preferredId);
-    if (s.openOnly) pool = pool.filter((m) => m.open_weights);
     if (s.labAllowed) pool = pool.filter((m) => s.labAllowed!(m.org));
     if (s.featured && !only) pool = pool.filter((m) => m.featured);
     if (s.familySet) pool = pool.filter((m) => s.familySet!.has(m.family_key));
-    if (measuredOnly && s.priceMode === "adjusted") pool = pool.filter((m) => {
-      const tokens = m.token_efficiency?.aa.tokens_per_task;
-      return !!tokens && !tokens.stale && Number.isFinite(tokens.value.output) && tokens.value.output > 0;
-    });
     return pool
       .map((m: ClientModel) => ({ m, price: modelPrice(m, data, offerScope, priceSettings), sc: m.scores[score], hasEvidence: hasScoreEvidence(m, score), coverage: compositeCoverageLabel(m, score) }))
       .filter((x) => x.hasEvidence && x.sc != null);
-  }, [data, candidates, score, offerScope, priceSettings, s.collapse, s.featured, s.familySet, s.openOnly, s.labAllowed, preferredId, measuredOnly, s.priceMode, idKey]);
-  // CR-211: on the Main Composite the map plots only 7/7 models unless the reader includes incomplete ones; the
+  }, [data, candidates, score, offerScope, priceSettings, s.collapse, s.featured, s.familySet, s.labAllowed, preferredId, idKey]);
+  // CR-211: on the Main Composite the map plots only 5/5 models unless the reader includes incomplete ones; the
   // table beside it still ranks every model. Other scores are not gated.
   const includeIncomplete = s.showIncompleteComposites;
   const plotted = useMemo(() => evaluated.filter((x) => compositeChartVisible(x.m, score, includeIncomplete)), [evaluated, score, includeIncomplete]);
@@ -199,10 +191,8 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
   const unmeasured = useMemo(() => plotted.filter((x) => x.price.value != null && (x.price.value as number) >= 0 && !comparableTaskCost(x.price)), [plotted]);
   const allPoints = useMemo(() => plotted
     .filter((x) => x.price.value != null && (x.price.value as number) >= 0 && comparableTaskCost(x.price))
-    .map((x) => ({ x: x.price.value as number, y: x.sc as number, price: x.price, name: collapsedName(x.m, s.collapse, preferredId), org: x.m.org, id: x.m.id, open: x.m.open_weights, z: 100,
+    .map((x) => ({ x: x.price.value as number, y: x.sc as number, price: x.price, name: collapsedName(x.m, s.collapse, preferredId), org: x.m.org, id: x.m.id, z: 100,
       coverage: x.coverage, compositeChart: score === "composite",
-      // CR-634: an AA Intelligence value estimated from v4 is labelled in the tooltip and the table.
-      aaEstimate: score === "aa_intelligence_index" ? x.m.aa_intelligence_estimate ?? null : null,
       pass: (x.sc as number) >= minScore && (maxCost == null || (x.price.value as number) <= maxCost) })),
   [plotted, minScore, maxCost, s.collapse, preferredId, score]);
   const shownIncomplete = allPoints.filter((p) => p.coverage).length;
@@ -227,8 +217,8 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
   // with a halo would contradict the dimming.
   // CR-77.3: with a grace band on the capability axis, so a model only marginally behind the frontier at its price
   // (Claude Fable 5.1 against GPT-6 Astra) is part of the line.
-  // CR-211 kept a model with fewer than 7 of 7 Composite inputs off the line; CR-213 (Florian 2026-09-29): every
-  // plotted model can join it, so the line connects across incomplete ones too. Their markers still say N/7.
+  // CR-211 kept a model with fewer than 5 of 5 Composite inputs off the line; CR-213: every
+  // plotted model can join it, so the line connects across incomplete ones too. Their markers still say N/5.
   const pareto = useMemo(() => {
     const passing = allPoints.filter((p) => p.pass);
     const grace = frontierGrace(passing.map((p) => p.y), { elo: score.startsWith("designarena") });
@@ -261,7 +251,7 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
     const labels = labelCandidates(passing.filter((p) => !advanced || wide || frontierIds.has(p.id)), frontierIds, Number.POSITIVE_INFINITY)
       .map((p) => p.coverage ? { ...p, name: `${p.name.length > 15 ? `${p.name.slice(0, 14)}…` : p.name} · ${p.coverage}` } : p);
     // F-13: inside Simple's shortlist card the map has no card of its own, one header line.
-    return <div className="bh-value-map" role="img" aria-label={`Score versus adjusted cost value map: ${counted(compactPoints.length, "model")}${shownIncomplete ? `, ${shownIncomplete} of them with an incomplete Composite (fewer than 7 of 7 inputs), drawn half-filled (4 to 6 inputs) or hollow (3 or fewer)` : ""}. Higher scores are further up and cheaper models further right, so the most attractive models sit in the top-right quadrant.`}>
+    return <div className="bh-value-map" role="img" aria-label={`Score versus adjusted cost value map: ${counted(compactPoints.length, "model")}${shownIncomplete ? `, ${shownIncomplete} of them with an incomplete Composite (fewer than 5 of 5 inputs), drawn half-filled (4 inputs) or hollow (3 or fewer)` : ""}. Higher scores are further up and cheaper models further right, so the most attractive models sit in the top-right quadrant.`}>
       <div className="relative flex items-center justify-end gap-2 lg:mb-1">
         <span className="text-[11px] text-gray-500"><span title={FRONTIER_GRACE_NOTE}>{advanced && !wide ? "cheaper → right · green line = Pareto frontier" : advanced ? `Value map · ${counted(compactPoints.length, "model")} · cheaper → right · green line = Pareto` : `${counted(compactPoints.length, "model")} · cheaper → right`}</span> · <AaCredit /> · <EpochCredit bare /></span>
         <button type="button" aria-label="Chart settings" aria-expanded={prefsOpen} aria-controls="bh-value-map-settings" data-value-map-settings onClick={() => setPrefsOpen((o) => !o)}
@@ -306,12 +296,6 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
         <span data-bh-axis-x>→ Adjusted cost per task{logCostAxis ? " · log scale" : ""}</span>
       </div>
       <IncompleteCompositeToggle score={score} hidden={hiddenIncomplete} shown={shownIncomplete} />
-      {simplePair && score === "composite" && <details className="mt-2 text-[11px] leading-relaxed text-gray-500" data-bh-composite-method-note>
-        <summary className="cursor-pointer text-gray-400">How this compares with OpenAI’s GPT-6 announcement</summary>
-        <p className="mt-1 max-w-4xl">
-          OpenAI’s launch report compares GPT-6 Astra (not Sol) with GPT-5.6 Sol on Artificial Analysis Intelligence Index v4.1.1: 61.2 vs 60.9. OpenAI describes lower estimated task cost for Astra on several evaluations, not every workload. In its v4.3.2 results (29 Sep 2026; AA has since moved to Intelligence Index v5.0), Artificial Analysis scored GPT-6 Sol 48 vs GPT-5.6 Sol 47 and reports their Index-task costs at about $1.06 vs $1.99; Astra scores 53 vs 47 and costs about $3.26 vs $1.99. This Main Composite is a different seven-input mix. GPT-6 Sol and GPT-5.6 Sol have 2/7 and 5/7 inputs here, so GPT-6 Sol is drawn hollow and GPT-5.6 Sol half-filled. The chart’s $2.01 vs $1.95 estimates (29 Sep 2026) combine AA output tokens per task with a shared 22.17:1 Chutes input/output proxy and provider-specific pricing and cache assumptions; GPT-6 Sol’s estimated prompt length crosses the selected Azure/OpenRouter endpoint’s long-context price tier. These are estimates for different workloads, not a like-for-like contradiction. See the <a className="text-accent underline" href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noreferrer">OpenAI release</a>, <a className="text-accent underline" href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noreferrer">OpenAI model guidance</a>, and current Artificial Analysis comparisons for <a className="text-accent underline" href="https://artificialanalysis.ai/models/comparisons/gpt-6-sol-vs-gpt-5-6-sol" target="_blank" rel="noreferrer">GPT-6 Sol vs GPT-5.6 Sol</a> and <a className="text-accent underline" href="https://artificialanalysis.ai/models/comparisons/gpt-6-astra-vs-gpt-5-6-sol" target="_blank" rel="noreferrer">GPT-6 Astra vs GPT-5.6 Sol</a>. The estimated GPT-6 Sol endpoint pricing is listed by <a className="text-accent underline" href="https://openrouter.ai/api/v1/models/openai/gpt-6-sol/endpoints" target="_blank" rel="noreferrer">OpenRouter</a>.
-        </p>
-      </details>}
       {/* CR-75.2: the home page says what the green line means, in words, right under the chart. */}
       {/* CR-77.3: the sentence stays as Florian phrased it; the small tolerance is named in its tooltip and on /about. */}
       {!advanced && mapPrefs.pareto && pareto.length > 0 && <p className="mt-1 text-xs text-gray-400" data-bh-pareto-caption title={FRONTIER_GRACE_NOTE}>Models on the green line are the most capable in their price range.</p>}
@@ -397,8 +381,8 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
             <tbody>
               {[...allPoints].sort((a, b) => a.x - b.x).map((p) => (
                 <tr key={p.id}>
-                  <td className="px-3 py-1"><Link href={`/models/${encodeURIComponent(p.id)}`} className="text-accent underline">{p.name}</Link> <span className="text-gray-500">{p.org}{p.open ? " · open" : ""}</span>{p.coverage && <span className="bh-thin-tag ml-1" data-incomplete-composite={p.coverage} title={`Incomplete Composite: ${p.coverage.replace("/", " of ")} inputs`}><span aria-hidden="true">{p.coverage}</span><span className="sr-only">Incomplete Composite: {p.coverage.replace("/", " of ")} inputs</span></span>}</td>
-                  <td className="px-3 py-1 text-right tabular" title={p.aaEstimate ? aaEstimateNote(p.aaEstimate) : undefined}>{p.y.toFixed(isElo ? 0 : 1)}{p.aaEstimate && <span className="ml-1 text-[10px] text-amber-300/90" data-aa-estimate="true">est.<span className="sr-only"> {aaEstimateNote(p.aaEstimate)}</span></span>}</td>
+                  <td className="px-3 py-1"><Link href={`/models/${encodeURIComponent(p.id)}`} className="text-accent underline">{p.name}</Link> <span className="text-gray-500">{p.org}</span>{p.coverage && <span className="bh-thin-tag ml-1" data-incomplete-composite={p.coverage} title={`Incomplete Composite: ${p.coverage.replace("/", " of ")} inputs`}><span aria-hidden="true">{p.coverage}</span><span className="sr-only">Incomplete Composite: {p.coverage.replace("/", " of ")} inputs</span></span>}</td>
+                  <td className="px-3 py-1 text-right tabular" >{p.y.toFixed(isElo ? 0 : 1)}</td>
                   <td className="px-3 py-1 text-right"><PriceValue price={p.price} compact /></td>
                 </tr>
               ))}
@@ -410,17 +394,17 @@ export function CostCapabilityScatter({ data, compact = false, advanced = false,
   );
 }
 
-function Dot({ active, payload }: { active?: boolean; payload?: { payload: { name: string; x: number; y: number; org: string; open: boolean; price: PriceResult; coverage?: string | null; compositeChart?: boolean; aaEstimate?: AaIntelligenceRecord | null } }[] }) {
+function Dot({ active, payload }: { active?: boolean; payload?: { payload: { name: string; x: number; y: number; org: string; price: PriceResult; coverage?: string | null; compositeChart?: boolean } }[] }) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
     <div className="card px-3 py-2 text-xs">
       <div className="font-semibold">{p.name}</div>
-      <div className="text-gray-400">{p.org}{p.open ? " · open weights" : " · closed"}</div>
-      <div className="mt-1">Capability: <span className="font-semibold">{p.y.toFixed(1)}</span>{p.aaEstimate && <span className="ml-1 text-amber-300" data-aa-estimate="true">est. from v4 (≈{p.aaEstimate.interval?.[0]}–{p.aaEstimate.interval?.[1]})</span>}</div>
+      <div className="text-gray-400">{p.org}</div>
+      <div className="mt-1">Capability: <span className="font-semibold">{p.y.toFixed(1)}</span></div>
       <div>Cheapest price: <PriceValue price={p.price} compact /></div>
-      {/* CR-211: the Composite's input count, stated on every Composite point; an incomplete one is never "7/7". */}
-      {p.compositeChart && <div className={p.coverage ? "mt-1 text-amber-300" : "mt-1 text-gray-400"} data-bh-composite-inputs>{p.coverage ? `Incomplete Composite: ${p.coverage} inputs` : "Composite inputs: 7/7"}</div>}
+      {/* The Composite's input count appears on every Composite point. */}
+      {p.compositeChart && <div className={p.coverage ? "mt-1 text-amber-300" : "mt-1 text-gray-400"} data-bh-composite-inputs>{p.coverage ? `Incomplete Composite: ${p.coverage} inputs` : "Composite inputs: 5/5"}</div>}
     </div>
   );
 }

@@ -6,7 +6,6 @@ import { BenchmarkRadar, SERIES_COLORS } from './BenchmarkRadar';
 import { defaultRadarAxes } from '../lib/radar.mjs';
 import { AnomalySummary, SourceScore } from './BenchmarkEvidence';
 import { humanVersion, versionHeading, versionSuffix } from '../lib/version-label';
-import { SpeedTable } from './SpeedContext';
 import { ComparePicker } from './ComparePicker';
 import { formatNative } from '../lib/benchmark-matrix.mjs';
 import { CompareLegend } from './TableLegend';
@@ -29,7 +28,7 @@ export function MissingCell({ view, axis, modelId }: { view: BenchmarkView; axis
 export function BenchmarkCompare({ initialView, initialPicks, standalone = false }: { initialView: BenchmarkView; initialPicks: string[]; standalone?: boolean }) {
   const [view, setView] = useState(initialView), [picks, setPicks] = useState(initialPicks);
   const [axisSearch, setAxisSearch] = useState('');
-  // CR-14.4: current, unsaturated default axes (AA indices, Epoch ECI, DesignArena, HLE, Terminal-Bench).
+  // CR-14.4: current, unsaturated default axes from the retained benchmark sources.
   const defaults = useMemo(() => defaultRadarAxes([...initialView.axes, ...(initialView.indexAxes ?? [])]), [initialView]);
   const [axesIds, setAxes] = useState(defaults), [showEmpty, setShowEmpty] = useState(false), [category, setCategory] = useState('');
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
@@ -155,7 +154,6 @@ export function BenchmarkCompare({ initialView, initialPicks, standalone = false
         </li>)}</ul>
       </article>)}</div></div>}
     </section>}
-    <SpeedTable date={view.speedDate} rows={displayPicks.map((id, slot) => { const m = view.models.find((model) => model.id === id); return { id, name: m?.name || id, color: SERIES_COLORS[slot], facts: { outputTps: m?.outputTps, ttftS: m?.ttftS, contextTokens: m?.contextTokens } }; })} />
     <section className="bh-panel p-5" id="full-comparison" aria-busy={busy} aria-label="Full benchmark comparison">
       <p className="bh-eyebrow">EVERY COLLECTED BENCHMARK</p><h2 className="text-xl font-semibold">{standalone ? 'The numbers behind the profile' : 'Full benchmark comparison'}</h2>
       {/* F-122: two sentences visible; the marks and the percentile bar are explained in the legend. */}

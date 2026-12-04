@@ -10,9 +10,9 @@ test('AA speed: the unmeasured 0 / 0 placeholder becomes null, measured values p
   assert.deepEqual(aaSpeed(undefined), { output_tps: null, ttft_s: null });
 });
 
-test('dataset: no model carries a speed or first-token time of 0', async () => {
+// CR-906/CR-933: AA speed came from the retired legacy AA feed; the published dataset carries none (the helper above
+// stays for the frozen snapshot tooling).
+test('dataset: the retired AA speed block is absent', async () => {
   const ds = JSON.parse(await readFile('data/dataset.json', 'utf8'));
-  const zero = ds.models.filter((m) => m.aa_speed?.output_tps === 0 || m.aa_speed?.ttft_s === 0).map((m) => m.id);
-  assert.deepEqual(zero, []);
-  assert.ok(ds.models.some((m) => m.aa_speed?.output_tps > 0), 'no measured speed left; the source may have changed');
+  assert.deepEqual(ds.models.filter((m) => 'aa_speed' in m).map((m) => m.id), []);
 });

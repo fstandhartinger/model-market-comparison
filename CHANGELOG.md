@@ -4,6 +4,18 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-01 — Retire legacy Artificial Analysis Data API fields (CR-906)
+
+Following Florian's removal decision, the daily no longer fetches or requires freshness
+for the retired AA legacy Data API or its token-efficiency snapshot. Site pages and public
+API serializers strip their legacy model metadata, lifecycle and open-weight flags, legacy index
+scores, speed/reference prices, task-token data, source dates, and benchmark observations.
+The model explorer no longer offers filters or comparisons backed by those fields, and the
+Composite now uses its five retained slots. Historical raw snapshots and identity joins
+remain available to the internal worker qualification and dataset-building pipeline. The
+separately collected Coding Agent results and the Agentic Index relayed through OpenRouter
+remain published.
+
 ## 2026-11-01 — Artificial Analysis Intelligence Index v5.0, with labelled estimates from v4 (CR-634)
 
 Artificial Analysis moved its Intelligence Index to v5.0 on 28 Oct 2026 and withdrew the Coding Index and Math Index. `data/raw/artificialanalysis.json` is now the v5.0 snapshot (new top-level field `index_version`); the last v4.x capture (27 Oct 2026) is frozen byte for byte in `data/raw/artificialanalysis-v4.json`, and its token efficiency in `data/raw/aa-efficiency-v4.json` (`aa-efficiency.json` now holds the v5.0 rows and names its `index_version`). In `data/dataset.json`, `benchmarks.aa_intelligence_index` is the v5.0 value where AA measured it; for a model AA has not rescored it is an estimate from the model's v4.x value, and each row's new `aa_intelligence` object says which (`status`: `measured` | `estimated`, plus `v4_value`, `method` `bridge-isotonic`, `bridge_count`, `loo_mae` and an 80 % `interval`). The fit (a monotone isotonic fit over the models measured on both versions, with its leave-one-out error) is in `source_status.aa_intelligence_index.estimate_fit`. `benchmarks.aa_coding_index` and `aa_math_index` are the frozen v4.x values. The Composite definition is now `composite-v2-epoch-eci-aa5` (same seven slots). Per model, `token_efficiency.aa.index_version` says which index's task tokens are used. The data locations have not moved.

@@ -5,8 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { runDaily, matchesPublishedSnapshot, linkDryRunDependencies } from '../ops/daily/daily.mjs';
+import { runDaily, matchesPublishedSnapshot, linkDryRunDependencies, assertDailyAaPublicationAllowed } from '../ops/daily/daily.mjs';
 import { assessCommitScope, parseStatusPorcelain } from '../ops/daily/policy.mjs';
+import { publicDataset, retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 const exec = promisify(execFile);
 
 test('real Git excludes the controlled dry-run dependency symlink while data-only scope stays enforced', async () => {
@@ -44,6 +45,7 @@ test('actual isolated daily transaction cannot alter main or remote after a part
       'data/raw/artificialanalysis-v4.json': JSON.stringify({ index: '4.x', fixture: true }),
       'data/raw/aa-efficiency-v4.json': JSON.stringify({ index: '4.x', fixture: true }),
       'data/raw/artificialanalysis.json': 'ACCEPTED_FIXTURE_BYTES\n',
+      'data/raw/aa-efficiency.json': JSON.stringify({ fixture: true }),
       'ops/rebuild-2026-09/bin/pick-worker-models.mjs': `console.log(JSON.stringify({free_verified:[],cheap_verified:[{id:'deepseek/fixture',family:'deepseek',aa_intelligence_index:34,input_per_1m:0,output_per_1m:0},{id:'z-ai/fixture',family:'z-ai',aa_intelligence_index:34,input_per_1m:0,output_per_1m:0}]}));`,
       'ops/daily/phase-step.mjs': `import {writeFileSync} from 'node:fs';import {join} from 'node:path';if(process.argv[2] !== 'capture') throw new Error('unexpected review');writeFileSync(join(process.argv[3], 'reports/captured-before-failure.json'), JSON.stringify({capture_only:true}));`,
       'scripts/fetch-live.mjs': `import {writeFileSync} from 'node:fs';writeFileSync('data/raw/artificialanalysis.json','PARTIAL_STAGED_FIXTURE');throw new Error('synthetic incomplete collection');`,
@@ -69,11 +71,24 @@ test('actual isolated daily transaction cannot alter main or remote after a part
 });
 
 test('deployment equality permits the API runtime marker but rejects any changed source date, value or extra field', () => {
-  const expected = { sources: { aa: '2026-01-01' }, models: [{ id: 'fixture', price: 2 }] };
+  const raw = { sources: { openrouter: '2026-01-01', artificialanalysis: '2025-11-04' },
+    models: [{ id: 'fixture', price: 2, aa_model_id: 'private-id', aa_speed: { output_tps: 20 } }] };
+  const expected = publicDataset(retireLegacyAaFields(raw));
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled' }, expected), true);
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'postgres' }, expected), true);
+  assert.equal(matchesPublishedSnapshot({ ...raw, _source: 'bundled' }, expected), false);
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'unknown' }, expected), false);
   assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', extra: true }, expected), false);
-  assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', sources: { aa: '2026-01-02' } }, expected), false);
-  assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', models: [{ id: 'fixture', price: 3 }] }, expected), false);
+  assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', sources: { openrouter: '2026-01-02' } }, expected), false);
+  assert.equal(matchesPublishedSnapshot({ ...expected, _source: 'bundled', models: [{ ...expected.models[0], price: 3 }] }, expected), false);
+});
+
+test('repository publication requires the retired-field-free dataset after the approved UTC day', () => {
+  const raw = { models: [{ id: 'fixture', aa_speed: { output_tps: 20 } }] };
+  const projection = publicDataset(retireLegacyAaFields(raw));
+  const lastApproved = new Date('2026-12-06T23:59:59Z');
+  const firstExpired = new Date('2026-12-07T00:00:00Z');
+  assert.doesNotThrow(() => assertDailyAaPublicationAllowed(raw, lastApproved, projection));
+  assert.throws(() => assertDailyAaPublicationAllowed(raw, firstExpired, projection), /retention approval ended/);
+  assert.doesNotThrow(() => assertDailyAaPublicationAllowed(projection, firstExpired, projection));
 });

@@ -70,7 +70,9 @@ test("D172.2: the labs these rows name have a documented home country, so the la
 
 test("D172.3: Cognition publishes no weights, so SWE-1.7 Lightning Max loses the open-weights badge", async () => {
   const model = row("swe-1.7-lightning-max::default");
-  assert.equal(model.open_weights, false, "a model served only inside Devin must not read as open weights");
+  // CR-906/CR-933: the published dataset carries no open-weights flag at all (the badge is retired), so the row
+  // cannot read as open weights; the builder's internal lab rule below still classifies it as closed.
+  assert.equal("open_weights" in model, false, "a model served only inside Devin must not read as open weights");
   // Non-vacuous: nothing else could have decided it. The row carries no AA open-weights metadata and no
   // Hugging Face repository, and the heuristic's default is open — only the lab's classification says no.
   assert.equal(model.aa_metadata?.is_open_weights ?? null, null);

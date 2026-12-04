@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDataset, cheapestOffers, modelCost, scoreOf } from "../../../lib/data";
+import { getDataset, cheapestOffers, modelCost } from "../../../lib/data";
 import { clientData, hasScoreEvidence, scoreWithEvidence } from "../../../lib/client-model";
 import { compositeBenchmaxxingSignals } from "../../../lib/composite-signals";
 import type { ScoreKey } from "../../../lib/types";
@@ -10,12 +10,12 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const featured = searchParams.get("featured") === "1";
   const hasBenchmark = searchParams.get("hasBenchmark") === "1";
-  const score = (searchParams.get("score") as ScoreKey) || "aa_coding_index";
+  const score = (searchParams.get("score") as ScoreKey) || "composite";
   const ds = await getDataset();
   const clientById = new Map(clientData(ds, {}, await compositeBenchmaxxingSignals()).models.map((model) => [model.id, model]));
 
   let models = ds.models;
-  if (featured) models = models.filter((m) => m.featured);
+  if (featured) models = models.filter((m) => clientById.get(m.id)?.featured);
   if (hasBenchmark) models = models.filter((m) => m.has_benchmark);
 
   const out = models.map((m) => {
@@ -28,9 +28,8 @@ export async function GET(req: Request) {
     display_name: m.display_name,
     org: m.org,
     variant: m.variant,
-    open_weights: m.open_weights,
-    featured: m.featured,
-    score: score === "composite" ? (client ? scoreWithEvidence(client, score) : null) : scoreOf(m, score),
+    featured: client?.featured ?? false,
+    score: client ? scoreWithEvidence(client, score) : null,
     // CR-74.4: `score` (composite) includes the marginal Benchmaxxing penalty, as on the site by default.
     composite_unpenalised: compositeEligible ? client?.composite_raw ?? null : null,
     benchmaxxing_signal: compositeEligible ? client?.composite_signal ?? null : null,
@@ -40,10 +39,6 @@ export async function GET(req: Request) {
     composite_attached: client?.composite_attached ?? 0,
     release_date: m.release_date,
     benchmarks: m.benchmarks,
-    // CR-634: which AA Intelligence Index version `benchmarks.aa_intelligence_index` is on, and whether it is AA's
-    // measurement or the labelled estimate from v4 (method, v4 value, interval). `score_basis` says the same for `score`.
-    aa_intelligence: m.aa_intelligence ?? null,
-    score_basis: score === "aa_intelligence_index" && m.aa_intelligence ? m.aa_intelligence.status : null,
     designarena: m.designarena,
     cost_blended_10to1: modelCost(m),
     cheapest_offers: cheapestOffers(m, 5),

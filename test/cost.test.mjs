@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
+import { retireLegacyAaFields } from "../lib/retired-aa-fields.mjs";
 
 // cost.ts has runtime-free type imports, so transpile the production module in
 // memory and test the exact implementation without maintaining a JS duplicate.
@@ -23,7 +24,7 @@ const clientCompiled = ts.transpileModule(clientSource, {
 }).outputText.replace('from "./composite.mjs"', `from "${compositeUrl}"`)
   .replace('from "./family-representative.mjs"', `from "${new URL("../lib/family-representative.mjs", import.meta.url).href}"`);
 const client = await import(`data:text/javascript;base64,${Buffer.from(clientCompiled).toString("base64")}`);
-const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
+const dataset = retireLegacyAaFields(JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8")));
 
 const providers = [
   { key: "Azure::Azure", platform: "Azure", provider: "Azure", eu_hosted: true, eu_dedicated: true, non_us: false },
@@ -60,22 +61,19 @@ test("EU policy equivalence admits a Global offer without relabeling technical r
   assert.equal(policy?.eu_policy_equivalent, true);
 });
 
-test("real client projection keeps only EU-eligible Azure routes for open-weights models", () => {
+test("real client projection keeps only EU-eligible Azure routes after retiring AA weights flags", () => {
   const data = client.clientData(dataset);
-  const scope = cost.createOfferScope(null, true, data.providers, true, false, false);
+  const scope = cost.createOfferScope(null, false, data.providers, true, false, false);
   const azureKey = "Azure AI Foundry::Azure AI Foundry";
-  // The featured flag now follows the AA Intelligence ranking (R4.4) and changes with
-  // every refresh, so it is no longer part of the invariant this pipeline test guards.
-  // What must hold: under the EU scope, every surviving Azure route is EU-eligible for a
-  // stated reason, the policy flags survive the client projection, and the US Fireworks
-  // route type never sneaks through.
+  // Under the EU scope, every surviving Azure route is EU-eligible for a stated reason.
+  // This projection intentionally no longer classifies models using legacy AA weights flags.
   const matches = data.models
-    .filter((model) => model.open_weights && !model.deprecated)
     .flatMap((model) => cost.scopedCatalogRoutes(data.offersByModel[model.id], scope)
       .filter((offer) => offer.key === azureKey)
       .map((offer) => ({ family: model.family_key, offer })));
 
-  assert.ok(matches.length > 0, "no Azure route survived the Open + EU scope");
+  assert.ok(matches.length > 0, "no Azure route survived the EU scope");
+  assert.ok(data.models.every((model) => !Object.hasOwn(model, "open_weights") && !Object.hasOwn(model, "deprecated")));
   for (const { family, offer } of matches) {
     assert.ok(offer.eu_hosted || offer.eu_policy_equivalent, `${family} ${offer.region}`);
     // The policy equivalence is reserved for the two audited Azure Direct Global routes.
@@ -192,9 +190,7 @@ test('client projection carries the optional Overview Benchmaxxing signal withou
 test('Composite coverage separates exact inputs from family- or product-attached values', () => {
   const projected = client.clientData(dataset);
   const slots = [
-    ['aa_coding_index', 'aa_coding_index'],
     ['aa_coding_agent', 'aa_coding_agent_index'],
-    ['aa_intelligence_index', 'aa_intelligence_index'],
     ['epoch_eci', 'epoch_eci'],
     ['epoch_eci_software', 'epoch_eci_software'],
     ['designarena_frontend', 'frontend'],
@@ -214,7 +210,7 @@ test('Composite coverage separates exact inputs from family- or product-attached
   }
   const fable = projected.models.find((model) => model.id === 'claude-fable-5::high');
   assert.ok(fable);
-  // 2026-09-15: DeepSWE (via Epoch AI) and FrontierCode 1.1 (reviewed identity join) add exact results to its one
+  // DeepSWE (via Epoch AI) and reviewed independent board joins add exact results to its one
   // Composite input.
   // 2026-09-16 (CR-34.2): OpenRouter's own GPQA Diamond and τ²-Bench Airline runs attach to this family
   // representative. Their measured avg_cost_per_task boards are `Efficiency` and stay out of #benchmarks.
@@ -235,62 +231,50 @@ test('Composite coverage separates exact inputs from family- or product-attached
   assert.equal(fable.composite_coverage, 1);
   // CR-65.1: AA measures per effort setting, so `::high` no longer shows `::max`'s AA indices; the family-scope
   // Epoch and DesignArena results are still shared.
-  assert.equal(fable.composite_attachments.aa_coding_index, undefined);
-  assert.equal(fable.composite_attachments.aa_intelligence_index, undefined);
+  assert.equal(fable.composite_attachments.aa_coding_agent, undefined);
   assert.ok(fable.composite_attachments.epoch_eci);
   assert.ok(fable.composite_attachments.designarena_fullstack);
 });
 
-// CR-65.1: a family fixture beside the real catalog. `::max` carries AA Intelligence, `::non-reasoning` only a
-// Coding Agent result; the non-reasoning row must not inherit the AA value, and its composite must not use it.
+// CR-65.1: a family fixture beside the real catalog. The retired AA indices are stripped while retained
+// Coding Agent and Epoch results remain available to the Composite.
 const familyFixture = (maxIntelligence, extra = {}) => {
   const template = dataset.models.find((m) => m.id === 'claude-opus-5::non-reasoning');
   const row = (variant, benchmarks, over = {}) => ({ ...template, id: `fixture-fam::${variant}`, family_key: 'fixture-fam', family_name: 'Fixture',
     display_name: `Fixture (${variant})`, variant, benchmarks, designarena: {}, offers: [], featured: false, deprecated: false, ...over });
-  return { ...dataset, models: [...dataset.models,
+  return retireLegacyAaFields({ ...dataset, models: [...dataset.models,
     row('max', { aa_intelligence_index: maxIntelligence, aa_coding_index: 70, epoch_eci: 150 }),
     row('non-reasoning', { aa_coding_agent_index: 40 }),
-    ...(extra.rows ?? []).map(([variant, benchmarks, over]) => row(variant, benchmarks, over))] };
+    ...(extra.rows ?? []).map(([variant, benchmarks, over]) => row(variant, benchmarks, over))] });
 };
 test('CR-65.1: effort-specific AA results never move to a sibling configuration; family-scope ECI does', () => {
   const pick = (ds, id) => client.clientData(ds).models.find((m) => m.id === id);
   const a = pick(familyFixture(50), 'fixture-fam::non-reasoning');
   const b = pick(familyFixture(10), 'fixture-fam::non-reasoning');
-  assert.equal(a.scores.aa_intelligence_index, null);
-  assert.equal(a.scores.aa_coding_index, null);
-  assert.equal(a.composite_attachments.aa_intelligence_index, undefined);
-  // Not borrowed: 50 vs 10 on the sibling moves this row only through the catalog-wide CR-65.2 linking table
-  // (the sibling is one pair in the Epoch cohort), never as its own input.
-  assert.ok(Math.abs(a.composite_base - b.composite_base) < 0.5, 'the composite does not use the sibling AA Intelligence');
+  assert.equal(a.scores.aa_coding_agent, 40);
+  assert.equal(a.scores.aa_agentic_index, null);
+  assert.equal(a.composite_attachments.aa_coding_agent, undefined);
+  assert.ok(Math.abs(a.composite_base - b.composite_base) < 0.5, 'the composite does not use retired legacy AA values');
   assert.equal(a.scores.epoch_eci, 150, 'Epoch ECI is published at family scope and is shared');
   assert.equal(a.composite_attachments.epoch_eci.sourceModelId, 'fixture-fam::max');
   // The Coding Agent result stays on its own row as well.
   assert.equal(pick(familyFixture(50), 'fixture-fam::max').scores.aa_coding_agent, null);
 });
-test('CR-65.1: no family maximum and no deprecated donor for a current row', () => {
+test('CR-65.1: no family maximum; public projections omit legacy AA model flags', () => {
   // Two current rows publish different ECI values: only the family representative's own value is shared.
   const disagree = familyFixture(50, { rows: [['low', { epoch_eci: 120 }], ['old', { epoch_eci: 190 }, { deprecated: true }]] });
   const models = client.clientData(disagree).models;
   const nonReasoning = models.find((m) => m.id === 'fixture-fam::non-reasoning');
   assert.equal(nonReasoning.scores.epoch_eci, 150, 'the representative (max) value, not the family maximum 190');
-  const deprecatedOnly = familyFixture(50, { rows: [['old', { epoch_eci_software: 190 }, { deprecated: true }]] });
-  assert.equal(client.clientData(deprecatedOnly).models.find((m) => m.id === 'fixture-fam::non-reasoning').scores.epoch_eci_software, null);
-  // Live catalog: no current row shows a value attached from a deprecated sibling.
+  // Public model projections no longer expose the legacy AA lifecycle/weights flags.
   const live = client.clientData(dataset).models;
-  const byId = new Map(dataset.models.map((m) => [m.id, m]));
-  for (const m of live) {
-    if (m.deprecated) continue;
-    for (const [slot, attachment] of Object.entries(m.composite_attachments)) {
-      if (attachment.sourceModelId) assert.notEqual(byId.get(attachment.sourceModelId)?.deprecated, true, `${m.id} ${slot} from deprecated ${attachment.sourceModelId}`);
-      assert.ok(!['aa_coding_index', 'aa_coding_agent', 'aa_intelligence_index'].includes(slot), `${m.id}: ${slot} attached across efforts`);
-    }
-  }
+  for (const m of live) assert.equal(Object.hasOwn(m, 'open_weights') || Object.hasOwn(m, 'deprecated'), false, m.id);
 });
 test('F-41: thin Composite counts exact plus attached inputs', () => {
   assert.equal(client.isThinComposite({ composite_coverage: 2, composite_attached: 4 }), false);
   assert.equal(client.isThinComposite({ composite_coverage: 2, composite_attached: 0 }), true);
   for (const model of client.clientData(dataset).models) {
-    assert.equal(model.composite_attached, Math.min(7 - model.composite_coverage, Object.keys(model.composite_attachments).length), model.id);
+    assert.equal(model.composite_attached, Math.min(5 - model.composite_coverage, Object.keys(model.composite_attachments).length), model.id);
   }
 });
 // CR-74.3 (= CR-70): replaces the CR-65.4 test that demoted thin rows into an "insufficient evidence" band. Florian
@@ -300,17 +284,16 @@ test('CR-74.3: thin Composite rows sort in place by value in both directions and
   const full = { m: { composite_coverage: 3, composite_attached: 0 }, sc: 40 };
   assert.deepEqual([full, thin].sort((a, b) => client.compareByScore(a, b, 'composite', -1)), [thin, full]);
   assert.deepEqual([thin, full].sort((a, b) => client.compareByScore(a, b, 'composite', 1)), [full, thin]);
-  assert.deepEqual([full, thin].sort((a, b) => client.compareByScore(a, b, 'aa_intelligence_index', -1)), [thin, full]);
   assert.equal(client.isThinComposite(thin.m), true);
   assert.equal(client.isThinComposite(full.m), false);
-  assert.match(client.thinCompositeNote(thin.m), /^Based on only 1 of 7 Composite inputs — treat this rank as uncertain$/);
+  assert.match(client.thinCompositeNote(thin.m), /^Based on only 1 of 5 Composite inputs — treat this rank as uncertain$/);
   // Live catalog, the Overview's default order (score descending): strictly by value, thin rows interleaved, none dropped.
-  const rows = client.clientData(dataset).models.filter((m) => !m.deprecated && m.scores.composite != null).map((m) => ({ m, sc: m.scores.composite }))
+  const rows = client.clientData(dataset).models.filter((m) => m.scores.composite != null).map((m) => ({ m, sc: m.scores.composite }))
     .sort((a, b) => client.compareByScore(a, b, 'composite', -1));
   for (let i = 1; i < rows.length; i++) assert.ok(rows[i - 1].sc >= rows[i].sc, `order break at ${i}`);
   assert.ok(rows.some((x) => client.isThinComposite(x.m)), 'the live catalog still has thin rows to mark');
 });
-test('adjusted "as used on OpenRouter" uses per-model OR ratio before global or AA proxy',()=>{
+test('adjusted "as used on OpenRouter" uses per-model OR ratio before the global fallback',()=>{
   // CR-65.9: 0.023 before, plus the write surcharge — 25 % of 20,000 input tokens written at $2.50 vs $2 input.
   assert.ok(Math.abs(cost.modelCost(model,telemetryData,null,adjusted)-(0.023+5000*0.5/1e6))<1e-12);
   const p=cost.modelPrice(model,telemetryData,null,adjusted);
@@ -318,12 +301,11 @@ test('adjusted "as used on OpenRouter" uses per-model OR ratio before global or 
   assert.equal(p.effective.inputs.output_tokens_per_task,1000);
   assert.equal(p.effective.inputs.cache_hit_rate,0.75);
 });
-test('model I/O fallback selects global Chutes before benchmark proxy, rejects stale measurements',()=>{
+test('model I/O fallback selects global usage evidence and ignores retired AA proxy data',()=>{
   const m=structuredClone(model);m.token_efficiency.input_output_ratio=observation(90,{stale:true});
   assert.equal(cost.modelPrice(m,telemetryData,null,adjusted).effective.inputs.input_output_ratio,30);
   const d=structuredClone(telemetryData);d.efficiency.global_io_ratio.stale=true;
-  const p=cost.modelPrice(m,d,null,adjusted);assert.equal(p.effective.inputs.input_output_ratio,5);
-  assert.match(p.assumptions.join(' '),/benchmark I\/O ratio used as a proxy/);
+  const p=cost.modelPrice(m,d,null,adjusted);assert.equal(p.effective.inputs.input_output_ratio,10);
   m.token_efficiency.aa.benchmark_input_output_ratio=null;
   assert.equal(cost.modelPrice(m,d,null,adjusted).effective.inputs.input_output_ratio,10);
 });
@@ -364,15 +346,16 @@ test('alternate route representative changes with actual adjusted price, retaini
   const eu=cost.createOfferScope(null,false,[route],true,false,false);
   assert.equal(cost.rankedOffers([{...route,region:'us',eu_hosted:false},cheapList],eu,ctx)[0].endpoint_tag,'test/no-cache');
 });
-test('no efficiency copying across effort variants; raw mode ignores telemetry; scoped reference does not leak',()=>{
+test('retired AA task tokens do not set a task price; raw mode ignores telemetry; scoped reference does not leak',()=>{
   const other={...model,id:'synthetic::low',token_efficiency:undefined};
   const d={...telemetryData,offersByModel:{[other.id]:[route]}};
   const p=cost.modelPrice(other,d,null);
   assert.equal(p.effective.inputs.output_tokens_per_task,1000);
-  assert.match(p.assumptions.join(' '),/AA tokens\/task missing/);
+  assert.equal(p.assumedTask, true);
+  assert.equal(p.sources.some((source) => source.label === 'Output tokens/task'), false);
   assert.equal(cost.modelPrice(model,telemetryData,null,{priceMode:'raw',inputWeight:1}).value,6);
   assert.equal(cost.modelPrice(model,telemetryData,new Set()).value,null);
-  assert.ok(cost.modelPrice(model,{...telemetryData,offersByModel:{}},null).assumptions.some(x=>x.startsWith('No priced provider route')));
+  assert.equal(cost.modelPrice(model,{...telemetryData,offersByModel:{}},null).value, null);
 });
 
 // R4.10 — the data-policy dimension of the shared offer scope.
@@ -415,7 +398,7 @@ test('2026-09-15 cost modal semantics: exact proxy wording, proxy only for the g
   const own = cost.offerPrice(route, cost.priceContext(model, telemetryData, adjusted));
   assert.equal(ioSource(own).proxy, false, 'a model’s own OpenRouter ratio is not a proxy');
   assert.deepEqual(own.cache, { kind: 'observed', rate: 0.75, discounted: true });
-  assert.equal(own.assumedTask, false);
+  assert.equal(own.assumedTask, true);
   const noOwnRatio = structuredClone(model); noOwnRatio.token_efficiency.input_output_ratio = null;
   const proxied = cost.offerPrice(route, cost.priceContext(noOwnRatio, telemetryData, adjusted));
   assert.equal(ioSource(proxied).proxy, true, 'the global fallback is shown with the proxy wording');
@@ -553,16 +536,12 @@ test("CR-50.1: an AA reference price of $0 is not used as the fallback price", (
     if (p.value != null) assert.ok(p.value > 0, `${m.id} priced at $0 via ${p.provider}`);
   }
 });
-// CR-634: task tokens are measured on one AA index version's tasks; the cost explanation says which.
-test('CR-634: the task-token source names its AA index version, and a frozen v4.x row says so', () => {
-  assert.equal(cost.aaTaskVersionLabel('5.0'), 'v5.0');
-  assert.match(cost.aaTaskVersionLabel('4.x'), /^v4\.x \(frozen 27 Oct 2026; AA has not measured this model on v5\.0\)$/);
-  assert.equal(cost.aaTaskVersionLabel(null), '');
-  for (const version of ['5.0', '4.x']) {
-    const m = structuredClone(model); m.token_efficiency.aa.index_version = version;
-    const p = cost.modelPrice(m, telemetryData, null, adjusted);
-    assert.equal(p.aaTaskVersion, version);
-    const note = p.sources.find((s) => s.label === 'Output tokens/task').note;
-    assert.ok(note.startsWith(`AA Intelligence Index ${cost.aaTaskVersionLabel(version)} task;`), note);
-  }
+test('retired AA task-token measurements never enter public adjusted-cost sources', () => {
+  const measured = structuredClone(model);
+  measured.token_efficiency.aa.tokens_per_task.value.output = 80_000;
+  const price = cost.modelPrice(measured, telemetryData, null, adjusted);
+  assert.equal(price.effective.inputs.output_tokens_per_task, 1000);
+  assert.equal(price.assumedTask, true);
+  assert.equal(price.aaTaskVersion, undefined);
+  assert.equal(price.sources.some((source) => source.label === 'Output tokens/task'), false);
 });

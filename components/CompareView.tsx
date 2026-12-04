@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { aaEstimateNote, hasScoreEvidence, type ClientData, type ClientModel } from "../lib/client-model";
+import { hasScoreEvidence, type ClientData, type ClientModel } from "../lib/client-model";
 import { scoreLabel, scoreVersion } from "../lib/score-label";
 import type { ScoreKey } from "../lib/types";
 import { num, orgColor } from "../lib/format";
@@ -9,15 +9,13 @@ import { modelPrice, rankedOffers, scopedCatalogOffers, scopeFromSettings, price
 import { DataBar } from "./ui";
 import { PriceValue, PriceAssumptions } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
-import { preferredVariantIds, collapseModels, selectableModels, retiredFamilies } from "../lib/variants";
+import { preferredVariantIds, collapseModels } from "../lib/variants";
 import { OfferChannel } from "./OfferChannel";
 
 const METRICS: { key: ScoreKey | "cost"; label: string; lowerBetter?: boolean; digits?: number }[] = [
   { key: "designarena_fullstack", label: "DesignArena Full-Stack Elo", digits: 0 },
   { key: "designarena_frontend", label: "DesignArena Web Apps (agentic) Elo", digits: 0 },
-  { key: "aa_coding_index", label: "AA Coding Index", digits: 1 },
   { key: "aa_coding_agent", label: "AA Coding Agent Index v1.4", digits: 1 },
-  { key: "aa_intelligence_index", label: "AA Intelligence Index", digits: 1 },
   { key: "aa_agentic_index", label: "AA Agentic Index", digits: 1 },
   { key: "epoch_eci_software", label: "Epoch Software Engineering ECI", digits: 1 },
   { key: "epoch_eci", label: "Epoch General ECI", digits: 1 },
@@ -30,8 +28,7 @@ export function CompareView({ data }: { data: ClientData }) {
   const offerScope = useMemo(() => scopeFromSettings(s, data.providers), [s.excludedSet, s.hostedIn, s.providerBasedIn, data.providers, s.allowDataTraining]);
   const [q, setQ] = useState("");
   const [picks, setPicks] = useState<string[]>([]);
-  const candidates = useMemo(() => selectableModels(data.models, s.hideDeprecated, s.score), [data.models, s.hideDeprecated, s.score]);
-  const retired = useMemo(() => retiredFamilies(data.models), [data.models]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, s.score), [candidates, s.score]);
 
   const models = useMemo(() => {
@@ -41,7 +38,6 @@ export function CompareView({ data }: { data: ClientData }) {
     });
     if (s.score === "composite") r = r.filter((m) => hasScoreEvidence(m, "composite"));
     if (s.collapse) r = collapseModels(r, preferredId);
-    if (s.openOnly) r = r.filter((m) => m.open_weights);
     if (s.labAllowed) r = r.filter((m) => s.labAllowed!(m.org));
     if (s.featured) r = r.filter((m) => m.featured);
     if (s.familySet) r = r.filter((m) => s.familySet!.has(m.family_key));
@@ -49,7 +45,7 @@ export function CompareView({ data }: { data: ClientData }) {
     // Other scores keep the existing null/value policy.
     if (s.advancedMinScore > 0) r = r.filter((m) => hasScoreEvidence(m, s.score) && m.scores[s.score] != null && (m.scores[s.score] as number) >= s.advancedMinScore);
     return r.sort((a, b) => (b.scores[s.score] ?? -Infinity) - (a.scores[s.score] ?? -Infinity));
-  }, [data, candidates, offerScope, s.score, s.collapse, s.featured, s.familySet, s.openOnly, s.labAllowed, s.advancedMinScore, preferredId]);
+  }, [data, candidates, offerScope, s.score, s.collapse, s.featured, s.familySet, s.labAllowed, s.advancedMinScore, preferredId]);
 
   const visibleModels = useMemo(() => {
     if (!q.trim()) return models;
@@ -99,8 +95,8 @@ export function CompareView({ data }: { data: ClientData }) {
                 return (
                   <tr key={m.id} onClick={() => pick(m.id)} className={`cursor-pointer ${slot ? "bg-accent/15" : ""}`}>
                     <td className="px-2 py-2">{slot && <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${slot === "A" ? "bg-accent text-black" : "bg-accent2 text-black"}`}>{slot}</span>}</td>
-                    <td className="px-3 py-2 truncate"><span className="inline-block h-2 w-2 rounded-full" style={{ background: orgColor(m.org) }} /> <button type="button" aria-pressed={!!slot} aria-label={`Select ${m.display_name} for comparison`} className="inline-block max-w-[85%] truncate align-middle text-left font-medium focus-visible:outline focus-visible:outline-accent" onClick={(event) => { event.stopPropagation(); pick(m.id); }}>{m.display_name}</button>{m.open_weights && <span className="ml-1 text-[10px] text-accent2">open</span>}{retired.has(m.family_key) && <span className="ml-1 text-[10px] text-amber-300">deprecated</span>}</td>
-                    <td className="px-3 py-2">{sc != null ? <DataBar frac={sc / maxScore} color={orgColor(m.org)} align="right"><span className="block text-right font-semibold">{num(sc, s.score.startsWith("designarena") ? 0 : 1)}{s.score === "aa_intelligence_index" && m.aa_intelligence_estimate && <span className="ml-1 text-[10px] font-normal text-amber-300/90" title={aaEstimateNote(m.aa_intelligence_estimate)} data-aa-estimate="true">est.<span className="sr-only"> {aaEstimateNote(m.aa_intelligence_estimate)}</span></span>}</span></DataBar> : <span className="block text-right text-gray-600">—</span>}</td>
+                    <td className="px-3 py-2 truncate"><span className="inline-block h-2 w-2 rounded-full" style={{ background: orgColor(m.org) }} /> <button type="button" aria-pressed={!!slot} aria-label={`Select ${m.display_name} for comparison`} className="inline-block max-w-[85%] truncate align-middle text-left font-medium focus-visible:outline focus-visible:outline-accent" onClick={(event) => { event.stopPropagation(); pick(m.id); }}>{m.display_name}</button></td>
+                    <td className="px-3 py-2">{sc != null ? <DataBar frac={sc / maxScore} color={orgColor(m.org)} align="right"><span className="block text-right font-semibold">{num(sc, s.score.startsWith("designarena") ? 0 : 1)}</span></DataBar> : <span className="block text-right text-gray-600">—</span>}</td>
                   </tr>
                 );
               })}
@@ -153,8 +149,6 @@ export function CompareView({ data }: { data: ClientData }) {
                             <div className="flex items-baseline justify-between">
                               <span className={`text-2xl font-bold tabular ${win ? "text-accent2" : "text-gray-200"}`}>
                                 {mt.key === "cost" ? (price ? <PriceValue price={price} /> : "—") : (v == null ? "—" : num(v, mt.digits ?? 1))}
-                                {/* CR-634: an AA Intelligence value estimated from v4 is never shown as a measurement. */}
-                                {v != null && mt.key === "aa_intelligence_index" && (slot === "A" ? A : B)?.aa_intelligence_estimate && <span className="ml-1 align-middle text-[10px] font-normal text-amber-300/90" title={aaEstimateNote((slot === "A" ? A : B)!.aa_intelligence_estimate!)} data-aa-estimate="true">est.</span>}
                               </span>
                               {win && <span className="text-[10px] font-bold text-accent2">★ better</span>}
                             </div>

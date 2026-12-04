@@ -12,8 +12,10 @@ test('CR-123: Claude Opus 5.5 is in the catalog at its evaluated configuration a
   assert.equal(model.org, 'Anthropic');
   assert.equal(model.family_key, 'claude-opus-5.5');
   assert.equal(model.variant, 'max');
-  assert.equal(model.release_date, '2026-09-22');
-  assert.equal(model.open_weights, false);
+  // CR-906/CR-933: the release date and the open-weights flag came from the retired legacy AA feed; the published
+  // dataset no longer carries them.
+  assert.equal(model.release_date, null);
+  assert.equal('open_weights' in model, false);
   // Launch-post pricing table: input 4, output 20, cache read 0.20, cache write 5 per 1M tokens.
   // CR-125: once OpenRouter lists the model its endpoints join the launch-post offer; the Anthropic row keeps the list price.
   const anthropic = model.offers.filter((offer) => offer.platform === 'Anthropic');

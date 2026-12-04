@@ -5,7 +5,7 @@
 Pricing for LLMs is scattered across inference marketplaces (OpenRouter), the
 hyperscalers (AWS Bedrock, Azure AI Foundry), IDE bundles (GitHub Copilot), and
 first-party APIs (Anthropic / Claude Code). Capability lives in yet other places
-(ArtificialAnalysis, DesignArena). Nobody can answer "which model gives me the most
+(Artificial Analysis, OpenRouter Benchmarks, Epoch AI and DesignArena). Nobody can answer "which model gives me the most
 capability per dollar, and who is the cheapest place to run it?" in one view.
 
 **Goal:** a single web app that, for open-source and frontier LLMs, shows capability
@@ -13,9 +13,8 @@ capability per dollar, and who is the cheapest place to run it?" in one view.
 
 ## 2. Users & key questions
 
-- *"For coding, what's the best model I can afford?"* → sort by AA Coding Index, read cost.
+- *"For coding, what's the best model I can afford?"* → sort by Composite or Coding Agent Index, read cost.
 - *"I picked model X — who runs it cheapest?"* → top-5 cheapest providers per model.
-- *"Open weights vs the closed frontier — how big is the price/quality gap?"* → charts.
 - *"How expensive is this model inside GitHub Copilot or AWS Bedrock specifically?"* → model detail.
 
 ## 3. Data sources (see `data/SCRAPING.md`)
@@ -23,7 +22,8 @@ capability per dollar, and who is the cheapest place to run it?" in one view.
 | Source | What it provides | Access |
 |---|---|---|
 | OpenRouter | Model catalog + per-provider token prices | Live API |
-| ArtificialAnalysis | Coding, Coding Agent and Intelligence indices, sub-benchmarks | Live API + public leaderboard payload |
+| Artificial Analysis | Coding Agent Index v1.4 (retained for Composite) and current Coding Agent Index | Public coding-agent leaderboard |
+| OpenRouter Benchmarks | Relayed Artificial Analysis Agentic Index and OpenRouter's own benchmark runs | Documented OpenRouter Benchmarks API |
 | Intelligence.ai / DesignArena | Agentic Web Dev Frontend & Full-Stack Elo | Live API (POST) |
 | AWS Bedrock | On-demand token prices, EU regions | Price List API + page |
 | Azure AI Foundry | Token prices and per-model serving scope | Retail Prices API + model docs |
@@ -34,18 +34,18 @@ capability per dollar, and who is the cheapest place to run it?" in one view.
 
 ## 4. Functional requirements
 
-1. **Model overview** — table of models with a **selectable score** (AA Coding,
-   model-mean-imputed percentile Composite, AA Coding, AA Coding Agent, AA Intelligence,
+1. **Model overview** — table of models with a **selectable score** (five-slot,
+   model-mean-imputed percentile Composite, Coding Agent, Agentic Index, Epoch ECI,
    DesignArena Frontend, DesignArena Full-Stack), the cheapest
-   10:1 blended cost, and the top providers. Filter by featured / open-weights /
-   org / search; hide deprecated model rows by default; sort by score, cost, name, org.
+   10:1 blended cost, and the top providers. Filter by featured, org or search;
+   sort by score, cost, name or org.
 2. **Cheapest providers per model** — model detail lists the **top-5 cheapest
    providers** (10:1 blended) plus all token offers grouped by platform.
 3. **Cost vs Capability scatter** — x = cost (cheapest 10:1 blended $/1M), y =
    selected capability score; colored by org; log-cost toggle; click → detail.
    *Best value = upper-right* because the displayed cost axis is inverted.
-4. **Charts** — capability leaderboard, cheapest-model ranking, open-vs-closed
-   comparisons (avg capability and avg cost).
+4. **Charts** — capability leaderboard, cheapest-model ranking, and score/cost
+   distributions across eligible models.
 5. **Providers** — every provider/platform and how many model families it prices.
 6. **Featured models** (brief): GPT-5.6 Sol/Terra/Luna, GPT-5.5 / GPT-5.4 (+ Mini,
    reasoning settings), Opus 4.8/4.7/4.6, Sonnet 4.6/5, Fable 5, Kimi K2.5/K2.6/K2.7-Coding, GLM 5.1/5.2,
@@ -71,10 +71,9 @@ capability per dollar, and who is the cheapest place to run it?" in one view.
   A separate company-policy overlay treats only Azure Direct Global DeepSeek V4 Pro and
   Kimi K2.7 Code as EU-filter equivalents; their technical region remains Global and inference
   may occur outside the EU.
-- The Composite uses seven capability slots: AA Coding, source-matched
-  AA Coding Agent, AA Intelligence, Epoch general ECI, Epoch Software Engineering ECI,
-  DesignArena Frontend and DesignArena Full-Stack.
-  AA values are clamped to 0–100. DesignArena boards require at least 200 battles and
+- The Composite uses five capability slots: retained Coding Agent v1.4, Epoch general
+  ECI, Epoch Software Engineering ECI, DesignArena Frontend and DesignArena Full-Stack.
+  DesignArena boards require at least 200 battles and
   their Elo is converted to the expected score against a fixed Elo 1000 opponent.
   Every observed slot is percentile-normalized across the current catalog's unique
   observed values. Every missing slot inherits that model's mean observed percentile;

@@ -123,11 +123,10 @@ test('CR-1.3 every registry benchmark lands in exactly one known group', () => {
   for (const row of matrix.rows) assert.ok(ids.has(row.group), row.id);
 });
 
-test('CR-1.4 AA Intelligence Index and its individual AA results are rows of their own', () => {
+test('CR-1.4 independently collected AA results stay in the matrix after legacy index removal', () => {
   const byBenchmark = new Set(matrix.rows.map((r) => r.benchmarkId));
-  const index = matrix.rows.find((r) => r.key === 'aa_intelligence_index');
-  assert.ok(index, 'AA Intelligence Index row');
-  assert.equal(index.group, 'indices');
+  assert.ok(!matrix.rows.some((r) => ['aa_intelligence_index', 'aa_coding_index'].includes(r.key)));
+  assert.ok(matrix.rows.some((r) => r.key === 'aa-coding-agent-index' && r.group === 'indices'));
   for (const id of ['aa-gpqa-diamond::snapshot-2026-09-10', 'aa-hle::snapshot-2026-09-10', 'aa-ifbench::snapshot-2026-09-10', 'aa-lcr::1.1', 'aa-scicode::1.0.1', 'aa-terminal-bench::4.0', 'aa-tau3-banking::1.0.1', 'aa-critpt::snapshot-2026-09-10']) {
     assert.ok(byBenchmark.has(id), `${id} missing`);
   }

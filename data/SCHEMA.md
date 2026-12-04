@@ -1,6 +1,10 @@
-# Dataset schema (`data/dataset.json`)
+# Dataset schema (build artifact and public API)
 
-Built by `scripts/build-dataset.mjs` from the raw snapshots in `data/raw/`.
+The daily build creates `data/dataset.json` from source snapshots. This tracked build
+artifact also supplies internal worker qualification inputs. The supported public schema
+is `GET /api/dataset`: before serialization the app removes legacy AA Data API fields,
+the AA token-efficiency snapshot and its source dates, and the internal AA ID crosswalk.
+Use the API response for ingestion.
 
 Phase 04 adds `data/raw/benchmarks/registry.json` (schema version 1) and an independent
 raw AA field snapshot. Registry identities are `family::version`, with explicit dated
@@ -12,7 +16,7 @@ Composite inputs unchanged. See [the registry contract](raw/benchmarks/README.md
 {
   "generated_at": "ISO timestamp",
   "counts": { "models": 0, "families": 0, "providers": 0, "offers": 0 },
-  "sources": { "openrouter": "YYYY-MM-DD", "artificialanalysis": "…", … },
+  "sources": { "openrouter": "YYYY-MM-DD", "designarena": "…", … },
   "models": [
     {
       "id": "gpt-5.5::high",          // family_key + "::" + variant
@@ -21,29 +25,18 @@ Composite inputs unchanged. See [the registry contract](raw/benchmarks/README.md
       "display_name": "GPT-5.5 (high)",
       "org": "OpenAI",
       "variant": "high",               // reasoning effort / thinking setting (or "default")
-      "open_weights": false,
-      "deprecated": false,             // authoritative AA lifecycle flag when present
       "release_date": "2026-…" | null,
-      "aa_metadata": {
-        "huggingface_url": "https://huggingface.co/…", // corrected identity used for joins
-        "source_huggingface_url": "https://huggingface.co/…", // only if upstream was wrong
-        "metadata_correction": "…"     // documented reason for that correction
-      },
       "featured": true,                // one of the brief's required models
       "has_benchmark": true,
       "has_pricing": true,
-      "benchmarks": {                  // ArtificialAnalysis; null where unpublished
-        "aa_intelligence_index": 0, "aa_coding_index": 0,
+      "benchmarks": {                  // retained independent/other-source indices
         "aa_coding_agent_index": 0,    // exact model+variant median across published harnesses
-        "aa_math_index": 0,
-        "aa_livecodebench": 0, "aa_scicode": 0, "aa_terminalbench_hard": 0,
-        "aa_tau2": 0, "aa_gpqa": 0, "aa_mmlu_pro": 0
+        "aa_agentic_index": 0,         // relayed by OpenRouter's Benchmarks API
+        "epoch_eci": 0, "epoch_eci_software": 0
       },
       "coding_agent_results": [        // every exact harness result, never only the winner
         { "harness": "Claude Code", "score": 57.9, "source_model_name": "GLM 5.2" }
       ],
-      "aa_reference_price": { "input_per_1m": 0, "output_per_1m": 0, "blended_3to1": 0 },
-      "aa_speed": { "output_tps": 0, "ttft_s": 0 },
       "designarena": {                 // exact DA source id; attached once, sometimes at family scope
         "frontend": { "elo": 0, "winRate": 0, "battles": 0, "modelId": "…" },
         "fullstack": { "elo": 0, "winRate": 0, "battles": 0, "modelId": "…" }
@@ -94,13 +87,20 @@ Composite inputs unchanged. See [the registry contract](raw/benchmarks/README.md
 
 ## Score keys (`ScoreKey`)
 
-`composite` (0–100 dominance-safe projection of seven model-mean-imputed percentile slots;
+`composite` (0–100 dominance-safe projection of five model-mean-imputed percentile slots;
 the unadjusted mean is exposed as `composite_base` by `/api/models`),
-`aa_coding_index`, `aa_coding_agent` (→ `aa_coding_agent_index`, median harness result per exact model),
-`aa_intelligence_index`, `epoch_eci`, `epoch_eci_software`, `designarena_frontend`,
+`aa_coding_agent` (→ `aa_coding_agent_index`, median harness result per exact model),
+`aa_agentic_index`, `epoch_eci`, `epoch_eci_software`, `designarena_frontend`,
 `designarena_fullstack`. Epoch ECI is on its native published scale; software ECI is
 refit from Epoch's official performance and difficulty exports and is null below two
 qualifying software benchmarks.
+
+The Composite uses a dated calibration from the public ranking inputs. Epoch
+is linked to Coding Agent using overlapping models. Each DesignArena board
+is linked to the mean of the available Coding Agent and Epoch scores on its
+overlapping models. Daily refreshes score against the same reference. To verify
+its provenance, run `node scripts/build-composite-calibration.mjs --check --dataset PATH`
+against the dated source snapshot identified by the calibration's dataset hash.
 
 ## Normalization
 
@@ -109,9 +109,10 @@ qualifying software benchmarks.
 tokens such as release dates, Preview, Fast, Instruct, Thinking and Vision are retained.
 Only benchmark configuration / serving annotations are removed from the identity.
 Reasoning effort is captured separately as `variant`; product names such as MiniMax,
-Mistral Medium and Qwen Max remain part of the family. AA rows are preserved 1:1 and use
-the leaderboard's authoritative open-weight, license, lifecycle, context and exact-source
-metadata. Coding Agent results are matched to the exact `(family, variant)` or a narrowly
+Mistral Medium and Qwen Max remain part of the family. The public response excludes the
+retired AA model metadata, headline indices, price/speed/context fields and task-token snapshot.
+The current Coding Agent and OpenRouter-relayed Agentic results remain. Coding Agent results
+are matched to the exact `(family, variant)` or a narrowly
 audited bare-source identity (currently GLM-5.1/5.2 default-thinking); every harness row
 is retained, and the summary is the median across those harnesses.
 Two confirmed AA repository-link errors are corrected in the generated metadata while
@@ -125,10 +126,9 @@ once to the deterministic active representative also used by collapsed compariso
 `designarena_attachment_note` records that this does not establish the tested effort setting.
 Results are never copied to every reasoning-effort sibling and no hidden `::designarena`
 duplicate row is created.
-The Composite uses seven capability slots: AA Coding, source-matched
-Coding Agent, AA Intelligence, Epoch general ECI, Epoch Software Engineering ECI,
-DesignArena Frontend and DesignArena Full-Stack. AA
-values are clamped to 0–100. Each DesignArena board qualifies with at least 200 battles
+The Composite uses five capability slots: retained Coding Agent v1.4, Epoch general ECI,
+Epoch Software Engineering ECI, DesignArena Frontend and DesignArena Full-Stack. Each
+DesignArena board qualifies with at least 200 battles
 and its Elo is converted to the expected score against a fixed Elo 1000 opponent:
 `100 / (1 + 10^((1000 − Elo) / 400))`. Each observed slot is converted to its empirical
 percentile among the current catalog's unique observed values. Every missing slot inherits
@@ -150,13 +150,14 @@ deduplicated family union retained for backward compatibility), and
 seed without model-scoped offers also falls back to the bundled snapshot instead
 of reintroducing a family-union provider/SKU leak; the next normal seed upgrades it.
 
-### Additive AA provenance fields (2026-09-08)
+### Legacy AA field retirement (2026-12-01)
 
-`models[].aa_metadata.available` records whether AA leaderboard metadata was found.
-`aa_metadata.is_open_weights` and `aa_metadata.deprecated` preserve nullable source
-values. The existing top-level `open_weights` / `deprecated` remain booleans, using
-false for an unknown value. Scores remain attached to the exact AA model ID and
-are not dropped merely because its metadata publication lags. No DB schema change.
+`GET /api/dataset`, `/api/models`, `/api/models/{id}`, benchmark views and the site's
+client payloads omit retired legacy AA Data API scores and metadata, AA reference prices,
+speed/context values, token-efficiency observations, old source dates and the internal
+AA model-ID crosswalk. The independently collected Coding Agent Index and OpenRouter-
+relayed Agentic Index remain public. The build artifact's internal worker-qualification
+inputs are not the public ingestion contract.
 
 ## Versioned benchmark results (phase 05)
 
@@ -194,10 +195,10 @@ state and re-running is a no-op. A prior state is never overwritten or deleted:
 keeps `benchmark_id`, `model_key` (catalog model + harness + effort), value, unit,
 basis and source. `scripts/build-benchmark-history.mjs` appends (`--from <file>`) and
 rebuilds the index (`--reindex`); `ops/daily/refresh-benchmarks.mjs` appends after the
-accepted scores write. The state also retains six history-only headline boards that are
+accepted scores write. The internal history store also retains six history-only headline boards that are
 stored on model rows rather than in the 75-entry registry: AA Intelligence Index, AA Coding
 Index, Epoch general ECI, Epoch Software Engineering ECI, and DesignArena Frontend/Full-Stack
-Elo. Their stable IDs are `aa-intelligence-index::snapshot`, `aa-coding-index::snapshot`,
+Elo. The public serializer omits the retired AA legacy-index records and IDs. Their internal stable IDs are `aa-intelligence-index::snapshot`, `aa-coding-index::snapshot`,
 `epoch-eci::general`, `epoch-eci::software`, `designarena-frontend::snapshot` and
 `designarena-fullstack::snapshot`; they do not change the registry denominator. These rows
 keep the immutable upstream source identity in `model_id`, an optional audited catalog join in

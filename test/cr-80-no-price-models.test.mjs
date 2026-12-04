@@ -13,7 +13,7 @@ test('CR-80.2: the "Has provider" evidence filter is OFF by default, so unpriced
   assert.match(explorer, /const \[hasProviderOnly, setHasProviderOnly\] = useState\(false\);/,
     'the default must show models with a score but no public price; the toggle is opt-in');
   // The Evidence highlight follows the NEW default (lit when the user turns the filter ON).
-  assert.match(explorer, /const evidenceChanged = !withScoreOnly \|\| hasProviderOnly \|\|/, 'F-28 semantics kept with the new default');
+  assert.match(explorer, /const evidenceChanged = !withScoreOnly \|\| hasProviderOnly;/, 'F-28 semantics kept with the new default');
   // The opt-in filter still exists and still narrows the pool when turned on — and ONLY when turned
   // on. The default scope is already `restricted` (allowDataTraining off ⇒ privateDataOnly), so
   // filtering on `offerScope.restricted` dropped scored-but-unscoped models for every default

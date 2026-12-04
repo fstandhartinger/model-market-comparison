@@ -54,3 +54,5 @@ export function estimateFromRankShift(sourceValue: number, oldValues: { value: n
 export function crossVersionEstimates(observations: BenchmarkObservation[], registry: { entries: BenchmarkEntry[] }): HistoricalEstimate[];
 export function datedEstimates(observations: BenchmarkObservation[], registry: { entries: BenchmarkEntry[] }, states: HistoryState[], withheldLocators?: string[]): HistoricalEstimate[];
 export function buildHistoricalEstimates(input: { observations: BenchmarkObservation[]; registry: { entries: BenchmarkEntry[] }; history?: HistoryStore | null; withheldLocators?: string[] }): HistoricalResults;
+/** CR-933: re-key retained AA Agentic rows from the legacy AA UUID to the relay measurement key (by exact relay name). */
+export function rekeyRetainedAgenticRows<T extends { state_id?: string; rows?: Array<Record<string, unknown>> }>(states: T[], nameToKey: Map<string, string>): T[];

@@ -8,7 +8,8 @@ import { benchmaxxingLevelInfo } from "../../../lib/benchmaxxing-levels.mjs";
 import { notFound } from "next/navigation";
 import { getDataset } from "../../../lib/data";
 import { num, pct, orgColor, usdPerM, counted } from "../../../lib/format";
-import { aaEstimateNote, clientData, hasScoreEvidence, isThinComposite, thinCompositeNote } from "../../../lib/client-model";
+import { clientData, hasScoreEvidence, isThinComposite, thinCompositeNote } from "../../../lib/client-model";
+import { COMPOSITE_DEFINITION } from "../../../lib/composite.mjs";
 import { compositeBenchmaxxingSignals } from "../../../lib/composite-signals";
 import { CompositeScoreValue } from "../../../components/CompositeScoreValue";
 import { cacheHitBaseline } from "../../../lib/effective-cost.mjs";
@@ -22,7 +23,6 @@ import { scoreVersion } from '../../../lib/score-label';
 import { percentileFor } from '../../../lib/benchmax.mjs';
 import { MiniRadar } from '../../../components/MiniRadar';
 import { InfoTip } from '../../../components/InfoTip';
-import { SpeedLine } from '../../../components/SpeedContext';
 import type { ScoreKey } from '../../../lib/types';
 import { findModel, modelCanonicalPath } from "../../../lib/model-canonical.mjs";
 import { AaCredit } from '../../../components/AaCredit';
@@ -59,7 +59,7 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
 
   const variants = ds.models
     .filter((m) => m.family_key === model.family_key)
-    .sort((a, b) => (b.benchmarks?.aa_coding_index ?? -1) - (a.benchmarks?.aa_coding_index ?? -1));
+    .sort((a, b) => (data.models.find((m) => m.id === b.id)?.composite_raw ?? -1) - (data.models.find((m) => m.id === a.id)?.composite_raw ?? -1));
   const offers = data.offersByModel[model.id] || [];
   const clientModel = data.models.find((candidate) => candidate.id === model.id);
   if (!clientModel) notFound();
@@ -93,7 +93,7 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
   const da = model.designarena;
   // CR-63.14: the family's Benchmaxxing verdict, the same one the Overview tag shows.
   const bmx = (await benchmaxxingByFamily()).get(model.family_key) ?? null;
-  // The six Composite inputs of the mini radar (DesignArena's two boards share one axis: the
+  // The five Composite inputs of the mini radar (DesignArena's two boards share one axis: the
   // mean of the percentiles it has). Percentiles use the same display values as the ranking.
   const pctOf = (key: ScoreKey) => catalogPercentile(
     data.models.map((m) => m.scores[key]).filter((v): v is number => v != null), clientModel.scores[key]);
@@ -102,17 +102,13 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
   const compositeInputs = clientModel.composite_coverage + clientModel.composite_attached;
   const compositeEligible = hasScoreEvidence(clientModel, "composite");
   const radarAxes = [
-    { label: ds.sources.artificialanalysis_v4 ? "AA Coding v4.x" : "AA Coding", value: pctOf("aa_coding_index"), native: num(clientModel.scores.aa_coding_index), note: clientModel.composite_attachments.aa_coding_index?.note ?? (ds.sources.artificialanalysis_v4 && clientModel.scores.aa_coding_index != null ? `Frozen v4.x value of ${ds.sources.artificialanalysis_v4}; Artificial Analysis withdrew the Coding Index with Intelligence Index v5.0.` : null) },
     { label: "Coding Agent v1.4", value: pctOf("aa_coding_agent"), native: num(clientModel.scores.aa_coding_agent), note: clientModel.composite_attachments.aa_coding_agent?.note ?? null },
-    // CR-634: an estimate from v4 says so wherever the number appears.
-    { label: clientModel.aa_intelligence_estimate ? "AA Intelligence (est.)" : "AA Intelligence", value: pctOf("aa_intelligence_index"), native: num(clientModel.scores.aa_intelligence_index), note: clientModel.composite_attachments.aa_intelligence_index?.note ?? (clientModel.aa_intelligence_estimate ? aaEstimateNote(clientModel.aa_intelligence_estimate) : null) },
     { label: "AA Agentic", value: pctOf("aa_agentic_index"), native: num(clientModel.scores.aa_agentic_index), note: model.aa_agentic_attachment_note ?? null },
     { label: "Epoch ECI", value: pctOf("epoch_eci"), native: num(clientModel.scores.epoch_eci), note: model.epoch_eci_attachment_note ?? null },
     { label: "Software ECI", value: pctOf("epoch_eci_software"), native: num(clientModel.scores.epoch_eci_software), note: model.epoch_eci_attachment_note ?? null },
     { label: "DesignArena", value: daPcts.length ? daPcts.reduce((a, v) => a + v, 0) / daPcts.length : null,
       native: `${num(clientModel.scores.designarena_frontend, 0)}/${num(clientModel.scores.designarena_fullstack, 0)}`, note: model.designarena_attachment_note ?? null },
   ];
-
   return (
     <div>
       <Link href="/" className="text-sm text-accent">← All models</Link>
@@ -123,34 +119,31 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
           {/* F-57: wraps on phones so the full name is readable; one truncated line from md. */}
           <h1 className="text-xl font-bold md:truncate md:text-2xl">{model.display_name}</h1>
         </div>
-        {(model.open_weights || model.deprecated || model.featured) && <div className="flex flex-wrap gap-2">
-          {model.open_weights && <span className="rounded bg-accent2/15 px-2 py-0.5 text-xs text-accent2">open weights</span>}
-          {model.deprecated && <span className="rounded bg-amber-500/15 px-2 py-0.5 text-xs text-amber-300">deprecated by benchmark source</span>}
-          {model.featured && <span className="rounded bg-warn/15 px-2 py-0.5 text-xs text-warn">★ featured</span>}
+        {clientModel.featured && <div className="flex flex-wrap gap-2">
+          {clientModel.featured && <span className="rounded bg-warn/15 px-2 py-0.5 text-xs text-warn">★ featured</span>}
         </div>}
       </div>
       <div className="mt-1 text-sm text-gray-400">
         {model.org}{model.release_date ? ` · released ${model.release_date}` : ""} · {counted(offers.length, "offer")}
       </div>
-      <SpeedLine facts={{ outputTps: model.aa_speed?.output_tps, ttftS: model.aa_speed?.ttft_s, contextTokens: model.aa_metadata?.context_window_tokens }} date={ds.sources.artificialanalysis} />
       {model.manual_notes && <p className="mt-2 max-w-3xl text-xs text-warn/90">{model.manual_notes}</p>}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <ModelDetailOffers offers={offers} providers={providers} model={clientModel} pricingData={pricingData} view="top" />
 
-        {/* F-08b: the Composite as the headline, its inputs as a six-axis percentile radar,
+        {/* F-08b: the Composite as the headline, its inputs as a five-axis percentile radar,
             and the native numbers as a caption strip. */}
         <section className="card order-first min-w-0 p-4 lg:order-none" aria-label="Composite and its inputs">
           {/* CR-139.4: only exact evidence qualifies the model-specific Composite score. Attached family values remain visible as supporting inputs. */}
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-semibold">Composite</h2>
-            <span className="text-xs text-gray-500">{clientModel.composite_coverage + clientModel.composite_attached} of 7 inputs{clientModel.composite_attached ? ` · ${clientModel.composite_attached} from the model family` : ""}<span className="block text-right">6 radar axes: DesignArena&apos;s two boards share one</span></span>
+            <span className="text-xs text-gray-500">{compositeInputs} of {COMPOSITE_DEFINITION.slotCount} inputs{clientModel.composite_attached ? ` · ${clientModel.composite_attached} from the model family` : ""}<span className="block text-right">5 radar axes: DesignArena&apos;s two boards share one</span></span>
           </div>
           {/* CR-74.4: the number follows the "Include Benchmaxxing signal in the score" option. */}
           {!compositeEligible
             ? <p className="mt-2 text-sm text-gray-500" data-bh-no-composite>No Composite score for this exact configuration: none of its inputs has a directly measured result. Family-attached evidence does not qualify this row for model-specific scoring.</p>
             : <CompositeScoreValue raw={clientModel.composite_raw ?? clientModel.scores.composite} signal={clientModel.composite_signal ?? null}
-                tag={isThinComposite(clientModel) ? <span className="bh-thin-tag" data-bh-composite-thin data-composite-inputs={compositeInputs} title={thinCompositeNote(clientModel)}><span aria-hidden="true">◔</span>&nbsp;Thin data · {compositeInputs}/7<span className="sr-only">{thinCompositeNote(clientModel)}</span></span> : undefined} />}
+                tag={isThinComposite(clientModel) ? <span className="bh-thin-tag" data-bh-composite-thin data-composite-inputs={compositeInputs} title={thinCompositeNote(clientModel)}><span aria-hidden="true">◔</span>&nbsp;Thin data · {compositeInputs}/{COMPOSITE_DEFINITION.slotCount}<span className="sr-only">{thinCompositeNote(clientModel)}</span></span> : undefined} />}
           {/* CR-65.3: a dominance adjustment above one point is disclosed where the number is. */}
           {compositeEligible && clientModel.composite_raw != null && clientModel.composite_base != null && Math.abs(clientModel.composite_raw - clientModel.composite_base) > 1
             && <p className="text-xs text-gray-500" data-bh-composite-adjusted title="A better-measured model with results at least as good on every input this model has keeps the higher score">dominance-adjusted from {num(clientModel.composite_base)}: a better-measured model that is at least as good on each of these inputs ranks above it</p>}
@@ -183,12 +176,12 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
       {variants.length > 1 && (
         <section className="card mt-6 overflow-x-auto p-4">
           <h2 className="font-semibold">Variants / reasoning settings</h2>
-          <p className="mb-3 text-xs text-gray-500">Artificial Analysis snapshot {ds.sources.artificialanalysis}{ds.sources.artificialanalysis_v4 ? <> · Intelligence Index v5.0 (est. = estimated from v4, not measured) · Coding Index v4.x frozen {ds.sources.artificialanalysis_v4}</> : null} · <AaCredit /> · <EpochCredit /></p>
+          <p className="mb-3 text-xs text-gray-500">Coding Agent v1.4 snapshot {ds.sources.aa_coding_agents} · Agentic Index via OpenRouter · <AaCredit /></p>
           <table className="dtable w-full text-sm">
             <thead><tr>
               <th className="px-2 py-1 text-left text-xs text-gray-400">Variant</th>
-              <th className="px-2 py-1 text-right text-xs text-gray-400">AA Coding</th>
-              <th className="px-2 py-1 text-right text-xs text-gray-400">AA Intelligence</th>
+              <th className="px-2 py-1 text-right text-xs text-gray-400">Coding Agent v1.4</th>
+              <th className="px-2 py-1 text-right text-xs text-gray-400">AA Agentic</th>
             </tr></thead>
             <tbody>
               {variants.map((v) => (
@@ -196,8 +189,8 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
                   <td className="px-2 py-1">
                     <Link href={`/models/${encodeURIComponent(v.id)}`} className="hover:text-accent">{v.display_name}</Link>
                   </td>
-                  <td className="px-2 py-1 text-right tabular">{num(v.benchmarks?.aa_coding_index)}</td>
-                  <td className="px-2 py-1 text-right tabular" title={v.aa_intelligence?.status === "estimated" ? aaEstimateNote(v.aa_intelligence) : undefined}>{num(v.benchmarks?.aa_intelligence_index)}{v.aa_intelligence?.status === "estimated" && <span className="ml-1 text-[10px] text-amber-300/90" data-aa-estimate="true">est.</span>}</td>
+                  <td className="px-2 py-1 text-right tabular">{num(v.benchmarks?.aa_coding_agent_index)}</td>
+                  <td className="px-2 py-1 text-right tabular">{num(v.benchmarks?.aa_agentic_index)}</td>
                 </tr>
               ))}
             </tbody>

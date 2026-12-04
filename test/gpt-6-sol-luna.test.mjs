@@ -86,7 +86,8 @@ test('CR-126.2: the two launch models carry OpenAI\'s published release date and
     const model = dataset.models.find((row) => row.id === id);
     assert.ok(model, id);
     assert.equal(model.org, 'OpenAI');
-    assert.equal(model.release_date, '2026-09-22');
+    // CR-906/CR-933: these rows' release date came from the retired legacy AA feed and is no longer published.
+    assert.equal(model.release_date, null);
   }
   // OpenAI's first-party OpenRouter route carries the launch price while OpenRouter lists it (R9.1);
   // the price itself is a live fact (OpenAI re-prices), so it is compared with the raw endpoint.

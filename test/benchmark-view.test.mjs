@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 import { buildBenchmarkView, cohortOf, currentSnapshotAxisId, distribution, isRankableScore, latestScores, normalize, profileAnomalies, rankingPosition, rankingTopValue, selectBenchmarkView, sortRankingScores } from '../lib/benchmark-view.mjs';
 
 const row = (id, value, extra = {}) => ({ id, modelId: id, subjectId: id, value, date: '2026-09-10', basis: 'measured', lowSample: false, ...extra });
@@ -95,19 +96,35 @@ test('two harnesses of one model stay separate axes and rows, never merged', () 
     assert.equal(axis.scores[0].modelId, null);
   }
 });
-test('actual source adapter keeps all version identities, values and dated legacy inputs, without mutating data', async () => {
-  const ds = JSON.parse(await readFile('data/dataset.json', 'utf8')), before = JSON.stringify(ds);
+test('public view preserves retained registry identities, values and dated snapshots without mutating data', async () => {
+  const ds = retireLegacyAaFields(JSON.parse(await readFile('data/dataset.json', 'utf8')));
+  const before = JSON.stringify(ds);
   const view = buildBenchmarkView(ds), ids = new Set(view.axes.map((a) => a.benchmarkId));
   for (const b of ds.benchmark_results.registry) assert.ok(ids.has(b.id), b.id);
   const byId = new Map(ds.benchmark_results.observations.map((o) => [o.id, o]));
   let count = 0;
   for (const a of view.axes) for (const r of a.scores) {
-    if (r.id.startsWith('legacy:')) continue;
+    if (r.id.startsWith('snapshot:')) continue;
     const original = byId.get(r.id); count++;
     assert.equal(r.value, original.value); assert.equal(a.benchmarkId, original.benchmark_id);
     assert.equal(r.date, original.source.retrieved_at); assert.equal(view.sources[r.source].url, original.source.url);
   }
   assert.equal(count, byId.size);
+  const modelsById = new Map(ds.models.map((m) => [m.id, m]));
+  for (const [family, source, url] of [
+    ['aa_agentic_index', 'openrouter_aa_relay', 'https://openrouter.ai/benchmarks'],
+    ['frontend', 'designarena', 'https://www.designarena.ai/leaderboard/webapps'],
+    ['fullstack', 'designarena', 'https://www.designarena.ai/leaderboard/fullstack'],
+  ]) {
+    const axis = view.axes.find((a) => a.benchmarkId === `${family}::snapshot-${ds.sources[source]}`);
+    assert.ok(axis?.scores.length, family);
+    for (const score of axis.scores) {
+      const model = modelsById.get(score.modelId);
+      assert.equal(score.value, source === 'designarena' ? model.designarena[family].elo : model.benchmarks[family]);
+      assert.equal(score.date, ds.sources[source]);
+      assert.equal(view.sources[score.source].url, url);
+    }
+  }
   const old = view.axes.filter((a) => a.benchmarkId === 'aa-coding-agent-index::1.4');
   const current = view.axes.filter((a) => a.benchmarkId === 'aa-coding-agent-index::1.5');
   assert.ok(old.length && current.length);
@@ -175,7 +192,7 @@ function familyFixture() {
     { id: 'astra::xhigh', name: 'GPT-6 Astra (xhigh)', org: 'OpenAI', family: 'astra', variant: 'xhigh', released: '2026-09-03' },
     { id: 'old', name: 'Opus 4.7 (medium)', org: 'Anthropic', family: 'opus47', variant: 'medium', historical: true, deprecated: true },
   ];
-  const aa = { id: 'aa', family: 'aa_intelligence_index', higherBetter: true, scores: [row('fable::max', 53, { modelId: 'fable::max' }), row('fable::high', 51, { modelId: 'fable::high' }), row('astra::xhigh', 52, { modelId: 'astra::xhigh' })] };
+  const aa = { id: 'aa', family: 'aa_agentic_index', name: 'AA Agentic Index', higherBetter: true, scores: [row('fable::max', 53, { modelId: 'fable::max' }), row('fable::high', 51, { modelId: 'fable::high' }), row('astra::xhigh', 52, { modelId: 'astra::xhigh' })] };
   const swe = { id: 'swe', family: 'swe', higherBetter: true, scores: [row('s1', 70, { modelId: 'fable::max' }), row('s2', 74, { modelId: 'fable::high' }), row('s3', 99, { modelId: 'fable::high', basis: 'self_reported', derived: true })] };
   const cost = { id: 'cost', family: 'cost', higherBetter: false, scores: [row('c1', 2, { modelId: 'fable::max' }), row('c2', 3, { modelId: 'fable::high' })] };
   const unknown = { id: 'unk', family: 'unk', higherBetter: null, scores: [row('u1', 5, { modelId: 'fable::high' }), row('u2', 9, { modelId: 'fable::max' })] };
@@ -186,6 +203,7 @@ test('compare families: one entry per model, representative = strongest current 
   assert.equal(fams.length, 3);
   const fable = fams.find((f) => f.family === 'fable');
   assert.deepEqual([fable.id, fable.name, fable.score, fable.variants.length, fable.current], ['fable::max', 'Claude Fable 5.1', 53, 2, true]);
+  assert.equal(fable.scoreLabel, 'AA Agentic Index');
   assert.equal(fams.find((f) => f.family === 'astra').name, 'GPT-6 Astra');
   assert.equal(fams.find((f) => f.family === 'opus47').current, false);
 });

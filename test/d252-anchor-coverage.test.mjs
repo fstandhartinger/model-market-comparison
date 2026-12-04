@@ -29,7 +29,9 @@ const matrix = buildBenchmarkMatrix(buildBenchmarkView(dataset), dataset, taxono
 const { SCORE_OPTIONS } = await importTsModule(new URL('../lib/cost.ts', import.meta.url));
 
 /** The rule's own denominator: the featured, non-deprecated model families (ops/…/cr-25-6-coverage.mjs). */
-const featuredFamilies = new Set(dataset.models.filter((m) => m.featured && !m.deprecated).map((m) => m.family_key));
+// CR-933: the published dataset no longer stores `featured` (it was AA-derived); use the site's Composite-based derivation.
+const { withClientFeatured } = await import('../scripts/lib/client-featured.mjs');
+const featuredFamilies = new Set((await withClientFeatured(dataset)).models.filter((m) => m.featured && !m.deprecated).map((m) => m.family_key));
 const familyOf = new Map(dataset.models.map((m) => [m.id, m.family_key]));
 
 /** Featured-family coverage of one resolved matrix row, counting measured values only (basis 0). */

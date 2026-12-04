@@ -12,7 +12,8 @@ test("Union Alpha is a catalog model with only its free stealth preview route", 
   assert.equal(rows.length, 1);
   const [m] = rows;
   assert.equal(m.org, "Union Alpha");
-  assert.equal(m.open_weights, false);
+  // CR-906/CR-933: the model-level open-weights flag is retired from the published dataset.
+  assert.equal("open_weights" in m, false);
   assert.equal(m.release_date, "2026-09-16");
   const offers = m.offers.filter((o) => o.or_model_id === "stealth/union-alpha");
   assert.equal(offers.length, 1);

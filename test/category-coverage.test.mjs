@@ -4,8 +4,12 @@ import { readFileSync } from 'node:fs';
 import { auditCategoryCoverage } from '../lib/category-coverage.mjs';
 import { buildBenchmarkView } from '../lib/benchmark-view.mjs';
 import { buildBenchmarkMatrix } from '../lib/benchmark-matrix.mjs';
+import { withClientFeatured } from '../scripts/lib/client-featured.mjs';
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url)));
-const ds = read('../data/dataset.json'), anchors = read('../data/category-score-anchors.json');
+const published = read('../data/dataset.json'), anchors = read('../data/category-score-anchors.json');
+// CR-933: the published dataset no longer carries the retired AA-derived `featured` flag; the site derives it from the
+// retained Composite (lib/client-model.ts), so the audit uses the same derivation.
+const ds = await withClientFeatured(published);
 const matrix = buildBenchmarkMatrix(buildBenchmarkView(ds), ds,
   read('../data/benchmark-taxonomy.json'), read('../data/benchmark-caveats.json'));
 

@@ -37,8 +37,8 @@ export function PickFromChart({ candidates, score, scoreLabel, ids, onToggle, ma
   const [minScore, setMinScore] = useState<number | null>(null);
   const [maxCost, setMaxCost] = useState<number | null>(null);
   const [wrap, width] = useWidth<HTMLDivElement>();
-  // CR-211: on the Main Composite only 7/7 candidates are plotted unless the reader includes incomplete ones, which are
-  // then labelled "N/7" and marked half-filled (4–6/7) or hollow (3/7 or fewer); CR-213: they join the green line.
+  // CR-211: on the Main Composite only 5/5 candidates are plotted unless the reader includes incomplete ones, which are
+  // then labelled "N/5" and marked half-filled (4/5) or hollow (3/5 or fewer); CR-213: they join the green line.
   // Other scores are not gated.
   const { showIncompleteComposites } = useSettings();
   const scoreKey = score as ScoreKey;
@@ -107,7 +107,7 @@ export function PickFromChart({ candidates, score, scoreLabel, ids, onToggle, ma
           const j = selectedIndex.get(p.id), selected = j != null, c = byId.get(p.id);
           const disabled = !selected && full;
           const coverage = coverageOf.get(p.id);
-          const label = `${nameOf(p.id)} (${c?.org ?? ""}): ${scoreLabel} ${formatValue(p.y, "points")}${coverage ? ` (incomplete Composite, ${coverage} inputs)` : score === "composite" ? " (Composite inputs 7/7)" : ""}, ${p.free ? "free route" : money(p.cost)} per task${selected ? `, column ${seriesLetter(j)} — press to remove` : disabled ? " — columns full" : " — press to add"}`;
+          const label = `${nameOf(p.id)} (${c?.org ?? ""}): ${scoreLabel} ${formatValue(p.y, "points")}${coverage ? ` (incomplete Composite, ${coverage} inputs)` : score === "composite" ? " (Composite inputs 5/5)" : ""}, ${p.free ? "free route" : money(p.cost)} per task${selected ? `, column ${seriesLetter(j)} — press to remove` : disabled ? " — columns full" : " — press to add"}`;
           return <g key={p.id} role="button" tabIndex={p.pass || selected ? 0 : -1} aria-pressed={selected} aria-disabled={disabled || undefined} aria-label={label}
             className="bh-pick-point" data-id={p.id} data-selected={selected || undefined} data-pass={p.pass || undefined}
             onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !disabled) { e.preventDefault(); onToggle(p.id); } }}>

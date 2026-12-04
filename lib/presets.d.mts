@@ -15,7 +15,7 @@ export interface BuiltinRowPreset { id: string; name: string; hint?: string; mat
 export const ROW_PRESETS: BuiltinRowPreset[];
 export function rowFilter(selection: string | string[]): (row: RowLike, present: number, total: number) => boolean;
 
-export interface PresetCandidate { id: string; org: string; open_weights: boolean; eu: boolean; cost: number | null; scores: Record<string, number | null | undefined> }
+export interface PresetCandidate { id: string; org: string; eu: boolean; cost: number | null; scores: Record<string, number | null | undefined> }
 export const MODEL_PRESETS: { id: string; name: string; hint?: string }[];
 export function modelsForPreset(id: string, candidates: PresetCandidate[], score: string, n: number): string[];
 

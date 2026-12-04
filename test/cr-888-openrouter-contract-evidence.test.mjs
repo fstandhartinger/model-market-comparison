@@ -15,7 +15,7 @@ test('CR-888: OpenRouter critic receives the executable projection including abs
         extract: { catalog_model: { id: 'example/model' }, endpoints: [] },
         source: { url: 'https://example.test/endpoints', sha256: 'a'.repeat(64) }, pointer: '$.data[0]',
       }] }] }, report: { run: {} },
-    }, verifier, aaEfficiencyParser: '',
+    }, verifier,
   });
   const code = unit.sources.find((s) => s.url === 'repo:ops/daily/review-live.mjs').content;
   const begin = code.indexOf('function orModelProjection(');

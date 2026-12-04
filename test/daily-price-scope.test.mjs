@@ -53,6 +53,8 @@ test('CR-66.7: runDaily --scope prices collects OpenRouter without efficiency an
       // CR-634: the frozen AA v4.x snapshot and its token efficiency are hashed at the start of every run.
       'data/raw/artificialanalysis-v4.json': JSON.stringify({ index: '4.x', fixture: true }),
       'data/raw/aa-efficiency-v4.json': JSON.stringify({ index: '4.x', fixture: true }),
+      'data/raw/artificialanalysis.json': JSON.stringify({ index: '5.0', fixture: true }),
+      'data/raw/aa-efficiency.json': JSON.stringify({ index: '5.0', fixture: true }),
       'data/raw/openrouter.json': JSON.stringify({ withdrawal_run: null }),
       'ops/rebuild-2026-09/bin/pick-worker-models.mjs': `throw new Error('a prices run must not select workers');`,
       'scripts/fetch-live.mjs': `import {appendFileSync} from 'node:fs';appendFileSync('fetch-live-args.txt', process.argv.slice(2).join(' ') + '\\n');`,

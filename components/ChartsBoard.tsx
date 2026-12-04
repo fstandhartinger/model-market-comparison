@@ -12,7 +12,7 @@ import { SIMPLE_LIMIT, UNMEASURED_TASK_NOTE, activeCostMeasure, comparableTaskCo
 import { PriceValue, PriceAssumptions, priceNumber } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
 import { CostCapabilityScatter } from "./CostCapabilityScatter";
-import { preferredVariantIds, collapseModels, collapsedName, selectableModels } from "../lib/variants";
+import { preferredVariantIds, collapseModels, collapsedName } from "../lib/variants";
 import { IncompleteCompositeToggle } from "./IncompleteCompositeToggle";
 import { compositeBarStyle } from "./CompositeDot";
 
@@ -26,7 +26,7 @@ interface PoolEntry {
 
 /** F-09: bars are one accent colour; the organisation lives only in the 8 px dot before
  *  the label. The axis is 205 px wide, so the dot and label are anchored at its left edge. */
-/** CR-211: `coverageByName` holds the "N/7" of an incomplete Main Composite; it stays readable after truncation. */
+/** CR-211: `coverageByName` holds the "N/5" of an incomplete Main Composite; it stays readable after truncation. */
 function orgTick(orgByName: Map<string, string>, coverageByName: Map<string, string> = new Map()) {
   return function OrgTick({ x, y, payload }: { x: number; y: number; payload: { value: string } }) {
     const coverage = coverageByName.get(payload.value);
@@ -44,9 +44,9 @@ const BAR_FILL = "rgb(var(--accent))";
 
 /** F-09: every model as a dot on one axis per group, with the group mean as a tick — the
  *  spread is the point, which two average bars hid. Missing values are not drawn. */
-/** CR-211: `incomplete[i]` holds the "N/7" of a value from a Main Composite with fewer than 7 of 7 inputs (null when
- *  complete) — CR-213: drawn half-filled at 4/7–6/7, hollow and dashed at 3/7 or fewer. */
-function DotStrip({ label, groups, format, log, composite = false }: { label: string; groups: { name: string; values: number[]; incomplete?: (string | null)[]; pointLabels?: string[]; estimated?: boolean[] }[]; format: (v: number) => string; log?: boolean; composite?: boolean }) {
+/** CR-211: `incomplete[i]` holds the "N/5" of a value from a Main Composite with fewer than 5 of 5 inputs (null when
+ *  complete) — CR-213: drawn half-filled at 4/5, hollow and dashed at 3/5 or fewer. */
+function DotStrip({ label, groups, format, log, composite = false }: { label: string; groups: { name: string; values: number[]; incomplete?: (string | null)[]; pointLabels?: string[] }[]; format: (v: number) => string; log?: boolean; composite?: boolean }) {
   const usable = (v: number) => Number.isFinite(v) && (!log || v > 0);
   const all = groups.flatMap((g) => g.values).filter(usable);
   if (!all.length) return <p className="mb-4 text-xs text-gray-500">{label}: no values in view.</p>;
@@ -58,19 +58,18 @@ function DotStrip({ label, groups, format, log, composite = false }: { label: st
     <div className="mb-5">
       <div className="mb-1 flex justify-between gap-2 text-[11px] text-gray-500"><span>{label}</span><span className="tabular">{format(lo)} – {format(hi)}{log ? " · log scale" : ""}</span></div>
       {groups.map((g) => {
-        const marks = g.values.map((v, i) => ({ v, thin: g.incomplete?.[i] ?? null, pointLabel: g.pointLabels?.[i], est: g.estimated?.[i] ?? false })).filter((d) => usable(d.v));
-        const est = marks.filter((d) => d.est).length;
+        const marks = g.values.map((v, i) => ({ v, thin: g.incomplete?.[i] ?? null, pointLabel: g.pointLabels?.[i] })).filter((d) => usable(d.v));
         const vals = marks.map((d) => d.v);
         const thin = marks.filter((d) => d.thin).length;
         const mean = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
         return (
           <div key={g.name} className="grid grid-cols-[5rem_1fr] items-center gap-2 pt-4">
             <span className="text-xs text-gray-400">{g.name} <span className="text-gray-600">({vals.length})</span></span>
-            <div className="relative h-6 rounded bg-line/40" role="img" aria-label={`${g.name}: ${counted(vals.length, "model")}${thin ? `, ${thin} with an incomplete Composite (fewer than 7 of 7 inputs), drawn half-filled or hollow` : ""}${est ? `, ${est} estimated from v4 (not measured), drawn as rings` : ""}${mean != null ? `, mean ${format(mean)}` : ", no values"}`}>
-              {marks.map((d, i) => <span key={i} className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${d.thin ? "border" : d.est ? "border border-amber-300/80" : "bg-accent/50"}`} data-aa-estimate={d.est || undefined} data-incomplete-composite={d.thin || undefined} data-composite-marker={d.thin ? coverageMarker(d.thin) : undefined} title={`${d.pointLabel ? `${d.pointLabel} · ` : ""}${format(d.v)}${d.thin ? " · incomplete Composite" : composite ? " · Composite inputs 7/7" : ""}`} style={{ left: `${pos(d.v)}%`, ...(d.thin ? compositeBarStyle(d.thin, "rgb(var(--accent))") : {}) }} />)}
+            <div className="relative h-6 rounded bg-line/40" role="img" aria-label={`${g.name}: ${counted(vals.length, "model")}${thin ? `, ${thin} with an incomplete Composite (fewer than 5 of 5 inputs), drawn half-filled or hollow` : ""}${mean != null ? `, mean ${format(mean)}` : ", no values"}`}>
+              {marks.map((d, i) => <span key={i} className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 ${d.thin ? "border rounded-full" : "rounded-full bg-accent/50"}`} data-incomplete-composite={d.thin || undefined} data-composite-marker={d.thin ? coverageMarker(d.thin) : undefined} title={`${d.pointLabel ? `${d.pointLabel} · ` : ""}${format(d.v)}${d.thin ? " · incomplete Composite" : composite ? " · Composite inputs 5/5" : ""}`} style={{ left: `${pos(d.v)}%`, ...(d.thin ? compositeBarStyle(d.thin, "rgb(var(--accent))") : {}) }} />)}
               {mean != null && <>
                 <span className="absolute top-0 h-6 w-0.5 -translate-x-1/2 bg-gray-400" style={{ left: `${pos(mean)}%` }} />
-                <span className="absolute -top-4 -translate-x-1/2 whitespace-nowrap text-[10px] tabular text-gray-400" style={{ left: `${clamp(pos(mean))}%` }}>mean {format(mean)}{est ? ` (${est} est.)` : ""}</span>
+                <span className="absolute -top-4 -translate-x-1/2 whitespace-nowrap text-[10px] tabular text-gray-400" style={{ left: `${clamp(pos(mean))}%` }}>mean {format(mean)}</span>
               </>}
             </div>
           </div>
@@ -151,17 +150,16 @@ export function ChartsBoard({ data }: { data: ClientData }) {
   const score = s.score;
   const priceSettings = useMemo<PriceSettings>(() => ({ priceMode: s.priceMode, inputWeight: s.inputWeight, ioBasis: s.ioBasis }), [s.priceMode, s.inputWeight, s.ioBasis]);
   const offerScope = useMemo(() => scopeFromSettings(s, data.providers), [s.excludedSet, s.hostedIn, s.providerBasedIn, data.providers, s.allowDataTraining]);
-  const candidates = useMemo(() => selectableModels(data.models, s.hideDeprecated, s.score), [data.models, s.hideDeprecated, s.score]);
+  const candidates = data.models;
   const preferredId = useMemo(() => preferredVariantIds(candidates, score), [candidates, score]);
-  // CR-26.1: Simple's candidate rule — until Featured is set by hand, the top 30 families (AA Intelligence, then
-  // ECI) inside every other filter; with Featured set by hand, that choice applies as before.
+  // CR-26.1: Simple's candidate rule — until Featured is set by hand, the top 30 families by retained Composite
+  // and Epoch ECI inside every other filter; with Featured set by hand, that choice applies as before.
   const expand = !s.featuredTouched;
 
   // Everything the filters allow, before the two sliders — the field the slider histograms describe.
   const base = useMemo<PoolEntry[]>(() => {
     let models = candidates;
     if (s.collapse) models = collapseModels(models, preferredId);
-    if (s.openOnly) models = models.filter((m) => m.open_weights);
     if (s.labAllowed) models = models.filter((m) => s.labAllowed!(m.org));
     if (!expand && s.featured) models = models.filter((m) => m.featured);
     if (s.familySet) models = models.filter((m) => s.familySet!.has(m.family_key));
@@ -175,7 +173,7 @@ export function ChartsBoard({ data }: { data: ClientData }) {
       }))
       .filter((x) => !offerScope.restricted || x.offerCount > 0);
     return expand ? topCandidates(rows, (x) => x.m, SIMPLE_LIMIT) : rows;
-  }, [data, candidates, score, offerScope, priceSettings, s.collapse, s.featured, expand, s.familySet, s.openOnly, s.labAllowed, preferredId]);
+  }, [data, candidates, score, offerScope, priceSettings, s.collapse, s.featured, expand, s.familySet, s.labAllowed, preferredId]);
 
   const pool = useMemo(() => base
     .filter((x) => (s.maxCost != null ? x.price.value != null && x.price.value <= s.maxCost : true))
@@ -185,8 +183,8 @@ export function ChartsBoard({ data }: { data: ClientData }) {
   [base, s.maxCost, s.advancedMinScore]);
   const costChoices = costMeasureChoices(FIXED_BLENDS, s.inputWeight);
 
-  // CR-211: on the Main Composite the score panels plot only 7/7 models unless the reader includes incomplete ones
-  // (then marked "N/7"). The cost-only panels are not gated, and no other score is.
+  // CR-211: on the Main Composite the score panels plot only 5/5 models unless the reader includes incomplete ones
+  // (then marked "N/5"). The cost-only panels are not gated, and no other score is.
   const includeIncomplete = s.showIncompleteComposites;
   const scored = useMemo(() => pool.filter((x) => x.hasEvidence && x.sc != null), [pool]);
   const scoredShown = useMemo(() => scored.filter((x) => compositeChartVisible(x.m, score, includeIncomplete)), [scored, score, includeIncomplete]);
@@ -194,8 +192,7 @@ export function ChartsBoard({ data }: { data: ClientData }) {
 
   const leaderboard = useMemo(() =>
     [...scoredShown].sort((a, b) => (b.sc as number) - (a.sc as number)).slice(0, 18)
-      // CR-634: an AA Intelligence value estimated from v4 carries "(est.)" in its label, so the axis, tooltip and mobile bars say so.
-      .map((x) => ({ name: `${collapsedName(x.m, s.collapse, preferredId)}${score === "aa_intelligence_index" && x.m.aa_intelligence_estimate ? " (est.)" : ""}`, value: x.sc as number, org: x.m.org, coverage: compositeCoverageLabel(x.m, score) })),
+      .map((x) => ({ name: collapsedName(x.m, s.collapse, preferredId), value: x.sc as number, org: x.m.org, coverage: compositeCoverageLabel(x.m, score) })),
     [scoredShown, s.collapse, preferredId, score]);
   const leaderIncomplete = leaderboard.filter((d) => d.coverage).length;
 
@@ -208,23 +205,20 @@ export function ChartsBoard({ data }: { data: ClientData }) {
 
   const leaderTick = useMemo(() => orgTick(new Map(leaderboard.map((d) => [d.name, d.org])), new Map(leaderboard.flatMap((d) => d.coverage ? [[d.name, d.coverage] as [string, string]] : []))), [leaderboard]);
 
-  const openVsClosed = useMemo(() => {
-    const groups = { Open: pool.filter((x) => x.m.open_weights), Closed: pool.filter((x) => !x.m.open_weights) };
-    return Object.entries(groups).map(([k, arr]) => {
-      // No measured score is not a zero: models without evidence are left out, not plotted at 0.
-      // CR-211: the score strip follows the incomplete-Composite toggle; the cost strip does not.
-      const scoredRows = arr.filter((x) => x.hasEvidence && x.sc != null && compositeChartVisible(x.m, score, includeIncomplete));
-      const scores = scoredRows.map((x) => x.sc as number);
-      const incomplete = scoredRows.map((x) => compositeCoverageLabel(x.m, score));
-      const priced = arr.filter((x) => comparableTaskCost(x.price));
-      const costSum = priced.reduce((a, x) => a + (x.price.value as number), 0);
-      // CR-634 (critic r3 F5): an AA Intelligence value estimated from v4 is labelled on its point and counted in the summary.
-      const scoreRows = scoredRows.map((x) => ({ id: x.m.id, name: collapsedName(x.m, s.collapse, preferredId), value: x.sc as number, coverage: compositeCoverageLabel(x.m, score),
-        estimated: score === "aa_intelligence_index" && !!x.m.aa_intelligence_estimate }));
-      return { name: k, scores, incomplete, scoreRows, costs: priced.map((x) => x.price.value as number), avgCost: priced.length ? costSum / priced.length : null, costSum, priced };
-    });
+  const distribution = useMemo(() => {
+    const scoredRows = pool.filter((x) => x.hasEvidence && x.sc != null && compositeChartVisible(x.m, score, includeIncomplete));
+    const priced = pool.filter((x) => comparableTaskCost(x.price));
+    return {
+      name: "All models",
+      scores: scoredRows.map((x) => x.sc as number),
+      incomplete: scoredRows.map((x) => compositeCoverageLabel(x.m, score)),
+      scoreRows: scoredRows.map((x) => ({ id: x.m.id, name: collapsedName(x.m, s.collapse, preferredId), value: x.sc as number, coverage: compositeCoverageLabel(x.m, score) })),
+      costs: priced.map((x) => x.price.value as number),
+      costSum: priced.reduce((a, x) => a + (x.price.value as number), 0),
+      priced,
+    };
   }, [pool, score, includeIncomplete, s.collapse, preferredId]);
-  const stripIncomplete = openVsClosed.reduce((n, g) => n + g.incomplete.filter(Boolean).length, 0);
+  const stripIncomplete = distribution.incomplete.filter(Boolean).length;
 
   const isElo = score.startsWith("designarena");
   const adjusted = s.priceMode === "adjusted";
@@ -264,7 +258,7 @@ export function ChartsBoard({ data }: { data: ClientData }) {
                 <XAxis type="number" stroke="#8a93a3" fontSize={11} domain={isElo ? ["dataMin - 20", "dataMax"] : [0, "auto"]} />
                 <YAxis type="category" dataKey="name" width={205} tick={leaderTick} interval={0} />
                 <Tooltip cursor={{ fill: "#ffffff08" }} contentStyle={tip} labelStyle={tipLabel} itemStyle={tipItem}
-                  labelFormatter={(name: string) => { const c = leaderboard.find((d) => d.name === name)?.coverage; return c ? `${name} · incomplete Composite, ${c} inputs` : score === "composite" ? `${name} · Composite inputs 7/7` : name; }} />
+                  labelFormatter={(name: string) => { const c = leaderboard.find((d) => d.name === name)?.coverage; return c ? `${name} · incomplete Composite, ${c} inputs` : score === "composite" ? `${name} · Composite inputs 5/5` : name; }} />
                 <Bar dataKey="value" fill={BAR_FILL} fillOpacity={0.8} radius={[0, 4, 4, 0]}>
                   {leaderboard.map((d, i) => <Cell key={i} fillOpacity={d.coverage ? coverageMarker(d.coverage) === "half" ? 0.45 : 0.1 : 0.8} stroke={d.coverage ? BAR_FILL : undefined} strokeDasharray={d.coverage && coverageMarker(d.coverage) === "hollow" ? "3 2" : undefined} />)}
                   <LabelList dataKey="value" position="right" fill="#8a93a3" fontSize={11} formatter={(v: number) => v.toFixed(isElo ? 0 : 1)} />
@@ -304,15 +298,15 @@ export function ChartsBoard({ data }: { data: ClientData }) {
           </details>
         </Panel>
 
-        <Panel id="open-vs-closed" title="Open weights vs closed">
+        <Panel id="score-cost-distribution" title="Score and cost distribution">
           <IncompleteCompositeToggle score={score} hidden={scoreHidden} shown={stripIncomplete} className="-mt-2 mb-2" />
           <DotStrip label={SCORE_SHORT_LABELS[score]} format={(v) => v.toFixed(isElo ? 0 : 1)} composite={score === "composite"}
-            groups={openVsClosed.map((g) => ({ name: g.name, values: g.scores, incomplete: g.incomplete, estimated: g.scoreRows.map((r) => r.estimated),
-              pointLabels: g.scoreRows.map((r) => `${r.name}${r.coverage ? ` · ${r.coverage}` : ""}${r.estimated ? " · estimated from v4, not measured" : ""}`) }))} />
+            groups={[{ name: distribution.name, values: distribution.scores, incomplete: distribution.incomplete,
+              pointLabels: distribution.scoreRows.map((r) => `${r.name}${r.coverage ? ` · ${r.coverage}` : ""}`) }]} />
           {score === "composite" && includeIncomplete && stripIncomplete > 0 && <details className="mb-4 text-xs" data-bh-composite-strip-labels>
             <summary className="cursor-pointer text-gray-400">Composite points by model, with each input count</summary>
             <div className="mt-2 grid gap-4 sm:grid-cols-2">
-              {openVsClosed.map((g) => <div key={g.name}>
+              {[distribution].map((g) => <div key={g.name}>
                 <p className="mb-1 font-semibold text-gray-300">{g.name}</p>
                 <ul className="space-y-1">
                   {g.scoreRows.map((r) => <li key={r.id} className="flex justify-between gap-3 text-gray-400"><span className="min-w-0 truncate">{r.name}</span><span className="shrink-0 tabular">{r.value.toFixed(1)}{r.coverage && <span className="ml-2 text-amber-300" data-incomplete-composite={r.coverage}>{r.coverage}</span>}</span></li>)}
@@ -321,14 +315,14 @@ export function ChartsBoard({ data }: { data: ClientData }) {
             </div>
           </details>}
           <DotStrip label={`Cost (${unitShort})`} format={(v) => priceNumber(v)} log
-            groups={openVsClosed.map((g) => ({ name: g.name, values: g.costs }))} />
+            groups={[{ name: distribution.name, values: distribution.costs }]} />
           <details className="mt-1">
             <summary className="cursor-pointer text-xs text-gray-400">Constituent models behind each mean cost — arithmetic mean = sum ÷ count</summary>
             <div className="mt-2 grid gap-4 sm:grid-cols-2">
-              {openVsClosed.map((g) => (
+              {[distribution].map((g) => (
                 <div key={g.name}>
                   <p className="mb-1 text-xs text-gray-300">
-                    <b>{g.name}</b>: {g.priced.length ? <>{priceNumber(g.costSum)} ÷ {g.priced.length} = <b>{priceNumber(g.avgCost)}</b> <span className="text-gray-500">{unitShort} (arithmetic mean of the {g.priced.length} priced models below)</span></> : "No priced models; average unavailable."}
+                  <b>{g.name}</b>: {g.priced.length ? <>{priceNumber(g.costSum)} ÷ {g.priced.length} = <b>{priceNumber(g.costSum / g.priced.length)}</b> <span className="text-gray-500">{unitShort} (arithmetic mean of the {g.priced.length} priced models below)</span></> : "No priced models; average unavailable."}
                   </p>
                   <table className="dtable w-full text-xs">
                     <tbody>

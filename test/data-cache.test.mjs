@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import ts from 'typescript';
+import { retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 const require = createRequire(import.meta.url);
 const compiled = ts.transpileModule(readFileSync('lib/data.ts', 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
@@ -10,19 +11,23 @@ const compiled = ts.transpileModule(readFileSync('lib/data.ts', 'utf8'), {
 
 test('DB-backed requests opt out of prerender even on an in-process dataset cache hit', async () => {
   let dynamicCalls = 0, dbCalls = 0;
-  const db = { models: [{ id: 'runtime-db-model' }] };
+  const db = { models: [{ id: 'runtime-db-model', aa_speed: { output_tps: 10 } }] };
   const exports = {};
   // Isolate external DB and Next request-context boundary, execute real data.ts.
   const deps = (id) => id === 'next/cache' ? { unstable_noStore: () => dynamicCalls++ }
     : id === './db' ? { loadFromDb: async () => { dbCalls++; return db; } }
     : id === './free-route.mjs' ? { isFreeRoute: () => false }
+    : id === './retired-aa-fields.mjs' ? { retireLegacyAaFields }
     : id === '../data/dataset.json' ? { models: [] } : require(id);
   new Function('require', 'exports', compiled)(deps, exports);
   const before = process.env.DATABASE_URL;
   process.env.DATABASE_URL = 'postgres://test-not-connected';
   try {
-    assert.equal(await exports.getDataset(), db);
-    assert.equal(await exports.getDataset(), db);
+    const cached = await exports.getDataset();
+    assert.equal(cached.models[0].id, 'runtime-db-model');
+    assert.equal(cached.models[0].aa_speed, undefined);
+    assert.equal(db.models[0].aa_speed.output_tps, 10);
+    assert.equal(await exports.getDataset(), cached);
     assert.equal(dbCalls, 1, 'existing five-minute DB cache is retained');
     assert.equal(dynamicCalls, 2, 'every DB request must opt out before the cache hit');
   } finally {

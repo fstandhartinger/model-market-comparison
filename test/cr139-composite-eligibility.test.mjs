@@ -26,7 +26,7 @@ test("CR-139.4: attached-only family evidence cannot qualify a Composite score",
   assert.equal(scoreWithEvidence(attachedOnly, "composite"), null);
   assert.equal(hasScoreEvidence(exactAndAttached, "composite"), true);
   assert.equal(scoreWithEvidence(exactAndAttached, "composite"), 83.2);
-  assert.equal(hasScoreEvidence({ composite_coverage: 0, scores: { aa_coding_index: 12 } }, "aa_coding_index"), true);
+  assert.equal(hasScoreEvidence({ composite_coverage: 0, scores: { aa_coding_agent: 12 } }, "aa_coding_agent"), true);
 });
 
 test("CR-139.4: every Composite score consumer uses the shared exact-evidence predicate", () => {

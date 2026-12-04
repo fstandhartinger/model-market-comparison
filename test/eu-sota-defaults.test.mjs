@@ -13,8 +13,10 @@ test("every /eu SOTA family is current, open-weight and in the catalog", () => {
   for (const key of keys) {
     const rows = ds.models.filter((m) => m.family_key === key);
     assert.ok(rows.length, `${key} exists`);
-    assert.ok(rows.some((m) => !m.deprecated), `${key} is not deprecated (Hide deprecated is a default)`);
-    assert.ok(rows.some((m) => m.open_weights), `${key} is open weights`);
+    // CR-906/CR-933: the deprecated and open-weights flags came from the retired legacy AA feed and are no longer
+    // published; the /eu list itself is the curated open-weight selection. Its rows must be priced or scored today.
+    assert.ok(rows.every((m) => !("open_weights" in m) && !("deprecated" in m)), `${key} carries no retired flag`);
+    assert.ok(rows.some((m) => m.has_pricing || m.has_benchmark), `${key} is current in the catalog`);
   }
   const withEu = keys.filter((key) => ds.models.some((m) => m.family_key === key && !m.deprecated && (m.offers || []).some((o) => o.eu_hosted || o.eu_policy_equivalent)));
   assert.ok(withEu.length >= 5, `at least five families have an EU route (${withEu.join(", ")})`);

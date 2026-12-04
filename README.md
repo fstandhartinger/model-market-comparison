@@ -16,8 +16,8 @@ worker plus a different-family critic before publication. Each observation keeps
 source and date; unavailable or contested candidates do not erase accepted data.
 
 Compare **open-source and frontier LLMs** by capability and price in one place.
-Capability comes from [ArtificialAnalysis](https://artificialanalysis.ai) (Coding,
-Coding Agent & Intelligence indices) and [Intelligence.ai / DesignArena](https://intelligence.ai)
+Capability comes from the retained [Artificial Analysis](https://artificialanalysis.ai)
+Coding Agent Index and its Agentic Index relayed by OpenRouter, plus [Intelligence.ai / DesignArena](https://intelligence.ai)
 (Agentic Web Dev Frontend & Full-Stack Elo). Prices are aggregated across **OpenRouter**
 inference providers, **AWS Bedrock**, **Azure AI Foundry**, **Google Vertex AI**,
 **Nebius**, **Inceptron**, **TensorX**, **Scaleway**, **IONOS**, **Mistral**, **Chutes**,
@@ -49,21 +49,19 @@ Training on JevBench's public split is allowed and should be declared with each 
 
 - **Price & provider filters** (apply to price comparisons and model offers; benchmark exploration uses its own filters, persisted): selectable **score**,
   min-score, **One variant for Reasoning models** (collapse GPT/Claude/GLM/Kimi to one),
-  **Featured**, **Hide deprecated** (on by default), **Exclude Chinese providers**, **EU-hosted / approved equivalent only**, **Non-US provider only**,
+  **Featured**, **Exclude Chinese providers**, **EU-hosted / approved equivalent only**, **Non-US provider only**,
   **TEE / confidential only**, plus
   provider- and model-checklist filters.
-- **Selectable scores**: **Composite** (seven percentile slots, including general and Software Engineering ECI, with model-mean imputation plus a dominance-safe projection, 0–100, default), ArtificialAnalysis
-  **Coding Index**, **Coding Agent Index** (median across published harnesses for the exact model/effort variant), **Intelligence Index**,
-  and DesignArena **Frontend** / **Full-Stack** Elo.
+- **Selectable scores**: **Composite** (five percentile slots: retained Coding Agent v1.4, general and Software Engineering ECI, and two DesignArena boards, with model-mean imputation plus a dominance-safe projection, 0–100, default), current **Coding Agent Index** (median across published harnesses for the exact model/effort variant), the OpenRouter-relayed **Agentic Index**, category scores, and DesignArena **Frontend** / **Full-Stack** Elo.
 - **Overview** — fully sortable table with per-column filters, **Has benchmark evidence**
   for Composite (or **Has score** for a direct metric) / **Has provider**
   toggles, and Excel-style **data bars** on score & cost.
 - **Compare** — pick two models (A/B) head-to-head; scores & cheapest price shown big with
   the winner highlighted, plus each model's cheapest providers side by side.
 - **Cost vs Capability** — scatter: **x = cost** (cheapest 10:1 blended $/1M, axis inverted
-  so cheaper is right), **y = capability**, circle = closed / square = open, with a
+  so cheaper is right), **y = capability**, with a
   **Pareto frontier** line of best-value models.
-- **Charts** — capability leaderboard, cheapest-model ranking, open vs closed comparisons.
+- **Charts** — capability leaderboard, cheapest-model ranking, score and cost distributions.
 - **Model detail** — top-5 cheapest providers and all offers by platform within the
   active global filter scope, full benchmark breakdown, reasoning-variant comparison,
   current GitHub Copilot token/AI-Credit prices and legacy per-request cost.
@@ -92,7 +90,8 @@ DeepSeek V4 Pro.
 Next.js (App Router, TypeScript) · Recharts · PostgreSQL · live at [benchmarkheaven.com](https://benchmarkheaven.com) (Sandy/Coolify, snapshot mode); the former host [model-market-comparison.app.mintapis.com](https://model-market-comparison.app.mintapis.com) remains valid and serves the same app.
 
 The app reads from Postgres when `DATABASE_URL` is set (seeded from
-`data/dataset.json`) and otherwise serves the committed snapshot, so it always
+`data/dataset.json`) and otherwise serves the committed snapshot. Retired legacy-AA
+fields are removed at the public page and API boundary before serialization, so it always
 renders even without a database.
 
 ## Local development
@@ -145,10 +144,9 @@ audited per offer/model/region; an EU-capable provider does not make its US or g
 routes EU-hosted. Separately, `eu_policy_equivalent` admits only Azure Direct Global
 DeepSeek V4 Pro and Kimi K2.7 Code to the EU filter under this company&apos;s legal/business
 classification; inference may occur outside the EU and the flag is not a technical residency
-guarantee. The Composite uses seven capability slots: AA Coding,
-source-matched AA Coding Agent, AA Intelligence, Epoch general ECI, Epoch Software
-Engineering ECI, DesignArena Frontend and DesignArena Full-Stack. AA values are clamped to
-0–100. Epoch ECI stays on its native scale in its own score view and is percentile-normalized
+guarantee. The Composite uses five capability slots: retained AA Coding Agent v1.4,
+Epoch general ECI, Epoch Software Engineering ECI, DesignArena Frontend and DesignArena
+Full-Stack. Epoch ECI stays on its native scale in its own score view and is percentile-normalized
 inside the Composite. A DesignArena board qualifies with at least
 200 battles (an app minimum aligned with the source&apos;s typical preliminary/reliability threshold) and its Elo is converted to the expected score against a fixed Elo 1000
 opponent: `100 / (1 + 10^((1000 − Elo) / 400))`. Each observed slot is then converted

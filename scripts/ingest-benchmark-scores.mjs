@@ -21,6 +21,26 @@ const aaSnapshots = await loadAaBenchmarkSnapshots({ snapshot: aa, lock: lock.aa
 const observations = [], missing = [], collections = [], rejected = [];
 const details = {};
 const aaModels = new Map(models.filter((m) => m.aa_model_id).map((m) => [m.aa_model_id, m]));
+// CR-933: catalog rows formerly created by the legacy AA feed keep their exact Hugging Face checkpoint for joins in
+// data/raw/model-identity.json (the published dataset no longer carries aa_metadata).
+const catalogHuggingFace = new Map(((await read('data/raw/model-identity.json').catch(() => null))?.rows ?? [])
+  .filter((row) => row.huggingface_url).map((row) => [row.id, row.huggingface_url]));
+// CR-933: the published dataset no longer carries the internal legacy-AA crosswalk (aa_model_id). The AA field
+// snapshot is frozen by ingestion-lock.json, so its rows join through the reviewed joins already recorded in
+// scores.json (observation subject and missing-cell locator → catalog id); an id with two targets is left unjoined.
+if (!aaModels.size) {
+  const byId = new Map(models.map((m) => [m.id, m]));
+  const prior = await read('data/raw/benchmarks/scores.json');
+  const joins = new Map();
+  const learn = (sourceId, modelId) => {
+    if (!sourceId || !modelId) return;
+    if (joins.has(sourceId) && joins.get(sourceId) !== modelId) joins.set(sourceId, null);
+    else if (!joins.has(sourceId)) joins.set(sourceId, modelId);
+  };
+  for (const o of prior.observations ?? []) if (String(o.id).startsWith('aa:')) learn(o.subject?.source_id, o.subject?.model_id);
+  for (const m of prior.missing ?? []) learn(String(m.source?.locator ?? '').match(/^model UUID ([0-9a-f-]{36});/i)?.[1], m.model_id);
+  for (const [sourceId, modelId] of joins) if (modelId && byId.has(modelId)) aaModels.set(sourceId, byId.get(modelId));
+}
 const exactNames = new Map();
 const foldedDefaultNames = new Map();
 for (const m of models) {
@@ -190,7 +210,7 @@ for (const path of ['data/raw/benchmarks/public-observations.json', 'data/raw/be
       const subject = observation.subject;
       const hf = subject.source_id.startsWith('https://huggingface.co/') ? subject.source_id
         : subject.source_id.includes('/') ? `https://huggingface.co/${subject.source_id}` : null;
-      const candidates = hf ? models.filter((m) => m.aa_metadata?.huggingface_url === hf) : [];
+      const candidates = hf ? models.filter((m) => (m.aa_metadata?.huggingface_url ?? catalogHuggingFace.get(m.id)) === hf) : [];
       const exactDefault = models.filter((m) => m.variant === 'default' && m.display_name === subject.name);
       const foldedDefault = foldedDefaultNames.get(subject.name.toLocaleLowerCase('en-US')) || [];
       // Source labels occasionally differ only in capitalization. Keep the bridge

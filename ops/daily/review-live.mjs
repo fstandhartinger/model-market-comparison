@@ -30,18 +30,13 @@ import { createHash } from 'node:crypto';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { flightRecords, objects, resolveFlight, parseArtificialAnalysisMetadata } from '../../lib/aa-rsc.mjs';
-import { parseAaEfficiency } from '../../lib/aa-efficiency.mjs';
-import { AA_INDEX_PINNED_MAJOR, aaIndexPageVersions, assertAdoptionCoverage, changedAaIndexVersion, pinnedAaIndexVersion, snapshotIndexMajor } from '../../lib/aa-index-version.mjs';
-import { AA_LEGACY_API_URL, isAaLegacyApiRetirement, aaRetirementRetentionAllowed, isAaRetainedSnapshot } from '../../lib/aa-legacy-api.mjs';
+import { flightRecords, objects, resolveFlight } from '../../lib/aa-rsc.mjs';
 import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_URL, CODING_AGENT_VERSION, changedCodingAgentVersion, codingAgentPageVersions, codingAgentShrinkRetentionAllowed, parseCodingAgents } from '../../lib/aa-coding-agents.mjs';
 import { parseOpenRouterPage, parseOpenRouterCache, parseOpenRouterRankings } from '../../lib/openrouter-efficiency.mjs';
 import { parseChutesUsage } from '../../lib/chutes-efficiency.mjs';
 import { absentIdentities, classifyBoardAbsence, endpointIdentity, BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
 
 const RAW_DEFAULT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'raw');
-const AA_API_URL = AA_LEGACY_API_URL;
-const AA_LEADERBOARD_URL = 'https://artificialanalysis.ai/leaderboards/models';
 const DA_BASE_URL = 'https://www.designarena.ai';
 const OR_CATALOG_URL = 'https://openrouter.ai/api/v1/models';
 const orEndpointsURL = (id) => `${OR_CATALOG_URL}/${id}/endpoints`;
@@ -49,14 +44,6 @@ const orPageURL = (id) => `https://openrouter.ai/${id}`;
 const CHUTES_URL_PREFIX = 'https://api.chutes.ai/invocations/stats/llm?';
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
-
-// Keep in sync with the `fields` map in lib/aa-metadata.mjs. An unknown staged
-// metadata key fails closed below, so drift surfaces instead of passing.
-const AA_METADATA_FIELDS = {
-  deprecated: 'deprecated', is_reasoning: 'isReasoning', is_open_weights: 'isOpenWeights',
-  commercial_allowed: 'commercialAllowed', license_name: 'licenseName', license_url: 'licenseUrl',
-  huggingface_url: 'huggingfaceUrl', openrouter_api_id: 'openrouterApiId', context_window_tokens: 'contextWindowTokens',
-};
 
 function fail(message) { throw new Error(`live-review: ${message}`); }
 
@@ -142,12 +129,6 @@ const jbody = (receipt, why) => {
   catch { fail(`${why}: captured source is not valid JSON`); }
 };
 
-// Mirrors lib/aa-metadata.mjs: a metadata field is retained only while the current
-// leaderboard omits it, so a stale value can never shadow a currently published one.
-export function assertRetainedFieldOmitted(leaderboardObject, sourceField, where) {
-  if (Object.hasOwn(leaderboardObject || {}, sourceField)) fail(`${where}: currently published by the leaderboard but staged as retained`);
-}
-
 const loc = (receipt) => ({ url: receipt.url, sha256: receipt.sha256, fetched_at: receipt.fetched_at });
 const baseline = async (src, name) => JSON.parse(await readFile(join(src.beforeDir, name), 'utf8'));
 
@@ -167,102 +148,6 @@ export function assertRetainedDate(collectedAt, runStart, where) {
 // rows[dataset] and returns a report fragment. `extract` is the exact source
 // object with its OWN field names (raw field projection) — never our renamed
 // staged shape — so a critic can audit the extraction rule without parsers.
-
-// CR-629 (2026-10-31): AA moved to Intelligence Index v5.0. The daily withholds today's AA capture (daily.mjs
-// readAaIndexVersionChange); as with CR-542 the withheld path is proven from the captured bytes: every index version
-// statement on the captured leaderboard names the same other major version, and both staged AA files equal the
-// snapshot this run started from with their own older dates. A withheld source contributes no packet row.
-export async function verifyWithheldAa({ staged, stagedEfficiency, src, runStart, lbReceipt }) {
-  const changed = changedAaIndexVersion(aaIndexPageVersions(lbReceipt.body));
-  if (!changed) return null;
-  eq(staged, await baseline(src, 'artificialanalysis.json'), 'aa withheld snapshot equals the snapshot this run started from');
-  assertRetainedDate(staged.collected_at, runStart, 'aa withheld snapshot');
-  eq(stagedEfficiency, await baseline(src, 'aa-efficiency.json'), 'aa-efficiency withheld snapshot equals the snapshot this run started from');
-  assertRetainedDate(stagedEfficiency.collected_at, runStart, 'aa-efficiency withheld snapshot');
-  return { retained_collected_at: staged.collected_at, efficiency_collected_at: stagedEfficiency.collected_at, page_version: changed,
-    pinned_version: `${AA_INDEX_PINNED_MAJOR}.x`, models: staged.models.length, source: loc(lbReceipt) };
-}
-
-// CR-693 (2026-11-05): AA retired the legacy Data API route (410 Gone). The daily withholds today's AA capture
-// (daily.mjs readAaLegacyApiRetired); the withholding is proven from the captured bytes: this run's last receipt for the
-// route is its 410, and both staged AA files equal the snapshot this run started from with their own older dates.
-export async function verifyRetiredAa({ staged, stagedEfficiency, src, runStart, apiReceipt }) {
-  if (!isAaLegacyApiRetirement(apiReceipt)) return null;
-  const before = JSON.parse(await readFile(join(src.beforeDir, '../../reports/dataset-before.json'), 'utf8'));
-  if (!aaRetirementRetentionAllowed(runStart, before?.generated_at)) fail('AA retirement retention window (CR-705) expired or the run did not start from a published dataset');
-  eq(staged, await baseline(src, 'artificialanalysis.json'), 'aa withheld snapshot equals the snapshot this run started from');
-  assertRetainedDate(staged.collected_at, runStart, 'aa withheld snapshot');
-  eq(stagedEfficiency, await baseline(src, 'aa-efficiency.json'), 'aa-efficiency withheld snapshot equals the snapshot this run started from');
-  assertRetainedDate(stagedEfficiency.collected_at, runStart, 'aa-efficiency withheld snapshot');
-  if (!isAaRetainedSnapshot(staged.collected_at, stagedEfficiency.collected_at)) fail('AA retirement retention covers only the pinned 4 Nov AA snapshot');
-  return { cause: 'legacy_api_retired', retained_collected_at: staged.collected_at, efficiency_collected_at: stagedEfficiency.collected_at,
-    models: staged.models.length, source: loc(apiReceipt) };
-}
-
-async function verifyAa(rawDir, src, runStart, rows, report) {
-  const staged = JSON.parse(await readFile(join(rawDir, 'artificialanalysis.json'), 'utf8'));
-  if (isAaLegacyApiRetirement(src.getLast(AA_API_URL))) {
-    const retired = await verifyRetiredAa({ staged, stagedEfficiency: JSON.parse(await readFile(join(rawDir, 'aa-efficiency.json'), 'utf8')), src, runStart, apiReceipt: src.getLast(AA_API_URL) });
-    report.aa = { withheld: retired }; report.aa_efficiency = { withheld: retired }; return;
-  }
-  const apiReceipt = src.requireGet(AA_API_URL, 'artificialanalysis models');
-  const lbReceipt = src.requireGet(AA_LEADERBOARD_URL, 'artificialanalysis leaderboard metadata');
-  const withheld = changedAaIndexVersion(aaIndexPageVersions(lbReceipt.body))
-    ? await verifyWithheldAa({ staged, stagedEfficiency: JSON.parse(await readFile(join(rawDir, 'aa-efficiency.json'), 'utf8')), src, runStart, lbReceipt })
-    : null;
-  if (withheld) { report.aa = { withheld }; report.aa_efficiency = { withheld }; return; }
-  const apiModels = jbody(apiReceipt, 'aa api').data;
-  if (!Array.isArray(apiModels) || !apiModels.length) fail('aa source has no models');
-  if (!Array.isArray(staged.models) || staged.count !== staged.models.length || staged.models.length !== apiModels.length) {
-    fail(`aa identity coverage: staged ${staged.models?.length} vs source ${apiModels.length} models`);
-  }
-  const metadata = parseArtificialAnalysisMetadata(lbReceipt.body);
-  const priorSnapshot = await baseline(src, 'artificialanalysis.json');
-  // CR-634: the staged snapshot names the index version it was collected under: the captured page's own pinned
-  // statement, or (page without a clean statement) the version of the snapshot this run started from.
-  const pageVersion = pinnedAaIndexVersion(aaIndexPageVersions(lbReceipt.body));
-  if (snapshotIndexMajor(staged) !== AA_INDEX_PINNED_MAJOR) fail(`aa staged index_version ${staged.index_version ?? 'missing'} is not v${AA_INDEX_PINNED_MAJOR}.x`);
-  eq(staged.index_version, pageVersion ?? priorSnapshot.index_version, 'aa index_version (captured leaderboard statement)');
-  if (snapshotIndexMajor(priorSnapshot) !== AA_INDEX_PINNED_MAJOR) {
-    try { assertAdoptionCoverage(staged.models, 'aa adoption'); } catch (error) { fail(error.message); }
-  }
-  const prior = new Map(priorSnapshot.models.map((m) => [m.id, m]));
-  const byId = new Map(apiModels.map((m, i) => [m?.id, { model: m, index: i }]));
-  let retained = 0;
-  const out = [];
-  for (const sm of staged.models) {
-    const hit = byId.get(sm?.id);
-    if (!hit) fail(`aa staged model absent from captured API source: ${sm?.id}`);
-    const { metadata: smMeta, ...rest } = sm;
-    eq(rest, hit.model, `aa ${sm.id} API passthrough`);
-    const meta = smMeta || {};
-    const mkey = metadata.has(sm.slug) ? sm.slug : sm.id;
-    const mobj = metadata.get(mkey) || {};
-    for (const key of Object.keys(meta)) {
-      if (key !== 'retained_fields' && !(key in AA_METADATA_FIELDS)) fail(`aa ${sm.id}: unknown metadata field ${key}`);
-    }
-    const kept = meta.retained_fields || {};
-    for (const [field, sourceField] of Object.entries(AA_METADATA_FIELDS)) {
-      if (Object.hasOwn(kept, field)) {
-        assertRetainedFieldOmitted(mobj, sourceField, `aa ${sm.id} metadata.${field}`);
-        assertRetainedDate(kept[field].collected_at, runStart, `aa ${sm.id} metadata.${field} (retained_fields)`);
-        eq(meta[field], prior.get(sm.id)?.metadata?.[field], `aa ${sm.id} retained ${field} prior snapshot`);
-        eq(kept[field].collected_at, prior.get(sm.id)?.metadata?.retained_fields?.[field]?.collected_at ?? priorSnapshot.collected_at, `aa ${sm.id} retained ${field} original date`);
-        retained++;
-      } else if (Object.hasOwn(mobj, sourceField)) {
-        eq(meta[field] ?? null, mobj[sourceField] ?? null, `aa ${sm.id} metadata.${field}`);
-      } else {
-        eq(meta[field] ?? null, null, `aa ${sm.id} metadata.${field} (source omits it; retained provenance required)`);
-      }
-    }
-    out.push({ staged: sm, extract: { api_model: hit.model, leaderboard_metadata: pick(mobj, Object.values(AA_METADATA_FIELDS)), leaderboard_published_keys: Object.keys(mobj), leaderboard_source: loc(lbReceipt), prior_accepted_metadata: prior.get(sm.id)?.metadata },
-      source: loc(apiReceipt), pointer: `$.data[${hit.index}]` });
-  }
-  rows.set('aa', out);
-  report.aa = { models: out.length, retained_metadata_fields: retained, sources: [apiReceipt.url, lbReceipt.url] };
-}
-
-const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => Object.hasOwn(obj || {}, k)).map((k) => [k, obj[k]]));
 
 // Mirrors scripts/fetch-openrouter-efficiency.mjs after a failed/partial cache fetch: the page row
 // with the prior endpoint's cache fields (JSON drops absent fields, so undefined keys are omitted).
@@ -467,57 +352,6 @@ async function verifyOr(rawDir, src, runStart, rows) {
   }
   rows.set('or', out);
   return { or: { models: out.length, sources: 1 + out.length } };
-}
-
-// Duplicate the parser's carrier extraction (allowed): raw resolved Flight
-// carrier objects keyed by AA model UUID, for exact per-row source extracts.
-function aaCarrierExtracts(html) {
-  const records = flightRecords(html);
-  const merged = new Map();
-  for (const value of records.values()) for (const object of objects(value)) {
-    const key = typeof object.id === 'string' ? object.id : typeof object.slug === 'string' ? object.slug : null;
-    if (!key) continue;
-    merged.set(key, { ...(merged.get(key) || {}), ...object });
-  }
-  const carriers = new Map();
-  for (const raw of merged.values()) {
-    let perTask = raw.intelligenceIndexOutputTokensPerTask;
-    let counts = raw.canonicalIntelligenceIndexTokenCount;
-    let effort = raw.effort;
-    if (isRef(perTask)) perTask = resolveFlight(perTask, records);
-    if (isRef(counts)) counts = resolveFlight(counts, records);
-    if (isRef(effort)) effort = resolveFlight(effort, records);
-    if (perTask === undefined && counts === undefined) continue;
-    if (typeof raw.id !== 'string') continue;
-    carriers.set(raw.id, { id: raw.id, slug: raw.slug ?? null, name: raw.name ?? null,
-      effort: effort ?? null, intelligenceIndexOutputTokensPerTask: perTask ?? null, canonicalIntelligenceIndexTokenCount: counts ?? null });
-  }
-  return carriers;
-}
-
-async function verifyAaEfficiency(rawDir, src, runStart, rows) {
-  const staged = JSON.parse(await readFile(join(rawDir, 'aa-efficiency.json'), 'utf8'));
-  const receipt = src.requireGet(staged.source_url, 'aa efficiency model page');
-  const derived = parseAaEfficiency(receipt.body, { previous: { count: staged.count, index_version: staged.index_version }, attempts: [], sourceUrl: staged.source_url, fetchedAt: receipt.fetched_at });
-  // CR-634: the token counts belong to the index version the captured page states.
-  eq(staged.index_version, derived.index_version, 'aa-efficiency index version');
-  eq(staged.collected_at, receipt.fetched_at, 'aa-efficiency source capture timestamp');
-  eq(staged.rows, derived.rows, 'aa-efficiency rows');
-  eq(staged.coverage, derived.coverage, 'aa-efficiency coverage');
-  eq(staged.count, derived.count, 'aa-efficiency count');
-  for (const attempt of staged.attempts || []) {
-    if (attempt.error || (!attempt.sha256 && attempt.http_status !== 200)) { if (!Number.isFinite(Date.parse(attempt.fetched_at)) || Date.parse(attempt.fetched_at) < Date.parse(runStart)) fail('AA failed probe must be explicitly dated to this run'); continue; }
-    const r = src.getLast(attempt.url);
-    if (!r || r.status !== attempt.http_status || r.sha256 !== attempt.sha256) fail(`aa-efficiency attempt ${attempt.url}: no captured source with sha256 ${attempt.sha256}`);
-  }
-  const carriers = aaCarrierExtracts(receipt.body);
-  const out = staged.rows.map((row) => {
-    const extract = carriers.get(row.source_id);
-    if (!extract) fail(`aa-efficiency row ${row.source_id}: no raw carrier in captured page (partial source)`);
-    return { staged: row, extract, source: loc(receipt), pointer: `flight carrier ${row.source_id}` };
-  });
-  rows.set('aa_efficiency', out);
-  return { aa_efficiency: { rows: out.length, source: receipt.url } };
 }
 
 function orPageExtracts(html) {
@@ -751,10 +585,8 @@ async function verifyCoding(rawDir, src, runStart, rows) {
 // --- evidence packets -------------------------------------------------------
 
 export const RULES = {
-  aa: 'staged model = AA v2 API model object passthrough + metadata: nine named fields from the leaderboard Flight metadata object keyed by slug||id; a field the current leaderboard publishes is copied exactly and never retained; a field it omits is null, or keeps the prior accepted value with a metadata.retained_fields[field] entry whose collected_at is the original collection date (before this run).',
   da: 'leaderboards[key].data = POST /api/leaderboard .data passthrough for the exact request body; model_registry[id] = {display_name<-displayName||id, provider<-provider||null, open_source<-boolean openSource else null} from GET /api/registry.',
   or: 'staged model = fixed projection of the catalog row + its /endpoints response; prices keep the source $/token string units; provider tag/quantization identity unchanged.',
-  aa_efficiency: 'row = {source_id<-id (AA model UUID), slug, name, variant<-effort.slug, tokens_per_task<-intelligenceIndexOutputTokensPerTask, canonical_token_counts<-canonicalIntelligenceIndexTokenCount, derived ratios from those}; canonical_token_counts: integers with answer+reasoning==output exactly; tokens_per_task: answer+reasoning within 0.01 of output (SUM_TOLERANCE in lib/aa-efficiency.mjs).',
   or_efficiency: 'model = Flight model-page providerTableEndpointStats (endpoint_tag<-provider_slug exact routing tag, endpoint_id UUID, cache prices ×1e6) + appStats daily window usage; cache cacheHitRate merged ONLY by endpointId; rankings rows = weekly model-chart tokens.',
   chutes_efficiency: 'row = chute/day {chute_id,name,date,total_requests,total_input_tokens,total_output_tokens}; totals are column sums over token-positive rows; ratio = sum(input)/sum(output), never a per-chute mean.',
   aa_coding_current: `row = benchmarkRows entry {source_id<-id, model_name<-display.model, harness<-agentName, score<-indexScore, components<-evals[].{datasetIndexName,mean.reward,weight}}; score == mean of the 3 component rewards (1e-9); board version locked to ${CODING_AGENT_VERSION}.`,
@@ -823,24 +655,17 @@ async function collectLiveRun({ runDir, rawDir = RAW_DEFAULT } = {}) {
   src.runDir = runDir;
   const rows = new Map();
   const report = { datasets: {}, retained: {} };
-  await verifyAa(rawDir, src, src.first, rows, report.datasets);
   Object.assign(report.datasets, await verifyDa(rawDir, src, src.first, rows));
   Object.assign(report.datasets, await verifyOr(rawDir, src, src.first, rows));
-  if (!report.datasets.aa_efficiency?.withheld) Object.assign(report.datasets, await verifyAaEfficiency(rawDir, src, src.first, rows));
   Object.assign(report.datasets, await verifyOrEfficiency(rawDir, src, src.first, rows));
   Object.assign(report.datasets, await verifyChutes(rawDir, src, src.first, rows));
   Object.assign(report.datasets, await verifyCoding(rawDir, src, src.first, rows));
   report.retained = {
     or_efficiency_pages: report.datasets.or_efficiency?.pages_retained ?? [],
-    aa_metadata_fields: report.datasets.aa?.retained_metadata_fields ?? 0,
     // D255.2: null on an ordinary day; on a withheld day it names the boards and the retained date.
     designarena_board: report.datasets.da?.withheld ?? null,
     // CR-542: null on an ordinary day; names the page's new index version and the retained snapshot date.
     aa_coding_current: report.datasets.aa_coding_current?.withheld ?? null,
-    // CR-629: null on an ordinary day; names the page's new Intelligence Index version and the retained AA dates.
-    aa_index: report.datasets.aa?.withheld?.cause ? null : report.datasets.aa?.withheld ?? null,
-    // CR-693: null on an ordinary day; names the captured 410 of the retired legacy AA route and the retained AA dates.
-    aa_api_retired: report.datasets.aa?.withheld?.cause === 'legacy_api_retired' ? report.datasets.aa.withheld : null,
   };
   const run = { sources_dir: join(runDir, 'sources'), receipts: receipts.length, first_receipt: src.first, last_receipt: src.last };
   return { run, rows, report };
@@ -878,12 +703,10 @@ export async function reviewLive({ runDir, rawDir = RAW_DEFAULT, batchSize = 25,
     retained: manifest.retained,
     coverage: manifest.coverage,
     limitations: [
-      'Rotated/retained OpenRouter page, cache and rankings entries and AA retained metadata are prior accepted observations republished with original dates; they are checked for original dates AND equality to the prior accepted snapshot, not re-verified against this run\u2019s sources.',
+      'Rotated/retained OpenRouter page, cache and rankings entries are prior accepted observations republished with original dates; they are checked for original dates AND equality to the prior accepted snapshot, not re-verified against this run\u2019s sources.',
       'data/raw/aa-coding-agents.json (v1.4) and the frozen data/raw/aa-coding-agents-v1.5.json are intentionally untouched; the daily orchestrator validates them.',
       'A withheld DesignArena board (retained.designarena_board) stages no new byte: its rows are the previously published snapshot with its own older date, proven equal to it, and the withholding itself is re-derived from this run\u2019s captured board and registry bytes. Those rows are not in the critic packets, because there is no fresh value to check.',
       `A withheld Coding Agent v${CODING_AGENT_VERSION} snapshot (retained.aa_coding_current) stages no new byte: the captured page states a different index version for every statement (or, CR-709, re-derives a small pure removal of published rows against the starting snapshot), and the staged v${CODING_AGENT_VERSION} file is proven equal to the snapshot this run started from with its own older date. Its rows are not in the critic packets.`,
-      'A withheld AA snapshot (retained.aa_index) stages no new byte: the captured leaderboard names another Intelligence Index major version in every statement, and artificialanalysis.json and aa-efficiency.json are proven equal to the snapshot this run started from with their own older dates. Their rows are not in the critic packets.',
-      'A withheld AA snapshot (retained.aa_api_retired) stages no new byte: this run\u2019s last capture of the legacy AA Data API route is its 410 Gone, and artificialanalysis.json and aa-efficiency.json are proven equal to the snapshot this run started from with their own older dates. Their rows are not in the critic packets.',
       'This report is the programmatic numeric/source check only. The separate live-step-result.json records adapter-contract gauntlet acceptance and exact model example coverage.',
     ],
     evidence: null,

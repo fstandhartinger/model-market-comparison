@@ -1,10 +1,10 @@
 import { coverageMarker, type CompositeMarker } from "../lib/client-model";
 import type { CSSProperties } from "react";
 
-/** CR-213 (Florian 2026-09-29): one incomplete Main Composite point on an SVG chart. "half" (4/7–6/7 inputs) is a solid
- *  outline with its lower half filled; "hollow" (3/7 or fewer) is an empty, dashed outline. Complete (7/7) points keep
+/** CR-213: one incomplete Main Composite point on an SVG chart. "half" (4/5 inputs) is a solid
+ *  outline with its lower half filled; "hollow" (3/5 or fewer) is an empty, dashed outline. Complete (5/5) points keep
  *  each chart's own solid shape and never reach this component. `square` draws the open-weights square instead of a
- *  circle. `coverage` ("5/7") is stamped on the group for tests and assistive tooling. */
+ *  circle. `coverage` (for example "4/5") is stamped on the group for tests and assistive tooling. */
 export function CompositeDot({ cx, cy, r, color, marker, coverage, square = false, opacity = 1, strokeWidth = 1.5 }: {
   cx: number; cy: number; r: number; color: string; marker: Exclude<CompositeMarker, "solid">; coverage: string;
   square?: boolean; opacity?: number; strokeWidth?: number;

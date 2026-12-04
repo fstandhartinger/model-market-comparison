@@ -4,7 +4,7 @@
 //   * collector: the one adoption run is the only time the index fields skip the withdrawal check; v6 (or v4) still holds;
 //   * fit: monotone, out-of-sample (leave-one-out) error reported and gated, fails closed to "no estimates";
 //   * labelling: an estimate always carries status, method, v4 source value, bridge count, error and interval;
-//   * honesty: no estimate is ever presented as a measurement (raw files, headline history, benchmark view axis scores).
+//   * honesty: no estimate is presented as a measurement in raw files or headline history; CR-906 drops the public axes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -13,6 +13,7 @@ import { ISOTONIC_BRIDGE_POLICY, computeIsotonicBridge, predictIsotonic } from '
 import { AA_V5_FIELD, aaBaseModel, aaIntelligenceRecords, frozenV4IndexValues } from '../lib/aa-index-surrogate.mjs';
 import { buildBenchmarkView, compareFamilies } from '../lib/benchmark-view.mjs';
 import { compareDescription, resolveCompareIds } from '../lib/compare-ids.mjs';
+import { retireLegacyAaFields } from '../lib/retired-aa-fields.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
@@ -104,17 +105,17 @@ test('records: measured stays measured, a v4-only model gets a fully labelled es
   assert.equal(aaBaseModel('GPT-6 Astra (High)'), 'GPT-6 Astra');
 });
 
-// The real data, as published by this change.
+// The frozen sources and the corresponding internal dataset.
 const ds = read('data/dataset.json');
 const raw = read('data/raw/artificialanalysis.json');
 const rawV4 = read('data/raw/artificialanalysis-v4.json');
 
-test('real fit: the published leave-one-out error is reproducible and within the gate', () => {
-  const status = ds.source_status.aa_intelligence_index;
-  assert.equal(status.version, raw.index_version);
-  assert.equal(String(status.version).split('.')[0], '5');
+// CR-933: the published dataset no longer carries the AA Intelligence Index or its source status (CR-906 retired them
+// and the build no longer reads the legacy AA feed). The fit itself stays reproducible from the frozen snapshots.
+test('real fit: the retained leave-one-out error is reproducible and within the gate', () => {
+  assert.equal(ds.source_status.aa_intelligence_index, undefined);
+  assert.equal(String(raw.index_version).split('.')[0], '5');
   const { fit } = aaIntelligenceRecords({ current: raw, frozenV4: rawV4 });
-  assert.deepEqual(status.estimate_fit, JSON.parse(JSON.stringify(fit)));
   assert.equal(fit.method, 'bridge-isotonic');
   assert.ok(fit.bridge_count >= ISOTONIC_BRIDGE_POLICY.minBridges);
   assert.ok(fit.loo.mae <= ISOTONIC_BRIDGE_POLICY.maxLooMae, `LOO MAE ${fit.loo.mae}`);
@@ -126,57 +127,39 @@ test('real fit: the published leave-one-out error is reproducible and within the
   assert.equal(ratios.length, fit.bridge_count);
 });
 
-test('real data: every AA Intelligence value is v5 measured or a labelled estimate, never an unlabelled v4 value', () => {
-  const v5 = new Map(raw.models.map((m) => [m.id, m.evaluations[AA_V5_FIELD]]));
-  const v4 = new Map(rawV4.models.map((m) => [m.id, m.evaluations[AA_V5_FIELD]]));
-  let estimated = 0;
+test('real data: the published dataset carries no AA Intelligence, Coding or Math Index value (CR-906/CR-933)', () => {
   for (const m of ds.models) {
-    const value = m.benchmarks.aa_intelligence_index;
-    if (value == null) { assert.equal(m.aa_intelligence ?? null, null, m.id); continue; }
-    assert.equal(m.aa_intelligence.value, value, m.id);
-    if (m.aa_intelligence.status === 'measured') assert.equal(v5.get(m.aa_model_id), value, `${m.id} measured equals the v5 raw value`);
-    else {
-      estimated += 1;
-      assert.equal(m.aa_intelligence.status, 'estimated', m.id);
-      assert.equal(v5.get(m.aa_model_id) ?? null, null, `${m.id}: an estimate only where AA has no v5 value`);
-      assert.equal(m.aa_intelligence.v4_value, v4.get(m.aa_model_id), m.id);
-      for (const key of ['label', 'method', 'bridge_count', 'loo_mae', 'interval', 'v4_collected_at']) assert.ok(m.aa_intelligence[key] != null, `${m.id} ${key}`);
-    }
-    // Coding and Math Index are the frozen v4.x measurements, never estimated.
-    const frozen = rawV4.models.find((o) => o.id === m.aa_model_id)?.evaluations;
-    assert.equal(m.benchmarks.aa_coding_index, frozen?.artificial_analysis_coding_index ?? null, m.id);
-    assert.equal(m.benchmarks.aa_math_index, frozen?.artificial_analysis_math_index ?? null, m.id);
+    for (const key of ['aa_intelligence_index', 'aa_coding_index', 'aa_math_index']) assert.equal(key in (m.benchmarks ?? {}), false, `${m.id} ${key}`);
+    assert.equal('aa_intelligence' in m, false, m.id);
+  }
+  // The v4→v5 records are still a pure function of the frozen snapshots: measured where AA has a v5 value, else labelled.
+  const { byId } = aaIntelligenceRecords({ current: raw, frozenV4: rawV4 });
+  const v5 = new Map(raw.models.map((m) => [m.id, m.evaluations[AA_V5_FIELD]]));
+  let estimated = 0;
+  for (const [id, record] of byId) {
+    if (record.status === 'measured') assert.equal(v5.get(id), record.value, id);
+    else { estimated += 1; assert.equal(record.status, 'estimated', id); assert.equal(v5.get(id) ?? null, null, id); }
   }
   assert.ok(estimated > 0);
 });
 
-test('real data: no estimate is presented as a measurement in raw files, headline history or the benchmark view', () => {
+test('real data: private history keeps estimate provenance and public axes omit retired scores', () => {
   // Raw: the v5 snapshot is AA's response passed through; it holds no value for an estimated model.
-  const estimatedIds = new Set(ds.models.filter((m) => m.aa_intelligence?.status === 'estimated').map((m) => m.aa_model_id));
+  const estimatedIds = new Set([...aaIntelligenceRecords({ current: raw, frozenV4: rawV4 }).byId].filter(([, r]) => r.status === 'estimated').map(([id]) => id));
   for (const m of raw.models) if (estimatedIds.has(m.id)) assert.equal(m.evaluations[AA_V5_FIELD], null);
   // Headline history: the v5 board holds measured AA values only.
   for (const o of ds.benchmark_results.observations.filter((o) => o.benchmark_id === 'aa-intelligence-index-v5::5.0')) {
     assert.equal(o.basis, 'measured'); assert.equal(estimatedIds.has(o.subject.source_id), false);
   }
-  // View: the AA Intelligence axis scores only measured rows; every estimate is in `estimates`, labelled.
-  const view = buildBenchmarkView(ds);
-  const axis = view.axes.find((a) => a.family === 'aa_intelligence_index');
-  assert.match(axis.version, /^v5(\.\d+)* · snapshot-/); // CR-680: minor versions roll in (AA v5.0.1, 2026-11-04)
-  const estimatedRows = new Set(ds.models.filter((m) => m.aa_intelligence?.status === 'estimated').map((m) => m.id));
-  assert.equal(axis.scores.filter((r) => estimatedRows.has(r.modelId)).length, 0);
-  assert.equal(axis.estimates.length, estimatedRows.size);
-  for (const e of axis.estimates) {
-    assert.equal(e.status, 'estimated'); assert.equal(e.method, 'bridge-isotonic');
-    assert.ok(Number.isFinite(e.sourceValue) && e.uncertainty.lower <= e.value && e.value <= e.uncertainty.upper);
-    assert.match(e.note, /^estimated from v4: /);
+  const view = buildBenchmarkView(retireLegacyAaFields(ds));
+  const axes = [...view.axes, ...view.indexAxes];
+  const retired = /^aa[-_](?:coding[-_]index|intelligence[-_]index(?:[-_]v5)?)(?:::|$)/;
+  for (const axis of axes) {
+    assert.doesNotMatch(axis.benchmarkId, retired);
+    for (const estimate of axis.estimates ?? []) assert.doesNotMatch(estimate.sourceBenchmarkId ?? '', retired);
   }
-  // The Coding Index axis is the frozen v4.x board.
-  const coding = view.axes.find((a) => a.family === 'aa_coding_index');
-  assert.equal(coding.version, `v4.x · frozen ${ds.sources.artificialanalysis_v4}`);
-  // Compare: a family whose representative is estimated says so.
-  const families = compareFamilies(view);
-  assert.ok(families.some((f) => f.scoreEstimated === true));
-  for (const f of families.filter((x) => x.scoreEstimated)) assert.ok(estimatedRows.has(f.id), f.id);
+  assert.ok(axes.some((axis) => axis.family === 'aa_agentic_index' && axis.scores.length > 0));
+  assert.ok(axes.some((axis) => axis.family === 'aa-coding-agent-index' && axis.scores.length > 0));
 });
 
 test('real data: token efficiency follows the index version of each row', () => {
@@ -197,26 +180,23 @@ test('critic r1 F4: a leave-one-group-out check needs two groups; an empty fit i
   assert.ok(two.logo.mae < 1);
 });
 
-test('critic r1 F1: shared compare text and OG entries keep the estimate status of an AA Intelligence value', () => {
-  const families = compareFamilies(buildBenchmarkView(ds));
-  const est = families.find((f) => f.scoreEstimated && f.current && Number.isFinite(f.score));
-  const measured = families.find((f) => !f.scoreEstimated && f.current && Number.isFinite(f.score));
-  const { entries } = resolveCompareIds([est.id, measured.id], families);
-  assert.equal(entries[0].scoreEstimated, true);
-  assert.equal(entries[1].scoreEstimated, undefined);
+test('shared compare metadata describes retained scores and omits the retired index', () => {
+  const families = compareFamilies(buildBenchmarkView(retireLegacyAaFields(ds)));
+  const measured = families.filter((f) => f.current && Number.isFinite(f.score)).slice(0, 2);
+  assert.equal(measured.length, 2);
+  const { entries } = resolveCompareIds(measured.map((family) => family.id), families);
+  assert.deepEqual(entries.map(({ scoreLabel }) => scoreLabel), ['AA Agentic Index', 'AA Agentic Index']);
   const text = compareDescription(entries);
-  assert.ok(text.includes(`${est.name} (AA Intelligence Index ${est.score.toFixed(1)}, estimated from v4)`), text);
-  assert.ok(text.includes(`${measured.name} (AA Intelligence Index ${measured.score.toFixed(1)})`), text);
+  for (const family of measured) assert.ok(text.includes(`${family.name} (AA Agentic Index ${family.score.toFixed(1)})`), text);
+  assert.doesNotMatch(text, /AA Intelligence Index|estimated from v4/);
 });
 
-test('critic r1 F2: every component that prints an AA Intelligence value carries the estimate marker', () => {
-  // Source-level guard: the consumers named in review round 1 must reference the estimate field.
+test('public components and API routes omit retired AA Intelligence estimates', () => {
   for (const file of ['components/ModelExplorer.tsx', 'components/CostCapabilityScatter.tsx', 'components/CompareView.tsx', 'components/ProviderExplorer.tsx',
     'components/ComparePicker.tsx', 'components/SimpleBenchmarks.tsx', 'app/models/[id]/page.tsx', 'app/api/og/compare/route.tsx',
-    // critic round 2 F5/F6
     'components/ShortlistColumns.tsx', 'components/ChartsBoard.tsx', 'components/Wizard.tsx', 'app/api/models/route.ts']) {
     const src = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-    assert.match(src, /aa_intelligence_estimate|scoreEstimated|aa_intelligence\?\.status|aa_intelligence: m\.aa_intelligence/, file);
+    assert.doesNotMatch(src, /aa_intelligence(?:_index|_estimate)?\b|scoreEstimated|data-aa-estimate|estimated from v4/, file);
   }
 });
 
@@ -237,23 +217,19 @@ test('critic r2 F7: an adoption run needs broad Intelligence Index coverage; an 
   assert.throws(() => assertAdoptionCoverage(partial), new RegExp(`the response has ${belowFloor}$`));
   // The committed adoption snapshot itself passes the floor.
   assert.equal(assertAdoptionCoverage(raw.models), rawScored);
-  // The collector and the live review both apply it.
-  for (const file of ['scripts/fetch-live.mjs', 'ops/daily/review-live.mjs']) assert.match(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /assertAdoptionCoverage\(/, file);
-});
-
-test('critic r3 F5: the open-vs-closed dot strip labels estimated points and counts them in its summary', () => {
-  const src = readFileSync(new URL('../components/ChartsBoard.tsx', import.meta.url), 'utf8');
-  assert.match(src, /estimated: score === "aa_intelligence_index" && !!x\.m\.aa_intelligence_estimate/);
-  assert.match(src, /r\.estimated \? " · estimated from v4, not measured" : ""/);
-  assert.match(src, /estimated from v4 \(not measured\), drawn as rings/);
-  assert.match(src, /data-aa-estimate=\{d\.est \|\| undefined\}/);
+  // CR-906 keeps this internal guard as a historical contract; the active collector
+  // and live review no longer reference the retired measurements.
+  for (const file of ['scripts/fetch-live.mjs', 'ops/daily/review-live.mjs']) {
+    const src = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /assertAdoptionCoverage|aa-intelligence-index|artificialanalysis\.json/, file);
+  }
 });
 
 // Merge-queue gate 15:51Z 31 Oct: the build's own validator recomputed the headline observations without the frozen v4.x
 // snapshot and refused the dataset. Every caller of buildHeadlineObservations must pass it, and the validator must pass.
-test('every headline-observation caller passes the frozen v4.x snapshot; the build validator accepts the dataset', async () => {
+test('no headline-observation caller reads the legacy AA snapshots (CR-933); the build validator accepts the dataset', async () => {
   for (const file of ['scripts/build-dataset.mjs', 'scripts/validate-benchmark-scores.mjs', 'scripts/build-benchmark-history.mjs']) {
-    assert.match(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /artificialanalysisV4:/, file);
+    assert.doesNotMatch(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /artificialanalysisV4:|artificialanalysis:/, file);
   }
   const { execFileSync } = await import('node:child_process');
   const root = new URL('..', import.meta.url).pathname;
