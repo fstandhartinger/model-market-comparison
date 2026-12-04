@@ -1,0 +1,12 @@
+{
+ "blocking_findings": 0,
+ "candidate_manifest_sha256": "e65bcdb894f66fedbbba86e2fb2f7e63a4f9473b99b3fa67580365553c93e193",
+ "candidate_publication_sha256": "fca176ca4b1c8eb50d398e44d8808c0a3d186a4666e1a1fbca6e7e2131362385",
+ "candidate_results_sha256": "aaf9c418ae95aeb5ac557172add6d9ebd59c402ab1d794d22cd6c05be88cf076",
+ "engine": "Codex GPT-6.1 Sol",
+ "hash_notes": "candidate_manifest_sha256 = jevbench-v1.8.25-publication.json rebuilt with the GO approval text, before the review flip; candidate_publication_sha256 = the same file at the reviewed head 3f13f32a (approval PENDING); candidate_results_sha256 = jevbench-v1.8.25-results.json, byte-identical to the reviewed head. Reports on Sandy: full review workers/r259-v1825-critic/RESULT.md (FAIL on 0499d280, one MUST M1 = private 7aa24bfa literals in code; sha256 ea9e476552c12207c752ce9e5e432c4d6f51ad0b046ca6ef1371ef8c603a09cd), delta review workers/r259-v1825-delta/RESULT.md (PASS on 3f13f32a, 0 MUSTs).",
+ "independent_review_report_sha256": "d70489f17ba6931a4ef4b58d4b99325bb6358e6b6e372464d5a1b3468de9251d",
+ "results_still_match_reviewed_bytes": true,
+ "scope": "Full independent review of v1.8.25 (five unranked rows on the 3 Dec draw, 16 d1122 text changes; 371 carried rows unchanged) on 0499d280, then an independent delta review of the repaired single-commit head 3f13f32a (M1 removed from all branch-reachable commits, d1122 prose exceptions, small d1203 cells withheld, names). After the GO bind only proof/publication/lib changed, through the approval status text.",
+ "verdict": "PASS"
+}
