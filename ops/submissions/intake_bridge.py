@@ -184,21 +184,32 @@ def gmail_app_password() -> str:
     raise RuntimeError("credential is unavailable")
 
 
-def send_mail(to: str, subject: str, body: str, dry_run: bool) -> tuple[bool, str]:
-    """Shared mail tool loaded in-process (recipient and body never reach a command line)."""
+def send_mail(to: str, subject: str, body: str, dry_run: bool, defer_to_claims: bool = False) -> tuple[bool, str]:
+    """Shared mail tool loaded in-process (recipient and body never reach a command line).
+
+    defer_to_claims: routine, non-urgent receipts yield to an active paid-reply slot claim
+    (N128, DECISIONS fastlane-mail-slot-claim-deferral-policy-1118). The gate then answers
+    "deferred: ..." and this returns (False, "claim_deferred"). Urgent / user-action mail must not set it.
+    """
     if not MAIL_RE.fullmatch(to or ""):
         return False, "invalid_recipient"
     spec = importlib.util.spec_from_file_location("bh_submit_mail_tool", MAIL_TOOL)
     if spec is None or spec.loader is None:
         return False, "mail_tool_unavailable"
     overrides = {"MAIL_APPROVED_BY_FLORIAN": "1", "MAIL_WEEKEND_OK": "1", "MAIL_DOMAIN_COOLDOWN_HOURS": "1"}
-    saved = {k: os.environ.get(k) for k in (*overrides, "GMAIL_APP_PASSWORD", "AGENT_VENTURE")}
+    if defer_to_claims:
+        overrides["MAIL_DEFER_TO_CLAIMS"] = "1"
+    saved = {k: os.environ.get(k) for k in (*overrides, "GMAIL_APP_PASSWORD", "AGENT_VENTURE",
+                                          "MAIL_DEFER_TO_CLAIMS", "MAIL_SLOT_CLAIM")}
     out, err = io.StringIO(), io.StringIO()
     try:
         if not dry_run:
             overrides["GMAIL_APP_PASSWORD"] = gmail_app_password()
         os.environ.update(overrides)
         os.environ.pop("AGENT_VENTURE", None)
+        os.environ.pop("MAIL_SLOT_CLAIM", None)  # a receipt is never the claimant
+        if not defer_to_claims:
+            os.environ.pop("MAIL_DEFER_TO_CLAIMS", None)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         import argparse as ap
@@ -208,6 +219,10 @@ def send_mail(to: str, subject: str, body: str, dry_run: bool) -> tuple[bool, st
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             module.cmd_send(args)
     except SystemExit:
+        if "\ndeferred:" in err.getvalue():
+            return False, "claim_deferred"
+        if "\nbusy:" in err.getvalue():
+            return False, "lock_busy"
         return False, "gate_refused"
     except Exception as exc:  # never include the message: it may contain addresses
         return False, type(exc).__name__
@@ -218,7 +233,13 @@ def send_mail(to: str, subject: str, body: str, dry_run: bool) -> tuple[bool, st
             else:
                 os.environ[key] = value
     expected = "DRY RUN" if dry_run else "sent from"
-    return (expected in out.getvalue()), ("ok" if expected in out.getvalue() else "mail_tool_output")
+    if expected not in out.getvalue():
+        return False, "mail_tool_output"
+    if "Do NOT resend" in err.getvalue():
+        # Accepted by SMTP but the audit append failed: the mail went out (never retry); the mail tool's
+        # in-flight record keeps counting it (24 h window) until someone runs `mail_tool.py claim inflight resolve`.
+        return True, "ok_audit_pending"
+    return True, "ok"
 
 
 def recently_mailed(address: str, hours: int = 24) -> bool:
@@ -320,15 +341,26 @@ def step_confirmations(db: Db, dry: bool, counts: dict) -> None:
             continue
         attempted += 1
         subject, body = render_confirmation(row, int(row["position"]))
-        ok, reason = send_mail(address, subject, body, dry)
+        ok, reason = send_mail(address, subject, body, dry, defer_to_claims=True)
         if ok:
             mailed.add(address.lower())
             counts["confirm_dry_ok" if dry else "confirm_sent"] += 1
+            if reason == "ok_audit_pending":
+                counts["confirm_audit_pending"] += 1
+                log("confirmation", id=row["id"], result="sent_audit_pending",
+                    action="mail_tool.py claim inflight list; check Gmail Sent; resolve --sent")
             if not dry:
                 db.execute("UPDATE bh_model_submissions SET confirmation_status='sent', updated_at=now() WHERE id=(:'id')::uuid", id=row["id"])
             log("confirmation", id=row["id"], result="dry_run_ok" if dry else "sent")
             continue
         blocked_domains.add(domain)
+        if reason in ("claim_deferred", "lock_busy"):
+            # Waiting behind a paid-reply slot claim is not a failed attempt: the row stays pending and a later
+            # tick sends it once the claim is consumed, released or expired (<= 24 h). lock_busy (claim lock held
+            # > 90 s) is counted separately; persistent lock_busy has no such bound and needs investigation.
+            counts["confirm_" + reason] += 1
+            log("confirmation", id=row["id"], result=reason)
+            continue
         attempts = int(row.get("confirmation_attempts") or 0) + 1
         final = attempts >= MAX_ATTEMPTS
         counts["confirm_failed" if final else "confirm_deferred"] += 1
@@ -378,7 +410,9 @@ def step_digest(db: Db, synced: list[dict], dry: bool) -> None:
 # ------------------------------------------------------------------------------------ main
 def run(db: Db, dry: bool) -> dict:
     counts = {k: 0 for k in ("intake_synced", "intake_would_sync", "confirm_sent", "confirm_dry_ok", "confirm_skipped",
-                             "confirm_failed", "confirm_deferred", "confirm_cooldown_deferred", "keys_purged", "abandoned")}
+                             "confirm_failed", "confirm_deferred", "confirm_cooldown_deferred", "confirm_claim_deferred",
+                             "confirm_lock_busy", "confirm_audit_pending",
+                             "keys_purged", "abandoned")}
     synced = step_intake(db, dry, counts)
     step_confirmations(db, dry, counts)
     step_purge(db, dry, counts)
