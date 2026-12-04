@@ -146,6 +146,11 @@ def _attempt_rate(recipe, job=None):
         if strands_decider_e2b_runtime_supplement.active(job, recipe):
             # Order 0616c39d (2x RTX PRO 6000 VM, one GPU used): Strands-only all-in ceiling, not the USD 5/h route ceiling.
             return strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD
+        import apus_reflex_runtime_supplement
+        apus_rate = apus_reflex_runtime_supplement.attempt_rate(job, recipe)
+        if apus_rate is not None:
+            # Exact order 7aa24bfa only (FA3 needs Hopper; Verda H100/H200 list above USD 5/h): deputy #116937/#117007 all-in ceiling.
+            return apus_rate
     ceiling = caps().max_hourly_usd
     if "host_staging" in recipe and type(recipe.get("hourly_usd")) in (int, float) and 0 < recipe["hourly_usd"] <= ceiling:
         return float(recipe["hourly_usd"])
@@ -1012,7 +1017,10 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain') from exc
         if allocation_gate is not None:
             allocation_gate('before_reserve', state)
-        reserve_hourly = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else caps().max_hourly_usd
+        import apus_reflex_runtime_supplement
+        apus_rate = apus_reflex_runtime_supplement.attempt_rate(job_dir or job, recipe)  # exact order 7aa24bfa only, else None
+        reserve_hourly = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else (
+            apus_rate if apus_rate is not None else caps().max_hourly_usd)
         reservation = provider.reserve(job, "pod-measure", reserve_hourly, budget, lease_hours)
         state['creation_attempts'] = attempts + 1
         state['attempt_started_at'] = datetime.now(timezone.utc).isoformat()
@@ -1091,7 +1099,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             hourly = float(hourly)
         except (TypeError, ValueError):
             hourly = 0.0
-        hourly_cap = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else caps().max_hourly_usd
+        hourly_cap = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else (
+            apus_rate if apus_rate is not None else caps().max_hourly_usd)
         if not 0 < hourly <= hourly_cap:
             raise PodCapacityError(f"pod {pod_id} hourly price {pod.get('hourly_usd')} "
                                    f"exceeds the {hourly_cap} cap")
@@ -1218,6 +1227,14 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 # transformers 5.17 / fla 0.5.2 wheels, the causal-conv1d 1.7.0 cu12torch2.10 cp312 release wheel and Triton 3.8.0;
                 # the customer's vlx_decide_server.py is mounted unchanged.
                 state['runtime_supplement'] = vlx_decide_runtime_supplement.build(provider, pod_id)
+                image = state['runtime_supplement']['effective_image']
+                save_state()
+            import apus_reflex_runtime_supplement
+            if apus_reflex_runtime_supplement.active(job_dir or job, recipe):
+                # Fixed-order offline overlay of APUS_Reflex2.2's recorded stack on the official vllm/vllm-openai v0.33.0 image
+                # (vllm 0.33.0, torch 2.14.0+cu130, triton 3.8.0, transformers 5.20.2 already in the base): pydantic 2.14.3 and
+                # pydantic-core 2.50.4 wheels only; the customer's runtime/server.py is mounted unchanged.
+                state['runtime_supplement'] = apus_reflex_runtime_supplement.build(provider, pod_id)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
             import karpo_decision_runtime_supplement
@@ -1734,6 +1751,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     except aplomb_5090_preflight.ProofError:
         raise measurement_dispatch.OperationalHold('aplomb_candidate_shape_unaccepted') from None
     candidates = exact_candidates if exact_candidates is not None else [g for g in GPU_PREFERENCE if g[1] >= recipe["min_vram_gb"]]
+    import apus_reflex_runtime_supplement
+    # Exact order 7aa24bfa: vLLM's bundled FlashAttention 3 is Hopper-only: H100 80 GB, then the ruled single-H200 fallback (#117007).
+    candidates = apus_reflex_runtime_supplement.gpu_candidates(job_dir, recipe, candidates)
     if scoped:
         candidates = [allocation_gate.gpu_choice(recipe)]
     if strands_e2b:
