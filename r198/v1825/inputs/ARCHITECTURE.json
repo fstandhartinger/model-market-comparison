@@ -1,0 +1,78 @@
+{
+ "apus-reflex-v2.3": {
+  "arch": "open-llm-decoder",
+  "badges": {
+   "derivation": "fine-tune",
+   "params": "31B",
+   "quant": null
+  },
+  "evidence": [
+   {
+    "fact": "Base google/gemma-4-31B-it (decision_config.json base_model). Evaluated at gump2049/APUS-Reflex-v2.3@05cb2ff75fc6cdc511fc982bf062219d52da8309.",
+    "kind": "config.json",
+    "url": "https://huggingface.co/gump2049/APUS-Reflex-v2.3"
+   }
+  ]
+ },
+ "apus-reflex2-2-d1203": {
+  "arch": "open-llm-decoder",
+  "badges": {
+   "derivation": "fine-tune",
+   "params": null,
+   "quant": null
+  },
+  "evidence": [
+   {
+    "fact": "The model card names no base checkpoint. Evaluated at gump2049/APUS_Reflex2.2@930fcb31441364b5123bb52c70f3380d5d78e453.",
+    "kind": "model-card",
+    "url": "https://huggingface.co/gump2049/APUS_Reflex2.2"
+   }
+  ],
+  "note": "Parameter count and base checkpoint are not stated on the model card; no size class is published."
+ },
+ "cue-reflex-4b-v0.3": {
+  "arch": "open-llm-decoder",
+  "badges": {
+   "derivation": "fine-tune",
+   "params": "4B",
+   "quant": null
+  },
+  "evidence": [
+   {
+    "fact": "Base google/gemma-4-E4B-it with a LoRA adapter. Evaluated at oidlabs/cue-reflex-4B@3333e9366cf63ef86b4338f12dfdf5cd6dea8b80.",
+    "kind": "model-card",
+    "url": "https://huggingface.co/oidlabs/cue-reflex-4B"
+   }
+  ]
+ },
+ "starlord-4b-v2.3-preview": {
+  "arch": "open-llm-decoder",
+  "badges": {
+   "derivation": "fine-tune",
+   "params": "4B",
+   "quant": null
+  },
+  "evidence": [
+   {
+    "fact": "Base Qwen/Qwen3.5-4B. Evaluated at xsdfasfgsa/Starlord-4B-v2.3-preview@4bbedafcf20b8ec5cbb036bc922b515d065b1c8c.",
+    "kind": "model-card",
+    "url": "https://huggingface.co/xsdfasfgsa/Starlord-4B-v2.3-preview"
+   }
+  ]
+ },
+ "vlx-decide-1.0-27b": {
+  "arch": "open-llm-decoder",
+  "badges": {
+   "derivation": "fine-tune",
+   "params": "27B",
+   "quant": null
+  },
+  "evidence": [
+   {
+    "fact": "Base Qwen/Qwen3.5-27B (MODEL_MANIFEST.json base_model) with a trained pointer readout head. Evaluated at omlab/VLX-Decide-1.0-27B@232df5e31cb19313ca387f62a428de2729bc1d41.",
+    "kind": "model-card",
+    "url": "https://huggingface.co/omlab/VLX-Decide-1.0-27B"
+   }
+  ]
+ }
+}

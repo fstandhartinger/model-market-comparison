@@ -1,0 +1,86 @@
+{
+ "apus-reflex-v2.3": {
+  "author": "APUS (gump2049)",
+  "disclosure": "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "disclosures": [
+   "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers.",
+   "Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows."
+  ],
+  "display": "APUS-Reflex-v2.3",
+  "endpoint_condition": "Self-hosted, pinned author serving configuration.",
+  "http_status": {
+   "200": 1500
+  },
+  "licence": null,
+  "notes": "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "repo": "https://huggingface.co/gump2049/APUS-Reflex-v2.3"
+ },
+ "apus-reflex2-2-d1203": {
+  "author": "gump2049 (Hugging Face)",
+  "disclosure": "All 1,500 requests returned valid answers; no decision exceeded the 10 s limit. Not priced: no public tariff and no public parameter count, so there is no cost axis, composite score or rank. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "disclosures": [
+   "All 1,500 requests returned valid answers; no decision exceeded the 10 s limit.",
+   "Not priced: no public tariff and no public parameter count, so there is no cost axis, composite score or rank.",
+   "Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows."
+  ],
+  "display": "APUS_Reflex2.2 (3 Dec draw)",
+  "endpoint_condition": "Self-hosted, pinned author serving configuration.",
+  "http_status": {
+   "200": 1500
+  },
+  "licence": "apache-2.0",
+  "notes": "All 1,500 requests returned valid answers; no decision exceeded the 10 s limit. Not priced: no public tariff and no public parameter count, so there is no cost axis, composite score or rank. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "repo": "https://huggingface.co/gump2049/APUS_Reflex2.2"
+ },
+ "cue-reflex-4b-v0.3": {
+  "author": "OID Labs",
+  "disclosure": "3 of 1,500 requests were refused by the server (HTTP 422); they are scored as wrong, and all 1,500 items stay in the score. No decision exceeded the 10 s limit. The serving configuration applies a yes/no confidence rule: yes-probability in (0.20, 0.50) becomes 0.199, and [0.50, 0.80) becomes 0.801. This rule is part of the measured model. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "disclosures": [
+   "3 of 1,500 requests were refused by the server (HTTP 422); they are scored as wrong, and all 1,500 items stay in the score. No decision exceeded the 10 s limit.",
+   "The serving configuration applies a yes/no confidence rule: yes-probability in (0.20, 0.50) becomes 0.199, and [0.50, 0.80) becomes 0.801. This rule is part of the measured model.",
+   "Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows."
+  ],
+  "display": "Cue-Reflex-4B v0.3",
+  "endpoint_condition": "Self-hosted, pinned author serving configuration.",
+  "http_status": {
+   "200": 1497,
+   "422": 3
+  },
+  "licence": null,
+  "notes": "3 of 1,500 requests were refused by the server (HTTP 422); they are scored as wrong, and all 1,500 items stay in the score. No decision exceeded the 10 s limit. The serving configuration applies a yes/no confidence rule: yes-probability in (0.20, 0.50) becomes 0.199, and [0.50, 0.80) becomes 0.801. This rule is part of the measured model. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "repo": "https://huggingface.co/oidlabs/cue-reflex-4B"
+ },
+ "starlord-4b-v2.3-preview": {
+  "author": "xsdfasfgsa (Hugging Face)",
+  "disclosure": "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers. The measured HTTP server applies the model's fixed JevBench-specific calibration after the logit readout: Choice, yes/no and Score temperatures are all 1.0 (no reshaping), followed by a 0.801 confidence floor on yes/no predictions. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "disclosures": [
+   "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers.",
+   "The measured HTTP server applies the model's fixed JevBench-specific calibration after the logit readout: Choice, yes/no and Score temperatures are all 1.0 (no reshaping), followed by a 0.801 confidence floor on yes/no predictions.",
+   "Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows."
+  ],
+  "display": "Starlord-4B-v2.3-preview",
+  "endpoint_condition": "Self-hosted, pinned author serving configuration.",
+  "http_status": {
+   "200": 1500
+  },
+  "licence": "cc-by-nc-nd-4.0 (model card); base Qwen/Qwen3.5-4B (LICENSE-BASE)",
+  "notes": "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers. The measured HTTP server applies the model's fixed JevBench-specific calibration after the logit readout: Choice, yes/no and Score temperatures are all 1.0 (no reshaping), followed by a 0.801 confidence floor on yes/no predictions. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "repo": "https://huggingface.co/xsdfasfgsa/Starlord-4B-v2.3-preview"
+ },
+ "vlx-decide-1.0-27b": {
+  "author": "OmAI Lab (omlab, Hugging Face)",
+  "disclosure": "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "disclosures": [
+   "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers.",
+   "Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows."
+  ],
+  "display": "VLX-Decide-1.0-27B",
+  "endpoint_condition": "Self-hosted, pinned author serving configuration.",
+  "http_status": {
+   "200": 1500
+  },
+  "licence": "other (omai-1.0)",
+  "notes": "3 of 1,500 decisions exceeded the 10 s limit and count as wrong answers with zero calibration; all 1,500 stay in the denominator; all 1,500 requests returned valid answers. Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows.",
+  "repo": "https://huggingface.co/omlab/VLX-Decide-1.0-27B"
+ }
+}
