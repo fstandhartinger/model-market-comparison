@@ -106,3 +106,28 @@ test("CR-856: a yes/no value in the headquarters column is a layout change, not 
     row1124("tencent", "Tencent Cloud", "No", "Retains prompts", "No", "China") + `</tbody></table>`;
   assert.throws(() => parseProviderPolicyPage(shifted), /headquarters column reads "No"/);
 });
+
+// 2026-12-03: the Provider cell became a row header `<th scope="row" class="or-table__cell ...">`. Reading
+// only `<td>` cells shifted every column by one ("Trains" read the Retention text), so all providers parsed
+// as unknown and the facet cross-check failed (zero-retention 0 ≠ 51) for three dailies.
+const rowHead = (v) => `<th class="or-table__cell or-table__row-head text-left" scope="row"><div class="flex"><span role="img" aria-label="Favicon for X"></span>${v}</div></th>`;
+const row1203 = (slug, name, trainsV, retention, hq) =>
+  `<tr class="or-table__row group cursor-pointer">${rowHead(`<a class="truncate" href="/provider/${slug}">${name}</a>`)}${td(trainsV)}${td(retention)}${td("Yes")}${td("No")}${td(hq)}${td("Terms")}${td("Privacy")}${td("2.3T")}</tr>`;
+
+test("2026-12-03 layout: a <th scope=row> provider cell keeps the columns aligned", () => {
+  const parsed = parseProviderPolicyPage(page1124(
+    row1203("openai", "OpenAI", "No", "Retains prompts", "United States"),
+    row1203("unbiased", "Unbiased", "No", "Zero retention", "United States"),
+    row1203("minimax", "MiniMax", "Unknown", "Unknown", "Singapore"),
+  ));
+  const by = Object.fromEntries(parsed.map((p) => [p.slug, p]));
+  assert.equal(by.openai.name, "OpenAI");
+  assert.equal(by.openai.does_not_train, true);
+  assert.equal(by.openai.zero_retention, false);
+  assert.equal(by.openai.headquarters, "United States");
+  assert.equal(keepsDataPrivate(by.unbiased), true);
+  assert.equal(by.minimax.does_not_train, null);
+  assert.equal(by.minimax.zero_retention, null);
+  assert.equal(keepsDataPrivate(by.minimax), null);
+  assert.equal(by.minimax.headquarters, "Singapore");
+});

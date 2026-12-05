@@ -84,3 +84,23 @@ test("collector: priced cards reappear -> direct price back, availability cleare
   assert.equal(snapshot.models[0].input_per_1m_usd, 1);
   assert.equal(snapshot.models[0].price_source.basis, "Inceptron list price (direct API)");
 });
+
+// 2026-12-03: the cards lost their price slots entirely ("<name> <vendor> Model details View live pricing
+// Playground"); "View live pricing" links to openrouter.ai/provider/inceptron or the logged-in console.
+// Still a price-less list: withdrawn, not unrecognised.
+const linkCard = (name, vendor) => `<div><p>${name}</p><p>${vendor}</p><a href="https://openrouter.ai/provider/inceptron"><p>Model details</p></a><a href="https://console.inceptron.io/models"><p>View live pricing</p></a><a href="https://console.inceptron.io/playground"><p>Playground</p></a></div>`;
+const page1203 = wrap(`<h1>M o d e l s</h1><p>Leading models. Optimized inference.</p>${linkCard("DeepSeek-V4.1 Flash 1017", "DeepSeek")}${linkCard("GLM-5.3", "Z.ai")}<p>Talk to our team</p>`);
+
+test("2026-12-03 layout: link-only cards = withdrawn; priced cards still win", () => {
+  assert.equal(inspectInceptronModelsPage(page1203).state, "list_prices_withdrawn_by_source");
+  assert.equal(inspectInceptronModelsPage(wrap("<p>Model details</p><p>Contact</p>")).state, "unrecognised");
+  const mixed = inspectInceptronModelsPage(wrap(`<p>${pricedCard}</p>${page1203}`));
+  assert.equal(mixed.state, "priced");
+});
+
+test("collector: 2026-12-03 link-only page succeeds as withdrawn", async (t) => {
+  const { r, snapshot } = await runCollector(t, page1203, { previous });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(snapshot.availability.state, "list_prices_withdrawn_by_source");
+  assert.equal(snapshot.models[0].input_per_1m_usd, undefined);
+});
