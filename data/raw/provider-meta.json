@@ -25,6 +25,14 @@
     "Seed": {
       "openrouter": "Singapore",
       "reason": "OpenRouter lists the Singapore contracting entity; ByteDance Seed belongs to ByteDance, headquartered in Beijing, China."
+    },
+    "Ambient": {
+      "openrouter": "United States",
+      "reason": "OpenRouter’s provider table lists United States headquarters as of 2026-12-05 (it listed none on 2026-12-02). Not first-party evidence, so the curated country stays unset; the filter result is the same either way (excluded from the EU-hosted and non-US filters)."
+    },
+    "Near AI": {
+      "openrouter": "United States",
+      "reason": "OpenRouter’s provider table lists United States headquarters as of 2026-12-05 (it listed none on 2026-12-02). Not first-party evidence, so the curated country stays unset; the filter result is the same either way (excluded from the EU-hosted and non-US filters)."
     }
   },
   "notes": "eu_hosted = the provider runs inference on EU-located servers (the explicit set the product cares about: the hyperscalers' EU regions + EU-native providers). Offer-level eu_policy_equivalent is a separate company-specific filter classification and is not technical residency. non_us = the operating company is not headquartered in the United States. country is the company HQ. These flags drive the global EU and Non-US filters. Keyed by exact provider NAME. OpenRouter aliases do not inherit region guarantees from similarly named first-party catalogs. hyperscaler=true marks the big-cloud managed catalogs/routes.",
