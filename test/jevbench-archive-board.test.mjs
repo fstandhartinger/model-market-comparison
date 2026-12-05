@@ -64,6 +64,12 @@ for (const stmt of originalBoardAst.statements.filter(ts.isImportDeclaration)) {
     catch (e) { if (spec !== './jevClassView') throw e; originalModules.set(spec, await import('../components/jevClassView.ts')); }
   }
 }
+// CR-937 (page weight): the Languages table is drawn by JevLanguageTableControls from compact cell data (cells no longer repeat the
+// row title in each tooltip), so the frozen original renderer's table is not comparable byte for byte. The original board's table
+// is rendered as nothing and the new board's controls + table block is cut from its markup; the language table has its own proofs
+// (jevbench-v163-language-render, jevbench-language-table-controls: cell strings equal the legacy ones, hover completion).
+originalModules.set('./JevLanguageTableControls', { JevLanguageTableControls: () => null });
+const withoutLanguageTable = html => html.replace(/<div class="mt-3 flex flex-wrap items-end gap-x-4[^"]*" data-bh-jev16-language-controls="true">[\s\S]*?<\/table><\/div>/, '');
 const OriginalBoard = compile(originalBoardSource, originalBoardFile, originalModules).JevBenchV16Board;
 async function originalPageProps(version) {
   const file = `app/jev-models/${version}/page.tsx`;
@@ -133,7 +139,7 @@ test('client renderer preserves original full-board markup for every proved mode
     const response = await GET(new Request(`http://localhost/api/jevbench/${version}/board`), { params: Promise.resolve({ version }) });
     assert.equal(response.status, 200);
     const { props: transported, comparisonCategories: categories } = await response.json();
-    const actual = renderToStaticMarkup(React.createElement(JevBenchV16Board, { ...transported, comparisonCategories: categories }));
+    const actual = withoutLanguageTable(renderToStaticMarkup(React.createElement(JevBenchV16Board, { ...transported, comparisonCategories: categories })));
     const expected = renderToStaticMarkup(React.createElement(OldBoard, props));
     if (actual !== expected) {
       let at = 0; while (at < actual.length && actual[at] === expected[at]) at++;

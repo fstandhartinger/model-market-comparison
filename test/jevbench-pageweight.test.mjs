@@ -76,7 +76,12 @@ test('chart projection preserves capability markup, class math, and 3D data', ()
     assert.ok(!('underlying' in row));
     assert.ok(!('intelligence' in row));
     assert.deepEqual(Object.keys(row.v16 ?? {}), ['lane']);
+    // CR-937: long free text and unread overlays stay out of the RSC props (no chart consumer reads them; markup equality above).
+    for (const field of ['archEvidence', 'composite_ci95', 'licence', 'endpoint_condition']) assert.ok(!(field in row), field);
+    assert.ok(!row.cost || !('basis' in row.cost), 'cost.basis');
+    if (row.draw) assert.ok(Object.keys(row.draw).every((key) => ['label', 'measured_on', 'release'].includes(key)), 'draw keeps only the chip fields');
   }
+  assert.ok(slim.some((row) => row.draw), 'fixture covers a drawn row');
 });
 
 test('version-only grid server-renders the same collapsed shell without building the table', () => {

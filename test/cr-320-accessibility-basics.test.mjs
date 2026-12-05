@@ -57,11 +57,14 @@ for (const theme of ['light', 'dark']) {
   });
 }
 
-test('low-n language cells dim only their shade, not the number', () => {
+test('low-n language cells dim only their shade, not the number', async () => {
   assert.doesNotMatch(v16, /opacity: lowN/);
-  assert.match(v16, /data-bh-heat-low-n=\{lowN \? '' : undefined\}/);
+  // CR-937: the language cells are drawn by JevLanguageTableControls (LanguageRow) from compact data.
+  const cells = await read('../components/JevLanguageTableControls.tsx');
+  assert.doesNotMatch(cells, /opacity: lowN/);
+  assert.match(cells, /data-bh-heat-low-n=\{v\.lowN \? '' : undefined\}/);
   assert.match(css, /\.bh-heat\[data-bh-heat-low-n\] \{ background-color: rgb\(var\(--heat\) \/ calc\(\(var\(--heat-min\) \+ var\(--h, 0\) \* var\(--heat-span\)\) \* \.6\)\); \}/);
-  assert.match(v16, /lowN && <sup[^>]*>†<\/sup>/, 'the dagger still marks low n without colour');
+  assert.match(cells, /v\.lowN && <sup[^>]*>†<\/sup>/, 'the dagger still marks low n without colour');
 });
 
 test('source links get a >= 24x24px target without moving the layout', () => {

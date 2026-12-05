@@ -210,8 +210,11 @@ test('the live and archived pages use the approved full-page route and keep vers
   assert.equal(readCurrentJevbench, readJevbenchV161Release);
   assert.equal(readCurrentJevbench, PUBLISHED_BENCHMARK_VERSIONS.jevbench[CURRENT_JEVBENCH_VERSION].read);
   for (const marker of ['<JevBenchV16Charts', '<JevScoreChart', '<JevCompareV15', '<LanguageView', '<NoulAndGate', '<JevV15AllDataGrid', '<DatedCarry', '<Method']) assert.ok(board.includes(marker), marker);
-  assert.match(board, /aria-label="low n: fewer than 30 answered items"/);
-  assert.match(board, /Not plotted; fewer than \$\{minN\} answered items/);
+  // CR-937: the language cells are drawn by JevLanguageTableControls from compact data; their strings live there and in its helper.
+  const languageControls = await read('components/JevLanguageTableControls.tsx');
+  const languageHelpers = await read('lib/jevbench-language-table-controls.mjs');
+  assert.match(languageControls, /aria-label="low n: fewer than 30 answered items"/);
+  assert.match(languageHelpers, /Not plotted; fewer than \$\{minN\} answered items/);
   assert.match(charts, /onCapsChange/);
   assert.match(charts, /latencyCap=\{selected\.latencyLimit\}/);
   assert.match(charts, /aria-expanded=\{show3d\}/);

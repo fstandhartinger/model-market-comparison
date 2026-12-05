@@ -5,7 +5,11 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 import {JEV_SCOPE_LISTING, JEV_PRELIMINARY_LISTING} from '../lib/jevbench-scope.mjs';
+import {register} from 'node:module';
 import {freshJevbenchCategoryRows} from '../lib/jevbench-categories.mjs';
+import {encodeLanguageCell} from '../lib/jevbench-language-table-controls.mjs';
+register('./tsx-loader-hooks.mjs',import.meta.url);
+const {LanguageRow}=await import('../components/JevLanguageTableControls.tsx');
 const require=createRequire(import.meta.url);
 const ts=require('typescript'), React=require('react');
 const {renderToStaticMarkup}=require('react-dom/server');
@@ -24,13 +28,13 @@ const code=ts.transpileModule(actualRowHelpers+actualNoteHelper+functionSource+'
 const module={exports:{}};
 runInNewContext(code,{module,exports:module.exports,require,Fragment:React.Fragment,freshJevbenchCategoryRows,
  JEV_SCOPE_LISTING, JEV_PRELIMINARY_LISTING,
- apiRowProps:()=>({}),nameLabel:s=>s,laneTag:()=> 'self-hosted',coverageOf:()=> 'S+P',spokeReason:key=>key==='compact-test'?'Some radar categories still need more observations.':null,
+ apiRowProps:()=>({}),encodeLanguageCell,nameLabel:s=>s,laneTag:()=> 'self-hosted',coverageOf:()=> 'S+P',spokeReason:key=>key==='compact-test'?'Some radar categories still need more observations.':null,
  exposureNote:key=>key==='compact-test'?'L3 items were reviewed by an OpenAI model; headline scores do not use L3.':null,
  completedLanguageN:c=>c.coverage_n??c.n,heat:()=>({}),languagePoolNote:()=>'',
  // The sortable client table is stubbed with its server-rendered inputs: header titles plus the real row nodes in board order.
- JevLanguageTableControls:({columns,rows,systemTitle})=>React.createElement('table',null,
+ JevLanguageTableControls:({columns,rows,systemTitle,minN})=>React.createElement('table',null,
   React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',{title:systemTitle},'System'),...columns.map(c=>React.createElement('th',{key:c.key,title:c.title},c.key)))),
-  React.createElement('tbody',null,...rows.map(r=>r.node))),
+  React.createElement('tbody',null,...rows.map(r=>React.createElement(LanguageRow,{key:r.key,row:r,columns,minN})))),
 },{filename:'actual-LanguageView.tsx'});
 const {LanguageView}=module.exports;
 const keys=['RYO','D','12B','J','W','M'];
@@ -86,7 +90,11 @@ test('compact language headers and every measured or pending cell retain full ro
   f.categories.systems['compact-test'].language_coverage_note];
  const titles=[...row.matchAll(/<(?:th|td)\b[^>]*title="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(titles.length,4,'row header and every language cell have tooltips');
- for(const title of titles)for(const remark of remarks)assert.ok(title.includes(remark),remark);
+ // CR-937 page weight: the full row remarks sit once on the row header; each cell carries only its own text and
+ // JevLanguageTableControls appends the header title on hover (completeCellTitle, tested in jevbench-language-table-controls).
+ for(const remark of remarks)assert.ok(titles[0].includes(remark),remark);
+ for(const title of titles.slice(1))for(const remark of remarks)assert.ok(!title.includes(remark),`cell tooltip must not repeat the row remark: ${remark}`);
+ assert.equal((row.match(/aria-label="[^"]*Measured item pools/g)??[]).length,0,'suppressed cells do not repeat the row title in aria-label');
  assert.match(row,/block w-56 truncate/,'long labels have a bounded column width on all screens');
  assert.doesNotMatch(row,/whitespace-normal|sm:w-auto/,'remarks cannot widen the sticky column');
  for(const marker of ['radar-spoke-exception','language-listing','l3-exposure-note','language-coverage-note']) {

@@ -6,10 +6,8 @@ import { JEV_REMEASURE_PENDING } from '../lib/jev-decision-limit.mjs';
 import { JEVBENCH_COST_RULE, JEVBENCH_COST_RULE_HISTORY } from '../lib/jevbench-cost-rule.mjs';
 import { COMPOSITE_DEFINITION } from '../lib/decision-benchmark-definition.mjs';
 import spokeExceptions from '../data/jevbench-radar-spoke-exceptions.json';
-import { Fragment } from 'react';
 import { languageRoster } from '../lib/jevbench-language-roster.mjs';
 import { JevArchitectureMethod } from './JevArchitecture';
-import type { CSSProperties } from 'react';
 import type { JevV15Artifact } from '../lib/jevbench-v15-preview.mjs';
 import { jevV15LeaderSentence } from '../lib/jevbench-board-wording.mjs';
 import { jevV15SliderPresets, jevV16ChartRow, jevV15BoardRow, jevV15CompareRow } from '../lib/jevbench-v15-board.mjs';
@@ -27,6 +25,7 @@ import { JevV15FilterVisibilityBridge } from './JevV15FilterVisibilityBridge';
 import { JevV15AllDataGrid } from './JevV15AllDataGrid';
 import { JevApiOfferingsToggle } from './JevApiOfferingsToggle';
 import { JevLanguageTableControls } from './JevLanguageTableControls';
+import { encodeLanguageCell } from '../lib/jevbench-language-table-controls.mjs';
 import { JevLatencyValue, JevLatencyLegend, JevLatencyMethodNote } from './JevLatency';
 import { isSelfHostedAdjustment } from '../lib/jev-latency.mjs';
 import { JevGpuCostCalculator } from './JevGpuCostCalculator';
@@ -117,14 +116,7 @@ function DecisionCosts({ scope, rows }: { scope: JevScope; rows: Array<{ key: st
   </section>;
 }
 
-// CR-320: a low-n cell's shade is dimmed in CSS ([data-bh-heat-low-n]); opacity here also faded the number below 4.5:1.
 const completedLanguageN = (cell: { n: number; coverage_n?: number }) => cell.coverage_n ?? cell.n;
-
-function heat(competence: number): CSSProperties {
-  const t = Math.max(0, Math.min(1, competence / 100));
-  // Site heat scale (.bh-heat in globals.css reads --h in 0..1).
-  return { ['--h' as string]: t.toFixed(3) } as CSSProperties;
-}
 
 function LanguageView({ a, categories, hiddenApi, scope, carry }: { carry: JevV16Carry; scope: JevScope; a: JevV16ReleaseArtifact; categories: JevV16Categories; hiddenApi: ReadonlySet<string> }) {
   const systems = ['v1.6.3', 'v1.6.4'].includes(a.revision) ? freshJevbenchCategoryRows(a.systems.filter(s => categories.systems[s.key])) : categories.language_cells ? jevLanguageRows(languageRoster(a.systems, a.not_measured, carry.rows, categories.systems, jevScopeClassifier(a.systems, carry.rows, a.not_measured), scope), scope) : a.systems.filter((s) => listedRow(s) && categories.systems[s.key]).sort(byBoard);
@@ -148,30 +140,22 @@ function LanguageView({ a, categories, hiddenApi, scope, carry }: { carry: JevV1
           exposureNote(s.key),
           languageNoteOf(categories, s.key),
         ].filter(Boolean).join('\n');
+        // Page weight (CR-937): the row's full title (system, lane, pools, remarks) sits once on the row header. Cells carry only their own
+        // text; JevLanguageTableControls appends the row title to a cell's tooltip on first hover/focus (same tooltip text as before).
         const rowTitle = `${s.display} · ${laneTag(s)}\nMeasured item pools: ${coverageOf(categories, s.key)}${remarks ? `\n${remarks}` : ''}`;
-        const node = <Fragment key={s.key}>
-        {(['v1.6.3', 'v1.6.4'].includes(a.revision) ? belowRanking(s) && !belowRanking(systems[i - 1]) : (s.listing as string) === 'wrapper' && (systems[i - 1]?.listing as string) !== 'wrapper') && <tr data-bh-jev16-language-group={s.key} {...apiRowProps(s.key, hiddenApi)}><th colSpan={1 + (en ? 1 : 0) + langs.length} className="p-2 pt-4" scope="colgroup" title="These systems are listed separately and never ranked.">{['v1.6.3', 'v1.6.4'].includes(a.revision) ? 'Wrappers and subsidized systems (listed, never ranked)' : 'Wrappers (listed, never ranked)'}</th></tr>}
-        <tr data-bh-jev16-language-row={s.key} className="border-t border-line" {...apiRowProps(s.key, hiddenApi)}>
-        <th scope="row" className="sticky left-0 z-10 bg-[rgb(var(--panel))] p-1.5 font-normal" title={rowTitle}>
+        // Group heading and row header stay server-rendered; the cells travel as numbers and JevLanguageTableControls draws the <td>s.
+        const groupHeading = ((['v1.6.3', 'v1.6.4'].includes(a.revision) ? belowRanking(s) && !belowRanking(systems[i - 1]) : (s.listing as string) === 'wrapper' && (systems[i - 1]?.listing as string) !== 'wrapper')) ? <tr data-bh-jev16-language-group={s.key} {...apiRowProps(s.key, hiddenApi)}><th colSpan={1 + (en ? 1 : 0) + langs.length} className="p-2 pt-4" scope="colgroup" title="These systems are listed separately and never ranked.">{['v1.6.3', 'v1.6.4'].includes(a.revision) ? 'Wrappers and subsidized systems (listed, never ranked)' : 'Wrappers (listed, never ranked)'}</th></tr> : null;
+        const head = <th scope="row" className="sticky left-0 z-10 bg-[rgb(var(--panel))] p-1.5 font-normal" title={rowTitle}>
           <span className="block w-56 truncate">{nameLabel(s.display, systems)}</span>
           <span className="bh-muted block w-56 truncate">{laneTag(s)} · <span data-bh-jev16-cell-coverage={coverageOf(categories, s.key)}>{coverageOf(categories, s.key)}</span>{remarks && <span aria-hidden="true"> · ⓘ</span>}</span>
           {categories.supplement && spokeReason(s.key) && <span className="sr-only" data-bh-radar-spoke-exception={s.key}>{spokeReason(s.key)}</span>}
           {'language_listing_note' in s && s.language_listing_note && <span className="sr-only" data-bh-language-listing={s.key}>{s.language_listing_note}</span>}
           {exposureNote(s.key) && <span className="sr-only" data-bh-l3-exposure-note={s.key}>{exposureNote(s.key)}</span>}
           {languageNoteOf(categories, s.key) && <span className="sr-only" data-bh-language-coverage-note={s.key}>{languageNoteOf(categories, s.key)}</span>}
-        </th>
-        {columns.map((l) => {
-          const c = categories.systems[s.key]?.languages?.[l.key];
-          if (!c || completedLanguageN(c) < minN) {
-            const status = c ? `${completedLanguageN(c)} completed responses; below the ${minN}-item reporting minimum` : `Not plotted; fewer than ${minN} answered items`;
-            return <td key={l.key} className="p-1.5 text-center bh-muted" title={`${l.label}: ${status}\n${rowTitle}`} aria-label={`${l.label}: ${status}\n${rowTitle}`} data-bh-jev16-language-suppressed>{!c ? '—' : '·'}</td>;
-          }
-          const lowN = completedLanguageN(c) < 30;
-          return <td key={l.key} className="bh-heat p-1.5 text-center" style={heat(c.competence)} data-bh-heat-low-n={lowN ? '' : undefined} title={`${l.label}: ${c.competence.toFixed(1)} over ${c.n} scored observations; ${completedLanguageN(c)} completed responses${lowN ? ' (low n)' : ''}\n${rowTitle}`}>{c.competence.toFixed(0)}{lowN && <sup className="ml-0.5 text-[10px]" aria-label="low n: fewer than 30 answered items">†</sup>}</td>;
-        })}
-      </tr></Fragment>;
+        </th>;
+        const cells = columns.map((l) => encodeLanguageCell(categories.systems[s.key]?.languages?.[l.key]));
         const values = Object.fromEntries(columns.map((l) => { const c = categories.systems[s.key]?.languages?.[l.key]; return [l.key, c && completedLanguageN(c) >= minN ? c.competence : null]; }));
-        return { key: s.key, name: s.display, group: laneTag(s) === 'self-hosted' ? 'open' as const : 'api' as const, index: i, values, node };
+        return { key: s.key, name: s.display, group: laneTag(s) === 'self-hosted' ? 'open' as const : 'api' as const, index: i, values, head, groupHeading, cells, apiProps: apiRowProps(s.key, hiddenApi) };
       });
   const languageColumns = columns.map((l) => ({ key: l.key, label: l.label, n: l.n, lowN: l.n < 30, title: `${l.label}: ${l.n} items (${l.open} public, ${l.sealed} sealed)` }));
   return <section className="mt-10" aria-labelledby="jev16-languages" data-bh-jev16-language-view>
@@ -182,7 +166,7 @@ function LanguageView({ a, categories, hiddenApi, scope, carry }: { carry: JevV1
       {en ? `${mixed ? ' The mixed-language group is listed first, then' : ''} English (${en.n.toLocaleString('en-US')} items)${mixed ? '' : ' is listed first'}; the other ${allLangs.filter((l) => l.key !== 'mixed').length} languages${allLangs.some((l) => l.key === 'mixed') ? ' and the mixed-language group' : ''} share ${allLangs.reduce((s, l) => s + l.n, 0)} items.` : ''}
       {hidden.length > 0 && <span data-bh-jev16-language-hidden={hidden.map((l) => l.key).join(' ')}>{' '}In {hidden.length === 1 ? 'one further group' : `${hidden.length} further groups`} no system reaches the {minN}-item reporting minimum, so {hidden.length === 1 ? 'it gets' : 'they get'} no column (items in the pool shown): {hidden.map((l) => `${l.label} (${l.n})`).join(', ')} — {hidden.reduce((s, l) => s + l.n, 0)} items, scored like every other item.</span>}
     </p>
-    <JevLanguageTableControls columns={languageColumns} rows={languageRows} caption={`JevBench ${a.revision} competence by item language and system`} systemTitle="System and measured item pools. Hover any row header or cell for its full coverage remarks." />
+    <JevLanguageTableControls columns={languageColumns} rows={languageRows} minN={minN} caption={`JevBench ${a.revision} competence by item language and system`} systemTitle="System and measured item pools. Hover any row header or cell for its full coverage remarks." />
   </section>;
 }
 
