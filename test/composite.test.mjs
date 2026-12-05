@@ -462,6 +462,28 @@ test("calibration links preserve sorted marginal distributions and ignore exact 
   assert.deepEqual(buildCompositeCalibration([...rows, { ...rows[4], id: "exact-clone" }]), calibration);
 });
 
+test("the DesignArena calibration pools reversed anchors and ignores cloned evidence", () => {
+  const rows = Array.from({ length: 10 }, (_, index) => ({
+    id: `m${index}`,
+    scores: {
+      aa_coding_agent: 20 + (index === 5 ? 6 : index === 6 ? 5 : index) * 4,
+      designarena_fullstack: 1000 + index * 10,
+    },
+    designarenaBattles: { fullstack: 500 },
+  }));
+  const calibration = buildCompositeCalibration(rows);
+  const { values, anchors } = calibration.links.designarena_fullstack;
+  assert.equal(values.length, rows.length - 1);
+  assert.ok(values.every((value, index) => index === 0 || value > values[index - 1]));
+  assert.ok(anchors.every((anchor, index) => index === 0 || anchor > anchors[index - 1]));
+  const { baseScores } = computeCompositeScoreDetails(rows.map((row) => ({
+    ...row,
+    scores: { designarena_fullstack: row.scores.designarena_fullstack },
+  })), { calibration });
+  assert.ok(baseScores.get("m5") < baseScores.get("m6"));
+  assert.deepEqual(buildCompositeCalibration([...rows, { ...rows[5], id: "clone" }].reverse()), calibration);
+});
+
 test("row order cannot affect composite scores", () => {
   const rows = [
     { id: "a", scores: { epoch_eci: 91, epoch_eci_software: 74 } },
