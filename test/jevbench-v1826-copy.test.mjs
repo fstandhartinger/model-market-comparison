@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { apiFullAddendumCategoryBounds } from '../lib/jevbench-category-bounds.mjs';
 import { readJevbenchV1825ForBoard, v1825BoardInput } from '../lib/jevbench-v1825-release.mjs';
-import { applyV1826Copy, readJevbenchV1826ForBoard, v1826PublicationFrom, withV1826Copy } from '../lib/jevbench-v1826-release.mjs';
+import { applyV1826Copy, readJevbenchV1826ForBoard, v1826BoardInput, v1826PublicationFrom, withV1826Copy } from '../lib/jevbench-v1826-release.mjs';
 import publication from '../lib/jevbench-v1826-copy.json' with { type: 'json' };
 
 const previous = await readJevbenchV1825ForBoard();
@@ -40,4 +41,26 @@ test('live input inherits the 30-item projection and publication waits for indep
   assert.deepEqual(live.published.systems, v1825BoardInput(candidate).artifact.systems);
   assert.deepEqual(live.published.board, projected.board);
   assert.equal(Boolean(await readJevbenchV1826ForBoard()), publication.review.verdict === 'PASS');
+});
+
+test('archive categories use the copy revision and retain the predecessor cells and row-pool bounds', () => {
+  const old = v1825BoardInput(previous).categories;
+  const { artifact, categories } = v1826BoardInput(candidate);
+  assert.equal(artifact.revision, 'v1.8.26');
+  assert.equal(categories.revision, artifact.revision);
+  assert.deepEqual(categories, { ...old, revision: artifact.revision });
+  assert.ok(Object.keys(apiFullAddendumCategoryBounds(old)).length > 0);
+  assert.deepEqual(apiFullAddendumCategoryBounds(categories), apiFullAddendumCategoryBounds(old));
+});
+
+test('All-data carries the same category view under the copy revision when published', async () => {
+  const { readJevAllDataInput } = await import('../lib/jevbench-alldata-input.mjs');
+  const revised = await readJevAllDataInput('v1.8.26');
+  if (publication.review.verdict !== 'PASS') {
+    assert.equal(revised, null);
+    return;
+  }
+  const old = await readJevAllDataInput('v1.8.25');
+  assert.equal(revised.artifact.revision, 'v1.8.26');
+  assert.deepEqual(revised.categoryView, { ...old.categoryView, revision: revised.artifact.revision });
 });
