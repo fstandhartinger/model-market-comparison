@@ -58,6 +58,7 @@ function eq(actual, expected, where) {
 }
 
 const omit = (obj, keys) => Object.fromEntries(Object.entries(obj || {}).filter(([k]) => !keys.includes(k)));
+const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => Object.hasOwn(obj || {}, k)).map((k) => [k, obj[k]]));
 
 const isRef = (value) => typeof value === 'string' && /^\$[0-9a-f]+(?::|$)/.test(value);
 
@@ -371,7 +372,7 @@ function orPageExtracts(html) {
   return { endpointRows, usageRows };
 }
 
-async function verifyOrEfficiency(rawDir, src, runStart, rows) {
+export async function verifyOrEfficiency(rawDir, src, runStart, rows) {
   const staged = JSON.parse(await readFile(join(rawDir, 'openrouter-efficiency.json'), 'utf8'));
   const models = staged.models && typeof staged.models === 'object' ? staged.models : null;
   if (!models || !Object.keys(models).length) fail('or-efficiency staged models missing');
