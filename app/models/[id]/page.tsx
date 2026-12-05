@@ -102,7 +102,7 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
   const compositeInputs = clientModel.composite_coverage + clientModel.composite_attached;
   const compositeEligible = hasScoreEvidence(clientModel, "composite");
   const radarAxes = [
-    { label: "Coding Agent v1.4", value: pctOf("aa_coding_agent"), native: num(clientModel.scores.aa_coding_agent), note: clientModel.composite_attachments.aa_coding_agent?.note ?? null },
+    { label: "Coding Agent v2.1", value: pctOf("aa_coding_agent"), native: num(clientModel.scores.aa_coding_agent), note: clientModel.composite_attachments.aa_coding_agent?.note ?? null },
     { label: "AA Agentic", value: pctOf("aa_agentic_index"), native: num(clientModel.scores.aa_agentic_index), note: model.aa_agentic_attachment_note ?? null },
     { label: "Epoch ECI", value: pctOf("epoch_eci"), native: num(clientModel.scores.epoch_eci), note: model.epoch_eci_attachment_note ?? null },
     { label: "Software ECI", value: pctOf("epoch_eci_software"), native: num(clientModel.scores.epoch_eci_software), note: model.epoch_eci_attachment_note ?? null },
@@ -176,11 +176,11 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
       {variants.length > 1 && (
         <section className="card mt-6 overflow-x-auto p-4">
           <h2 className="font-semibold">Variants / reasoning settings</h2>
-          <p className="mb-3 text-xs text-gray-500">Coding Agent v1.4 snapshot {ds.sources.aa_coding_agents} · Agentic Index via OpenRouter · <AaCredit /></p>
+          <p className="mb-3 text-xs text-gray-500">Coding Agent v2.1 snapshot {ds.sources.aa_coding_agents_v2_1} · Agentic Index via OpenRouter · <AaCredit /></p>
           <table className="dtable w-full text-sm">
             <thead><tr>
               <th className="px-2 py-1 text-left text-xs text-gray-400">Variant</th>
-              <th className="px-2 py-1 text-right text-xs text-gray-400">Coding Agent v1.4</th>
+              <th className="px-2 py-1 text-right text-xs text-gray-400">Coding Agent v2.1</th>
               <th className="px-2 py-1 text-right text-xs text-gray-400">AA Agentic</th>
             </tr></thead>
             <tbody>
@@ -189,7 +189,7 @@ export default async function ModelDetail({ params }: { params: Promise<{ id: st
                   <td className="px-2 py-1">
                     <Link href={`/models/${encodeURIComponent(v.id)}`} className="hover:text-accent">{v.display_name}</Link>
                   </td>
-                  <td className="px-2 py-1 text-right tabular">{num(v.benchmarks?.aa_coding_agent_index)}</td>
+                  <td className="px-2 py-1 text-right tabular">{num(v.benchmarks?.aa_coding_agent_index_v2_1)}</td>
                   <td className="px-2 py-1 text-right tabular">{num(v.benchmarks?.aa_agentic_index)}</td>
                 </tr>
               ))}

@@ -293,7 +293,7 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
       release_date: m.release_date,
       scores: {
         composite: null, // filled below from the five retained benchmark slots
-        aa_coding_agent: m.benchmarks?.aa_coding_agent_index ?? null,
+        aa_coding_agent: m.benchmarks?.aa_coding_agent_index_v2_1 ?? null,
         aa_agentic_index: m.benchmarks?.aa_agentic_index ?? null,
         epoch_eci: m.benchmarks?.epoch_eci ?? null,
         epoch_eci_software: m.benchmarks?.epoch_eci_software ?? null,
@@ -320,7 +320,7 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     };
   });
 
-  // Five retained slots: AA Coding Agent v1.4, two Epoch ECI indices, plus separate,
+  // Five retained slots: AA Coding Agent v2.1, two Epoch ECI indices, plus separate,
   // reliability-gated DesignArena Web Apps (agentic) and Full-Stack values. Each observed source value is
   // percentile-normalized; every missing slot inherits the model's mean observed
   // percentile. An evidence-free row receives 50 but keeps coverage 0 so it cannot
@@ -338,7 +338,7 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     familyRows.get(raw.family_key)!.push(raw);
   }
   const slotValue = (row: ModelRow, slot: CompositeSlot): number | null => {
-    if (slot === "aa_coding_agent") return row.benchmarks?.aa_coding_agent_index ?? null;
+    if (slot === "aa_coding_agent") return row.benchmarks?.aa_coding_agent_index_v2_1 ?? null;
     if (slot === "epoch_eci") return row.benchmarks?.epoch_eci ?? null;
     if (slot === "epoch_eci_software") return row.benchmarks?.epoch_eci_software ?? null;
     return row.designarena?.[slot === "designarena_frontend" ? "frontend" : "fullstack"]?.elo ?? null;
@@ -354,7 +354,7 @@ export function clientData(ds: Dataset, benchmaxxing: Record<string, ClientBench
     return named;
   };
   const slotLabels: Record<CompositeSlot, string> = {
-    aa_coding_agent: "Coding Agent v1.4",
+    aa_coding_agent: "Coding Agent v2.1",
     epoch_eci: "Epoch ECI",
     epoch_eci_software: "Software ECI",
     designarena_frontend: "DesignArena Web Apps (agentic)",

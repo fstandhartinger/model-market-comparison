@@ -1,0 +1,595 @@
+TAP version 13
+# Subtest: full Coding Agent board resolves Flight references and preserves exact model/harness names
+ok 1 - full Coding Agent board resolves Flight references and preserves exact model/harness names
+  ---
+  duration_ms: 9.596785
+  ...
+# Subtest: Coding Agent rejects partial, malformed, ambiguous, changed-version and invalid-score payloads
+ok 2 - Coding Agent rejects partial, malformed, ambiguous, changed-version and invalid-score payloads
+  ---
+  duration_ms: 19.9703
+  ...
+# Subtest: CR-285: Coding Agent version comes from the stable index subtitle when AA drops the change badge
+ok 3 - CR-285: Coding Agent version comes from the stable index subtitle when AA drops the change badge
+  ---
+  duration_ms: 3.643639
+  ...
+# Subtest: failed live fetch or partial parse never overwrites the previous snapshot
+ok 4 - failed live fetch or partial parse never overwrites the previous snapshot
+  ---
+  duration_ms: 19.942093
+  ...
+# Subtest: metadata parsing does not depend on first key or erase escaped quotes
+ok 5 - metadata parsing does not depend on first key or erase escaped quotes
+  ---
+  duration_ms: 0.537931
+  ...
+# Subtest: DeepSWE ids: model slug and stated effort; dashed versions become dotted catalog versions
+ok 6 - DeepSWE ids: model slug and stated effort; dashed versions become dotted catalog versions
+  ---
+  duration_ms: 4.352893
+  ...
+# Subtest: Scale labels: reviewed model names, harness and effort in either position, refusal asterisk ignored
+ok 7 - Scale labels: reviewed model names, harness and effort in either position, refusal asterisk ignored
+  ---
+  duration_ms: 0.723193
+  ...
+# Subtest: joins need the exact configuration; no effort only for single-configuration families; duplicates join nothing
+ok 8 - joins need the exact configuration; no effort only for single-configuration families; duplicates join nothing
+  ---
+  duration_ms: 0.83113
+  ...
+# Subtest: self-reported boards: FrontierCode ids, CursorBench "Extra High", SWE-Bench Pro harness asterisk
+ok 9 - self-reported boards: FrontierCode ids, CursorBench "Extra High", SWE-Bench Pro harness asterisk
+  ---
+  duration_ms: 1.306474
+  ...
+# Subtest: reviewed self-reported join: value approval binds the unjoined row; the receipt must be independent and cover the join
+ok 10 - reviewed self-reported join: value approval binds the unjoined row; the receipt must be independent and cover the join
+  ---
+  duration_ms: 34.859685
+  ...
+# Subtest: identity receipt: the committed Kimi verdict covers every self-reported join; a tampered verdict fails closed
+ok 11 - identity receipt: the committed Kimi verdict covers every self-reported join; a tampered verdict fails closed
+  ---
+  duration_ms: 768.750455
+  ...
+# Subtest: an improved benchmark score cannot lower Composite when it joins a tie
+ok 12 - an improved benchmark score cannot lower Composite when it joins a tie
+  ---
+  duration_ms: 14.575094
+  ...
+# Subtest: joining a tie is monotone in every retained input under one fixed calibration
+ok 13 - joining a tie is monotone in every retained input under one fixed calibration
+  ---
+  duration_ms: 1.497538
+  ...
+# Subtest: the frozen percentile line maps its endpoints to exact continuous-tail headroom
+ok 14 - the frozen percentile line maps its endpoints to exact continuous-tail headroom
+  ---
+  duration_ms: 0.394111
+  ...
+# Subtest: the frozen calibration digest binds its exact distributions and links
+ok 15 - the frozen calibration digest binds its exact distributions and links
+  ---
+  duration_ms: 0.862141
+  ...
+# Subtest: the live frozen reference maps every input monotonically through its actual ties
+ok 16 - the live frozen reference maps every input monotonically through its actual ties
+  ---
+  duration_ms: 14.257345
+  ...
+# Subtest: a tied link reference with zero IQR uses its finite range as the tail scale
+ok 17 - a tied link reference with zero IQR uses its finite range as the tail scale
+  ---
+  duration_ms: 1.245682
+  ...
+# Subtest: extreme finite values remain finite and within the published 0–100 bounds
+ok 18 - extreme finite values remain finite and within the published 0–100 bounds
+  ---
+  duration_ms: 0.590496
+  ...
+# Subtest: observed slots use per-source percentiles and clamp Coding Agent values
+ok 19 - observed slots use per-source percentiles and clamp Coding Agent values
+  ---
+  duration_ms: 0.469443
+  ...
+# Subtest: all-missing and non-finite rows receive the neutral fallback
+ok 20 - all-missing and non-finite rows receive the neutral fallback
+  ---
+  duration_ms: 0.569413
+  ...
+# Subtest: Epoch general and software ECI are independent Composite percentile slots
+ok 21 - Epoch general and software ECI are independent Composite percentile slots
+  ---
+  duration_ms: 0.423661
+  ...
+# Subtest: unreliable DesignArena boards are omitted before model-mean imputation
+ok 22 - unreliable DesignArena boards are omitted before model-mean imputation
+  ---
+  duration_ms: 0.31875
+  ...
+# Subtest: DesignArena boards are independent percentile slots instead of a variable average
+ok 23 - DesignArena boards are independent percentile slots instead of a variable average
+  ---
+  duration_ms: 0.475616
+  ...
+# Subtest: missing slots inherit the model's mean observed percentile
+ok 24 - missing slots inherit the model's mean observed percentile
+  ---
+  duration_ms: 0.476557
+  ...
+# Subtest: the mean-imputed base stays exact while the one-sided projection fixes a coverage inversion
+ok 25 - the mean-imputed base stays exact while the one-sided projection fixes a coverage inversion
+  ---
+  duration_ms: 0.92609
+  ...
+# Subtest: the dominance guard also covers a model with exactly one reliable result
+ok 26 - the dominance guard also covers a model with exactly one reliable result
+  ---
+  duration_ms: 0.472358
+  ...
+# Subtest: long dominance-like catalogs cannot add recursive score margins
+ok 27 - long dominance-like catalogs cannot add recursive score margins
+  ---
+  duration_ms: 115.346703
+  ...
+# Subtest: an exact clone cannot move any existing score
+ok 28 - an exact clone cannot move any existing score
+  ---
+  duration_ms: 0.906751
+  ...
+# Subtest: calibration links preserve sorted marginal distributions and ignore exact clones
+ok 29 - calibration links preserve sorted marginal distributions and ignore exact clones
+  ---
+  duration_ms: 7.260863
+  ...
+# Subtest: row order cannot affect composite scores
+ok 30 - row order cannot affect composite scores
+  ---
+  duration_ms: 0.840849
+  ...
+# Subtest: improving an observed score never lowers the model's composite
+ok 31 - improving an observed score never lowers the model's composite
+  ---
+  duration_ms: 1925.899355
+  ...
+# Subtest: scores remain bounded for extreme valid inputs
+not ok 32 - scores remain bounded for extreme valid inputs
+  ---
+  duration_ms: 1.476255
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:536:1'
+  failureType: 'testCodeFailure'
+  error: '98.9819063224357'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:563:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: the public client path scores every catalog row with the frozen Composite reference
+ok 33 - the public client path scores every catalog row with the frozen Composite reference
+  ---
+  duration_ms: 1006.523801
+  ...
+# Subtest: DeepSeek V4 Pro ranks above Flash on the retained Composite inputs
+ok 34 - DeepSeek V4 Pro ranks above Flash on the retained Composite inputs
+  ---
+  duration_ms: 1020.670896
+  ...
+# Subtest: GLM-5.2 stays above contenders it dominates on retained Composite evidence
+ok 35 - GLM-5.2 stays above contenders it dominates on retained Composite evidence
+  ---
+  duration_ms: 759.915742
+  ...
+# Subtest: GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2
+not ok 36 - GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2
+  ---
+  duration_ms: 735.411826
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:605:1'
+  failureType: 'testCodeFailure'
+  error: 'expected GPT-5.6 Sol (33.823256798595835) in the top decile, but 698 of 968 score higher'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:622:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: Fable 5's exact max evidence and family-scoped high evidence both stay above GLM-5.2
+ok 37 - Fable 5's exact max evidence and family-scoped high evidence both stay above GLM-5.2
+  ---
+  duration_ms: 1037.749878
+  ...
+# Subtest: CR-65.2: a selective board neither penalises nor rewards the models measured on it
+ok 38 - CR-65.2: a selective board neither penalises nor rewards the models measured on it
+  ---
+  duration_ms: 430.889216
+  ...
+# Subtest: CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average
+not ok 39 - CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average
+  ---
+  duration_ms: 17915.320661
+  location: '/home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:667:1'
+  failureType: 'testCodeFailure'
+  error: 'designarena_frontend+designarena_fullstack: mean change 2.55 over 148 models'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/flori/wt/bh-cr-coding-agent-v21-join/test/composite.test.mjs:683:12)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: CR-65.3: adding a thin dominated row never changes any other row's final score
+ok 40 - CR-65.3: adding a thin dominated row never changes any other row's final score
+  ---
+  duration_ms: 2.196842
+  ...
+# Subtest: CR-65.3: the projection never raises a score on the live catalog
+ok 41 - CR-65.3: the projection never raises a score on the live catalog
+  ---
+  duration_ms: 940.301599
+  ...
+# Subtest: EU scope filters the route before deduplicating a provider
+ok 42 - EU scope filters the route before deduplicating a provider
+  ---
+  duration_ms: 3.281531
+  ...
+# Subtest: EU policy equivalence admits a Global offer without relabeling technical residency
+ok 43 - EU policy equivalence admits a Global offer without relabeling technical residency
+  ---
+  duration_ms: 0.364822
+  ...
+# Subtest: real client projection keeps only EU-eligible Azure routes after retiring AA weights flags
+ok 44 - real client projection keeps only EU-eligible Azure routes after retiring AA weights flags
+  ---
+  duration_ms: 171.921191
+  ...
+# Subtest: EU plus TEE requires both flags on the same offer
+ok 45 - EU plus TEE requires both flags on the same offer
+  ---
+  duration_ms: 1.023806
+  ...
+# Subtest: provider exclusions are honored before price ranking
+ok 46 - provider exclusions are honored before price ranking
+  ---
+  duration_ms: 0.506447
+  ...
+# Subtest: non-US filtering composes with offer-level EU filtering
+ok 47 - non-US filtering composes with offer-level EU filtering
+  ---
+  duration_ms: 1.1303
+  ...
+# Subtest: scoped catalog listings retain active unpriced models without entering price ranks
+ok 48 - scoped catalog listings retain active unpriced models without entering price ranks
+  ---
+  duration_ms: 0.506226
+  ...
+# Subtest: provider-level dedicated capability never turns a non-EU offer into an EU offer
+ok 49 - provider-level dedicated capability never turns a non-EU offer into an EU offer
+  ---
+  duration_ms: 0.308239
+  ...
+# Subtest: CR-139.2: adjusted cost uses the matching OpenRouter prompt tier and cache rates
+ok 50 - CR-139.2: adjusted cost uses the matching OpenRouter prompt tier and cache rates
+  ---
+  duration_ms: 10.700292
+  ...
+# Subtest: CR-139.2: exact OpenRouter cache observations require the route model, tag, and provider
+ok 51 - CR-139.2: exact OpenRouter cache observations require the route model, tag, and provider
+  ---
+  duration_ms: 0.885208
+  ...
+# Subtest: CR-139.4: attached-only Composite inputs do not qualify a model-specific score
+ok 52 - CR-139.4: attached-only Composite inputs do not qualify a model-specific score
+  ---
+  duration_ms: 0.241525
+  ...
+# Subtest: CR-139.2: client projection retains OpenRouter schedules and cloud cache provenance
+ok 53 - CR-139.2: client projection retains OpenRouter schedules and cloud cache provenance
+  ---
+  duration_ms: 145.026654
+  ...
+# Subtest: client projection includes exact effort tokens and shared endpoint observations
+ok 54 - client projection includes exact effort tokens and shared endpoint observations
+  ---
+  duration_ms: 191.447109
+  ...
+# Subtest: client projection carries the optional Overview Benchmaxxing signal without inventing one
+ok 55 - client projection carries the optional Overview Benchmaxxing signal without inventing one
+  ---
+  duration_ms: 132.06445
+  ...
+# Subtest: Composite coverage separates exact inputs from family- or product-attached values
+ok 56 - Composite coverage separates exact inputs from family- or product-attached values
+  ---
+  duration_ms: 140.891128
+  ...
+# Subtest: CR-65.1: effort-specific AA results never move to a sibling configuration; family-scope ECI does
+ok 57 - CR-65.1: effort-specific AA results never move to a sibling configuration; family-scope ECI does
+  ---
+  duration_ms: 4594.680752
+  ...
+# Subtest: CR-65.1: no family maximum; public projections omit legacy AA model flags
+ok 58 - CR-65.1: no family maximum; public projections omit legacy AA model flags
+  ---
+  duration_ms: 1762.752769
+  ...
+# Subtest: F-41: thin Composite counts exact plus attached inputs
+ok 59 - F-41: thin Composite counts exact plus attached inputs
+  ---
+  duration_ms: 118.265364
+  ...
+# Subtest: CR-74.3: thin Composite rows sort in place by value in both directions and carry the uncertainty note
+ok 60 - CR-74.3: thin Composite rows sort in place by value in both directions and carry the uncertainty note
+  ---
+  duration_ms: 124.19813
+  ...
+# Subtest: adjusted "as used on OpenRouter" uses per-model OR ratio before the global fallback
+ok 61 - adjusted "as used on OpenRouter" uses per-model OR ratio before the global fallback
+  ---
+  duration_ms: 0.778143
+  ...
+# Subtest: model I/O fallback selects global usage evidence and ignores retired AA proxy data
+ok 62 - model I/O fallback selects global usage evidence and ignores retired AA proxy data
+  ---
+  duration_ms: 0.753614
+  ...
+# Subtest: CR-65.8: the default adjusted cost prices one common workload — same prices and tokens per task give the same cost whatever the usage mix
+ok 63 - CR-65.8: the default adjusted cost prices one common workload — same prices and tokens per task give the same cost whatever the usage mix
+  ---
+  duration_ms: 0.847803
+  ...
+# Subtest: cache rates require platform + exact SKU + exact endpoint + same provider, with no stale borrowing
+ok 64 - cache rates require platform + exact SKU + exact endpoint + same provider, with no stale borrowing
+  ---
+  duration_ms: 0.557069
+  ...
+# Subtest: alternate route representative changes with actual adjusted price, retaining EU scope
+ok 65 - alternate route representative changes with actual adjusted price, retaining EU scope
+  ---
+  duration_ms: 0.501658
+  ...
+# Subtest: retired AA task tokens do not set a task price; raw mode ignores telemetry; scoped reference does not leak
+ok 66 - retired AA task tokens do not set a task price; raw mode ignores telemetry; scoped reference does not leak
+  ---
+  duration_ms: 0.422919
+  ...
+# Subtest: privateDataOnly drops providers that train or retain, and keeps unknown ones
+ok 67 - privateDataOnly drops providers that train or retain, and keeps unknown ones
+  ---
+  duration_ms: 0.290182
+  ...
+# Subtest: allowing data training restores the excluded routes and the cheapest price with them
+ok 68 - allowing data training restores the excluded routes and the cheapest price with them
+  ---
+  duration_ms: 0.466637
+  ...
+# Subtest: the data-policy filter composes with the other scope dimensions instead of replacing them
+ok 69 - the data-policy filter composes with the other scope dimensions instead of replacing them
+  ---
+  duration_ms: 0.207266
+  ...
+# Subtest: 2026-09-15 cost modal semantics: exact proxy wording, proxy only for the global I/O fallback, cache basis recorded
+ok 70 - 2026-09-15 cost modal semantics: exact proxy wording, proxy only for the global I/O fallback, cache basis recorded
+  ---
+  duration_ms: 26.522561
+  ...
+# Subtest: 2026-09-15 typical cache-hit baseline replaces 0 % only where no endpoint observation exists
+ok 71 - 2026-09-15 typical cache-hit baseline replaces 0 % only where no endpoint observation exists
+  ---
+  duration_ms: 0.945639
+  ...
+# Subtest: CR-65.9: the typical cache baseline applies to any route with a cache-read price (documented), never to a route without one
+ok 72 - CR-65.9: the typical cache baseline applies to any route with a cache-read price (documented), never to a route without one
+  ---
+  duration_ms: 0.521969
+  ...
+# Subtest: CR-65.9: a published write price above input adds the write surcharge on the uncached share, only when reads are credited
+ok 73 - CR-65.9: a published write price above input adds the write surcharge on the uncached share, only when reads are credited
+  ---
+  duration_ms: 0.517239
+  ...
+# Subtest: CR-25.4: the positive regional lists give exactly the former switches' results on the real providers
+ok 74 - CR-25.4: the positive regional lists give exactly the former switches' results on the real providers
+  ---
+  duration_ms: 2.048504
+  ...
+# Subtest: CR-25.4: 'Hosted in' filters per offer by hosting bucket; EU needs EU evidence
+ok 75 - CR-25.4: 'Hosted in' filters per offer by hosting bucket; EU needs EU evidence
+  ---
+  duration_ms: 0.738373
+  ...
+# Subtest: CR-50.1: free routes are recognised by the :free SKU or a zero price in both directions
+ok 76 - CR-50.1: free routes are recognised by the :free SKU or a zero price in both directions
+  ---
+  duration_ms: 0.182547
+  ...
+# Subtest: CR-50.1: a current free route next to paid routes — the ranking and price use the cheapest paid route
+ok 77 - CR-50.1: a current free route next to paid routes — the ranking and price use the cheapest paid route
+  ---
+  duration_ms: 0.297738
+  ...
+# Subtest: CR-50.1: a vanished free endpoint leaves the paid price unchanged
+ok 78 - CR-50.1: a vanished free endpoint leaves the paid price unchanged
+  ---
+  duration_ms: 0.170924
+  ...
+# Subtest: CR-50.1: a model whose only route is free has no paid route and never prices at $0
+ok 79 - CR-50.1: a model whose only route is free has no paid route and never prices at $0
+  ---
+  duration_ms: 0.108368
+  ...
+# Subtest: CR-50.1: in the real dataset no model's price comes from a free route
+ok 80 - CR-50.1: in the real dataset no model's price comes from a free route
+  ---
+  duration_ms: 349.762334
+  ...
+# Subtest: CR-50.1: an AA reference price of $0 is not used as the fallback price
+ok 81 - CR-50.1: an AA reference price of $0 is not used as the fallback price
+  ---
+  duration_ms: 253.085539
+  ...
+# Subtest: retired AA task-token measurements never enter public adjusted-cost sources
+ok 82 - retired AA task-token measurements never enter public adjusted-cost sources
+  ---
+  duration_ms: 0.442169
+  ...
+# Subtest: a page that names one other version everywhere carries the version-change marker
+ok 83 - a page that names one other version everywhere carries the version-change marker
+  ---
+  duration_ms: 7.744635
+  ...
+# Subtest: absent, mixed or expected version statements never carry the marker
+ok 84 - absent, mixed or expected version statements never carry the marker
+  ---
+  duration_ms: 8.629101
+  ...
+# Subtest: the daily withholds only with the marker and a byte-identical staged snapshot
+ok 85 - the daily withholds only with the marker and a byte-identical staged snapshot
+  ---
+  duration_ms: 28.909054
+  ...
+# Subtest: the live review proves the withholding from the captured page and the starting snapshot
+ok 86 - the live review proves the withholding from the captured page and the starting snapshot
+  ---
+  duration_ms: 14.343639
+  ...
+# Subtest: CR-545: v2.0 is its own identity and v1.5 is a frozen, superseded identity
+ok 87 - CR-545: v2.0 is its own identity and v1.5 is a frozen, superseded identity
+  ---
+  duration_ms: 32.47217
+  ...
+# Subtest: CR-545: the ingestion lock binds the reviewed v2.0 capture
+ok 88 - CR-545: the ingestion lock binds the reviewed v2.0 capture
+  ---
+  duration_ms: 6.456056
+  ...
+# Subtest: CR-545: v2.0 never joins the v1.4/v1.5 best-of row
+ok 89 - CR-545: v2.0 never joins the v1.4/v1.5 best-of row
+  ---
+  duration_ms: 2.468598
+  ...
+# Subtest: CR-545: the published dataset keeps versions apart and the Composite on v2.1
+ok 90 - CR-545: the published dataset keeps versions apart and the Composite on v2.1
+  ---
+  duration_ms: 823.767877
+  ...
+# Subtest: CR-760: the collector targets v2.1; v1.5 and v2.0 are frozen
+ok 91 - CR-760: the collector targets v2.1; v1.5 and v2.0 are frozen
+  ---
+  duration_ms: 3.142231
+  ...
+# Subtest: CR-760: registry — v2.0 retained and superseded, v2.1 active with a bridge break
+ok 92 - CR-760: registry — v2.0 retained and superseded, v2.1 active with a bridge break
+  ---
+  duration_ms: 32.703975
+  ...
+# Subtest: CR-760: the v2.1 snapshot is complete and the ingestion lock binds the reviewed capture
+ok 93 - CR-760: the v2.1 snapshot is complete and the ingestion lock binds the reviewed capture
+  ---
+  duration_ms: 7.820938
+  ...
+# Subtest: CR-760: the v2.1 collector refuses a v2.0 page, and the reviewed v2.1 page parses
+ok 94 - CR-760: the v2.1 collector refuses a v2.0 page, and the reviewed v2.1 page parses
+  ---
+  duration_ms: 131.891713
+  ...
+# Subtest: CR-760: the published dataset keeps v2.0 and v2.1 apart and the Composite on v2.1
+ok 95 - CR-760: the published dataset keeps v2.0 and v2.1 apart and the Composite on v2.1
+  ---
+  duration_ms: 809.792238
+  ...
+# Subtest: CR-922: every complete v2.1 single-product effort joins an exact catalog row
+ok 96 - CR-922: every complete v2.1 single-product effort joins an exact catalog row
+  ---
+  duration_ms: 920.161963
+  ...
+# Subtest: CR-922: labels with effort never join default, ambiguous or mixed identities
+ok 97 - CR-922: labels with effort never join default, ambiguous or mixed identities
+  ---
+  duration_ms: 0.570927
+  ...
+# Subtest: CR-922: registry join changes only v2.1 catalog subjects and preserves observations
+ok 98 - CR-922: registry join changes only v2.1 catalog subjects and preserves observations
+  ---
+  duration_ms: 1.476356
+  ...
+# Subtest: CR-922: v2.1 medians use all complete harnesses and never a v1.4 value
+ok 99 - CR-922: v2.1 medians use all complete harnesses and never a v1.4 value
+  ---
+  duration_ms: 716.102904
+  ...
+# Subtest: CR-922: public Composite slot reads v2.1 only, including absence and effort siblings
+ok 100 - CR-922: public Composite slot reads v2.1 only, including absence and effort siblings
+  ---
+  duration_ms: 990.428553
+  ...
+# Subtest: CR-922: adding effort rows preserves existing default catalog subjects and their other observations
+ok 101 - CR-922: adding effort rows preserves existing default catalog subjects and their other observations
+  ---
+  duration_ms: 1003.927546
+  ...
+# Subtest: top-five uses epoch_eci to separate models tied on AA
+ok 102 - top-five uses epoch_eci to separate models tied on AA
+  ---
+  duration_ms: 27.685346
+  ...
+# Subtest: top-five uses epoch_eci_software to separate models tied on AA
+ok 103 - top-five uses epoch_eci_software to separate models tied on AA
+  ---
+  duration_ms: 1.331494
+  ...
+# Subtest: evidence-free featured families cannot enter the top five
+ok 104 - evidence-free featured families cannot enter the top five
+  ---
+  duration_ms: 2.138375
+  ...
+# Subtest: evidence-free defaults cannot crowd measured families out of the candidate limit
+ok 105 - evidence-free defaults cannot crowd measured families out of the candidate limit
+  ---
+  duration_ms: 5.031365
+  ...
+# Subtest: family collapse prefers own coverage over a thin sibling's higher imputed score
+ok 106 - family collapse prefers own coverage over a thin sibling's higher imputed score
+  ---
+  duration_ms: 2.109127
+  ...
+# Subtest: a legacy lifecycle flag cannot take an offered and measured family out of the top-five pool
+ok 107 - a legacy lifecycle flag cannot take an offered and measured family out of the top-five pool
+  ---
+  duration_ms: 0.925358
+  ...
+# Subtest: family-scoped Epoch evidence reaches a measured sibling before ranking
+ok 108 - family-scoped Epoch evidence reaches a measured sibling before ranking
+  ---
+  duration_ms: 2.023374
+  ...
+# Subtest: default chart scope excludes unavailable and training-enabled-only routes
+ok 109 - default chart scope excludes unavailable and training-enabled-only routes
+  ---
+  duration_ms: 1.065931
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 106
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27164.548447

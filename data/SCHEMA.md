@@ -30,11 +30,12 @@ Composite inputs unchanged. See [the registry contract](raw/benchmarks/README.md
       "has_benchmark": true,
       "has_pricing": true,
       "benchmarks": {                  // retained independent/other-source indices
-        "aa_coding_agent_index": 0,    // exact model+variant median across published harnesses
+        "aa_coding_agent_index": 0,    // historical v1.4 median; never a Composite fallback
+        "aa_coding_agent_index_v2_1": 0, // v2.1 exact model+effort median across complete harnesses
         "aa_agentic_index": 0,         // relayed by OpenRouter's Benchmarks API
         "epoch_eci": 0, "epoch_eci_software": 0
       },
-      "coding_agent_results": [        // every exact harness result, never only the winner
+      "coding_agent_results_v2_1": [   // every exact v2.1 harness result, never only the winner
         { "harness": "Claude Code", "score": 57.9, "source_model_name": "GLM 5.2" }
       ],
       "designarena": {                 // exact DA source id; attached once, sometimes at family scope
@@ -85,11 +86,16 @@ Composite inputs unchanged. See [the registry contract](raw/benchmarks/README.md
 }
 ```
 
+The historical fields `aa_coding_agent_index` and `coding_agent_results` retain v1.4
+only. The Composite reads `aa_coding_agent_index_v2_1`, built from
+`coding_agent_results_v2_1`; missing v2.1 evidence never falls back to the historical
+fields or moves to another effort configuration.
+
 ## Score keys (`ScoreKey`)
 
 `composite` (0–100 dominance-safe projection of five model-mean-imputed percentile slots;
 the unadjusted mean is exposed as `composite_base` by `/api/models`),
-`aa_coding_agent` (→ `aa_coding_agent_index`, median harness result per exact model),
+`aa_coding_agent` (→ `aa_coding_agent_index_v2_1`, median harness result per exact model),
 `aa_agentic_index`, `epoch_eci`, `epoch_eci_software`, `designarena_frontend`,
 `designarena_fullstack`. Epoch ECI is on its native published scale; software ECI is
 refit from Epoch's official performance and difficulty exports and is null below two
@@ -126,7 +132,7 @@ once to the deterministic active representative also used by collapsed compariso
 `designarena_attachment_note` records that this does not establish the tested effort setting.
 Results are never copied to every reasoning-effort sibling and no hidden `::designarena`
 duplicate row is created.
-The Composite uses five capability slots: retained Coding Agent v1.4, Epoch general ECI,
+The Composite uses five capability slots: Coding Agent v2.1 (never an older-version fallback), Epoch general ECI,
 Epoch Software Engineering ECI, DesignArena Frontend and DesignArena Full-Stack. Each
 DesignArena board qualifies with at least 200 battles
 and its Elo is converted to the expected score against a fixed Elo 1000 opponent:

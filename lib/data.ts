@@ -81,7 +81,7 @@ export function modelCost(model: ModelRow, inputWeight = 10): number | null {
 
 export function scoreOf(model: ModelRow, key: ScoreKey): number | null {
   switch (key) {
-    case "aa_coding_agent": return model.benchmarks?.aa_coding_agent_index ?? null;
+    case "aa_coding_agent": return model.benchmarks?.aa_coding_agent_index_v2_1 ?? null;
     case "aa_agentic_index": return model.benchmarks?.aa_agentic_index ?? null;
     case "epoch_eci": return model.benchmarks?.epoch_eci ?? null;
     case "epoch_eci_software": return model.benchmarks?.epoch_eci_software ?? null;

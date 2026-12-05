@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: CR-922: every complete v2.1 single-product effort joins an exact catalog row
+ok 1 - CR-922: every complete v2.1 single-product effort joins an exact catalog row
+  ---
+  duration_ms: 757.15589
+  ...
+# Subtest: CR-922: labels with effort never join default, ambiguous or mixed identities
+ok 2 - CR-922: labels with effort never join default, ambiguous or mixed identities
+  ---
+  duration_ms: 0.389072
+  ...
+# Subtest: CR-922: registry join changes only v2.1 catalog subjects and preserves observations
+ok 3 - CR-922: registry join changes only v2.1 catalog subjects and preserves observations
+  ---
+  duration_ms: 0.972373
+  ...
+# Subtest: CR-922: v2.1 medians use all complete harnesses and never a v1.4 value
+ok 4 - CR-922: v2.1 medians use all complete harnesses and never a v1.4 value
+  ---
+  duration_ms: 608.557127
+  ...
+# Subtest: CR-922: public Composite slot reads v2.1 only, including absence and effort siblings
+ok 5 - CR-922: public Composite slot reads v2.1 only, including absence and effort siblings
+  ---
+  duration_ms: 848.309934
+  ...
+# Subtest: CR-922: adding effort rows preserves existing default catalog subjects and their other observations
+ok 6 - CR-922: adding effort rows preserves existing default catalog subjects and their other observations
+  ---
+  duration_ms: 941.896645
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3302.252978

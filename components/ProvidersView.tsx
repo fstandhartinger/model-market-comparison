@@ -247,7 +247,7 @@ export function ProvidersView({ data }: { data: ClientData }) {
       <div className="border-b border-line p-3">
         <input aria-label="Search provider models" value={modelQ} onChange={(e) => setModelQ(e.target.value)} placeholder="Search model / org…"
           className="w-full rounded-md border border-line bg-ink px-3 py-1.5 text-sm" />
-        <p className="mt-1 text-[11px] text-gray-500">Pick a model — sorted by Composite (fixed inputs, including Coding Agent v1.4 from September 9, 2026).</p>
+        <p className="mt-1 text-[11px] text-gray-500">Pick a model — sorted by Composite (fixed inputs, including Coding Agent v2.1).</p>
       </div>
       <div className="max-h-[70vh] overflow-y-auto">
         <table className="dtable w-full table-fixed text-sm">
