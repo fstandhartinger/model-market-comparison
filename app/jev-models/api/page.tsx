@@ -3,6 +3,7 @@ import { readCurrentJevbench } from '../../../lib/jevbench-current.mjs';
 import { JevBenchV16ReleaseRoute } from '../../../components/JevBenchV16ReleaseRoute';
 import { JevHistoryLazy } from '../../../components/JevHistoryLazy';
 import { seoTitle } from '../../../lib/seo';
+import { JevReaxCta } from '../../../components/JevReaxCta';
 
 // JevBench v1.7.0 (Florian, 5 Oct 2026): the API-provider leaderboard. Same release data as /jev-models; only the
 // ranked set differs (hosted API offerings plus Jev, ranked among themselves).
@@ -37,7 +38,8 @@ export default async function JevModelsApiPage() {
   ] };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-    <JevBenchV16ReleaseRoute live scope="api" release={release} versionPath="/jev-models/api" />
+    <JevBenchV16ReleaseRoute live scope="api" release={release} versionPath="/jev-models/api"
+      ctaAfterHeader={<JevReaxCta group="guide" slot="a" />} ctaAfterBoard={<JevReaxCta group="guide" slot="b" />} />
     <JevHistoryLazy />
   </>;
 }

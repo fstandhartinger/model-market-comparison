@@ -10,6 +10,8 @@ export function middleware(req: NextRequest, event?: NextFetchEvent) {
     if (requestHost(req) === "www.benchmarkheaven.com") {
       return NextResponse.redirect(`https://benchmarkheaven.com${path}${req.nextUrl.search}`, 301);
     }
+    // /go/* are first-party redirects (lib/use-go.mjs), not pages: they record their own click event and must not count as page loads.
+    if (path.startsWith("/go/")) return NextResponse.next();
     // CR-67.4: aggregate page counts from the request itself; see lib/visit-stats.mjs.
     try { countRequest(req); } catch { /* statistics must never break a page */ }
     // CR-177.1: the same page load, forwarded once to our own Umami so it has page views at all. No client

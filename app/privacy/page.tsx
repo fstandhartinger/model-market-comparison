@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Privacy policy", description: "Bench
 export default function PrivacyPage() {
   return <article className="max-w-3xl text-sm leading-relaxed text-gray-300">
     <h1 className="text-2xl font-bold text-inherit">Privacy policy</h1>
-    <p className="bh-muted mt-1">Last updated: November 22, 2026</p>
+    <p className="bh-muted mt-1">Last updated: December 4, 2026</p>
 
     <h2 className="mt-6 mb-2 font-semibold">Who is responsible</h2>
     <p>productivity-boost.com Betriebs UG (haftungsbeschränkt) &amp; Co. KG, Reichenbergerstr. 2, 94036 Passau, Germany,
@@ -73,6 +73,10 @@ export default function PrivacyPage() {
       interest in understanding site use (Art. 6(1)(f) GDPR). The Umami service retains collected analytics data
       indefinitely unless we delete it manually. The first-party daily page totals described above are deleted after
       13 months.</p>
+    <p className="mt-2">Use links to decisionmodels.io pass through our server, which counts the click in our self-hosted
+      analytics like a page view and adds the day of the click to the link. For this click count we record the model,
+      link type and click day. If your browser sends Global Privacy Control or Do Not Track, this click is not counted
+      and no day is added.</p>
     <p className="mt-2">The priority-evaluation banner separately sends three interaction counts to the same
       self-hosted Umami service: when the banner appears, when its request link is used, and when it is dismissed.
       The event payload contains only the event name and whether the visitor was on a JevBench or ImageJevBench page;

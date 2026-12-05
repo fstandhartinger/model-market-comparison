@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { JevBenchArchiveBoard } from './JevBenchArchiveBoard';
 import { jevMethodLabel } from '../lib/jev-decision-limit.mjs';
 import { isJevbenchV16ExcludedKey } from '../lib/jevbench-v16-public-scope.mjs';
@@ -18,8 +19,10 @@ import { JevReleaseHistory } from './JevReleaseHistory';
 
 type ReleaseData = Awaited<ReturnType<typeof readJevbenchV161Release>>;
 
-export async function JevBenchV16ReleaseRoute({ live = false, release, versionPath, scope = 'all' }: {
+export async function JevBenchV16ReleaseRoute({ live = false, release, versionPath, scope = 'all', ctaAfterHeader = null, ctaAfterBoard = null }: {
   live?: boolean; release?: ReleaseData; versionPath?: string;
+  /** Slots of the disclosed REAX offer box (slice bh-cta): under the page title/summary, and after the main board. Live view only. */
+  ctaAfterHeader?: ReactNode; ctaAfterBoard?: ReactNode;
   /** v1.7: 'open' on /jev-models, 'api' on /jev-models/api, 'all' on the archived release page. */
   scope?: JevScope;
 }) {
@@ -82,9 +85,11 @@ export async function JevBenchV16ReleaseRoute({ live = false, release, versionPa
         {' '}<a className="text-accent underline" href="/image-jev-bench" data-bh-image-jev-link>Explore ImageJevBench v0.3.0</a>
       </p>
     </header>
+    {ctaAfterHeader}
     <JevBenchV16Board artifact={artifact} sha256={sha256} categories={categories} categoriesSha256={categoriesSha256}
       carry={carry} carrySha256={carrySha256} scope={scope} apiKeys={apiKeys} apiListed={apiListed} live
       previousKeys={[...previous.artifact.systems, ...previous.artifact.not_measured].filter((row: { key: string }) => !isJevbenchV16ExcludedKey(row.key, revision)).map((row: { key: string }) => row.key)} />
+    {ctaAfterBoard}
     <JevReleaseHistory />
     {scope !== 'open' && <JevBenchApiAddendumCoverage entries={addenda.entries} />}
   </>;

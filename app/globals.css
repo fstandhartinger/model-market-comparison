@@ -830,3 +830,8 @@ html[data-bh-use-model-open] .bh-jev-cap-tip { display: none !important; }
 .bh-use-model-banner button { flex: none; min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #92400e; background: #fff; color: #78350f; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .bh-use-model-banner button:hover, .bh-use-model-banner button:focus-visible { background: #fde68a; }
 @media (max-width: 639px) { .bh-use-model-banner { gap: 8px; padding: 6px 8px; font-size: 11.5px; } .bh-use-model-banner p { gap: 6px; } .bh-use-model-banner button { min-height: 28px; padding: 0 9px; font-size: 11.5px; } }
+/* Disclosed REAX 1.4 offer box on JevBench model and guide pages (slice bh-cta): compact, one line on wide screens. */
+.bh-jev-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 16px; padding: 12px 16px; }
+.bh-jev-cta[hidden] { display: none; }
+.bh-jev-cta-main { min-width: 0; flex: 1 1 320px; }
+.bh-jev-cta-btn { min-height: 32px; padding: 0 12px; font-size: 12px; }
