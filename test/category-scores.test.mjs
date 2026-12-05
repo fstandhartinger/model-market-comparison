@@ -77,8 +77,12 @@ test('CR-65.16: the published method texts match the category-score and composit
   assert.doesNotMatch(about, /plain average of that category/);
   assert.match(about, /<b>weighted average<\/b> of that category&apos;s <b>anchor benchmarks<\/b>, on a 0–100 scale: a saturated anchor counts at half the weight/);
   assert.match(about, /compare models within one category, not a Coding score with a Science score/);
-  assert.match(about, /Elo is converted to the expected score against a fixed Elo 1000 opponent, preserving board order/);
-  assert.match(about, /Percentiles use every model row, including every catalog configuration/);
+  assert.match(about, /We convert Elo to the expected score against a fixed Elo 1000 opponent/);
+  assert.match(about, /fit each board to the average of the available Coding Agent and Epoch percentiles for models with a result on that board and at least one of those other inputs/);
+  assert.match(about, /pools adjacent ratings when their linked percentiles would decrease, then interpolates between the pooled points/);
+  assert.match(about, /The reference stays fixed across catalog refreshes/);
+  assert.match(about, /Ratings beyond the fitted points use extrapolation/);
+  assert.match(about, /Close Composite scores can change order when the reference is refit, especially when either score relies on extrapolation/);
   assert.match(tip, /The weighted average of this category&apos;s anchor benchmarks, on a 0–100 scale; a saturated anchor counts half/);
   assert.doesNotMatch(note, /picks the one with the widest coverage/);
   assert.match(note, /picks the newest version/);

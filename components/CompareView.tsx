@@ -15,7 +15,7 @@ import { OfferChannel } from "./OfferChannel";
 const METRICS: { key: ScoreKey | "cost"; label: string; lowerBetter?: boolean; digits?: number }[] = [
   { key: "designarena_fullstack", label: "DesignArena Full-Stack Elo", digits: 0 },
   { key: "designarena_frontend", label: "DesignArena Web Apps (agentic) Elo", digits: 0 },
-  { key: "aa_coding_agent", label: "AA Coding Agent Index v1.4", digits: 1 },
+  { key: "aa_coding_agent", label: "AA Coding Agent Index v2.1", digits: 1 },
   { key: "aa_agentic_index", label: "AA Agentic Index", digits: 1 },
   { key: "epoch_eci_software", label: "Epoch Software Engineering ECI", digits: 1 },
   { key: "epoch_eci", label: "Epoch General ECI", digits: 1 },

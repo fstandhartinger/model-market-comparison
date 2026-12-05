@@ -1,9 +1,9 @@
 import { SCORE_LABELS, type ScoreKey } from './types';
 
 export function scoreVersion(key: ScoreKey, dates?: Record<string, string>) {
-  if (key === 'composite') return '5 fixed inputs; Epoch ECI ' + (dates?.epoch_eci?.slice(0, 10) || 'date unavailable') + '; Coding Agent v1.4';
+  if (key === 'composite') return '5 fixed inputs; Epoch ECI ' + (dates?.epoch_eci?.slice(0, 10) || 'date unavailable') + '; Coding Agent v2.1';
   if (key === 'epoch_eci' || key === 'epoch_eci_software') return 'Epoch source ' + (dates?.epoch_eci?.slice(0, 10) || 'date unavailable');
-  if (key === 'aa_coding_agent') return 'v1.4 snapshot ' + (dates?.aa_coding_agents || 'date unavailable') + ' (AA now publishes v2.1)';
+  if (key === 'aa_coding_agent') return 'v2.1 snapshot ' + (dates?.aa_coding_agents_v2_1 || 'date unavailable');
   if (key === 'aa_agentic_index') return 'snapshot ' + (dates?.openrouter_aa_relay || 'date unavailable') + ' · Artificial Analysis via OpenRouter';
   if (key.startsWith('cat_')) return 'category composite · fixed anchor benchmarks';
   const source = key.startsWith('designarena') ? dates?.designarena : undefined;

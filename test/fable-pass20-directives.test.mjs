@@ -58,12 +58,12 @@ test('F-111: every (i) shares one frame-coalesced media-query subscription', asy
   assert.doesNotMatch(tip, /setPrecise/);
 });
 
-test('CR-65.11: every label of the pinned Coding Agent value names v1.4', async () => {
+test('CR-65.11: every label of the pinned Coding Agent value names v2.1', async () => {
   const { SCORE_SHORT_LABELS, SCORE_PICKER_LABELS, SCORE_LABELS } = await importTsModule(new URL('../lib/types.ts', import.meta.url));
-  for (const label of [SCORE_SHORT_LABELS.aa_coding_agent, SCORE_PICKER_LABELS.aa_coding_agent, SCORE_LABELS.aa_coding_agent]) assert.match(label, /v1\.4/, label);
+  for (const label of [SCORE_SHORT_LABELS.aa_coding_agent, SCORE_PICKER_LABELS.aa_coding_agent, SCORE_LABELS.aa_coding_agent]) assert.match(label, /v2\.1/, label);
   const types = await compileTsModule(new URL('../lib/types.ts', import.meta.url));
   const { scoreVersion } = await importTsModule(new URL('../lib/score-label.ts', import.meta.url), { './types': types });
-  assert.equal(scoreVersion('aa_coding_agent', { aa_coding_agents: '2026-09-10' }), 'v1.4 snapshot 2026-09-10 (AA now publishes v2.1)');
-  assert.equal(scoreVersion('aa_coding_agent'), 'v1.4 snapshot date unavailable (AA now publishes v2.1)');
+  assert.equal(scoreVersion('aa_coding_agent', { aa_coding_agents_v2_1: '2026-09-10' }), 'v2.1 snapshot 2026-09-10');
+  assert.equal(scoreVersion('aa_coding_agent'), 'v2.1 snapshot date unavailable');
   for (const path of ['lib/client-model.ts', 'app/models/[id]/page.tsx', 'components/CompareView.tsx']) assert.doesNotMatch(await src(path), /"(AA )?Coding Agent( Index)?"/, path);
 });

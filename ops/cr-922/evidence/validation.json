@@ -1,0 +1,100 @@
+{
+  "node": "20.20.2",
+  "candidate_commit": "48cab56ef7c1be19f03a2a573da4ccaae5cf635d",
+  "build_dataset": {
+    "command": "node scripts/build-dataset.mjs",
+    "exit_code": 0,
+    "models": 968,
+    "families": 728,
+    "providers": 99,
+    "offers": 3159
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "calibration": {
+    "command": "node scripts/build-composite-calibration.mjs --check",
+    "exit_code": 0,
+    "output": "calibration-check.txt"
+  },
+  "required_and_changed_tests": {
+    "command": "node --test test/cr-542-*.mjs test/cr-545-*.mjs test/cr-760-*.mjs test/composite.test.mjs test/top5.test.mjs test/aa-coding-agents.test.mjs test/coding-identity.test.mjs test/cr-922-coding-agent-join.test.mjs test/cost.test.mjs",
+    "exit_code": 1,
+    "tests": 109,
+    "pass": 106,
+    "fail": 3,
+    "skipped": 0,
+    "output": "targeted-tests.log"
+  },
+  "new_tests": {
+    "command": "node --test test/cr-922-coding-agent-join.test.mjs",
+    "exit_code": 0,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "output": "join-tests.log"
+  },
+  "draft_ingestion": {
+    "command": "node scripts/ingest-benchmark-scores.mjs --draft --out ops/cr-922/evidence/.scratch/draft-scores-final.json",
+    "exit_code": 0,
+    "observations": 20644,
+    "missing": 643,
+    "unmatched": 10252,
+    "rejected": 580,
+    "output": "ingestion-draft.txt"
+  },
+  "raw_integrity": {
+    "command": "git diff ed80c1d56 --stat -- data/raw",
+    "exit_code": 0,
+    "output": ""
+  },
+  "acceptance": "not ready: three existing Composite assertions remain failing and unchanged",
+  "preserved_failures": [
+    {
+      "test": "scores remain bounded for extreme valid inputs",
+      "assertion": "high score > 99.9",
+      "actual": 98.9819063224357
+    },
+    {
+      "test": "GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2",
+      "assertion": "fewer than 10% of catalog scores above GPT-5.6 Sol",
+      "actual": {
+        "score": 33.823256798595835,
+        "higher_scores": 698,
+        "catalog_rows": 968
+      }
+    },
+    {
+      "test": "CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average",
+      "assertion": "absolute mean deletion change < 2",
+      "actual": {
+        "slots": "designarena_frontend+designarena_fullstack",
+        "mean_change_rounded": 2.55,
+        "rows": 148
+      }
+    }
+  ],
+  "full_suite_attempt": {
+    "command": "NODE_OPTIONS=--max-old-space-size=1024 nice -n 10 timeout 900 node --test --test-concurrency=12 test/",
+    "node": "20.20.2",
+    "exit_code": 124,
+    "completed": false,
+    "reported_root_subtests": 709,
+    "reported_pass": 704,
+    "reported_fail": 5,
+    "warning": "These are only emitted root subtests before timeout, not a complete full-suite tally. Run began before the default-preservation fix; final targeted gates were rerun after it.",
+    "failed_tests": [
+      "an AA SKU named inside an effort annotation gets its own family instead of colliding",
+      "every internal link on the benchmark pages opens a page or an element that exists",
+      "scores remain bounded for extreme valid inputs",
+      "GPT-5.6 Sol's observed-percentile mean ranks above GLM-5.2",
+      "CR-65.2 live catalog: deleting a model's DesignArena or Coding Agent result does not raise its composite on average"
+    ],
+    "output": "full-tests-incomplete.log",
+    "transcript_format": "Tool output with trailing whitespace normalized for repository hygiene.",
+    "original_output_sha256": "8e5bac2730e6d71b7cbc89ce2bcb4e75f0da4f3f89eb2d26ee1676eeb8fb241a"
+  }
+}
