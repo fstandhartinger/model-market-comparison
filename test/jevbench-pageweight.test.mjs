@@ -84,6 +84,24 @@ test('chart projection preserves capability markup, class math, and 3D data', ()
   assert.ok(slim.some((row) => row.draw), 'fixture covers a drawn row');
 });
 
+test('live board can omit unopened row details while retaining the ranking and links in HTML', () => {
+  const systems = rows.map(jevV16ChartRow);
+  const render = (deferRowDetails) => renderToStaticMarkup(React.createElement(JevCapabilityRanking, {
+    systems, revision: 'v1.7.13', officialHref: '#jev16-method', referenceLabel: JEV_V16_REFERENCE_LABEL,
+    limits: JEV_V16_CLASS_OPTIONS.limits, nearCapPrecision: true, deferRowDetails,
+  }));
+  const eager = render(false);
+  const deferred = render(true);
+  const entries = (html) => html.match(/data-bh-jev14-capability-row="[^"]+" data-bh-jev14-capability-value="[^"]+"/g);
+  const links = (html) => html.match(/href="[^"]*utm_campaign=bh-use-button[^"]*"/g);
+  assert.ok(entries(eager)?.length);
+  assert.ok(links(eager)?.length);
+  assert.deepEqual(entries(deferred), entries(eager));
+  assert.deepEqual(links(deferred), links(eager));
+  assert.match(eager, /data-bh-jev-capability-tooltip/);
+  assert.doesNotMatch(deferred, /data-bh-jev-capability-tooltip/);
+});
+
 test('version-only grid server-renders the same collapsed shell without building the table', () => {
   const legacy = legacyGrid(withPublicAdapterIds(release.artifact), release.categories, []);
   const filterRows = rows.map((r) => ({ key: r.key, display: r.display, jevClass: { status: 'unknown', reason: '' } }));
