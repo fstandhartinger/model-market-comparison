@@ -53,9 +53,10 @@ test('All-data exposes both unranked additions only when the reviewed candidate 
   }
   const board = await readJevArchiveBoardProps(version);
   const roster = [...new Set([...board.artifact.systems, ...board.artifact.not_measured].map(row => row.key))];
-  assert.deepEqual(input.artifact, board.artifact);
+  assert.equal(JSON.stringify(input.artifact), JSON.stringify(board.artifact));
   assert.deepEqual(input.previousKeys, board.previousKeys);
-  assert.deepEqual(input.categoryView, jevbenchCategoryView(version, roster, { artifact: board.categories }));
+  const categoryView = jevbenchCategoryView(version, roster, { artifact: board.categories });
+  assert.equal(JSON.stringify(input.categoryView), JSON.stringify(categoryView));
   for (const key of keys) {
     assert.equal(input.artifact.systems.find(row => row.key === key)?.ranked, false);
     assert.ok(!input.previousKeys.includes(key));
