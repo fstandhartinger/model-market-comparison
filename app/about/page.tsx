@@ -286,9 +286,15 @@ export default async function AboutPage() {
         their published cohort; the other slots are linked to that cohort through models measured on both,
         so a selective board does not penalize a model simply for having fewer eligible results. Missing slots
         inherit the model&apos;s mean observed percentile, so they cannot raise or lower its base score. A
-        DesignArena board qualifies at an app-selected minimum of 200 battles; Elo is converted to the expected
-        score against a fixed Elo 1000 opponent, preserving board order. Percentiles use every model row,
-        including every catalog configuration, so the Composite population is consistent across the catalog.      </p>
+        DesignArena board qualifies at an app-selected minimum of 200 battles. We convert Elo to the expected
+        score against a fixed Elo 1000 opponent. We then fit each board to the average of the available
+        Coding Agent and Epoch percentiles for models with a result on that board and at least one of those
+        other inputs. The fit pools adjacent ratings when their linked percentiles would decrease, then
+        interpolates between the pooled points. The reference stays fixed across catalog refreshes.
+        Ratings beyond the fitted points use extrapolation. Close
+        Composite scores can change order when the reference is refit, especially when either score relies
+        on extrapolation.
+      </p>
       {/* CR-65.1: which slots may be shared inside a model family. */}
       <p className="mt-3 text-sm text-gray-400" data-family-scope>
         The Coding Agent Index is measured per effort setting, so a result counts only for the configuration
