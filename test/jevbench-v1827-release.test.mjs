@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { readJevbenchV1826ForBoard, v1826BoardInput } from '../lib/jevbench-v1826-release.mjs';
+import { readJevbenchV1826ForBoard } from '../lib/jevbench-v1826-release.mjs';
 import { readJevbenchV1827ForBoard, v1827BoardInput, v1827PublicationFrom } from '../lib/jevbench-v1827-release.mjs';
 import { assertJevbenchRowBreakdownFloor } from './helpers/jevbench-row-breakdown-floor.mjs';
 import { validateCategoryArtifact } from '../lib/jevbench-categories.mjs';
+import { readJevArchiveBoardProps } from '../lib/jevbench-archive-board-input.mjs';
 import { readJevAllDataInput } from '../lib/jevbench-alldata-input.mjs';
 
 const version = 'v1.8.27';
@@ -32,10 +33,10 @@ test('the addendum gate requires review and the exact APUS results digest', asyn
 });
 
 test('archive categories keep old cells and omit subject topics only for approved rows', async () => {
-  const old = v1826BoardInput(previous).categories;
-  const { artifact, categories } = v1827BoardInput(candidate);
+  const predecessors = await readJevArchiveBoardProps('v1.8.26');
+  const { artifact, categories } = v1827BoardInput(candidate, predecessors);
   assert.equal(categories.revision, artifact.revision);
-  assert.deepEqual(Object.fromEntries(Object.entries(categories.systems).filter(([key]) => !keys.includes(key))), old.systems);
+  assert.deepEqual(Object.fromEntries(Object.entries(categories.systems).filter(([key]) => !keys.includes(key))), predecessors.categories.systems);
   assert.doesNotThrow(() => validateCategoryArtifact(categories, ['topics', 'usecases']));
   const exceptions = JSON.parse(await readFile('data/jevbench-breakdown-exceptions.json')).entries;
   for (const key of keys) {
