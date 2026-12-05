@@ -24,7 +24,7 @@ const recorded = await readBreakdownExceptions();
 const v170Exceptions = board.method ? validateBreakdownExceptions(JSON.parse(readFileSync(new URL('./fixtures/jevbench-v170-breakdown-exceptions.json', import.meta.url), 'utf8'))).entries : [];
 // Stacked PENDING release exceptions apply only after their exact rows enter the live board.
 // Their candidate validators independently require and check the omitted dimensions.
-const exceptions = validateBreakdownExceptions({ ...recorded, entries: [...recorded.entries.filter(x => !['strike-1','chaoliangunsw-jev-style-2b-decision-v4','knowline-26b-a4b-gen2.5','knowline-4b-gen5.5','decisionnode-flash-0.9.1-rc1','decisionnode-main-0.9.1-rc1'].includes(x.key) || board.published.systems.some(s => s.key === x.key)), ...v170Exceptions] });
+const exceptions = validateBreakdownExceptions({ ...recorded, entries: [...recorded.entries.filter(x => !['strike-1','chaoliangunsw-jev-style-2b-decision-v4','knowline-26b-a4b-gen2.5','knowline-4b-gen5.5','decisionnode-flash-0.9.1-rc1','decisionnode-main-0.9.1-rc1','herb-150m-v1.1.3','hs-decide-1-flash'].includes(x.key) || board.published.systems.some(s => s.key === x.key)), ...v170Exceptions] });
 
 test('gate: no listed row lacks topic, use-case or language cells without a recorded exception', () => {
   const { open, stale } = unexcusedBreakdownGaps(jevBreakdownGaps(board, previous), exceptions);
@@ -65,7 +65,10 @@ test('fresh-draw rows carry their own draw cells, tagged with the draw; no row o
   const d1u = board.categories.systems['liquid-d1-ultra'];
   assert.equal(d1u.coverage, 'S+P (draw v1.6-regular-20261012)');
   if (board.categories.display_min_n === 30) {
-    const stored = JSON.parse(readFileSync(new URL(`../data/raw/benchmarks/jevbench/v1.8/jevbench-${board.published.restated_by}-categories.json`, import.meta.url)));
+    // The v1.8.26 copy release projects the frozen v1.8.25 category rows under a new revision.
+    const release = board.published.restated_by;
+    const storedRevision = release === 'v1.8.26' ? 'v1.8.25' : release;
+    const stored = JSON.parse(readFileSync(new URL(`../data/raw/benchmarks/jevbench/v1.8/jevbench-${storedRevision}-categories.json`, import.meta.url)));
     for (const [key, row] of Object.entries(board.categories.systems)) for (const dim of ['topics', 'usecases', 'languages']) {
       const eligible = Object.entries(stored.systems[key]?.[dim] ?? {}).filter(([,cell]) => cell.n >= 30 && (cell.coverage_n ?? cell.n) >= 30).map(([name]) => name).sort();
       assert.deepEqual(Object.keys(row[dim] ?? {}).sort(), eligible, `${key}.${dim}: every eligible cell survives suppression`);
