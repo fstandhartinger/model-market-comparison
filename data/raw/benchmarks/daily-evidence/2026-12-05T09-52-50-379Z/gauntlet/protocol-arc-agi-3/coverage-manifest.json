@@ -1,0 +1,143 @@
+{
+  "artifact_id": "protocol-arc-agi-3",
+  "rounds_used": 1,
+  "rows": {
+    "total": 1,
+    "accepted": [
+      "arc-agi::3"
+    ],
+    "quarantined": []
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1",
+    "c2"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "rows_covered": 1
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 1,
+      "criteria_covered": 2,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.001844191206,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-05T09-52-50-379Z/gauntlet/protocol-arc-agi-3/producer-r1.json",
+      "output_sha256": "409f589a5aede482b0056079c813ca10d3f7a95ec8e618cfc9b27e66e38027be",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.0458,
+        "output_per_1m": 0.27,
+        "context": 1048576,
+        "epoch_eci": 154.34,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 16143,
+        "completion_tokens": 4161,
+        "total_tokens": 20304,
+        "cost": 0.001844191206,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0018628194,
+          "upstream_inference_prompt_cost": 0.0007393494,
+          "upstream_inference_completions_cost": 0.00112347
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4052,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.00064199916,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-05T09-52-50-379Z/gauntlet/protocol-arc-agi-3/review-r1.json",
+      "output_sha256": "516821cbfff297baf71fa51b6c4143112478d16c3e0d25075578ac29c5dc731c",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.5,
+        "context": 1048576,
+        "epoch_eci": 153.58,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::default"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 17116,
+        "completion_tokens": 520,
+        "total_tokens": 17636,
+        "cost": 0.00064199916,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 576,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000648484,
+          "upstream_inference_prompt_cost": 0.000606104,
+          "upstream_inference_completions_cost": 0.00004238
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 239,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

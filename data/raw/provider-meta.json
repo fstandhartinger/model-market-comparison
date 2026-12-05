@@ -1,6 +1,6 @@
 {
   "source": "Hand-curated provider metadata from first-party sources and OpenRouter provider metadata. Judgments (eu_hosted, non_us, hyperscaler, notes) last checked 2026-07-12 (judgments_checked_at); collected_at dates the daily mechanical cross-check of country against OpenRouter's provider table (scripts/check-provider-meta.mjs, openrouter_crosscheck).",
-  "collected_at": "2026-12-02",
+  "collected_at": "2026-12-05",
   "country_disputes": {
     "Cohere": {
       "openrouter": "United States",
@@ -745,13 +745,13 @@
   },
   "judgments_checked_at": "2026-07-12",
   "openrouter_crosscheck": {
-    "checked_against": "data/raw/openrouter-data-policy.json retrieved 2026-12-02T14:07:23.350Z",
+    "checked_against": "data/raw/openrouter-data-policy.json retrieved 2026-12-05T10:06:57.576Z",
     "field": "country vs OpenRouter headquarters",
-    "agree": 42,
+    "agree": 49,
     "explained": [
       {
-        "provider": "Cohere",
-        "curated": "Canada",
+        "provider": "Ambient",
+        "curated": null,
         "openrouter": "United States"
       },
       {
@@ -778,18 +778,16 @@
         "provider": "Seed",
         "curated": "China",
         "openrouter": "Singapore"
+      },
+      {
+        "provider": "Near AI",
+        "curated": null,
+        "openrouter": "United States"
       }
     ],
     "disagreements": [],
     "no_headquarters": [
-      "Ambient",
-      "Darkbloom",
-      "Relace",
-      "Liquid",
-      "AkashML",
-      "Upstage",
-      "Makora",
-      "Near AI"
+      "Stealth"
     ],
     "not_listed": [
       "AWS Bedrock",
@@ -831,7 +829,6 @@
       "Thinking Machines",
       "InferenceNet",
       "TrustedTokens",
-      "Stealth",
       "Unbiased",
       "PrimeIntellect"
     ]

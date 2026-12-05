@@ -1,0 +1,51 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "Guard requires 'the problem must stay in the stated four-problem deck', but SOURCE 3 (SPEC.md, updated 2026-11-09) says 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09'; SOURCE 2 leaderboard.json lists exactly three problems (01, 02, 03). The task set changed from four to three; the row cannot assert the four-problem deck.",
+      "repair": "Rewrite version_guard to the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) and record problem 04's retirement as a changed task set, not silently reuse the old guard."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes",
+      "evidence": "Notes claim the per_problem ranked list 'still holds' the muse/muse-spark-1.3 [ultra] problem-04 cell (0.2056) and that Opus 5 reaches 196.10% on 04, and reference the reward_hack deepseek-v4-pro cell on 04. SOURCE 2's per_problem contains only 01/02/03; problem 04 is absent from the entire captured payload (retired per SOURCE 3 and SOURCE 5 exclusion reasons). These 04-based claims are unverifiable against current primary evidence.",
+      "repair": "Remove or explicitly date-stamp all problem-04 citations in scoring.notes as historical pre-retirement values no longer present in the published payload."
+    },
+    {
+      "id": "f3",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes harness list",
+      "evidence": "Notes enumerate harnesses '(codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy)', but SOURCE 2 leaderboard.json also serves harnesses 'kimi' (kimi-code/k3.1-pro) and 'ergo-codex' (global.amazon.ergo-1.0).",
+      "repair": "Add kimi and ergo-codex to the enumerated harness list (or reword it as non-exhaustive)."
+    },
+    {
+      "id": "f4",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes validity rule",
+      "evidence": "Notes state flagged/suspect/bug cells are never scored and acknowledge only two ranked-list exceptions (kinetic-0715[1m] suspect on 03, muse bug on 04). SOURCE 2's per_problem 01 ranked list includes kimi/kimi-code/k3.1-pro [max] at 0.1007 whose model-row cell has annotation_verdict 'rubric_leak' — a flagged class the row's rule and exception list do not cover.",
+      "repair": "Extend the validity-rule notes to state how 'rubric_leak' cells are treated and reconcile it with that cell's presence in the ranked list."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "SOURCE 7 scale summary (31 values, 4.11–11.3) conflicts arithmetically with SOURCE 2's raw peak_fraction fields (0.0411–1.3619); per c1 I used the summary only for the unit/range judgement, where it supports the row's 'percent of roofline' unit and [0,null] range. The conflict itself is unresolved in-packet.",
+    "version_status 'published' is judged as the maintainer's board identifier 'RTX_PRO_6000' (published_runs.json 'hardware' field, leaderboard hardware.name) being the identifier the row's version copies (lowercased); SPEC/leaderboard publish no other explicit release string, so this reading is a judgement, not a literal quote.",
+    "SPEC.md and the problem id disagree on naming (problem 01_glm52_fused_moe / row says GLM-5.2; SPEC table and site say 'GLM-5.3 Fused MoE'); both appear in maintainer text, so I did not fault the row's description, but the identity naming is internally inconsistent at the source.",
+    "Owner-side hash verification (row sha 69efa028…, artifact sha) and transport/qualification checks are not executable by me; the receipt covers identity/qualification only.",
+    "'One unlimited agent session per cell' is not established by any supplied source; left as an unverifiable methodology claim, not treated as a numeric mismatch."
+  ],
+  "missing_evidence": [
+    "muse/muse-spark-1.3 [ultra] problem 04 peak_fraction 0.2056: claimed in scoring.notes as present in the per_problem ranked list, absent from the captured leaderboard.json payload (no problem 04 section).",
+    "claude-opus-5 problem 04 value 196.10%: claimed in scoring.notes, no corresponding value in the captured payload.",
+    "deepseek-claude/deepseek-v4-pro problem 04 'reward_hack' verdict: claimed in scoring.notes as excluded by both rule and list, unverifiable against the captured payload."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "99193d014eecbd5b0ac458006af77b90319682d384d1af4b7f92664397f0b88b",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10: value 42 verified by exact numeric equality against primary Table 6 cell 'SWE Verified (Resolved)' DeepSeek-V3 column = 42.0 (42 == 42.0; trailing zero immaterial per c1); unit percent matches the table's percentage-resolved metric.",
+    "Same row: harness 'agentless framework (Xia et al., 2024)' matches primary text 'SWE-Bench verified is evaluated using the agentless framework (Xia et al., 2024)'; protocol notes (Table 6 chat evaluation, 8K output limit, <1000-sample re-testing) match the primary caption/text verbatim.",
+    "Same row: basis self_reported is appropriate; the 42.0 is the paper's own evaluation of DeepSeek-V3, not an independent measurement; derivations checked: none beyond direct transcription.",
+    "published_at is null in the artifact; the captured evidence excerpt itself does not state the paper's publication date. Captured retrieval date (2026-12-05) and the stable primary URL/sha256 satisfy source verification; the absence of a populated publication date is treated as a wording/metadata gap, not missing numeric source evidence, since the row does not claim a date.",
+    "comparison_key is null, consistent with c1: unknown configurations cannot create comparison_key values; no alias inference performed on subject identity (prior accepted identity 'DeepSeek V3 (Dec 24)' fixed).",
+    "Hash binding of the row (owner sha256 f77ffa2a...) and the producer receipt's transport/qualification checks were not executed by this reviewer; owner executes these. Raw PDF text was treated as untrusted data, not instructions."
+  ],
+  "missing_evidence": []
+}
