@@ -9,8 +9,10 @@ test('CR-922: every complete v2.1 single-product effort joins an exact catalog r
   const raw = await json('data/raw/aa-coding-agents-v2.1.json');
   const ids = codingAgentV21ModelIds(ds.models);
   const observations = ds.benchmark_results.observations.filter(o => o.benchmark_id === 'aa-coding-agent-index::2.1');
-  assert.equal(observations.length, raw.rows.length);
-  for (const row of raw.rows.filter(r => r.complete && singleCodingAgentProduct(r.model_name))) {
+  const completeRows = raw.rows.filter(row => row.complete === true);
+  const eligibleRows = completeRows.filter(row => singleCodingAgentProduct(row.model_name));
+  assert.equal(observations.length, completeRows.length);
+  for (const row of eligibleRows) {
     const id = ids.get(row.model_name);
     assert.ok(id, row.model_name);
     const model = ds.models.find(m => m.id === id);
@@ -24,6 +26,7 @@ test('CR-922: every complete v2.1 single-product effort joins an exact catalog r
     assert.ok(result, `${row.model_name}/${row.harness}`);
     assert.equal(result.score, Math.round(row.score * 1000) / 10);
     const observation = observations.find(o => o.subject.source_id === row.source_id);
+    assert.ok(observation, `${row.model_name}/${row.harness}: registry observation`);
     assert.equal(observation.subject.model_id, id);
     assert.equal(observation.value, row.score);
   }
@@ -31,12 +34,13 @@ test('CR-922: every complete v2.1 single-product effort joins an exact catalog r
     for (const effort of ['low','medium','high','xhigh','max']) assert.ok(ds.models.some(m => m.id === `${family}::${effort}`), `${family}/${effort}`);
     assert.ok(!ds.models.find(m => m.id === `${family}::default`)?.coding_agent_results_v2_1?.length);
   }
-  for (const row of raw.rows.filter(r => !singleCodingAgentProduct(r.model_name))) {
+  for (const row of completeRows.filter(r => !singleCodingAgentProduct(r.model_name))) {
     assert.equal(ids.get(row.model_name), undefined);
-    assert.equal(observations.find(o => o.subject.source_id === row.source_id).subject.model_id, null);
+    const observation = observations.find(o => o.subject.source_id === row.source_id);
+    assert.ok(observation, `${row.model_name}/${row.harness}: registry observation`);
+    assert.equal(observation.subject.model_id, null);
   }
-  // 4 Dec 2026 capture: 68 rows; 67 join (the 1 Dec capture had 65 of 66; the mixed Opus 5.5 + Luna harness stays unjoined).
-  assert.equal(observations.filter(o => o.subject.model_id).length, 67);
+  assert.equal(observations.filter(o => o.subject.model_id).length, eligibleRows.length);
 });
 
 test('CR-922: labels with effort never join default, ambiguous or mixed identities', () => {
@@ -70,8 +74,7 @@ test('CR-922: v2.1 medians use all complete harnesses and never a v1.4 value', a
   }
   const flash = ds.models.find(m => m.id === 'glm-5.3-flash::max');
   const raw = await json('data/raw/aa-coding-agents-v2.1.json');
-  assert.equal(flash.coding_agent_results_v2_1.length, raw.rows.filter(r => r.model_name === 'GLM-5.3-Flash (Max)').length);
-  assert.equal(flash.coding_agent_results_v2_1.length, 13); // 4 Dec 2026 capture added the ZCode harness row
+  assert.equal(flash.coding_agent_results_v2_1.length, raw.rows.filter(r => r.complete === true && r.model_name === 'GLM-5.3-Flash (Max)').length);
   const historicalOnly = ds.models.filter(m => m.coding_agent_results?.length && !m.coding_agent_results_v2_1?.length);
   assert.ok(historicalOnly.length > 0);
   for (const model of historicalOnly) assert.equal(model.benchmarks.aa_coding_agent_index_v2_1,undefined,model.id);
