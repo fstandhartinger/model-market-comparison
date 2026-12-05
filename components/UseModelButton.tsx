@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  USE_MODEL_DISCLOSURE, USE_MODEL_PARAM, USE_MODEL_PUBLIC, USE_MODEL_STORAGE_KEY, USE_MODEL_TOKEN, useModelEligible, useModelHref,
+  USE_MODEL_DISCLOSURE, USE_MODEL_PARAM, USE_MODEL_PUBLIC, USE_MODEL_STORAGE_KEY, USE_MODEL_TOKEN, useModelEligible, useModelGoHref,
   type UseModelBenchmark, type UseModelTarget,
 } from '../lib/use-model';
 
@@ -60,15 +60,6 @@ function showBanner() {
   document.body.prepend(bar);
 }
 
-function track(target: UseModelTarget, model: string, benchmark: UseModelBenchmark) {
-  const body = JSON.stringify({ name: 'use_model_click', page: benchmark === 'imagejevbench' ? 'image-jev-bench' : 'jev-models', model, target });
-  try {
-    if (!navigator.sendBeacon?.('/api/use-model-event', new Blob([body], { type: 'application/json' }))) {
-      void fetch('/api/use-model-event', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true });
-    }
-  } catch { /* analytics never blocks navigation */ }
-}
-
 const OPTIONS: { target: Exclude<UseModelTarget, 'hub'>; title: string; text: string; icon: string }[] = [
   { target: 'dedicated', title: 'Dedicated hosting', text: 'Your own private endpoint, EU or global', icon: 'M4 6h16v5H4zM4 13h16v5H4zM7.5 8.5h.01M7.5 15.5h.01' },
   { target: 'api', title: 'Hosted API', text: 'Pay per use where we serve it, else request it', icon: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12' },
@@ -89,7 +80,7 @@ type Pos = { left: number; top: number; up: boolean };
 const POP_W = 296;
 
 function UseModelPopover({ pos, name, modelKey, benchmark, onEnter, onLeave, onNavigate }: {
-  pos: Pos; name: string; modelKey: string; benchmark: UseModelBenchmark; onEnter: () => void; onLeave: () => void; onNavigate: (t: UseModelTarget) => void;
+  pos: Pos; name: string; modelKey: string; benchmark: UseModelBenchmark; onEnter: () => void; onLeave: () => void; onNavigate: () => void;
 }) {
   const style: CSSProperties = {
     left: pos.left,
@@ -104,13 +95,13 @@ function UseModelPopover({ pos, name, modelKey, benchmark, onEnter, onLeave, onN
       <p className="bh-use-model-pop-head"><DmMark /><span><small>Run it yourself</small><b>{name}</b></span></p>
       <ul>
         {OPTIONS.map((o) => <li key={o.target}>
-          <a href={useModelHref(modelKey, benchmark, o.target)} target="_blank" rel="noopener" onClick={() => onNavigate(o.target)} data-bh-use-model-option={o.target}>
+          <a href={useModelGoHref(modelKey, benchmark, o.target)} target="_blank" rel="nofollow noopener" onClick={onNavigate} data-bh-use-model-option={o.target}>
             <span className="bh-use-model-pop-icon"><Icon d={o.icon} size={16} /></span>
             <span><b>{o.title}</b><small>{o.text}</small></span>
           </a>
         </li>)}
       </ul>
-      <a className="bh-use-model-pop-all" href={useModelHref(modelKey, benchmark)} target="_blank" rel="noopener" onClick={() => onNavigate('hub')}>All options on Decision Models →</a>
+      <a className="bh-use-model-pop-all" href={useModelGoHref(modelKey, benchmark)} target="_blank" rel="nofollow noopener" onClick={onNavigate}>All options on Decision Models →</a>
       <p className="bh-use-model-pop-note" data-bh-use-model-disclosure>{USE_MODEL_DISCLOSURE} <a href="/independence" className="text-accent underline">Why this link?</a></p>
     </div>,
     document.body,
@@ -124,7 +115,7 @@ export function UseModelButton({ modelKey, name, benchmark = 'jevbench', classNa
   const anchor = useRef<HTMLSpanElement>(null);
   const [pos, setPos] = useState<Pos | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const hubHref = useModelHref(modelKey, benchmark);
+  const hubHref = useModelGoHref(modelKey, benchmark);
 
   const open = useCallback(() => {
     clearTimeout(timer.current);
@@ -156,11 +147,12 @@ export function UseModelButton({ modelKey, name, benchmark = 'jevbench', classNa
   useEffect(() => { if (enabled) { stripParam(); showBanner(); } }, [enabled]);
 
   if (!enabled) return null;
-  const onNavigate = (t: UseModelTarget) => { track(t, modelKey, benchmark); close(); };
+  // The click is counted by the /go/use redirect itself (server-side, like a page view); no client-side relay call.
+  const onNavigate = () => close();
 
   return <span ref={anchor} className={`bh-use-model ${className}`} data-bh-use-model={modelKey}
     onPointerEnter={mouse(open, 160)} onPointerLeave={mouse(close, 220)} onFocus={(e) => { if (e.target.matches(':focus-visible')) open(); }} onBlur={mouseless}>
-    <a href={hubHref} target="_blank" rel="noopener" className="bh-use-model-btn" onClick={() => onNavigate('hub')} data-bh-use-model-link
+    <a href={hubHref} target="_blank" rel="nofollow noopener" className="bh-use-model-btn" onClick={onNavigate} data-bh-use-model-link
       aria-label={`Use ${name} on Decision Models: hosting, API, local install, hardware`} title={`Use ${name}: host it, call it, or run it locally`}>
       <Icon d={PLAY} size={11} /><span>{label}</span>
     </a>
