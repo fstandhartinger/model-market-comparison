@@ -42,7 +42,7 @@ export function JevBenchV16Charts({ systems, eligibilitySystems, revision, offic
   const toggle3d = <button type="button" className={!pareto ? 'text-accent underline' : show3d ? 'mt-3 text-sm text-accent underline' : 'bh-viewby-btn'} aria-expanded={show3d} aria-controls={show3d ? 'jev16-capability-3d' : undefined} onClick={() => setShow3d((open) => !open)}>{show3d ? 'Hide 3D view' : pareto ? 'Show 3D view: capability, cost and speed' : 'Show 3D view'}</button>;
 
   return <>
-    <JevCapabilityRanking systems={systems} eligibilitySystems={eligibilitySystems} revision={revision} officialHref={officialHref} onCapsChange={onCapsChange} referenceLabel={JEV_V16_REFERENCE_LABEL} limits={JEV_V16_CLASS_OPTIONS.limits} nearCapPrecision scopeLabel={scopeLabel} outsideOpen={outsideOpen} headline={headline} pinnedKeys={pinnedKeys} />
+    <JevCapabilityRanking systems={systems} eligibilitySystems={eligibilitySystems} revision={revision} officialHref={officialHref} onCapsChange={onCapsChange} referenceLabel={JEV_V16_REFERENCE_LABEL} limits={JEV_V16_CLASS_OPTIONS.limits} nearCapPrecision scopeLabel={scopeLabel} outsideOpen={outsideOpen} headline={headline} pinnedKeys={pinnedKeys} deferRowDetails={pareto} />
     <JevBubbleCharts points={current.points} costLimit={selected.costLimit} latencyCap={selected.latencyLimit} costFactor={selected.costFactor} latencyFactor={selected.latencyFactor} referenceName={JEV_V16_REFERENCE_LABEL} scoreKind="v15" scopeLabel={scopeLabel} />
     {/* Florian 10 Oct 2026 (GO 18:20Z): Pareto frontier section directly after the synced scatter charts. */}
     {pareto && <JevParetoCharts points={current.points} costLimit={selected.costLimit} latencyLimit={selected.latencyLimit} scopeLabel={scopeLabel} api={outsideOpen} />}

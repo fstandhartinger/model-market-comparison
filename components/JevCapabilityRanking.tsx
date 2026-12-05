@@ -78,12 +78,16 @@ function basePriceCheck(row: JevV14System, reference: JevClassResult['reference'
   return { short, detail, fits, ratio };
 }
 
-function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenceLabel, classLabel, note, costCap, benchmark = 'jevbench', compactName = false }: {
+function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenceLabel, classLabel, note, costCap, benchmark = 'jevbench', compactName = false, deferRowDetails }: {
   item: JevClassRow; rank: string; reference: JevClassResult['reference']; costFactor: number; latencyFactor: number;
   referenceLabel: string; classLabel: string; note?: string; costCap: number; benchmark?: BaseModelBenchmark;
   /** Pinned reference rows drop the draw chip so the full name fits the name column; the draw stays in the name's tooltip. */
   compactName?: boolean;
+  deferRowDetails: boolean;
 }) {
+  const [detailsReady, setDetailsReady] = useState(false);
+  const showDetails = !deferRowDetails || detailsReady;
+  const revealDetails = showDetails ? undefined : () => setDetailsReady(true);
   const { row, capability, cost, latency } = item;
   const basePrice = basePriceCheck(row, reference, costCap, referenceLabel);
   const latencyView = jevLatencyView((row as { speed?: JevSpeedLike }).speed, 2, (row as { endpoint_kind?: string | null }).endpoint_kind);
@@ -117,6 +121,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   const methodRow = row as unknown as Parameters<typeof JevMethodTag>[0]['row'];
   const nameTitle = compactName && drawTag ? `${row.display} · measured on the ${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}` : row.display;
   return <li className={`group relative ${grid} min-h-[43px] items-center text-[11px] sm:text-sm`} style={style}
+    onPointerEnter={revealDetails} onFocus={revealDetails}
     data-bh-jev14-capability-row={row.key} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
     <span className="bh-muted tabular col-start-1 row-start-1 text-right">{rank || '–'}</span>
     {/* v1.7.0 audit (Florian 24 Oct 2026): the draw and method chips sit on their own line under the name, so they never
@@ -150,15 +155,15 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
       title={basePrice.detail} data-bh-jev-capability-base-price={basePrice.fits ? 'within-cap' : 'exceeds-cap'} data-bh-jev-capability-base-price-ratio={basePrice.ratio.toFixed(3)}>{basePrice.short}</span>}
     {/* Desktop hover/focus panel (touch gets JevCapabilityTip's modal; globals.css scopes .bh-jev-cap-tip
         to precise pointers so a tapped row never shows the floating panel). The name and class head it. */}
-    <div role="tooltip" className="bh-panel bh-jev-cap-tip pointer-events-none absolute left-0 right-0 top-full z-20 hidden max-w-[560px] p-3 text-left text-xs leading-relaxed shadow-xl group-hover:block group-focus-within:block" data-bh-jev-capability-tooltip>
+    {showDetails && <div role="tooltip" className="bh-panel bh-jev-cap-tip pointer-events-none absolute left-0 right-0 top-full z-20 hidden max-w-[560px] p-3 text-left text-xs leading-relaxed shadow-xl group-hover:block group-focus-within:block" data-bh-jev-capability-tooltip>
       <p className="mb-1.5 font-semibold">{tipTitle}</p>
       {tipBody}
-    </div>
+    </div>}
   </li>;
 }
 
 
-export function JevCapabilityRanking({ systems, eligibilitySystems = systems, revision, officialHref, benchName = 'JevBench', classLabel = 'Jev-class', referenceLabel = 'Jev', eligibilityNote, correlationReason, benchmark = 'jevbench', onCapsChange, scopeLabel, outsideOpen = false, headline = true, pinnedKeys, ...options }: {
+export function JevCapabilityRanking({ systems, eligibilitySystems = systems, revision, officialHref, benchName = 'JevBench', classLabel = 'Jev-class', referenceLabel = 'Jev', eligibilityNote, correlationReason, benchmark = 'jevbench', onCapsChange, scopeLabel, outsideOpen = false, headline = true, pinnedKeys, deferRowDetails = false, ...options }: {
   /** v1.7.1: false on the API board, where the Composite is the headline. */
   headline?: boolean;
   systems: JevV14System[]; revision: string; officialHref: string; benchName?: string; classLabel?: string;
@@ -168,6 +173,8 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
   outsideOpen?: boolean;
   /** Open board: the unranked reference rows with these keys stay above the fold (display only, ranks unchanged). */
   pinnedKeys?: readonly string[];
+  /** Render the repeated desktop tooltip after the row is first hovered or focused. */
+  deferRowDetails?: boolean;
   onCapsChange?: (view: ClassCaps & { costLimit: number; latencyLimit: number }) => void;
   /** Include disclosure rows for filter status while keeping the headline chart's published row set unchanged. */
   eligibilitySystems?: JevV14System[];
@@ -239,8 +246,9 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
   const isPinned = ({ r }: { r: JevClassRow }) => !r.row.ranked && Boolean(pinnedKeys?.includes(r.row.key));
   const { head, rest } = jevFoldWithPinned(numbered, HEADLINE_TOP, isPinned);
   const bar = (item: { r: JevClassRow; label: string }) => { const { r, label } = item; return <RankingRow key={r.row.key} compactName={isPinned(item)} item={r} rank={label} reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark}
+    deferRowDetails={deferRowDetails}
     note={r.isReference ? referenceNote(classLabel) : !r.row.ranked ? unrankedNote(r.row.listing, benchName, (r.row as { preliminary?: { label?: string | null } | null }).preliminary) : undefined} />; };
-  const outsideBar = (r: JevClassRow) => <RankingRow key={r.row.key} item={r} rank="" reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark} note={`Outside: ${r.reasons.join(', ')}`} />;
+  const outsideBar = (r: JevClassRow) => <RankingRow key={r.row.key} item={r} rank="" reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark} deferRowDetails={deferRowDetails} note={`Outside: ${r.reasons.join(', ')}`} />;
   const types = jevLegendTypes(filteredRows.map((r) => jevRowArch(r.row)));
 
   // F-197 (pass 36): mt-6 not mt-8 — with the guides nav folded out of the page head the first Capability row
