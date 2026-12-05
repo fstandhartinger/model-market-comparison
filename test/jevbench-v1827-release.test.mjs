@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { readJevbenchV1826ForBoard } from '../lib/jevbench-v1826-release.mjs';
 import { readJevbenchV1827ForBoard, v1827BoardInput, v1827PublicationFrom } from '../lib/jevbench-v1827-release.mjs';
 import { assertJevbenchRowBreakdownFloor } from './helpers/jevbench-row-breakdown-floor.mjs';
-import { validateCategoryArtifact } from '../lib/jevbench-categories.mjs';
+import { jevbenchCategoryView, validateCategoryArtifact } from '../lib/jevbench-categories.mjs';
 import { readJevArchiveBoardProps } from '../lib/jevbench-archive-board-input.mjs';
 import { readJevAllDataInput } from '../lib/jevbench-alldata-input.mjs';
 
@@ -51,8 +51,11 @@ test('All-data exposes both unranked additions only when the reviewed candidate 
     assert.equal(input, null);
     return;
   }
-  assert.equal(input.artifact.revision, version);
-  assert.equal(input.categoryView.revision, version);
+  const board = await readJevArchiveBoardProps(version);
+  const roster = [...new Set([...board.artifact.systems, ...board.artifact.not_measured].map(row => row.key))];
+  assert.deepEqual(input.artifact, board.artifact);
+  assert.deepEqual(input.previousKeys, board.previousKeys);
+  assert.deepEqual(input.categoryView, jevbenchCategoryView(version, roster, { artifact: board.categories }));
   for (const key of keys) {
     assert.equal(input.artifact.systems.find(row => row.key === key)?.ranked, false);
     assert.ok(!input.previousKeys.includes(key));
