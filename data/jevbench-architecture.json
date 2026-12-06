@@ -3,6 +3,36 @@
   "checked_utc": "2026-10-08T08:38:12Z",
   "benchmarks": {
     "jevbench": {
+    "herb-150m-v1.1.3": {
+      "arch": "open-encoder",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/ericlewis/herb-150m/blob/999b8f30426fe980ddaad4398ded0a900d3aa2b2/config.json",
+          "kind": "config.json",
+          "fact": "The pinned evaluated model config declares UltrabertModel."
+        }
+      ],
+      "badges": {
+        "derivation": "fine-tune",
+        "params": "150M",
+        "quant": null
+      }
+    },
+    "hs-decide-1-flash": {
+      "arch": "open-llm-decoder",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/hindsight-ai/hs-decide-1-flash/blob/75ac8fbc27d29b4a10a0dedc84ccfce9e71cc7f7/config.json",
+          "kind": "config.json",
+          "fact": "The pinned evaluated model config declares Qwen3_5ForConditionalGeneration."
+        }
+      ],
+      "badges": {
+        "derivation": "fine-tune",
+        "params": "0.8B",
+        "quant": null
+      }
+    },
       "starlord-4b-v2.0-preview": {
         "arch": "open-llm-decoder",
         "badges": {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readJevAllDataInput } from '../lib/jevbench-alldata-input.mjs';
+import { assertReleaseHistory } from './helpers/release-history.mjs';
 import {
   hasPublishedJevbenchV1825Release, readJevbenchV1825Candidate, readJevbenchV1825ForBoard,
   V1825_NEW_KEYS, V1825_NOTE, V1825_G_MED_DISCLOSURE, V1825_D1122_NOTE, V1825_NULL_COST_KEY, V1825_TEXT_EXCEPTIONS,
@@ -153,8 +154,9 @@ test('v1.8.25 registers the 3 Dec draw as anchor-runs-pending with offset 0 and 
   const table = load('data/jevbench-draw-equating.json');
   const draw = table.draws.find(d => d.draw === 'v1.6-regular-20261203');
   assert.equal(table.draws.at(-1), draw);
-  assert.deepEqual({ label: draw.label, drawn_on: draw.drawn_on, releases: draw.releases, latest_release: draw.latest_release, status: draw.status, offset: draw.offset, offset_ci95: draw.offset_ci95, anchors: draw.anchors, joins_via: draw.joins_via, g_med: draw.g_med, g_med_flag_gt10: draw.g_med_flag_gt10 },
-    { label: 'Fifth regular draw', drawn_on: '2026-12-03', releases: ['v1.8.25'], latest_release: 'v1.8.25', status: 'anchor-runs-pending', offset: { I: 0, C: 0 }, offset_ci95: null, anchors: [], joins_via: 'v1.7-addendum', g_med: 40.185227417569216, g_med_flag_gt10: true });
+  assertReleaseHistory(assert, draw, ['v1.8.25']);
+  assert.deepEqual({ label: draw.label, drawn_on: draw.drawn_on, status: draw.status, offset: draw.offset, offset_ci95: draw.offset_ci95, anchors: draw.anchors, joins_via: draw.joins_via, g_med: draw.g_med, g_med_flag_gt10: draw.g_med_flag_gt10 },
+    { label: 'Fifth regular draw', drawn_on: '2026-12-03', status: 'anchor-runs-pending', offset: { I: 0, C: 0 }, offset_ci95: null, anchors: [], joins_via: 'v1.7-addendum', g_med: 40.185227417569216, g_med_flag_gt10: true });
   assert.ok(draw.g_med_note.includes('40.19') && draw.g_med_note.endsWith(G));
   // The 22 Nov draw entry is untouched.
   const d1122 = table.draws.find(d => d.draw === 'v1.6-regular-20261122');
