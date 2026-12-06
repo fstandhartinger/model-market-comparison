@@ -556,7 +556,9 @@ Retain the exact-run custody word, network cut and the on-pod archive and manife
    verify the row on both hosts and post the live proof on #11. Post the measurement and delivery receipts on #9 + #11."""
     review_basis = (
         "Verify the host-fetched source against the pinned Skyfall precedent. Refer to the dated OpenRouter "
-        "snapshot in source/public-docs and check trusted-runner/RUNTIME.json and PRICING-REVIEW.md when present."
+        "snapshot in source/public-docs and check trusted-runner/RUNTIME.json and PRICING-REVIEW.md when present. "
+        "Obtain the host's v1.6 profile admission before scored measurement. Use the approved replacement profile. "
+        "The retired v1.5 profile is unavailable."
         if reviewed else "Confirm the generator's reason from trusted-runner/RUNTIME.json and PRICING-REVIEW.md."
     )
     return f"""# Paid fast-lane order {ref} — native measurement owner (started automatically)
