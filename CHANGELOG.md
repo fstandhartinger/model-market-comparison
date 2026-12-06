@@ -4,6 +4,10 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-04 — Use links go through /go/use (CR-938)
+
+The "Use" links on JevBench and ImageJevBench rows now lead to `/go/use?to=…`, a first-party redirect that checks the target against an allowlist of decisionmodels.io addresses, adds the UTC day of the click to the link (`dmd=yymmdd`, the same value for every visitor that day; nothing is stored on the visitor's device) and answers 302. The click is counted server-side in our own Umami like a page view (trusted client IP and browser type in request headers). Visitors who send Global Privacy Control or Do Not Track, prefetches and bots get the plain redirect without the day label and without a count. `/go/` is disallowed in robots.txt. The old browser call to `/api/use-model-event` was removed; no data location changed.
+
 ## 2026-12-01 — Retire legacy Artificial Analysis Data API fields (CR-906)
 
 Following Florian's removal decision, the daily no longer fetches or requires freshness
