@@ -8,6 +8,7 @@ import ts from 'typescript';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { JEV_ARCHIVE_BOARD_VERSIONS, readJevArchiveBoardProps } from '../lib/jevbench-archive-board-input.mjs';
+import { assembleJevBoard } from '../lib/jevbench-live-board.mjs';
 import { JEV_LEGACY_ARCHIVE_VERSIONS } from '../lib/jevbench-archive-legacy-input.mjs';
 import { jevArchiveComparisonCategories } from '../lib/jevbench-archive-board-view.mjs';
 import { archiveProofVersions, JEV_ARCHIVE_FULL_PROOF } from './jevbench-archive-proof-sample.mjs';
@@ -71,20 +72,34 @@ for (const stmt of originalBoardAst.statements.filter(ts.isImportDeclaration)) {
 originalModules.set('./JevLanguageTableControls', { JevLanguageTableControls: () => null });
 const withoutLanguageTable = html => html.replace(/<div class="mt-3 flex flex-wrap items-end gap-x-4[^"]*" data-bh-jev16-language-controls="true">[\s\S]*?<\/table><\/div>/, '');
 const OriginalBoard = compile(originalBoardSource, originalBoardFile, originalModules).JevBenchV16Board;
+// The original factories inherited the live category pool. Give the frozen renderer the
+// historical pool so later live additions cannot change the comparison it expects.
+const historicalAssembly = {
+  assembleJevBoard: args => assembleJevBoard({ ...args, archive: true }),
+};
 async function originalPageProps(version) {
   const file = `app/jev-models/${version}/page.tsx`;
-  const tree = await compile(baseline.files[file], file).default();
+  const pageModules = new Map([['../../../lib/jevbench-live-board.mjs', historicalAssembly]]);
+  const tree = await compile(baseline.files[file], file, pageModules).default();
   let props = findBoard(tree);
   if (!props) {
     const routeProps = findBoard(tree, 'JevBenchV16ReleaseRoute');
     assert.ok(routeProps, 'found original release route');
-    const route = compile(baseline.files['components/JevBenchV16ReleaseRoute.tsx'], 'components/JevBenchV16ReleaseRoute.tsx');
+    const routeFile = 'components/JevBenchV16ReleaseRoute.tsx';
+    const routeModules = new Map([['../lib/jevbench-live-board.mjs', historicalAssembly]]);
+    const route = compile(baseline.files[routeFile], routeFile, routeModules);
     props = findBoard(await route.JevBenchV16ReleaseRoute(routeProps));
   }
   assert.ok(props, 'found original board');
   return props;
 }
 const legacyProps = new Map();
+// Captured before CR-953 on both public hosts at 35461cf6. These two archives exposed
+// the live-pool regression and must retain the deployed category payload byte for byte.
+const deployedCategoryDigests = new Map([
+  ['v1.8.10', '0f5bdaaffeb60d5f3d7a0dd5948150743b2b08ceae464ef18fc8bcd9765825ee'],
+  ['v1.8.20', 'de5544e9c2fe20333d8a55ff64299b5f0412304819692b8057b7c8751e975aa1'],
+]);
 const frozenArchiveVersions = Object.keys(baseline.files).map(file => file.match(/^app\/jev-models\/(v[\d.]+)\/page\.tsx$/)?.[1]).filter(Boolean);
 const proofVersions = archiveProofVersions(frozenArchiveVersions);
 console.info(`Archive board proof: ${proofVersions.length} of ${frozenArchiveVersions.length} versions${JEV_ARCHIVE_FULL_PROOF ? ' (full)' : ' (sample; JEV_ARCHIVE_FULL_PROOF=1 for all)'}`);
@@ -103,6 +118,11 @@ for (const version of proofVersions) {
     const originalCompare = findBoard(OriginalBoard(old), 'JevCompareV15');
     assert.ok(originalCompare?.categories, 'found the original renderer comparison projection');
     assert.deepEqual(json.comparisonCategories, normalize(originalCompare.categories), 'all comparison cells and disclosures equal the original renderer');
+    const expectedDigest = deployedCategoryDigests.get(version);
+    if (expectedDigest) {
+      const digest = createHash('sha256').update(JSON.stringify(json.comparisonCategories)).digest('hex');
+      assert.equal(digest, expectedDigest, 'comparison categories equal the deployed predecessor');
+    }
     const page = await readFile(new URL('../' + file, import.meta.url), 'utf8');
     assert.equal(page.replaceAll('JevBenchArchiveBoard', 'JevBenchV16Board').replace('components/JevBenchV16Board', 'components/JevBenchV16Board').replace(` version="${version}"`, ''), source, 'only wrapper import/name and version changed');
     legacyProps.set(version, old);

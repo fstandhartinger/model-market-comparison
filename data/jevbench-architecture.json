@@ -3,6 +3,26 @@
   "checked_utc": "2026-10-08T08:38:12Z",
   "benchmarks": {
     "jevbench": {
+      "minimodels-decision-hard-candy-gold": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-hard-candy-gold/blob/9fffa10eddd40f88a1dfcdce43b7ba20b595f8fd/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration with a Gemma 4 text decoder and affine 4-bit quantization."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-hard-candy-gold/blob/9fffa10eddd40f88a1dfcdce43b7ba20b595f8fd/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card documents bundled adapter weights and a speculative draft model served by Skyfall."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": null,
+          "quant": "4-bit"
+        }
+      },
     "herb-150m-v1.1.3": {
       "arch": "open-encoder",
       "evidence": [
