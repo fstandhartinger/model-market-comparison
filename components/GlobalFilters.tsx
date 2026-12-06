@@ -211,11 +211,9 @@ function OptionsBody({ providers, families, inline }: { providers: ProviderInfo[
           <span className="inline-flex items-center">
             <Toggle label="Featured" on={featuredShown} set={s.setFeatured} />
             <InfoTip title="Featured models" label="the featured filter">
-              The shortlist the recommendations start from: the top 20 model families by the
-              current Composite, taken from each family’s best-scoring variant. It is recomputed
-              from the retained benchmark inputs on every
-              data refresh, so it follows new releases on its own. Turn it off to see every
-              tracked model. <a className="text-accent" href="/about#featured">The current list</a>.
+              Shows the top 20 model families by their best measured Composite before the
+              Benchmaxxing adjustment. The shortlist updates with each dataset refresh and
+              can include a pinned family. <a className="text-accent" href="/about#featured">The current list</a>.
             </InfoTip>
           </span>
           {/* CR-74.4: the marginal Benchmaxxing penalty in the Main Composite, on by default. */}
