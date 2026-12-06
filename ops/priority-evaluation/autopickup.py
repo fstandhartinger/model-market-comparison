@@ -5045,6 +5045,15 @@ def advance_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path, 
         # finalization and announcements require a separate release decision.
         return
 
+    if "v16_profile_admission" in state and row.get("release_status") == "verified" \
+            and not row.get("result_delivered_at") and row.get("delivery_email_status") != "sent":
+        # A verification from an older pickup revision cannot authorize a first send.
+        try:
+            verify_result(row, job_dir, state, effects, public_live=False)
+        except (PickupError, OSError, ValueError, KeyError, TypeError):
+            set_operational_hold(state, "v16_delivery_scoring_evidence_requires_reconciliation", transient=False)
+            return
+
     if row.get("evaluation_status") == "ready_for_release" and row.get("release_status") not in ("verified", "refused", "done") \
             and step_due(state, "finalize", now):
         allowed, _reason = gate(rid, publish=True)

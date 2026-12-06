@@ -37,7 +37,8 @@ class ScoringContinuationTests(unittest.TestCase):
             "score": 0.5,
             "aggregate": {
                 "status": {"rows": 1500},
-                "decision_limit": {"limit_s": 10, "treatment": "share", "speed_n": 1500},
+                "decision_limit": {"limit_s": 10, "treatment": "share", "speed_n": 1500,
+                                   "n_over_limit": 1, "n_over_limit_answered_ok": 1},
                 "cost": {"usd_per_1000": 0.03, "list_usd_per_1000": 0.05, "gpu_time_usd_per_1000": 0.03},
             },
         }
@@ -59,6 +60,11 @@ class ScoringContinuationTests(unittest.TestCase):
         profile["decision_limit"] = {"limit_s": 10, "treatment": "share"}
         profile["cost_policy"] = "min_list_gpu_time"
         write(self.manifest, profile_manifest)
+        rows = raw.read_text().splitlines()
+        slow_answer = json.loads(rows[0])
+        slow_answer["latency_s"] = 11
+        rows[0] = json.dumps(slow_answer)
+        raw.write_text("\n".join(rows) + "\n")
         self.root = root
         self.job = root / "orders" / RID
         self.row = {"id": RID, "benchmarks": ["jevbench"], "visibility": "private",
@@ -190,6 +196,59 @@ class ScoringContinuationTests(unittest.TestCase):
         (self.job / scored["inputs"]["raw_paths"]["jevbench"]).write_text("different synthetic copy")
         with self.assertRaisesRegex(pickup.PickupError, "raw scorer input changed"):
             pickup.verify_result(self.row, self.job, verified, effects)
+
+    def test_first_delivery_uses_exact_recomputed_result_and_rejects_stale_method(self):
+        output = self.adapter_output()
+        with patch.object(adoption.official_scoring, "run", return_value=output):
+            pickup.continue_v16_scoring(RID, self.manifest, self.review)
+        scores_file = self.job / "results/OFFICIAL-SCORES.json"
+        write(self.job / "release/RESULT.json", {
+            "request_id": RID, "outcome": "delivered", "visibility": "private",
+            "review": {**self.source_review, "path": "review/CODE-REVIEW.md"},
+            "receipts": [{**pin(scores_file), "path": "results/OFFICIAL-SCORES.json"}],
+            "results": [{"benchmark": "jevbench", "version": "v1.6.1", "score": output["score"]}],
+        })
+        recomputed = pickup.trusted_recompute(RID, self.job)
+        self.assertEqual(recomputed["aggregates"]["jevbench"], output)
+        self.assertEqual(recomputed["receipt_hashes"]["results/OFFICIAL-SCORES.json"], pin(scores_file)["sha256"])
+        state = pickup.load_state(RID)
+        recipient = "synthetic@example.invalid"
+        self.row.update(email=recipient, evaluation_status="ready_for_release", release_status="pending",
+                        delivery_email_status="not_due")
+        effects = Mock(spec=pickup.Effects, dry_run=True)
+        effects.mail.return_value = (True, "")
+        now = pickup.utcnow()
+
+        def db_update(_, assignments, guard="TRUE"):
+            if assignments == "release_status='verified'":
+                self.row["release_status"] = "verified"
+            elif assignments == "delivery_email_status='sent'":
+                self.row["delivery_email_status"] = "sent"
+            return True
+
+        with patch.multiple(pickup, SHARE_ROOT=Path(__file__).parent, gate=Mock(return_value=(True, "")),
+                            update_row=Mock(side_effect=db_update),
+                            stage_transactional_mail=Mock(return_value="synthetic-envelope")):
+            stale = deepcopy(state)
+            del stale["independent_recompute"]["official_inputs"]["official_methods"]["profiles"]["jevbench"]["decision_limit"]
+            pickup.advance_delivery(self.row, stale, self.job, effects, now)
+            effects.mail.assert_not_called()
+
+            self.row["release_status"] = "verified"
+            stale = deepcopy(state)
+            stale["verified"] = pickup.verify_result(self.row, self.job, state, effects)
+            stale["independent_recompute"]["aggregates"]["jevbench"]["aggregate"]["cost"]["usd_per_1000"] = 0.05
+            pickup.advance_delivery(self.row, stale, self.job, effects, now)
+            effects.mail.assert_not_called()
+            self.assertEqual(stale["operational_hold"]["reason"], "v16_delivery_scoring_evidence_requires_reconciliation")
+
+            self.row["release_status"] = "pending"
+            pickup.advance_delivery(self.row, state, self.job, effects, now)
+            subject = "Benchmark Heaven evaluation order 00000000: your result"
+            expected = pickup.read_template("autopickup-result-private-template.txt").replace(
+                "{{ORDER_REF}}", "00000000").replace("{{RESULT_LINES}}", "JevBench (v1.6.1 method): score 0.50")
+            pickup.stage_transactional_mail.assert_called_once_with(self.row, "result_mail", subject, expected)
+            effects.mail.assert_called_once_with(recipient, subject, expected, outbox_id="synthetic-envelope")
 
     def test_guard_allows_direct_scoring_with_both_checks(self):
         output = self.adapter_output()
