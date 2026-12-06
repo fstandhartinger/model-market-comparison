@@ -186,3 +186,29 @@ test("2026-11-14 layout fails closed: unknown Location, Worldwide sovereign row,
   assert.throws(() => parseTSystemsCatalog({ llms: live14.replace(/Germany\s\(EU\)/g, "Worldwide") }, { models: [] }, fx, { day: "d" }), /no non-EU mapping/);
   assert.throws(() => readHubTable(live14.replace(/>Location</g, ">Region<")), /refers to a Location column/);
 });
+
+test("linked model names keep only the model label and UK rows remain outside the EU", () => {
+  const page = live14
+    .replace(/<strong class="(mc-model__name[^"]*)">Gemini 4 Argon<\/strong>/,
+      '<a class="$1" href="/models/vertex/example/"><strong>Gemini 4 Argon</strong></a>')
+    .replace(/Worldwide/g, "United Kingdom");
+  assert.notEqual(page, live14.replace(/Worldwide/g, "United Kingdom"));
+  const catalog = parseTSystemsCatalog({ llms: page }, { models: [] }, fx);
+  const model = catalog.models.find((m) => m.model_name === "Gemini 4 Argon");
+  assert.deepEqual(
+    [model.hosting_class, model.server_location, model.region, model.eu_hosted],
+    ["routed_gcp_global", "United Kingdom", "global", false],
+  );
+  const worldwide = parseTSystemsCatalog({ llms: live14 }, catalog, fx).models.find((m) => m.model_name === model.model_name);
+  assert.match(worldwide.server_location, /Worldwide/);
+});
+
+test("zero-price previews on named paid plans stay out of per-token comparisons", () => {
+  const page = live14.replace("Free on any active plan", "Essential Professional Agentic");
+  assert.notEqual(page, live14);
+  const model = parseTSystemsCatalog({ llms: page }, { models: [] }, fx).models.find((m) => m.model_name === "d3-ultra");
+  assert.deepEqual(
+    [model.status, model.price_status, model.input_per_1m_eur, model.output_per_1m_eur, model.cache_read_per_1m_eur],
+    ["preview", "n/a", null, null, undefined],
+  );
+});
