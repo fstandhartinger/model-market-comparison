@@ -1,0 +1,105 @@
+{
+  "source_file": "data/raw/openrouter.json",
+  "source_revision": "27a84866afea135aaafc4864a0bdd49bba100e9c",
+  "collected_at": "2026-12-05",
+  "source_file_sha256": "0949cfffafa97fb58ea2a33198d4fe182c6855934a4a2dc4deddb867d8e7dabb",
+  "model": {
+    "id": "mistralai/mistral-large-2407",
+    "canonical_slug": "mistralai/mistral-large-2407",
+    "hugging_face_id": "mistralai/Mistral-Large-Instruct-2407",
+    "name": "Mistral Large 2407",
+    "created": 1731978415,
+    "expiration_date": null,
+    "context_length": 131072,
+    "architecture": {
+      "modality": "text+file->text",
+      "input_modalities": [
+        "text",
+        "file"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "tokenizer": "Mistral",
+      "instruct_type": null
+    },
+    "reasoning": null,
+    "benchmarks": null,
+    "supported_parameters": [
+      "frequency_penalty",
+      "max_tokens",
+      "presence_penalty",
+      "response_format",
+      "seed",
+      "stop",
+      "structured_outputs",
+      "temperature",
+      "tool_choice",
+      "tools",
+      "top_p"
+    ],
+    "pricing": {
+      "prompt": "0.000002",
+      "completion": "0.000006",
+      "input_cache_read": "0.0000002"
+    },
+    "endpoints": [
+      {
+        "provider_name": "Mistral",
+        "tag": "mistral/zdr",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 104857,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "seed",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice"
+        ],
+        "pricing": {
+          "prompt": "0.000002",
+          "completion": "0.000006",
+          "input_cache_read": "0.0000002",
+          "discount": 0
+        },
+        "status": 0,
+        "uptime_last_30m": 100
+      },
+      {
+        "provider_name": "Mistral",
+        "tag": "mistral",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 104857,
+        "supported_parameters": [
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "seed",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice"
+        ],
+        "pricing": {
+          "prompt": "0.000002",
+          "completion": "0.000006",
+          "input_cache_read": "0.0000002",
+          "discount": 0
+        },
+        "status": 0,
+        "uptime_last_30m": null
+      }
+    ]
+  }
+}
