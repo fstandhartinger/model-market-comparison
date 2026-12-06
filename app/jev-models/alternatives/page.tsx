@@ -5,6 +5,7 @@ import { jevIntentMetadata } from '../../../lib/jevbench-seo-metadata';
 import { JevBenchRankingTable } from '../../../components/JevBenchRankingTable';
 import { DatasetFaqJsonLd, JevFaq, JevIntentLinks, JevReleaseStamp, one, usdPerThousand, costBasisLabel, ApiBoardNote } from '../../../components/JevBenchSeoBlocks';
 import { jevSystemPath } from '../../../lib/jev-system-slug.mjs';
+import { JevReaxCta } from '../../../components/JevReaxCta';
 import { DM_COMPARE_FALLBACK, DM_COMPARE_DISCLOSURE, dmCompareHref } from '../../../lib/dm-compare-links';
 
 const PATH = '/jev-models/alternatives';
@@ -31,10 +32,12 @@ export default async function JevAlternativesPage() {
       <JevReleaseStamp data={data}/><JevIntentLinks current="alternatives"/>
       <p className="mt-2 text-sm"><Link className="text-accent underline" href={DE_PATH} hrefLang="de" lang="de">Deutsche Version: Jev-kompatible Entscheidungsmodelle im Vergleich</Link></p>
     </header>
+    <JevReaxCta group="guide" slot="a" />
     <section className="bh-panel mt-6 p-5"><h2 className="text-xl font-semibold">Top 15 by Capability Score</h2>
       <JevBenchRankingTable rows={data.ranked.slice(0,15)}/>
       <ApiBoardNote rows={data.apiRows}/>
     </section>
+    <JevReaxCta group="guide" slot="b" />
     <section className="bh-panel mt-6 p-5"><h2 className="text-xl font-semibold">Open-weight Jev-compatible alternatives</h2>
       <p className="bh-muted mt-2">Only current-release measurements are shown; Jev 1.13.0 is the reference row that sets the official cost and latency caps. Jev 1.14.0, TypeSafe&apos;s current version, is shown on the open-weights board as a second unranked reference and is ranked on the API leaderboard. Rows outside the caps have no Capability rank. Read the licence and recorded setup before self-hosting.</p>
       <JevBenchRankingTable rows={[data.reference, ...data.openWeightAlternatives]}/>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readJevbenchSeoData } from '../../../lib/jevbench-seo.mjs';
+import { JevReaxCta } from '../../../components/JevReaxCta';
 import { jevIntentMetadata } from '../../../lib/jevbench-seo-metadata';
 import { JevReleaseStamp, costBasisLabel, DatasetFaqJsonLd, JevFaq, JevIntentLinks, JevRowLink, one, opennessLabel, percent, usdPerThousand, type SeoRow } from '../../../components/JevBenchSeoBlocks';
 
@@ -53,6 +54,7 @@ export default async function HowToChooseJevModelPage() {
       <p className="bh-muted mt-3 max-w-3xl">Start with the use case, then read the metric behind each recommendation. The guide uses the latest published JevBench artifact; it does not treat the overall composite as raw accuracy.</p>
       <JevReleaseStamp data={data} /><JevIntentLinks current="chooser" />
     </header>
+    <JevReaxCta group="guide" slot="a" />
 
     <div className="mt-6 grid gap-4 md:grid-cols-2">
       <section className="bh-panel p-5" aria-labelledby="chooser-accuracy">
@@ -83,6 +85,8 @@ export default async function HowToChooseJevModelPage() {
         <p className="bh-muted mt-2 text-sm">The list below is ordered by the published JevBench rank. The openness status and license terms are copied from each public aggregate row.</p>
       </section>
     </div>
+
+    <JevReaxCta group="guide" slot="b" />
 
     <section className="mt-8" aria-labelledby="self-hostable-rows">
       <h2 id="self-hostable-rows" className="text-2xl font-semibold">Systems with explicit self-hosting evidence</h2>
