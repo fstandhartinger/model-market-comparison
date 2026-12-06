@@ -124,12 +124,10 @@ export default async function AboutPage() {
 
       <h2 id="featured" className="mt-6 mb-2 font-semibold">What are &ldquo;Featured&rdquo; models?</h2>
       <p className="text-sm text-gray-400">
-        <span className="text-warn">★ Featured</span> is the shortlist the recommendation views
-        start from. It is not hand-picked: it is the{" "}
-        <b>top {featured.top_n} model families by the best retained Composite score</b>, with
-        families without retained Composite evidence left out. Because the set is derived from the chart on
-        every data refresh, it follows new releases by itself instead of waiting for someone to
-        edit a list.
+        The <span className="text-warn">★ Featured</span> filter uses the <b>top {featured.top_n} model
+        families by their best measured Composite score before the Benchmaxxing adjustment</b>.
+        The shortlist updates with each dataset refresh and can include families with no priced
+        provider offer. The default chart applies its own model and provider filters.
       </p>
       {featured && (
         <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-sm text-gray-300 sm:grid-cols-2">
@@ -145,9 +143,9 @@ export default async function AboutPage() {
         </ol>
       )}
       <p className="mt-3 text-xs text-gray-500">
-        Turn the &ldquo;Featured&rdquo; filter off on any page to explore all {ds.counts.models}{" "}
-        tracked models. Featured status belongs to the family, so every reasoning variant of a
-        featured family is included. One family can be pinned into the set on request — today that
+        Turn the &ldquo;Featured&rdquo; filter off to include other families within your active
+        filters. Featured status belongs to the family, so it applies to every reasoning variant.
+        One family can be pinned into the set on request — today that
         is {featured?.pins?.length ? featured.pins.map(familyName).join(", ") : "none"} — and pinned
         entries are labelled above. Ranking by Composite means a family can leave the list when a newer
         model outranks it; the ranks shown here are the ones in the current dataset, dated{" "}
