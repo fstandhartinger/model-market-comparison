@@ -1,5 +1,6 @@
 """Replay the paid scoring continuation on the tracked synthetic scorer fixture."""
 from contextlib import ExitStack
+from copy import deepcopy
 import json
 from datetime import timedelta
 from pathlib import Path
@@ -9,7 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 import autopickup as pickup
-from test_v16_profiles import HARNESS, fixture
+from test_v16_profiles import fixture
 import v16_adoption as adoption
 import v16_profiles as profiles
 
@@ -29,14 +30,35 @@ def write(path, value):
 
 
 class ScoringContinuationTests(unittest.TestCase):
+    @staticmethod
+    def adapter_output():
+        return {
+            "system_key": "synthetic",
+            "score": 0.5,
+            "aggregate": {
+                "status": {"rows": 1500},
+                "decision_limit": {"limit_s": 10, "treatment": "share", "speed_n": 1500},
+                "cost": {"usd_per_1000": 0.03, "list_usd_per_1000": 0.05, "gpu_time_usd_per_1000": 0.03},
+            },
+        }
+
     def setUp(self):
         stack = ExitStack()
         self.addCleanup(stack.close)
         root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
-        # Always exercise the on-disk fixture. Run the real scorer when its
-        # separately checked-out first-party harness is available.
-        self.has_scorer = (HARNESS / "score_v16.py").is_file()
-        refs, baseline, self.manifest, raw, meta = fixture(root, include_scorer=self.has_scorer)
+        refs, baseline, self.manifest, raw, meta = fixture(root, include_scorer=False)
+        # Real pin validation and host receipts, with an isolated adapter response
+        # supplied by each test. The installed legacy adapter cannot produce it.
+        scorer = refs / "score_v17.py"
+        scorer.write_text("# synthetic, never executed\n")
+        self.scorer_pin = pin(scorer)
+        stack.enter_context(patch.object(pickup, "V18_SCORER_SHA256", self.scorer_pin["sha256"]))
+        profile_manifest = json.loads(self.manifest.read_text())
+        profile = profile_manifest["profiles"]["jevbench"]
+        profile["files"][scorer.name] = self.scorer_pin
+        profile["decision_limit"] = {"limit_s": 10, "treatment": "share"}
+        profile["cost_policy"] = "min_list_gpu_time"
+        write(self.manifest, profile_manifest)
         self.root = root
         self.job = root / "orders" / RID
         self.row = {"id": RID, "benchmarks": ["jevbench"], "visibility": "private",
@@ -130,10 +152,7 @@ class ScoringContinuationTests(unittest.TestCase):
 
     def test_completed_profile_uses_original_receipt_and_recomputes(self):
         self.assertEqual(self.initial_state["operational_hold"]["reason"], pickup.V16_BASELINE_HOLD)
-        scorer = (Mock(wraps=adoption.official_scoring.run) if self.has_scorer else
-                  Mock(return_value={"system_key": "synthetic", "score": 0.5,
-                                     "aggregate": {"status": {"rows": 1500}}}))
-        with patch.object(adoption.official_scoring, "run", scorer) as score:
+        with patch.object(adoption.official_scoring, "run", return_value=self.adapter_output()) as score:
             for _ in range(2):
                 self.assertEqual(pickup.continue_v16_scoring(RID, self.manifest, self.review), self.binding)
             score.assert_called_once()
@@ -164,9 +183,81 @@ class ScoringContinuationTests(unittest.TestCase):
         self.assertEqual(recomputed["official_inputs"]["scoring_binding_sha256"], self.peer["binding_sha256"])
         verified = pickup.load_state(RID)
         self.assertEqual(pickup.verify_result(self.row, self.job, verified, effects)["outcome"], "delivered")
+        stale = deepcopy(verified)
+        del stale["independent_recompute"]["aggregates"]["jevbench"]["aggregate"]["decision_limit"]
+        with self.assertRaisesRegex(pickup.PickupError, "missing_10s_share_evidence"):
+            pickup.verify_result(self.row, self.job, stale, effects)
         (self.job / scored["inputs"]["raw_paths"]["jevbench"]).write_text("different synthetic copy")
         with self.assertRaisesRegex(pickup.PickupError, "raw scorer input changed"):
             pickup.verify_result(self.row, self.job, verified, effects)
+
+    def test_guard_allows_direct_scoring_with_both_checks(self):
+        output = self.adapter_output()
+        with patch.object(adoption, "baseline_complete", return_value=True), \
+                patch.object(profiles, "score", return_value=output) as score:
+            result = pickup.score_measurement(RID, self.job)
+            self.assertEqual(result["aggregates"]["jevbench"], output)
+            score.assert_called_once_with(self.job, self.raw)
+        self.assertEqual(pickup.load_state(RID)["official_measurement"], result)
+
+    def test_guard_rejects_bad_pins_before_either_v16_scoring_route(self):
+        _, _, package = pickup.v16_scoring_subject(RID)
+        continuation = {"binding": self.binding, "independent_review": pin(self.review)}
+        pins = package[2]
+        for field, replacement, reason in (
+            ("files", {}, "requires_pinned_score_v17"),
+            ("files", {"score_v17.py": {**self.scorer_pin, "sha256": "0" * 64}}, "requires_pinned_score_v17"),
+            ("decision_limit", {"limit_s": 10, "treatment": "hard"}, "requires_10s_share_limit"),
+            ("decision_limit", {"limit_s": 20, "treatment": "share"}, "requires_10s_share_limit"),
+            ("cost_policy", "list", "requires_min_list_gpu_time"),
+        ):
+            wrong_pins = deepcopy(pins)
+            wrong_pins["profiles"]["jevbench"][field] = replacement
+            gate = {"review_sha256": self.source_review["sha256"],
+                    "source_pins": {**self.initial_state["source_review_gate"]["source_pins"],
+                                    "official_methods": wrong_pins}}
+            with self.subTest(field=field, replacement=replacement), \
+                    patch.object(pickup, "validate_review_gate", return_value=gate), \
+                    patch.object(adoption, "scoring_continuation", return_value=(wrong_pins, self.raw)), \
+                    patch.object(profiles, "score") as direct, patch.object(adoption, "score_continuation") as resumed:
+                for record in (None, continuation):
+                    with self.assertRaisesRegex(pickup.measurement_dispatch.OperationalHold, reason):
+                        pickup.score_measurement(RID, self.job, continuation=record)
+                direct.assert_not_called()
+                resumed.assert_not_called()
+        self.assertEqual(pickup.load_state(RID), self.initial_state)
+        self.assertFalse((self.job / "results/OFFICIAL-SCORES.json").exists())
+
+    def test_guard_rejects_adapter_output_without_share_limit_or_minimum_cost(self):
+        for field, key, value, reason in (
+            ("decision_limit", "limit_s", 11, "missing_10s_share_evidence"),
+            ("decision_limit", "treatment", "hard", "missing_10s_share_evidence"),
+            ("decision_limit", "speed_n", 1499, "missing_10s_share_evidence"),
+            ("cost", "gpu_time_usd_per_1000", None, "invalid_min_list_gpu_time_cost"),
+            ("cost", "list_usd_per_1000", float("nan"), "invalid_min_list_gpu_time_cost"),
+            ("cost", "usd_per_1000", 0.05, "invalid_min_list_gpu_time_cost"),
+        ):
+            output = self.adapter_output()
+            output["aggregate"][field][key] = value
+            with self.subTest(field=field, key=key), patch.object(adoption.official_scoring, "run", return_value=output):
+                with self.assertRaisesRegex(pickup.measurement_dispatch.OperationalHold, reason):
+                    pickup.continue_v16_scoring(RID, self.manifest, self.review)
+        self.assertEqual(pickup.load_state(RID), self.initial_state)
+        self.assertFalse((self.job / "results/OFFICIAL-SCORES.json").exists())
+
+    def test_guard_checks_cached_score_even_when_inputs_match(self):
+        output = self.adapter_output()
+        output["aggregate"]["cost"].update(usd_per_1000=0.02, list_usd_per_1000=0.02)
+        with patch.object(adoption.official_scoring, "run", return_value=output) as score:
+            pickup.continue_v16_scoring(RID, self.manifest, self.review)
+            score.assert_called_once()
+        state = pickup.load_state(RID)
+        state["official_measurement"]["aggregates"]["jevbench"]["aggregate"]["cost"]["usd_per_1000"] = 0.03
+        pickup.save_state(state)
+        with patch.object(adoption.official_scoring, "run") as score:
+            with self.assertRaisesRegex(pickup.measurement_dispatch.OperationalHold, "invalid_min_list_gpu_time_cost"):
+                pickup.score_measurement(RID, self.job)
+            score.assert_not_called()
 
     def test_stale_independent_acceptance_keeps_order_waiting(self):
         write(self.review, {**self.peer, "binding_sha256": "0" * 64})
@@ -224,7 +315,7 @@ class ScoringContinuationTests(unittest.TestCase):
             state = pickup.load_state(RID)
             state["operational_hold"]["reason"] = "fixture_owner_pause"
             pickup.save_state(state)
-            return {"system_key": "synthetic", "score": 0.5, "aggregate": {"status": {"rows": 1500}}}
+            return self.adapter_output()
 
         with patch.object(adoption.official_scoring, "run", side_effect=finish_after_operator_change):
             with self.assertRaisesRegex(pickup.PickupError, "not waiting at the v1.6 scoring step"):
@@ -239,7 +330,7 @@ class ScoringContinuationTests(unittest.TestCase):
 
         def finish_after_copy_change(*args, **kwargs):
             raw_copy.write_text("changed synthetic adopted copy")
-            return {"system_key": "synthetic", "score": 0.5, "aggregate": {"status": {"rows": 1500}}}
+            return self.adapter_output()
 
         with patch.object(adoption.official_scoring, "run", side_effect=finish_after_copy_change):
             with self.assertRaisesRegex(pickup.PickupError, "scoring inputs changed before commit"):

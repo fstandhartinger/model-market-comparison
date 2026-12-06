@@ -3729,6 +3729,44 @@ def dispatch_measurement(rid: str, job_dir: Path) -> None:
 
 V16_BASELINE_HOLD = "v16_completed_cohort_baseline_required"
 V16_SCORED_HOLD = "v16_cohort_public_release_required"
+V18_SCORER_SHA256 = "6363458d208a52f4ad5aaf73027cad1b7e0358ff962e581d57a3cc462c8f1978"
+V18_DECISION_LIMIT = {"limit_s": 10, "treatment": "share"}
+V18_COST_POLICY = "min_list_gpu_time"
+
+
+def v18_scoring_pin_problem(method_pins: dict[str, Any]) -> str | None:
+    """Require the published scoring method in the host-verified draw profile."""
+    profile = method_pins["profiles"]["jevbench"]
+    scorer = profile["files"].get("score_v17.py", {})
+    if scorer.get("sha256") != V18_SCORER_SHA256:
+        return "v16_draw_requires_pinned_score_v17"
+    if profile.get("decision_limit") != V18_DECISION_LIMIT:
+        return "v16_draw_requires_10s_share_limit"
+    if profile.get("cost_policy") != V18_COST_POLICY:
+        return "v16_draw_requires_min_list_gpu_time"
+    return None
+
+
+def v18_scoring_result_problem(output: object, expected_rows: int) -> str | None:
+    """Check the isolated adapter's output against the native v1.8 scorer assertions."""
+    aggregate = output.get("aggregate") if isinstance(output, dict) else None
+    if not isinstance(aggregate, dict):
+        return "v16_draw_missing_10s_share_evidence"
+    limit = aggregate.get("decision_limit")
+    if not isinstance(limit, dict) or limit.get("limit_s") != V18_DECISION_LIMIT["limit_s"] \
+            or limit.get("treatment") != V18_DECISION_LIMIT["treatment"] or limit.get("speed_n") != expected_rows:
+        return "v16_draw_missing_10s_share_evidence"
+    cost = aggregate.get("cost")
+    if not isinstance(cost, dict):
+        return "v16_draw_invalid_min_list_gpu_time_cost"
+    actual = cost.get("usd_per_1000")
+    list_cost = cost.get("list_usd_per_1000")
+    gpu_cost = cost.get("gpu_time_usd_per_1000")
+    if any(type(value) not in (int, float) or not 0 <= value <= sys.float_info.max
+           for value in (actual, list_cost, gpu_cost)) \
+            or not math.isclose(actual, min(list_cost, gpu_cost), rel_tol=0.0, abs_tol=1e-12):
+        return "v16_draw_invalid_min_list_gpu_time_cost"
+    return None
 
 
 def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -3755,6 +3793,12 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
         runner_pins = gate_record["source_pins"]["trusted_runner"]["files"]
         metadata_pin = runner_pins["MEASUREMENT-META.json"]
         runtime_pin = runner_pins["RUNTIME.json"]
+    draw_rows = None
+    if package:
+        draw_rows = package[1]["profile"]["inputs"]["jevbench"]["count"]
+        problem = v18_scoring_pin_problem(method_pins)
+        if problem:
+            raise measurement_dispatch.OperationalHold(problem)
     metadata_path = job_dir / "trusted-runner/MEASUREMENT-META.json"
     metadata = load_json_file(metadata_path, 100_000, expected_sha256=metadata_pin)
     runtimes = load_json_file(job_dir / "trusted-runner/RUNTIME.json", 100_000, expected_sha256=runtime_pin)
@@ -3778,6 +3822,10 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
             raise PickupError("raw predictions have no matching host measurement receipt")
     prior = state.get("official_measurement")
     if isinstance(prior, dict) and prior.get("inputs") == inputs:
+        if draw_rows is not None:
+            problem = v18_scoring_result_problem((prior.get("aggregates") or {}).get("jevbench"), draw_rows)
+            if problem:
+                raise measurement_dispatch.OperationalHold(problem)
         return prior
     if "v16_scoring_continuation" in state:
         raise PickupError("stored v1.6 continuation score has stale inputs")
@@ -3800,6 +3848,10 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
                 output = official_scoring.run(name, raw_files[name], meta, method_pins)
         except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             raise PickupError("official isolated recomputation failed") from exc
+        if draw_rows is not None and name == "jevbench":
+            problem = v18_scoring_result_problem(output, draw_rows)
+            if problem:
+                raise measurement_dispatch.OperationalHold(problem)
         if output.get("system_key") != meta["system_key"]:
             raise PickupError("official scoring returned a different system")
         finite_number(output.get("score"))
@@ -4010,6 +4062,12 @@ def verify_result(row: dict[str, Any], job_dir: Path, state: dict[str, Any], eff
                         or official_inputs.get("scoring_binding_sha256") != binding_sha
                         or official_inputs.get("review_sha256") != review_gate["review_sha256"]):
             raise PickupError("v16 independent recomputation has stale generation pins")
+        if package:
+            draw_rows = package[1]["profile"]["inputs"]["jevbench"]["count"]
+            problem = v18_scoring_pin_problem(method_pins) or v18_scoring_result_problem(
+                (recompute.get("aggregates") or {}).get("jevbench"), draw_rows)
+            if problem:
+                raise PickupError(problem)
         if not isinstance(raw_hashes, dict) or not raw_hashes:
             raise PickupError("host-run independent recomputation is missing or stale")
         for name, digest in raw_hashes.items():
