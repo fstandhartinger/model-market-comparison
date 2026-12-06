@@ -7098,7 +7098,18 @@ def evaluate(rid: str) -> int:
                                               f"at {iso(utcnow())}; fetch skipped "
                                               f"(access_type {row.get('access_type')}).\n")
                         continue
+                try:
+                    reviewed_native = native_owner.reviewed_native_prep(row, job_dir)
+                except native_owner.InvalidNativePrepReceipt as exc:
+                    set_operational_hold(state, "fetch_source_failed", transient=False, detail=str(exc))
+                    update_row(rid, "evaluation_status='pending'", "evaluation_status IN ('starting','running')")
+                    return 0
                 if host_pre_preparation(rid, row, job_dir, state):
+                    update_row(rid, "evaluation_status='pending'", "evaluation_status IN ('starting','running')")
+                    return 0
+                if reviewed_native:
+                    set_operational_hold(state, "unsupported_measurement_backend", transient=False,
+                                         detail="exact reviewed native source; use its pinned Skyfall supplement")
                     update_row(rid, "evaluation_status='pending'", "evaluation_status IN ('starting','running')")
                     return 0
                 if not consume_stage_attempt(state, "preparation", MAX_PREPARATION_ATTEMPTS):
