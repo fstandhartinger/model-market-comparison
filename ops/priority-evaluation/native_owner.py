@@ -258,15 +258,15 @@ def _precedent_applies(order: dict[str, Any], pinned: tuple[str, str, str, str, 
     return code_link is None or (isinstance(code_link, str) and not code_link.strip())
 
 
-def _read_precedent_file(root: Path | str, order: str, name: str) -> bytes:
-    """Bytes of <root>/<order>/trusted-runner/<name>; OSError/ValueError unless every step below the root is a real one.
+def _read_precedent_file(root: Path | str, order: str, name: str, *, section: str = "trusted-runner") -> bytes:
+    """Bytes of <root>/<order>/<section>/<name>; OSError/ValueError unless every step below the root is a real one.
 
-    The order folder, `trusted-runner` and the file are opened with O_NOFOLLOW from the parent descriptor and the file is
+    The order folder, host-selected section and the file are opened with O_NOFOLLOW from the parent descriptor and the file is
     checked with fstat (regular, size cap) like order_admission_registry.read_regular, so a swap after the open cannot
     change what was verified. The root is host configuration and may itself be a link."""
     fds = [os.open(os.fspath(root), os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_CLOEXEC", 0))]
     try:
-        for part in (order, "trusted-runner"):
+        for part in (order, section):
             fds.append(os.open(part, _DIR_FLAGS, dir_fd=fds[-1]))
         fds.append(os.open(name, _FILE_FLAGS, dir_fd=fds[-1]))
         info = os.fstat(fds[-1])
@@ -282,6 +282,54 @@ def _read_precedent_file(root: Path | str, order: str, name: str) -> bytes:
     if len(data) > _PRECEDENT_FILE_LIMIT:
         raise ValueError("file too large")
     return data
+
+
+_SKYFALL_GOLD_REPO = "huggingface.co/minimodels-ai/decision-hard-candy-gold"
+_SKYFALL_GOLD_COMMIT = "9fffa10eddd40f88a1dfcdce43b7ba20b595f8fd"
+_SKYFALL_GOLD_TREE = "01012401429ca4ba0d0d21e8ebd6e896cb6f0211"
+
+
+class InvalidNativePrepReceipt(ValueError):
+    """The host needs to repair a matching order’s source receipt."""
+
+
+def reviewed_native_prep(order: dict[str, Any], order_dir: Path) -> dict[str, Any] | None:
+    """Select a preparation route using a host-fetched, previously reviewed source revision."""
+    if (order.get("access_type"), order.get("visibility"), order.get("benchmarks")) != (
+        "open_weights", "public", ["jevbench"]
+    ) or str(order.get("code_link") or "").strip():
+        return None
+    try:
+        repo = repo_key(order.get("model_link"))
+    except ValueError:
+        return None
+    if repo != _SKYFALL_GOLD_REPO:
+        return None
+    registered = match_supplements(order)
+    if registered and (len(registered) != 1 or registered[0]["family"] != "minimodels_hard_candy"):
+        return None
+    supplement = next((entry for entry in SUPPLEMENTS if entry["family"] == "minimodels_hard_candy"), None)
+    if supplement is None:
+        return None
+    try:
+        receipt = json.loads(_read_precedent_file(
+            order_dir.parent, order_dir.name, "FETCH-RECEIPT-model.json", section="source"
+        ))
+        kind, fetched_repo = receipt["which"], repo_key(receipt["url"])
+        commit, tree = receipt["commit"], receipt["tree"]
+        if not isinstance(kind, str) or fetched_repo is None or any(
+            not isinstance(pin, str) or not re.fullmatch(r"[a-f0-9]{40}", pin)
+            for pin in (commit, tree)
+        ):
+            raise ValueError("invalid source receipt fields")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise InvalidNativePrepReceipt("repair the host-fetched model source receipt") from error
+    # Source review, per-order admission, context verification, public smoke and custody still apply.
+    if (kind, fetched_repo, commit, tree) == (
+        "model", _SKYFALL_GOLD_REPO, _SKYFALL_GOLD_COMMIT, _SKYFALL_GOLD_TREE
+    ):
+        return supplement
+    return None
 
 
 def _scrub(value: Any, *, top: bool = False) -> Any:
@@ -442,13 +490,22 @@ Custody checks the package before issuing the word. In the scored launcher, run 
 reserving or creating a provider instance and proceed only on PASS. The public smoke has no sealed input.
 Retain the exact-run custody word, network cut and the on-pod archive and manifest checks.
 """
-    entry = match_supplement(order)
+    try:
+        reviewed = reviewed_native_prep(order, order_dir)
+    except InvalidNativePrepReceipt:
+        reviewed = None
+    entry = match_supplement(order) or reviewed
     why = ("its runner generator found no supported runtime"
            if reason not in FAMILY_HOLD_REASONS else
            ("the order matches a reviewed runtime family" if single_family(order) else
             "the order matches no single reviewed runtime family (build or reuse its runtime as for an unsupported one)")
            + " but is held without the host's v1.6 profile admission "
            "(the replacement test set is not approved for it; never fall back to the retired v1.5 profile)")
+    if reviewed:
+        if reason in FAMILY_HOLD_REASONS:
+            why += ". Its fetched source matches the reviewed Skyfall recipe"
+        else:
+            why = "its fetched source matches the previously reviewed native runtime"
     if entry:
         supplement = (f"- Matching reviewed supplement: `{entry['family']}` "
                       f"(`ops/priority-evaluation/{entry['module']}`; installed copy under "
@@ -478,6 +535,11 @@ Retain the exact-run custody word, network cut and the on-pod archive and manife
                       "new order-scoped supplement following the existing *_runtime_supplement.py modules (exact order id, "
                       "digest-pinned base, SHA-256-pinned public wheels, offline build), and delete any "
                       "CATALOGUE-REQUEST.json / CATALOGUE-OVERLAY.json from the bundle before the freeze.")
+    if reviewed:
+        supplement += ("\n- Use the reviewed Skyfall preparation from `fastlane-native-7fe01794` for this match. "
+                       "Export the exact bound commit with `execution_source.export_bound_source` on the first attempt. "
+                       "Use LFS object-content digests in the recipe. Verify the pinned regular-file context; "
+                       "a missing context needs Disk Relief’s guarded restore path before smoke or provisioning.")
     template = ("autopickup-result-measured-template.txt" if order.get("visibility") == "public"
                 else "autopickup-result-private-template.txt")
     delivery = f"""5. As soon as the scores for all ordered benchmarks are independently recomputed, give the
@@ -492,6 +554,11 @@ Retain the exact-run custody word, network cut and the on-pod archive and manife
 6. For a public order, separately hand the verified aggregate to the release owner on #11. The release owner
    can queue the PR while delivery proceeds. Send the result email while the PR is pending. After publication,
    verify the row on both hosts and post the live proof on #11. Post the measurement and delivery receipts on #9 + #11."""
+    review_basis = (
+        "Verify the host-fetched source against the pinned Skyfall precedent. Refer to the dated OpenRouter "
+        "snapshot in source/public-docs and check trusted-runner/RUNTIME.json and PRICING-REVIEW.md when present."
+        if reviewed else "Confirm the generator's reason from trusted-runner/RUNTIME.json and PRICING-REVIEW.md."
+    )
     return f"""# Paid fast-lane order {ref} — native measurement owner (started automatically)
 
 You own this order end to end until the customer result is delivered (DELIVERED + RESULT.md + FINAL DONE).
@@ -512,8 +579,8 @@ Your board name also answers to @fastlane-eval-{ref}. Post on thread #11 that yo
 {supplement}{image_preflight}
 
 ## Plan (keep every existing gate)
-1. Confirm the generator's reason from trusted-runner/RUNTIME.json and PRICING-REVIEW.md; do not redo a clean
-   source review that already passed (review/CODE-REVIEW.md), but do review any customer code you will run.
+1. {review_basis} Do not redo a clean source review that already passed
+   (review/CODE-REVIEW.md), but do review any customer code you will run.
 2. Runtime: a matching reviewed supplement with unchanged pins needs no PR: after step 3 freezes the recipe run
    `fastlane-admit <order-id> <family> --basis <board id>` (add --dry-run first). A new or changed supplement needs a
    CR + PR through the Benchmark Heaven merge queue (exact order ids, no wildcard, tests); install with
