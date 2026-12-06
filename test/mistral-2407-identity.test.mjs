@@ -13,7 +13,7 @@ const read = async (path) => JSON.parse(await readFile(path, 'utf8'));
 // CR-740: exercise the upstream metadata transition that broke the November 12 daily.
 // Both the old blank HF field and the newly populated checkpoint must keep the
 // same exact catalog configuration, its router offers, and its measured Epoch score.
-// CR-949: pin the pre-withdrawal checkpoint so the regression still runs after
+// CR-951: pin the pre-withdrawal checkpoint so the regression still runs after
 // OpenRouter delists it. Also exercise absence without resurrecting router offers.
 test('Mistral Large 2407 keeps its Epoch GPQA join when OpenRouter changes HF metadata or withdraws the listing', { timeout: 300_000 }, async () => {
   const dir = await mkdtemp(join(tmpdir(), 'bh-mistral-2407-'));
