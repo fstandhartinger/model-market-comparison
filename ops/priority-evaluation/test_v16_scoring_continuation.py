@@ -217,6 +217,7 @@ class ScoringContinuationTests(unittest.TestCase):
                         delivery_email_status="not_due")
         effects = Mock(spec=pickup.Effects, dry_run=True)
         effects.mail.return_value = (True, "")
+        effects.board.return_value = True
         now = pickup.utcnow()
 
         def db_update(_, assignments, guard="TRUE"):
@@ -245,10 +246,18 @@ class ScoringContinuationTests(unittest.TestCase):
             state["verified"] = pickup.verify_result(self.row, self.job, state, effects)
             stale = deepcopy(state)
             stale["verified"]["results"][0]["score"] = 0.25
-            pickup.advance_delivery(self.row, stale, self.job, effects, now)
+            effects.board.reset_mock()
+            for _ in range(3):
+                pickup.advance_delivery(self.row, stale, self.job, effects, now)
             effects.mail.assert_not_called()
             pickup.stage_transactional_mail.assert_not_called()
-            self.assertEqual(stale["operational_hold"]["reason"], "v16_delivery_scoring_evidence_requires_reconciliation")
+            effects.board.assert_called_once()
+            message, owner = effects.board.call_args.args
+            self.assertEqual(owner, "fixture-native")
+            self.assertIn(pickup.order_ref(RID), message)
+            self.assertIn(pickup.V16_DELIVERY_SCORING_HOLD, message)
+            self.assertIn(pickup.deadline_for(self.row).isoformat(), message)
+            self.assertEqual(stale["operational_hold"]["reason"], pickup.V16_DELIVERY_SCORING_HOLD)
 
             pickup.advance_delivery(self.row, state, self.job, effects, now)
             subject = "Benchmark Heaven evaluation order 00000000: your result"

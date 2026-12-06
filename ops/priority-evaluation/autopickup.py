@@ -2299,8 +2299,13 @@ def set_operational_hold(state: dict[str, Any], reason: str, *, transient: bool,
     save_state(state)
 
 
+V16_DELIVERY_SCORING_HOLD = "v16_delivery_scoring_evidence_requires_reconciliation"
+
 # Presentation only: reason keys remain unchanged in state, retries and board handoffs.
 HOLD_REASON_LABELS = {
+    V16_DELIVERY_SCORING_HOLD: (
+        "the verified scoring evidence and saved result need reconciliation",
+        "die geprüften Bewertungsdaten und das gespeicherte Ergebnis müssen abgeglichen werden"),
     TEXT_CHECKOUT_BINDING_HOLD: (
         "the test draw and scoring profile need to match the paid checkout offer",
         "die Testauswahl und das Bewertungsprofil müssen zum bezahlten Angebot passen"),
@@ -5038,6 +5043,30 @@ def advance_public_release(row: dict[str, Any], job_dir: Path, state: dict[str, 
 # Delivery: finalize, result mail, X post, refund notice
 # ---------------------------------------------------------------------------
 
+def handoff_v16_delivery_reconciliation(row: dict[str, Any], state: dict[str, Any], effects: Effects,
+                                        now: datetime) -> None:
+    reason = V16_DELIVERY_SCORING_HOLD
+    owner = wake_owner(row, state)
+    if owner == WAKE_FALLBACK:
+        owner = PAID_RESULT_FALLBACK_OWNER
+    if (state.get("operational_hold") or {}).get("reason") != reason:
+        set_operational_hold(state, reason, transient=False, owner=owner)
+    step_name = "v16_delivery_scoring_handoff"
+    if step_done(state, step_name):
+        return
+    rid = request_id(row.get("id"))
+    message = (f"Fast-lane order {order_ref(rid)} needs result delivery reconciliation ({reason}). "
+               "Check the current scoring evidence, the saved verified result and any staged envelope before delivery. "
+               f"Payment deadline {deadline_for(row).isoformat()} continues.")
+    try:
+        posted = effects.board(message, owner, thread=BOARD_HANDOFF_THREAD)
+    except (OSError, subprocess.SubprocessError):
+        return
+    if posted:
+        entry = board_entry_id(effects)
+        finish_ok(state, step_name, now, **({"entry": entry} if entry is not None else {}))
+
+
 def advance_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path, effects: Effects, now: datetime) -> None:
     rid = request_id(row.get("id"))
     if rid == native_owner.STRANDS_E2B_ORDER:
@@ -5059,8 +5088,11 @@ def advance_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path, 
                     or (state.get("measured_first") and measured_lines(state.get("measured_summary")) != measured_lines(current)):
                 raise PickupError("verified delivery summary differs from the current result")
         except (PickupError, OSError, ValueError, KeyError, TypeError):
-            set_operational_hold(state, "v16_delivery_scoring_evidence_requires_reconciliation", transient=False)
+            handoff_v16_delivery_reconciliation(row, state, effects, now)
             return
+        if (state.get("operational_hold") or {}).get("reason") == V16_DELIVERY_SCORING_HOLD:
+            state.pop("operational_hold")
+            save_state(state)
 
     if row.get("evaluation_status") == "ready_for_release" and row.get("release_status") not in ("verified", "refused", "done") \
             and step_due(state, "finalize", now):
