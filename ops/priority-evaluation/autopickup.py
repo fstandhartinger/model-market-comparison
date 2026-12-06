@@ -5049,7 +5049,15 @@ def advance_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path, 
             and not row.get("result_delivered_at") and row.get("delivery_email_status") != "sent":
         # A verification from an older pickup revision cannot authorize a first send.
         try:
-            verify_result(row, job_dir, state, effects, public_live=False)
+            current = verify_result(row, job_dir, state, effects, public_live=False)
+            verified = state.get("verified")
+            if not isinstance(verified, dict) or current["outcome"] != "delivered" \
+                    or verified.get("outcome") != current["outcome"] \
+                    or verified.get("visibility") != current["visibility"] \
+                    or verified.get("recompute_sha256") != current["recompute_sha256"] \
+                    or measured_lines(verified) != measured_lines(current) \
+                    or (state.get("measured_first") and measured_lines(state.get("measured_summary")) != measured_lines(current)):
+                raise PickupError("verified delivery summary differs from the current result")
         except (PickupError, OSError, ValueError, KeyError, TypeError):
             set_operational_hold(state, "v16_delivery_scoring_evidence_requires_reconciliation", transient=False)
             return

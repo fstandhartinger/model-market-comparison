@@ -242,7 +242,14 @@ class ScoringContinuationTests(unittest.TestCase):
             effects.mail.assert_not_called()
             self.assertEqual(stale["operational_hold"]["reason"], "v16_delivery_scoring_evidence_requires_reconciliation")
 
-            self.row["release_status"] = "pending"
+            state["verified"] = pickup.verify_result(self.row, self.job, state, effects)
+            stale = deepcopy(state)
+            stale["verified"]["results"][0]["score"] = 0.25
+            pickup.advance_delivery(self.row, stale, self.job, effects, now)
+            effects.mail.assert_not_called()
+            pickup.stage_transactional_mail.assert_not_called()
+            self.assertEqual(stale["operational_hold"]["reason"], "v16_delivery_scoring_evidence_requires_reconciliation")
+
             pickup.advance_delivery(self.row, state, self.job, effects, now)
             subject = "Benchmark Heaven evaluation order 00000000: your result"
             expected = pickup.read_template("autopickup-result-private-template.txt").replace(
