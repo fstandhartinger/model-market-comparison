@@ -1,7 +1,7 @@
 {
   "source": "Anthropic Claude API and Claude Code Enterprise",
-  "collected_at": "2026-12-05",
-  "method": "scripts/fetch-claude-api-catalog.mjs (2026-12-05): models[] from the server-rendered model and batch price tables on https://platform.claude.com/docs/en/about-claude/pricing; rows labelled retired there, or Retired in the lifecycle table on https://platform.claude.com/docs/en/about-claude/model-deprecations, are excluded; lifecycle_status and tentative retirement dates come from that table by API model id. Pricing modifiers are derived from the current tables and text. Claude Code Enterprise seat pricing comes from https://claude.com/pricing; seat minimums, usage billing, limits, and legacy-plan terms come from https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan. See claude-code.method.md.",
+  "collected_at": "2026-12-06",
+  "method": "scripts/fetch-claude-api-catalog.mjs (2026-12-06): models[] from the server-rendered model and batch price tables on https://platform.claude.com/docs/en/about-claude/pricing; rows labelled retired there, or Retired in the lifecycle table on https://platform.claude.com/docs/en/about-claude/model-deprecations, are excluded; lifecycle_status and tentative retirement dates come from that table by API model id. Pricing modifiers are derived from the current tables and text. Claude Code Enterprise seat pricing comes from https://claude.com/pricing; seat minimums, usage billing, limits, and legacy-plan terms come from https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan. See claude-code.method.md.",
   "models": [
     {
       "model_name": "Claude Fable 5.2",
@@ -298,8 +298,8 @@
     "sales_assisted_minimum_seats": 50,
     "sales_assisted_options": "Invoicing, multi-currency billing, and HIPAA-readiness/BAA are available through sales.",
     "legacy_note": "Some organizations remain on older seat-based Enterprise plans with Standard and Premium seats and per-seat limits until they migrate to usage-based billing.",
-    "seat_and_usage_checked_at": "2026-12-05",
-    "other_terms_checked_at": "2026-12-05"
+    "seat_and_usage_checked_at": "2026-12-06",
+    "other_terms_checked_at": "2026-12-06"
   },
   "pricing_modifiers": {
     "prompt_cache_5m_write_multiplier": 1.25,
@@ -325,10 +325,10 @@
     "Claude Sonnet 4 (Retired)"
   ],
   "response_sha256": {
-    "pricing": "473b8a380d810533dbc9480d2e5cfae19c11fedf76005e9578ade52121f616af",
-    "deprecations": "007bbd3850f8cc5b6654f9df47461593d2d80d0d0f24f9a4953c1db5d61579a7",
-    "enterprise": "c5ccc6d1289e9ec88a3ea0967abceecf45d92261e18021a03cb43debda322ed6",
-    "enterprise_terms": "aeb95f788ca2cf1e0231f54c38a606575670f8ba5b48202df3baeca87ba9107a"
+    "pricing": "7d58348398a4af3fb5ade367e254f9d8ff6e2b954e6cb3e45817bbfb8330c331",
+    "deprecations": "826ebdf87291685d49aae082fe14f87057e23575577a1e1b29b6c8df76274bf2",
+    "enterprise": "5bbb0e8b026119dce3c94501458d0363307bb3fc07db023b1e844780f18b73dd",
+    "enterprise_terms": "870e9ce90c015a22c6def2fb3df57bbc99834035df2878ab87990f8626a16087"
   },
   "diff": {
     "added": [],

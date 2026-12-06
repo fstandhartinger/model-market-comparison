@@ -1,0 +1,17 @@
+{
+"artifact_id": "scores-3",
+"artifact_sha256": "f8cb01ee27f493bb5cd96298ab3ea313dd94a11fc94b6b3ee0311075eeaa84be",
+"round": 1,
+"verdict": "pass",
+"coverage_checked": ["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10", "c1"],
+"errors_found": 0,
+"findings": [],
+"fixed": [],
+"uncertainties": [
+"Owner hash binding of rows and the artifact file SHA-256 could not be independently recomputed; relied on supplied canonical hashes per packet instructions.",
+"Source sha256 of the arXiv PDF was not re-executed; treated as owner-verified per packet instructions.",
+"published_at is null; the packet's bounded source excerpt does not include a publication date field, so no contradiction can be verified from supplied evidence. Value 49.6 (Aider-Polyglot Acc., DeepSeek-V3, Table 6), 'diff' format harness, 8192-token output limit, and percent unit all match the primary source exactly.",
+"Self_reported basis is appropriate: Table 6 is DeepSeek's own chat-model evaluation of DeepSeek-V3; no external replication is claimed."
+],
+"missing_evidence": []
+}

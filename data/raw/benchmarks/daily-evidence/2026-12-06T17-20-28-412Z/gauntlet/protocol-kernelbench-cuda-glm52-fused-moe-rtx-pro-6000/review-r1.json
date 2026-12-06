@@ -1,0 +1,48 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, field version_guard",
+      "evidence": "Guard says 'the problem must stay in the stated four-problem deck'. SOURCE 3 SPEC.md states 'Three hard CUDA-only problems' and 'deck stays at three since 2026-11-09' (problem 04 retired); SOURCE 2 leaderboard.json 'problems' lists exactly 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode.",
+      "repair": "Change 'four-problem deck' to 'three-problem deck' (01, 02, 03) in version_guard."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, field description",
+      "evidence": "Description says 'Fuse GLM-5.2's MoE forward pass'. SOURCE 3 SPEC.md problem table reads 'GLM-5.3 Fused MoE (256+shared, top-8) fused; ban Triton/vllm' and SOURCE 4 site headings read 'GLM-5.3 Fused MoE'. Both primary protocol texts name GLM-5.3; the row is the outlier.",
+      "repair": "Align the description to the protocol text (GLM-5.3) or explicitly note the maintainer's glm52 directory/file naming while quoting the protocol's GLM-5.3 wording."
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes",
+      "evidence": "Notes claim the published per_problem ranked list 'still holds' the bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056), cite a deepseek-claude/deepseek-v4-pro reward_hack cell on 04 and 'Opus 5 reaches 196.10% on 04'. SOURCE 2 contains no problem 04 at all (retired per SOURCE 3/SOURCE 5), so these cells cannot be and are not in today's ranked list. The kinetic-claude/kinetic-0715[1m] suspect cell on 03 (0.0622) IS verified in the 03 ranked list.",
+      "repair": "Reframe or drop the problem-04 examples as historical (pre-2026-11-09 retirement); keep the verified 03 suspect example as the ranked-list cross-check illustration."
+    },
+    {
+      "id": "F4",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes (harness enumeration)",
+      "evidence": "Notes enumerate agent harnesses '(codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy)'. SOURCE 2 capture additionally contains harnesses 'ergo-codex' and 'kimi' with published audited cells.",
+      "repair": "Add ergo-codex and kimi to the enumeration or mark it non-exhaustive."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "SOURCE 7 scale summary reports 31 served peak_fraction values while SOURCE 2's problem-01 ranked list shows 32 finite entries; the reported low 4.11 / high 11.3 nonetheless exactly match the 01 board's served scale (0.0411-0.113 x100), so the c1 unit/range judgement is unaffected by the count discrepancy.",
+    "SOURCE 7's served values (4.11-11.3) equal 100x the raw fractions in the same-sha leaderboard.json excerpt; per c1 the summary is admissible only for the scale judgement, and it supports the row's unit 'percent of roofline' and range [0,null]; it settles nothing about metric meaning or methodology.",
+    "version_status 'published' rests on the maintainer's own published board identifier 'RTX_PRO_6000' (SOURCE 5: 'the published RTX_PRO_6000 CUDA board', field hardware) which version 'rtx-pro-6000' copies, plus stable schema_version 1 / environment v2_containerized; the payload publishes no separately labeled numeric release number.",
+    "status 'active' is supported by SOURCE 6 (13 newly served peak_fraction values today, nonzero) and SOURCE 4 (site actively publishing leaders); 'retained' is nowhere indicated. superseded_by null: no protocol text names a successor board for this board.",
+    "Row claim 'one unlimited agent session per cell' is not directly verifiable from the excerpts; no contradicting evidence found.",
+    "Owner-executed hash, transport and qualification checks (including row sha256 69efa028... and producer receipt) were not executed in this read-only review; the producer receipt model matches PRODUCERS deepseek/deepseek-v4-flash-0731."
+  ],
+  "missing_evidence": []
+}
