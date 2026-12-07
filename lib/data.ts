@@ -15,7 +15,11 @@ export async function getDataset(): Promise<Dataset> {
   // The imported snapshot is immutable for this deployment and can be prerendered.
   // A configured DB remains request-rendered, including on our process-cache hits.
   if (process.env.DATABASE_URL) noStore();
-  if (cache && Date.now() - cache.at < TTL) return cache.data;
+  // CR-964: the bundled snapshot never changes inside one deployment, so it is copied once per process. The 5-minute
+  // TTL only matters for a DB; on the bundled path it re-copied the 60 MB dataset and rebuilt the view and matrix every
+  // 5 minutes (a ~3.4 s event-loop stop each time, measured under /benchmarks/result replay, plus old and new copies
+  // alive together while requests still held the old one).
+  if (cache && (!process.env.DATABASE_URL || Date.now() - cache.at < TTL)) return cache.data;
   let data = bundled as unknown as Dataset;
   let from = "bundled";
   if (process.env.DATABASE_URL) {
