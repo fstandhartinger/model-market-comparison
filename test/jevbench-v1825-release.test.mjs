@@ -153,7 +153,8 @@ test('v1.8.25 rewrites only the not-ranked text and the equating sentences of th
 test('v1.8.25 registers the 3 Dec draw as anchor-runs-pending with offset 0 and its measured G_med', () => {
   const table = load('data/jevbench-draw-equating.json');
   const draw = table.draws.find(d => d.draw === 'v1.6-regular-20261203');
-  assert.equal(table.draws.at(-1), draw);
+  // Newest draw at v1.8.25; later draws (6 Dec, CR-962) are appended after it.
+  assert.equal(table.draws.filter(d => d.drawn_on <= '2026-12-03').at(-1), draw);
   assertReleaseHistory(assert, draw, ['v1.8.25']);
   assert.deepEqual({ label: draw.label, drawn_on: draw.drawn_on, status: draw.status, offset: draw.offset, offset_ci95: draw.offset_ci95, anchors: draw.anchors, joins_via: draw.joins_via, g_med: draw.g_med, g_med_flag_gt10: draw.g_med_flag_gt10 },
     { label: 'Fifth regular draw', drawn_on: '2026-12-03', status: 'anchor-runs-pending', offset: { I: 0, C: 0 }, offset_ci95: null, anchors: [], joins_via: 'v1.7-addendum', g_med: 40.185227417569216, g_med_flag_gt10: true });
