@@ -161,8 +161,17 @@ function install(guard = createGuard()) {
     return orig.apply(this, arguments);
   };
   proto.__bhLoadGuard = true;
+  // Process figures for the same minute: CPU share of one core, event-loop utilisation, heap/RSS/external MB.
+  const { performance } = require('perf_hooks');
+  let cpuPrev = process.cpuUsage(), eluPrev = performance.eventLoopUtilization(), tPrev = Date.now();
   const every = setInterval(() => {
-    try { process.stdout.write(JSON.stringify({ ts: new Date().toISOString(), level: 'info', app: 'benchmark-heaven', msg: 'load_guard', ...guard.report() }) + '\n'); } catch (_) { /* never break */ }
+    try {
+      const cpu = process.cpuUsage(cpuPrev), elu = performance.eventLoopUtilization(eluPrev), t = Date.now(), m = process.memoryUsage();
+      const proc = { cpuPct: Math.round((cpu.user + cpu.system) / 10 / Math.max(1, t - tPrev)), elu: Math.round(elu.utilization * 1000) / 1000,
+        heapMB: Math.round(m.heapUsed / 1048576), rssMB: Math.round(m.rss / 1048576), extMB: Math.round(m.external / 1048576) };
+      cpuPrev = process.cpuUsage(); eluPrev = performance.eventLoopUtilization(); tPrev = t;
+      process.stdout.write(JSON.stringify({ ts: new Date().toISOString(), level: 'info', app: 'benchmark-heaven', msg: 'load_guard', ...guard.report(), ...proc }) + '\n');
+    } catch (_) { /* never break */ }
   }, 60000);
   if (every.unref) every.unref();
   return guard;
