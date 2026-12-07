@@ -70,7 +70,10 @@ test('a waiting heavy request gives up with 503 after the wait limit', async () 
   const g = createGuard({ heavySlots: 1, heavyWaitMs: 50 }, () => 0.2);
   const a = g.decide('/api/dataset', {});
   assert.equal(g.decide('/api/dataset', {}).action, 'queue');
+  // The guard's timers are unref'd (they must never keep a server process alive); keep this test's loop alive.
+  const keepAlive = setTimeout(() => {}, 2000);
   const outcome = await new Promise((resolve) => g.enqueue(() => resolve('ran'), () => resolve('gave-up')));
+  clearTimeout(keepAlive);
   assert.equal(outcome, 'gave-up');
   a.release();
 });
