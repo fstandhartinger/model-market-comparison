@@ -3,6 +3,26 @@
   "checked_utc": "2026-10-08T08:38:12Z",
   "benchmarks": {
     "jevbench": {
+      "vera-large-3o": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/scar-ai/vera-large-3o/blob/49214422bbb1b13d38dda86f5d81b9f1c963d8d8/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares a qwen3_5_text decoder backbone (64 layers, hidden size 5120) in bfloat16 with vision and audio inputs and a 131,072-token Vera context limit."
+          },
+          {
+            "url": "https://huggingface.co/scar-ai/vera-large-3o/blob/49214422bbb1b13d38dda86f5d81b9f1c963d8d8/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card names base model Qwen/Qwen3.8-27B and the Apache-2.0 licence."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "minimodels-decision-hard-candy-gold": {
         "arch": "open-llm-decoder",
         "evidence": [

@@ -20,6 +20,7 @@ import { hasPublishedJevbenchV1822Release } from '../lib/jevbench-v1822-release.
 import { hasPublishedJevbenchV1823Release } from '../lib/jevbench-v1823-release.mjs';
 import { hasPublishedJevbenchV1824Release } from '../lib/jevbench-v1824-release.mjs';
 import { hasPublishedJevbenchV1825Release } from '../lib/jevbench-v1825-release.mjs';
+import { hasPublishedJevbenchV1829Release } from '../lib/jevbench-v1829-release.mjs';
 import { hasPublishedJevbenchV1828Release } from '../lib/jevbench-v1828-release.mjs';
 import { hasPublishedJevbenchV1827Release } from '../lib/jevbench-v1827-release.mjs';
 import { hasPublishedJevbenchV1826Release } from '../lib/jevbench-v1826-release.mjs';
@@ -97,9 +98,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const v1824Visible = await hasPublishedJevbenchV1824Release();
   const v1825Visible = await hasPublishedJevbenchV1825Release();
   const v1826Visible = await hasPublishedJevbenchV1826Release();
+  const v1829Visible = await hasPublishedJevbenchV1829Release();
   const v1828Visible = await hasPublishedJevbenchV1828Release();
   const v1827Visible = await hasPublishedJevbenchV1827Release();
   const releasePages = JEVBENCH_RELEASES
+    .filter((r: { version: string }) => r.version !== 'v1.8.29' || v1829Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.28' || v1828Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.27' || v1827Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.26' || v1826Visible)
