@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { observationDigest, unjoined } from '../../lib/benchmark-score-evidence.mjs';
 import { writeJSONAtomic } from '../../lib/snapshot.mjs';
 import { MAX_SCHEDULED_WORKER_PRICE, MIN_WORKER_ECI, vendorFamily } from '../rebuild-2026-09/bin/worker-policy.mjs';
+import { PRICE_EXCEPTION_WORKERS } from '../rebuild-2026-09/bin/price-exception.mjs';
 
 const exec = promisify(execFile);
 const WORKER_SH = fileURLToPath(new URL('../rebuild-2026-09/bin/worker.sh', import.meta.url));
@@ -322,7 +323,13 @@ async function callWorker(runner, args, options) {
 }
 
 // Owner-side receipt verification: the sidecar hash must match the out file bytes.
-async function readWorkerReceipt(outPath) {
+// #131986: a receipt above the $4/M cap is accepted only for a call this gate itself marked as a decision-#10945
+// second opinion, only for an allowlisted price-exception model, and only within that model's own caps.
+function priceExceptionQualified(q, allowed) {
+  const caps = allowed && q?.price_exception && Object.hasOwn(PRICE_EXCEPTION_WORKERS, q.id) ? PRICE_EXCEPTION_WORKERS[q.id] : null;
+  return Boolean(caps && q.input_per_1m <= caps.max_input_per_1m && q.output_per_1m <= caps.max_output_per_1m);
+}
+async function readWorkerReceipt(outPath, { priceExceptionAllowed = false } = {}) {
   const text = await readFile(outPath, 'utf8');
   let meta;
   try { meta = JSON.parse(await readFile(`${outPath}.meta.json`, 'utf8')); }
@@ -330,7 +337,8 @@ async function readWorkerReceipt(outPath) {
   if (typeof meta.actual_model !== 'string' || !meta.actual_model.trim()) throw new Error('worker receipt lacks the executed model identity');
   if (meta.output_sha256 !== sha256(text)) throw new Error('worker receipt output hash mismatch; the artifact is not the recorded completion');
   const q = meta.qualification;
-  if (!q || !Number.isFinite(q.epoch_eci) || q.epoch_eci < MIN_WORKER_ECI || [q.input_per_1m, q.output_per_1m].some((p) => !Number.isFinite(p) || p < 0 || p > MAX_SCHEDULED_WORKER_PRICE) || vendorFamily(q.id) !== vendorFamily(meta.actual_model)) throw new Error('Worker receipt is not qualified for unattended data work');
+  const priceCap = (p) => !Number.isFinite(p) || p < 0 || (p > MAX_SCHEDULED_WORKER_PRICE && !priceExceptionQualified(q, priceExceptionAllowed));
+  if (!q || !Number.isFinite(q.epoch_eci) || q.epoch_eci < MIN_WORKER_ECI || [q.input_per_1m, q.output_per_1m].some(priceCap) || vendorFamily(q.id) !== vendorFamily(meta.actual_model)) throw new Error('Worker receipt is not qualified for unattended data work');
   return { text, meta };
 }
 
@@ -592,6 +600,10 @@ export async function reviewArtifact({
     attemptsUsed = round;
     const rowIds = new Set(current.map((r) => r.id));
     const objectionsBefore = objections;
+    // #131986: only the decision-#10945 second-opinion calls (producer and fresh critic) may use the price exception;
+    // the runner still takes it only when nothing on the ordinary whitelist is viable.
+    const secondOpinionCall = Boolean(rescue && rescue.second_round === round && !rescue.outcome);
+    const exceptionArgs = secondOpinionCall ? ['--price-exception', '10945'] : [];
     try {
       // 1. Freeze the artifact; its bytes are what the critic must echo and what
       //    the score-evidence verifier re-hashes on ingestion.
@@ -624,8 +636,8 @@ export async function reviewArtifact({
         producerOut = join(dir, `producer-r${round}.json`);
         const producerSchema = join(dir, `producer-schema-r${round}.json`);
         await writeJSONAtomic(producerSchema, producerResponseSchema([...rowIds]));
-        await callWorker(runner, ['--json', ...(avoidProducerFamilies.length ? ['--avoid-family', avoidProducerFamilies.join(',')] : []), '--file', packetPath, '--out', producerOut, producerTaskFor([...rowIds])], { attempt: round });
-        producer = await readWorkerReceipt(producerOut);
+        await callWorker(runner, ['--json', ...(avoidProducerFamilies.length ? ['--avoid-family', avoidProducerFamilies.join(',')] : []), ...exceptionArgs, '--file', packetPath, '--out', producerOut, producerTaskFor([...rowIds])], { attempt: round });
+        producer = await readWorkerReceipt(producerOut, { priceExceptionAllowed: secondOpinionCall });
         try { auditFlagged = parseProducerAudit(producer.text, rowIds); }
         catch (error) { if (objectionSignal(producer.text)) objections++; await recordInvalidModel(producer.meta, 'producer', error.message, runner); throw error; }
         // Reuse only an undisputed audit of this exact immutable artifact within
@@ -650,9 +662,9 @@ export async function reviewArtifact({
       // CR-227: the critic's output is JSON too. Without the transport contract,
       // normal-stop replies added prose after the object and depleted the pool.
       // JSON mode never substitutes for the hash, coverage or substantive checks.
-      await callWorker(runner, ['--critic', '--json', '--producer', producers.join(','), '--file', criticPacketPath, '--out', criticOut,
+      await callWorker(runner, ['--critic', '--json', '--producer', producers.join(','), ...exceptionArgs, '--file', criticPacketPath, '--out', criticOut,
         criticTaskFor({ artifactId: id, artifactSha256, round, maxRounds })], { attempt: round });
-      const critic = await readWorkerReceipt(criticOut);
+      const critic = await readWorkerReceipt(criticOut, { priceExceptionAllowed: secondOpinionCall });
       if (producers.some((m) => vendorFamily(m) === vendorFamily(critic.meta.actual_model)) || vendorFamily(critic.meta.actual_model) === vendorFamily(producer.meta.actual_model)) {
         throw new Error(`Critic ${critic.meta.actual_model} is not from a different vendor family than every producer`);
       }

@@ -11,12 +11,15 @@ import { writeFile, rename, rm } from 'node:fs/promises';
 import { imageEvidence } from './worker-images.mjs';
 import { loadExclusions, ignoredProvidersFor } from './worker-endpoint-exclusions.mjs';
 import { exportSession } from './worker-export.mjs';
+import { PRICE_EXCEPTION_PURPOSES, priceExceptionLedgerPath, reservePriceExceptionCall, selectPriceExceptionWorker, settlePriceExceptionCall, worstCaseUsd } from './price-exception.mjs';
 const exec = promisify(execFile);
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const HELP = `worker.sh [options] "task"
   --agent              opencode / Kimi K3 via Chutes (may edit repo files)
   --critic             read-only completion, different family from all producers
   --avoid-family F[,F] never select a worker of these vendor families (second-opinion producer)
+  --price-exception P  decision-#10945 second-opinion call only (P=10945): when nothing else is viable, allow the
+                       board-#131986 price-exception model (Kimi K3.1 Pro), capped 10 calls/$1 per day, $5 per month
   --producer ID[,ID]   explicit artifact producers; recommended for every critic
   --model ID           pin a supported OpenRouter model (AA gate still applies)
   --file PATH          embed contents in the request, not just the file path
@@ -52,6 +55,8 @@ const options = { producers: [], images: [], excludeModels: (process.env.BH_WORK
 const args = process.argv.slice(2);
 let task;
 let attemptMetadata = null, attemptState = null;
+// #131986: an open reservation is settled on every exit path; an unknown outcome keeps its worst-case amount.
+let exceptionReservation = null;
 function value(flag) { const result = args.shift(); if (!result || result.startsWith('--')) throw new Error(`Missing value for ${flag}`); return result; }
 const redact = (message) => {
   let text = String(message);
@@ -157,6 +162,7 @@ try {
     else if (flag === '--producer') options.producers.push(...value(flag).split(',').filter(Boolean));
     else if (flag === '--avoid-family') options.avoidFamilies = [...(options.avoidFamilies ?? []), ...value(flag).split(',').filter(Boolean)];
     else if (flag === '--model') options.model = value(flag);
+    else if (flag === '--price-exception') options.priceException = value(flag);
     else if (flag === '--schema') options.schema = resolve(value(flag));
     else if (flag === '--json') options.json = true;
     else if (flag === '--file') options.file = value(flag);
@@ -178,6 +184,10 @@ try {
   if (!Number.isInteger(options.maxTokens) || options.maxTokens < 32 || options.maxTokens > 32768) throw new Error('max-tokens must be 32..32768');
   if (options.agent && (options.critic || options.model || options.smokeTest)) throw new Error('--agent cannot combine with --critic, --model or --smoke-test');
   if (options.images.length && (!options.critic || options.agent || options.smokeTest)) throw new Error('--image requires a read-only critic');
+  if (options.priceException !== undefined) {
+    if (!PRICE_EXCEPTION_PURPOSES.includes(options.priceException)) throw new Error(`Unsupported --price-exception purpose ${options.priceException}`);
+    if (options.agent || options.smokeTest || options.model || options.images.length) throw new Error('--price-exception cannot combine with --agent, --smoke-test, --model or --image');
+  }
   const state = process.env.BH_STATE || '/opt/benchmarkheaven/state';
   attemptState = state;
   await mkdir(state, { recursive: true });
@@ -190,10 +200,13 @@ try {
   const catalogReceipt = await openRouterCatalog();
   let catalog = catalogReceipt.data;
   let responseFormat;
+  // The same capability filter applies to the fresh catalog a price-exception selection reads (#131986).
+  const formatFilters = [];
   if (options.json) {
     if (options.agent || options.smokeTest || options.schema) throw new Error('--json requires a regular completion without --schema');
     responseFormat = { type: 'json_object' };
-    catalog = catalog.filter((m) => m.supported_parameters?.includes('response_format'));
+    formatFilters.push((m) => m.supported_parameters?.includes('response_format'));
+    catalog = catalog.filter(formatFilters.at(-1));
   }
   if (options.schema) {
     if (options.agent || options.smokeTest) throw new Error('--schema requires a regular completion');
@@ -202,7 +215,8 @@ try {
     const schema = JSON.parse(schemaText);
     if (schema.type !== 'object') throw new Error('Response schema root must be an object');
     responseFormat = { type: 'json_schema', json_schema: { name: 'benchmark_heaven', strict: true, schema } };
-    catalog = catalog.filter((m) => m.supported_parameters?.includes('structured_outputs') && m.supported_parameters?.includes('response_format'));
+    formatFilters.push((m) => m.supported_parameters?.includes('structured_outputs') && m.supported_parameters?.includes('response_format'));
+    catalog = catalog.filter(formatFilters.at(-1));
   }
   // CR-66.3: free router workers are offered only when the daily run asks for them and the router key is present.
   let freeRouter = [];
@@ -213,9 +227,23 @@ try {
   // CR-73.4: a producer sees the free routes last so the one qualifying route stays free for the critic it saves the
   // most time on; BH_WORKER_FREE_ROUTE_ROLE=any restores the CR-66.3 order.
   const role = freeRouteRole();
-  const chosen = options.agent
-    ? selectModel(catalog, dataset, { model: 'moonshotai/kimi-k3' })
-    : selectModelForWorker(catalog, dataset, { ...options, scheduled: true, freeRouter, freeRouteRole: role });
+  let chosen, exceptionCatalog = null;
+  try {
+    chosen = options.agent
+      ? selectModel(catalog, dataset, { model: 'moonshotai/kimi-k3' })
+      : selectModelForWorker(catalog, dataset, { ...options, scheduled: true, freeRouter, freeRouteRole: role });
+  } catch (error) {
+    // #131986: only a decision-#10945 second-opinion call, and only after the normal selection (free routes, then the
+    // whitelist under the $4/M cap) found nothing viable, may fall back to the price-exception model. Its price is read
+    // from a freshly fetched catalog, never the run cache.
+    if (options.priceException === undefined || error.message !== 'No supported viable worker model found') throw error;
+    const previousCache = process.env.BH_WORKER_CATALOG_CACHE;
+    delete process.env.BH_WORKER_CATALOG_CACHE;
+    try { exceptionCatalog = await openRouterCatalog(); }
+    finally { if (previousCache !== undefined) process.env.BH_WORKER_CATALOG_CACHE = previousCache; }
+    const fresh = formatFilters.reduce((list, keep) => list.filter(keep), exceptionCatalog.data);
+    chosen = selectPriceExceptionWorker(fresh, dataset, { ...options, purpose: options.priceException });
+  }
   const requestedEffort = process.env.BH_WORKER_REASONING_EFFORT;
   let reasoning;
   if (!options.agent && chosen.transport === 'router') {
@@ -238,7 +266,8 @@ try {
   const metadata = { started_at: new Date().toISOString(), mode: options.agent ? 'agent' : options.critic ? 'critic' : options.smokeTest ? 'smoke_test' : 'oneshot', requested_model: options.agent ? 'chutes/moonshotai/Kimi-K3-TEE' : chosen.id, producers: options.producers, qualification: chosen, input_sha256: createHash('sha256').update(task).digest('hex'),
     route: options.agent ? 'opencode:chutes' : routeLabel(chosen), attempt: Number.isInteger(attempt) && attempt > 0 ? attempt : 1,
     free_route_role: options.agent ? null : role, free_routes_offered: freeRouter.map((c) => c.id), excluded_models: [...options.excludeModels], hard_excluded_models: [...options.hardExcludeModels],
-    catalog: { source: catalogReceipt.source, fetched_at: catalogReceipt.fetched_at } };
+    catalog: { source: catalogReceipt.source, fetched_at: catalogReceipt.fetched_at },
+    ...(exceptionCatalog ? { price_exception_catalog: { source: exceptionCatalog.source, fetched_at: exceptionCatalog.fetched_at } } : {}) };
   attemptMetadata = metadata;
   // Record the actual request bounds on both successful and failed receipts;
   // token usage alone cannot distinguish a cap from a shorter caller timeout.
@@ -283,13 +312,38 @@ try {
   } else {
     const key = process.env.OPEN_ROUTER_API_KEY || process.env.OPENROUTER_API_KEY;
     if (!key) throw new Error('OPEN_ROUTER_API_KEY is missing');
+    const exception = chosen.price_exception ?? null;
+    if (exception) {
+      // #131986 caps, checked and reserved in one locked step right before the call (fail closed).
+      const ledger = priceExceptionLedgerPath();
+      const reserveUsd = worstCaseUsd({ inputBytes: Buffer.byteLength(task) + Buffer.byteLength(system), maxTokens: options.maxTokens, inputPer1m: chosen.input_per_1m, outputPer1m: chosen.output_per_1m });
+      const { id, before } = await reservePriceExceptionCall(ledger, { model: chosen.id, purpose: exception.purpose, reserveUsd });
+      exceptionReservation = { ledger, id, reserveUsd, input_per_1m: chosen.input_per_1m, output_per_1m: chosen.output_per_1m };
+      metadata.price_exception = { ...exception, live_price_per_1m: [chosen.input_per_1m, chosen.output_per_1m], reserved_usd: reserveUsd, ledger_before: before, reservation_id: id };
+    }
+    const maxPrice = exception ? { prompt: exception.caps.max_input_per_1m, completion: exception.caps.max_output_per_1m }
+      : Number.isFinite(options.maxPricePer1M) ? { prompt: options.maxPricePer1M, completion: options.maxPricePer1M } : null;
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST', signal: AbortSignal.timeout(options.timeout * 1000),
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://benchmarkheaven.com', 'X-Title': 'Benchmark Heaven QA' },
-      body: JSON.stringify({ model: chosen.id, max_tokens: options.maxTokens, ...(reasoning ? { reasoning } : {}), ...(responseFormat ? { response_format: responseFormat } : {}), provider: { sort: 'price', ...(ignoredProviders.length ? { ignore: ignoredProviders } : {}), ...(responseFormat ? { require_parameters: true } : {}), ...(Number.isFinite(options.maxPricePer1M) ? { max_price: { prompt: options.maxPricePer1M, completion: options.maxPricePer1M } } : {}) }, messages: [{ role: 'system', content: system }, { role: 'user', content: screenshots.parts.length ? [{ type: 'text', text: task }, ...screenshots.parts] : task }] }),
+      body: JSON.stringify({ model: chosen.id, max_tokens: options.maxTokens, ...(reasoning ? { reasoning } : {}), ...(responseFormat ? { response_format: responseFormat } : {}), provider: { sort: 'price', ...(ignoredProviders.length ? { ignore: ignoredProviders } : {}), ...(responseFormat ? { require_parameters: true } : {}), ...(maxPrice ? { max_price: maxPrice } : {}) }, messages: [{ role: 'system', content: system }, { role: 'user', content: screenshots.parts.length ? [{ type: 'text', text: task }, ...screenshots.parts] : task }] }),
     });
-    if (!response.ok) throw new Error(completionErrorMessage('OpenRouter', response.status, await response.text().catch(() => '')));
+    if (!response.ok) {
+      // An error status bills nothing; the reservation is released.
+      if (exceptionReservation) { await settlePriceExceptionCall(exceptionReservation.ledger, exceptionReservation.id, 0, { note: `HTTP ${response.status}` }); exceptionReservation = null; }
+      throw new Error(completionErrorMessage('OpenRouter', response.status, await response.text().catch(() => '')));
+    }
     const body = await response.json();
+    if (exceptionReservation) {
+      // The charge OpenRouter reports, else the tokens at the live price read for this call; settled before the
+      // answer is judged, because a rejected answer is still paid for.
+      const usage = body.usage ?? {};
+      const computed = ((usage.prompt_tokens ?? 0) * exceptionReservation.input_per_1m + (usage.completion_tokens ?? 0) * exceptionReservation.output_per_1m) / 1e6;
+      const actual = Number.isFinite(usage.cost) ? usage.cost : (Number.isFinite(usage.prompt_tokens) || Number.isFinite(usage.completion_tokens)) ? computed : exceptionReservation.reserveUsd;
+      await settlePriceExceptionCall(exceptionReservation.ledger, exceptionReservation.id, actual);
+      metadata.price_exception.settled_usd = actual;
+      exceptionReservation = null;
+    }
     // D249.6: record the endpoint *before* the completion is judged. A receipt for a rejected answer
     // used to name no provider at all, so the three truncated critic answers that emptied the worker
     // pool on 2026-09-28 could not be attributed to the endpoint that produced them.
@@ -307,7 +361,7 @@ try {
     if (actual.sum !== 42 || actual.missing !== null || actual.versions_equal !== false || Object.keys(actual).length !== 3) throw new Error('Smoke test returned an incorrect known answer');
   }
   metadata.actual_model = result.actual_model; metadata.usage = result.usage ?? null;
-  metadata.price_context = chosen.transport === 'router' ? 'Free route behind the local router (Chutes under the owner\'s arrangement); cost recorded as $0.' : options.agent ? 'Qualification prices are OpenRouter catalog references, not Chutes charges; Chutes is free under the owner\'s arrangement.' : 'OpenRouter catalog reference prices; usage.cost records the actual charge when returned.';
+  metadata.price_context = chosen.price_exception ? `OpenRouter live price read at call time under the price exception ${chosen.price_exception.approval}; usage.cost records the actual charge when returned.` : chosen.transport === 'router' ? 'Free route behind the local router (Chutes under the owner\'s arrangement); cost recorded as $0.' : options.agent ? 'Qualification prices are OpenRouter catalog references, not Chutes charges; Chutes is free under the owner\'s arrangement.' : 'OpenRouter catalog reference prices; usage.cost records the actual charge when returned.';
   metadata.provider = result.provider ?? null; metadata.session_id = result.session_id ?? null;
   metadata.finished_at = new Date().toISOString(); metadata.output_sha256 = createHash('sha256').update(result.content + '\n').digest('hex');
   if (options.out) {
@@ -321,6 +375,8 @@ try {
   console.error(`worker.sh: actual_model=${metadata.actual_model} completed${metadata.usage?.cost != null ? ` cost_usd=${metadata.usage.cost}` : ''}`);
 } catch (error) {
   const message = redact(error.message);
+  // Outcome unknown (timeout, dropped connection): the worst-case reservation stays as spent (fail closed).
+  if (exceptionReservation) console.error(`worker.sh: price-exception reservation ${exceptionReservation.id} kept at $${exceptionReservation.reserveUsd.toFixed(4)} (outcome unknown)`);
   if (attemptMetadata && attemptState) {
     try { await writeJSONAtomic(resolve(attemptState, `worker-failure-${Date.now()}-${process.pid}.json`), { ...attemptMetadata, status: 'failed', finished_at: new Date().toISOString(), error: message }); }
     catch { console.error('WORKER_ERROR: could not record failure receipt'); }
