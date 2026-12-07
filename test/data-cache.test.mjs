@@ -63,3 +63,26 @@ test('DB load preserves additive dataset metadata and rejects old seeds without 
     if (before === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = before;
   }
 });
+
+test('CR-964: without a DB the bundled snapshot is copied once per process, not every five minutes', async () => {
+  const bundled = { models: [{ id: 'bundled-model' }] };
+  const exports = {};
+  let copies = 0;
+  const deps = (id) => id === 'next/cache' ? { unstable_noStore: () => {} }
+    : id === './db' ? { loadFromDb: async () => { throw new Error('no DB in this test'); } }
+    : id === './free-route.mjs' ? { isFreeRoute: () => false }
+    : id === './retired-aa-fields.mjs' ? { retireLegacyAaFields: (d) => { copies++; return structuredClone(d); } }
+    : id === '../data/dataset.json' ? bundled : require(id);
+  new Function('require', 'exports', compiled)(deps, exports);
+  const before = process.env.DATABASE_URL, realNow = Date.now;
+  delete process.env.DATABASE_URL;
+  try {
+    const first = await exports.getDataset();
+    Date.now = () => realNow() + 6 * 60 * 1000;
+    assert.equal(await exports.getDataset(), first, 'same object after the old five-minute TTL');
+    assert.equal(copies, 1);
+  } finally {
+    Date.now = realNow;
+    if (before !== undefined) process.env.DATABASE_URL = before;
+  }
+});
