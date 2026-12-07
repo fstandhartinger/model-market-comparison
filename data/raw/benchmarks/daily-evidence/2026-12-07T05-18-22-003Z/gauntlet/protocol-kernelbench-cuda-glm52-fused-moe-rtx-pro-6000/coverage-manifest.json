@@ -1,0 +1,139 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "rounds_used": 1,
+  "rows": {
+    "total": 1,
+    "accepted": [],
+    "quarantined": [
+      "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000"
+    ]
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1",
+    "c2"
+  ],
+  "coverage": {
+    "producer": null,
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "revise",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 0,
+      "criteria_covered": 0,
+      "complete": false
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.0048239235,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-07T05-18-22-003Z/gauntlet/protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000/producer-r1.json",
+      "output_sha256": "0de6b64858f7171e21c69d5ef8bc66917abe9689627785602627bdb209dab7e6",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.0356,
+        "output_per_1m": 0.08149999999999999,
+        "context": 1048576,
+        "epoch_eci": 153.58,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 25701,
+        "completion_tokens": 2035,
+        "total_tokens": 27736,
+        "cost": 0.0048239235,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00487265,
+          "upstream_inference_prompt_cost": 0.00385515,
+          "upstream_inference_completions_cost": 0.0010175
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1717,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.003502550898,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-07T05-18-22-003Z/gauntlet/protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000/review-r1.json",
+      "output_sha256": "293fbe4a17f533f9ebfb549ac57fb3e337bef80a63dadba0d7b951d42c728cd8",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.18,
+        "context": 1048576,
+        "epoch_eci": 154.34,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 26419,
+        "completion_tokens": 8622,
+        "total_tokens": 35041,
+        "cost": 0.003502550898,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0035379302,
+          "upstream_inference_prompt_cost": 0.0012099902,
+          "upstream_inference_completions_cost": 0.00232794
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7564,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

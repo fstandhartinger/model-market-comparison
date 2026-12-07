@@ -1,0 +1,38 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "7a0f7dd8ced6faa58a8f35bb5a99567e02a8fac934bc5e1ada2975c18b233311",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1-benchmark-version",
+      "severity": "blocker",
+      "location": "benchmark_id / row id",
+      "evidence": "Candidate benchmark_id is 'aider-polyglot::snapshot-2026-09-10'; primary evidence (arXiv 2412.19437v2, Table 6) lists only 'Aider-Polyglot (Acc.)' with no version or snapshot date. No packet material supports the snapshot-2026-09-10 identifier.",
+      "repair": "Supply authoritative evidence of the Aider-Polyglot version used in the paper and align benchmark_id, or remove the unverified snapshot suffix, or document the product's canonical benchmark-version mapping with a citable source."
+    },
+    {
+      "id": "F2-source-date",
+      "severity": "blocker",
+      "location": "source.published_at",
+      "evidence": "source.published_at is null; criterion requires verifying source date. Packet gives retrieved_at and arXiv ID 2412.19437v2 (implying Dec 2024) but no explicit publication/version date.",
+      "repair": "Populate published_at from authoritative arXiv metadata (e.g., version date) and state its basis, or explicitly mark source date as unverified and note the limitation in protocol."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Numeric value 49.6, unit percent, harness 'diff' format, protocol (8K token cap), basis self_reported, locator, and source URL/sha256/retrieved_at match primary evidence.",
+    "Owner-stated canonical hashes and producer qualification/transport checks were not independently executed by this read-only reviewer; acceptance assumes owner verification.",
+    "The arXiv ID implies Dec 2024 publication, but the exact date is absent from the packet; this is captured in finding F2.",
+    "snapshot-2026-09-10 might be a product-defined benchmark version, but no mapping or supporting evidence is present in the packet."
+  ],
+  "missing_evidence": [
+    "Aider-Polyglot benchmark version (exact version or snapshot identifier) as used by the source",
+    "Source publication/version date for arXiv 2412.19437v2"
+  ]
+}

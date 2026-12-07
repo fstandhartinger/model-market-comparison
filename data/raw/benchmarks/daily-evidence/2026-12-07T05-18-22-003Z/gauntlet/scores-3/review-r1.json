@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "865c019d733a7b0196989dabca9c4e6247d5b402bb5b8ab382904819136471ad",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10, field benchmark_id / benchmark version",
+      "evidence": "Primary source page 31 identifies the benchmark only as 'SWE-Bench Verified (OpenAI, 2024d)' and the table row as 'SWE Verified (Resolved) ... 42.0'. No occurrence of 'snapshot-2026-09-10' or any SWE-bench snapshot/version identifier appears in the source evidence.",
+      "repair": "Supply primary evidence that explicitly names the SWE-bench Verified snapshot/version, or change benchmark_id to the source-supported 'swe-bench-verified' identity without the unsupported snapshot component; do not leave an unsupported version claim in the row."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I could not recompute row/source SHA-256 hashes or execute transport/qualification checks; owner-provided row hash and source sha256 are taken as given.",
+    "The paper's table does not print '%' for 'SWE Verified (Resolved)'; I treated 42.0 as 42 percent because the value is on a 0-100 scale and 'Resolved' is a rate.",
+    "Exact wording 'December 2024 update' and 'deepseek-ai/' is not verbatim in the excerpt, but it is consistent with arXiv 2412.19437v2 and DeepSeek authorship; the excerpt does not spell out a checkpoint date.",
+    "The variant label 'default' is not stated in the source; it appears to be a canonical placeholder rather than an observed variant."
+  ],
+  "missing_evidence": []
+}

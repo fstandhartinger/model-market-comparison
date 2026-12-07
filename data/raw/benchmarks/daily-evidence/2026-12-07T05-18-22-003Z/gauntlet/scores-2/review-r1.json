@@ -1,0 +1,49 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "32beed710842d22087e69a5a35ec968417466729c2261f2f219f348c364cc228",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "row1-benchmark-version",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 1 states only 'SWE-bench Verified' (e.g., 'reaches 72.2% on SWE-bench Verified'); no 'snapshot-2026-09-10' appears in the captured content. Row claims benchmark_id 'swe-bench-verified::snapshot-2026-09-10'.",
+      "repair": "Remove the unsupported snapshot suffix or substantiate it with evidence present in the packet."
+    },
+    {
+      "id": "row1-published-date",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 1 contains 'December 9, 2025' as the publication date, but row source.published_at is null.",
+      "repair": "Set published_at to '2025-12-09' (or the exact date string as transcribed)."
+    },
+    {
+      "id": "row2-benchmark-version",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 2 states only 'SWE-bench Verified' (e.g., 'scores 68.0% on SWE-bench Verified'); no 'snapshot-2026-09-10' appears. Row claims benchmark_id 'swe-bench-verified::snapshot-2026-09-10'.",
+      "repair": "Remove the unsupported snapshot suffix or substantiate it with evidence present in the packet."
+    },
+    {
+      "id": "row2-published-date",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 2 contains 'December 9, 2025' as the publication date, but row source.published_at is null.",
+      "repair": "Set published_at to '2025-12-09' (or the exact date string as transcribed)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The 'Instruct' suffix in source_id is not explicitly present in the source text; it may be a product naming convention not verifiable from this packet.",
+    "The source does not provide a benchmark snapshot version; the claimed snapshot-2026-09-10 is unsupported by the evidence.",
+    "I cannot recompute the owner-provided canonical row SHA-256 hashes or execute transport/qualification checks; such checks are not part of my read-only review."
+  ],
+  "missing_evidence": []
+}

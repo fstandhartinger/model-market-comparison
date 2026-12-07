@@ -1,0 +1,51 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "version_guard",
+      "evidence": "Row version_guard says 'the problem must stay in the stated four-problem deck', but SPEC.md states 'Three hard CUDA-only problems', 'Problem 04 ... was retired 2026-11-09', and 'deck stays at three since 2026-11-09'; leaderboard.json problems array contains only 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode.",
+      "repair": "Change version_guard to reference the current three-problem deck (01, 02, 03) and remove the four-problem assertion that contradicts the retired problem 04."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "version_status/version",
+      "evidence": "Row sets version_status 'published' and version 'rtx-pro-6000', but no primary source publishes a board release identifier: leaderboard.json has only schema_version 1 and generated_from_summary tag v2 (data tags, not board releases); SPEC.md 'Last updated'/'Perfect stack (v1)' are not board release ids; published_runs.json identifies hardware only.",
+      "repair": "Set version_status to 'snapshot' and version to 'snapshot-2026-12-07' (the retrieval date) per the lifecycle rules, or supply a genuine published board release identifier."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "location": "scoring.notes",
+      "evidence": "Notes cite retired problem-04 cells and values absent from the current payload: 'bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04', 'Opus 5 reaches 196.10% on 04', and 'SPS against the 150M peak_sps anchor for 04'; SPEC.md says problem 04 was retired 2026-11-09 and leaderboard.json contains only 01, 02, 03 with no 04 values.",
+      "repair": "Remove or replace all problem-04 references with current three-problem evidence (e.g., kinetic suspect 0.0622 on 03 from source 2; highest served value 136.19 from source 7) and avoid asserting values not present in the captured payload."
+    },
+    {
+      "id": "F4",
+      "severity": "minor",
+      "location": "scoring.notes (harness enumeration)",
+      "evidence": "Notes enumerate harnesses '(codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy)' but leaderboard.json also contains model rows with harness 'kimi' (kimi/kimi-code/k3.1-pro) and 'ergo-codex' (ergo-codex/global.amazon.ergo-1.0).",
+      "repair": "Add kimi and ergo-codex to the enumeration or explicitly mark the list as non-exhaustive."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot execute owner-only hash, transport, or qualification checks; SHA bindings are taken as given.",
+    "Row publishes the peak_fraction context column for problem 02 whereas SPEC.md's persisted score for 02 is a geomean speedup vs the frozen eager reference; the row explicitly discloses this mapping, so I did not count it as a mismatch, but it is a judgment call.",
+    "The metric field quotes SPEC.md's '01, 02: roofline peak_fraction' while also citing the latency-anchored rule making 02's headline milliseconds; wording is internally inconsistent though the notes clarify.",
+    "Source 2 raw peak_fraction values are fractions while source 7 reports served scale 2.51-136.19; per instructions source 7 was used only for unit/range, so the x100 mapping was not treated as an error.",
+    "Evidence does not mention 'one unlimited agent session per cell'; the packet cannot confirm that note."
+  ],
+  "missing_evidence": []
+}

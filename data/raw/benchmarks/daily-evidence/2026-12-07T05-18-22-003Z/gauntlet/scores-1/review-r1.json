@@ -1,0 +1,22 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "dcd3449ed4443dc5d1b1d5dfe587c0df46e011e33c537bfdac2305f5d2a32be4",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot execute owner-side hash/transport checks; row SHA-256 bindings are accepted as provided and not recomputed.",
+    "Benchmark version '2' is derived from the source label TAU2; source has no separate version field, but this is a direct reading of the table naming.",
+    "Protocol output-length claim (32,768 tokens, 81,920 for highly challenging tasks) is inferred from the README footnote applying 32,768 to non-reasoning/coding tasks like TAU2; no per-TAU2 explicit config is published.",
+    "Temperature/TopP/TopK/MinP are recorded from the README's recommended best-practice settings; the source does not state those were used in the reported TAU2 runs."
+  ],
+  "missing_evidence": []
+}

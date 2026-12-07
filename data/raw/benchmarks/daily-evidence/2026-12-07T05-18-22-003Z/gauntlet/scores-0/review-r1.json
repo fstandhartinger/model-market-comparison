@@ -1,0 +1,24 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "4b5a8ff1566a897705732f7c597ac3fac02964057d575d45ce9617957c1781f5",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:a3a974ce362bda6b7b57cd7e",
+    "public:30dca02b21907176f04dc623",
+    "public:c285a5c1cca44e6772499576",
+    "public:51ccfca9d3a4d49df6d2de84",
+    "public:9a28521740bba38309abe40b",
+    "public:79fcf9648d0276f635bae44d",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Floating-point multiplication could not be executed here; each candidate value differs from a naive decimal source×100 by at most about 1e-14 in the final digits, which is consistent with parsed-double equality under the criterion's numeric-after-parse rule, so no numeric mismatch finding was raised.",
+    "SOURCE 4's generated summary states served score values range from 0.01 to 100, which conflicts with the row-specific projections showing 0-1 fractions plus parser scale=100; the row-specific projections were treated as governing for these six rows.",
+    "Row SHA-256 bindings and transport/qualification checks were not independently recomputed; owner-supplied hashes and receipts were taken as given."
+  ],
+  "missing_evidence": []
+}
