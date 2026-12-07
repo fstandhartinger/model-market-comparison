@@ -25,6 +25,7 @@ import { BENCHMARK_STEP_TIMEOUT_MS } from './step-budget.mjs';
 // child's process group, or the step's workers outlive the kill and keep writing into a run
 // directory the next stage is already reading. See ops/daily/step-process.mjs.
 import { runStep } from './step-process.mjs';
+import { priceExceptionDigestLine } from '../rebuild-2026-09/bin/price-exception.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 // The npm-test hang guard (CR-631/CR-777). N132: the notify pass compares each run's npm-test duration with this cap.
 export const NPM_TEST_TIMEOUT_MS = 3_600_000;
@@ -627,6 +628,13 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     // nothing above sees it, and that run reported itself green after reviewing essentially nothing.
     report.review_capacity = benchmarks?.review_capacity?.arms ? benchmarks.review_capacity : null;
   } catch (error) { report.stale_sources = null; console.error(`SOURCE HEALTH FAILED: ${redact(error.message)}`); }
+  // #131986 (deputy answer #131989): the month's spend under the Kimi K3.1 Pro price exception is a digest line.
+  try {
+    const line = await priceExceptionDigestLine();
+    if (line) report.notices = [...(report.notices ?? []), line];
+  } catch (error) {
+    report.notices = [...(report.notices ?? []), `Kimi K3.1 Pro price exception (#131986): ledger unreadable (${redact(error.message)}); further exception calls are refused until it is repaired`];
+  }
   const summary = [
     `STATUS: ${report.exit_code === 0 ? 'ok' : 'problem'}`,
     `Benchmark Heaven ${day}${full ? '' : ' — nur Preise (OpenRouter, Anbieterkataloge)'}${dryRun ? ' — vollstaendiger Testlauf ohne Push/Telegram' : ''}`,
