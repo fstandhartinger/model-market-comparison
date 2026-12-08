@@ -1,0 +1,43 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, field version_status / version",
+      "evidence": "Row sets version=\"rtx-pro-6000\" with version_status=\"published\". Primary sources (SPEC.md, leaderboard.json, kernelbench.com/cuda) publish no release identifier named \"rtx-pro-6000\"; they show \"Perfect stack (v1)\", schema_version 1, and hardware name \"RTX PRO 6000 Blackwell Workstation\". Criterion c2 defines \"published\" as copying a published release identifier; otherwise version_status must be \"snapshot\" with a snapshot-<date> version. This version is neither a copied release identifier nor a snapshot date.",
+      "repair": "Either change version_status to \"snapshot\" and version to \"snapshot-2026-12-08\" (or the capture date), or, if a published release identifier for this board exists outside the captured excerpt, set version to that identifier and keep version_status=\"published\"."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, field version_guard",
+      "evidence": "version_guard states \"the problem must stay in the stated four-problem deck\". The primary protocol contradicts this: SPEC.md says \"Three hard CUDA-only problems\" and \"Problem 04 ... retired 2026-11-09\"; leaderboard.json lists problems only [\"01_glm52_fused_moe\",\"02_deepseek_nsa\",\"03_megaqwen_decode\"].",
+      "repair": "Update version_guard to reference the current three-problem deck (01, 02, 03) and remove the four-problem claim, or explicitly note the retired 04 archive."
+    },
+    {
+      "id": "f3",
+      "severity": "major",
+      "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, scoring.notes",
+      "evidence": "The notes claim the published per_problem ranked list \"still holds the two audited-but-excluded cells\" including \"the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)\" and later \"Opus 5 reaches 196.10% on 04\". The supplied leaderboard.json contains no problem 04 (only 01, 02, 03), SPEC.md retires 04, and no muse 04 cell with 0.2056 or Opus 5 196.10% value appears in the source. Only the 03 ranked list exists and it contains the suspect kinetic-claude/kinetic-0715[1m] cell (0.0622).",
+      "repair": "Remove the references to a problem 04 cell (0.2056) and \"Opus 5 reaches 196.10% on 04\", or cite a captured retired archive that supports those values; keep only claims supported by the current leaderboard.json."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute the owner's hash, transport, or qualification checks; I verified fields only against the supplied excerpts.",
+    "The protocol might publish a release identifier (e.g., \"v1\" in SPEC.md \"Perfect stack (v1)\") on a page not captured; if so, the version should copy that rather than use \"rtx-pro-6000\". My finding is based on the supplied evidence.",
+    "The generated activity and value-scale summaries are this run's own reads; I used them only for the purposes c1/c2 allow (activity for status, scale for unit/range).",
+    "The note's 04-related figures (0.2056 and 196.10%) could describe an older snapshot; they are unsupported by the captured payload."
+  ],
+  "missing_evidence": []
+}

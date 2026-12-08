@@ -1,0 +1,49 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks fields version_status and version",
+      "evidence": "Primary sources (homepage SOURCE 1, README SOURCE 3) contain no release identifier for the board; only a 'Tasks-40' badge and 'AAAI 2027' mention appear. Per criterion c2, 'published' requires a maintainer-published release identifier; its absence mandates 'snapshot' with version snapshot-<date>. The row declares version_status 'published' and version '40-tasks'.",
+      "repair": "Change version_status to 'snapshot' and version to the dated snapshot identity (e.g., snapshot-2026-12-08), or supply evidence of a published release identifier."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks scoring.notes",
+      "evidence": "Note claims 'coverage differs (33 to 40 of 40 on 2026-09-21)' and 'mean cost per task'; these specifics are absent from the packet. The only related source is README news '2026-10-28 Updated jiutian-DeepInsight evaluation results for 33 retained tasks', which does not match the claimed date/range or mention cost per task.",
+      "repair": "Remove the unsupported coverage date/range and cost-per-task claim, or include payload evidence supporting them."
+    },
+    {
+      "id": "f3",
+      "severity": "minor",
+      "location": "row researchclawbench::40-tasks scoring.notes",
+      "evidence": "Note states 'Pass@1 view (the page\\'s default; its Pass@5 view takes the best of five attempts)'. README news mentions 'Added Pass@5 leaderboard results' but does not state Pass@1 is the default nor that Pass@5 takes the best of five attempts; the homepage excerpt shows no toggle.",
+      "repair": "Remove or substantiate the default-Pass@1 and best-of-five specifics with source evidence."
+    },
+    {
+      "id": "f4",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks version_guard",
+      "evidence": "Guard asserts leaderboard.json keys {tasks, agents, scores, frontier} and per-row ResearchHarness fields with scores in 0–100 and labels. The packet contains only generated summaries (sources 4 and 5), not the actual leaderboard.json structure, so these assertions cannot be verified.",
+      "repair": "Provide the actual leaderboard.json or an exact projection of its keys and row fields as primary evidence, or remove the unverifiable assertions."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hashes or transport/qualification checks; those are owner-executed and are a limitation, not missing numeric source evidence.",
+    "The provided excerpts are bounded; a release identifier or Pass@1/Pass@5 details might exist outside the excerpt, so the version_status and notes findings are based only on the given evidence.",
+    "The generated activity and value summaries are admissible only for the specific criteria described (c2 status and c1 unit/range), not for other claims."
+  ],
+  "missing_evidence": [
+    "leaderboard.json actual key set {tasks, agents, scores, frontier} and per-row ResearchHarness fields with scores in 0–100 and labels (claimed in version_guard)",
+    "coverage range and date '33 to 40 of 40 on 2026-09-21' and 'mean cost per task' (claimed in scoring.notes)",
+    "page default Pass@1 view and Pass@5 'best of five attempts' definition (claimed in scoring.notes)"
+  ]
+}

@@ -2,18 +2,18 @@
   "schema_version": 1,
   "source": {
     "url": "https://openrouter.ai/providers",
-    "retrieved_at": "2026-12-08T00:55:43.038Z",
-    "sha256": "32f555f27c611348d2c82855fec6d467c2e40afca7c93369597557724230e6f7"
+    "retrieved_at": "2026-12-08T05:32:36.357Z",
+    "sha256": "a062b7f3999b281b75dcf4fbd589df3b6078abe40db0aafdbf65e1f606913f8a"
   },
   "basis": "OpenRouter's published provider table. 'private' = the provider survives OpenRouter's own 'Does not train' + 'Zero retention' filter.",
   "facet_crosscheck": {
     "zero_retention": {
-      "page": 51,
-      "parsed": 51
+      "page": 52,
+      "parsed": 52
     },
     "does_not_train": {
-      "page": 89,
-      "parsed": 89
+      "page": 90,
+      "parsed": 90
     }
   },
   "overrides": {
@@ -24,8 +24,8 @@
     }
   },
   "counts": {
-    "providers": 95,
-    "private": 52,
+    "providers": 96,
+    "private": 53,
     "not_private": 41,
     "unknown": 2
   },
@@ -875,6 +875,15 @@
       "headquarters": "United States",
       "override": null,
       "private": false
+    },
+    {
+      "slug": "modelrun",
+      "name": "ModelRun [by Modular]",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
     },
     {
       "slug": "runway",

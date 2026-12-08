@@ -1,0 +1,76 @@
+{
+  "started_at": "2026-12-08T05:36:58.976Z",
+  "mode": "oneshot",
+  "requested_model": "z-ai/glm-5.3-flash",
+  "producers": [],
+  "qualification": {
+    "id": "z-ai/glm-5.3-flash",
+    "family": "z-ai",
+    "free": false,
+    "input_per_1m": 0.0399,
+    "output_per_1m": 0.0784,
+    "context": 1048576,
+    "epoch_eci": 153.58,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "glm-5.3-flash::max"
+    ]
+  },
+  "input_sha256": "65a53a3c5f640132bb5240e0424c0431fe0fc7f4f1ebddb544fd124a4ec7d5d0",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-08T05:35:12.109Z"
+  },
+  "request_limits": {
+    "max_tokens": 16384,
+    "timeout_seconds": 600,
+    "input_bytes": 79303
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [
+    "Wafer",
+    "OpenInference"
+  ],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "z-ai/glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 25728,
+    "completion_tokens": 1564,
+    "total_tokens": 27292,
+    "cost": 0.0036758304,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00371296,
+      "upstream_inference_prompt_cost": 0.00308736,
+      "upstream_inference_completions_cost": 0.0006256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1193,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Crusoe",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-08T05:37:14.691Z",
+  "output_sha256": "89f1803c5946301a6329ee9c368dae58451d3bf8e9418006679d1a1fff4f2718"
+}

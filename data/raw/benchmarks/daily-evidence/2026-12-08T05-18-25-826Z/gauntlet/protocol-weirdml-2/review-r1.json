@@ -1,0 +1,33 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "row weirdml::2, fields version/scoring/description (c1)",
+      "evidence": "SOURCE 1 (htihle.github.io/weirdml.html) captures the current protocol as 'WeirdML v3' with 11 tasks, 15 configurations, and a scoring rule of 80% normalized log-token AUC + 20% final effective score; it lists 'WeirdML v2' only under 'Previous versions'. The row claims version '2' with a 17-task, 5-iteration 'Average Max Accuracy' methodology. The excerpt cannot establish continuity of the v2 identity, task set or scoring rule; the v2 page is linked but not captured.",
+      "repair": "Capture the WeirdML v2 protocol page and verify the row's metric, units, description and published version-2 identifier against it, or re-scope the row to the current v3 release identity."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "row weirdml::2, fields status/superseded_by (c2)",
+      "evidence": "The protocol text presents v3 as the current release and names 'WeirdML v2' as a previous version, which indicates replacement going forward; yet the row states status 'active' and superseded_by null. The SOURCE 2 activity summary (9 added/changed avg_acc values) supports active for the board whose payload was captured, but the excerpt cannot bind that payload to the v2 release versus the current v3 page.",
+      "repair": "Confirm from the v2 page/payload binding whether the maintainer still reports v2 results; if v2 is retired in favor of v3, set status 'retained' and superseded_by to the registry id for WeirdML v3."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash and transport/qualification checks (row sha256 e1d4cba9..., output_sha256, producer receipt) are not executable by this reviewer; treated as owner-executed, not as missing evidence.",
+    "SOURCE 3 scale summary (162 finite avg_acc values, 1.729 to 93.573) is consistent with the row's unit 'percent' and range [0,100]; per c1 this settles only unit/range, not metric meaning or version binding.",
+    "The SOURCE 2 activity summary was taken at face value as pertaining to this row's board; the packet does not show the payload itself, so this is a wording/binding caveat, not missing numeric evidence."
+  ],
+  "missing_evidence": [
+    "Contents of the WeirdML v2 protocol page (task set, scoring rule, published release identifier for version 2) needed to establish c1 continuity for row weirdml::2"
+  ]
+}

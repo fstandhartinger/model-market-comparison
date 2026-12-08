@@ -1,0 +1,23 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "gso::opt1-102 -> version_status and version",
+      "evidence": "Row declares version_status 'published' and version 'opt1-102'. NEITHER source1 protocol page NOR source2 leaderboard.json contains a release identifier for this board; source2 contains metadata.last_updated, metadata.total_tasks, and per-row setting 'Opt@1', but no version/release field. Criterion c2 states 'published' requires the maintainer to publish a release identifier that the version copies; otherwise the correct version_status is 'snapshot' with a snapshot-<date> version. Therefore both fields contradict the supplied evidence.",
+      "repair": "Set version_status to 'snapshot' and version to the registered snapshot-<date> identifier for this capture (e.g. snapshot-2026-12-08); update version_guard if it encodes a release-identifier assumption."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I could not execute hash verification or live retrieval; evidence is taken as supplied and owner-run qualification is outside this review.",
+    "Judging an absent release identifier as 'no release identifier published' relies on the completeness of the bounded excerpts for the relevant fields; the evidence contains no version field or release label."
+  ],
+  "missing_evidence": []
+}
