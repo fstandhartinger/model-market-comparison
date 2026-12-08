@@ -40,6 +40,10 @@ MAIL_TOOL = Path(os.environ.get("BH_MAIL_TOOL", HOME / ".claude/skills/email-acc
 MAIL_AUDIT = MAIL_TOOL.parent / "sent-audit.log"
 MAIL_SECRET_FILE = Path(os.environ.get("BH_MAIL_SECRET_FILE", HOME / ".config/dev-secrets.env"))
 NOTIFY = Path(os.environ.get("BH_NOTIFY", HOME / "bin/notify"))
+AGENT_BOARD = Path(os.environ.get("BH_AGENT_BOARD", HOME / "bin/agent-board"))
+# CR-965: when each pending receipt was first held back by a paid-reply slot claim (or the claim lock), and whether
+# the one overdue alert went out. Keyed by row id; no addresses.
+CLAIM_STATE = Path(os.environ.get("BH_BRIDGE_CLAIM_STATE", LOG.parent / "claim-defer-state.json"))
 TEMPLATE = HERE / "submission-confirmation-template.txt"
 # AGENTS.md section 4: mail to outside people comes From the brand's own domain, never a personal mailbox.
 # Verified Gmail send-as identity (mail_tool GMAIL_SEND_AS); replies reach the monitored Gmail via forwarding.
@@ -53,6 +57,12 @@ MAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(\.[A-Za-z0-9-]
 MAX_MAILS_PER_RUN = 10
 MAX_ATTEMPTS = 96
 COOLDOWN_MAX_DEFER_HOURS = 48  # a cooldown-deferred receipt goes out at the latest this long after filing
+# CR-965: a claim lasts at most 24 h, but claims on one domain can follow each other (seen: 57 h and 35 h of continuous
+# claim_deferred for gmail.com receipts, Nov/Dec 2026). The receipt keeps waiting (no bypass, ruling #66119); after this
+# long since its first claim/lock deferral the bridge posts ONE board warning so an owner checks the claims.
+CLAIM_DEFER_ALERT_HOURS = 24
+ALERT_THREAD = "11"
+ALERT_TO = ("jevbench-auto-intake", "fastlane-sla-20261004")
 BENCH_LABEL = {"jevbench": "JevBench", "imagejevbench": "ImageJevBench", "audiojevbench": "AudioJevBench"}
 TOP_N = 10
 
@@ -323,6 +333,8 @@ def step_confirmations(db: Db, dry: bool, counts: dict) -> None:
         WHERE s.status='queued' AND NOT s.fast_lane AND s.confirmation_status='pending'
         ORDER BY s.queued_at, s.id""" % COOLDOWN_MAX_DEFER_HOURS)
     attempted, blocked_domains, mailed = 0, set(), set()
+    claim_state = {} if dry else load_claim_state()
+    pending_ids = {row["id"] for row in rows}
     for row in rows:
         address = (row.get("contact_email") or "").strip()
         domain = address.rsplit("@", 1)[-1].lower()
@@ -330,6 +342,7 @@ def step_confirmations(db: Db, dry: bool, counts: dict) -> None:
             if not dry:
                 db.execute("UPDATE bh_model_submissions SET confirmation_status='failed', updated_at=now() WHERE id=(:'id')::uuid", id=row["id"])
             counts["confirm_failed"] += 1
+            pending_ids.discard(row["id"])
             continue
         # The per-address cooldown only delays the receipt: the row stays pending and a later tick sends it
         # (once the cooldown lapses, or after COOLDOWN_MAX_DEFER_HOURS at the latest). Never two in one run.
@@ -352,23 +365,81 @@ def step_confirmations(db: Db, dry: bool, counts: dict) -> None:
             if not dry:
                 db.execute("UPDATE bh_model_submissions SET confirmation_status='sent', updated_at=now() WHERE id=(:'id')::uuid", id=row["id"])
             log("confirmation", id=row["id"], result="dry_run_ok" if dry else "sent")
+            pending_ids.discard(row["id"])
             continue
         blocked_domains.add(domain)
         if reason in ("claim_deferred", "lock_busy"):
             # Waiting behind a paid-reply slot claim is not a failed attempt: the row stays pending and a later
-            # tick sends it once the claim is consumed, released or expired (<= 24 h). lock_busy (claim lock held
-            # > 90 s) is counted separately; persistent lock_busy has no such bound and needs investigation.
+            # tick sends it once the claim is consumed, released or expired. lock_busy (claim lock held > 90 s) is
+            # counted separately. Claims can follow each other, so neither wait is bounded: CR-965 posts one board
+            # warning after CLAIM_DEFER_ALERT_HOURS and keeps the receipt waiting (no bypass, ruling #66119).
             counts["confirm_" + reason] += 1
             log("confirmation", id=row["id"], result=reason)
+            if not dry:
+                track_claim_deferral(claim_state, row["id"], reason, counts)
             continue
         attempts = int(row.get("confirmation_attempts") or 0) + 1
         final = attempts >= MAX_ATTEMPTS
         counts["confirm_failed" if final else "confirm_deferred"] += 1
+        if final:
+            pending_ids.discard(row["id"])
         if not dry:
             db.execute("UPDATE bh_model_submissions SET confirmation_attempts=:'n'::int, "
                        "confirmation_status=CASE WHEN :'final'='t' THEN 'failed' ELSE confirmation_status END, updated_at=now() "
                        "WHERE id=(:'id')::uuid", id=row["id"], n=attempts, final="t" if final else "f")
         log("confirmation", id=row["id"], result="failed" if final else "deferred", reason=reason, attempts=attempts)
+    if not dry:
+        # A row that is no longer pending (sent, failed, withdrawn) leaves the state; a pending row keeps its first time.
+        kept = {k: v for k, v in claim_state.items() if k in pending_ids}
+        if kept or CLAIM_STATE.exists():
+            try:
+                save_claim_state(kept)
+            except OSError:
+                log("claim_state_write_failed")
+
+
+def load_claim_state() -> dict:
+    try:
+        data = json.loads(CLAIM_STATE.read_text())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_claim_state(state: dict) -> None:
+    CLAIM_STATE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = CLAIM_STATE.with_name(CLAIM_STATE.name + ".tmp")
+    tmp.write_text(json.dumps(state, sort_keys=True))
+    os.replace(tmp, CLAIM_STATE)
+
+
+def post_overdue_alert(row_id: str, hours: float, reason: str) -> bool:
+    text = (f"Intake bridge (CR-965): the /submit receipt for row {row_id[:8]} has waited {hours:.0f} h since its first "
+            f"{reason} (limit {CLAIM_DEFER_ALERT_HOURS} h). It stays pending and is not sent around the claim "
+            "(ruling #66119). Check `mail_tool.py claim list` for paid-reply claims on that domain that follow each other "
+            "or are no longer needed, and release a stale one. This warning is posted once per receipt.")
+    cmd = [str(AGENT_BOARD), "post", ALERT_THREAD, "--kind", "warning"]
+    for to in ALERT_TO:
+        cmd += ["--to", to]
+    try:
+        result = subprocess.run([*cmd, text], capture_output=True, text=True, timeout=60, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return result.returncode == 0
+
+
+def track_claim_deferral(state: dict, row_id: str, reason: str, counts: dict) -> None:
+    now = time.time()
+    entry = state.setdefault(row_id, {"first": now, "alerted": False})
+    if not isinstance(entry, dict) or not isinstance(entry.get("first"), (int, float)):
+        entry = state[row_id] = {"first": now, "alerted": False}  # damaged entry: restart its clock, never crash the tick
+    hours = (now - float(entry["first"])) / 3600
+    if entry.get("alerted") or hours < CLAIM_DEFER_ALERT_HOURS:
+        return
+    counts["confirm_claim_defer_overdue"] += 1
+    ok = post_overdue_alert(row_id, hours, reason)
+    entry["alerted"] = ok
+    log("confirmation", id=row_id, result="claim_defer_overdue", hours=round(hours, 1), alert_posted=ok)
 
 
 def step_purge(db: Db, dry: bool, counts: dict) -> None:
@@ -411,7 +482,7 @@ def step_digest(db: Db, synced: list[dict], dry: bool) -> None:
 def run(db: Db, dry: bool) -> dict:
     counts = {k: 0 for k in ("intake_synced", "intake_would_sync", "confirm_sent", "confirm_dry_ok", "confirm_skipped",
                              "confirm_failed", "confirm_deferred", "confirm_cooldown_deferred", "confirm_claim_deferred",
-                             "confirm_lock_busy", "confirm_audit_pending",
+                             "confirm_lock_busy", "confirm_claim_defer_overdue", "confirm_audit_pending",
                              "keys_purged", "abandoned")}
     synced = step_intake(db, dry, counts)
     step_confirmations(db, dry, counts)
