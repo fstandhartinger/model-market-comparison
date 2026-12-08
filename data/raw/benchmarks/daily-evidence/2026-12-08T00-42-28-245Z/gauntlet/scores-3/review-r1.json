@@ -1,0 +1,16 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "f645c725f298c709103ab3d93d3e806e062dbcccd3754026180457922b0b881a",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-side hash recomputation (row sha256 b7d382ad...), transport/qualification checks, and file-level artifact SHA verification could not be executed by this read-only review; per packet these are owner-executed, not missing evidence.",
+    "Row protocol text 'output limited to 8K tokens' paraphrases source 'maximum of 8192 tokens'; numerically equivalent, accepted.",
+    "published_at is null; the arXiv publication date itself is not present in the bounded primary excerpt, but no output field depends on it."
+  ],
+  "missing_evidence": []
+}

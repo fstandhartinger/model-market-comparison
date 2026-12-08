@@ -1,0 +1,42 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "desc-glm52-vs-glm53",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / description",
+      "evidence": "description says 'Fuse GLM-5.2's MoE forward pass … top-8 routing' but SPEC.md problem table names problem 01 `glm52_fused_moe` as 'GLM-5.3 Fused MoE (256+shared, top-8) fused; ban Triton/vllm' and the site (SOURCE 4) repeatedly labels the board 'GLM-5.3 Fused MoE'; the zai-claude/glm-5.3 row scores problem 01. The description contradicts the current protocol's model identity.",
+      "repair": "Change description to name GLM-5.3 Fused MoE (256+shared, top-8) as SPEC.md states, or quote SPEC.md's exact label so the description matches the protocol."
+    },
+    {
+      "id": "guard-four-problem-deck",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / version_guard",
+      "evidence": "version_guard says 'the problem must stay in the stated four-problem deck', but SPEC.md says 'Three hard CUDA-only problems', problem 04 (grid_mingru_sps) was retired 2026-11-09, and 'deck stays at three since 2026-11-09'; SOURCE 5 excludes all 04 run_ids as 'problem 04 retired 2026-11-09'. The guard references a superseded four-problem deck.",
+      "repair": "Update version_guard to state the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) and drop the four-problem claim or note the 2026-11-09 retirement."
+    },
+    {
+      "id": "notes-retired-p04-values",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 / scoring.notes",
+      "evidence": "notes assert specific problem-04 cell facts not present anywhere in the packet: 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', 'Opus 5 reaches 196.10% on 04', and 'the `reward_hack` deepseek-claude/deepseek-v4-pro cell on 04 is excluded by both'. The captured leaderboard.json (SOURCE 2) and published_runs.json (SOURCE 5) contain only problems 01-03, problem 04 is retired 2026-11-09 (SPEC.md, SOURCE 5), and none of those values/annotations appear in the supplied primary evidence, so they cannot be verified from the packet.",
+      "repair": "Remove the unverifiable problem-04 cell claims (0.2056, 196.10%, reward_hack) or source them from an in-packet capture; keep only claims the packet supports, e.g. the kinetic-claude/kinetic-0715[1m] suspect 03 cell (peak_fraction 0.0622, annotation_verdict suspect), which matches SOURCE 2."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute the owner's SHA-256 hashes or execute transport/qualification checks; those were owner-performed and treated as binding.",
+    "The description GLM-5.2 vs protocol GLM-5.3 discrepancy may reflect the problem id keeping the historical 'glm52' string while SPEC.md was updated; the row should still match the current protocol's stated label.",
+    "The problem-04 cell values cited in notes might exist in an earlier snapshot not included in this packet; they are unverifiable from supplied evidence."
+  ],
+  "missing_evidence": [
+    "peak_fraction 0.2056 for muse/muse-spark-1.3 [ultra] problem-04 cell (claimed 'bug' in scoring.notes)",
+    "196.10% peak_fraction for Opus 5 on problem 04 (claimed in scoring.notes)",
+    "reward_hack annotation/value for deepseek-claude/deepseek-v4-pro problem-04 cell (claimed excluded in scoring.notes)"
+  ]
+}
