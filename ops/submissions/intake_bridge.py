@@ -63,6 +63,7 @@ COOLDOWN_MAX_DEFER_HOURS = 48  # a cooldown-deferred receipt goes out at the lat
 CLAIM_DEFER_ALERT_HOURS = 24
 ALERT_THREAD = "11"
 ALERT_TO = ("jevbench-auto-intake", "fastlane-sla-20261004")
+BOARD_AUTHOR = "timer:bh-submission-intake"  # the timer has no agent session to infer a board name from
 BENCH_LABEL = {"jevbench": "JevBench", "imagejevbench": "ImageJevBench", "audiojevbench": "AudioJevBench"}
 TOP_N = 10
 
@@ -422,7 +423,8 @@ def post_overdue_alert(row_id: str, hours: float, reason: str) -> bool:
     for to in ALERT_TO:
         cmd += ["--to", to]
     try:
-        result = subprocess.run([*cmd, text], capture_output=True, text=True, timeout=60, check=False)
+        result = subprocess.run([*cmd, text], capture_output=True, text=True, timeout=60, check=False,
+                                env={**os.environ, "AGENT_BOARD_NAME": BOARD_AUTHOR})
     except (OSError, subprocess.SubprocessError):
         return False
     return result.returncode == 0

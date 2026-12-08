@@ -323,7 +323,7 @@ def test_slot_lock_busy_is_counted_apart_and_keeps_the_attempt(env):
 
 def _board_stub(env, rc=0):
     board = env["tmp"] / f"agent-board-{rc}"
-    board.write_text('#!/bin/sh\nprintf "%s\\037" "$@" >> "$BOARD_LOG"; echo >> "$BOARD_LOG"\nexit ' + str(rc) + "\n")
+    board.write_text('#!/bin/sh\nprintf "%s\\037" "$AGENT_BOARD_NAME" "$@" >> "$BOARD_LOG"; echo >> "$BOARD_LOG"\nexit ' + str(rc) + "\n")
     board.chmod(0o755)
     env["env"].update(BH_AGENT_BOARD=str(board), BOARD_LOG=str(env["tmp"] / "board.log"),
                       BH_BRIDGE_CLAIM_STATE=str(env["tmp"] / "claim-state.json"))
@@ -356,7 +356,8 @@ def test_claim_deferral_over_24h_alerts_once_and_keeps_waiting(env):
     assert out["confirm_claim_defer_overdue"] == 1 and out["confirm_claim_deferred"] == 1 and out.get("confirm_sent", 0) == 0
     posts = _board_posts(env)
     assert len(posts) == 1
-    args = posts[0]
+    author, *args = posts[0]
+    assert author == "timer:bh-submission-intake"
     assert args[:4] == ["post", "11", "--kind", "warning"]
     assert ["--to", "jevbench-auto-intake"] == args[4:6] and ["--to", "fastlane-sla-20261004"] == args[6:8]
     assert r[:8] in args[-2] and "@" not in args[-2] and "waiting.owner" not in args[-2]
