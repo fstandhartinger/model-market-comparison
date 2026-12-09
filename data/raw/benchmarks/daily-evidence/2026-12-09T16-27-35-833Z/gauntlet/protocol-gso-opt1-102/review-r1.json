@@ -1,0 +1,23 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "gso::opt1-102 (version_status/version)",
+      "evidence": "SOURCES 1 and 2 (page and leaderboard.json) contain no release/version identifier for this board; metadata only has last_updated and total_tasks, and rows have no version field. Row claims version_status='published' with version='opt1-102', but no maintainer-published identifier is in evidence. Per criterion c2, a page that publishes no release identifier requires version_status='snapshot' and a snapshot-<date> version.",
+      "repair": "Set version_status to 'snapshot' and version to the dated snapshot identity (e.g., snapshot-2026-12-09) for the observed capture; or, if a maintainer-published release identifier appears in the full page, cite it and retain version_status='published'."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute SHA-256 hashes or run transport/qualification checks; I rely on owner-provided hashes and captured excerpts.",
+    "The page excerpt is bounded; if a release identifier exists outside the supplied evidence, the version_status determination would change, but none appears in SOURCE 1 or 2."
+  ],
+  "missing_evidence": []
+}

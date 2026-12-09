@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "42f9c4e121ec6c60cef235d7decaadee63cabb3e4b7a0e749035134607a2cd7b",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "vendor:DeepSeek-V3:longbench::2",
+      "severity": "major",
+      "location": "source.published_at",
+      "evidence": "source.published_at is null in the candidate row. The primary source PDF pages 30-31 contain Table 6 with 'LongBench v2 (Acc.) ... 48.7' but do not provide an arXiv version publication date. retrieved_at (2026-12-09T16:38:54Z) is a retrieval timestamp, not the source date required by criterion c1.",
+      "repair": "Populate source.published_at with the actual arXiv 2412.19437v2 publication date from arXiv metadata (or otherwise provide the source date), then re-review. Do not infer the date."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner separately executes hash verification, transport checks, and qualification checks; I could not perform those operations here. This is a limitation, not a missing numeric source value.",
+    "The numeric score 48.7 exactly matches the DeepSeek V3 column for LongBench v2 (Acc.) in Table 6, and the protocol description matches the source; no other numeric mismatch found."
+  ],
+  "missing_evidence": [
+    "source.published_at (arXiv 2412.19437v2 publication date) is absent; only retrieved_at is provided."
+  ]
+}

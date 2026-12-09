@@ -1,0 +1,65 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "4d3f24a361e2b875c362dbd1b6bcee64f3831b5e87523c241ae3ced284220225",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 6,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 benchmark_id",
+      "evidence": "Primary source only states 'SWE-bench Verified'; the specific snapshot version 'snapshot-2026-09-10' is absent from the captured evidence. The claimed benchmark version cannot be verified against source.",
+      "repair": "Remove the unsupported snapshot qualifier or supply canonical registry evidence that defines snapshot-2026-09-10 for SWE-bench Verified."
+    },
+    {
+      "id": "f2",
+      "severity": "blocker",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 benchmark_id",
+      "evidence": "Primary source only states 'SWE-bench Verified' for Devstral Small 2; the snapshot version 'snapshot-2026-09-10' is not present in the source evidence.",
+      "repair": "Remove the unsupported snapshot qualifier or provide registry evidence for snapshot-2026-09-10."
+    },
+    {
+      "id": "f3",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 source.published_at",
+      "evidence": "Source text includes 'December 9, 2025' as the publication date, but source.published_at is null.",
+      "repair": "Set published_at to '2025-12-09' (or the precise timestamp) from the source text."
+    },
+    {
+      "id": "f4",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 source.published_at",
+      "evidence": "Source text includes 'December 9, 2025' as the publication date, but source.published_at is null.",
+      "repair": "Set published_at to '2025-12-09' (or the precise timestamp) from the source text."
+    },
+    {
+      "id": "f5",
+      "severity": "minor",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 subject.source_id",
+      "evidence": "Source calls the model 'Devstral 2' (123B); it does not contain the 'Instruct' designator. The claimed 'Instruct-2512' suffix is unsupported by primary evidence.",
+      "repair": "Align source_id with source evidence or provide a canonical registry mapping that justifies 'Instruct-2512'."
+    },
+    {
+      "id": "f6",
+      "severity": "minor",
+      "location": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 subject.source_id",
+      "evidence": "Source calls the model 'Devstral Small 2' (24B); it does not contain the 'Instruct' designator. The claimed 'Instruct-2512' suffix is unsupported by primary evidence.",
+      "repair": "Align source_id with source evidence or provide a canonical registry mapping that justifies 'Instruct-2512'."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently verify hash binding or transport/qualification steps; these are owner-executed and outside my execution scope.",
+    "The snapshot-2026-09-10 and 'Instruct' suffix may have a registry basis external to the packet; if such evidence exists it could resolve the findings, but it is not present here."
+  ],
+  "missing_evidence": [
+    "SWE-bench Verified snapshot version 'snapshot-2026-09-10' (claimed in artifact but absent from primary source)",
+    "Model designator 'Instruct' for Devstral 2 / Devstral Small 2 (claimed in source_id but absent from primary source)"
+  ]
+}

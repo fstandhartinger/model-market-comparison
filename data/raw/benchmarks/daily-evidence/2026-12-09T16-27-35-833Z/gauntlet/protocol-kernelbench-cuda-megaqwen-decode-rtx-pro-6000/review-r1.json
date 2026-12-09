@@ -1,0 +1,31 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1-version-guard-four-problem-deck",
+      "severity": "major",
+      "location": "Row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but the current protocol is a three-problem deck: SPEC.md states 'Problem 04 ... was retired 2026-11-09' and leaderboard.json problems list contains only 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode. The guard asserts a task set that the protocol no longer publishes.",
+      "repair": "Change the version_guard to the current three-problem deck (01/02/03) and remove all 'four-problem deck' wording; that identity statement must match the published protocol."
+    },
+    {
+      "id": "f2-stale-problem-04-claims",
+      "severity": "major",
+      "location": "Row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, scoring and notes",
+      "evidence": "The row cites problem 04 data that does not exist in the captured current payload: 'muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04', 'Opus 5 reaches 196.10% on 04', and 'SPS against the 150M peak_sps anchor for 04'. leaderboard.json contains no problem 04 entries, and SPEC.md says problem 04 was retired 2026-11-09. The row's metric/unit text otherwise matches the served 03 scale (peak_fraction x100 from 0.97 to 8.12), but the 04 references misdescribe the current protocol and served data.",
+      "repair": "Remove problem-04 references from scoring and notes, or explicitly mark them as historical pre-retirement data; the row for this board should describe only the current three-problem protocol and the 03_megaqwen_decode cell."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "version_status 'published': the protocol metadata (schema_version 1, generated_from_summary tag v2) does not unambiguously expose a per-board release identifier, and the row's version field 'rtx-pro-6000' is the hardware name rather than a release id; I could not independently settle whether the maintainer publishes a release identifier for this board.",
+    "The row's claim that 'where the ranked list and the validity rule disagree the validity rule wins' is an internal interpretation not directly provable from the captured leaderboard.json; the 03 suspect kinetic-claude/kinetic-0715[1m] cell does appear in the ranked list, consistent with part of the claim.",
+    "I cannot execute hash verification, transport checks, or qualification checks; the owner performs those separately."
+  ],
+  "missing_evidence": []
+}

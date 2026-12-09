@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "fd6bc24b398c651a5af4286b6e41c223960a70594d88fc82cf0fd744f1b1694a",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "ROW vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10; fields benchmark_id and id",
+      "evidence": "Primary source (arXiv 2412.19437v2, PDF pages 30-31) identifies the benchmark only as \"SWE-Bench Verified (OpenAI, 2024d)\" and table row \"SWE Verified (Resolved)\"; no \"snapshot-2026-09-10\" or any snapshot/version date appears. The value 42.0 in Table 6 matches the row's numeric value 42, and the harness \"agentless framework\" is stated, but the claimed benchmark version is unsupported.",
+      "repair": "Remove the unsupported snapshot token from benchmark_id/id, or supply primary evidence that explicitly names \"snapshot-2026-09-10\" as the benchmark version. Update the row id and all dependent identifiers accordingly."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently compute SHA-256 hashes or verify transport/qualification; those checks are owner-executed and outside my read-only scope.",
+    "The source value 42.0 is numerically equal to the row value 42; trailing decimal zero does not constitute a numeric mismatch."
+  ],
+  "missing_evidence": [
+    "A published benchmark version/snapshot identifier for SWE-Bench Verified corresponding to the claimed \"snapshot-2026-09-10\" is absent from the primary evidence."
+  ]
+}

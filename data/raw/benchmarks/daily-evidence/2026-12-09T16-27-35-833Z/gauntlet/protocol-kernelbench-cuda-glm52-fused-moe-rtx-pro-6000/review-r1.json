@@ -1,0 +1,42 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "version_guard",
+      "evidence": "version_guard requires the problem to stay in \"the stated four-problem deck\", but the primary protocol describes a three-problem deck: SPEC.md states \"Three hard CUDA-only problems\", \"Problem 04 ... was retired 2026-11-09\", and \"the deck stays at three since 2026-11-09\"; leaderboard.json problems lists only 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode; published_runs.json repeatedly excludes 04 runs as \"problem 04 retired 2026-11-09\".",
+      "repair": "Reword the guard to reference the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), or drop the deck count entirely, so the identity substantiation does not assert a changed task set."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "scoring.notes",
+      "evidence": "Notes carry retired problem-04 content not present in the captured protocol: \"SPS against the 150M peak_sps anchor for 04\", \"Opus 5 reaches 196.10% on 04\", \"the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)\", and \"the `reward_hack` deepseek-claude/deepseek-v4-pro cell on 04\". SPEC.md and leaderboard.json contain no problem 04, no peak_sps anchor, and no such values; the captured muse/muse-spark-1.3 has only 01/02/03 cells (0.0879/0.0251/0.0333), never 0.2056.",
+      "repair": "Remove the problem-04 references (150M anchor, 196.10% on 04, excluded 04 cells), or replace them with supported current-deck statements, so the scoring narrative matches the three-problem protocol actually served."
+    },
+    {
+      "id": "f3",
+      "severity": "minor",
+      "location": "description",
+      "evidence": "description states \"Fuse GLM-5.2's MoE forward pass\", while SPEC.md names problem 01 as \"GLM-5.3 Fused MoE (256+shared, top-8)\" and the problem slug is glm52_fused_moe; the protocol text says GLM-5.3.",
+      "repair": "Align the description with the protocol's GLM-5.3 Fused MoE naming (or explicitly note the slug/SPEC discrepancy), avoiding an unsupported GLM-5.2 attribution."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "As a read-only critic I cannot compute the owner's SHA-256 hashes or execute transport/qualification checks; those are owner-side verifications and their absence is a limitation, not missing source evidence.",
+    "I could not inspect the per-run audit YAML files or per-shape roofline breakdowns; the row's validity-rule narrative was cross-checked only against leaderboard.json annotation_verdict and per_problem lists present in the packet.",
+    "version_status \"published\" was accepted on the basis that the maintainer publishes the hardware identity RTX_PRO_6000 (published_runs.json) that the row's version copies; this is an interpretation, not a signed release-tag claim."
+  ],
+  "missing_evidence": []
+}

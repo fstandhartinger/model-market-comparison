@@ -1,0 +1,30 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "weirdml::2",
+      "severity": "blocker",
+      "location": "c1: version, identity, scoring.metric",
+      "evidence": "Row claims version \"2\" and scoring.metric \"Average Max Accuracy ... across the 5 iterations ... averaged over all 17 tasks\". SOURCE 1 current protocol says \"WeirdML v3\" with \"11 complex hand-made tasks\" and scoring \"80% normalized area under its line ... plus 20% of its final value\", with effective scores normalized and including hint penalties. No 17-task or 5-iteration max-accuracy rule appears. A changed release version/task set cannot silently reuse the v2 identity.",
+      "repair": "Either change the row identity/version to WeirdML v3 and correct scoring.metric to the 11-task 80/20 normalized-area-plus-final-value rule, or keep this as a separate retained v2 entry and provide v2-specific protocol evidence. Keep unit percent and range [0,100], which agree with SOURCE 3 served values 1.729411764705882..93.57264705882352."
+    },
+    {
+      "id": "weirdml::2",
+      "severity": "major",
+      "location": "c2: superseded_by",
+      "evidence": "SOURCE 1 presents \"WeirdML v3\" as current and lists \"Previous versions: WeirdML v2 · WeirdML v1\", naming v3 as the successor to v2. The row for weirdml::2/version 2 has superseded_by null, which contradicts that naming.",
+      "repair": "Set superseded_by to the registry id of the WeirdML v3 successor board, not a quotation, or provide evidence that this row is not the v2 named as previous on the protocol page. status may remain active given SOURCE 2's 9 changed avg_acc values today."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I did not recompute row/file hashes or execute producer transport/qualification checks; owner-performed hashes and transport/qualification are outside this read-only review.",
+    "The packet provides only the current weirdml.html excerpt and no separate v2 subpage. If weirdml::2 is intended as a distinct v2 board with its own data, the excerpt is insufficient to establish v2's current metric/version, which would also fail c1 as missing evidence rather than direct contradiction."
+  ],
+  "missing_evidence": []
+}

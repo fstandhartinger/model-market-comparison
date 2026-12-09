@@ -1,0 +1,20 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "75a6cca619020c934feaf938297ac9ca65296a8ef720c0de3e44bcd29812f7a3",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hash/transport verification for the source file sha256 9aa7860622381d0ca3ead2f16cc9ce52472b8effa3e9614ede6acdef008282d3 or row canonical hashes; this is a read-only limitation, not a numeric-evidence gap.",
+    "Reference README does not explicitly state which effort/output-length setting was used for TAU2 benches in the table; the protocol string (32,768 tokens, 0.6/0.95/20/MinP 0) is consistent with README best practices but the exact per-task output-length mapping for TAU2 is not independently confirmed by the README."
+  ],
+  "missing_evidence": []
+}

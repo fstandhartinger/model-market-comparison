@@ -1,0 +1,36 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "version_guard-four-problem-deck",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, field version_guard",
+      "evidence": "version_guard requires the problem to stay in a stated four-problem deck, but SPEC.md says 'Hard/Mega stay frozen' and 'deck stays at three since 2026-11-09', Problem 04 retired 2026-11-09; leaderboard.json problems are only 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode; published_runs.json excludes every 04 run as 'problem 04 retired 2026-11-09'.",
+      "repair": "Change the guard to describe the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) and remove the four-problem wording."
+    },
+    {
+      "id": "notes-stale-problem-04-cells",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, field scoring.notes",
+      "evidence": "Notes claim the ranked list still holds a 'bug' muse/muse-spark-1.3 [ultra] cell on 04 (peak_fraction 0.2056), a 'reward_hack' deepseek-claude/deepseek-v4-pro cell on 04, cite 'Opus 5 reaches 196.10% on 04', and mention 'SPS against the 150M peak_sps anchor for 04'. Captured leaderboard.json has no problem 04, ranked_passes cover only 01/02/03, and published_runs.json excludes all 04 runs as retired.",
+      "repair": "Remove or rewrite all problem-04 cell, 150M/peak_sps and 196.10% example claims, or support them with current evidence; describe the cross-check using only the present 01-03 ranked lists."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I could not execute owner hash, transport or qualification checks; row SHA-256 bindings were taken as provided.",
+    "version_status 'published' is accepted on the ground that the maintainer publishes the hardware board label 'RTX PRO 6000'/'RTX_PRO_6000' which the version 'rtx-pro-6000' copies; no explicit release-version tag appears in the sources, so that judgment is interpretive.",
+    "The served-scale and activity summaries (sources 6-7) were used only for the unit/range and status-active judgments as the criteria allow; they were not used to infer metric semantics or version.",
+    "No numeric value is asserted in the row itself, so there was no observation value to compare against leaderboard cells."
+  ],
+  "missing_evidence": []
+}

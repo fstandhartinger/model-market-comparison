@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-08",
+  "collected_at": "2026-12-09",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; rows without both token prices (embeddings) omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -59,6 +59,17 @@
       "api_model_id": "z-ai/glm-5.3-flash"
     },
     {
+      "model_name": "Qwen4 35b A3b",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.06,
+      "output_per_1m_usd": 0.36,
+      "cache_read_per_1m_usd": 0.003,
+      "region": "eu",
+      "api_model_id": "qwen/qwen4-35b-a3b",
+      "notes": "tensorx.ai/pricing qwen/qwen4-35b-a3b; 1M ctx",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Qwen3.8 2.4T A95B",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 2.5,
@@ -67,17 +78,6 @@
       "region": "eu",
       "notes": "tensorx.ai/pricing qwen/qwen3.8-2.4t-a95b; 256K ctx",
       "api_model_id": "qwen/qwen3.8-2.4t-a95b"
-    },
-    {
-      "model_name": "Qwen4 35b A3b",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.06,
-      "output_per_1m_usd": 0.36,
-      "cache_read_per_1m_usd": 0,
-      "region": "eu",
-      "api_model_id": "qwen/qwen4-35b-a3b",
-      "notes": "tensorx.ai/pricing qwen/qwen4-35b-a3b; 1M ctx",
-      "mapping": "derived"
     },
     {
       "model_name": "DeepSeek V4 Pro 0813",
@@ -120,7 +120,7 @@
       "api_model_id": "z-ai/glm-5.2"
     }
   ],
-  "response_sha256": "222cc60d7f292f8bf6832fceacbb401af51808c90fa7907715cf92ef566c73ba",
+  "response_sha256": "bd019c0de382e822e8790725811067b82d0a6d3906f227bcf3631423945d79c3",
   "skipped": [
     "qwen/qwen3-embedding-8b"
   ],
@@ -132,6 +132,8 @@
       "qwen/qwen4-35b-a3b"
     ],
     "removed": [],
-    "price_changed": []
+    "price_changed": [
+      "qwen/qwen4-35b-a3b"
+    ]
   }
 }
