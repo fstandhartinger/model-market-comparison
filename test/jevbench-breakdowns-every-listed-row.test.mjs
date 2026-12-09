@@ -67,7 +67,7 @@ test('fresh-draw rows carry their own draw cells, tagged with the draw; no row o
   if (board.categories.display_min_n === 30) {
     // The v1.8.26 copy release projects the frozen v1.8.25 category rows under a new revision.
     const release = board.published.restated_by;
-    const storedRevision = release === 'v1.8.26' ? 'v1.8.25' : release;
+    const storedRevision = ({ 'v1.8.26': 'v1.8.25', 'v1.8.30': 'v1.8.29' })[release] ?? release;
     const stored = JSON.parse(readFileSync(new URL(`../data/raw/benchmarks/jevbench/v1.8/jevbench-${storedRevision}-categories.json`, import.meta.url)));
     for (const [key, row] of Object.entries(board.categories.systems)) for (const dim of ['topics', 'usecases', 'languages']) {
       const eligible = Object.entries(stored.systems[key]?.[dim] ?? {}).filter(([,cell]) => cell.n >= 30 && (cell.coverage_n ?? cell.n) >= 30).map(([name]) => name).sort();
