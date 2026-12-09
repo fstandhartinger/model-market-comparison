@@ -271,17 +271,24 @@ test('slug boards: every join re-derives from the label, and the refusals are th
   const slugEntries = map.entries.filter((e) => parserFor(e.benchmark_id));
   assert.ok(slugEntries.length >= 300, `slug boards carry joins: ${slugEntries.length}`);
   const observations = dataset.benchmark_results.observations;
+  const retained = json('data/raw/benchmarks/scores.json').observations;
+  const observationFor = (rows, entry) => rows.find((row) => row.benchmark_id === entry.benchmark_id && row.subject.source_id === entry.source_id);
   for (const e of slugEntries) {
-    // Vals publishes the setting it ran in its own row, which the observation retains verbatim, so the
-    // re-derivation reads the same protocol text the join was made from.
-    const o = observations.find((x) => x.benchmark_id === e.benchmark_id && x.subject.source_id === e.source_id);
+    // Vals stores its reasoning setting in the source row. A catalog withdrawal can withhold the
+    // published observation, so recover its protocol from the retained score when needed.
+    const o = observationFor(observations, e) ?? observationFor(retained, e);
     const { family, effort } = parserFor(e.benchmark_id)(e.source_id, e.source_id, o?.protocol ?? '');
+    const variant = effort === 'none' ? 'non-reasoning' : (effort ?? 'default');
     const model = byId.get(e.model_id);
-    assert.ok(model, e.model_id);
+    if (!model) {
+      // The identity map test above checks that the withdrawal withholds or unjoins these rows.
+      // The retained map rule still has to re-derive the exact identity for a future return.
+      assert.ok(o, `${e.source_id}: a missing model has a retained source row`);
+      assert.equal(e.model_id, `${family}::${variant}`, `${e.source_id}: the retained join matches the label and setting`);
+      continue;
+    }
     assert.equal(model.family_key, family, `${e.source_id}: the joined family is the label's own slug`);
-    if (effort && effort !== 'none' && effort !== 'default') assert.equal(model.variant, effort, `${e.source_id}: the joined configuration is the stated setting`);
-    if (effort === 'none') assert.equal(model.variant, 'non-reasoning', 'reasoning off joins only a non-reasoning configuration');
-    if (!effort) assert.equal(model.variant, 'default', 'a label without a setting joins only a default configuration');
+    assert.equal(model.variant, variant, `${e.source_id}: the joined configuration matches the label and setting`);
   }
   // The normalisation is the documented one and nothing more.
   assert.equal(normaliseSlug('muse_spark_1_3'), 'muse-spark-1.3');
