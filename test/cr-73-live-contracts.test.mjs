@@ -147,6 +147,27 @@ test('CR-73.3: buildLiveContractUnits keeps manifest order and one artifact per 
   assert.ok(units[0].sources.every((s) => s.url && s.sha256 && s.content));
 });
 
+test('Coding Agent contract cites and binds the shared parser and comparison evidence', async () => {
+  const [verifier, codingParserSource] = await Promise.all([
+    readFile(new URL('../ops/daily/review-live.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../lib/aa-coding-agents.mjs', import.meta.url), 'utf8'),
+  ]);
+  const dataset = 'aa_coding_current';
+  const pointer = 'comparisons[0].rows[0] compare-only';
+  const row = { row_id: 'aa_coding_current#00001', pointer, staged: { source_id: 'compare-only' },
+    extract: { id: 'compare-only' }, source: { url: 'https://example.test/agents', sha256: 'a'.repeat(64) } };
+  const opts = { verifier, codingParserSource, reviewerSource: 'reviewer',
+    manifest: { datasets: [{ dataset, rows: 1 }], coverage: { required_rows: 1 } },
+    verified: { evidence: { packets: [{ dataset, rows: [row] }] }, report: {} } };
+  const [built] = buildLiveContractUnits(opts);
+  assert.match(built.sources[0].content, /parseCodingAgentsWithEvidence\(receipt.body, staged\)/);
+  assert.ok(built.sources.some(source => source.locator === pointer));
+  assert.equal(built.sources.find(source => source.url === 'repo:lib/aa-coding-agents.mjs').content, codingParserSource);
+  assert.ok(built.fingerprint);
+  const [changed] = buildLiveContractUnits({ ...opts, codingParserSource: codingParserSource + '\n// changed parser' });
+  assert.notEqual(changed.fingerprint, built.fingerprint);
+});
+
 test('live contract examples skip a row whose example would exceed the per-source bound (or_efficiency, 2026-09-20)', () => {
   const verifier = ['const RAW_DEFAULT', 'async function verifyDa(', 'function orModelProjection(', 'function orPageExtracts(',
     'async function verifyOr(', 'async function verifyOrEfficiency(', 'async function verifyChutes(',

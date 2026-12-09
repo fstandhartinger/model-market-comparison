@@ -31,7 +31,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { flightRecords, objects, resolveFlight } from '../../lib/aa-rsc.mjs';
-import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_URL, CODING_AGENT_VERSION, changedCodingAgentVersion, codingAgentPageVersions, codingAgentShrinkRetentionAllowed, parseCodingAgents } from '../../lib/aa-coding-agents.mjs';
+import { CODING_AGENT_FILE, CODING_AGENT_ROSTER_SHRANK, CODING_AGENT_URL, CODING_AGENT_VERSION, changedCodingAgentVersion, codingAgentPageVersions, codingAgentShrinkRetentionAllowed, parseCodingAgents, parseCodingAgentsWithEvidence } from '../../lib/aa-coding-agents.mjs';
 import { parseOpenRouterPage, parseOpenRouterCache, parseOpenRouterRankings } from '../../lib/openrouter-efficiency.mjs';
 import { parseChutesUsage } from '../../lib/chutes-efficiency.mjs';
 import { absentIdentities, classifyBoardAbsence, endpointIdentity, BOARD_REGISTRY_INCONSISTENT } from '../../lib/live-source.mjs';
@@ -511,20 +511,7 @@ async function verifyChutes(rawDir, src, runStart, rows) {
   return { chutes_efficiency: { rows: out.length, window: w } };
 }
 
-// Raw benchmarkRows keyed by source id (duplicates the parser walk for exact
-// per-row extracts; the parser above already validated uniqueness/counts).
-function codingSourceRows(html) {
-  const records = flightRecords(html);
-  const candidates = [];
-  for (const value of records.values()) for (const object of objects(value)) {
-    if (Object.hasOwn(object, 'benchmarkRows')) {
-      const list = resolveFlight(object.benchmarkRows, records);
-      candidates.push(list.map((row) => resolveFlight(row, records)));
-    }
-  }
-  if (candidates.length !== 1) fail(`coding v${CODING_AGENT_VERSION} extracts: expected one benchmarkRows array, got ${candidates.length}`);
-  return new Map(candidates[0].map((row) => [row.id, row]));
-}
+// --- Coding Agent evidence ---------------------------------------------------
 
 // CR-542 (2026-10-23): AA moved the coding-agents page to Coding Agent Index v2.0. The daily withholds
 // today's capture of the pinned version (daily.mjs readCodingAgentVersionChange) and this review would otherwise
@@ -569,15 +556,15 @@ async function verifyCoding(rawDir, src, runStart, rows) {
   const receipt = src.requireGet(CODING_AGENT_URL, `aa coding agents v${CODING_AGENT_VERSION}`);
   const withheld = await verifyWithheldCoding({ staged, src, runStart, receipt });
   if (withheld) return { aa_coding_current: { withheld } };
-  const derived = parseCodingAgents(receipt.body, staged); // floors at the staged count: a shrink fails here
+  const { snapshot: derived, evidenceById } = parseCodingAgentsWithEvidence(receipt.body, staged); // floors at the staged count: a shrink fails here
   eq(staged.version, derived.version, `${label} version`);
   eq(staged.rows, derived.rows, `${label} rows (score/harness/components)`);
   eq(staged.count, derived.count, `${label} count`);
-  const sourceRows = codingSourceRows(receipt.body);
-  const out = staged.rows.map((row, i) => {
-    const extract = sourceRows.get(row.source_id);
-    if (!extract) fail(`${label} row ${row.source_id}: no raw benchmarkRows entry (partial source)`);
-    return { staged: row, extract, source: loc(receipt), pointer: `benchmarkRows[${i}] ${row.source_id}` };
+  const source = loc(receipt);
+  const out = staged.rows.map((row) => {
+    const evidence = evidenceById.get(row.source_id);
+    if (!evidence) fail(`${label} row ${row.source_id}: no raw Coding Agent entry (partial source)`);
+    return { staged: row, extract: evidence.extract, source, pointer: `${evidence.pointer} ${row.source_id}` };
   });
   rows.set('aa_coding_current', out);
   return { aa_coding_current: { rows: out.length, version: staged.version } };
@@ -590,7 +577,7 @@ export const RULES = {
   or: 'staged model = fixed projection of the catalog row + its /endpoints response; prices keep the source $/token string units; provider tag/quantization identity unchanged.',
   or_efficiency: 'model = Flight model-page providerTableEndpointStats (endpoint_tag<-provider_slug exact routing tag, endpoint_id UUID, cache prices ×1e6) + appStats daily window usage; cache cacheHitRate merged ONLY by endpointId; rankings rows = weekly model-chart tokens.',
   chutes_efficiency: 'row = chute/day {chute_id,name,date,total_requests,total_input_tokens,total_output_tokens}; totals are column sums over token-positive rows; ratio = sum(input)/sum(output), never a per-chute mean.',
-  aa_coding_current: `row = benchmarkRows entry {source_id<-id, model_name<-display.model, harness<-agentName, score<-indexScore, components<-evals[].{datasetIndexName,mean.reward,weight}}; score == mean of the 3 component rewards (1e-9); board version locked to ${CODING_AGENT_VERSION}.`,
+  aa_coding_current: `row = benchmarkRows or Harness Comparisons entry {source_id<-id, model_name<-display.model, harness<-agentName, score<-indexScore, components<-evals[].{datasetIndexName,mean.reward,weight}}; score == mean of the 3 component rewards (1e-9); board version locked to ${CODING_AGENT_VERSION}.`,
 };
 
 function packetText(packet, sources) {

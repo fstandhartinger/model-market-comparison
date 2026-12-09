@@ -44,6 +44,8 @@ try {
     if (!verified?.ok || !verified.evidence?.manifest?.coverage?.complete) throw new Error('Live primary-source verification failed');
     const manifest = verified.evidence.manifest;
     const verifier = await readFile('ops/daily/review-live.mjs', 'utf8');
+    const codingParserSource = manifest.datasets.some(({ dataset }) => dataset === 'aa_coding_current')
+      ? await readFile('lib/aa-coding-agents.mjs', 'utf8') : undefined;
     const limit = dailyConcurrency();
     // CR-73.2: the reviewer's own code is part of the reuse key — the packet builder and round
     // budget (gauntlet.mjs), the unit builder (live-contracts.mjs) and the family/price policy
@@ -53,7 +55,7 @@ try {
     const reviewerSource = await Promise.all(['ops/daily/gauntlet.mjs', 'ops/daily/live-contracts.mjs', 'ops/rebuild-2026-09/bin/worker-policy.mjs']
       .map((file) => readFile(file, 'utf8'))).then((parts) => parts.join(''))
       .catch((error) => { console.warn(`WARN reuse disabled for this stage: ${error.message}`); return null; });
-    const units = buildLiveContractUnits({ manifest, verified, verifier, reviewerSource });
+    const units = buildLiveContractUnits({ manifest, verified, verifier, codingParserSource, reviewerSource });
     // CR-73.3: the active source contract reviews are independent and each writes only its own
     // gauntlet directory, so they share the waiting; every decision below stays in
     // manifest order (see ops/daily/live-contracts.mjs).
