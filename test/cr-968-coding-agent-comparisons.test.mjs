@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CODING_AGENT_VERSION, CODING_AGENT_CONTRACTS, parseCodingAgents } from '../lib/aa-coding-agents.mjs';
+import { CODING_AGENT_VERSION, CODING_AGENT_CONTRACTS, parseCodingAgents, parseCodingAgentsWithEvidence } from '../lib/aa-coding-agents.mjs';
 
 // Synthetic observations: a source layout move must preserve the roster and every validation gate.
 const rows = Array.from({ length: 15 }, (_, i) => ({
@@ -27,6 +27,16 @@ test('comparison references resolve and identical cross-section observations cou
   const html = page(rows, [{ modelSlug: 'fixture', modelName: 'Fixture', rows: ['$c'] }])
     + `<script>self.__next_f.push(${JSON.stringify([1, `c:${JSON.stringify(rows[0])}\n`])})</script>`;
   assert.equal(parseCodingAgents(html, previous()).count, 15);
+});
+
+test('live review can cite the exact source extract and pointer for every collected row', () => {
+  const html = page(rows.slice(0, 13), [{ modelSlug: 'fixture', modelName: 'Fixture', rows: [rows[0], '$c', rows[14]] }])
+    + `<script>self.__next_f.push(${JSON.stringify([1, `c:${JSON.stringify(rows[13])}\n`])})</script>`;
+  const { snapshot, evidenceById } = parseCodingAgentsWithEvidence(html, previous());
+  assert.deepEqual(snapshot, previous());
+  assert.deepEqual([...evidenceById.keys()], snapshot.rows.map(row => row.source_id));
+  assert.deepEqual(evidenceById.get(rows[0].id), { extract: rows[0], pointer: 'benchmarkRows[0]' });
+  assert.deepEqual(evidenceById.get(rows[13].id), { extract: rows[13], pointer: 'comparisons[0].rows[1]' });
 });
 
 test('missing comparison rows still fail the original roster minimum', () => {
