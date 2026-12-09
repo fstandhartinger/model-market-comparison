@@ -65,8 +65,15 @@ class RegistryTests(unittest.TestCase):
         image = no.prompt_text(RID, {"benchmarks": ["imagejevbench"]}, **kwargs)
         text = no.prompt_text(RID, {"benchmarks": ["jevbench"]}, **kwargs)
         self.assertIn(patch, image)
-        self.assertIn("before\nreserving or creating a provider instance", image)
-        self.assertIn("Custody checks the package before issuing the word", image)
+        self.assertIn("before reserving or creating a provider instance", image)
+        self.assertIn("proceed only on PASS", image)
+        self.assertIn("verify the archive\nand manifest on the pod", image)
+        for prompt in (text, image):
+            self.assertIn("draw's eligibility and one-use checks pass", prompt)
+            self.assertIn("enforce network isolation", prompt)
+            self.assertIn("tear down by exact pod ID", prompt)
+            self.assertNotIn("custody_word.py", prompt)
+            self.assertNotIn("before issuing the word", prompt)
         self.assertNotIn(patch, text)
 
     def test_generator_hint_only_for_registered_repos(self) -> None:

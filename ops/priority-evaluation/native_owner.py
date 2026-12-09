@@ -482,13 +482,13 @@ def prompt_text(rid: str, order: dict[str, Any], *, reason: str, deadline: str, 
         image_preflight = """
 ## Scored native ImageJevBench input
 
-Copy custody's reviewed `paid_image_input.py` into the per-order kit root and include it in the kit
-checksum list before review and custody authorization. For the archive-based native controller, use the installed
+Copy the reviewed `paid_image_input.py` into the per-order kit root and include it in the kit
+checksum list before review. For the archive-based native controller, use the installed
 `~/.local/share/priority-evaluation/native-image-launch-preflight.patch` as the controller delta.
 Use the same bound staging directory and archive, manifest, file and item pins that the scored stage uses.
-Custody checks the package before issuing the word. In the scored launcher, run the local preflight before
-reserving or creating a provider instance and proceed only on PASS. The public smoke has no sealed input.
-Retain the exact-run custody word, network cut and the on-pod archive and manifest checks.
+Run the local preflight in the scored launcher before reserving or creating a provider instance and
+proceed only on PASS. Use public inputs for the smoke. Keep the network cut and verify the archive
+and manifest on the pod.
 """
     try:
         reviewed = reviewed_native_prep(order, order_dir)
@@ -580,7 +580,7 @@ Your board name also answers to @fastlane-eval-{ref}. Post on thread #11 that yo
   current and naming the order id {ref}; a stale or FINAL DONE job without delivery re-opens the urgent card.
 {supplement}{image_preflight}
 
-## Plan (keep every existing gate)
+## Plan
 1. {review_basis} Do not redo a clean source review that already passed
    (review/CODE-REVIEW.md), but do review any customer code you will run.
 2. Runtime: a matching reviewed supplement with unchanged pins needs no PR: after step 3 freezes the recipe run
@@ -589,19 +589,17 @@ Your board name also answers to @fastlane-eval-{ref}. Post on thread #11 that yo
    ops/priority-evaluation/install-worker.sh from main.
 3. Write the hand-built bundle (POD-RECIPE, RUNTIME gpu_pod credential none, MEASUREMENT-META) into the order
    trusted-runner/, freeze it with autopickup.freeze_runner_bundle, independent review -> review/NATIVE-SOURCE-REVIEW.md.
-4. Public smoke (no custody GO: the kit's packet check gates it), then ONE measurement on a company cloud the current
-   DECISIONS allow for sealed input (#80212: Verda, UpCloud, Hetzner, RunPod Secure, Shadeform tier-1; never Lium,
-   marketplace hosts or Katowice). Caps come from the installed paid-lane-caps.json (`python3 paid_lane_caps.py` prints
-   them; today USD 5/h, USD 50 per order, TTL 3 h); gpu-pod-guard reservation, exact-ID teardown. Accept any SKU variant
-   of the approved GPU under the hourly cap (e.g. Verda .CC). Lean process (DECISIONS gr2-speed-board-jev-lean-1124,
-   jobs/jevbench-item-reserve-20261007/LEAN-PROCESS.md): ask custody for ONE word on the final runtime set
-   (custody_word.py; valid until the run deadline, up to 24 h). Keep caps, prices, SKU, device and deadlines in a config
-   file named in the word's config globs, so a change is a `recheck`, not a new word. Your kit must accept a GO valid
-   for up to 24 h. Broker tools (gpu-pod-guard etc.): record their sha at launch; if your kit pins one, keep that pin in
-   the config globs so a broker update is a `recheck`, not a rebuild plus new words.
+4. Run the kit's packet check and public smoke with public inputs. Start the production measurement as soon as the
+   reviewed runtime matches the frozen inputs and the draw's eligibility and one-use checks pass. Use the reviewed
+   launcher, its eligible company cloud and the current sealed-data policy in `/home/flori/AGENTS.d/jevbench.md`.
+   Apply the installed paid caps (`python3 paid_lane_caps.py`), reserve through gpu-pod-guard, enforce network isolation
+   and tear down by exact pod ID. Record the runtime and broker-tool digests and one line of aggregate sealed-use
+   evidence. If an older launcher still expects a handoff approval, report that dependency to Fast Lane SLA and use
+   the applicable reviewed launch path for the order (Florian's 6 Dec decision, board #129527).
 {delivery}
 Never write a refund decision; refunds need Florian's button.
-Escalate on #11 (deputy) early if a gate stalls > 1 h. Send Florian nothing unless a money/refund decision is needed.
+Report a failed launch check and its smallest fix to the responsible owner on #11. Use the existing SLA escalation
+and customer update flow.
 """
 
 
