@@ -73,10 +73,10 @@ export default function PrivacyPage() {
       interest in understanding site use (Art. 6(1)(f) GDPR). The Umami service retains collected analytics data
       indefinitely unless we delete it manually. The first-party daily page totals described above are deleted after
       13 months.</p>
-    <p className="mt-2">Use links to decisionmodels.io pass through our server, which counts the click in our self-hosted
-      analytics like a page view and adds the day of the click to the link. For this click count we record the model,
-      link type and click day. If your browser sends Global Privacy Control or Do Not Track, this click is not counted
-      and no day is added.</p>
+    <p className="mt-2">We count clicks on Use links to decisionmodels.io in our self-hosted analytics to understand
+      which links are useful. Our server sends the page category, model and link type, and excludes the visitor&apos;s IP
+      address and browser User-Agent from this event. Global Privacy Control and Do Not Track exclude the click from
+      these analytics.</p>
     <p className="mt-2">The priority-evaluation banner separately sends three interaction counts to the same
       self-hosted Umami service: when the banner appears, when its request link is used, and when it is dismissed.
       The event payload contains only the event name and whether the visitor was on a JevBench or ImageJevBench page;

@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { handleUseGo } from "../../../lib/use-go.mjs";
 
-// First-party redirect for the Use links to decisionmodels.io; see lib/use-go.mjs (privacy rules, day label, click event).
+// First-party redirect for the Use links to decisionmodels.io; see lib/use-go.mjs (privacy rules and click event).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 

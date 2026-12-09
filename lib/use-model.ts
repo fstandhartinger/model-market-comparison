@@ -46,7 +46,7 @@ export const useModelPage = (benchmark: UseModelBenchmark): 'jev-models' | 'imag
 
 /** What the Use links render: our own first-party redirect /go/use (funnel measurement S1, lib/use-go.mjs). It validates the
  *  target against the decisionmodels.io allowlist, records the click server-side and answers 302 to
- *  useModelHref(...) plus the UTC day label `dmd` (none under GPC/DNT). Nothing is stored on the visitor's device. The fragment (#dedicated, ...) travels inside `to`. */
+ *  useModelHref(...). The redirect keeps the existing campaign parameters and a valid fragment. */
 export function useModelGoHref(key: string, benchmark: UseModelBenchmark, target: UseModelTarget = 'hub'): string {
   return `/go/use?to=${encodeURIComponent(useModelHref(key, benchmark, target))}&m=${encodeURIComponent(key)}&p=${useModelPage(benchmark)}&t=${target}`;
 }
