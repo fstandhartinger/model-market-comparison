@@ -31,8 +31,8 @@ const VERIFIER_SECTIONS = {
   // The critic needs the projection's nullable defaults as well as its equality check.
   or: ['function orModelProjection(', 'function orPageExtracts('],
   or_efficiency: ['async function verifyOrEfficiency(', 'async function verifyChutes('],
-  chutes_efficiency: ['async function verifyChutes(', '// Raw benchmarkRows'],
-  aa_coding_current: ['function codingSourceRows(', '// --- evidence packets'],
+  chutes_efficiency: ['async function verifyChutes(', '// --- Coding Agent evidence'],
+  aa_coding_current: ['// --- Coding Agent evidence', '// --- evidence packets'],
 };
 
 const exampleContent = (r) => JSON.stringify({ row_id: r.row_id, staged: r.staged, primary: r.extract });
@@ -40,7 +40,7 @@ const exampleContent = (r) => JSON.stringify({ row_id: r.row_id, staged: r.stage
 /**
  * Build one review unit per dataset — pure, in manifest order, no worker call.
  */
-export function buildLiveContractUnits({ manifest, verified, verifier, reviewerSource = null, now = () => new Date().toISOString() }) {
+export function buildLiveContractUnits({ manifest, verified, verifier, codingParserSource, reviewerSource = null, now = () => new Date().toISOString() }) {
   return manifest.datasets.map((dataset) => {
     const packets = verified.evidence.packets.filter((p) => p.dataset === dataset.dataset);
     const allRows = packets.flatMap((p) => p.rows);
@@ -65,6 +65,12 @@ export function buildLiveContractUnits({ manifest, verified, verifier, reviewerS
       { url: 'execution:review-live', sha256: sha256(JSON.stringify(verified.report)), retrieved_at: now(), locator: dataset.dataset, content: JSON.stringify({ run_started_at: verified.report.run?.first_receipt, dataset, execution_report: verified.report, complete_coverage: manifest.coverage }) },
       ...examples.map((r) => ({ ...r.source, locator: r.pointer, content: exampleContent(r) })),
     ];
+    let codingParserHash = null;
+    if (dataset.dataset === 'aa_coding_current') {
+      if (!codingParserSource) throw new Error('Missing reviewed Coding Agent parser source');
+      codingParserHash = sha256(codingParserSource);
+      sources.push({ url: 'repo:lib/aa-coding-agents.mjs', locator: 'Coding Agent parser and row evidence', content: codingParserSource, sha256: codingParserHash, retrieved_at: now() });
+    }
     // CR-73.2: what this unit's review actually depends on, with every run-varying field left
     // out. The packet also carries timestamps, receipt file paths and the execution report's
     // run window — all of which differ on every run while saying nothing new about the data —
@@ -79,6 +85,7 @@ export function buildLiveContractUnits({ manifest, verified, verifier, reviewerS
         criteria: LIVE_CONTRACT_CRITERIA.map((c) => ({ id: c.id, text: c.text })),
         required_rows: dataset.rows,
         verifier_sha256: sha256(verifier),
+        ...(codingParserHash && { coding_parser_sha256: codingParserHash }),
         // The code that *asks* the question, not only the code that produced the answer: the packet
         // builder, the round budget, the family-separation rule and the unit builder all shape what
         // a critic is shown. Without it (`reviewerSource: null`) a unit gets no fingerprint at all

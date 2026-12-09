@@ -511,6 +511,8 @@ async function verifyChutes(rawDir, src, runStart, rows) {
   return { chutes_efficiency: { rows: out.length, window: w } };
 }
 
+// --- Coding Agent evidence ---------------------------------------------------
+
 // CR-542 (2026-10-23): AA moved the coding-agents page to Coding Agent Index v2.0. The daily withholds
 // today's capture of the pinned version (daily.mjs readCodingAgentVersionChange) and this review would otherwise
 // fail re-deriving the pinned version from a page that states another one (CR-545 pinned the collector to v2.0). As with D255.2 the withheld path is proven from the captured
