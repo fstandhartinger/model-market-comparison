@@ -69,8 +69,10 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("proceed only on PASS", image)
         self.assertIn("verify the archive\nand manifest on the pod", image)
         for prompt in (text, image):
-            self.assertIn("draw's eligibility and one-use checks pass", prompt)
-            self.assertIn("enforce network isolation", prompt)
+            self.assertIn("use only public inputs for the smoke", prompt)
+            self.assertIn("input digests with the exact frozen packet that passed review", prompt)
+            self.assertIn("verify draw eligibility and one-use admission", prompt)
+            self.assertIn("verify the network cut before staging any sealed inputs", prompt)
             self.assertIn("tear down by exact pod ID", prompt)
             self.assertNotIn("custody_word.py", prompt)
             self.assertNotIn("before issuing the word", prompt)

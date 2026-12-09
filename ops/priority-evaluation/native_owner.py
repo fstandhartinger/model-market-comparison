@@ -589,11 +589,12 @@ Your board name also answers to @fastlane-eval-{ref}. Post on thread #11 that yo
    ops/priority-evaluation/install-worker.sh from main.
 3. Write the hand-built bundle (POD-RECIPE, RUNTIME gpu_pod credential none, MEASUREMENT-META) into the order
    trusted-runner/, freeze it with autopickup.freeze_runner_bundle, independent review -> review/NATIVE-SOURCE-REVIEW.md.
-4. Run the kit's packet check and public smoke with public inputs. Start the production measurement as soon as the
-   reviewed runtime matches the frozen inputs and the draw's eligibility and one-use checks pass. Use the reviewed
-   launcher, its eligible company cloud and the current sealed-data policy in `/home/flori/AGENTS.d/jevbench.md`.
-   Apply the installed paid caps (`python3 paid_lane_caps.py`), reserve through gpu-pod-guard, enforce network isolation
-   and tear down by exact pod ID. Record the runtime and broker-tool digests and one line of aggregate sealed-use
+4. Run the kit's packet check and use only public inputs for the smoke. Before production, compare the actual runtime
+   and input digests with the exact frozen packet that passed review, and verify draw eligibility and one-use admission.
+   Use the reviewed launcher, its eligible company cloud and the current sealed-data policy in
+   `/home/flori/AGENTS.d/jevbench.md`. Apply the installed paid caps (`python3 paid_lane_caps.py`), reserve through
+   gpu-pod-guard and verify the network cut before staging any sealed inputs on the pod. Start the measurement as soon
+   as these checks pass and tear down by exact pod ID. Record one line of aggregate sealed-use
    evidence. If an older launcher still expects a handoff approval, report that dependency to Fast Lane SLA and use
    the applicable reviewed launch path for the order (Florian's 6 Dec decision, board #129527).
 {delivery}
