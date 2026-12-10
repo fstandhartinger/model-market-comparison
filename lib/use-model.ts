@@ -41,14 +41,9 @@ export function useModelHref(key: string, benchmark: UseModelBenchmark, target: 
   return `${USE_MODEL_HUB}/${slug}?ref=${benchmark}&utm_source=benchmarkheaven&utm_medium=use-button&utm_campaign=bh-use-button&utm_content=${encodeURIComponent(slug)}${hash}`;
 }
 
-/** Page key of the click record: the board page the Use link sits on. */
-export const useModelPage = (benchmark: UseModelBenchmark): 'jev-models' | 'image-jev-bench' => benchmark === 'imagejevbench' ? 'image-jev-bench' : 'jev-models';
-
-/** What the Use links render: our own first-party redirect /go/use (funnel measurement S1, lib/use-go.mjs). It validates the
- *  target against the decisionmodels.io allowlist, records the click server-side and answers 302 to
- *  useModelHref(...). The redirect keeps the existing campaign parameters and a valid fragment. */
+/** First-party redirect. The destination itself supplies the model, referral and link type. */
 export function useModelGoHref(key: string, benchmark: UseModelBenchmark, target: UseModelTarget = 'hub'): string {
-  return `/go/use?to=${encodeURIComponent(useModelHref(key, benchmark, target))}&m=${encodeURIComponent(key)}&p=${useModelPage(benchmark)}&t=${target}`;
+  return `/go/use?to=${encodeURIComponent(useModelHref(key, benchmark, target))}`;
 }
 
 /** One-line disclosure shown in the hover panel and under each ranking while the entry is visible. */

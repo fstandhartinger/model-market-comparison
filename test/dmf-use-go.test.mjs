@@ -9,7 +9,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const CHROME = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
 const TARGET = 'https://decisionmodels.io/models/qwen3-8b?ref=jevbench&utm_source=benchmarkheaven&utm_medium=use-button&utm_campaign=bh-use-button&utm_content=qwen3-8b#dedicated';
 const goUrl = (over = {}) => {
-  const q = new URLSearchParams({ to: TARGET, m: 'qwen3-8b', p: 'jev-models', t: 'dedicated', ...over });
+  const q = new URLSearchParams({ to: TARGET, ...over });
   for (const [k, v] of Object.entries(over)) if (v === null) q.delete(k);
   return `http://localhost:3000/go/use?${q}`;
 };
@@ -57,7 +57,7 @@ test('allowlist: only the known attribution parameters survive; a smuggled day l
 });
 
 test('bad targets answer 400 without redirect, without event and log only bad_target', () => {
-  for (const bad of [{ to: 'https://evil.com/' }, { to: null }, { m: 'a b' }, { m: null }, { p: 'admin' }, { t: 'evil' }]) {
+  for (const bad of [{ to: 'https://evil.com/' }, { to: null }, { to: '/models/x' }]) {
     const { response, sent, logs } = run(req(goUrl(bad)));
     assert.equal(response.status, 400);
     assert.equal(response.headers.get('location'), null);
@@ -83,9 +83,10 @@ test('redirect preserves the destination and campaign labels', async () => {
   assert.equal(sent.length, 1);
 });
 
-test('a destination without campaign parameters keeps only its fragment', () => {
-  const { response } = run(req(goUrl({ to: 'https://decisionmodels.io/models/x#api' })));
+test('a destination without campaign parameters keeps its fragment and redirects without measurement', () => {
+  const { response, sent } = run(req(goUrl({ to: 'https://decisionmodels.io/models/x#api' })));
   assert.equal(response.headers.get('location'), 'https://decisionmodels.io/models/x#api');
+  assert.equal(sent.length, 0);
 });
 
 test('a smuggled dmd (or other per-click value) in `to` is dropped: the redirect preserves only accepted parameters', () => {
@@ -114,10 +115,24 @@ test('click event carries link metadata and a fixed service user agent', async (
   assert.deepEqual(clickPayload({ website: 'w', hostname: 'h', page: 'image-jev-bench', model: 'm', target: 'hub' }).payload.url, '/image-jev-bench');
 });
 
-test('a failing or hanging analytics call never fails the redirect', async () => {
-  const { response, deferred } = run(req(), { fetchImpl: async () => { throw new Error('umami down'); } });
+test('only navigation resolves event fields, even if an old link also sends measurement parameters', () => {
+  const img = 'https://decisionmodels.io/models/image-model?ref=imagejevbench&utm_content=other-slug';
+  const { response, sent } = run(req(goUrl({ to: img, m: 'old-key', p: 'jev-models', t: 'api' })));
+  assert.equal(response.headers.get('location'), img);
+  const event = JSON.parse(sent[0].init.body).payload;
+  assert.equal(event.url, '/image-jev-bench');
+  assert.deepEqual(event.data, { model: 'image-model', target: 'hub' });
+  assert.equal(run(req(goUrl({ to: img + '#unrecognized' }))).sent.length, 0);
+});
+
+test('a failed, rejected or hanging analytics call never fails the redirect', async () => {
+  const { response, deferred, logs } = run(req(), { fetchImpl: async () => { throw new Error('umami down'); } });
   assert.equal(response.status, 302);
   await Promise.all(deferred);
+  assert.ok(logs.some((log) => log.outcome === 'analytics_failed'));
+  const rejected = run(req(), { fetchImpl: async () => new Response(null, { status: 400 }) });
+  await Promise.all(rejected.deferred);
+  assert.ok(rejected.logs.some((log) => log.outcome === 'analytics_rejected' && log.status === 400));
   // The response is returned synchronously: it can never wait for the analytics promise.
   const never = new Promise(() => {});
   const hung = run(req(), { fetchImpl: () => never });
@@ -164,17 +179,17 @@ test('unknown host or missing analytics configuration: redirect without an event
 
 test('log line carries event, outcome, model, page and never IP, user agent or address', () => {
   const { response, logs } = run(req());
-  assert.deepEqual(logs, [{ event: 'use_go', outcome: 'redirect', model: 'qwen3-8b', page: 'jev-models' }]);
+  assert.deepEqual(logs, [{ event: 'use_go', outcome: 'redirect', model: 'qwen3-8b', page: 'jev-models', target: 'dedicated' }]);
   assert.equal(response.headers.get('location'), TARGET);
   const text = JSON.stringify(logs);
   for (const secret of ['203.0.113.10', 'Mozilla', '261205', 'dmd', 'decisionmodels', 'utm_']) assert.ok(!text.includes(secret), secret);
   const bad = run(req(goUrl({ to: 'https://evil.com/<script>', m: '<x>' })));
-  assert.deepEqual(bad.logs, [{ event: 'use_go', outcome: 'bad_target', model: null, page: 'jev-models' }]);
+  assert.deepEqual(bad.logs, [{ event: 'use_go', outcome: 'bad_target' }]);
   const out = [];
   const original = console.log;
   console.log = (line) => out.push(line);
   try { handleUseGo(req(goUrl(), { dnt: '1' }), { website: 'w', fetchImpl: async () => {} }); } finally { console.log = original; }
-  assert.deepEqual(JSON.parse(out[0]), { event: 'use_go', outcome: 'optout', model: 'qwen3-8b', page: 'jev-models' });
+  assert.deepEqual(JSON.parse(out[0]), { event: 'use_go', outcome: 'optout' });
 });
 
 test('route, links, robots and middleware are wired as specified', async () => {
@@ -183,7 +198,7 @@ test('route, links, robots and middleware are wired as specified', async () => {
   ]);
   assert.match(route, /export async function GET\(request: Request\)/);
   assert.match(route, /handleUseGo\(request/);
-  assert.match(lib, /return `\/go\/use\?to=\$\{encodeURIComponent\(useModelHref\(key, benchmark, target\)\)\}&m=\$\{encodeURIComponent\(key\)\}&p=\$\{useModelPage\(benchmark\)\}&t=\$\{target\}`;/);
+  assert.match(lib, /return `\/go\/use\?to=\$\{encodeURIComponent\(useModelHref\(key, benchmark, target\)\)\}`;/);
   assert.equal((button.match(/useModelGoHref\(/g) ?? []).length, 3, 'button, option list and "all options" link');
   assert.doesNotMatch(button, /useModelHref\(/, 'no Use link goes to decisionmodels.io directly');
   assert.doesNotMatch(button, /use-model-event|sendBeacon|track\(/, 'no client-side click relay (it would double count)');
@@ -195,10 +210,10 @@ test('route, links, robots and middleware are wired as specified', async () => {
 
 test('privacy page carries the legal sentence for Use links, in the Visitor statistics section, with a current date', async () => {
   const page = (await read('../app/privacy/page.tsx')).replace(/\s+/g, ' ');
-  const disclosure = 'We count clicks on Use links to decisionmodels.io in our self-hosted analytics';
+  const disclosure = 'We count eligible clicks on Use links to Decision Models';
   assert.ok(page.includes(disclosure));
-  assert.ok(page.includes('page category, model and link type'));
-  assert.ok(page.includes('Global Privacy Control and Do Not Track exclude the click from these analytics'));
+  assert.ok(page.includes('page category, selected model and link type'));
+  assert.ok(page.includes('Global Privacy Control or Do Not Track skips the click analytics event'));
   assert.ok(page.indexOf(disclosure) > page.indexOf('id="visitor-statistics"'));
   assert.ok(page.indexOf(disclosure) < page.indexOf('Accounts (Sign in with Google)'));
   // placeholder date: must be set to the actual publication date before release (see PR body)
