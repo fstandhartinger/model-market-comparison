@@ -13,7 +13,8 @@ import { JevBenchV16Board, JEV_BOARD_REVISIONS } from './JevBenchV16Board';
 import { JevBenchReleaseVersionNav } from './JevBenchReleaseVersionNav';
 import { JevBenchApiAddendumCoverage } from './JevBenchApiAddendumCoverage';
 import { jevLiveAllArtifact } from '../lib/jevbench-cohort-merge.mjs';
-import { assembleJevBoard } from '../lib/jevbench-live-board.mjs';
+import { assembleJevBoard, readChainLatestRelease } from '../lib/jevbench-live-board.mjs';
+import { jevbenchRelease } from '../lib/jevbench-releases.mjs';
 import { JevReleaseHistory } from './JevReleaseHistory';
 
 type ReleaseData = Awaited<ReturnType<typeof readJevbenchV161Release>>;
@@ -29,7 +30,7 @@ export async function JevBenchV16ReleaseRoute({ live = false, release, versionPa
   const board = await assembleJevBoard({ release: { artifact: release_, categories: releaseCategories, carry: releaseCarry }, previous, live, apiA4 });
   const merged = board.merged as typeof release_;
   const categories = board.categories as typeof releaseCategories;
-  const published = board.published as typeof release_;
+  const published = board.published as typeof release_ & { restated_by?: string };
   const publishedCarry = board.publishedCarry as typeof releaseCarry;
   const addenda = board.addenda;
   // v1.7.12: the method footer also hashes the live cell supplement.
@@ -61,11 +62,15 @@ export async function JevBenchV16ReleaseRoute({ live = false, release, versionPa
   const cohortRows = artifact.systems.filter((s) => (s as { draw?: unknown }).draw && s.ranked).length;
   // Ranked systems per group on the merged board, independent of the current preset.
   const groupCounts = { open: published.systems.filter((s) => s.ranked && !isApi(s)).length, api: published.systems.filter((s) => s.ranked && isApi(s)).length };
-  const updated = [...artifact.systems.map((s) => (s as { last_measured_on?: string }).last_measured_on ?? ''), JEV_BOARD_REVISIONS[0].date].sort().at(-1);
+  const latestRelease = live ? published.restated_by ?? await readChainLatestRelease(release_.revision) : undefined;
+  const releaseDate = jevbenchRelease(latestRelease)?.date;
   // Florian 10 Oct 2026: one board, a filter on top, one line of text per idea; details live under "How it works".
   if (live) return <>
     <header className="bh-page-head" data-bh-jev16-release-header data-bh-jev16-live="true" data-bh-jev-board-scope={scope}>
-      <div className="bh-eyebrow flex flex-nowrap items-center" data-bh-jev-frozen-version>{(board as { method?: unknown }).method ? <>JevBench · {jevMethodLabel(published)} · updated {updated}</> : <>JevBench · board {JEV_BOARD_REVISIONS[0].version} · updated {updated}</>}</div>
+      <div className="bh-eyebrow" data-bh-jev-frozen-version>
+        JevBench{(board as { method?: unknown }).method ? <> · {jevMethodLabel(published)}</> : null} · {latestRelease}
+        {releaseDate && <> released <time dateTime={releaseDate}>{releaseDate}</time></>}
+      </div>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">{scope === 'api' ? 'JevBench — hosted decision API benchmark' : scope === 'all' ? 'JevBench — all decision models' : 'JevBench — decision model benchmark & leaderboard'}</h1>
       <p className="mt-2 max-w-3xl text-lg" data-bh-jev-own>A <b>benchmark for AI decision models</b>: state and rubric in, typed answer out. We compare accuracy, calibration, latency and cost, independently of TypeSafe AI.</p>
       <p className="bh-muted mt-3 max-w-4xl text-xs leading-relaxed" data-bh-jev-meta>
