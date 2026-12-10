@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks, field version_status",
+      "evidence": "Row claims version_status=\"published\", meaning the maintainer publishes a release identifier that version \"40-tasks\" copies. Sources 1-3 show no release identifier for the board: the page/README state '40 tasks across 10 scientific domains' and 'Tasks-40' but publish no versioned release id (no vX.Y or similar). Per criterion c2, a protocol page that publishes no release identifier supports \"snapshot\", and \"published\" is a mismatch only then — which is the case here.",
+      "repair": "Change version_status to \"snapshot\" and set version to the dated identity snapshot-<date> for the methodology observed on the capture date, or supply primary evidence of a published release identifier that \"40-tasks\" transcribes."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-executed hash and transport/qualification checks (row sha256 c5fdb566..., source sha256s, producer receipt) are not executable by this read-only reviewer; treated as owner responsibility, not missing evidence.",
+    "c1 identity check: README confirms the base repository holds exactly 40 tasks in 10 domains (4 per domain matching the row's listed domains) and the guard's described scoring text (50 = matches paper; 70+ = surpass per README; page says 100 = surpasses) matches the row's scoring.notes, but the exact 40 task ids themselves are not enumerated in the packet, so per-id continuity cannot be verified directly.",
+    "app.js ranking claim (plain mean of scored tasks, filtered Number.isFinite, no zero-filling) matches SOURCE 2 exactly.",
+    "c1 scale: served values (21 finite values, 12.41–21.12) fall within the row's range [0,100]; no contradiction. That summary settles nothing about metric meaning beyond this bound check per criterion.",
+    "c2 status: SOURCE 4 nonzero changed values (10) is affirmative evidence for status \"active\"; superseded_by null matches, as no source names a successor board."
+  ],
+  "missing_evidence": []
+}

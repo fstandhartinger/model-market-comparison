@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 field version_status",
+      "evidence": "Row claims version_status \"published\" with version \"rtx-pro-6000\". Criterion c2 requires that \"published\" means the maintainer publishes a release identifier for this board and the version copies it. SOURCES 2-5 show the maintainer publishes no board release identifier: leaderboard.json has only schema_version 1 and environment v2_containerized; SPEC.md gives only a last-updated date 2026-11-09; no release identifier that \"rtx-pro-6000\" copies appears anywhere. Per c2, a page publishing no release identifier supports \"snapshot\" (snapshot-<date>), and \"published\" without one is a mismatch.",
+      "repair": "Set version_status to \"snapshot\" and version to snapshot-<date> of the frozen methodology, unless the maintainer release identifier the version is claimed to copy can be cited from the packet (none is present)."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000 field version_guard",
+      "evidence": "version_guard states the problem \"must stay in the stated four-problem deck\". SPEC.md (SOURCE 3) states \"Three hard CUDA-only problems\" and \"the deck stays at three since 2026-11-09\"; problem 04 was retired 2026-11-09, and SOURCE 2 problems array lists exactly three problems (01, 02, 03). The guard describes a deck that no longer exists.",
+      "repair": "Change the guard to reference the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), matching SPEC.md."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "SOURCE 7 summary reports served peak_fraction scale as 4.11-11.3 (31 values), while SOURCE 2 payload serves fractions 0.0411-1.3619. Criterion c1 makes SOURCE 7 admissible for exactly the unit/range judgement; on that basis the row's unit \"percent of roofline\", range [0,null] and x100 storage are consistent (best 11.3 matches sonnet-5-5 0.113). The residual x100 discrepancy between the summary and the raw payload is noted but not judgeable here.",
+    "Row notes cite the muse/muse-spark-1.3 [ultra] bug cell on 04 (0.2056) as still in the ranked list; problem 04 was retired 2026-11-09 and is absent from the current payload, so that historical claim cannot be cross-checked in this packet (kinetic-claude 03 suspect cell 0.0622 is verified present in per_problem 03).",
+    "Row description says GLM-5.2 MoE while SPEC.md's skill column says GLM-5.3 Fused MoE; the problem id in both row and source is glm52_fused_moe, so this is maintainer-side wording ambiguity, not a row transcription error.",
+    "Row's Opus 5 196.10% note predates the current payload (highest served value is 136.19% on 02); it is historical context, not a current-field claim.",
+    "Owner-side hash and transport/qualification checks were not executable by this review; the owner receipt shows identity only.",
+    "c2 status \"active\" is supported by SOURCE 6 (13 added values) and the live site (SOURCE 4); superseded_by null is consistent since no protocol source names a successor for this CUDA board."
+  ],
+  "missing_evidence": []
+}

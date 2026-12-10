@@ -1,0 +1,35 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, version_guard",
+      "evidence": "version_guard requires the problem to 'stay in the stated four-problem deck'. SOURCE 3 (SPEC.md) states 'deck stays at three since 2026-11-09' and problem 04 was retired 2026-11-09; SOURCE 2 leaderboard.json 'problems' array lists exactly three problems (01, 02, 03). The guard describes a deck that no longer exists.",
+      "repair": "Update the guard to reference the current three-problem deck (01, 02, 03) per SPEC.md 2026-11-09."
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, scoring.notes",
+      "evidence": "Notes cite problem-04 values not present in any packet source: 'muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', 'Opus 5 reaches 196.10% on 04', 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04', and a 150M 'peak_sps' anchor. Problem 04 is retired and absent from the leaderboard.json excerpt and all other sources, so these transcription claims cannot be verified against the packet.",
+      "repair": "Either supply the problem-04 source excerpt supporting these cited values, or reword the notes to cite only verifiable examples (e.g. the kinetic-claude/kinetic-0715[1m] 0.0622 suspect cell on 03, which matches SOURCE 2)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 identity/metric: registry version 'rtx-pro-6000' matches SOURCE 2 hardware.name 'RTX PRO 6000 Blackwell Workstation'; metric (peak_fraction geomean over shape sweep, problem 03 decode-only tok/s ceiling at ctx 2k-128k, prefill untimed) matches SPEC.md; unit 'percent of roofline' with range [0,null] is consistent with SOURCE 7's served-value scale (lowest 0.97, highest 8.12).",
+    "c2 version_status 'published': the page publishes a board identifier (hardware 'RTX PRO 6000', site tab 'RTX PRO 6000') which the version slug copies; no numeric release version exists anywhere, so 'published' vs 'snapshot' is a judgement call I resolve in favor of 'published' but flag as interpretive.",
+    "SOURCE 7 says 32 finite peak_fraction values, but SOURCE 2 shows 33 ranked passes on 03 plus 32 on 01 and 26 on 02 (91 total); the summary's count/bounds cannot be recomputed from the packet, though its bounds (0.97-8.12, i.e. percent scale) do not contradict the row's unit/range, which is the only judgement the criteria assign to it.",
+    "SOURCE 6 activity summary (14 added peak_fraction values) is affirmative evidence for status 'active'; consistent with an actively maintained board.",
+    "superseded_by null: no packet source names a successor board for this identity (only problem 04 and the Hard archive were retired), so null is not contradicted.",
+    "Hash binding of the row (ff4983ac...) and transport/qualification checks are owner-executed and outside my ability to recompute; not treated as missing evidence."
+  ],
+  "missing_evidence": [],
+  "notes": "Two minor unresolved findings; core fields (identity, metric, unit/range, status, supersession) all verify against primary sources."
+}

@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-09T16:41:26.940Z",
+  "collected_at": "2026-12-10T00:55:27.052Z",
   "models": {
     "moonshotai/kimi-k3": {
       "or_model_id": "moonshotai/kimi-k3",
@@ -13674,6 +13674,20 @@
       "endpoints": [
         {
           "or_model_id": "openai/gpt-6-luna-pro",
+          "endpoint_tag": "openai",
+          "provider": "OpenAI",
+          "endpoint_id": "b6286562-1665-4a4e-8ce1-ae5a77dc078f",
+          "cache_read_per_1m": 0.01,
+          "cache_write_per_1m": 0.125,
+          "cache_hit_rate": 0.7836445587354733,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 6673924146,
+          "source_provider_name": "OpenAI (6)",
+          "source_provider_slug": "openai"
+        },
+        {
+          "or_model_id": "openai/gpt-6-luna-pro",
           "endpoint_tag": "azure",
           "provider": "Azure",
           "endpoint_id": "3784c621-fbe9-421f-8e7c-a7cce1596774",
@@ -13682,9 +13696,9 @@
           "cache_hit_rate": 0.70451776780097,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 891564939,
           "source_provider_name": "Azure (2)",
-          "source_provider_slug": "azure",
-          "total_tokens": 891564939
+          "source_provider_slug": "azure"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13696,23 +13710,9 @@
           "cache_hit_rate": 0.8168132838026974,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 13266967157,
           "source_provider_name": "OpenAI (2)",
-          "source_provider_slug": "openai",
-          "total_tokens": 13266967157
-        },
-        {
-          "or_model_id": "openai/gpt-6-luna-pro",
-          "endpoint_tag": "openai",
-          "provider": "OpenAI",
-          "endpoint_id": "b6286562-1665-4a4e-8ce1-ae5a77dc078f",
-          "cache_read_per_1m": 0.01,
-          "cache_write_per_1m": 0.125,
-          "cache_hit_rate": 0.7836445587354733,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "OpenAI (6)",
-          "source_provider_slug": "openai",
-          "total_tokens": 6673924146
+          "source_provider_slug": "openai"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13724,9 +13724,9 @@
           "cache_hit_rate": 0.4706124876969581,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 1764717,
           "source_provider_name": "OpenAI (5)",
-          "source_provider_slug": "openai",
-          "total_tokens": 1764717
+          "source_provider_slug": "openai"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13738,9 +13738,9 @@
           "cache_hit_rate": 0.7748974236002912,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 994723715,
           "source_provider_name": "OpenAI (3)",
-          "source_provider_slug": "openai",
-          "total_tokens": 994723715
+          "source_provider_slug": "openai"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13752,9 +13752,9 @@
           "cache_hit_rate": 0.5121132831401711,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 1393890659,
           "source_provider_name": "Azure (1)",
-          "source_provider_slug": "azure",
-          "total_tokens": 1393890659
+          "source_provider_slug": "azure"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13766,9 +13766,9 @@
           "cache_hit_rate": 0.6481214124582843,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 39246462,
           "source_provider_name": "Azure (3)",
-          "source_provider_slug": "azure",
-          "total_tokens": 39246462
+          "source_provider_slug": "azure"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13780,9 +13780,9 @@
           "cache_hit_rate": 0.9772755619016683,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 223235196,
           "source_provider_name": "OpenAI (4)",
-          "source_provider_slug": "openai",
-          "total_tokens": 223235196
+          "source_provider_slug": "openai"
         },
         {
           "or_model_id": "openai/gpt-6-luna-pro",
@@ -13794,14 +13794,44 @@
           "cache_hit_rate": 0.4981831676928751,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 7165958,
           "source_provider_name": "OpenAI (1)",
-          "source_provider_slug": "openai",
-          "total_tokens": 7165958
+          "source_provider_slug": "openai"
         }
       ],
       "usage": {
         "status": "available",
         "daily": [
+          {
+            "date": "2026-12-09",
+            "total_prompt_tokens": 74057833724,
+            "total_completion_tokens": 1826823471,
+            "count": 889063
+          },
+          {
+            "date": "2026-12-08",
+            "total_prompt_tokens": 72079511665,
+            "total_completion_tokens": 1888782741,
+            "count": 1360887
+          },
+          {
+            "date": "2026-12-07",
+            "total_prompt_tokens": 72462385843,
+            "total_completion_tokens": 1670375194,
+            "count": 958727
+          },
+          {
+            "date": "2026-12-06",
+            "total_prompt_tokens": 53096530905,
+            "total_completion_tokens": 1075321844,
+            "count": 610531
+          },
+          {
+            "date": "2026-12-05",
+            "total_prompt_tokens": 58632235651,
+            "total_completion_tokens": 1509362466,
+            "count": 649123
+          },
           {
             "date": "2026-12-04",
             "total_prompt_tokens": 95803356446,
@@ -13813,55 +13843,32 @@
             "total_prompt_tokens": 98229749184,
             "total_completion_tokens": 2020169563,
             "count": 1022578
-          },
-          {
-            "date": "2026-12-02",
-            "total_prompt_tokens": 103681195383,
-            "total_completion_tokens": 2345789895,
-            "count": 1148514
-          },
-          {
-            "date": "2026-12-01",
-            "total_prompt_tokens": 102575579764,
-            "total_completion_tokens": 2157302629,
-            "count": 1165996
-          },
-          {
-            "date": "2026-11-30",
-            "total_prompt_tokens": 94435927384,
-            "total_completion_tokens": 1861761469,
-            "count": 1006660
-          },
-          {
-            "date": "2026-11-29",
-            "total_prompt_tokens": 59322870042,
-            "total_completion_tokens": 1234637168,
-            "count": 703432
-          },
-          {
-            "date": "2026-11-28",
-            "total_prompt_tokens": 62636218291,
-            "total_completion_tokens": 1355047584,
-            "count": 647222
           }
         ],
-        "total_prompt_tokens": 616684896494,
-        "total_completion_tokens": 13083843373,
-        "total_requests": 6687792,
-        "input_output_ratio": 47.1333138828763
+        "total_prompt_tokens": 524361603418,
+        "total_completion_tokens": 12099970344,
+        "total_requests": 6484299,
+        "input_output_ratio": 43.33577591601409
       },
-      "source_updated_at": "2026-12-05T10:05:31.386Z",
+      "source_updated_at": "2026-12-10T00:55:19.985Z",
       "window": {
-        "start_date": "2026-11-28",
-        "end_date": "2026-12-04"
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-09"
       },
       "provenance": {
         "source": "OpenRouter model-page usage",
         "url": "https://openrouter.ai/openai/gpt-6-luna-pro",
-        "collected_at": "2026-12-05T10:06:39.441Z",
+        "collected_at": "2026-12-10T00:55:29.633Z",
         "basis": "measured"
       },
-      "response_sha256": "ef64bb2d61d0b97b093c26de5793df6c5d76be1344e905a8d06ce9ab3127b35b",
+      "response_sha256": "30a19eba8f7130936fd3a3ce0225005d42b666e8b43e40129b0d4af11cb0b0b0",
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "status": "fetch_or_parse_failed",
+        "reason": "Partial cache summary: 1 previous endpoint rates absent; retaining dated cache observation",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=openai%2Fgpt-6-luna-pro-20260922&variant=standard&shape=v7",
+        "collected_at": "2026-12-10T00:55:32.015Z"
+      },
       "cache": {
         "unjoined": [],
         "returned_summaries": 9,
@@ -13876,14 +13883,8 @@
           "collected_at": "2026-12-05T10:06:41.725Z",
           "basis": "measured"
         },
-        "response_sha256": "04523d3e3d33ae8b1af49e945fcd71b10c26d17577e336c1bac35df6deb76e6e"
-      },
-      "cache_attempt": {
-        "source": "OpenRouter effective pricing statistics",
-        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=openai%2Fgpt-6-luna-pro-20260922&variant=standard&shape=v7",
-        "collected_at": "2026-12-05T10:06:41.725Z",
-        "basis": "measured",
-        "status": "available"
+        "response_sha256": "04523d3e3d33ae8b1af49e945fcd71b10c26d17577e336c1bac35df6deb76e6e",
+        "retained_after_failure": true
       }
     },
     "inclusionai/ling-3.0-flash-fin": {
@@ -41438,6 +41439,327 @@
         "basis": "measured",
         "status": "available"
       }
+    },
+    "scaledown/extract": {
+      "or_model_id": "scaledown/extract",
+      "model_permaslug": "scaledown/extract-20260928",
+      "variant": "standard",
+      "endpoints": [
+        {
+          "or_model_id": "scaledown/extract",
+          "endpoint_tag": "scaledown/us",
+          "provider": "ScaleDown",
+          "endpoint_id": "fc5f11e9-84fc-4c94-9fc4-c4229ac4a761",
+          "cache_read_per_1m": null,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "ScaleDown",
+          "source_provider_slug": "scaledown",
+          "total_tokens": 3401633
+        }
+      ],
+      "usage": {
+        "status": "available",
+        "daily": [
+          {
+            "date": "2026-12-09",
+            "total_prompt_tokens": 95505264,
+            "total_completion_tokens": 10813312,
+            "count": 25231
+          },
+          {
+            "date": "2026-12-08",
+            "total_prompt_tokens": 99979916,
+            "total_completion_tokens": 16852764,
+            "count": 27026
+          },
+          {
+            "date": "2026-12-07",
+            "total_prompt_tokens": 69459385,
+            "total_completion_tokens": 10310356,
+            "count": 25783
+          },
+          {
+            "date": "2026-12-06",
+            "total_prompt_tokens": 15367755,
+            "total_completion_tokens": 8891640,
+            "count": 13441
+          },
+          {
+            "date": "2026-12-05",
+            "total_prompt_tokens": 89596689,
+            "total_completion_tokens": 9946927,
+            "count": 48170
+          },
+          {
+            "date": "2026-12-04",
+            "total_prompt_tokens": 119448018,
+            "total_completion_tokens": 14712168,
+            "count": 64395
+          },
+          {
+            "date": "2026-12-03",
+            "total_prompt_tokens": 72049966,
+            "total_completion_tokens": 14774363,
+            "count": 22092
+          }
+        ],
+        "total_prompt_tokens": 561406993,
+        "total_completion_tokens": 86301530,
+        "total_requests": 226138,
+        "input_output_ratio": 6.505180070388092
+      },
+      "source_updated_at": "2026-12-10T00:52:41.646Z",
+      "window": {
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-09"
+      },
+      "provenance": {
+        "source": "OpenRouter model-page usage",
+        "url": "https://openrouter.ai/scaledown/extract",
+        "collected_at": "2026-12-10T00:55:34.024Z",
+        "basis": "measured"
+      },
+      "response_sha256": "28307760fe33a51d796fabc00339532f99074d8a7de56c0f2d5a3a6f28469140",
+      "cache": {
+        "unjoined": [],
+        "returned_summaries": 1,
+        "summary_window": null,
+        "chart_date_range": {
+          "first": "2026-12-03 00:00:00",
+          "last": "2026-12-10 00:00:00"
+        },
+        "provenance": {
+          "source": "OpenRouter effective pricing statistics",
+          "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=scaledown%2Fextract-20260928&variant=standard&shape=v7",
+          "collected_at": "2026-12-10T00:55:36.419Z",
+          "basis": "measured"
+        },
+        "response_sha256": "6d04c383283a7f7b2016bbb00ba38c29356574c03c9a1324b0ab428bf6aac3ec"
+      },
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=scaledown%2Fextract-20260928&variant=standard&shape=v7",
+        "collected_at": "2026-12-10T00:55:36.419Z",
+        "basis": "measured",
+        "status": "available"
+      }
+    },
+    "scaledown/summarize": {
+      "or_model_id": "scaledown/summarize",
+      "model_permaslug": "scaledown/summarize-20260928",
+      "variant": "standard",
+      "endpoints": [
+        {
+          "or_model_id": "scaledown/summarize",
+          "endpoint_tag": "scaledown/us",
+          "provider": "ScaleDown",
+          "endpoint_id": "7ffa58b0-81de-4944-be1a-b33c42c8c059",
+          "cache_read_per_1m": null,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "ScaleDown",
+          "source_provider_slug": "scaledown",
+          "total_tokens": 27816064
+        }
+      ],
+      "usage": {
+        "status": "available",
+        "daily": [
+          {
+            "date": "2026-12-09",
+            "total_prompt_tokens": 982747883,
+            "total_completion_tokens": 36356395,
+            "count": 416266
+          },
+          {
+            "date": "2026-12-08",
+            "total_prompt_tokens": 1233746929,
+            "total_completion_tokens": 42951339,
+            "count": 479714
+          },
+          {
+            "date": "2026-12-07",
+            "total_prompt_tokens": 1314195706,
+            "total_completion_tokens": 43931012,
+            "count": 482408
+          },
+          {
+            "date": "2026-12-06",
+            "total_prompt_tokens": 1247846314,
+            "total_completion_tokens": 36855288,
+            "count": 416112
+          },
+          {
+            "date": "2026-12-05",
+            "total_prompt_tokens": 1249058111,
+            "total_completion_tokens": 35856756,
+            "count": 428789
+          },
+          {
+            "date": "2026-12-04",
+            "total_prompt_tokens": 1342365163,
+            "total_completion_tokens": 40311282,
+            "count": 480843
+          },
+          {
+            "date": "2026-12-03",
+            "total_prompt_tokens": 1353180300,
+            "total_completion_tokens": 42936215,
+            "count": 510396
+          }
+        ],
+        "total_prompt_tokens": 8723140406,
+        "total_completion_tokens": 279198287,
+        "total_requests": 3214528,
+        "input_output_ratio": 31.2435312541871
+      },
+      "source_updated_at": "2026-12-10T00:54:46.617Z",
+      "window": {
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-09"
+      },
+      "provenance": {
+        "source": "OpenRouter model-page usage",
+        "url": "https://openrouter.ai/scaledown/summarize",
+        "collected_at": "2026-12-10T00:55:38.424Z",
+        "basis": "measured"
+      },
+      "response_sha256": "d90513e74be9dbe2a581128fc8d619107fb27caf813350890b827dd519648515",
+      "cache": {
+        "unjoined": [],
+        "returned_summaries": 1,
+        "summary_window": null,
+        "chart_date_range": {
+          "first": "2026-12-03 00:00:00",
+          "last": "2026-12-10 00:00:00"
+        },
+        "provenance": {
+          "source": "OpenRouter effective pricing statistics",
+          "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=scaledown%2Fsummarize-20260928&variant=standard&shape=v7",
+          "collected_at": "2026-12-10T00:55:40.663Z",
+          "basis": "measured"
+        },
+        "response_sha256": "14723b823f95a13098762c5be14e0039060358ac01ae6a54dd60ee58fd6e902b"
+      },
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=scaledown%2Fsummarize-20260928&variant=standard&shape=v7",
+        "collected_at": "2026-12-10T00:55:40.663Z",
+        "basis": "measured",
+        "status": "available"
+      }
+    },
+    "stepfun/step-3.7-flash": {
+      "or_model_id": "stepfun/step-3.7-flash",
+      "model_permaslug": "stepfun/step-3.7-flash-20260528",
+      "variant": "standard",
+      "endpoints": [
+        {
+          "or_model_id": "stepfun/step-3.7-flash",
+          "endpoint_tag": "stepfun/fp8",
+          "provider": "StepFun",
+          "endpoint_id": "1e380b07-8052-4bd4-bd89-f20790fb0996",
+          "cache_read_per_1m": 0.04,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.8552242955469813,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "StepFun",
+          "source_provider_slug": "stepfun",
+          "total_tokens": 20272289
+        }
+      ],
+      "usage": {
+        "status": "available",
+        "daily": [
+          {
+            "date": "2026-12-09",
+            "total_prompt_tokens": 586252108,
+            "total_completion_tokens": 36279673,
+            "count": 35310
+          },
+          {
+            "date": "2026-12-08",
+            "total_prompt_tokens": 764166846,
+            "total_completion_tokens": 22716759,
+            "count": 19198
+          },
+          {
+            "date": "2026-12-07",
+            "total_prompt_tokens": 1080863443,
+            "total_completion_tokens": 37617951,
+            "count": 31765
+          },
+          {
+            "date": "2026-12-06",
+            "total_prompt_tokens": 664053141,
+            "total_completion_tokens": 32452054,
+            "count": 31019
+          },
+          {
+            "date": "2026-12-05",
+            "total_prompt_tokens": 857083186,
+            "total_completion_tokens": 61485488,
+            "count": 47429
+          },
+          {
+            "date": "2026-12-04",
+            "total_prompt_tokens": 1669648640,
+            "total_completion_tokens": 201487419,
+            "count": 118721
+          },
+          {
+            "date": "2026-12-03",
+            "total_prompt_tokens": 1763826249,
+            "total_completion_tokens": 219522121,
+            "count": 127038
+          }
+        ],
+        "total_prompt_tokens": 7385893613,
+        "total_completion_tokens": 611561465,
+        "total_requests": 410480,
+        "input_output_ratio": 12.077107593755928
+      },
+      "source_updated_at": "2026-12-10T00:51:15.927Z",
+      "window": {
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-09"
+      },
+      "provenance": {
+        "source": "OpenRouter model-page usage",
+        "url": "https://openrouter.ai/stepfun/step-3.7-flash",
+        "collected_at": "2026-12-10T00:55:42.668Z",
+        "basis": "measured"
+      },
+      "response_sha256": "0e11266182e4e3c4e1f598a78a0c940ab44ff1a49c66e637baf258cc6423cb20",
+      "cache": {
+        "unjoined": [],
+        "returned_summaries": 1,
+        "summary_window": null,
+        "chart_date_range": {
+          "first": "2026-12-03 00:00:00",
+          "last": "2026-12-10 00:00:00"
+        },
+        "provenance": {
+          "source": "OpenRouter effective pricing statistics",
+          "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=stepfun%2Fstep-3.7-flash-20260528&variant=standard&shape=v7",
+          "collected_at": "2026-12-10T00:55:44.936Z",
+          "basis": "measured"
+        },
+        "response_sha256": "8be8d7d938c8dea2ed67031120206f1986e48e915932cdadfc635f195fcac17c"
+      },
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=stepfun%2Fstep-3.7-flash-20260528&variant=standard&shape=v7",
+        "collected_at": "2026-12-10T00:55:44.936Z",
+        "basis": "measured",
+        "status": "available"
+      }
     }
   },
   "attempts": {
@@ -42088,7 +42410,7 @@
     "openai/gpt-6-luna-pro": {
       "source": "OpenRouter model page",
       "url": "https://openrouter.ai/openai/gpt-6-luna-pro",
-      "collected_at": "2026-12-05T10:06:39.441Z",
+      "collected_at": "2026-12-10T00:55:29.633Z",
       "status": "available",
       "http_status": 200
     },
@@ -43617,227 +43939,248 @@
       "collected_at": "2026-12-09T16:41:42.388Z",
       "status": "available",
       "http_status": 200
+    },
+    "scaledown/extract": {
+      "source": "OpenRouter model page",
+      "url": "https://openrouter.ai/scaledown/extract",
+      "collected_at": "2026-12-10T00:55:34.024Z",
+      "status": "available",
+      "http_status": 200
+    },
+    "scaledown/summarize": {
+      "source": "OpenRouter model page",
+      "url": "https://openrouter.ai/scaledown/summarize",
+      "collected_at": "2026-12-10T00:55:38.424Z",
+      "status": "available",
+      "http_status": 200
+    },
+    "stepfun/step-3.7-flash": {
+      "source": "OpenRouter model page",
+      "url": "https://openrouter.ai/stepfun/step-3.7-flash",
+      "collected_at": "2026-12-10T00:55:42.668Z",
+      "status": "available",
+      "http_status": 200
     }
   },
   "rankings": {
     "rows": [
       {
+        "model_permaslug": "z-ai/glm-5.4-20261202",
+        "variant": "standard",
+        "variant_permaslug": "z-ai/glm-5.4-20261202",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 2250386665753,
+        "total_completion_tokens": 30329590551,
+        "total_requests": 25252754,
+        "input_output_ratio": 74.19772653933181
+      },
+      {
         "model_permaslug": "amazon/ergo-1.0-20261201",
         "variant": "standard",
         "variant_permaslug": "amazon/ergo-1.0-20261201",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 3130394193174,
-        "total_completion_tokens": 31670414883,
-        "total_requests": 20368647,
-        "input_output_ratio": 98.84285396129523
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 3443110304794,
+        "total_completion_tokens": 29606909990,
+        "total_requests": 21529054,
+        "input_output_ratio": 116.29414572331059
       },
       {
         "model_permaslug": "openai/gpt-6.2-sol-20261117",
         "variant": "standard",
         "variant_permaslug": "openai/gpt-6.2-sol-20261117",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 2606226525218,
-        "total_completion_tokens": 23209505461,
-        "total_requests": 45630195,
-        "input_output_ratio": 112.29134242422194
-      },
-      {
-        "model_permaslug": "anthropic/claude-opus-5.5-20260921",
-        "variant": "standard",
-        "variant_permaslug": "anthropic/claude-opus-5.5-20260921",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 10142348668075,
-        "total_completion_tokens": 69487808463,
-        "total_requests": 79375935,
-        "input_output_ratio": 145.95867811078645
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 2780526580878,
+        "total_completion_tokens": 24728857678,
+        "total_requests": 48400217,
+        "input_output_ratio": 112.44055900534752
       },
       {
         "model_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
         "variant": "standard",
         "variant_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 5825513197412,
-        "total_completion_tokens": 88369028142,
-        "total_requests": 84015424,
-        "input_output_ratio": 65.92256721496355
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 6613784781189,
+        "total_completion_tokens": 106474412533,
+        "total_requests": 96996785,
+        "input_output_ratio": 62.1161894566844
+      },
+      {
+        "model_permaslug": "anthropic/claude-opus-5.5-20260921",
+        "variant": "standard",
+        "variant_permaslug": "anthropic/claude-opus-5.5-20260921",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 10739379900818,
+        "total_completion_tokens": 74225281131,
+        "total_requests": 84435185,
+        "input_output_ratio": 144.68628123973147
       },
       {
         "model_permaslug": "z-ai/glm-5.3-flash-20260826",
         "variant": "standard",
         "variant_permaslug": "z-ai/glm-5.3-flash-20260826",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 13149618540234,
-        "total_completion_tokens": 313816696448,
-        "total_requests": 478854768,
-        "input_output_ratio": 41.90222728449669
-      },
-      {
-        "model_permaslug": "nvidia/nemotron-3.5-super-vl-20261015",
-        "variant": "free",
-        "variant_permaslug": "nvidia/nemotron-3.5-super-vl-20261015:free",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 2943094054531,
-        "total_completion_tokens": 48888853264,
-        "total_requests": 34566901,
-        "input_output_ratio": 60.19969498237728
-      },
-      {
-        "model_permaslug": "anthropic/claude-sonnet-5.5-20260928",
-        "variant": "standard",
-        "variant_permaslug": "anthropic/claude-sonnet-5.5-20260928",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 3049633005318,
-        "total_completion_tokens": 48492858194,
-        "total_requests": 67453880,
-        "input_output_ratio": 62.88829157311519
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 14042119390238,
+        "total_completion_tokens": 322212384535,
+        "total_requests": 514126958,
+        "input_output_ratio": 43.58032175114203
       },
       {
         "model_permaslug": "anthropic/claude-haiku-5.5-20261007",
         "variant": "standard",
         "variant_permaslug": "anthropic/claude-haiku-5.5-20261007",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 3249153181239,
-        "total_completion_tokens": 188974660552,
-        "total_requests": 307513974,
-        "input_output_ratio": 17.193591837911693
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 3319738775292,
+        "total_completion_tokens": 195385892826,
+        "total_requests": 315212436,
+        "input_output_ratio": 16.9906779208895
       },
       {
-        "model_permaslug": "typesafe/jev-1.14-20261014",
+        "model_permaslug": "nvidia/nemotron-3.5-super-vl-20261015",
+        "variant": "free",
+        "variant_permaslug": "nvidia/nemotron-3.5-super-vl-20261015:free",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 2833629724803,
+        "total_completion_tokens": 49686671966,
+        "total_requests": 34004848,
+        "input_output_ratio": 57.029976303142604
+      },
+      {
+        "model_permaslug": "anthropic/claude-sonnet-5.5-20260928",
         "variant": "standard",
-        "variant_permaslug": "typesafe/jev-1.14-20261014",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 2589811562629,
-        "total_completion_tokens": 222920795104,
-        "total_requests": 807327721,
-        "input_output_ratio": 11.617631102655839
+        "variant_permaslug": "anthropic/claude-sonnet-5.5-20260928",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 3048840341997,
+        "total_completion_tokens": 47285050506,
+        "total_requests": 65155975,
+        "input_output_ratio": 64.47789120178972
       },
       {
         "model_permaslug": "openai/gpt-6-luna-20260922",
         "variant": "standard",
         "variant_permaslug": "openai/gpt-6-luna-20260922",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 7405528793634,
-        "total_completion_tokens": 327681863361,
-        "total_requests": 692979220,
-        "input_output_ratio": 22.599751837578786
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 7529244875167,
+        "total_completion_tokens": 339352524924,
+        "total_requests": 711275678,
+        "input_output_ratio": 22.18708959614554
       },
       {
-        "model_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
-        "variant": "free",
-        "variant_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 4526691834674,
-        "total_completion_tokens": 41587175122,
-        "total_requests": 52932674,
-        "input_output_ratio": 108.84826443235232
-      },
-      {
-        "model_permaslug": "meta/muse-spark-1.3-contributor-20260902",
+        "model_permaslug": "typesafe/jev-1.14-20261014",
         "variant": "standard",
-        "variant_permaslug": "meta/muse-spark-1.3-contributor-20260902",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 3341055763110,
-        "total_completion_tokens": 35235037019,
-        "total_requests": 39770266,
-        "input_output_ratio": 94.82197397177084
-      },
-      {
-        "model_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-        "variant": "standard",
-        "variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 12434563422295,
-        "total_completion_tokens": 287405981502,
-        "total_requests": 512593909,
-        "input_output_ratio": 43.26480387537958
-      },
-      {
-        "model_permaslug": "google/gemini-4-neon-20261118",
-        "variant": "standard",
-        "variant_permaslug": "google/gemini-4-neon-20261118",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 3492993462921,
-        "total_completion_tokens": 58011949181,
-        "total_requests": 32032369,
-        "input_output_ratio": 60.21162040293969
+        "variant_permaslug": "typesafe/jev-1.14-20261014",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 2621170450198,
+        "total_completion_tokens": 224879676355,
+        "total_requests": 827775504,
+        "input_output_ratio": 11.655879680563764
       },
       {
         "model_permaslug": "typesafe/jev-1.13-20260917",
         "variant": "standard",
         "variant_permaslug": "typesafe/jev-1.13-20260917",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 2843702946874,
-        "total_completion_tokens": 196872268719,
-        "total_requests": 907908632,
-        "input_output_ratio": 14.444405834185199
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 2893015826294,
+        "total_completion_tokens": 202048210330,
+        "total_requests": 931077014,
+        "input_output_ratio": 14.318443214958023
+      },
+      {
+        "model_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+        "variant": "free",
+        "variant_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 4430640840922,
+        "total_completion_tokens": 41941276520,
+        "total_requests": 52400251,
+        "input_output_ratio": 105.63915094022512
+      },
+      {
+        "model_permaslug": "meta/muse-spark-1.3-contributor-20260902",
+        "variant": "standard",
+        "variant_permaslug": "meta/muse-spark-1.3-contributor-20260902",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 3317261756973,
+        "total_completion_tokens": 35175885193,
+        "total_requests": 39831103,
+        "input_output_ratio": 94.30499726651186
+      },
+      {
+        "model_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+        "variant": "standard",
+        "variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 12324030766065,
+        "total_completion_tokens": 280300721767,
+        "total_requests": 497822185,
+        "input_output_ratio": 43.967174570136685
       },
       {
         "model_permaslug": "minimax/minimax-m3.1-flash-20261019",
         "variant": "standard",
         "variant_permaslug": "minimax/minimax-m3.1-flash-20261019",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 4320565624111,
-        "total_completion_tokens": 75564801066,
-        "total_requests": 56705296,
-        "input_output_ratio": 57.17696021375509
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 4277284384415,
+        "total_completion_tokens": 76326131522,
+        "total_requests": 56427099,
+        "input_output_ratio": 56.03958040480709
       },
       {
-        "model_permaslug": "deepseek/deepseek-v4-flash-20260731",
+        "model_permaslug": "google/gemini-4-neon-20261118",
         "variant": "standard",
-        "variant_permaslug": "deepseek/deepseek-v4-flash-20260731",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 2167986624348,
-        "total_completion_tokens": 147200039339,
-        "total_requests": 375490250,
-        "input_output_ratio": 14.72816606628176
+        "variant_permaslug": "google/gemini-4-neon-20261118",
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 3183793224626,
+        "total_completion_tokens": 50663928915,
+        "total_requests": 30929008,
+        "input_output_ratio": 62.84141977949481
       },
       {
         "model_permaslug": "z-ai/glm-5.3-20260816",
         "variant": "standard",
         "variant_permaslug": "z-ai/glm-5.3-20260816",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 3413137569317,
-        "total_completion_tokens": 70996995686,
-        "total_requests": 84576648,
-        "input_output_ratio": 48.07439436469058
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 3178876122233,
+        "total_completion_tokens": 67722699608,
+        "total_requests": 81765899,
+        "input_output_ratio": 46.939595447808806
       },
       {
         "model_permaslug": "deepseek/deepseek-v4.1-flash-20261017",
         "variant": "standard",
         "variant_permaslug": "deepseek/deepseek-v4.1-flash-20261017",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 71228045599028,
-        "total_completion_tokens": 932059743875,
-        "total_requests": 1173963963,
-        "input_output_ratio": 76.42004288577075
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 70805592146839,
+        "total_completion_tokens": 915341455309,
+        "total_requests": 1200418952,
+        "input_output_ratio": 77.35429411195686
       },
       {
         "model_permaslug": "tencent/hy4-flash-20261116",
         "variant": "standard",
         "variant_permaslug": "tencent/hy4-flash-20261116",
-        "date": "2026-12-08 00:00:00",
-        "total_prompt_tokens": 7968423489201,
-        "total_completion_tokens": 62358122323,
-        "total_requests": 74374466,
-        "input_output_ratio": 127.78485291661754
+        "date": "2026-12-09 00:00:00",
+        "total_prompt_tokens": 7599997864628,
+        "total_completion_tokens": 60179664271,
+        "total_requests": 71620738,
+        "input_output_ratio": 126.28847230525953
       }
     ],
     "window": {
-      "start_date": "2026-12-02",
-      "end_date": "2026-12-08"
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-09"
     },
     "provenance": {
       "source": "OpenRouter weekly model rankings",
       "url": "https://openrouter.ai/rankings?view=week",
-      "collected_at": "2026-12-09T16:41:27.546Z",
+      "collected_at": "2026-12-10T00:55:27.621Z",
       "basis": "measured"
     },
-    "response_sha256": "3b40bfc5f652c510423eb76cd2fbfdef67d2ec884fb490c8513d1e131e7953ce"
+    "response_sha256": "9c46e1fe90ba6034143b567baf1bebbbbb950179de0159dc856168f3b0ea96d4"
   },
   "rankings_attempt": {
     "source": "OpenRouter weekly model rankings",
     "url": "https://openrouter.ai/rankings?view=week",
-    "collected_at": "2026-12-09T16:41:27.546Z",
+    "collected_at": "2026-12-10T00:55:27.621Z",
     "basis": "measured",
     "status": "available"
   },
@@ -43846,7 +44189,7 @@
     "eligible_page_models": 304,
     "pages_selected": 4,
     "pages_succeeded_this_run": 4,
-    "retained_model_pages": 294,
+    "retained_model_pages": 297,
     "policy": "At most four model pages per normal daily run: one oldest-attempt-first page from the maintained GPT-6 model/mode priority set, then up to three oldest-attempt-first pages from the remaining catalog; explicit targeted batches are capped at twelve. Per-observation dates are retained."
   }
 }

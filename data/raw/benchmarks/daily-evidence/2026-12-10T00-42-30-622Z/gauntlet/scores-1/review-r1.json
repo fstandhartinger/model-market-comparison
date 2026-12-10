@@ -1,0 +1,49 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "bed2de0537d4f0c5be035e272d4e7863134854a25029e49e4a1b09573e820ba5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "c1"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "row1-benchversion",
+      "severity": "major",
+      "location": "row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10, benchmark_id",
+      "evidence": "Artifact asserts benchmark version swe-bench-verified::snapshot-2026-09-10, but SOURCE 1 states only 'It reaches 72.2% on SWE-bench Verified' with no snapshot/version identifier anywhere in the captured page.",
+      "repair": "Remove the unsupported snapshot-2026-09-10 version qualifier or obtain primary evidence that the vendor figure corresponds to that benchmark snapshot; unknown versions cannot create comparison_key values."
+    },
+    {
+      "id": "row2-benchversion",
+      "severity": "major",
+      "location": "row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10, benchmark_id",
+      "evidence": "Artifact asserts benchmark version swe-bench-verified::snapshot-2026-09-10, but SOURCE 2 states only 'Devstral Small 2 scores 68.0% on SWE-bench Verified' with no snapshot/version identifier in the captured page.",
+      "repair": "Same as row1-benchversion: drop or evidence the snapshot-2026-09-10 qualifier from primary source."
+    },
+    {
+      "id": "row1-published",
+      "severity": "minor",
+      "location": "row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10, source.published_at",
+      "evidence": "published_at is null, but SOURCE 1 shows the post dated 'December 9, 2025'.",
+      "repair": "Transcribe published_at as 2025-12-09 from the page date."
+    },
+    {
+      "id": "row2-published",
+      "severity": "minor",
+      "location": "row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10, source.published_at",
+      "evidence": "published_at is null, but SOURCE 2 (same page) shows 'December 9, 2025'.",
+      "repair": "Transcribe published_at as 2025-12-09 from the page date."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Values verified: 72.2 (row1) and 68 vs source '68.0%' (row2) are numerically equal under c1 (trailing decimal zeros ignored); unit percent matches source '%' wording.",
+    "subject.source_id, parameter sizes (123B/24B), and self_reported basis are consistent with the source; harness null is correctly qualified in protocol notes ('harness not specified in source'; Cline used only for separate human evaluations), matching the source text.",
+    "Owner separately executes hash and transport checks; I cannot recompute row or file sha256, so binding is by owner-supplied hashes only.",
+    "Same sha256/url for both sources is consistent with one page captured twice; no independent corroboration of the snapshot qualifier exists in either."
+  ],
+  "missing_evidence": [
+    "Primary-source evidence of SWE-bench Verified snapshot/version identifier corresponding to the vendor 72.2% figure (row 1)",
+    "Primary-source evidence of SWE-bench Verified snapshot/version identifier corresponding to the vendor 68.0% figure (row 2)"
+  ]
+}
