@@ -239,4 +239,139 @@
       "g_med_note": "Measured on this draw: 40.19 (above 10). Cohort gap measured on a four-anchor field. The scores are specific to this draw and not 1:1 comparable with d1027 rows."
     }
   ]
+,
+  "pool_epochs": {
+  "e2": {
+    "reference_draw": "v1.6-regular-20261203",
+    "G_med": 40.185227417569216,
+    "reference_offset": {
+      "I": 0,
+      "C": 0
+    },
+    "draws": [
+      {
+        "draw": "v1.6-regular-20261206",
+        "reference_draw": "v1.6-regular-20261203",
+        "epoch": "E2",
+        "status": "equated",
+        "anchors": [
+          "quyet-1-0-large",
+          "torchcast-decision-27b",
+          "decider-12b",
+          "h2o-lightning-4b-v1.1"
+        ],
+        "n_anchors": 4,
+        "offset": {
+          "I": 0.5091244057944664,
+          "C": 0.909134296559138
+        },
+        "offset_ci95": {
+          "I": [
+            -2.590931605948737,
+            4.6025750279963535
+          ],
+          "C": [
+            -5.103296569041904,
+            5.093373891063295
+          ]
+        },
+        "sensitivity_leave_one_out": {
+          "quyet-1-0-large": {
+            "I": 0.8807817767048789,
+            "C": 3.3400582430663235
+          },
+          "torchcast-decision-27b": {
+            "I": 0.13746703488405387,
+            "C": 3.3400582430663235
+          },
+          "decider-12b": {
+            "I": 0.13746703488405387,
+            "C": -1.5217896499480474
+          },
+          "h2o-lightning-4b-v1.1": {
+            "I": 0.8807817767048789,
+            "C": -1.5217896499480474
+          }
+        },
+        "mean_instead_of_median": {
+          "I": 0.7772752788218806,
+          "C": 0.8264169812262878
+        },
+        "sign_agreement": {
+          "I": "3/4",
+          "C": "2/4"
+        },
+        "g_med": {
+          "reference": 40.185227417569216,
+          "new_draw_rel": 40.189792598132314,
+          "new_draw_anchor_pool": 40.189792598132314
+        },
+        "offset_basis": "median over anchors of (metric on v1.6-regular-20261203 S u P) - (metric on v1.6-regular-20261206 S u P); applied by ADDING to a v1.6-regular-20261206 row (merged-board convention); I = post-penalty Intelligence, reference side at the d1203 published G_med, new-draw side at the draw's own published G_med (draw-specific G_med per r298 PLAN); C = Calibration. All anchor penalties are 1.0 at the point estimate on both sides, so offset.I == offset_intelligence_base.",
+        "coverage_note": "reference (d1203) anchor Intelligence-base 43.4-51.4; E2 rows outside that band are extrapolated",
+        "receipt_sha256": "3cfefd250b0a299defaec80a37ea00254cc02ce08917d7944ceec874129f148f"
+      },
+      {
+        "draw": "v1.6-regular-20261209",
+        "reference_draw": "v1.6-regular-20261203",
+        "epoch": "E2",
+        "status": "equated",
+        "anchors": [
+          "quyet-1-0-large",
+          "torchcast-decision-27b",
+          "decider-12b",
+          "h2o-lightning-4b-v1.1"
+        ],
+        "n_anchors": 4,
+        "offset": {
+          "I": 3.0613593143942417,
+          "C": 1.0121602042239886
+        },
+        "offset_ci95": {
+          "I": [
+            -1.7642488772782121,
+            5.6302424904385555
+          ],
+          "C": [
+            -4.7014509142539564,
+            5.624908886182111
+          ]
+        },
+        "sensitivity_leave_one_out": {
+          "quyet-1-0-large": {
+            "I": 3.844304547046022,
+            "C": 2.603889255140942
+          },
+          "torchcast-decision-27b": {
+            "I": 3.844304547046022,
+            "C": 2.603889255140942
+          },
+          "decider-12b": {
+            "I": 2.2784140817424614,
+            "C": -0.5795688466929647
+          },
+          "h2o-lightning-4b-v1.1": {
+            "I": 2.2784140817424614,
+            "C": -0.5795688466929647
+          }
+        },
+        "mean_instead_of_median": {
+          "I": 2.5083369964784055,
+          "C": 0.8300975145503244
+        },
+        "sign_agreement": {
+          "I": "3/4",
+          "C": "2/4"
+        },
+        "g_med": {
+          "reference": 40.185227417569216,
+          "new_draw_rel": 45.52833044812263,
+          "new_draw_anchor_pool": 45.52833044812263
+        },
+        "offset_basis": "median over anchors of (metric on v1.6-regular-20261203 S u P) - (metric on v1.6-regular-20261209 S u P); applied by ADDING to a v1.6-regular-20261209 row (merged-board convention); I = post-penalty Intelligence, reference side at the d1203 published G_med, new-draw side at the draw's own published G_med (draw-specific G_med per r298 PLAN); C = Calibration. All anchor penalties are 1.0 at the point estimate on both sides, so offset.I == offset_intelligence_base.",
+        "coverage_note": "reference (d1203) anchor Intelligence-base 43.4-51.4; E2 rows outside that band are extrapolated",
+        "receipt_sha256": "35741168f904e2b68be26cd65e6d598fe71eea197d080a84eeccfeed02b1b311"
+      }
+    ]
+  }
+}
 }

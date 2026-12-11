@@ -130,6 +130,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
       <span className="flex min-w-0 max-w-full items-center sm:justify-end">
         <span className="min-w-0 break-words leading-tight [overflow-wrap:anywhere] sm:text-right" data-bh-jev-capability-name={row.key}>{link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent" data-bh-jev-source={row.key}>{name}</a> : name}</span>
         {/* The ⓘ sits outside the name so long names keep their tap target. */}
+        {row.priority_run === true && <span className="bh-thin-tag" data-bh-jev14-priority-run={row.key}>priority run</span>}
         <JevCapabilityTip label={`Details for ${row.display}`} title={tipTitle}>{tipBody}</JevCapabilityTip>
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
         <UseModelEntry row={row} name={name} benchmark={benchmark} className="max-sm:!hidden" />

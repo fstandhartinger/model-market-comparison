@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
+import { readJevbenchV1830ForBoard } from '../lib/jevbench-v1830-release.mjs';
+import * as releaseModule from '../lib/jevbench-v1831-release.mjs';
+import { jevComposite } from '../lib/jevbench-cohort-merge.mjs';
+import { JEV_V16_FROZEN_LIMITS, JEV_V16_CLASS_OPTIONS, jevClassRows } from '../lib/jevbench-jev-class.mjs';
+import { jevV16ChartRow } from '../lib/jevbench-v15-board.mjs';
+import { jevbenchCategoryView } from '../lib/jevbench-categories.mjs';
+
+const previous = await readJevbenchV1830ForBoard();
+const release = await releaseModule.v1831PublicationFrom(previous, process.cwd(), { candidate: true });
+const before = previous.artifact; const after = release.artifact; const e2 = release.epoch2;
+const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const get = key => e2.systems.find(row => row.key === key);
+
+test('v1.8.31: E1 keeps every score, axis, cost, rank and ranked order exactly', () => {
+  assert.equal(previous.sha256, '24cbab4afe42f353b2a6de684078f0b5fbf1703605b5139ed059d869c03dc048');
+  assert.deepEqual(after.systems.map(row => row.key), before.systems.map(row => row.key));
+  assert.deepEqual(after.board, before.board);
+  assert.deepEqual(after.not_measured, before.not_measured);
+  assert.equal(after.n_ranked, before.n_ranked);
+  const projection = artifact => artifact.systems.map(({ key, axes, capability, scores, cost, rank, ranks, v16 }) => ({ key, axes, capability, scores, cost, rank, ranks, breakdowns: v16.breakdowns }));
+  assert.equal(sha(projection(before)), sha(projection(after)));
+  for (const old of before.systems) {
+    const row = after.systems.find(row => row.key === old.key);
+    if (!releaseModule.E2_EXISTING_KEYS.includes(row.key)) assert.deepEqual(row, old);
+    else { assert.equal(row.ranked, false); assert.match(row.not_ranked_because, /Pool Epoch 2.*not equated.*v1.6.0/); }
+  }
+  for (const key of releaseModule.E2_ANCHOR_KEYS) assert.deepEqual(after.systems.find(row => row.key === key), before.systems.find(row => row.key === key));
+});
+
+test('v1.8.31: exactly 13 distinct E2 systems, 12 ranked and one unpriced', () => {
+  assert.deepEqual(new Set(e2.systems.map(row => row.key)), new Set([...releaseModule.E2_ANCHOR_KEYS, ...releaseModule.E2_EXISTING_KEYS]));
+  assert.equal(e2.systems.length, 13); assert.equal(e2.n_ranked, 12);
+  assert.equal(e2.systems.filter(row => row.ranked).length, 12);
+  assert.equal(e2.reference_draw, 'v1.6-regular-20261203'); assert.equal(e2.G_med, 40.185227417569216);
+  const row = get('apus-reflex2-2-d1203');
+  assert.equal(row.ranked, false); assert.equal(row.cost.usd_per_1000, null); assert.equal(row.axes.cost, null);
+  assert.equal(row.jevbench_score, null); assert.ok(Object.values(row.scores).every(value => value === null));
+  assert.equal(row.rank, null); assert.ok(Object.values(row.ranks).every(value => value === null));
+  for (const { order } of Object.values(e2.board)) assert.ok(!order.includes(row.key));
+  assert.ok(e2.systems.filter(row => row.key.startsWith('apus') || ['minimodels-decision-hard-candy-gold', 'vlx-decide-1.0-27b', 'starlord-4b-v2.3-preview', 'cue-reflex-4b-v0.3'].includes(row.key)).every(row => row.paid_fast_lane));
+  assert.doesNotMatch(JSON.stringify({ after, e2, categories: release.epoch2Categories }), /utopia-r2-v2/);
+});
+
+test('v1.8.31: raw d1203 scores, costs and breakdowns are retained; anchors obey 10 s rule', () => {
+  for (const key of releaseModule.E2_EXISTING_KEYS.filter(key => key !== 'vera-large-3o')) {
+    const old = before.systems.find(row => row.key === key); const row = get(key);
+    for (const field of ['axes', 'scores', 'capability', 'speed', 'cost', 'decision_limit']) assert.deepEqual(row[field], old[field], `${key}: ${field}`);
+    assert.deepEqual(row.v16.breakdowns, old.v16.breakdowns);
+    assert.deepEqual(release.epoch2Categories.systems[key], previous.categories.systems[key]);
+  }
+  for (const [key, capability, failures] of [['torchcast-decision-27b', 68.7858, 3], ['h2o-lightning-4b', 61.5533, 0], ['quyet-1-0-large', 61.2064, 0], ['decider-12b', 58.6446, 3]]) {
+    const row = get(key); assert.ok(Math.abs(row.capability - capability) < 0.00005);
+    assert.equal(row.decision_limit.limit_s, 10); assert.equal(row.decision_limit.n_over_limit, failures);
+    assert.match(row.disclosure, new RegExp(`${failures} of 1,500.*failed`));
+    assert.equal(row.v16.n_items, 1500);
+  }
+});
+
+test('v1.8.31: Vera uses additive d1206→d1203 offsets and retains raw published scores', () => {
+  const row = get('vera-large-3o'); const raw = before.systems.find(row => row.key === 'vera-large-3o');
+  assert.equal(row.axes.intelligence, raw.axes.intelligence + 0.5091244057944664);
+  assert.equal(row.axes.calibration, raw.axes.calibration + 0.909134296559138);
+  assert.equal(row.capability, (row.axes.intelligence + row.axes.calibration) / 2);
+  assert.equal(row.capability, 73.65814177794107);
+  assert.deepEqual(row.published_scores, { axes: raw.axes, scores: raw.scores, capability: raw.capability });
+  assert.deepEqual(row.cost, raw.cost); assert.deepEqual(row.speed, raw.speed); assert.deepEqual(row.v16.breakdowns, raw.v16.breakdowns);
+  for (const [metric, option] of Object.entries(e2.options)) {
+    const weights = Object.fromEntries(Object.entries(option.weights).map(([axis, weight]) => [axis, weight / 100]));
+    assert.ok(Math.abs(row.scores[metric] - jevComposite(row.axes, weights, option.intelligence_floor)) < 1e-12);
+  }
+  assert.equal(row.v16.equated, true);
+  assert.ok(Math.abs(get('apus-reflex-v2.3').capability - row.capability) < 0.12);
+  const d1209 = e2.epoch_equating.draws.find(draw => draw.draw.endsWith('1209'));
+  assert.deepEqual(d1209.offset, { I: 3.0613593143942417, C: 1.0121602042239886 });
+});
+
+test('v1.8.31: E2 uses identical frozen caps and ranking rules; unpriced/over-cap rows have no Capability rank', () => {
+  assert.deepEqual(JEV_V16_FROZEN_LIMITS, { cost: 0.06459465517241379, latency: 1.2329566404223442 });
+  const view = jevClassRows(e2.systems.map(jevV16ChartRow), JEV_V16_CLASS_OPTIONS);
+  const eligible = view.rows.filter(item => item.inClass && item.row.ranked).map(item => item.row.key);
+  assert.deepEqual(e2.board.capability.order, eligible);
+  assert.equal(e2.board.capability.order.length, 11);
+  assert.equal(get('minimodels-decision-hard-candy-gold').ranks.capability, null);
+  for (const [metric, { order }] of Object.entries(e2.board)) {
+    order.forEach((key, index) => assert.equal(get(key).ranks[metric], index + 1));
+    for (let i = 1; i < order.length; i++) {
+      const metricOf = row => metric === 'capability' ? row.capability : row.scores[metric];
+      assert.ok(metricOf(get(order[i - 1])) >= metricOf(get(order[i])));
+    }
+  }
+});
+
+test('v1.8.31: every E2 language/use-case cell is measured at n≥30 and no subject-topic radar is fabricated', () => {
+  const categories = release.epoch2Categories;
+  assert.equal(categories.min_n, 30); assert.equal(categories.topics, undefined);
+  for (const row of e2.systems) {
+    for (const [dim, expected] of [['languages', 23], ['usecases', 20]]) {
+      const cells = Object.values(categories.systems[row.key][dim]); assert.equal(cells.length, expected);
+      assert.ok(cells.every(cell => cell.n >= 30 && (cell.coverage_n ?? cell.n) >= 30 && Number.isFinite(cell.competence)));
+      if (releaseModule.E2_ANCHOR_KEYS.includes(row.key)) assert.equal(Math.min(...cells.map(cell => cell.n)), dim === 'languages' ? 37 : 39);
+    }
+  }
+  const view = jevbenchCategoryView('v1.8.31', e2.systems.map(row => row.key), { artifact: categories });
+  assert.deepEqual(view.dims.map(dim => dim.key), ['usecases']); assert.equal(Object.keys(view.missing).length, 0);
+  assert.equal(Object.keys(view.systems).length, 13);
+});
+
+test('v1.8.31: E1 draw records and existing releases are retained verbatim; new E2 offsets are isolated', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const old = JSON.parse(execFileSync('git', ['show', 'a203fa666:data/jevbench-draw-equating.json'], { encoding: 'utf8' }));
+  const current = JSON.parse(await readFile('data/jevbench-draw-equating.json'));
+  const { pool_epochs, ...e1 } = current; assert.deepEqual(e1, old);
+  assert.deepEqual(pool_epochs.e2, e2.epoch_equating);
+});
+
+test('v1.8.31: immutable artifacts and All-data contain the same E1 and E2 boards; pending review is fail-closed', async () => {
+  const data = JSON.parse(await readFile('data/jevbench-v1.8.31-alldata.json'));
+  const oldData = JSON.parse(await readFile('data/jevbench-v1.8.30-alldata.json'));
+  assert.deepEqual({ ...data.categoryView, revision: oldData.categoryView.revision }, oldData.categoryView);
+  assert.deepEqual(data.artifact, release.boardArtifact); assert.deepEqual(data.epochs.e2.artifact, e2);
+  assert.deepEqual(data.epochs.e2.categoryView, jevbenchCategoryView('v1.8.31', e2.systems.map(row => row.key), { artifact: release.epoch2Categories }));
+  for (const entry of Object.values(release.manifest.files)) {
+    const bytes = await readFile(entry.path); assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256);
+  }
+  if (release.manifest.review.verdict !== 'PASS') {
+    assert.equal(await releaseModule.readJevbenchV1831ForBoard(), null);
+    assert.equal(await releaseModule.readV1831AllData(), null);
+    assert.equal(await releaseModule.readV1831AllData(process.cwd(), 'e2'), null);
+  }
+  await assert.rejects(releaseModule.v1831PublicationFrom({ ...previous, sha256: 'wrong' }, process.cwd(), { candidate: true }), /predecessor/);
+});
+
+const require = createRequire(import.meta.url); const ts = require('typescript'); const React = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
+async function compiled(path, substitutions = {}) {
+  const code = ts.transpileModule(await readFile(new URL(path, import.meta.url), 'utf8'), { compilerOptions: {
+    module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022,
+  } }).outputText;
+  const module = { exports: {} };
+  runInNewContext(code, { module, exports: module.exports, require: name => substitutions[name] ?? require(name), Response, Request, URL, Uint8Array }, { filename: path });
+  return module.exports;
+}
+
+test('v1.8.31: real page source selects E2 by query, defaults to E1, and renders accessible epoch tabs', async () => {
+  const tabs = await compiled('../components/JevPoolEpochSwitcher.tsx');
+  let boardProps;
+  const e2Component = await compiled('../components/JevPoolEpochBoard.tsx', {
+    './JevBenchV16Board': { JevBenchV16Board: props => { boardProps = props; return React.createElement('div', { 'data-real-e2-board-input': props.artifact.systems.length }); } },
+    '../lib/jevbench-categories.mjs': { jevbenchCategoryView },
+  });
+  const page = await compiled('../app/jev-models/page.tsx', {
+    '../../lib/jevbench-v1831-release.mjs': { readJevbenchV1831ForBoard: async () => release },
+    '../../components/JevPoolEpochSwitcher': tabs,
+    '../../components/JevPoolEpochBoard': e2Component,
+    '../../lib/jevbench-current.mjs': { readCurrentJevbench: async () => previous, CURRENT_JEVBENCH_PAGE: '/jev-models/v1.6.1' },
+    '../../components/JevBenchV16ReleaseRoute': { JevBenchV16ReleaseRoute: () => React.createElement('div', { 'data-e1-existing-board': true }) },
+    '../../components/JevHistoryLazy': { JevHistoryLazy: () => null },
+    '../../components/JevBenchJsonLd': { JevBenchMainJsonLd: () => null },
+    '../../lib/seo': { seoTitle: value => value },
+  });
+  const e1html = renderToStaticMarkup(await page.default({}));
+  assert.match(e1html, /data-e1-existing-board/); assert.doesNotMatch(e1html, /data-real-e2-board-input/);
+  const html = renderToStaticMarkup(await page.default({ searchParams: Promise.resolve({ epoch: 'e2' }) }));
+  assert.match(html, /role="tablist"/); assert.match(html, /aria-selected="true"/); assert.match(html, /aria-labelledby="jev-epoch-e2"/);
+  assert.match(html, /href="\/jev-models\?epoch=e1"/); assert.match(html, /href="\/jev-models\?epoch=e2"/);
+  assert.match(html, /data-real-e2-board-input="13"/); assert.doesNotMatch(html, /data-e1-existing-board/);
+  assert.deepEqual(boardProps.artifact, e2); assert.equal(boardProps.allDataVersion, 'v1.8.31-e2');
+  assert.equal(boardProps.scope, 'all'); assert.equal(Object.keys(boardProps.comparisonCategories.systems).length, 13);
+  const source = await readFile('components/JevBenchV16Board.tsx', 'utf8');
+  for (const component of ['JevBenchV16Charts', 'JevScoreChart', 'JevCompareV15', 'LanguageView', 'JevV15AllDataGrid', 'Method']) assert.ok(source.includes(`<${component}`));
+  const notes = await compiled('../components/JevPoolEpochNotes.tsx');
+  const noteHtml = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2' }));
+  for (const pattern of [/7–10/, /2–3/, /0.12/, /40.19/, /45.53/, /15 d1122/, /Subject-topic radar is omitted/]) assert.match(noteHtml, pattern);
+});
+
+test('v1.8.31: real API handler returns the selected immutable epoch with its correct digest', async () => {
+  const api = await compiled('../app/api/jevbench/v1.8.31/route.ts', {
+    '../../../../lib/jevbench-v1831-release.mjs': { ...releaseModule, readJevbenchV1831ForBoard: async () => release },
+  });
+  for (const [query, expected, digest] of [['', after, release.sha256], ['?epoch=e2', e2, release.epoch2Sha256]]) {
+    const response = await api.GET(new Request(`https://benchmarkheaven.com/api/jevbench/v1.8.31${query}`));
+    assert.equal(response.status, 200); assert.equal(response.headers.get('X-Content-SHA256'), digest); assert.deepEqual(await response.json(), expected);
+  }
+});

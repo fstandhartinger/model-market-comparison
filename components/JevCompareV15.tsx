@@ -67,7 +67,7 @@ function categorySpokes(pair: JevCompareV15Row[], dim: CategoryDim, cats: Compar
       low: cells.map((v) => Boolean(v.low)),
       values: cells.map((v) => v.value),
       texts: cells.map((v, i) => !cats.systems[pair[i].key]?.[dim.key] && dimMissing(cats, pair[i].key, dim.key) ? dimMissing(cats, pair[i].key, dim.key)! : v.text),
-      tip: `${c.label}: ${c.covers}. ${c.n} items (${c.split.a} ${cats.splitNames[0]}, ${c.split.b} ${cats.splitNames[1]}).`,
+      tip: `${c.label}: ${c.covers}. ${c.n} items${Number.isFinite(c.split.a) && Number.isFinite(c.split.b) ? ` (${c.split.a} ${cats.splitNames[0]}, ${c.split.b} ${cats.splitNames[1]})` : "; maximum per-system count across draws; each value shows its own n"}.`,
     };
   });
 }
@@ -77,8 +77,8 @@ function CategoryKey({ dim, cats }: { dim: CategoryDim; cats: CompareCategories 
   const empty = dim.cats.filter((c) => c.n === 0);
   return <details className="mt-1 text-[12px]" data-bh-jev15-category-key={dim.key}>
     <summary className="cursor-pointer text-accent">What each category means · items per category</summary>
-    <ul className="mt-1 space-y-0.5">{dim.cats.filter((c) => c.plotted).map((c) => <li key={c.key} data-bh-jev15-category={`${dim.key}:${c.key}`} data-bh-jev15-category-n={c.n}><b>{c.label}</b> — {c.covers}. <span className="bh-muted tabular">{c.n} items ({c.split.a} {cats.splitNames[0]} / {c.split.b} {cats.splitNames[1]})</span></li>)}</ul>
-    {unplotted.map((c) => <p key={c.key} className="bh-muted mt-1" data-bh-jev15-category-unplotted={`${dim.key}:${c.key}`}>Not drawn: <b>{c.label}</b> — {c.covers}. {c.n} items ({c.split.a} {cats.splitNames[0]} / {c.split.b} {cats.splitNames[1]}) — not a use case of its own, so it is counted but not drawn.</p>)}
+    <ul className="mt-1 space-y-0.5">{dim.cats.filter((c) => c.plotted).map((c) => <li key={c.key} data-bh-jev15-category={`${dim.key}:${c.key}`} data-bh-jev15-category-n={c.n}><b>{c.label}</b> — {c.covers}. <span className="bh-muted tabular">{c.n} items{Number.isFinite(c.split.a) && Number.isFinite(c.split.b) ? <> ({c.split.a} {cats.splitNames[0]} / {c.split.b} {cats.splitNames[1]})</> : <> · maximum per-system count across draws</>}</span></li>)}</ul>
+    {unplotted.map((c) => <p key={c.key} className="bh-muted mt-1" data-bh-jev15-category-unplotted={`${dim.key}:${c.key}`}>Not drawn: <b>{c.label}</b> — {c.covers}. {c.n} items{Number.isFinite(c.split.a) && Number.isFinite(c.split.b) ? <> ({c.split.a} {cats.splitNames[0]} / {c.split.b} {cats.splitNames[1]})</> : <> · maximum per-system count across draws</>} — not a use case of its own, so it is counted but not drawn.</p>)}
     {empty.length > 0 && <p className="bh-muted mt-1" data-bh-jev15-category-empty={dim.key}>No items in this release: {empty.map((c) => c.label).join(", ")}.</p>}
   </details>;
 }
