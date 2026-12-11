@@ -93,7 +93,7 @@ test('live board can omit unopened row details while retaining the ranking and l
   const eager = render(false);
   const deferred = render(true);
   const entries = (html) => html.match(/data-bh-jev14-capability-row="[^"]+" data-bh-jev14-capability-value="[^"]+"/g);
-  const links = (html) => html.match(/href="[^"]*utm_campaign=bh-use-button[^"]*"/g);
+  const links = (html) => html.match(/href="\/go\/use\?to=[^"]*utm_campaign%3Dbh-use-button[^"]*"/g);
   assert.ok(entries(eager)?.length);
   assert.ok(links(eager)?.length);
   assert.deepEqual(entries(deferred), entries(eager));

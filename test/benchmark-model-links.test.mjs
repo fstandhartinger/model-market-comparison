@@ -32,6 +32,16 @@ test('every internal link on the benchmark pages opens a page or an element that
         }
         if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/_next/')) continue;
         const path = href.split('#')[0];
+        if (path === '/go/use' || path.startsWith('/go/use?') || path.startsWith('/go/use/')) {
+          // CR-938: /go/use redirects off-site to decisionmodels.io; check the 302 target locally without following external hosts or counting a click.
+          if (!checked.has(path)) {
+            const res = await fetch(`${base}${path}`, { redirect: 'manual', headers: { dnt: '1' } });
+            const loc = res.headers.get('location') ?? '';
+            checked.set(path, res.status === 302 && /^https:\/\/(?:www\.)?decisionmodels\.io\//.test(loc) ? 200 : `${res.status} -> ${loc || 'no location'}`);
+          }
+          if (checked.get(path) !== 200) broken.push(`${page} → ${href} (${checked.get(path)})`);
+          continue;
+        }
         if (!checked.has(path)) checked.set(path, (await fetch(`${base}${path}`, { redirect: 'follow' })).status);
         if (checked.get(path) !== 200) broken.push(`${page} → ${href} (${checked.get(path)})`);
       }
