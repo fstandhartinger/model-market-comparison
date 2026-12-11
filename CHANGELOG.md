@@ -4,6 +4,10 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-11 — Disclosed REAX 1.4 box on JevBench model and guide pages (CR-940)
+
+Eligible JevBench model and guide pages show a compact box linking to REAX 1.4 on Decision Models. The box discloses the shared ownership and has no effect on scores or ranks. Benchmark Heaven assigns the position by page on the server. The first-party redirect records one overall box-click count. Depends on CR-938.
+
 ## 2026-12-11 — Use links go through /go/use (CR-938)
 
 The "Use" links on JevBench and ImageJevBench rows use the first-party `/go/use` redirect. It checks the destination against

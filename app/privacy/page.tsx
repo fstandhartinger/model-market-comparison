@@ -74,6 +74,7 @@ export default function PrivacyPage() {
       indefinitely unless we delete it manually. The first-party daily page totals described above are deleted after
       13 months.</p>
     <p className="mt-2">We count eligible clicks on Use links to Decision Models to understand which links are used.
+      We also count eligible clicks on the Decision Models box.
       Our server records the page category, selected model and link type in our self-hosted analytics. The click event
       excludes the visitor&apos;s IP address and browser User-Agent. We use the incoming User-Agent to filter automated
       requests. Global Privacy Control or Do Not Track skips the click analytics event. The redirect still works when

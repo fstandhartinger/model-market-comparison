@@ -1,5 +1,6 @@
 import { readLatestJevbenchRelease } from '../lib/jevbench-live-board.mjs';
 import type { ReactNode } from 'react';
+import { JevReaxCta } from './JevReaxCta';
 import { readDecisionBenchmarkManifest } from '../lib/decision-benchmark-manifest.mjs';
 import { JEVBENCH_COST_RULE, JEVBENCH_COST_RULE_HISTORY } from '../lib/jevbench-cost-rule.mjs';
 import { hasPublishedJevbenchV170Release } from '../lib/jevbench-v170-release.mjs';
@@ -7,14 +8,16 @@ import { hasPublishedJevbenchV170Release } from '../lib/jevbench-v170-release.mj
 // The "Reviewed" date every guide prints; the methodology TechArticle JSON-LD reuses it as dateModified.
 export const GUIDE_REVIEWED = '2026-10-09';
 
-export function DecisionGuide({ title, intro, children, date = GUIDE_REVIEWED }: { title: string; intro: string; children: ReactNode; date?: string }) {
+export function DecisionGuide({ title, intro, children, date = GUIDE_REVIEWED, reaxCta }: { title: string; intro: string; children: ReactNode; date?: string; reaxCta?: string }) {
   return <article className="mx-auto max-w-4xl space-y-6 pb-10">
     <header className="bh-page-head"><p className="bh-eyebrow">JevBench by Benchmark Heaven · Decision model evaluation</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
       <p className="mt-4 text-lg leading-relaxed">{intro}</p>
       <p className="bh-muted mt-3 text-sm">Reviewed <time dateTime={date}>{date}</time> · Maintained by Benchmark Heaven, independently of TypeSafe AI.</p>
     </header>
+    {reaxCta && <JevReaxCta group="guide" slug={reaxCta} slot="a" />}
     {children}
+    {reaxCta && <JevReaxCta group="guide" slug={reaxCta} slot="b" />}
     <nav className="bh-panel flex flex-wrap gap-4 p-4 text-sm" aria-label="Decision model benchmark resources">
       {[['/jev-models', 'Open-weights leaderboard'], ['/jev-models/api', 'API leaderboard'], ['/image-jev-bench', 'ImageJevBench'], ['/jev-models/methodology', 'Methodology'], ['/jev-models/data', 'Data card & downloads'], ['/decision-model-benchmarks', 'Compare benchmarks'], ['/jev-models/calibration-reliability', 'Calibration & reliability'], ['/jev-models/alternatives', 'Jev alternatives']].map(([href, label]) => <a key={href} className="text-accent underline" href={href}>{label}</a>)}
     </nav>

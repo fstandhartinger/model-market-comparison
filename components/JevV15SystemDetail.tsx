@@ -7,6 +7,7 @@ import { JevBenchRelatedLinks } from './JevBenchRelatedLinks';
 import { JevAxisBand, typeColour } from './JevSystemCharts';
 import { JEV_TYPE_LABEL } from './jevTypes';
 import { jevSystemPath } from '../lib/jev-system-slug.mjs';
+import { JevReaxCta } from './JevReaxCta';
 import type { JevV15Artifact, JevV15Option, JevV15System } from '../lib/jevbench-v15-preview.mjs';
 
 const AXES = ['intelligence', 'calibration', 'speed', 'cost'] as const;
@@ -50,6 +51,7 @@ export function JevV15SystemDetail({ artifact, row }: { artifact: JevV15Artifact
       {row.addendum && <p className="bh-muted mt-1 text-sm" data-bh-jev-v15-addendum>{row.addendum.label}</p>}
       <p className="bh-muted mt-1 text-sm">{row.licence || 'License not recorded in the published row.'}</p>
     </header>
+    <JevReaxCta group="detail" slot="a" systemKey={row.key} />
 
     <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
       <section className="bh-panel p-5" aria-labelledby="jev-v15-system-score" data-bh-jev-system-score>
@@ -91,6 +93,8 @@ export function JevV15SystemDetail({ artifact, row }: { artifact: JevV15Artifact
         <p className="bh-muted mt-2 text-xs">Bands use the published 0–100 axis values; the marked reference is Jev 1.13.0 when that axis is available.</p>
       </section>
     </div>
+
+    <JevReaxCta group="detail" slot="b" systemKey={row.key} />
 
     <section className="bh-panel mt-8 p-5" aria-labelledby="jev-v15-system-evidence">
       <h2 id="jev-v15-system-evidence" className="text-xl font-semibold">Run and cost evidence</h2>

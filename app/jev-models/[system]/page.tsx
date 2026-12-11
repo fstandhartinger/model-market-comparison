@@ -13,6 +13,7 @@ import { readJevbenchV12Topics, jevbenchV12TopicsView, type JevTopicsView } from
 import { JevPairRadar } from '../../../components/JevRadars';
 import { JevAxisBand, JevScoreStrip, typeColour } from '../../../components/JevSystemCharts';
 import { JevBenchRelatedLinks } from '../../../components/JevBenchRelatedLinks';
+import { JevReaxCta } from '../../../components/JevReaxCta';
 import { JevV141SystemDetail } from '../../../components/JevV141SystemDetail';
 import type { JevV14System } from '../../../lib/jevbench-v14.mjs';
 import { readJevbenchV1422, jevbenchV1422View } from '../../../lib/jevbench-v1422.mjs';
@@ -176,6 +177,7 @@ function A4System({ data, page, previous }: { data: Awaited<ReturnType<typeof re
         : <>Measured {page.measuredOn} on {page.subset ?? 'A4'} ∪ P, {page.nItems} items, equated (+{page.offsets.I.toFixed(2)} I / +{page.offsets.C.toFixed(2)} C); round {page.round}.</>}</p>
       <p className="bh-muted">{previous?.licence ?? s.licence ?? 'Licence not stated'}</p>
     </header>
+    <JevReaxCta group="detail" slot="a" systemKey={s.key} />
     <BaseModelDisplay systemKey={s.key} className="mt-2 block text-sm"/>
     <JevBenchRelatedLinks systemKey={s.key}/>
     <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{(['intelligence','calibration','speed','cost'] as const).map((axis) => <div className="bh-panel p-4" key={axis}><h2 className="capitalize">{axis}</h2><p className="text-2xl font-semibold">{seoOne(s.axes?.[axis])}</p></div>)}</section>
@@ -186,6 +188,7 @@ function A4System({ data, page, previous }: { data: Awaited<ReturnType<typeof re
       <p className="bh-muted">{s.speed?.adjustment ?? 'Latency adjustment not stated'}</p>
       <JevDecisionLimitDetail row={s} />
     </section>
+    <JevReaxCta group="detail" slot="b" systemKey={s.key} />
     <JevPreviousValuesPanel row={s} />
     <A4Breakdowns s={s} page={page} />
     {previous && <section className="bh-panel mt-6 p-5" data-bh-jev-a4-previous><h2 className="font-semibold">Previous measurement (v1.5.x, not comparable)</h2>
@@ -220,6 +223,7 @@ function CurrentReleaseSystem({ data, row, cats }: { data: Awaited<ReturnType<ty
       <p className="bh-muted mt-2">Last measured: {row.last_measured_on ?? 'date not published'} · measurement release: {row.measurement_revision}</p>
       <p className="bh-muted">{row.licence ?? 'Licence not stated'}</p>
     </header>
+    <JevReaxCta group="detail" slot="a" systemKey={row.key} />
     <BaseModelDisplay systemKey={row.key} className="mt-2 block text-sm"/>
     <JevBenchRelatedLinks systemKey={row.key}/>
     {versionPeer && <p className="mt-4 text-sm" data-bh-jev-version-link><Link className="text-accent underline" href={jevSystemPath(versionPeer.key)}>{versionPeer.label}</Link>. Both measurements remain separate rows.</p>}
@@ -232,6 +236,7 @@ function CurrentReleaseSystem({ data, row, cats }: { data: Awaited<ReturnType<ty
       <p className="bh-muted">{row.speed?.hardware ?? row.endpoint_condition ?? row.speed?.measured_where ?? 'Setup not stated'}</p>
       <JevDecisionLimitDetail row={row} />
     </section>
+    <JevReaxCta group="detail" slot="b" systemKey={row.key} />
     {cats && <LiveBreakdowns cats={cats} systemKey={row.key} />}
     <JevPreviousValuesPanel row={row} />
     {row.remeasured_in && row.remeasure?.disclosure && <section className="bh-panel mt-6 p-5" data-bh-jev-remeasure-disclosure><h2 className="font-semibold">Re-measured on a GPU</h2><p className="bh-muted mt-2">{row.remeasure.disclosure}</p></section>}
@@ -331,6 +336,7 @@ export default async function JevSystemPage({ params }: { params: Promise<{ syst
         {row.author} · {row.licence} · {openLabel(row.open)} · <span data-bh-jev-system-cls={row.cls}>{typeLabel(jevRowArch(row))}</span>
       </p>
     </header>
+    <JevReaxCta group="detail" slot="a" systemKey={row.key} />
     <JevArchitectureBadge row={row} />
     <BaseModelDisplay systemKey={row.key} className="mt-2 block text-sm" />
     <JevBenchRelatedLinks systemKey={row.key} />
@@ -380,6 +386,8 @@ export default async function JevSystemPage({ params }: { params: Promise<{ syst
         <JevPairRadar a={row} b={reference} topics={topics} />
       </section>}
     </div>
+
+    <JevReaxCta group="detail" slot="b" systemKey={row.key} />
 
     {row.link && <p className="mt-6 max-w-3xl text-sm">
       <a href={row.link} target="_blank" rel="noopener noreferrer" className="text-accent underline" data-bh-jev-system-link>{row.link.replace(/^https:\/\//, '')}</a>
