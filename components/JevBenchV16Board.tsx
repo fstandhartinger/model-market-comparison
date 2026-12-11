@@ -701,7 +701,7 @@ export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSh
         <h2 className="text-lg font-semibold">Measurements on Pool Epoch 2</h2>
         <p className="bh-muted text-sm">These rows retain their published results and are unranked on the Epoch 1 scale.</p>
         <ul className="mt-2 space-y-2">{a.systems.filter(row => (row as { pool_epoch?: string }).pool_epoch === 'e2').map(row => <li key={row.key} data-bh-jev-epoch-row={row.key}>
-          {row.display} <a className="bh-thin-tag text-accent underline" href="/jev-models?epoch=e2">Pool Epoch 2 (Dec 2026+)</a>
+          {row.display} <a className="bh-thin-tag text-accent underline" href="/jev-models/epoch-2">Pool Epoch 2 (Dec 2026+)</a>
           <span className="bh-muted block text-xs">{row.not_ranked_because}</span>
         </li>)}</ul>
       </section>}

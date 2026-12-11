@@ -1,6 +1,5 @@
 import { readJevbenchV1831ForBoard } from '../../lib/jevbench-v1831-release.mjs';
 import { JevPoolEpochSwitcher } from '../../components/JevPoolEpochSwitcher';
-import { JevPoolEpochBoard } from '../../components/JevPoolEpochBoard';
 import type { Metadata } from 'next';
 import { readCurrentJevbench, CURRENT_JEVBENCH_PAGE } from '../../lib/jevbench-current.mjs';
 import { JevBenchV16ReleaseRoute } from '../../components/JevBenchV16ReleaseRoute';
@@ -26,14 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function JevModelsPage({ searchParams }: { searchParams?: Promise<{ epoch?: string }> }) {
+export default async function JevModelsPage() {
   const epochRelease = await readJevbenchV1831ForBoard();
-  const epoch = (await searchParams)?.epoch === 'e2' && epochRelease ? 'e2' : 'e1';
-  if (epoch === 'e2' && epochRelease) return <>
-    <JevPoolEpochSwitcher epoch="e2" />
-    <div role="tabpanel" id="jev-epoch-panel" aria-labelledby="jev-epoch-e2"><JevPoolEpochBoard release={epochRelease} /></div>
-    <JevHistoryLazy />
-  </>;
   const release = await readCurrentJevbench();
   return <>
     {epochRelease && <JevPoolEpochSwitcher epoch="e1" />}

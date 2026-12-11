@@ -703,10 +703,18 @@ test('CR-205: v1.8.27 preserves the shared archive board and history', async () 
   ordered(route, ['<JevBenchReleaseVersionNav', 'data-bh-jev16-release-header', '<JevBenchArchiveBoard', '<JevHistoryLazy'], 'v1.8.27 page');
 });
 
-test('CR-205: v1.8.31 keeps both complete epoch boards and the shared structure', async () => {
-  const [route, e2] = await Promise.all([read('../app/jev-models/v1.8.31/page.tsx'), read('../components/JevPoolEpochBoard.tsx')]);
-  ordered(route, ['<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevBenchArchiveBoard', '<JevHistoryLazy'], 'v1.8.31 page');
-  assert.match(route, /epoch.*=== 'e2'/);
+test('CR-205: v1.8.31 keeps both static epoch boards and the shared structure', async () => {
+  const [hub, hubE2, route, routeE2, e2] = await Promise.all([
+    read('../app/jev-models/page.tsx'), read('../app/jev-models/epoch-2/page.tsx'),
+    read('../app/jev-models/v1.8.31/page.tsx'), read('../app/jev-models/v1.8.31/epoch-2/page.tsx'),
+    read('../components/JevPoolEpochBoard.tsx'),
+  ]);
+  for (const [label, src] of [['/jev-models', hub], ['/jev-models/epoch-2', hubE2], ['/jev-models/v1.8.31', route], ['/jev-models/v1.8.31/epoch-2', routeE2]]) {
+    assert.doesNotMatch(src, /searchParams/, `${label} must stay static (no searchParams)`);
+  }
+  ordered(route, ['<PageJsonLd', '<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevBenchArchiveBoard', '<JevHistoryLazy'], 'v1.8.31 E1 page');
+  ordered(routeE2, ['<PageJsonLd', '<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevHistoryLazy'], 'v1.8.31 E2 page');
+  ordered(hubE2, ['<PageJsonLd', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevHistoryLazy'], 'hub E2 page');
   assert.match(e2, /<JevBenchV16Board/);
   assert.match(e2, /artifact=\{release.epoch2\}/);
   assert.match(e2, /comparisonCategories=/);

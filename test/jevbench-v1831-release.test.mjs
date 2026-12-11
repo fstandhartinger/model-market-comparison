@@ -113,10 +113,9 @@ test('v1.8.31: every E2 language/use-case cell is measured at n≥30 and no subj
 });
 
 test('v1.8.31: E1 draw records and existing releases are retained verbatim; new E2 offsets are isolated', async () => {
-  const { execFileSync } = await import('node:child_process');
-  const old = JSON.parse(execFileSync('git', ['show', 'a203fa666:data/jevbench-draw-equating.json'], { encoding: 'utf8' }));
   const current = JSON.parse(await readFile('data/jevbench-draw-equating.json'));
-  const { pool_epochs, ...e1 } = current; assert.deepEqual(e1, old);
+  const { pool_epochs, ...e1 } = current;
+  assert.equal(sha(e1), 'fc6503374622fbb16346e74e380ee0b7d43dd0a83073837ae8b68690751a716a');
   assert.deepEqual(pool_epochs.e2, e2.epoch_equating);
 });
 
@@ -148,28 +147,41 @@ async function compiled(path, substitutions = {}) {
   return module.exports;
 }
 
-test('v1.8.31: real page source selects E2 by query, defaults to E1, and renders accessible epoch tabs', async () => {
+test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header disclosures and shared board', async () => {
   const tabs = await compiled('../components/JevPoolEpochSwitcher.tsx');
   let boardProps;
   const e2Component = await compiled('../components/JevPoolEpochBoard.tsx', {
     './JevBenchV16Board': { JevBenchV16Board: props => { boardProps = props; return React.createElement('div', { 'data-real-e2-board-input': props.artifact.systems.length }); } },
     '../lib/jevbench-categories.mjs': { jevbenchCategoryView },
   });
-  const page = await compiled('../app/jev-models/page.tsx', {
+  const e1Page = await compiled('../app/jev-models/page.tsx', {
     '../../lib/jevbench-v1831-release.mjs': { readJevbenchV1831ForBoard: async () => release },
     '../../components/JevPoolEpochSwitcher': tabs,
-    '../../components/JevPoolEpochBoard': e2Component,
     '../../lib/jevbench-current.mjs': { readCurrentJevbench: async () => previous, CURRENT_JEVBENCH_PAGE: '/jev-models/v1.6.1' },
     '../../components/JevBenchV16ReleaseRoute': { JevBenchV16ReleaseRoute: () => React.createElement('div', { 'data-e1-existing-board': true }) },
     '../../components/JevHistoryLazy': { JevHistoryLazy: () => null },
     '../../components/JevBenchJsonLd': { JevBenchMainJsonLd: () => null },
     '../../lib/seo': { seoTitle: value => value },
   });
-  const e1html = renderToStaticMarkup(await page.default({}));
+  const e2Page = await compiled('../app/jev-models/epoch-2/page.tsx', {
+    'next/navigation': { notFound: () => { throw new Error('NOT_FOUND'); } },
+    '../../../lib/jevbench-v1831-release.mjs': { readJevbenchV1831ForBoard: async () => release },
+    '../../../components/JevPoolEpochSwitcher': tabs,
+    '../../../components/JevPoolEpochBoard': e2Component,
+    '../../../components/JevHistoryLazy': { JevHistoryLazy: () => null },
+    '../../../components/PageJsonLd': { PageJsonLd: () => null },
+    '../../../lib/seo': { seoTitle: value => value },
+  });
+  const e1html = renderToStaticMarkup(await e1Page.default());
   assert.match(e1html, /data-e1-existing-board/); assert.doesNotMatch(e1html, /data-real-e2-board-input/);
-  const html = renderToStaticMarkup(await page.default({ searchParams: Promise.resolve({ epoch: 'e2' }) }));
+  assert.match(e1html, /href="\/jev-models"/); assert.match(e1html, /href="\/jev-models\/epoch-2"/);
+  const html = renderToStaticMarkup(await e2Page.default());
   assert.match(html, /role="tablist"/); assert.match(html, /aria-selected="true"/); assert.match(html, /aria-labelledby="jev-epoch-e2"/);
-  assert.match(html, /href="\/jev-models\?epoch=e1"/); assert.match(html, /href="\/jev-models\?epoch=e2"/);
+  assert.match(html, /href="\/jev-models"/); assert.match(html, /href="\/jev-models\/epoch-2"/);
+  assert.match(html, /href="\/api\/jevbench\/v1\.8\.31\/epoch-2"/);
+  assert.match(html, /12 Composite-ranked · 11 inside the Jev-class caps/);
+  assert.match(html, /statistically tied: 0\.12 Capability points apart/);
+  assert.match(html, /E1 leaders are being re-measured on E2/);
   assert.match(html, /data-real-e2-board-input="13"/); assert.doesNotMatch(html, /data-e1-existing-board/);
   assert.deepEqual(boardProps.artifact, e2); assert.equal(boardProps.allDataVersion, 'v1.8.31-e2');
   assert.equal(boardProps.scope, 'all'); assert.equal(Object.keys(boardProps.comparisonCategories.systems).length, 13);
@@ -177,15 +189,22 @@ test('v1.8.31: real page source selects E2 by query, defaults to E1, and renders
   for (const component of ['JevBenchV16Charts', 'JevScoreChart', 'JevCompareV15', 'LanguageView', 'JevV15AllDataGrid', 'Method']) assert.ok(source.includes(`<${component}`));
   const notes = await compiled('../components/JevPoolEpochNotes.tsx');
   const noteHtml = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2' }));
-  for (const pattern of [/7–10/, /2–3/, /0.12/, /40.19/, /45.53/, /15 d1122/, /Subject-topic radar is omitted/]) assert.match(noteHtml, pattern);
+  for (const pattern of [/7–10/, /2–3/, /0.12/, /40.19/, /45.53/, /15 d1122/, /Subject-topic radar is omitted/, /score_v16/, /0\.15/]) assert.match(noteHtml, pattern);
 });
 
-test('v1.8.31: real API handler returns the selected immutable epoch with its correct digest', async () => {
-  const api = await compiled('../app/api/jevbench/v1.8.31/route.ts', {
+test('v1.8.31: static API routes are force-static and return each immutable epoch with its digest', async () => {
+  const apiE1 = await compiled('../app/api/jevbench/v1.8.31/route.ts', {
     '../../../../lib/jevbench-v1831-release.mjs': { ...releaseModule, readJevbenchV1831ForBoard: async () => release },
   });
-  for (const [query, expected, digest] of [['', after, release.sha256], ['?epoch=e2', e2, release.epoch2Sha256]]) {
-    const response = await api.GET(new Request(`https://benchmarkheaven.com/api/jevbench/v1.8.31${query}`));
+  const apiE2 = await compiled('../app/api/jevbench/v1.8.31/epoch-2/route.ts', {
+    '../../../../../lib/jevbench-v1831-release.mjs': { ...releaseModule, readJevbenchV1831ForBoard: async () => release },
+  });
+  for (const [mod, expected, digest] of [[apiE1, after, release.sha256], [apiE2, e2, release.epoch2Sha256]]) {
+    assert.equal(mod.dynamic, 'force-static');
+    const response = await mod.GET();
     assert.equal(response.status, 200); assert.equal(response.headers.get('X-Content-SHA256'), digest); assert.deepEqual(await response.json(), expected);
   }
+  const mw = await readFile('middleware.ts', 'utf8');
+  assert.match(mw, /path === "\/jev-models" \|\| path === "\/jev-models\/v1\.8\.31"/);
+  assert.match(mw, /path === "\/api\/jevbench\/v1\.8\.31"/);
 });
