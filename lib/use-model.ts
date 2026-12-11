@@ -41,6 +41,11 @@ export function useModelHref(key: string, benchmark: UseModelBenchmark, target: 
   return `${USE_MODEL_HUB}/${slug}?ref=${benchmark}&utm_source=benchmarkheaven&utm_medium=use-button&utm_campaign=bh-use-button&utm_content=${encodeURIComponent(slug)}${hash}`;
 }
 
+/** First-party redirect. The destination itself supplies the model, referral and link type. */
+export function useModelGoHref(key: string, benchmark: UseModelBenchmark, target: UseModelTarget = 'hub'): string {
+  return `/go/use?to=${encodeURIComponent(useModelHref(key, benchmark, target))}`;
+}
+
 /** One-line disclosure shown in the hover panel and under each ranking while the entry is visible. */
 export const USE_MODEL_DISCLOSURE = 'Decision Models is run by the same company as Benchmark Heaven. Every open-weights row gets the same link, whether or not we serve the model; it never affects scores or ranks.';
 

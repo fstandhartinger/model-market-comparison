@@ -4,6 +4,13 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-11 — Use links go through /go/use (CR-938)
+
+The "Use" links on JevBench and ImageJevBench rows use the first-party `/go/use` redirect. It checks the destination against
+an allowlist of Decision Models paths and keeps existing campaign parameters. Self-hosted Umami receives the page category,
+model and link type without the visitor's IP address or browser User-Agent. Global Privacy Control, Do Not Track, bots and
+prefetches skip the event. The server redirect replaces the browser call to `/api/use-model-event`.
+
 ## 2026-12-01 — Retire legacy Artificial Analysis Data API fields (CR-906)
 
 Following Florian's removal decision, the daily no longer fetches or requires freshness
