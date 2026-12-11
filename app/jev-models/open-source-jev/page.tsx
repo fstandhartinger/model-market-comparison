@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readJevbenchSeoData } from '../../../lib/jevbench-seo.mjs';
+import { JevReaxCta } from '../../../components/JevReaxCta';
 import { jevIntentMetadata } from '../../../lib/jevbench-seo-metadata';
 import { JevReleaseStamp, costBasisLabel, DatasetFaqJsonLd, JevFaq, JevIntentLinks, one, usdPerThousand, type SeoRow } from '../../../components/JevBenchSeoBlocks';
 
@@ -77,6 +78,7 @@ export default async function OpenSourceJevPage() {
       {topFiveNote && <p className="bh-muted mt-3 max-w-3xl" data-bh-jev-top-five-note>{topFiveNote}</p>}
       <JevReleaseStamp data={data} /><JevIntentLinks current="openSource" />
     </header>
+    <JevReaxCta group="guide" slug="open-source-jev" slot="a" />
 
     <section className="bh-panel mt-6 p-5" aria-labelledby="open-jev-top">
       <h2 id="open-jev-top" className="text-xl font-semibold">The {TOP} highest-ranked open-weight Jev-class models</h2>
@@ -99,6 +101,8 @@ export default async function OpenSourceJevPage() {
       </div>
       <p className="mt-3 text-sm"><Link className="text-accent underline" href="/jev-models/alternatives">All {open.length} open-weight rows, searchable and sortable</Link></p>
     </section>
+
+    <JevReaxCta group="guide" slug="open-source-jev" slot="b" />
 
     <section className="mt-6 grid gap-4 md:grid-cols-2">
       <article className="bh-panel p-5" aria-labelledby="open-jev-why">
