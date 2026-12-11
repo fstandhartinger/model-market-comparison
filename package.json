@@ -20,7 +20,8 @@
     "prebuild": "node scripts/validate-benchmark-scores.mjs",
     "postbuild": "node scripts/build-submission-followups.mjs",
     "data:benchmarks": "node scripts/ingest-benchmark-scores.mjs && node scripts/build-benchmark-history.mjs",
-    "data:history": "node scripts/build-benchmark-history.mjs"
+    "data:history": "node scripts/build-benchmark-history.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^15.5.25",

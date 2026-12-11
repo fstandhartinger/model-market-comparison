@@ -1,3 +1,4 @@
+import { JevPoolEpochNotes } from './JevPoolEpochNotes';
 import { one, usd } from '../lib/jevbench-board-format.mjs';
 import { knowlineDiagnosticUnavailable } from '../lib/jevbench-knowline-diagnostic.mjs';
 import { hasApiFullAddendumCategories } from '../lib/jevbench-category-bounds.mjs';
@@ -119,7 +120,7 @@ function DecisionCosts({ scope, rows }: { scope: JevScope; rows: Array<{ key: st
 const completedLanguageN = (cell: { n: number; coverage_n?: number }) => cell.coverage_n ?? cell.n;
 
 function LanguageView({ a, categories, hiddenApi, scope, carry }: { carry: JevV16Carry; scope: JevScope; a: JevV16ReleaseArtifact; categories: JevV16Categories; hiddenApi: ReadonlySet<string> }) {
-  const systems = ['v1.6.3', 'v1.6.4'].includes(a.revision) ? freshJevbenchCategoryRows(a.systems.filter(s => categories.systems[s.key])) : categories.language_cells ? jevLanguageRows(languageRoster(a.systems, a.not_measured, carry.rows, categories.systems, jevScopeClassifier(a.systems, carry.rows, a.not_measured), scope), scope) : a.systems.filter((s) => listedRow(s) && categories.systems[s.key]).sort(byBoard);
+  const systems = ['v1.6.3', 'v1.6.4'].includes(a.revision) ? freshJevbenchCategoryRows(a.systems.filter(s => categories.systems[s.key])) : categories.language_cells ? jevLanguageRows(languageRoster(a.systems, a.not_measured, carry.rows, categories.systems, jevScopeClassifier(a.systems, carry.rows, a.not_measured), scope), scope) : a.systems.filter((s) => (listedRow(s) || (a as { pool_epoch?: string }).pool_epoch === 'e2') && categories.systems[s.key]).sort(byBoard);
   const belowRanking = (s: { listing?: string } | undefined) => s?.listing === 'wrapper' || s?.listing === 'subsidized';
   // v1.8.10 fast path: the live language table shows every published cell with at least BREAKDOWN_MIN_SHOWN_N completed responses (low n marked †).
   const minN = (categories as typeof categories & { display_min_n?: number }).display_min_n ?? (categories.language_cells ? Math.min(categories.language_cells.min_n, BREAKDOWN_MIN_SHOWN_N) : categories.min_n);
@@ -161,7 +162,7 @@ function LanguageView({ a, categories, hiddenApi, scope, carry }: { carry: JevV1
   return <section className="mt-10" aria-labelledby="jev16-languages" data-bh-jev16-language-view>
     <h2 id="jev16-languages" className="text-2xl font-bold">Languages</h2>
     <p className="bh-muted mt-1 max-w-4xl text-sm">Raw chance-corrected competence per item language (0 = chance, 100 = perfect; can be negative), from each system&apos;s own measured items:
-      {' '}{categories.language_cells ? languagePoolNote(categories.language_cells) : `Self-hosted rows use S ${a.v16.counts.S} + P ${a.v16.counts.P}; API rows use their measured sealed subset plus P. Sage (A3) language cells and A2/A3 topic/use-case cells cover public P300 only. Raw and outside the Composite.`} {((categories as typeof categories & { display_min_n?: number }).display_min_n ?? 0) >= 30 ? 'Breakdown values are shown for cells with at least 30 scored items; more items are being added.' : <>Cells under {minN} completed supported responses are left empty; recorded input refusals count toward coverage. A dagger (†) marks fewer than 30 completed responses.</>} Competence retains all supported scored observations, including failures and refusals.
+      {' '}{(a as { pool_epoch?: string }).pool_epoch === 'e2' ? 'Each E2 system uses its own sealed draw S1200 and the shared public set P300. Raw per-draw competence is outside the Composite.' : categories.language_cells ? languagePoolNote(categories.language_cells) : `Self-hosted rows use S ${a.v16.counts.S} + P ${a.v16.counts.P}; API rows use their measured sealed subset plus P. Sage (A3) language cells and A2/A3 topic/use-case cells cover public P300 only. Raw and outside the Composite.`} {((categories as typeof categories & { display_min_n?: number }).display_min_n ?? 0) >= 30 ? 'Breakdown values are shown for cells with at least 30 scored items; more items are being added.' : <>Cells under {minN} completed supported responses are left empty; recorded input refusals count toward coverage. A dagger (†) marks fewer than 30 completed responses.</>} Competence retains all supported scored observations, including failures and refusals.
       {!categories.language_cells && !categories.supplement && ` Per-language coverage grows with the expanded uc1.1 multilingual pool, a candidate for a later release that is not part of ${a.revision}.`}
       {en ? `${mixed ? ' The mixed-language group is listed first, then' : ''} English (${en.n.toLocaleString('en-US')} items)${mixed ? '' : ' is listed first'}; the other ${allLangs.filter((l) => l.key !== 'mixed').length} languages${allLangs.some((l) => l.key === 'mixed') ? ' and the mixed-language group' : ''} share ${allLangs.reduce((s, l) => s + l.n, 0)} items.` : ''}
       {hidden.length > 0 && <span data-bh-jev16-language-hidden={hidden.map((l) => l.key).join(' ')}>{' '}In {hidden.length === 1 ? 'one further group' : `${hidden.length} further groups`} no system reaches the {minN}-item reporting minimum, so {hidden.length === 1 ? 'it gets' : 'they get'} no column (items in the pool shown): {hidden.map((l) => `${l.label} (${l.n})`).join(', ')} — {hidden.reduce((s, l) => s + l.n, 0)} items, scored like every other item.</span>}
@@ -313,6 +314,10 @@ function Method(props: Parameters<typeof MethodBody>[0]) {
 }
 
 function MethodBody({ categories, a, sha256, categoriesSha256, carrySha256, scope, hiddenApi, preliminary, live = false }: { categories: JevV16Categories; a: JevV16ReleaseArtifact; sha256: string; categoriesSha256: string; carrySha256: string; scope: JevScope; hiddenApi: ReadonlySet<string>; preliminary: boolean; live?: boolean }) {
+  if ((a as { pool_epoch?: string }).pool_epoch === 'e2') return <>
+    <JevPoolEpochNotes epoch="e2" />
+    <p className="bh-muted mt-3 break-all text-xs">Results SHA-256 {sha256} · categories SHA-256 {categoriesSha256}.</p>
+  </>;
   if (isFreshJevbenchV16Revision(a.revision)) return <>
     <p className="mt-2">Each system answered the same 1,200 freshly drawn sealed decisions and 300 public decisions on an offline GPU pod. Scores use methodology v1.6, O1S, with 1,000 bootstrap samples and seed 16.</p>
     <p className="mt-2">Capability is the mean of Intelligence and Calibration within the frozen Jev-class cost and median-latency caps. Composite is secondary. Failed and refused answers remain in the full 1,500-decision denominator.</p>
@@ -325,6 +330,7 @@ function MethodBody({ categories, a, sha256, categoriesSha256, carrySha256, scop
     <p className="mt-2">Sliders, presets and What-If change your view; they do not change the official result. Wrappers and subsidised systems are listed below the ranking.</p>
     <p className="mt-2 text-xs break-all">Results SHA-256 {sha256} · categories SHA-256 {categoriesSha256} · scoring source SHA-256 {a.source_sha256}.</p>
   </>;
+  const epoch1 = (a as { restated_by?: string; pool_epoch?: string }).restated_by === 'v1.8.31' || (a as { pool_epoch?: string }).pool_epoch === 'e1';
   const sets = a.v16.item_sets;
   const v161 = a.revision === 'v1.6.1';
   const amendments = (a as unknown as { amendments?: Array<{ date: string; revision: string; text: string }> }).amendments ?? [];
@@ -344,6 +350,7 @@ function MethodBody({ categories, a, sha256, categoriesSha256, carrySha256, scop
   });
   const confidenceOnly = methodSystems.filter((s) => { const sup = Object.values((s as unknown as { support?: Record<string, string> }).support ?? {}); return sup.length > 0 && sup.every((x) => x === 'confidence'); }).map((s) => short(s.display));
   return <>
+    {epoch1 && <JevPoolEpochNotes epoch="e1" />}
     {(scope !== 'all' || live) && <BoardSplit scope={scope} history={revisionHistory} preliminary={preliminary} />}
     <JevArchitectureMethod />
     {categories.language_cells && <p className="bh-muted mt-2 text-sm" data-bh-jev-language-method>{languagePoolNote(categories.language_cells)}</p>}
@@ -612,7 +619,8 @@ function ApiPublicSet({ measured }: { measured: ReadonlySet<string> }) {
   </section>;
 }
 
-export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSha256, carry, carrySha256, previousKeys, scope = 'all', apiKeys = [], apiListed = [], live = false, comparisonCategories, hideMethod = false }: {
+export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSha256, carry, carrySha256, previousKeys, scope = 'all', apiKeys = [], apiListed = [], live = false, comparisonCategories, hideMethod = false, allDataVersion }: {
+  allDataVersion?: string;
   hideMethod?: boolean;
   comparisonCategories?: ReturnType<typeof jevbenchCategoryView>;
   apiListed?: JevApiListedRow[];
@@ -634,7 +642,8 @@ export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSh
   // v1.7.0 (10 s rule): rows waiting for a re-measure stay on the board, inline, unranked, with their v1.6 values labelled v1.6.
   // They never enter the compare view, the GPU calculator, the cost views or the context views (no v1.7 value to show).
   const remeasure = (s: { listing?: string }) => s.listing === JEV_REMEASURE_PENDING;
-  const ranked = scope === 'all' ? jevScopeDisplayOrder(a.systems.filter((s) => s.ranked || s.listing === JEV_PRELIMINARY_LISTING || remeasure(s))) : jevScopeDisplayOrder([...a.systems.filter((s) => listedRow(s) || remeasure(s)), ...(extra as typeof a.systems)]);
+  const epoch2 = (a as { pool_epoch?: string }).pool_epoch === 'e2';
+  const ranked = epoch2 ? jevScopeDisplayOrder(a.systems) : scope === 'all' ? jevScopeDisplayOrder(a.systems.filter((s) => s.ranked || s.listing === JEV_PRELIMINARY_LISTING || remeasure(s))) : jevScopeDisplayOrder([...a.systems.filter((s) => listedRow(s) || remeasure(s)), ...(extra as typeof a.systems)]);
   const hiddenApi: ReadonlySet<string> = new Set(scope === 'open' ? apiKeys : []);
   const allChartSystems = [...a.systems, ...(extra as typeof a.systems)].map((s) => jevV16ChartRow(s) as JevV14System);
   // Both chart lists share projected objects so RSC can reference each system once.
@@ -687,9 +696,17 @@ export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSh
       {scope === 'api' && <JevV15FilterPanel />}
       <JevCompareV15 rows={compareRows} openDecisions={a.v16.counts.P} sealedDecisions={a.v16.counts.S} categories={comparisonCategories ?? jevbenchCategoryView(a.revision, compareRows.map((r) => r.key), { supplement: Boolean(categories.supplement), artifact: fresh || hasApiFullAddendumCategories(categories) ? categories : undefined })} />
       <p className="bh-muted mt-2 max-w-4xl text-xs" data-bh-jev16-radar-note>{categories.supplement ? <>Category radars count each answered item once from the pools named under each radar. API overlay rows use {API_CATEGORY_POOLS}. Raw and unequated; cells under {categories.min_n} answered items are omitted. Per-type and tier radars retain each row&apos;s original measurement pools: A4/A5 rows have 300 open plus 300 sealed items; full-set rows have S {a.v16.counts.S.toLocaleString('en-US')} plus P {a.v16.counts.P}.</> : <>{categories.lane_note} Sealed counts refer to self-hosted S ({a.v16.counts.S.toLocaleString('en-US')}); API rows use their original measured sealed basis.</>}</p>
+      {a.systems.some(row => (row as { pool_epoch?: string }).pool_epoch === 'e2') && !epoch2 && <section className="bh-panel mt-6 p-4" data-bh-jev-e2-listings>
+        <h2 className="text-lg font-semibold">Measurements on Pool Epoch 2</h2>
+        <p className="bh-muted text-sm">These rows retain their published results and are unranked on the Epoch 1 scale.</p>
+        <ul className="mt-2 space-y-2">{a.systems.filter(row => (row as { pool_epoch?: string }).pool_epoch === 'e2').map(row => <li key={row.key} data-bh-jev-epoch-row={row.key}>
+          {row.display} <a className="bh-thin-tag text-accent underline" href="/jev-models?epoch=e2">Pool Epoch 2 (Dec 2026+)</a>
+          <span className="bh-muted block text-xs">{row.not_ranked_because}</span>
+        </li>)}</ul>
+      </section>}
       <LanguageView carry={carry} scope={scope} a={a} categories={categories} hiddenApi={hiddenApi} />
       <NoulAndGate a={a} hiddenApi={hiddenApi} />
-      <JevV15AllDataGrid key={live ? `board-${scope}` : a.revision} version={live ? `board-${scope}` : a.revision} revision={a.revision} />
+      <JevV15AllDataGrid key={live ? `board-${scope}` : a.revision} version={allDataVersion ?? (live ? `board-${scope}` : a.revision)} revision={a.revision} />
       {scope === 'open' && <div className="mt-10"><JevGpuCostCalculator systems={ranked.filter((s) => s.v16.lane !== 'api' && !remeasure(s)).map((s) => ({
         key: s.key, display: short(s.display), gpu: (s as { gpu?: string | null }).gpu ?? null, p50_s_raw: s.speed?.p50_s_raw ?? null,
         officialUsdPer1000: s.cost?.usd_per_1000 ?? null, ranked: !!s.ranked }))} /></div>}

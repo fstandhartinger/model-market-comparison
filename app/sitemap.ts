@@ -1,3 +1,4 @@
+import { hasPublishedJevbenchV1831Release } from '../lib/jevbench-v1831-release.mjs';
 import type { MetadataRoute } from "next";
 import { getDataset } from "../lib/data";
 import { SITE_URL } from "../lib/seo";
@@ -99,11 +100,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const v1824Visible = await hasPublishedJevbenchV1824Release();
   const v1825Visible = await hasPublishedJevbenchV1825Release();
   const v1826Visible = await hasPublishedJevbenchV1826Release();
+  const v1831Visible = await hasPublishedJevbenchV1831Release();
   const v1830Visible = await hasPublishedJevbenchV1830Release();
   const v1829Visible = await hasPublishedJevbenchV1829Release();
   const v1828Visible = await hasPublishedJevbenchV1828Release();
   const v1827Visible = await hasPublishedJevbenchV1827Release();
   const releasePages = JEVBENCH_RELEASES
+    .filter((r: { version: string }) => r.version !== 'v1.8.31' || v1831Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.30' || v1830Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.29' || v1829Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.28' || v1828Visible)
