@@ -1,12 +1,12 @@
 {
   "source": "T-Systems AI Foundation Services / LLM Hub",
   "region": "eu",
-  "collected_at": "2026-12-10",
+  "collected_at": "2026-12-11",
   "listing_url": "https://docs.llmhub.t-systems.net/models/llms/",
   "coding_listing_url": "https://docs.llmhub.t-systems.net/models/coding/",
   "pricing_url": "https://docs.llmhub.t-systems.net/plans/",
   "currency": "EUR",
-  "method": "scripts/fetch-t-systems-catalog.mjs (2026-12-10): official /models/llms/ and /models/coding/ tables, columns located by header; native EUR In/Out/Cached €/M ('—'/'n/a' = no price; Preview badge or plan 'Test' = preview); both tables merged by model name and must agree; audited hosting fields kept for known models, new models derive them from the Cloud column; USD = EUR × ECB daily reference rate, rounded to cents; rows no longer listed are dropped. See t-systems-llm-hub.method.md.",
+  "method": "scripts/fetch-t-systems-catalog.mjs (2026-12-11): official /models/llms/ and /models/coding/ tables, columns located by header; native EUR In/Out/Cached €/M ('—'/'n/a' = no price; Preview badge or plan 'Test' = preview); both tables merged by model name and must agree; audited hosting fields kept for known models, new models derive them from the Cloud column; USD = EUR × ECB daily reference rate, rounded to cents; rows no longer listed are dropped. See t-systems-llm-hub.method.md.",
   "minimum_monthly_commitment_eur": {
     "essential": 1000,
     "professional": 3000,
@@ -21,7 +21,7 @@
       "input_per_1m_eur": 1.4,
       "output_per_1m_eur": 4.4,
       "input_per_1m_usd": 1.52,
-      "output_per_1m_usd": 4.79,
+      "output_per_1m_usd": 4.78,
       "cache_read_per_1m_eur": 0.21,
       "cache_read_per_1m_usd": 0.23,
       "hosting_class": "sovereign_germany",
@@ -32,14 +32,14 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "DeepSeek V4.1 Flash",
       "input_per_1m_eur": 0.3,
       "output_per_1m_eur": 1.2,
       "input_per_1m_usd": 0.33,
-      "output_per_1m_usd": 1.31,
+      "output_per_1m_usd": 1.3,
       "hosting_class": "sovereign_germany",
       "server_location": "Germany",
       "is_externally_hosted": false,
@@ -48,7 +48,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.045,
       "cache_read_per_1m_usd": 0.05
     },
@@ -58,7 +58,7 @@
       "input_per_1m_eur": 0.6,
       "output_per_1m_eur": 1.2,
       "input_per_1m_usd": 0.65,
-      "output_per_1m_usd": 1.31,
+      "output_per_1m_usd": 1.3,
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "server_location": "Germany",
@@ -66,7 +66,7 @@
       "is_externally_hosted": false,
       "status": "active",
       "context_length_label": "256K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.09,
       "cache_read_per_1m_usd": 0.1
     },
@@ -76,15 +76,15 @@
       "input_per_1m_eur": 0.6,
       "output_per_1m_eur": 1.2,
       "input_per_1m_usd": 0.65,
-      "output_per_1m_usd": 1.31,
+      "output_per_1m_usd": 1.3,
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "server_location": "Germany",
       "eu_hosted": true,
       "is_externally_hosted": false,
       "status": "active",
-      "context_length_label": "100K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
+      "context_length_label": "256K",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.09,
       "cache_read_per_1m_usd": 0.1
     },
@@ -94,7 +94,7 @@
       "input_per_1m_eur": 0.5,
       "output_per_1m_eur": 2.5,
       "input_per_1m_usd": 0.54,
-      "output_per_1m_usd": 2.72,
+      "output_per_1m_usd": 2.71,
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "server_location": "Germany",
@@ -102,7 +102,7 @@
       "is_externally_hosted": false,
       "status": "active",
       "context_length_label": "256K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.075,
       "cache_read_per_1m_usd": 0.08
     },
@@ -112,7 +112,7 @@
       "input_per_1m_eur": 0.6,
       "output_per_1m_eur": 1.2,
       "input_per_1m_usd": 0.65,
-      "output_per_1m_usd": 1.31,
+      "output_per_1m_usd": 1.3,
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "server_location": "Germany",
@@ -120,7 +120,7 @@
       "is_externally_hosted": false,
       "status": "active",
       "context_length_label": "256K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.09,
       "cache_read_per_1m_usd": 0.1
     },
@@ -130,7 +130,7 @@
       "input_per_1m_eur": 0.6,
       "output_per_1m_eur": 1.2,
       "input_per_1m_usd": 0.65,
-      "output_per_1m_usd": 1.31,
+      "output_per_1m_usd": 1.3,
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "server_location": "Germany",
@@ -138,7 +138,7 @@
       "is_externally_hosted": false,
       "status": "active",
       "context_length_label": "256K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text input / Text output. Plans: Essential Professional Agentic.",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.09,
       "cache_read_per_1m_usd": 0.1
     },
@@ -156,7 +156,7 @@
       "is_externally_hosted": false,
       "status": "active",
       "context_length_label": "128K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text input / Text output. Plans: Essential Professional Agentic.",
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text input / Text output. Plans: Essential Professional Agentic.",
       "cache_read_per_1m_eur": 0.03,
       "cache_read_per_1m_usd": 0.03
     },
@@ -176,7 +176,7 @@
       "status": "preview",
       "price_status": "n/a",
       "context_length_label": "1M",
-      "notes": "Official preview model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official preview model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Inkling 2 Mini",
@@ -194,7 +194,7 @@
       "status": "preview",
       "price_status": "n/a",
       "context_length_label": "1M",
-      "notes": "Official preview model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official preview model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "d3-ultra",
@@ -211,7 +211,7 @@
       "status": "preview",
       "price_status": "n/a",
       "context_length_label": "128K",
-      "notes": "Official preview model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Agentic."
+      "notes": "Official preview model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Text, Image input / Text output. Plans: Essential Agentic."
     },
     {
       "model_name": "LightOnOCR-3-4B",
@@ -229,14 +229,14 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "32K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "PaddleOCR-VL-1.6",
       "input_per_1m_eur": 0.1,
       "output_per_1m_eur": 0.4,
       "input_per_1m_usd": 0.11,
-      "output_per_1m_usd": 0.44,
+      "output_per_1m_usd": 0.43,
       "cache_read_per_1m_eur": 0.015,
       "cache_read_per_1m_usd": 0.02,
       "hosting_class": "sovereign_germany",
@@ -247,15 +247,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "128K",
-      "notes": "Official active model table (llms) checked 2026-12-10. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. T Cloud Hosted on T Cloud Public — Telekom's sovereign infrastructure in Germany, within the EU.; Location: Germany (EU); Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "GPT-6.2 Sol (≤272k)",
       "provider_org": "OpenAI",
       "input_per_1m_eur": 2.16,
       "output_per_1m_eur": 10.78,
-      "input_per_1m_usd": 2.35,
-      "output_per_1m_usd": 11.73,
+      "input_per_1m_usd": 2.34,
+      "output_per_1m_usd": 11.7,
       "hosting_class": "routed_azure_eu",
       "server_location": "Azure EU regions",
       "is_externally_hosted": true,
@@ -264,15 +264,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts up to 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "GPT-6.2 Sol (>272k)",
       "provider_org": "OpenAI",
       "input_per_1m_eur": 4.31,
       "output_per_1m_eur": 16.16,
-      "input_per_1m_usd": 4.69,
-      "output_per_1m_usd": 17.58,
+      "input_per_1m_usd": 4.68,
+      "output_per_1m_usd": 17.54,
       "hosting_class": "routed_azure_eu",
       "server_location": "Azure EU regions",
       "is_externally_hosted": true,
@@ -281,15 +281,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts over 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "GPT-6.1 Sol (≤272k)",
       "provider_org": "OpenAI",
       "input_per_1m_eur": 2.14,
       "output_per_1m_eur": 10.68,
-      "input_per_1m_usd": 2.33,
-      "output_per_1m_usd": 11.62,
+      "input_per_1m_usd": 2.32,
+      "output_per_1m_usd": 11.59,
       "hosting_class": "routed_azure_eu",
       "server_location": "Azure EU regions",
       "is_externally_hosted": true,
@@ -298,15 +298,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts up to 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "GPT-6.1 Sol (>272k)",
       "provider_org": "OpenAI",
       "input_per_1m_eur": 4.28,
       "output_per_1m_eur": 16.02,
-      "input_per_1m_usd": 4.66,
-      "output_per_1m_usd": 17.43,
+      "input_per_1m_usd": 4.65,
+      "output_per_1m_usd": 17.39,
       "hosting_class": "routed_azure_eu",
       "server_location": "Azure EU regions",
       "is_externally_hosted": true,
@@ -315,15 +315,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts over 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "GPT-6.2 Astra (≤272k)",
       "provider_org": "OpenAI",
       "input_per_1m_eur": 8.62,
       "output_per_1m_eur": 43.09,
-      "input_per_1m_usd": 9.38,
-      "output_per_1m_usd": 46.88,
+      "input_per_1m_usd": 9.36,
+      "output_per_1m_usd": 46.77,
       "hosting_class": "routed_azure_eu",
       "server_location": "Azure EU regions",
       "is_externally_hosted": true,
@@ -332,15 +332,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts up to 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Professional Agentic."
     },
     {
       "model_name": "GPT-6.2 Astra (>272k)",
       "provider_org": "OpenAI",
       "input_per_1m_eur": 17.24,
       "output_per_1m_eur": 64.64,
-      "input_per_1m_usd": 18.76,
-      "output_per_1m_usd": 70.33,
+      "input_per_1m_usd": 18.71,
+      "output_per_1m_usd": 70.17,
       "hosting_class": "routed_azure_eu",
       "server_location": "Azure EU regions",
       "is_externally_hosted": true,
@@ -349,15 +349,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts over 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text, Image input / Text output. Plans: Professional Agentic."
     },
     {
       "model_name": "Claude Fable 5.2",
       "provider_org": "Anthropic",
       "input_per_1m_eur": 7.92,
       "output_per_1m_eur": 39.6,
-      "input_per_1m_usd": 8.62,
-      "output_per_1m_usd": 43.08,
+      "input_per_1m_usd": 8.6,
+      "output_per_1m_usd": 42.99,
       "hosting_class": "routed_gcp_global",
       "server_location": "GCP (region not EU-bound; T-Systems Location: Worldwide)",
       "region": "global",
@@ -366,7 +366,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Worldwide; Text, Image input / Text output. Plans: Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Worldwide; Text, Image input / Text output. Plans: Professional Agentic."
     },
     {
       "model_name": "GPT-6 Luna (≤272k)",
@@ -383,7 +383,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts up to 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "GPT-6 Luna (>272k)",
@@ -400,7 +400,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "922K Prices for prompts over 272K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. Azure Hosted on Microsoft Azure. The region depends on the model; see Location.; Location: Sweden; Text input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Claude Opus 5.5",
@@ -408,7 +408,7 @@
       "input_per_1m_eur": 3.92,
       "output_per_1m_eur": 19.58,
       "input_per_1m_usd": 4.26,
-      "output_per_1m_usd": 21.3,
+      "output_per_1m_usd": 21.25,
       "hosting_class": "routed_gcp_eu",
       "server_location": "GCP EU regions",
       "is_externally_hosted": true,
@@ -417,15 +417,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Professional Agentic."
     },
     {
       "model_name": "Gemini 4 Argon",
       "provider_org": "Google",
       "input_per_1m_eur": 3.96,
       "output_per_1m_eur": 19.8,
-      "input_per_1m_usd": 4.31,
-      "output_per_1m_usd": 21.54,
+      "input_per_1m_usd": 4.3,
+      "output_per_1m_usd": 21.49,
       "hosting_class": "routed_gcp_eu",
       "server_location": "GCP EU regions",
       "is_externally_hosted": true,
@@ -434,15 +434,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: Europe; Text, Image, Audio input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: Europe; Text, Image, Audio input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Claude Sonnet 5.5",
       "provider_org": "Anthropic",
       "input_per_1m_eur": 2.97,
       "output_per_1m_eur": 14.85,
-      "input_per_1m_usd": 3.23,
-      "output_per_1m_usd": 16.16,
+      "input_per_1m_usd": 3.22,
+      "output_per_1m_usd": 16.12,
       "hosting_class": "routed_gcp_eu",
       "server_location": "GCP EU regions",
       "is_externally_hosted": true,
@@ -451,7 +451,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Claude Haiku 5.5 (≤100k)",
@@ -468,7 +468,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M Prices for prompts up to 100K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Claude Haiku 5.5 (>100k)",
@@ -476,7 +476,7 @@
       "input_per_1m_eur": 0.5,
       "output_per_1m_eur": 2.48,
       "input_per_1m_usd": 0.54,
-      "output_per_1m_usd": 2.7,
+      "output_per_1m_usd": 2.69,
       "hosting_class": "routed_gcp_eu",
       "server_location": "GCP EU regions",
       "is_externally_hosted": true,
@@ -485,15 +485,15 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M Prices for prompts over 100K tokens",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP / Azure Google Cloud Platform & Microsoft Azure; Location: Europe; Text, Image input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Gemini 3.8 Flash",
       "provider_org": "Google",
       "input_per_1m_eur": 0.74,
       "output_per_1m_eur": 3.68,
-      "input_per_1m_usd": 0.81,
-      "output_per_1m_usd": 4,
+      "input_per_1m_usd": 0.8,
+      "output_per_1m_usd": 3.99,
       "hosting_class": "routed_gcp_global",
       "server_location": "GCP (region not EU-bound; T-Systems Location: Worldwide)",
       "is_externally_hosted": true,
@@ -502,7 +502,7 @@
       "mapping": "derived",
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: Worldwide; Text, Image, Audio input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: Worldwide; Text, Image, Audio input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Gemini 3.5 Flash",
@@ -510,7 +510,7 @@
       "input_per_1m_eur": 1.49,
       "output_per_1m_eur": 8.91,
       "input_per_1m_usd": 1.62,
-      "output_per_1m_usd": 9.69,
+      "output_per_1m_usd": 9.67,
       "hosting_class": "routed_gcp_global",
       "region": "global",
       "server_location": "United Kingdom",
@@ -518,7 +518,7 @@
       "is_externally_hosted": true,
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: United Kingdom; Text input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: United Kingdom; Text input / Text output. Plans: Essential Professional Agentic."
     },
     {
       "model_name": "Gemini 3 Flash",
@@ -526,7 +526,7 @@
       "input_per_1m_eur": 0.45,
       "output_per_1m_eur": 2.7,
       "input_per_1m_usd": 0.49,
-      "output_per_1m_usd": 2.94,
+      "output_per_1m_usd": 2.93,
       "hosting_class": "routed_gcp_global",
       "region": "global",
       "server_location": "GCP (region not EU-bound; T-Systems Location: Worldwide)",
@@ -534,20 +534,20 @@
       "is_externally_hosted": true,
       "status": "active",
       "context_length_label": "1M",
-      "notes": "Official active model table (llms) checked 2026-12-10. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: Worldwide; Text, Image, Audio input / Text output. Plans: Essential Professional Agentic."
+      "notes": "Official active model table (llms) checked 2026-12-11. GCP Hosted on Google Cloud Platform. The region depends on the model; see Location.; Location: Worldwide; Text, Image, Audio input / Text output. Plans: Essential Professional Agentic."
     }
   ],
-  "currency_note": "EUR converted at ECB 2026-12-09: 1 EUR = 1.088 USD; rounded to nearest cent.",
+  "currency_note": "EUR converted at ECB 2026-12-10: 1 EUR = 1.0855 USD; rounded to nearest cent.",
   "usd_normalization": {
     "status": "applied",
-    "eur_to_usd": 1.088,
-    "fx_rate_date": "2026-12-09",
+    "eur_to_usd": 1.0855,
+    "fx_rate_date": "2026-12-10",
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
   "response_sha256": {
-    "llms": "509b16382ef43e6c311c9a4c3cfe5e2006a93aebea748da8e47eabb6f6e2fa54",
-    "coding": "f247ee322352bcbc725b9af4e2f6d7928a3678117e81da2ded420b2318365c71"
+    "llms": "f4f1adbab868b7ae73b4eb66993ad5a96dc714f955b0603f671104dbadcf8ef2",
+    "coding": "960d83d8f8e8c910617e8ee2a6dcd0d0b762d6abe9209f0995f0555a5f7715de"
   },
   "diff": {
     "added": [],

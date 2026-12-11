@@ -1,0 +1,27 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "e34400dbbb78026f204e74b27bcc4f99962e4d872d8ff73bcf1115fa2c49700f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["vendor:DeepSeek-V3:longbench::2", "c1"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "vendor:DeepSeek-V3:longbench::2 source.published_at",
+      "evidence": "Criterion c1 requires verification of the source date. The row sets source.published_at=null while criterion c1 requires the source date be verified; the packet's primary evidence excerpt shows no explicit publication date on the captured PDF pages, so the date cannot be confirmed from supplied evidence.",
+      "repair": "Populate published_at (or an equivalent source-date field) from a primary field of the hash-verified response (e.g., arXiv v2 version date), or document in-source that no date field exists in the captured evidence; do not fill from memory."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row-to-row binding hash 58d78a1f... and artifact/transport hashes are owner-executed and were not recomputed here; per instructions this is a limitation, not missing source evidence.",
+    "Numeric check: candidate value 48.7 equals the LongBench v2 (Acc.) DeepSeek V3 cell 48.7 in Table 6 (numeric equality; formatting identical). Unit 'percent' matches '(Acc.)' percentage metric. Locator string transcribes the table row exactly.",
+    "Basis 'self_reported' is appropriate: Table 6 is the DeepSeek-V3 paper reporting its own chat model. Harness=null is consistent with the paper publishing a protocol ('original evaluation protocols with default prompts from dataset creators', 8K output limit) rather than a named harness; the protocol field captures this. benchmark version 'longbench::2' matches 'LongBench v2' in Table 6. comparison_key=null is correct since unknown configurations must not create comparison keys.",
+    "Subject identity 'DeepSeek V3 (Dec '24)' matches Table 6's DeepSeek-V3 chat model column; no alias inference was needed."
+  ],
+  "missing_evidence": [
+    "vendor:DeepSeek-V3:longbench::2 source.published_at: explicit source/publication date for arXiv 2412.19437v2 absent from packet"
+  ]
+}

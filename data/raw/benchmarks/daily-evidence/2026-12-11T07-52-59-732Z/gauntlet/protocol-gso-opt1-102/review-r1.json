@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "gso::opt1-102.version_status / version",
+      "evidence": "Row claims version_status='published' with version='opt1-102'. Criterion c2 requires 'published' to mean the maintainer publishes a release identifier for this board and the version copies it. Neither SOURCE 1 nor SOURCE 2 contains any release identifier: the page and leaderboard.json publish only task counts (metadata.total_tasks=102), model rows, and changelog dates. '102' is a task count, not a release identifier, so the page publishes no release identifier, which under c2 supports 'snapshot'.",
+      "repair": "Change version_status to 'snapshot' and set version to the dated identity 'snapshot-<date>' of the day the methodology was frozen, per criterion c2, or produce packet evidence that the maintainer publishes a release identifier for this board."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Hash/transport/qualification checks are owner-executed; I cannot recompute row or source hashes and rely on the supplied bindings.",
+    "SOURCE 1 shows two Opt@1 formulations: leaderboard blurb ('≥95% human speedup and passes correctness tests', matching the row) and the Opt p @1 curve description (harmonic mean across workloads, raw pre-hack-adjustment scores). The row's metric text matches the leaderboard definition; the curve text is a parameterized variant and not treated as a contradiction.",
+    "SOURCE 4's scale summary includes Opt@10 rows' scores (12.7, 15.7); min 0 and max 88.24 fall within the row's range [0,100] either way, so unit percent and range [0,100] agree with the served scale.",
+    "SOURCE 3 activity summary (4 added score values) is admissible only as affirmative evidence for status='active', which the row claims; it settles nothing about methodology or version.",
+    "Guard requires every row to name model, scaffold, setting, run date with setting in {Opt@1, Opt@10}; all 32 rows in SOURCE 2 satisfy this, and Opt@10 rows are correctly excluded from this identity."
+  ],
+  "missing_evidence": []
+}
