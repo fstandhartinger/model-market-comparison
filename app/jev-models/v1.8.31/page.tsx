@@ -10,7 +10,7 @@ import { seoTitle } from '../../../lib/seo';
 
 export const metadata = {
   title: seoTitle('JevBench v1.8.31 · Pool Epoch 1'),
-  description: 'JevBench v1.8.31 Pool Epoch 1 archive on the v1.6.0 reference scale, with every published score, cost and rank unchanged, paired with the separate Pool Epoch 2 board.',
+  description: 'JevBench v1.8.31 Pool Epoch 1 archive on the v1.6.0 scale, with every published score, cost and rank unchanged, paired with the separate Pool Epoch 2 board.',
   alternates: { canonical: '/jev-models/v1.8.31' },
 };
 
