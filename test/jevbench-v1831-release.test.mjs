@@ -107,6 +107,7 @@ test('v1.8.31: every E2 language/use-case cell is measured at n≥30 and no subj
     }
   }
   const view = jevbenchCategoryView('v1.8.31', e2.systems.map(row => row.key), { artifact: categories });
+  assert.equal(view.minN, 30); assert.equal(view.radarMinN, 30);
   assert.deepEqual(view.dims.map(dim => dim.key), ['usecases']); assert.equal(Object.keys(view.missing).length, 0);
   assert.equal(Object.keys(view.systems).length, 13);
 });
