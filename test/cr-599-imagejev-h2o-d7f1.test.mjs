@@ -30,7 +30,7 @@ test('CR-599: same-weight second read has scores and no rank in artifact and boa
 });
 
 test('CR-599: published reread stays unranked through the later new-weights field refresh', () => {
-  const existing = a.ranking.filter(r => r.key !== key && r.key !== 'minimodels_vision_one' && r.key !== 'minimodels_optical'); // CR-866, CR-892: rows that existed before the new ranked rows
+  const existing = a.ranking.filter(r => r.key !== key && r.key !== 'minimodels_vision_one' && r.key !== 'minimodels_optical' && r.key !== 'minimodels_optical_v1_1'); // CR-866, CR-892, CR-974: rows that existed before the new ranked rows
   assert.equal(existing.length, 67);
   // CR-769 display fix: only the v1.0.7 predecessor's display name changed; hash with it swapped back keeps the pin.
   assert.equal(existing.find(r => r.key === 'h2o_lightning_31b_image').name, 'H2O-Lightning-31B v1.0.7 (image)');
@@ -41,7 +41,8 @@ test('CR-599: published reread stays unranked through the later new-weights fiel
   // The alias-reversal pin in cr-664 is refreshed with the same later field update.
   // CR-866: re-pinned after the next normal field refresh (new ranked row); only equating-driven fields, ranks and source hashes moved (verify-release proof).
   // CR-892: re-pinned after the next normal field refresh (Minimodels Optical, new ranked row); only equating-driven fields, ranks and source hashes moved (verify-release proof).
-  assert.equal(hash, 'ba1d631b79b3dc192619ae64a78b4be2f7beb8a683ef20d90868fd0314386e0b');
+  // CR-974: re-pinned after the next normal field refresh (Minimodels Optical 1.1, new ranked row); only equating-driven fields, ranks and source hashes moved.
+  assert.equal(hash, 'e2c106802b6952a3dbefc69be7e9380b6dc1da562c2502927a688fb2b808b269');
   assert.equal(existing.filter(r => r.ranked).length, 65);
 });
 

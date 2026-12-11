@@ -8,10 +8,10 @@ const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const a=read('data/imagejev-v03.json'),key='minimodels_optical',row=a.ranking.find(r=>r.key===key);
 
 test('CR-892: Minimodels Optical is a ranked normal v0.3.0 row (board #9 #95559)',()=>{
- assert.equal(row.ranked,true);assert.equal(row.rank,31);assert.equal(row.listing,'ranked');assert.equal(row.not_ranked_because,null);
+ assert.equal(row.ranked,true);assert.equal(row.rank,32);assert.equal(row.listing,'ranked');assert.equal(row.not_ranked_because,null); // CR-974: Minimodels Optical 1.1 enters at #28
  assert.equal(row.name,'Minimodels Optical');assert.equal(row.kind,'gpu');assert.deepEqual(row.holds,[]);
- for(const rows of [imageJevBoardSystems(a),imageJevCompareRows(a)])assert.equal(rows.find(r=>r.key===key).rank,31);
- assert.equal(a.ranking.filter(r=>r.ranked).length,67);assert.equal(a.ranking.length,70);assert.equal(a.n_systems,70);
+ for(const rows of [imageJevBoardSystems(a),imageJevCompareRows(a)])assert.equal(rows.find(r=>r.key===key).rank,32);
+ assert.equal(a.ranking.filter(r=>r.ranked).length,68);assert.equal(a.ranking.length,71);assert.equal(a.n_systems,71);
  const c=row.tracks.core;
  assert.equal(c.capability,79.43424040139955);
  assert.equal(c.composite.score,15.88865650029965);assert.equal(row.score,c.composite.score);
@@ -87,7 +87,7 @@ test('CR-892: one-read coverage and the CR-883 cell floor (n >= 30 scored and co
 test('CR-892: the new row shares the recomputed field metadata; Vision One keeps its scores',()=>{
  const vone=a.ranking.find(r=>r.key==='minimodels_vision_one');
  for(const t of ['core','computer-use'])assert.equal(row.tracks[t].rotation_adjustment.field_median_gap_pp,vone.tracks[t].rotation_adjustment.field_median_gap_pp);
- assert.equal(row.tracks.core.rotation_adjustment.field_median_gap_pp,-1.5516456565801988);
+ assert.equal(row.tracks.core.rotation_adjustment.field_median_gap_pp,-1.3830204043315426); // CR-974: field refresh after Minimodels Optical 1.1
  assert.equal(row.tracks.core.rotation_adjustment.penalty_points,0);assert.equal(row.tracks['computer-use'].rotation_adjustment.penalty_points,0);
- assert.equal(vone.rank,35);assert.equal(vone.tracks.core.capability,70.77834055676654);assert.equal(vone.tracks.core.composite.score,13.84336467356838);
+ assert.equal(vone.rank,36);assert.equal(vone.tracks.core.capability,70.77834055676654);assert.equal(vone.tracks.core.composite.score,13.84336467356838);
 });
