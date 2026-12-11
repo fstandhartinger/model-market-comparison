@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { readJevbenchV1831ForBoard } from '../../../lib/jevbench-v1831-release.mjs';
 import { JevPoolEpochSwitcher } from '../../../components/JevPoolEpochSwitcher';
 import { JevPoolEpochBoard } from '../../../components/JevPoolEpochBoard';
-import { JevBenchV16Board } from '../../../components/JevBenchV16Board';
+import { JevBenchArchiveBoard } from '../../../components/JevBenchArchiveBoard';
 import { JevBenchReleaseVersionNav } from '../../../components/JevBenchReleaseVersionNav';
 import { JevHistoryLazy } from '../../../components/JevHistoryLazy';
 import { jevbenchCategoryView } from '../../../lib/jevbench-categories.mjs';
@@ -24,7 +24,7 @@ export default async function JevModelsV1831Page({ searchParams }: { searchParam
           <p className="mt-3">The v1.6.0 reference scale, with every published score, cost and rank unchanged.</p>
           <a className="text-accent underline" href="/api/jevbench/v1.8.31">Aggregate results JSON</a>
         </header>
-        <JevBenchV16Board artifact={release.boardArtifact} categories={release.categories} sha256={release.sha256}
+        <JevBenchArchiveBoard version="v1.8.31" artifact={release.boardArtifact} categories={release.categories} sha256={release.sha256}
           categoriesSha256={release.categoriesSha256} carry={{ ...release.carry, rows: [] }} carrySha256={release.carrySha256}
           previousKeys={release.previous.artifact.systems.map((row: { key: string }) => row.key)} scope="all"
           comparisonCategories={jevbenchCategoryView('v1.8.31', release.artifact.systems.map((row: { key: string }) => row.key), { artifact: release.categories })} />
