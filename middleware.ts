@@ -12,6 +12,12 @@ export function middleware(req: NextRequest, event?: NextFetchEvent) {
     }
     // /go/* are first-party redirects (lib/use-go.mjs), not pages: they record their own click event and must not count as page loads.
     if (path.startsWith("/go/")) return NextResponse.next();
+    if (path === "/jev-models" || path === "/jev-models/v1.8.31") {
+      const epoch = req.nextUrl.searchParams.get("epoch");
+      if (epoch === "e2" || epoch === "e1") {
+        return NextResponse.redirect(epochRedirectUrl(req, epoch === "e2" ? `${path}/epoch-2` : path), 307);
+      }
+    }
     // CR-67.4: aggregate page counts from the request itself; see lib/visit-stats.mjs.
     try { countRequest(req); } catch { /* statistics must never break a page */ }
     // CR-177.1: the same page load, forwarded once to our own Umami so it has page views at all. No client
@@ -38,9 +44,28 @@ export function middleware(req: NextRequest, event?: NextFetchEvent) {
   if (req.method === "OPTIONS") {
     return new NextResponse(null, { status: 204, headers: cors });
   }
+  if (path === "/api/jevbench/v1.8.31") {
+    const epoch = req.nextUrl.searchParams.get("epoch");
+    if (epoch === "e2" || epoch === "e1") {
+      const redir = NextResponse.redirect(epochRedirectUrl(req, epoch === "e2" ? "/api/jevbench/v1.8.31/epoch-2" : path), 307);
+      for (const [k, v] of Object.entries(cors)) redir.headers.set(k, v);
+      return redir;
+    }
+  }
   const res = NextResponse.next();
   for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
   return res;
+}
+
+function epochRedirectUrl(req: NextRequest, pathname: string): URL {
+  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim();
+  const proto = (req.headers.get("x-forwarded-proto") ?? "").split(",")[0].trim()
+    || (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
+  const origin = host ? `${proto}://${host}` : req.nextUrl.origin;
+  const params = new URLSearchParams(req.nextUrl.searchParams);
+  params.delete("epoch");
+  const qs = params.toString();
+  return new URL(`${pathname}${qs ? `?${qs}` : ""}`, origin);
 }
 
 function requestHost(req: NextRequest): string {

@@ -134,9 +134,10 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
         <UseModelEntry row={row} name={name} benchmark={benchmark} className="max-sm:!hidden" />
       </span>
-      {!compactName && (drawTag || jevMethodView(methodRow)) && <span className="flex max-w-full flex-wrap gap-x-1 gap-y-0.5 text-[10px] leading-none sm:justify-end" data-bh-jev-capability-chips={row.key}>
+      {!compactName && (drawTag || jevMethodView(methodRow) || row.priority_run === true) && <span className="flex max-w-full flex-wrap gap-x-1 gap-y-0.5 text-[10px] leading-none sm:justify-end" data-bh-jev-capability-chips={row.key}>
         <JevDrawTag tag={drawTag} rowKey={row.key} className="!ml-0 !text-[10px]" />
         <JevMethodTag row={methodRow} className={`!ml-0 !text-[10px] ${jevMethodView(methodRow)?.kind === 'v1.7' ? 'max-sm:hidden' : ''}`} />
+        <JevPriorityRunTag active={row.priority_run === true} rowKey={row.key} />
       </span>}
     </span>
     <span className="col-start-2 col-end-7 row-start-2 mt-0.5 flex min-w-0 flex-col justify-center gap-[3px] sm:col-start-3 sm:col-end-4 sm:row-start-1 sm:mt-0">
@@ -338,4 +339,9 @@ function JevDrawTag({ tag, rowKey, className = 'ml-2 align-middle' }: { tag?: Je
   if (!tag) return null;
   return <span className={`bh-thin-tag ${className}`} data-bh-jev-draw-tag={rowKey}
     title={`Measured on the ${tag.label} (${tag.release}), ${tag.measured_on}; put on the v1.6.1 scale by the draw's anchor offset (see How it works).`}>{tag.release} draw</span>;
+}
+
+function JevPriorityRunTag({ active, rowKey }: { active: boolean; rowKey: string }) {
+  if (!active) return null;
+  return <span className="bh-thin-tag" data-bh-jev14-priority-run={rowKey}>priority run</span>;
 }

@@ -703,6 +703,23 @@ test('CR-205: v1.8.27 preserves the shared archive board and history', async () 
   ordered(route, ['<JevBenchReleaseVersionNav', 'data-bh-jev16-release-header', '<JevBenchArchiveBoard', '<JevHistoryLazy'], 'v1.8.27 page');
 });
 
+test('CR-205: v1.8.31 keeps both static epoch boards and the shared structure', async () => {
+  const [hub, hubE2, route, routeE2, e2] = await Promise.all([
+    read('../app/jev-models/page.tsx'), read('../app/jev-models/epoch-2/page.tsx'),
+    read('../app/jev-models/v1.8.31/page.tsx'), read('../app/jev-models/v1.8.31/epoch-2/page.tsx'),
+    read('../components/JevPoolEpochBoard.tsx'),
+  ]);
+  for (const [label, src] of [['/jev-models', hub], ['/jev-models/epoch-2', hubE2], ['/jev-models/v1.8.31', route], ['/jev-models/v1.8.31/epoch-2', routeE2]]) {
+    assert.doesNotMatch(src, /searchParams/, `${label} must stay static (no searchParams)`);
+  }
+  ordered(route, ['<PageJsonLd', '<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevBenchArchiveBoard', '<JevHistoryLazy'], 'v1.8.31 E1 page');
+  ordered(routeE2, ['<PageJsonLd', '<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevHistoryLazy'], 'v1.8.31 E2 page');
+  ordered(hubE2, ['<PageJsonLd', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevHistoryLazy'], 'hub E2 page');
+  assert.match(e2, /<JevBenchV16Board/);
+  assert.match(e2, /artifact=\{release.epoch2\}/);
+  assert.match(e2, /comparisonCategories=/);
+});
+
 test('CR-205: every versioned JevBench route is covered by this test', async () => {
   const entries = await readdir(new URL('../app/jev-models', import.meta.url), { withFileTypes: true });
   const versionDirs = entries.filter((e) => e.isDirectory() && /^v[\d.]+$/.test(e.name)).map((e) => e.name).sort();
@@ -711,7 +728,7 @@ test('CR-205: every versioned JevBench route is covered by this test', async () 
   assert.match(alias, /import \{ permanentRedirect \} from 'next\/navigation'/);
   assert.match(alias, /permanentRedirect\('\/jev-models\/v1\.6\.0'\)/);
   // A new versioned page must be added to the structure assertions above — not silently reduced.
-  assert.deepEqual(versionDirs, ['v1', 'v1.4', 'v1.4.1', 'v1.4.2', 'v1.4.2.1', 'v1.4.2.2', 'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.5.5', 'v1.5.6', 'v1.5.7', 'v1.6', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.6.3', 'v1.6.4', 'v1.6.5', 'v1.6.6', 'v1.6.7', 'v1.6.8', 'v1.6.9', 'v1.6.10', 'v1.6.11', 'v1.6.12', 'v1.6.13', 'v1.6.14', 'v1.6.15', 'v1.6.16', 'v1.6.17', 'v1.6.18', 'v1.6.20', 'v1.6.21', 'v1.6.22', 'v1.6.23', 'v1.6.24', 'v1.6.25', 'v1.6.26', 'v1.6.27', 'v1.6.28', 'v1.6.29', 'v1.6.30', 'v1.6.31', 'v1.6.32', 'v1.6.33', 'v1.6.34', 'v1.6.35', 'v1.6.36', 'v1.6.37', 'v1.6.38', 'v1.6.39', 'v1.6.40', 'v1.6.42', 'v1.6.43', 'v1.7.0', 'v1.7.1', 'v1.7.2', 'v1.7.3', 'v1.7.4', 'v1.7.5', 'v1.7.6', 'v1.7.7', 'v1.7.8', 'v1.7.9', 'v1.7.10', 'v1.7.11', 'v1.7.12', 'v1.7.13', 'v1.7.14', 'v1.7.15', 'v1.7.16', 'v1.7.17', 'v1.7.18', 'v1.7.19', 'v1.7.20', 'v1.7.21', 'v1.7.22', 'v1.7.23', 'v1.8.0', 'v1.8.1', 'v1.8.2', 'v1.8.3', 'v1.8.4', 'v1.8.5', 'v1.8.6', 'v1.8.7', 'v1.8.8', 'v1.8.9', 'v1.8.10', 'v1.8.11', 'v1.8.12', 'v1.8.13', 'v1.8.14', 'v1.8.15', 'v1.8.16', 'v1.8.17', 'v1.8.18', 'v1.8.19', 'v1.8.20', 'v1.8.21', 'v1.8.22', 'v1.8.23', 'v1.8.24', 'v1.8.25', 'v1.8.26', 'v1.8.27', 'v1.8.28', 'v1.8.29', 'v1.8.30'].sort());
+  assert.deepEqual(versionDirs, ['v1', 'v1.4', 'v1.4.1', 'v1.4.2', 'v1.4.2.1', 'v1.4.2.2', 'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.5.5', 'v1.5.6', 'v1.5.7', 'v1.6', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.6.3', 'v1.6.4', 'v1.6.5', 'v1.6.6', 'v1.6.7', 'v1.6.8', 'v1.6.9', 'v1.6.10', 'v1.6.11', 'v1.6.12', 'v1.6.13', 'v1.6.14', 'v1.6.15', 'v1.6.16', 'v1.6.17', 'v1.6.18', 'v1.6.20', 'v1.6.21', 'v1.6.22', 'v1.6.23', 'v1.6.24', 'v1.6.25', 'v1.6.26', 'v1.6.27', 'v1.6.28', 'v1.6.29', 'v1.6.30', 'v1.6.31', 'v1.6.32', 'v1.6.33', 'v1.6.34', 'v1.6.35', 'v1.6.36', 'v1.6.37', 'v1.6.38', 'v1.6.39', 'v1.6.40', 'v1.6.42', 'v1.6.43', 'v1.7.0', 'v1.7.1', 'v1.7.2', 'v1.7.3', 'v1.7.4', 'v1.7.5', 'v1.7.6', 'v1.7.7', 'v1.7.8', 'v1.7.9', 'v1.7.10', 'v1.7.11', 'v1.7.12', 'v1.7.13', 'v1.7.14', 'v1.7.15', 'v1.7.16', 'v1.7.17', 'v1.7.18', 'v1.7.19', 'v1.7.20', 'v1.7.21', 'v1.7.22', 'v1.7.23', 'v1.8.0', 'v1.8.1', 'v1.8.2', 'v1.8.3', 'v1.8.4', 'v1.8.5', 'v1.8.6', 'v1.8.7', 'v1.8.8', 'v1.8.9', 'v1.8.10', 'v1.8.11', 'v1.8.12', 'v1.8.13', 'v1.8.14', 'v1.8.15', 'v1.8.16', 'v1.8.17', 'v1.8.18', 'v1.8.19', 'v1.8.20', 'v1.8.21', 'v1.8.22', 'v1.8.23', 'v1.8.24', 'v1.8.25', 'v1.8.26', 'v1.8.27', 'v1.8.28', 'v1.8.29', 'v1.8.30', 'v1.8.31'].sort());
 });
 
 test('CR-205: the board sections are fed by the pinned v1.5 release artifact', async () => {

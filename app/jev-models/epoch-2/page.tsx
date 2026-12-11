@@ -1,0 +1,27 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { readJevbenchV1831ForBoard } from '../../../lib/jevbench-v1831-release.mjs';
+import { JevPoolEpochSwitcher } from '../../../components/JevPoolEpochSwitcher';
+import { JevPoolEpochBoard } from '../../../components/JevPoolEpochBoard';
+import { JevHistoryLazy } from '../../../components/JevHistoryLazy';
+import { PageJsonLd } from '../../../components/PageJsonLd';
+import { seoTitle } from '../../../lib/seo';
+
+export const metadata: Metadata = {
+  title: seoTitle('JevBench — Pool Epoch 2 (Dec 2026+)'),
+  description: 'Separate Pool Epoch 2 (Dec 2026+) JevBench leaderboard on the harder reserve pool, referenced to d1203. Pool Epoch 1 scores, costs and ranks remain unchanged.',
+  alternates: { canonical: '/jev-models/epoch-2' },
+};
+
+export default async function JevModelsEpoch2Page() {
+  const epochRelease = await readJevbenchV1831ForBoard();
+  if (!epochRelease) notFound();
+  return <>
+    <PageJsonLd meta={metadata} />
+    <JevPoolEpochSwitcher epoch="e2" />
+    <div role="tabpanel" id="jev-epoch-panel" aria-labelledby="jev-epoch-e2">
+      <JevPoolEpochBoard release={epochRelease} />
+    </div>
+    <JevHistoryLazy />
+  </>;
+}
