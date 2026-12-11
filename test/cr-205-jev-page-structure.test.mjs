@@ -705,7 +705,7 @@ test('CR-205: v1.8.27 preserves the shared archive board and history', async () 
 
 test('CR-205: v1.8.31 keeps both complete epoch boards and the shared structure', async () => {
   const [route, e2] = await Promise.all([read('../app/jev-models/v1.8.31/page.tsx'), read('../components/JevPoolEpochBoard.tsx')]);
-  ordered(route, ['<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevBenchV16Board', '<JevHistoryLazy'], 'v1.8.31 page');
+  ordered(route, ['<JevBenchReleaseVersionNav', '<JevPoolEpochSwitcher', 'role="tabpanel"', '<JevPoolEpochBoard', '<JevBenchArchiveBoard', '<JevHistoryLazy'], 'v1.8.31 page');
   assert.match(route, /epoch.*=== 'e2'/);
   assert.match(e2, /<JevBenchV16Board/);
   assert.match(e2, /artifact=\{release.epoch2\}/);
