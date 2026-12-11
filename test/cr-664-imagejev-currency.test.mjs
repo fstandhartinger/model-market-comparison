@@ -29,7 +29,7 @@ test('CR-664: the newer-version rows promise no landing date and claim no measur
 
 test('CR-664: currency section remains on the live v0.3 board after CR-769 addition', () => {
   assert.equal(a.revision, 'v0.3.0');
-  assert.equal(a.ranking.length, 70); // CR-866, CR-892
+  assert.equal(a.ranking.length, 71); // CR-866, CR-892, CR-974
   assert.equal(a.ranking.find(r => r.key === 'sage_1_4_images').rank, 8);
 });
 
@@ -54,7 +54,7 @@ test('CR-664: two Jev alias strings remain reversible after CR-769 field refresh
     jev_1_13_images: [/Jev 1\.13\.0 \(TypeSafe's stable release when measured;[^)]*\) with images\./, "Jev 1.13.0 (TypeSafe's stable release, alias jev-latest) with images."],
     jev_1_14_images: [/Jev 1\.14\.0 \(TypeSafe's newest release, available since 14 Oct 2026; the aliases[^)]*\) with images\./, "Jev 1.14.0 (TypeSafe's newest release, available since 14 Oct 2026, alias jev-preview) with images."],
   };
-  const rows = JSON.parse(JSON.stringify(a.ranking)).filter(r => r.key !== 'h2o_lightning_4b_v141_d7f1_image' && r.key !== 'minimodels_vision_one' && r.key !== 'minimodels_optical'); // CR-866, CR-892: pre-existing rows only
+  const rows = JSON.parse(JSON.stringify(a.ranking)).filter(r => r.key !== 'h2o_lightning_4b_v141_d7f1_image' && r.key !== 'minimodels_vision_one' && r.key !== 'minimodels_optical' && r.key !== 'minimodels_optical_v1_1'); // CR-866, CR-892, CR-974: pre-existing rows only
   for (const [k, [re, orig]] of Object.entries(revert)) {
     const r = rows.find(x => x.key === k);
     assert.match(r.measurement_source, re);
@@ -67,5 +67,6 @@ test('CR-664: two Jev alias strings remain reversible after CR-769 field refresh
   const hash = createHash('sha256').update(JSON.stringify(rows)).digest('hex');
   // CR-866: re-pinned after the new-ranked-row field refresh (equating-driven fields, ranks and source hashes only).
   // CR-892: re-pinned after the Minimodels Optical field refresh (equating-driven fields, ranks and source hashes only).
-  assert.equal(hash, '393d9fc11b551e825619adc5e70865e6e708ff1c552b7e01702afed15e5524e0');
+  // CR-974: re-pinned after the Minimodels Optical 1.1 field refresh (equating-driven fields, ranks and source hashes only).
+  assert.equal(hash, '477c3b3a1f6452ae6c621ed5a0cffb6e3c9bdbd31df57ccec743d6ef6c780dd6');
 });

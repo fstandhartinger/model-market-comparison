@@ -53,14 +53,14 @@ test('CR-506 basal-omni-1.0-ultra scores are the reviewed ones and the knock-on 
   const core = row.tracks.core, cu = row.tracks['computer-use'];
   near(core.capability, 60.55); near(core.axes.intelligence, 51.47); near(core.axes.calibration, 69.64); near(core.axes.speed, 82.94);
   near(row.score, 40.91); near(core.cost.usd_per_1000, 0.0846, 0.00005);
-  near(cu.capability_raw, 85.28); near(cu.composite.score, 50.34); // CR-866 and CR-892: computer-use equating knock-on +0.011 pp each.
-  assert.equal(release.ranking.filter((r) => r.ranked).length, 67); // CR-866: Minimodels Vision One added (ranked #34); CR-892: Minimodels Optical (#31).
+  near(cu.capability_raw, 85.30); near(cu.composite.score, 50.35); // CR-866, CR-892, CR-974: computer-use equating knock-on (+0.023 pp in CR-974).
+  assert.equal(release.ranking.filter((r) => r.ranked).length, 68); // CR-866 (#34), CR-892 (#31), CR-974: Minimodels Optical 1.1 (#28).
   const byRank = release.ranking.filter((r) => r.ranked).sort((a, b) => a.rank - b.rank);
   assert.deepEqual(byRank.slice(10, 13).map((r) => r.key), ['kushal_gemma4_31b_it_autoloops', KEY, 'celeris_1_decision']); // CR-536: H2O-Lightning-31B added; field equating and ranks refreshed.
   // the two rows that swap places because of the equating knock-on
   const rank = (k) => release.ranking.find((r) => r.key === k).rank;
-  assert.equal(rank('cua_s1_4b'), 39); // CR-866 (#34) and CR-892 (#31): each new ranked row moves the rows below it down one.
-  assert.equal(rank('bonsai_2_27b_pq2_0'), 38); // CR-866 (#34) and CR-892 (#31): each new ranked row moves the rows below it down one.
+  assert.equal(rank('cua_s1_4b'), 40); // CR-866 (#34), CR-892 (#31), CR-974 (#28): each new ranked row moves the rows below it down one.
+  assert.equal(rank('bonsai_2_27b_pq2_0'), 39); // CR-866 (#34), CR-892 (#31), CR-974 (#28): each new ranked row moves the rows below it down one.
 });
 
 test('CR-506 basal stays inside both caps; CR-536 H2O-31B updates both top fives and basal is #13 of 54 in capped Capability', () => {
@@ -70,9 +70,9 @@ test('CR-506 basal stays inside both caps; CR-536 H2O-31B updates both top fives
     ['kettei_fat', 'wity_1', 'h2o_lightning_4b_v141_image', 'imajev_4b', 'kettei_chub']);
   const inCap = (r) => r.tracks.core.cost.usd_per_1000 <= e.cost_usd_per_1000_cap && r.tracks.core.speed.adjusted_p50_s <= e.latency_p50_s_cap;
   const capped = R.filter(inCap).sort((a, b) => b.tracks.core.capability - a.tracks.core.capability);
-  assert.deepEqual(capped.slice(0, 5).map((r) => r.key), ['h2o_lightning_31b_image', 'h2o_lightning_31b_v134_image', 'minimodels_optical', 'kettei_fat', 'sage_1_4_images']); // CR-892: Minimodels Optical enters at #3; Drex Max leaves.
-  assert.equal(capped.length, 57); // CR-892: + Minimodels Optical.
-  assert.equal(capped.findIndex((r) => r.key === KEY) + 1, 16); // CR-892: Minimodels Optical enters above it.
+  assert.deepEqual(capped.slice(0, 5).map((r) => r.key), ['h2o_lightning_31b_image', 'h2o_lightning_31b_v134_image', 'minimodels_optical_v1_1', 'minimodels_optical', 'kettei_fat']); // CR-974: Minimodels Optical 1.1 enters at #3; Sage 1.4 + images leaves.
+  assert.equal(capped.length, 58); // CR-974: + Minimodels Optical 1.1.
+  assert.equal(capped.findIndex((r) => r.key === KEY) + 1, 17); // CR-974: Minimodels Optical 1.1 enters above it.
   const cu = R.filter((r) => r.tracks['computer-use']?.axes);
   assert.deepEqual([...cu].sort((a, b) => b.tracks['computer-use'].composite.score - a.tracks['computer-use'].composite.score).slice(0, 5).map((r) => r.key),
     ['kettei_fat', 'kettei_chub', 'h2o_lightning_4b_v141_image', 'wity_1', 'wity_1_off']);
