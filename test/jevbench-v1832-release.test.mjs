@@ -261,3 +261,20 @@ test('v1.8.32: middleware redirects both epoch selectors with CORS and preserves
   const response = middleware({ nextUrl: new URL('https://benchmarkheaven.com/go/example'), headers: new Headers({ host: 'benchmarkheaven.com' }), method: 'GET' });
   assert.equal(response.headers.get('x-middleware-next'), '1');
 });
+
+test('v1.8.32: withV1832Epochs preserves pool_epoch e1 for live /jev-models notes and notes gate v1.8.31 archive', async () => {
+  const projected = releaseModule.withV1832Epochs(
+    { published: { revision: 'v1.6.1', restated_by: 'v1.8.31' }, merged: { revision: 'v1.6.1', restated_by: 'v1.8.31' } },
+    release,
+  );
+  for (const key of ['published', 'merged']) {
+    assert.equal(projected[key].pool_epoch, 'e1');
+    assert.equal(projected[key].restated_by, 'v1.8.32');
+    assert.equal(projected[key].v1832_sha256, release.sha256);
+  }
+  const notes = await compiled('components/JevPoolEpochNotes.tsx');
+  const v31Html = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2', revision: 'v1.8.31' }));
+  const v32Html = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2', revision: 'v1.8.32' }));
+  assert.doesNotMatch(v31Html, /From v1\.8\.32/);
+  assert.match(v32Html, /From v1\.8\.32/);
+});

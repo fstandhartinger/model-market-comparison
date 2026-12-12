@@ -1,4 +1,4 @@
-export function JevPoolEpochNotes({ epoch }: { epoch: 'e1' | 'e2' }) {
+export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; revision?: string }) {
   if (epoch === 'e1') return <p className="mt-3" data-bh-jev-e1-method>
     Pool Epoch 1 (Oct–Nov 2026) retains the v1.6.0 reference scale and every published score, cost and rank.
     Rows on d1203 and later reserve draws belong to <a className="text-accent underline" href="/jev-models/epoch-2">Pool Epoch 2 (Dec 2026+)</a>.
@@ -9,9 +9,9 @@ export function JevPoolEpochNotes({ epoch }: { epoch: 'e1' | 'e2' }) {
     <p>The reference draw is d1203 (v1.6-regular-20261203), with zero offset. Four strong anchors equate d1206 (+0.51 Intelligence / +0.91 Calibration) and d1209 (+3.06 Intelligence / +1.01 Calibration) onto d1203. The 95% offset intervals are about 7–10 points wide; cross-draw differences below about 2–3 Capability points are within equating uncertainty. APUS-Reflex-v2.3 and Vera Large 3o differ by about 0.12 Capability points after equating, so their order is not resolved by these measurements. Draw offsets were fitted with the frozen score_v16 scorer; displayed d1203 anchors use the 10 s rule (score_v17). Re-fitting on the v17 reference side would lower Vera Large 3o&apos;s Capability by about 0.15 and change no rank.</p>
     <p>E2 shares the 300-item public set (E1 P). The public-versus-sealed gap reference is draw-specific: G_med is 40.19 on d1203/d1206 and 45.53 on d1209. Capability is the mean of Intelligence and Calibration; Composite A/B/C uses the same scoring convention as E1. The frozen Jev-class limits remain USD 0.064594655 per 1,000 decisions and 1.232957 s median latency.</p>
     <p>Each system answered 1,500 decisions. Decisions taking longer than 10.000 s count as failed. The d1203 Torchcast Decision 27B and decider-12b anchor measurements each include 3 such failures out of 1,500; H2O Lightning 4B and Quyet 1.0 Large have none.</p>
-    <p>From v1.8.32, the three d1209 additions (Torchcast Decision 31B v1.0, Torchcast Decision 4B v1.3 and Arcbright Elf 1 12B r2) each completed 1,500/1,500 decisions with 0 &gt;10 s. Their raw per-draw scores are retained alongside the equated scores.</p>
+    {revision !== 'v1.8.31' && <p>From v1.8.32, the three d1209 additions (Torchcast Decision 31B v1.0, Torchcast Decision 4B v1.3 and Arcbright Elf 1 12B r2) each completed 1,500/1,500 decisions with 0 &gt;10 s. Their raw per-draw scores are retained alongside the equated scores.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
-    <p>Re-measurement of the E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>
+    <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>
   </div>;
 }
