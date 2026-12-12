@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { clickPayload, EVENT_NAME, handleUseGo, resolveTarget } from '../lib/use-go.mjs';
+import { clickPayload, EVENT_NAME, handleUseGo, resolveTarget, SERVICE_UA } from '../lib/use-go.mjs';
+import { BOT_UA } from '../lib/visit-stats.mjs';
 
 // Benchmark Heaven Use redirects preserve campaign labels and count link events.
 
@@ -98,14 +99,18 @@ test('a smuggled dmd (or other per-click value) in `to` is dropped: the redirect
   assert.equal(plain.response.headers.get('location'), 'https://decisionmodels.io/models/x?utm_source=benchmarkheaven#api');
 });
 
-test('click event carries link metadata and a fixed service user agent', async () => {
+test('click event carries link metadata and a fixed non-visitor service user agent accepted by Umami', async () => {
   const { sent, deferred } = run(req());
   await Promise.all(deferred);
   assert.equal(sent[0].url, 'https://bh-analytics.app.mintapis.com/api/send');
   assert.deepEqual(sent[0].init.headers, {
     'content-type': 'application/json',
-    'user-agent': 'BenchmarkHeavenUseCounter/1.0',
+    'user-agent': SERVICE_UA,
   });
+  // Must stay distinct from the visitor's browser UA and not trip our own or Umami's single-product isbot pattern.
+  assert.notEqual(SERVICE_UA, CHROME);
+  assert.equal(BOT_UA.test(SERVICE_UA), false);
+  assert.doesNotMatch(SERVICE_UA, /^[\w .\-(?:):%]+(?:\/v?\d+(?:\.\d+)?(?:\.\d{1,10})*?)?(?:,|$)/i);
   const body = JSON.parse(sent[0].init.body);
   assert.deepEqual(body, {
     type: 'event',
@@ -125,7 +130,7 @@ test('only navigation resolves event fields, even if an old link also sends meas
   assert.equal(run(req(goUrl({ to: img + '#unrecognized' }))).sent.length, 0);
 });
 
-test('a failed, rejected or hanging analytics call never fails the redirect', async () => {
+test('a failed, rejected, bot-filtered or hanging analytics call never fails the redirect', async () => {
   const { response, deferred, logs } = run(req(), { fetchImpl: async () => { throw new Error('umami down'); } });
   assert.equal(response.status, 302);
   await Promise.all(deferred);
@@ -133,6 +138,23 @@ test('a failed, rejected or hanging analytics call never fails the redirect', as
   const rejected = run(req(), { fetchImpl: async () => new Response(null, { status: 400 }) });
   await Promise.all(rejected.deferred);
   assert.ok(rejected.logs.some((log) => log.outcome === 'analytics_rejected' && log.status === 400));
+  // Umami v3 returns HTTP 200 {"beep":"boop"} when its bot filter drops a hit: log visibly instead of staying silent.
+  const filtered = run(req(), {
+    fetchImpl: async () => new Response(JSON.stringify({ beep: 'boop' }), { status: 200, headers: { 'content-type': 'application/json' } }),
+  });
+  assert.equal(filtered.response.status, 302);
+  await Promise.all(filtered.deferred);
+  assert.deepEqual(filtered.logs, [
+    { event: 'use_go', outcome: 'redirect', model: 'qwen3-8b', page: 'jev-models', target: 'dedicated' },
+    { event: 'use_go', outcome: 'analytics_filtered', model: 'qwen3-8b', page: 'jev-models', target: 'dedicated' },
+  ]);
+  const accepted = run(req(), {
+    fetchImpl: async () => new Response(JSON.stringify({ cache: 'tok', sessionId: 's', visitId: 'v' }), { status: 200, headers: { 'content-type': 'application/json' } }),
+  });
+  await Promise.all(accepted.deferred);
+  assert.deepEqual(accepted.logs, [
+    { event: 'use_go', outcome: 'redirect', model: 'qwen3-8b', page: 'jev-models', target: 'dedicated' },
+  ]);
   // The response is returned synchronously: it can never wait for the analytics promise.
   const never = new Promise(() => {});
   const hung = run(req(), { fetchImpl: () => never });

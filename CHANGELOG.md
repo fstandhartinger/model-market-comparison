@@ -4,6 +4,10 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-12 — Fix /go/use Umami click delivery (CR-978)
+
+`/go/use` and `/go/use/reax-1.4` now send a fixed generic browser User-Agent (`SERVICE_UA`) instead of `BenchmarkHeavenUseCounter/1.0` when recording `use_model_click` events in self-hosted Umami. Umami v3's `isbot` check silently dropped the single-product service agent with HTTP 200 `{"beep":"boop"}`. Visitor IP addresses and browser User-Agents remain excluded, and `sendClick` now logs `outcome: "analytics_filtered"` if Umami returns a `beep` response.
+
 ## 2026-12-11 — Disclosed REAX 1.4 box on JevBench model and guide pages (CR-940)
 
 Eligible JevBench model and guide pages show a compact box linking to REAX 1.4 on Decision Models. The box discloses the shared ownership and has no effect on scores or ranks. Benchmark Heaven assigns the position by page on the server. The first-party redirect records one overall box-click count. Depends on CR-938.
