@@ -1,0 +1,25 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "weirdml::2 fields version, scoring.metric, description vs SOURCE 1",
+      "evidence": "Row 'weirdml::2' version '2' describes 'Average Max Accuracy ... maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks' and a 17-task description. SOURCE 1 (retrieved 2026-12-12) is the 'WeirdML v3' page: '11 complex hand-made tasks' with official score '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value', 15 configurations, tokens-based effective scores. The current primary protocol is v3; a changed task set and scoring cannot silently reuse the v2 identity/metric text. The page does link 'WeirdML v2' under Previous versions, but the excerpt does not include the v2 protocol page itself, so the row's 17-task/5-iteration metric text is not supported by the supplied current-protocol excerpt.",
+      "repair": "Either update the board to the current v3 protocol (identity, version, metric = the token-AUC scoring, 11 tasks) with matching evidence, or provide the captured v2 protocol page supporting the row as a retained/prior version; do not present v2 text under the live board without continuity evidence."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "SOURCE 1 is an excerpt of the v3 page; the v2 subpage content is not supplied, so v2's own metric text cannot be directly verified here.",
+    "Unit/range: SOURCE 3 shows served 'avg_acc' values 1.7294–93.5726, consistent with unit 'percent' and range [0,100]; per c1 this settles only the served scale, not the metric meaning.",
+    "c2: status 'active' is supported by SOURCE 2 (9 changed/new avg_acc values today); superseded_by null is consistent with the excerpt naming no successor board other than the maintained v3 iteration itself; version_status 'published' for version '2' cannot be confirmed from the v3 excerpt beyond the 'WeirdML v2' link."
+  ],
+  "missing_evidence": [],
+  "missing_evidence_note": ""
+}

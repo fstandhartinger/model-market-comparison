@@ -1,0 +1,20 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "18783cda6510472612bea061dc6a2e893491c0ffcc582e29243aab3718e2f801",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["public:85a753465e2ba022eee3ef61","public:040be19d42e890da4d90e95f","public:5a66616fd273bf4edac53195","public:5f9785779758476807ed3888","public:8de4ced7dfcf7bcee220ee19","public:93f34d832832a20ccab16b6e","public:17c060b4c91732e0b445d1c7","public:c90cd391ba95e9b374b85d65","public:3bba519f2ed8bd5823af5aa6","public:2fce3c680e43279c2e7cdb41","public:d5e23672da6637a22c8730fe","public:c7025131b6d18e25b59e60a6","public:cdc727c8b178e6c315c5446e","public:c6f882dec399bac675abea18","public:bb3c1c6763147595927e0f92","c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row hashes and the artifact SHA-256 are owner-computed; I cannot recompute them (read-only, no execution). I bound each row by matching its fields to the corresponding primary SOURCE (SOURCE 1 and SOURCE 6-19) and the board text in SOURCE 2/3.",
+    "All 15 values match the primary row transcription and the leaderboard text: GPT-5.5 0.362, Gemini 3.5 Flash 0.336, GPT-5.6 Sol 0.336, Grok 4.6 0.332, Claude Haiku 5.5 0.330, Grok 4.7 0.325, Muse Wonder 0.317, Gemini 3.6 Flash 0.312, GPT-6 Luna 0.312, GPT-5.6 Terra 0.308, Claude Opus 5 0.304, Kimi K3 0.295, Grok 4.5 0.273, GPT-5.4 0.271, Gemini 3.1 Pro 0.265. Numeric equality holds after parsing; '0.330' equals 0.33 as permitted.",
+    "Rank-cell strings (e.g. 'T19' vs row 20) are transcribed exactly as the source serves them and match the primary row JSON; they are retained context, not claims needing repair.",
+    "Unit 'normalized score', basis 'measured', benchmark_id 'blueprint-bench::2', version 2, and protocol text are consistent with the page (normalisation to random baseline 0 / perfect 1, six weighted sub-metrics, D4 symmetry, notepad protocol). No reasoning/harness configuration is claimed and the page states no reasoning setting; harness null is consistent.",
+    "SOURCE 4/5 are generated run summaries confirming scale (0 to 0.614) and activity, not per-row primary evidence; they corroborate but were not needed for per-row value checks.",
+    "comparison_key is null on all rows; per instructions unknown configurations cannot create comparison_key values, so no defect.",
+    "I could not independently execute owner-side hash or transport/qualification checks; the producer receipt covers identity only."
+  ],
+  "missing_evidence": []
+}

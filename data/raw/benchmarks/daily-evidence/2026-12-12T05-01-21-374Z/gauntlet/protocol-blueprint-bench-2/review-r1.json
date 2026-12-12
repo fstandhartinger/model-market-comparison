@@ -1,0 +1,18 @@
+{
+  "artifact_id": "protocol-blueprint-bench-2",
+  "artifact_sha256": "722df570d1b42099388a6368ad394968faac31c042a5cbb3e7fca39eaa4378bc",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["blueprint-bench::2", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row id blueprint-bench::2, c1: 'higher_better': true is supported by the leaderboard ordering (rank 1 = 0.614 highest score, descending scores below); the page does not state 'higher is better' explicitly, so this is an inference from served data, judged here as consistent.",
+    "Row id blueprint-bench::2, c1: row note cites human baseline 0.586 on 12 of 50 apartments; the table shows Human* 0.586 with footnote '*Human baseline tested on subset of 12 apartments only', and the chart text rounds to 0.59. Consistent; 0.586 vs 0.59 is page-internal rounding, not a mismatch.",
+    "Row id blueprint-bench::2, c2: version_status 'published' rests on the maintainer publishing the identifier '2' (page title 'Blueprint-Bench 2' and citation title {Blueprint-Bench 2}); the page uses neither the word 'published' nor our vocabulary, per criteria this is the supporting condition.",
+    "Hash binding: I cannot recompute row or artifact SHA-256; I relied on the owner-supplied per-row hash binding (row blueprint-bench::2 sha256=5a70d7e6db8e...55c0) and transport/qualification checks, which the owner executes separately.",
+    "Scoring weights (Jaccard 50%, degree 20%, density 10%, room count 10%, door count 5%, orientation 5%), D4 rotation/reflection invariance, and 0/1 normalisation all transcribe the 'Scoring' section exactly; page's 'Key findings' narrative (GPT 5.5 top three) is stale relative to the live leaderboard but the row does not claim those values."
+  ],
+  "missing_evidence": []
+}
