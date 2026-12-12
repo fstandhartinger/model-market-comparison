@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import {
   CTA_COPY, CTA_GO_PATH, CTA_TARGET_HREF, ctaDetailPage, ctaVariant,
 } from '../lib/jev-cta.mjs';
-import { handleUseGo, resolveTarget } from '../lib/use-go.mjs';
+import { handleUseGo, resolveTarget, SERVICE_UA } from '../lib/use-go.mjs';
 import { documentPageview } from '../lib/umami-pageview.mjs';
 
 const require = createRequire(import.meta.url);
@@ -81,8 +81,9 @@ test('native navigation counts the box identically for any referrer, with no req
     assert.deepEqual(body.payload.data, { model: 'reax-1.4', target: 'cta' });
     assert.doesNotMatch(sent[0].init.body, /fixture|203\.0\.113\.10/);
     assert.deepEqual(sent[0].init.headers, {
-      'content-type': 'application/json', 'user-agent': 'BenchmarkHeavenUseCounter/1.0',
+      'content-type': 'application/json', 'user-agent': SERVICE_UA,
     });
+    assert.notEqual(SERVICE_UA, CHROME);
   }
 });
 
