@@ -165,6 +165,7 @@ test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header 
   });
   const e2Page = await compiled('../app/jev-models/epoch-2/page.tsx', {
     'next/navigation': { notFound: () => { throw new Error('NOT_FOUND'); } },
+    '../../../lib/jevbench-v1832-release.mjs': { readJevbenchV1832ForBoard: async () => null },
     '../../../lib/jevbench-v1831-release.mjs': { readJevbenchV1831ForBoard: async () => release },
     '../../../components/JevPoolEpochSwitcher': tabs,
     '../../../components/JevPoolEpochBoard': e2Component,

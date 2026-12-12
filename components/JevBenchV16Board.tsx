@@ -316,7 +316,7 @@ function Method(props: Parameters<typeof MethodBody>[0]) {
 
 function MethodBody({ categories, a, sha256, categoriesSha256, carrySha256, scope, hiddenApi, preliminary, live = false }: { categories: JevV16Categories; a: JevV16ReleaseArtifact; sha256: string; categoriesSha256: string; carrySha256: string; scope: JevScope; hiddenApi: ReadonlySet<string>; preliminary: boolean; live?: boolean }) {
   if ((a as { pool_epoch?: string }).pool_epoch === 'e2') return <>
-    <JevPoolEpochNotes epoch="e2" />
+    <JevPoolEpochNotes epoch="e2" revision={a.revision} />
     <p className="bh-muted mt-3 break-all text-xs">Results SHA-256 {sha256} · categories SHA-256 {categoriesSha256}.</p>
   </>;
   if (isFreshJevbenchV16Revision(a.revision)) return <>

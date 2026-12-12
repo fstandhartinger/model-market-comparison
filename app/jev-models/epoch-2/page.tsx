@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { readJevbenchV1832ForBoard } from '../../../lib/jevbench-v1832-release.mjs';
 import { readJevbenchV1831ForBoard } from '../../../lib/jevbench-v1831-release.mjs';
 import { JevPoolEpochSwitcher } from '../../../components/JevPoolEpochSwitcher';
 import { JevPoolEpochBoard } from '../../../components/JevPoolEpochBoard';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function JevModelsEpoch2Page() {
-  const epochRelease = await readJevbenchV1831ForBoard();
+  const epochRelease = await readJevbenchV1832ForBoard() ?? await readJevbenchV1831ForBoard();
   if (!epochRelease) notFound();
   return <>
     <PageJsonLd meta={metadata} />

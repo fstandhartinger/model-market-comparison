@@ -2,7 +2,8 @@ import type { JevV15Artifact, JevV15System } from './jevbench-v15-preview.mjs';
 export type JevV16ItemSet = { set: 'S' | 'A' | 'P'; name: string; items: number; by_type: Record<'choice' | 'noul' | 'score', number>; answered_by: string };
 export type JevV16ReleaseSystem = JevV15System & { capability: number; measured_in: 'v1.6.0' | 'v1.6.1' | 'v1.6.2' | 'v1.6.3' | 'v1.6.4'; last_measured_on?: string | null;
   noul_decisive?: { supported: boolean; decisive_rate?: number | null; acc_among_decisive?: number | null; valid?: number } | null; v16: { lane: 'api' | 'selfhosted'; [k: string]: unknown } };
-export type JevV16ReleaseArtifact = Omit<JevV15Artifact, 'systems' | 'status' | 'run_kind'> & {
+export type JevV16ReleaseArtifact = Omit<JevV15Artifact, 'systems' | 'status' | 'run_kind' | 'board'> & {
+  board: JevV15Artifact['board'] & { capability: { order: string[]; leader_wording?: string | null; markers?: unknown[] } };
   provisional: false; status: 'published'; run_kind: 'scheduled-refresh' | 'paid-fast-lane'; label: string; source_note: string; G_med_api_basis_P_vs_A: number;
   noul_method?: { applied: 'O0' | 'O1' | 'O1S'; decisive_source_sha256: string | null };
   systems: JevV16ReleaseSystem[];
