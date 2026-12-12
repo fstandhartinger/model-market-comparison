@@ -1,1 +1,47 @@
-{"revision":"v1.8.32","cr":"CR-979","predecessor_results_sha256":"041db5ac89acb9474661e297eb1f41540e38816bdbd03bf952560fccaa661368","review":{"verdict":"PENDING","engine":"pending-independent-review","receipt_sha256":""},"files":{"owpod":{"path":"data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-owpod.json","sha256":"b8d02794a6f8aae1a77e7de02736de5be5954174ba967f4edeb1fb09cc6e3472"},"equating":{"path":"data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.31-equating.json","sha256":"f401dd73ba68b5b537d329de796374b30bc7d554f4e1ead33bfa62edb35aaf17"},"results":{"path":"data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-results.json","sha256":"b660cf452d448c43681be452e6e0652c6ffba54a201545ab1ce9b3a863e211b1"},"categories":{"path":"data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-categories.json","sha256":"aee47cb1e0063e414c78a42c17e113022fc746b569332a456b57e2b7a53c2101"},"epoch2":{"path":"data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-epoch2.json","sha256":"0a2ccfcbba3a0ee8377de863aefd54300fac123a7fed231863512ec8d1c6a635"},"epoch2_categories":{"path":"data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-epoch2-categories.json","sha256":"b55e5b452ffd2dbc954b9bbf6cbc5738eb11e6cc7819fdb68f84d14853cced65"},"alldata":{"path":"data/jevbench-v1.8.32-alldata.json","sha256":"f506d2c76ff36528e0f051347efe08afd8534db497560760ce56c35993b473ae"}},"equating_receipts":{"1206":"3cfefd250b0a299defaec80a37ea00254cc02ce08917d7944ceec874129f148f","1209":"35741168f904e2b68be26cd65e6d598fe71eea197d080a84eeccfeed02b1b311"}}
+{
+  "revision": "v1.8.32",
+  "cr": "CR-979",
+  "predecessor_results_sha256": "041db5ac89acb9474661e297eb1f41540e38816bdbd03bf952560fccaa661368",
+  "review": {
+    "verdict": "PASS",
+    "engine": "claude-opus-5-5",
+    "receipt_sha256": "835fe165221e4fb40899d9f359058eba9f0fb0681101f5f13f07ef6356b07c5b",
+    "prior_receipt_sha256": "a98eb088e1156d1329765e97571ca1b54443889b992a72ef001969f7e5001f1b",
+    "reviewed_head_sha": "e24923c474515ef79c8bdc7aad69416e2d6dd9a1",
+    "top5_fair": true
+  },
+  "files": {
+    "owpod": {
+      "path": "data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-owpod.json",
+      "sha256": "b8d02794a6f8aae1a77e7de02736de5be5954174ba967f4edeb1fb09cc6e3472"
+    },
+    "equating": {
+      "path": "data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.31-equating.json",
+      "sha256": "f401dd73ba68b5b537d329de796374b30bc7d554f4e1ead33bfa62edb35aaf17"
+    },
+    "results": {
+      "path": "data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-results.json",
+      "sha256": "b660cf452d448c43681be452e6e0652c6ffba54a201545ab1ce9b3a863e211b1"
+    },
+    "categories": {
+      "path": "data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-categories.json",
+      "sha256": "aee47cb1e0063e414c78a42c17e113022fc746b569332a456b57e2b7a53c2101"
+    },
+    "epoch2": {
+      "path": "data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-epoch2.json",
+      "sha256": "0a2ccfcbba3a0ee8377de863aefd54300fac123a7fed231863512ec8d1c6a635"
+    },
+    "epoch2_categories": {
+      "path": "data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.32-epoch2-categories.json",
+      "sha256": "b55e5b452ffd2dbc954b9bbf6cbc5738eb11e6cc7819fdb68f84d14853cced65"
+    },
+    "alldata": {
+      "path": "data/jevbench-v1.8.32-alldata.json",
+      "sha256": "f506d2c76ff36528e0f051347efe08afd8534db497560760ce56c35993b473ae"
+    }
+  },
+  "equating_receipts": {
+    "1206": "3cfefd250b0a299defaec80a37ea00254cc02ce08917d7944ceec874129f148f",
+    "1209": "35741168f904e2b68be26cd65e6d598fe71eea197d080a84eeccfeed02b1b311"
+  }
+}
