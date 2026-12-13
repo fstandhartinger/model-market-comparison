@@ -1,0 +1,25 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row gso::opt1-102, field version_status",
+      "evidence": "Row claims version_status='published', meaning the maintainer publishes a release identifier for this board that the version copies. Neither SOURCE 1 (protocol page) nor SOURCE 2 (leaderboard.json) contains any release identifier for the board: SOURCE 2 metadata has only last_updated='2026-09-27' and total_tasks=102; SOURCE 1 shows changelog dates but no release/version identifier. Per c2, a page publishing no release identifier supports 'snapshot', making 'published' a mismatch. The version value 'opt1-102' is a registry identity built from the Opt@1 setting and task count (per version_guard), not a maintainer release identifier and not a snapshot-<date> identity.",
+      "repair": "Either supply primary evidence of a maintainer-published release identifier for the board (retaining version_status='published' with version copying it), or change to version_status='snapshot' with version in snapshot-<date> form reflecting the methodology freeze date."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot verify row hashes, transport or qualification checks (owner executes these); receipt is identity/qualification only.",
+    "Maintainer field 'GSO team (UC Berkeley)': the page lists authors affiliated with UC Berkeley (Koushik Sen, Ion Stoica) but does not literally print 'GSO team (UC Berkeley)'; not contradicted by the excerpt.",
+    "Source 3 summary counts 4 added 'score' values; it supports status='active' only and settles nothing about methodology or version, per c2's own limits.",
+    "Opt@10 rows exist in SOURCE 2 but the version_guard correctly excludes them from this identity; not counted as evidence against the row."
+  ],
+  "missing_evidence": []
+}

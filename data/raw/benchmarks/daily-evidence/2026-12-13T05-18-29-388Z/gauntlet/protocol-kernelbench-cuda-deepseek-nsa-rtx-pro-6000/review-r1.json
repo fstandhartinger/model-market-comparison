@@ -1,0 +1,38 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 field version_guard",
+      "evidence": "version_guard says the problem must stay in the 'stated four-problem deck'. SOURCE 2 leaderboard.json 'problems' lists exactly three problems (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), and SOURCE 3 SPEC.md says 'deck stays at three since 2026-11-09' with problem 04 retired 2026-11-09.",
+      "repair": "Rewrite the guard to reference the current three-problem deck (01/02/03) and note 04's retirement, or anchor the guard to the problem list actually served in leaderboard.json."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row scoring.notes",
+      "evidence": "Notes claim the published per_problem ranked list 'still holds' two audited-but-excluded cells including 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)'. SOURCE 2 per_problem contains only 01/02/03; there is no problem-04 list and no 0.2056 muse value (its served values are 01:0.0879, 02:0.0251, 03:0.0333). Problem 04 was retired and removed.",
+      "repair": "Update notes: the 04 muse cell is no longer held by the ranked list because problem 04 was retired 2026-11-09; keep the kinetic-claude/kinetic-0715[1m] suspect 0.0622-on-03 cross-check, which SOURCE 2 per_problem 03 does still contain."
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "location": "row scoring.notes",
+      "evidence": "Notes assert 'Opus 5 reaches 196.10% on 04'. No problem-04 values appear in any supplied source; SOURCE 2 or-opus/anthropic/claude-opus-5 shows 02 peak_fraction null (correct:false), and per_problem has no 04 section.",
+      "repair": "Remove the 196.10% claim or explicitly mark it as a historical value predating the 04 retirement and not verifiable from the current payload."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 core fields check out against the packet: identity (DeepSeek NSA on RTX PRO 6000 Blackwell Workstation, sm_120a, 96 GB, schema_version 1, v2_containerized in SOURCE 2), metric/units (SOURCE 7 scale 2.51..136.19 is consistent with peak_fraction x100 served as a percentage, matching unit 'percent of roofline' and upper-unbounded range [0,null]), and the latency-anchored-rule reading of SPEC.md for 02 (context-column publication) is a supported interpretation.",
+    "c2: status 'active' is affirmatively supported by SOURCE 6 (15 newly added peak_fraction values); superseded_by null is consistent since no protocol text names a successor board. version_status 'published' rests on reading hardware.name 'RTX PRO 6000' / hardware tag 'RTX_PRO_6000' in SOURCE 5 as the release identifier the version 'rtx-pro-6000' copies; the packet publishes no separately labelled release identifier, so this is an interpretive call I flag rather than a mismatch I can prove.",
+    "Hash binding: I cannot execute sha256 verification of SOURCE payloads or row hashes (owner-side); treated as owner-executed limitation, not missing source evidence."
+  ],
+  "missing_evidence": []
+}

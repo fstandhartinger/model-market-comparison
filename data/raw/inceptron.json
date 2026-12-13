@@ -58,9 +58,9 @@
       "context_length": 262144,
       "quantization": "int4",
       "api_catalog_price": {
-        "input_per_1m_usd": 0.8892,
-        "output_per_1m_usd": 4.3,
-        "cache_read_per_1m_usd": 0.2099,
+        "input_per_1m_usd": 0.63,
+        "output_per_1m_usd": 3.5,
+        "cache_read_per_1m_usd": 0.15,
         "url": "https://api.inceptron.io/v1/models",
         "note": "provider feed ingested by OpenRouter; equals the OpenRouter route"
       },
@@ -118,7 +118,7 @@
       }
     }
   ],
-  "response_sha256": "c9a2f911e5dc91d287385a3459ba5efbb310ea3f429608225a944953fbfe58da",
+  "response_sha256": "77053fc54dd211d4ac3331ae17bbfae0172f3dc049b3b461e5db63baebfc35ad",
   "skipped": [],
   "diff": {
     "added": [],
@@ -129,7 +129,7 @@
   "availability": {
     "state": "list_prices_withdrawn_by_source",
     "observed_since": "2026-11-05",
-    "checked_at": "2026-12-13T02:43:06.020Z",
+    "checked_at": "2026-12-13T05:31:00.245Z",
     "url": "https://www.inceptron.io/models",
     "note": "Inceptron's models page lists the models without prices; its pricing page points to the models page. Direct prices are not published until they reappear."
   }

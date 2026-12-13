@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-13T02:42:43.582Z",
+  "collected_at": "2026-12-13T05:30:41.185Z",
   "window": {
     "start_date": "2026-12-06",
     "end_date": "2026-12-12"
@@ -289,7 +289,7 @@
       "chute_id": "25012f43-4ffa-51b3-84fc-bbd83a3d7679",
       "name": "[private]",
       "date": "2026-12-12",
-      "total_requests": 41,
+      "total_requests": 42,
       "total_input_tokens": 0,
       "total_output_tokens": 0
     },
@@ -7120,23 +7120,23 @@
   "provenance": {
     "source": "Chutes LLM usage statistics",
     "url": "https://api.chutes.ai/invocations/stats/llm?start_date=2026-12-06&end_date=2026-12-12",
-    "collected_at": "2026-12-13T02:42:43.582Z",
+    "collected_at": "2026-12-13T05:30:41.185Z",
     "basis": "self_reported"
   },
   "ratio_provenance": {
     "source": "Chutes LLM usage statistics",
     "url": "https://api.chutes.ai/invocations/stats/llm?start_date=2026-12-06&end_date=2026-12-12",
-    "collected_at": "2026-12-13T02:42:43.582Z",
+    "collected_at": "2026-12-13T05:30:41.185Z",
     "basis": "derived",
     "formula": "sum(total_input_tokens) / sum(total_output_tokens)",
     "scope": "Global Chutes token-positive chute/day usage, not a coding-agent-only cohort."
   },
-  "response_sha256": "93956e5c44779e83e6c9a663ad54f0f4022fd0ec500035f2bdcfd5d97df75dfc",
+  "response_sha256": "ee9730a764e327bc9b6c980cd4a2411cf532c637e9b6e4b4f4c8c244a8810dba",
   "attempts": [
     {
       "source": "Chutes LLM usage statistics",
       "url": "https://api.chutes.ai/invocations/stats/llm?start_date=2026-12-06&end_date=2026-12-12",
-      "collected_at": "2026-12-13T02:42:43.582Z",
+      "collected_at": "2026-12-13T05:30:41.185Z",
       "status": "available",
       "http_status": 200
     }

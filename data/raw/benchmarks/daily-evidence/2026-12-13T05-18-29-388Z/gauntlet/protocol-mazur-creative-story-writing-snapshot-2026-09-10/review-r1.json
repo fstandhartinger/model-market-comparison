@@ -1,0 +1,18 @@
+{
+  "artifact_id": "protocol-mazur-creative-story-writing-snapshot-2026-09-10",
+  "artifact_sha256": "d0bedc67f03020a1918d640a6c576ae6937e5130eb4cf9579a6d457ab8fc7a3e",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["mazur-creative-story-writing::snapshot-2026-09-10", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "c1 identity/metric: row's description and metric (pairwise comparison of short stories to the same constrained briefs, relative/Thurstone comparison score centered at zero) match SOURCE 1 text ('This benchmark compares short stories written to the same constrained creative briefs', 'Scores are centered at zero', 'Ratings use a Thurstone statistical model'). Registry publishes no release identifier for the current board, so the snapshot-2026-09-10 identity is a methodology freeze; continuity of harness/judges/version cannot be fully re-verified from the excerpt alone.",
+    "c1 unit/range: row states unit 'points' and range [null,null]; null bounds are a declined claim per criterion, so the served scale (-5.408 to 4.254 per SOURCE 3) cannot contradict it. 'higher_better': true matches 'Higher ratings mean stronger estimated performance'.",
+    "c2 status active: SOURCE 1 shows a current leaderboard and December 11, 2026 update; SOURCE 2 reports 1 changed value today, affirmative evidence the maintainer still reports this board. superseded_by null: SOURCE 1 names no successor board (Related Benchmarks are separate benchmarks, not successors).",
+    "c2 version_status snapshot: SOURCE 1 publishes no release identifier for the current board (the immutable August 23, 2026 archive is earlier data, not a current release id), supporting 'snapshot'.",
+    "Limitation: owner-executed hash and transport/qualification checks (row sha256 6342b1a865... and output_sha256) cannot be re-executed here; their absence is a limitation, not missing source evidence. Values in SOURCE 1's table were spot-checked only via the supplied scale summary, not recomputed."
+  ],
+  "missing_evidence": []
+}
