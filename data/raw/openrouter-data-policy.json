@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": {
     "url": "https://openrouter.ai/providers",
-    "retrieved_at": "2026-12-12T05:15:28.231Z",
-    "sha256": "8db083a6a9820cf61cc6616fda304468eac615b85789d9aa17b191d2e3353795"
+    "retrieved_at": "2026-12-13T02:42:46.689Z",
+    "sha256": "6d61ee9c9ee76db03c286a26ab7e02959b33091e65a0d112f6f3545a5c2cac81"
   },
   "basis": "OpenRouter's published provider table. 'private' = the provider survives OpenRouter's own 'Does not train' + 'Zero retention' filter.",
   "facet_crosscheck": {
@@ -40,15 +40,6 @@
       "private": false
     },
     {
-      "slug": "google-vertex",
-      "name": "Google Vertex",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
       "slug": "meta",
       "name": "Meta",
       "does_not_train": true,
@@ -58,13 +49,13 @@
       "private": false
     },
     {
-      "slug": "openai",
-      "name": "OpenAI",
+      "slug": "google-vertex",
+      "name": "Google Vertex",
       "does_not_train": true,
-      "zero_retention": false,
+      "zero_retention": true,
       "headquarters": "United States",
       "override": null,
-      "private": false
+      "private": true
     },
     {
       "slug": "deepinfra",
@@ -85,8 +76,35 @@
       "private": true
     },
     {
-      "slug": "fireworks",
-      "name": "Fireworks",
+      "slug": "openai",
+      "name": "OpenAI",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "United States",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "sail-research",
+      "name": "Sail Research",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "wafer",
+      "name": "Wafer",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "particle-ai",
+      "name": "Particle AI",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -112,6 +130,42 @@
       "private": true
     },
     {
+      "slug": "cohere",
+      "name": "Cohere",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "Canada",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "fireworks",
+      "name": "Fireworks",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "morph",
+      "name": "Morph",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "does_not_train": false,
+      "zero_retention": false,
+      "headquarters": "United States",
+      "override": null,
+      "private": false
+    },
+    {
       "slug": "tencent",
       "name": "Tencent Cloud",
       "does_not_train": true,
@@ -130,33 +184,6 @@
       "private": false
     },
     {
-      "slug": "wafer",
-      "name": "Wafer",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "anthropic",
-      "name": "Anthropic",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "United States",
-      "override": null,
-      "private": false
-    },
-    {
-      "slug": "nvidia",
-      "name": "NVIDIA",
-      "does_not_train": false,
-      "zero_retention": false,
-      "headquarters": "United States",
-      "override": null,
-      "private": false
-    },
-    {
       "slug": "claude-on-aws",
       "name": "Claude Platform on AWS",
       "does_not_train": true,
@@ -164,51 +191,6 @@
       "headquarters": "United States",
       "override": null,
       "private": false
-    },
-    {
-      "slug": "cohere",
-      "name": "Cohere",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "Canada",
-      "override": null,
-      "private": false
-    },
-    {
-      "slug": "morph",
-      "name": "Morph",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "sail-research",
-      "name": "Sail Research",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "inference-net",
-      "name": "inference.net",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "particle-ai",
-      "name": "Particle AI",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
     },
     {
       "slug": "minimax",
@@ -220,13 +202,31 @@
       "private": null
     },
     {
-      "slug": "river",
-      "name": "River",
+      "slug": "anthropic",
+      "name": "Anthropic",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "United States",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "inference-net",
+      "name": "inference.net",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
       "override": null,
       "private": true
+    },
+    {
+      "slug": "upstage",
+      "name": "Upstage",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "South Korea",
+      "override": null,
+      "private": false
     },
     {
       "slug": "azure",
@@ -238,15 +238,6 @@
       "private": true
     },
     {
-      "slug": "alibaba",
-      "name": "Alibaba Cloud Int.",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "Singapore",
-      "override": null,
-      "private": false
-    },
-    {
       "slug": "digitalocean",
       "name": "DigitalOcean",
       "does_not_train": true,
@@ -256,22 +247,22 @@
       "private": true
     },
     {
-      "slug": "google-ai-studio",
-      "name": "Google AI Studio",
+      "slug": "river",
+      "name": "River",
       "does_not_train": true,
-      "zero_retention": false,
+      "zero_retention": true,
       "headquarters": "United States",
       "override": null,
-      "private": false
+      "private": true
     },
     {
-      "slug": "upstage",
-      "name": "Upstage",
+      "slug": "cloudflare",
+      "name": "Cloudflare",
       "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "South Korea",
+      "zero_retention": true,
+      "headquarters": "United States",
       "override": null,
-      "private": false
+      "private": true
     },
     {
       "slug": "coreweave",
@@ -292,17 +283,17 @@
       "private": true
     },
     {
-      "slug": "primeintellect",
-      "name": "Prime Intellect",
+      "slug": "google-ai-studio",
+      "name": "Google AI Studio",
       "does_not_train": true,
-      "zero_retention": true,
+      "zero_retention": false,
       "headquarters": "United States",
       "override": null,
-      "private": true
+      "private": false
     },
     {
-      "slug": "cloudflare",
-      "name": "Cloudflare",
+      "slug": "perplexity",
+      "name": "Perplexity",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -319,15 +310,6 @@
       "private": false
     },
     {
-      "slug": "nebius",
-      "name": "Nebius Token Factory",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "Netherlands",
-      "override": null,
-      "private": true
-    },
-    {
       "slug": "pareto-inference",
       "name": "Pareto Inference",
       "does_not_train": true,
@@ -337,26 +319,26 @@
       "private": true
     },
     {
-      "slug": "modal",
-      "name": "Modal",
+      "slug": "nebius",
+      "name": "Nebius Token Factory",
       "does_not_train": true,
       "zero_retention": true,
-      "headquarters": "United States",
+      "headquarters": "Netherlands",
       "override": null,
       "private": true
     },
     {
-      "slug": "perplexity",
-      "name": "Perplexity",
+      "slug": "alibaba",
+      "name": "Alibaba Cloud Int.",
       "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
+      "zero_retention": false,
+      "headquarters": "Singapore",
       "override": null,
-      "private": true
+      "private": false
     },
     {
-      "slug": "crusoe",
-      "name": "Crusoe",
+      "slug": "primeintellect",
+      "name": "Prime Intellect",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -373,8 +355,17 @@
       "private": false
     },
     {
-      "slug": "ionstream",
-      "name": "Ionstream",
+      "slug": "z-ai",
+      "name": "Z.ai",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "Singapore",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "modal",
+      "name": "Modal",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -391,17 +382,35 @@
       "private": true
     },
     {
-      "slug": "z-ai",
-      "name": "Z.ai",
+      "slug": "crusoe",
+      "name": "Crusoe",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "doubleword",
+      "name": "Doubleword",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United Kingdom",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "stepfun",
+      "name": "StepFun",
       "does_not_train": true,
       "zero_retention": false,
-      "headquarters": "Singapore",
+      "headquarters": "China",
       "override": null,
       "private": false
     },
     {
-      "slug": "baseten",
-      "name": "Baseten",
+      "slug": "makora",
+      "name": "Makora",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -418,26 +427,8 @@
       "private": true
     },
     {
-      "slug": "stepfun",
-      "name": "StepFun",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "China",
-      "override": null,
-      "private": false
-    },
-    {
-      "slug": "doubleword",
-      "name": "Doubleword",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United Kingdom",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "makora",
-      "name": "Makora",
+      "slug": "reka",
+      "name": "Reka AI",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -454,8 +445,26 @@
       "private": false
     },
     {
-      "slug": "reka",
-      "name": "Reka AI",
+      "slug": "ionstream",
+      "name": "Ionstream",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "baseten",
+      "name": "Baseten",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "inferact-vllm",
+      "name": "Inferact vLLM",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -472,24 +481,6 @@
       "private": true
     },
     {
-      "slug": "streamlake",
-      "name": "StreamLake",
-      "does_not_train": null,
-      "zero_retention": null,
-      "headquarters": "China",
-      "override": null,
-      "private": null
-    },
-    {
-      "slug": "inferact-vllm",
-      "name": "Inferact vLLM",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
       "slug": "scaledown",
       "name": "ScaleDown",
       "does_not_train": true,
@@ -499,6 +490,15 @@
       "private": true
     },
     {
+      "slug": "streamlake",
+      "name": "StreamLake",
+      "does_not_train": null,
+      "zero_retention": null,
+      "headquarters": "China",
+      "override": null,
+      "private": null
+    },
+    {
       "slug": "venice",
       "name": "Venice",
       "does_not_train": true,
@@ -506,6 +506,15 @@
       "headquarters": "United States",
       "override": null,
       "private": true
+    },
+    {
+      "slug": "recursive",
+      "name": "Recursive",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "United States",
+      "override": null,
+      "private": false
     },
     {
       "slug": "inceptron",
@@ -526,24 +535,6 @@
       "private": true
     },
     {
-      "slug": "xai",
-      "name": "SpaceXSI",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "United States",
-      "override": null,
-      "private": false
-    },
-    {
-      "slug": "recursive",
-      "name": "Recursive",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "United States",
-      "override": null,
-      "private": false
-    },
-    {
       "slug": "decart",
       "name": "Decart",
       "does_not_train": true,
@@ -551,15 +542,6 @@
       "headquarters": "United States",
       "override": null,
       "private": true
-    },
-    {
-      "slug": "moonshotai",
-      "name": "Moonshot AI",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "Singapore",
-      "override": null,
-      "private": false
     },
     {
       "slug": "primalabs",
@@ -571,8 +553,26 @@
       "private": true
     },
     {
-      "slug": "friendli",
-      "name": "Friendli",
+      "slug": "antdigital",
+      "name": "Ant Digital",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "Singapore",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "near-ai",
+      "name": "NEAR AI",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "xai",
+      "name": "SpaceXSI",
       "does_not_train": true,
       "zero_retention": false,
       "headquarters": "United States",
@@ -589,35 +589,8 @@
       "private": true
     },
     {
-      "slug": "near-ai",
-      "name": "NEAR AI",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "siliconflow",
-      "name": "SiliconFlow",
-      "does_not_train": null,
-      "zero_retention": null,
-      "headquarters": "Singapore",
-      "override": null,
-      "private": null
-    },
-    {
-      "slug": "chutes",
-      "name": "Chutes",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": "OpenRouter miscategorises Chutes. Owner decision 2026-09-12: treat Chutes as guaranteeing both 'Does not train' and 'Zero retention'.",
-      "private": true
-    },
-    {
-      "slug": "voyageai",
-      "name": "Voyage AI by MongoDB",
+      "slug": "friendli",
+      "name": "Friendli",
       "does_not_train": true,
       "zero_retention": false,
       "headquarters": "United States",
@@ -625,11 +598,20 @@
       "private": false
     },
     {
-      "slug": "akashml",
-      "name": "AkashML",
+      "slug": "moonshotai",
+      "name": "Moonshot AI",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "Singapore",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "siliconflow",
+      "name": "SiliconFlow",
       "does_not_train": null,
       "zero_retention": null,
-      "headquarters": "United States",
+      "headquarters": "Singapore",
       "override": null,
       "private": null
     },
@@ -643,6 +625,24 @@
       "private": false
     },
     {
+      "slug": "chutes",
+      "name": "Chutes",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": "OpenRouter miscategorises Chutes. Owner decision 2026-09-12: treat Chutes as guaranteeing both 'Does not train' and 'Zero retention'.",
+      "private": true
+    },
+    {
+      "slug": "akashml",
+      "name": "AkashML",
+      "does_not_train": null,
+      "zero_retention": null,
+      "headquarters": "United States",
+      "override": null,
+      "private": null
+    },
+    {
       "slug": "kt",
       "name": "KT",
       "does_not_train": true,
@@ -652,11 +652,11 @@
       "private": false
     },
     {
-      "slug": "antdigital",
-      "name": "Ant Digital",
+      "slug": "ambient",
+      "name": "Ambient",
       "does_not_train": true,
       "zero_retention": false,
-      "headquarters": "Singapore",
+      "headquarters": "United States",
       "override": null,
       "private": false
     },
@@ -679,24 +679,6 @@
       "private": true
     },
     {
-      "slug": "nex-agi",
-      "name": "Nex AGI",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "China",
-      "override": null,
-      "private": false
-    },
-    {
-      "slug": "ambient",
-      "name": "Ambient",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "United States",
-      "override": null,
-      "private": false
-    },
-    {
       "slug": "featherless",
       "name": "Featherless",
       "does_not_train": true,
@@ -704,6 +686,15 @@
       "headquarters": "United States",
       "override": null,
       "private": true
+    },
+    {
+      "slug": "voyageai",
+      "name": "Voyage AI by MongoDB",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "United States",
+      "override": null,
+      "private": false
     },
     {
       "slug": "cerebras",
@@ -733,8 +724,17 @@
       "private": false
     },
     {
-      "slug": "krea",
-      "name": "Krea",
+      "slug": "nex-agi",
+      "name": "Nex AGI",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "China",
+      "override": null,
+      "private": false
+    },
+    {
+      "slug": "open-inference",
+      "name": "Open Inference",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -747,15 +747,6 @@
       "does_not_train": true,
       "zero_retention": false,
       "headquarters": "Israel",
-      "override": null,
-      "private": false
-    },
-    {
-      "slug": "heygen",
-      "name": "HeyGen",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "United States",
       "override": null,
       "private": false
     },
@@ -787,20 +778,11 @@
       "private": true
     },
     {
-      "slug": "open-inference",
-      "name": "Open Inference",
-      "does_not_train": true,
-      "zero_retention": true,
-      "headquarters": "United States",
-      "override": null,
-      "private": true
-    },
-    {
-      "slug": "sakana",
-      "name": "Sakana",
+      "slug": "heygen",
+      "name": "HeyGen",
       "does_not_train": true,
       "zero_retention": false,
-      "headquarters": "Japan",
+      "headquarters": "United States",
       "override": null,
       "private": false
     },
@@ -814,6 +796,15 @@
       "private": false
     },
     {
+      "slug": "sakana",
+      "name": "Sakana",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "Japan",
+      "override": null,
+      "private": false
+    },
+    {
       "slug": "perceptron",
       "name": "Perceptron",
       "does_not_train": true,
@@ -821,15 +812,6 @@
       "headquarters": "United States",
       "override": null,
       "private": true
-    },
-    {
-      "slug": "sourceful",
-      "name": "Sourceful",
-      "does_not_train": true,
-      "zero_retention": false,
-      "headquarters": "United Kingdom",
-      "override": null,
-      "private": false
     },
     {
       "slug": "fish-audio",
@@ -850,8 +832,8 @@
       "private": true
     },
     {
-      "slug": "deepgram",
-      "name": "Deepgram",
+      "slug": "krea",
+      "name": "Krea",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",
@@ -859,8 +841,26 @@
       "private": true
     },
     {
+      "slug": "sourceful",
+      "name": "Sourceful",
+      "does_not_train": true,
+      "zero_retention": false,
+      "headquarters": "United Kingdom",
+      "override": null,
+      "private": false
+    },
+    {
       "slug": "speechify",
       "name": "Speechify",
+      "does_not_train": true,
+      "zero_retention": true,
+      "headquarters": "United States",
+      "override": null,
+      "private": true
+    },
+    {
+      "slug": "deepgram",
+      "name": "Deepgram",
       "does_not_train": true,
       "zero_retention": true,
       "headquarters": "United States",

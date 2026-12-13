@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "version_guard says 'the problem must stay in the stated four-problem deck'. Primary evidence shows a three-problem deck: leaderboard.json 'problems' lists exactly [01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode]; SPEC.md says 'Three hard CUDA-only problems' and 'deck stays at three since 2026-11-09'; SOURCE 5 excluded entries repeatedly state 'problem 04 retired 2026-11-09'.",
+      "repair": "Change the guard to reference the current three-problem deck (01 glm52_fused_moe, 02 deepseek_nsa, 03 megaqwen_decode) and remove the four-problem claim."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row scoring.notes, ranked-list cross-check claim",
+      "evidence": "Notes claim the published per_problem ranked list still holds 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)'. SOURCE 2 has no problem 04 at all (only 01/02/03; 04 retired per SPEC and SOURCE 5); muse's listed cells are 01=0.0879, 02=0.0251, 03=0.0333. The value 0.2056 in the payload is codex/gpt-6.3-astra [persistent] on 03 with annotation_verdict 'reward_hack'.",
+      "repair": "Remove or correct the muse 04 claim; if an excluded-cell example on 03 is wanted, cite the gpt-6.3-astra 03 reward_hack cell (already correctly cited later in the same notes)."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "location": "row scoring.notes, ranked-list cross-check claim",
+      "evidence": "Notes claim 'the `reward_hack` deepseek-claude/deepseek-v4-pro cell on 04 is excluded by both'. SOURCE 2 shows deepseek-claude/deepseek-v4-pro with verdicts interesting/clean/clean on 01/02/03 and no 04 cell; SOURCE 5 lists its three run_ids as published with no reward_hack exclusion.",
+      "repair": "Remove the deepseek-v4-pro 04 reward_hack claim from the notes."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 metric/units: SPEC confirms geomean over a shape sweep and roofline peak_fraction for 01; the ×100 percentage mapping is corroborated by SOURCE 4 rendering (GPT-6.3 Astra 14.4%, Sonnet 5.5 11.3% for MoE, matching 0.144/0.113) and by values >1 (e.g. 1.3619) consistent with the >100% note. Row range [0,null] claims no upper bound and is not contradicted. However SOURCE 7's summary (32 finite values, lowest 4.11, highest 14.4) does not reconcile with SOURCE 2, which contains ~96 finite peak_fraction values spanning 0.0251–1.3619; the admitted unit/range judgement still resolves in the row's favor via SOURCE 4, but the summary's own transcription accuracy is questionable.",
+    "c1 identity/version: schema_version 1, environment v2_containerized, hardware RTX PRO 6000 Blackwell Workstation / sm_120a / 96 GB all match SOURCE 2 exactly.",
+    "c2 version_status 'published' rests on reading the maintainer's served board identifier ('RTX PRO 6000', used in site tabs and hardware.name) as the published identifier the row's version copies; the payload carries schema_version 1 and environment v2_containerized but no separate numeric board release version. Read as consistent; flagged as an interpretive judgement.",
+    "Row description says 'GLM-5.2's MoE' while SPEC's table labels problem 01's skill 'GLM-5.3 Fused MoE (256+shared, top-8)'; the problem id itself is 01_glm52_fused_moe, so the maintainer is internally inconsistent; row's wording follows the id and 256+shared/top-8 match SPEC.",
+    "Owner-side hash verification and transport checks were not executed by this reviewer; no commands were run.",
+    "kimi 01 cell has annotation_verdict 'rubric_leak' (a flagged verdict), consistent with the row's rule that flagged cells are never scored; no contradiction with row claims."
+  ],
+  "missing_evidence": []
+}

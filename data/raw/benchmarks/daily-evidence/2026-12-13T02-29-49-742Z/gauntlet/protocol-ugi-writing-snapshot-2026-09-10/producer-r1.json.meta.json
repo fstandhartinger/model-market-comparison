@@ -1,0 +1,73 @@
+{
+  "started_at": "2026-12-13T02:49:47.965Z",
+  "mode": "oneshot",
+  "requested_model": "deepseek/deepseek-v4-flash-0731",
+  "producers": [],
+  "qualification": {
+    "id": "deepseek/deepseek-v4-flash-0731",
+    "family": "deepseek",
+    "free": false,
+    "input_per_1m": 0.06,
+    "output_per_1m": 0.18,
+    "context": 1048576,
+    "epoch_eci": 154.33,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "deepseek-v4-flash-0731::max"
+    ]
+  },
+  "input_sha256": "946a83833c463c42cb0fbb07849d220cd9abc61c25bb126ca42f8ab37a5d31b1",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-13T02:46:44.731Z"
+  },
+  "request_limits": {
+    "max_tokens": 16384,
+    "timeout_seconds": 600,
+    "input_bytes": 69994
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "deepseek/deepseek-v4-flash-0731",
+  "usage": {
+    "prompt_tokens": 17636,
+    "completion_tokens": 2596,
+    "total_tokens": 20232,
+    "cost": 0.001493562312,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0015086488,
+      "upstream_inference_prompt_cost": 0.0008077288,
+      "upstream_inference_completions_cost": 0.00070092
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2892,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Wafer",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-13T02:51:23.155Z",
+  "output_sha256": "b4c397478bccd554589bb04b402c57a5e13c8f83f870ea36c6846bf2f07a10d3"
+}

@@ -1,0 +1,17 @@
+{
+  "artifact_id": "protocol-mazur-creative-story-writing-snapshot-2026-09-10",
+  "artifact_sha256": "d0bedc67f03020a1918d640a6c576ae6937e5130eb4cf9579a6d457ab8fc7a3e",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["mazur-creative-story-writing::snapshot-2026-09-10", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Could not independently verify SOURCE hashes, transport or producer qualification; the owner executes those checks, and the receipt provided (deepseek/deepseek-v4-flash-0731) covers identity/qualification only.",
+    "c1: Row metric wording 'Thurstone-style rating; zero is near the middle of the comparison set' is a paraphrase of README text ('Ratings use a Thurstone statistical model with a correction for story presentation order'; 'Scores are centered at zero across all writer models in the comparison set'); the paraphrase is faithful but not verbatim.",
+    "c1: Row unit 'points' is not stated verbatim by the protocol; the board's served scale (SOURCE 3: 68 values, -5.408 to 4.254, matching SOURCE 1 leaderboard min/max) is compatible with unit 'points', range [null,null] (unbounded, so no contradiction) and higher_better:true ('Higher ratings mean stronger estimated performance').",
+    "Identity continuity: the row's snapshot identity is dated 2026-09-10 while the captured page reflects updates through December 11, 2026 (new writer models, additional evaluator contributions). The row carries no numeric observations, so no stale result is imported under the old identity, but the version guard's requirement to re-review before importing any later result remains operative for future observation rows."
+  ],
+  "missing_evidence": []
+}

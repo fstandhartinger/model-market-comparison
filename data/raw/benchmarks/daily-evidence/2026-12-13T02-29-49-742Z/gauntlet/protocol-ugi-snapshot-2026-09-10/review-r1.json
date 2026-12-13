@@ -1,0 +1,18 @@
+{
+  "artifact_id": "protocol-ugi-snapshot-2026-09-10",
+  "artifact_sha256": "cb5f335a12b0dc44746d36113a8843c9e3b8fc406c7b3d0f88a9a4a17abb19b9",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["ugi::snapshot-2026-09-10", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hash verification of the artifact, the row sha256 binding (350f45b5...), or transport/qualification checks; these are the owner's executed checks per instructions, not missing source evidence.",
+    "Criterion c1: metric 'UGI 🏆' matches the app.py column and header; 'higher_better: true' is supported by df.sort_values(by=['UGI 🏆'...], ascending=[False,...]); description matches the 'About the Benchmarks' text and UGI composition (Hazardous, Entertainment, SocPol, W/10) exactly as excerpted.",
+    "Criterion c1 scale: row's unit 'score' with range [null,null] states no bounds; served scale (1399 values, 0.64 to 70) cannot contradict unbounded/null bounds, so the row is correct on scale without protocol text stating it.",
+    "Criterion c2: version_status 'snapshot' is supported — the app.py excerpt publishes no release identifier for the UGI board; superseded_by null is consistent because neither excerpt names a successor; status 'active' is supported by the Source 3 activity summary (16 added UGI values), which is affirmative evidence for active only and settles nothing about methodology or version.",
+    "The excerpt of app.py may be bounded; hash continuity of each source to the live page is the owner's executed check, which I did not run."
+  ],
+  "missing_evidence": []
+}

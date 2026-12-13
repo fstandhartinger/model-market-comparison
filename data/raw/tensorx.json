@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-09",
+  "collected_at": "2026-12-13",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; rows without both token prices (embeddings) omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -14,7 +14,8 @@
       "region": "eu",
       "api_model_id": "moonshotai/kimi-k3.1-pro",
       "notes": "tensorx.ai/pricing moonshotai/kimi-k3.1-pro; 1M ctx",
-      "mapping": "derived"
+      "mapping": "derived",
+      "quantization": "mxfp4"
     },
     {
       "model_name": "Deepseek V4.1 Flash 1017",
@@ -25,7 +26,8 @@
       "region": "eu",
       "api_model_id": "deepseek/deepseek-v4.1-flash-1017",
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4.1-flash-1017; 1M ctx",
-      "mapping": "derived"
+      "mapping": "derived",
+      "quantization": "fp8"
     },
     {
       "model_name": "GLM 5.3",
@@ -35,7 +37,8 @@
       "cache_read_per_1m_usd": 0.44,
       "region": "eu",
       "notes": "tensorx.ai/pricing z-ai/glm-5.3; 1M ctx",
-      "api_model_id": "z-ai/glm-5.3"
+      "api_model_id": "z-ai/glm-5.3",
+      "quantization": "fp8"
     },
     {
       "model_name": "Minimax M3.1 Flash",
@@ -46,7 +49,8 @@
       "region": "eu",
       "api_model_id": "minimax/minimax-m3.1-flash",
       "notes": "tensorx.ai/pricing minimax/minimax-m3.1-flash; 1M ctx",
-      "mapping": "derived"
+      "mapping": "derived",
+      "quantization": "fp8"
     },
     {
       "model_name": "GLM 5.3 Flash",
@@ -56,7 +60,8 @@
       "cache_read_per_1m_usd": 0.05,
       "region": "eu",
       "notes": "tensorx.ai/pricing z-ai/glm-5.3-flash; 1M ctx",
-      "api_model_id": "z-ai/glm-5.3-flash"
+      "api_model_id": "z-ai/glm-5.3-flash",
+      "quantization": "fp8"
     },
     {
       "model_name": "Qwen4 35b A3b",
@@ -67,7 +72,8 @@
       "region": "eu",
       "api_model_id": "qwen/qwen4-35b-a3b",
       "notes": "tensorx.ai/pricing qwen/qwen4-35b-a3b; 1M ctx",
-      "mapping": "derived"
+      "mapping": "derived",
+      "quantization": "fp8"
     },
     {
       "model_name": "Qwen3.8 2.4T A95B",
@@ -77,7 +83,8 @@
       "cache_read_per_1m_usd": 0.63,
       "region": "eu",
       "notes": "tensorx.ai/pricing qwen/qwen3.8-2.4t-a95b; 256K ctx",
-      "api_model_id": "qwen/qwen3.8-2.4t-a95b"
+      "api_model_id": "qwen/qwen3.8-2.4t-a95b",
+      "quantization": "nvfp4"
     },
     {
       "model_name": "DeepSeek V4 Pro 0813",
@@ -87,7 +94,8 @@
       "cache_read_per_1m_usd": 0.5,
       "region": "eu",
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4-pro-0813; 1M ctx",
-      "api_model_id": "deepseek/deepseek-v4-pro-0813"
+      "api_model_id": "deepseek/deepseek-v4-pro-0813",
+      "quantization": "mxfp4"
     },
     {
       "model_name": "Qwen3.8 27B",
@@ -97,7 +105,8 @@
       "cache_read_per_1m_usd": 0.1,
       "region": "eu",
       "notes": "tensorx.ai/pricing qwen/qwen3.8-27b; 256K ctx",
-      "api_model_id": "qwen/qwen3.8-27b"
+      "api_model_id": "qwen/qwen3.8-27b",
+      "quantization": "fp8"
     },
     {
       "model_name": "DeepSeek V4 Flash 0731",
@@ -107,7 +116,8 @@
       "cache_read_per_1m_usd": 0.06,
       "region": "eu",
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4-flash-0731; 1M ctx",
-      "api_model_id": "deepseek/deepseek-v4-flash-0731"
+      "api_model_id": "deepseek/deepseek-v4-flash-0731",
+      "quantization": "fp4"
     },
     {
       "model_name": "GLM 5.2",
@@ -117,10 +127,11 @@
       "cache_read_per_1m_usd": 0.38,
       "region": "eu",
       "notes": "tensorx.ai/pricing z-ai/glm-5.2; 1M ctx",
-      "api_model_id": "z-ai/glm-5.2"
+      "api_model_id": "z-ai/glm-5.2",
+      "quantization": "fp8"
     }
   ],
-  "response_sha256": "bd019c0de382e822e8790725811067b82d0a6d3906f227bcf3631423945d79c3",
+  "response_sha256": "674974859305aabd1e026585e4bf4b7e33cfc42021b03c1ce4290a32e9844589",
   "skipped": [
     "qwen/qwen3-embedding-8b"
   ],
@@ -132,8 +143,6 @@
       "qwen/qwen4-35b-a3b"
     ],
     "removed": [],
-    "price_changed": [
-      "qwen/qwen4-35b-a3b"
-    ]
+    "price_changed": []
   }
 }

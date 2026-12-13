@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-17",
+  "artifact_sha256": "d8ac1f41e753fc65624146ac24eb27070bc4f19c611ab6572da43cb1c5047f48",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:DeepSeek-V3:longbench::2", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row hash sha256=30dd1d66...bb1b0 is owner-computed; I cannot recompute hashes, so I accept the binding as stated per packet instructions.",
+    "I cannot independently verify the source file sha256 812a3fd6...9330 or transport checks; per instructions this is an owner-executed limitation, not missing evidence. The row's source sha256 matches the sha256 recorded on SOURCE 1.",
+    "published_at is null in the row; the source_date role is covered by retrieved_at (2026-12-13T02:40:54Z) and the subject_id notes the paper version (2412.19437v2). Treated as an uncertainty, not a missing relevant value, since the packet supplies no separate published-date field.",
+    "Value 48.7 is confirmed against the primary Table 6 row 'LongBench v2 (Acc.)' final column (DeepSeek V3): '31.6 35.4 39.4 36.1 41.0 48.1 48.7' — numeric equality holds; unit percent consistent with accuracy percentage; basis self_reported consistent with the paper being the model author's own evaluation; protocol text ('original evaluation protocols with default prompts', 8K output limit, <1000-sample re-testing) matches page 31 text and Table 6 caption.",
+    "comparison_key is null, consistent with the rule that unknown configurations cannot create comparison_key values."
+  ],
+  "missing_evidence": []
+}

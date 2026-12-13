@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-12",
+  "artifact_sha256": "3098701d749128257d7ea2652d074aabc11006102ecc8492c468727c810b745b",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["public:2ee6eae57b9366908a257913", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash verification of artifact and row (6066cbb9...) and transport/qualification checks are executed separately by the owner; I could not recompute them, so identity binding relies on the supplied receipt for deepseek/deepseek-v4-flash-0731 (output_sha256 1242e74e...).",
+    "Row basis 'measured' is a direct transcription of the leaderboard's published composite (SOURCE 1 registry: metric 'UGI 🏆', unit 'score'); registry notes the UGI weighting is not verifiable, but no derivation is claimed in the artifact, so no derivation check was possible or required.",
+    "published_at is null in the artifact; the criteria require a source date, which is satisfied by retrieved_at 2026-12-13T02:36:27.207555+00:00 and Test Date 12/12/2026; whether published_at should carry the board's Test Date is an interpretive convention, not a numeric mismatch.",
+    "Numeric equality verified by parsing served cell 'UGI 🏆'=29.81 vs artifact value 29.81; text formatting differences (trailing zeros) permitted by c1.",
+    "SOURCE 4 notes 16 rows newly gained UGI values today; this row's value is compared against today's capture, so the change affects other rows, not this one; no evidence of instability for this specific row."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "enum": [
+        "scores-11"
+      ]
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "enum": [
+        "1026f41962e8f5d1379323db51877bed6f4e25aefd8ed865bcbeb5cc386fb642"
+      ]
+    },
+    "round": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "revise",
+        "blocked"
+      ]
+    },
+    "coverage_checked": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "public:4c87357ea7575e6eba696da0",
+          "public:8595de4222b6ed295a6ea3cc",
+          "public:53160e6d951f90f2d48ca300",
+          "public:b024b3fb0a6f2afc743a71ca",
+          "public:712b7ebe2b56fbde581b9424",
+          "public:1bb56f3612ef9e6716b2caa4",
+          "public:1622e42cbfe009ec8fa12cba",
+          "public:058c3a5919d8e0d8a50c8692",
+          "public:c0ebce00406ea5658304fc50",
+          "public:38f062493fe5f3a9d64067fb",
+          "public:b6835dedc99e740febf19ba1",
+          "public:b203e19cef864a99afc9b3e6",
+          "public:068725c2d221c8a3c70664ad",
+          "public:cb11dc62a29cbc16ee06de11",
+          "public:743d2a7d10842b15aa1b1f6e",
+          "c1"
+        ]
+      }
+    },
+    "errors_found": {
+      "type": "integer"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "repair": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "location",
+          "evidence",
+          "repair"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fixed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      }
+    }
+  },
+  "required": [
+    "artifact_id",
+    "artifact_sha256",
+    "round",
+    "verdict",
+    "coverage_checked",
+    "errors_found",
+    "findings",
+    "fixed",
+    "uncertainties",
+    "missing_evidence"
+  ],
+  "additionalProperties": false
+}

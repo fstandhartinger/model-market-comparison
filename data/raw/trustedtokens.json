@@ -144,6 +144,23 @@
       "notes": "trustedtokens.eu/api/public/models Qwen/Qwen4-35B-A3B-FP8; 1048576 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
+      "model_name": "Hy4 Flash FP8",
+      "api_model_id": "tencent/Hy4-flash-FP8",
+      "model_id": "tencent/Hy4-flash-FP8",
+      "input_per_1m_eur": 0.3,
+      "output_per_1m_eur": 0.6,
+      "input_per_1m_usd": 0.32,
+      "output_per_1m_usd": 0.65,
+      "cache_read_per_1m_eur": 0.06,
+      "cache_read_per_1m_usd": 0.06,
+      "context_length": 1048576,
+      "status": "experimental",
+      "eu_hosted": true,
+      "hosting_class": "sovereign_germany",
+      "region": "eu",
+      "notes": "trustedtokens.eu/api/public/models tencent/Hy4-flash-FP8; 1048576 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
+    },
+    {
       "model_name": "NVIDIA Nemotron 3.5 Super VL 120B A12B",
       "provider_org": "NVIDIA",
       "api_model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
@@ -180,23 +197,6 @@
       "notes": "trustedtokens.eu/api/public/models openai/gpt-oss-120b; 131072 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
-      "model_name": "Hy4 Flash FP8",
-      "api_model_id": "tencent/Hy4-flash-FP8",
-      "model_id": "tencent/Hy4-flash-FP8",
-      "input_per_1m_eur": 0.3,
-      "output_per_1m_eur": 0.6,
-      "input_per_1m_usd": 0.32,
-      "output_per_1m_usd": 0.65,
-      "cache_read_per_1m_eur": 0.06,
-      "cache_read_per_1m_usd": 0.06,
-      "context_length": 1048576,
-      "status": "experimental",
-      "eu_hosted": true,
-      "hosting_class": "sovereign_germany",
-      "region": "eu",
-      "notes": "trustedtokens.eu/api/public/models tencent/Hy4-flash-FP8; 1048576 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
-    },
-    {
       "model_name": "Qwen3.6 35B A3B FP8",
       "provider_org": "Alibaba",
       "api_model_id": "Qwen/Qwen3.6-35B-A3B-FP8",
@@ -216,8 +216,8 @@
     }
   ],
   "source": "TrustedTokens — trustedtokens.eu/api/public/models (first-party, public; the endpoint the /models page itself loads)",
-  "collected_at": "2026-12-12",
-  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-12): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
+  "collected_at": "2026-12-13",
+  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-13): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
   "currency": "EUR",
   "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-11: 1 EUR = 1.082 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
   "usd_normalization": {
@@ -227,7 +227,7 @@
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "ea6b5b5b5cba7850de2e10f0e2503af8121488f964c2e6521f5b384aab1bee78",
+  "response_sha256": "43e76189e0b3879bc3267c6e26e0c3e81fc0cca4679f09691b11e86f68e8984d",
   "skipped": [
     "auto"
   ],

@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row weirdml::2, field version_guard / c1 identity check",
+      "evidence": "version_guard requires 'Verify the published version 2 before reading results.' The only protocol text supplied (SOURCE 1, htihle.github.io/weirdml.html) is 'WeirdML v3' describing 11 tasks and an AUC-based official score; v2 appears only as a link named 'WeirdML v2' with no captured v2 page content. The excerpt cannot verify the published version 2 or establish continuity of identity, task set, harness, judges or release version for v2.",
+      "repair": "Supply the captured WeirdML v2 protocol page (or an exact excerpt of it) showing v2's published identifier, task set and scoring, or downgrade the row to reflect that the current primary protocol is v3 and the v2 identity is not verified by this packet."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row weirdml::2, field scoring.metric and description",
+      "evidence": "The row claims 'Average Max Accuracy: per task, mean over runs of the maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks' and a 17-task description. SOURCE 1 describes the current board as 11 tasks with an official score of 80% normalized log-token AUC plus 20% of final value — a different scoring rule and task set. No supplied source transcribes any v2 protocol passage supporting the 17-task / 5-iteration / max-accuracy description.",
+      "repair": "Provide primary v2 protocol text confirming the 17 tasks, 5 iterations and average-max-accuracy scoring, or correct the metric/description to what the v2 page actually states; do not carry the description forward without v2 evidence."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c2 fields pass on supplied evidence: SOURCE 2's generated activity summary (9 changed/added avg_acc values) supports status 'active'; version_status 'published' is consistent with SOURCE 1 publishing version identifiers (links to WeirdML v2 and v1); superseded_by null is not contradicted since SOURCE 1 names no successor. The v2 page itself was not captured, so 'published' rests on the v3 page's version links rather than direct v2 evidence.",
+    "c1 unit/range: SOURCE 3's scale summary (162 avg_acc values, min 1.729411764705882, max 93.57264705882352) is consistent with unit 'percent' and range [0,100]; per criteria this settles only the served scale, not metric meaning or provenance.",
+    "I cannot execute hash verification, transport or qualification checks; the owner's computed row and source hashes are taken as stated.",
+    "SOURCE 1 appears to be the v3 page while the row is version 2; whether the maintainer still serves v2 results alongside v3 is not settled by the packet beyond the activity summary."
+  ],
+  "missing_evidence": [
+    "Captured WeirdML v2 protocol page content (task count, iteration count, scoring rule, published release identifier) — needed to verify the row's version_guard, metric and description for version 2."
+  ]
+}
