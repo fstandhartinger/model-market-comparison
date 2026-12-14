@@ -73,10 +73,10 @@ test('toggle keys cover every API row once and never the Jev reference', async (
   assert.ok(!keys.includes('quyet-1-0-large'));
 });
 
-test('pages: /jev-models keeps its canonical and renders the open scope; /jev-models/api has its own canonical; sitemap and llms.txt list it', () => {
+test('pages: /jev-models keeps its canonical and uses the unified board; /jev-models/api has its own canonical; sitemap and llms.txt list it', () => {
   const live = readFileSync('app/jev-models/page.tsx', 'utf8');
   assert.match(live, /canonical: '\/jev-models'/);
-  assert.match(live, /scope="open"/);
+  assert.match(live, /<JevUnifiedBoard board=\{unified\}/);
   const api = readFileSync('app/jev-models/api/page.tsx', 'utf8');
   assert.match(api, /canonical: '\/jev-models\/api'/);
   assert.match(api, /scope="api"/);

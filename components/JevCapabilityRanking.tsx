@@ -136,6 +136,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
         <UseModelEntry row={row} name={name} benchmark={benchmark} className="max-sm:!hidden" />
       </span>
+      <JevEpochTie neighbour={row.epoch_ties?.capability} />
       {!compactName && (drawTag || jevMethodView(methodRow) || row.priority_run === true) && <span className="flex max-w-full flex-wrap gap-x-1 gap-y-0.5 text-[10px] leading-none sm:justify-end" data-bh-jev-capability-chips={row.key}>
         <JevDrawTag tag={drawTag} rowKey={row.key} className="!ml-0 !text-[10px]" />
         <JevMethodTag row={methodRow} className={`!ml-0 !text-[10px] ${jevMethodView(methodRow)?.kind === 'v1.7' ? 'max-sm:hidden' : ''}`} />
@@ -149,7 +150,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     </span>
     <span className="tabular col-start-3 row-start-1 text-right sm:col-start-4">{intelligence == null ? '—' : one(intelligence)}</span>
     <span className="tabular col-start-4 row-start-1 text-right sm:col-start-5">{costScore == null ? '—' : one(costScore)}</span>
-    <b className="tabular col-start-5 row-start-1 text-right sm:col-start-6 sm:text-base">{one(capability)}<JevEpochTie neighbour={row.epoch_ties?.capability} /></b>
+    <b className="tabular col-start-5 row-start-1 text-right sm:col-start-6 sm:text-base">{one(capability)}</b>
     <span className="tabular col-start-6 row-start-1 text-right font-mono sm:col-start-7">{cost == null ? '—' : usd(cost)}{row.cost?.kind === 'estimate' ? '*' : ''}</span>
     {/* Phones have no room beside the name: the entry sits on its own line under the bars. */}
     <UseModelEntry row={row} name={name} benchmark={benchmark} label="Use this model" className="col-start-2 col-end-7 row-start-5 mt-1.5 justify-self-start !ml-0 sm:!hidden" />

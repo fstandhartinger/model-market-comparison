@@ -147,16 +147,16 @@ async function compiled(path, substitutions = {}) {
   return module.exports;
 }
 
-test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header disclosures and shared board', async () => {
+test('v1.8.31: the E2 detail page keeps the accessible epoch tabs and the hub dispatches to the unified board', async () => {
   const tabs = await compiled('../components/JevPoolEpochSwitcher.tsx');
   let boardProps;
   const e2Component = await compiled('../components/JevPoolEpochBoard.tsx', {
     './JevBenchV16Board': { JevBenchV16Board: props => { boardProps = props; return React.createElement('div', { 'data-real-e2-board-input': props.artifact.systems.length }); } },
     '../lib/jevbench-categories.mjs': { jevbenchCategoryView },
   });
-  const e1Page = await compiled('../app/jev-models/page.tsx', {
-    '../../lib/jevbench-v1831-release.mjs': { readJevbenchV1831ForBoard: async () => release },
-    '../../components/JevPoolEpochSwitcher': tabs,
+  const hub = await compiled('../app/jev-models/page.tsx', {
+    '../../lib/jevbench-unified.mjs': { readUnifiedJevbench: async () => ({ artifact: release.artifact }) },
+    '../../components/JevUnifiedBoard': { JevUnifiedBoard: ({ board }) => React.createElement('div', { 'data-unified-revision': board.artifact.revision }) },
     '../../lib/jevbench-current.mjs': { readCurrentJevbench: async () => previous, CURRENT_JEVBENCH_PAGE: '/jev-models/v1.6.1' },
     '../../components/JevBenchV16ReleaseRoute': { JevBenchV16ReleaseRoute: () => React.createElement('div', { 'data-e1-existing-board': true }) },
     '../../components/JevHistoryLazy': { JevHistoryLazy: () => null },
@@ -175,12 +175,14 @@ test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header 
     '../../../components/PageJsonLd': { PageJsonLd: () => null },
     '../../../lib/seo': { seoTitle: value => value },
   });
-  const e1html = renderToStaticMarkup(await e1Page.default());
-  assert.match(e1html, /data-e1-existing-board/); assert.doesNotMatch(e1html, /data-real-e2-board-input/);
-  assert.match(e1html, /href="\/jev-models"/); assert.match(e1html, /href="\/jev-models\/epoch-2"/);
+  const hubHtml = renderToStaticMarkup(await hub.default());
+  assert.match(hubHtml, /data-unified-revision="v1\.8\.31"/);
+  assert.doesNotMatch(hubHtml, /data-e1-existing-board|role="tablist"/);
   const html = renderToStaticMarkup(await e2Page.default());
   assert.match(html, /role="tablist"/); assert.match(html, /aria-selected="true"/); assert.match(html, /aria-labelledby="jev-epoch-e2"/);
-  assert.match(html, /href="\/jev-models"/); assert.match(html, /href="\/jev-models\/epoch-2"/);
+  assert.match(html, /href="\/jev-models"/);
+  assert.match(html, /href="\/jev-models\/v1\.8\.31"/);
+  assert.match(html, /href="\/jev-models\/v1\.8\.31\/epoch-2"/);
   assert.match(html, /href="\/api\/jevbench\/v1\.8\.31\/epoch-2"/);
   assert.match(html, /12 Composite-ranked · 11 inside the Jev-class caps/);
   assert.match(html, /statistically tied: 0\.12 Capability points apart/);

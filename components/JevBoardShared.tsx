@@ -161,13 +161,13 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
           : <Link href={pageHref ?? page} title={row.display} className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent hover:decoration-current">{name ?? shortName(row.display)}</Link>}
         </span>
         <JevEpochConversionTag row={row} />
-        {metric === 'score' && viewRank == null && <JevEpochTie neighbour={row.epoch_ties?.A} />}
         {row.priority_run === true && <span className="bh-thin-tag ml-1.5 shrink-0 align-middle" data-bh-jev14-priority-run={row.key}>priority run</span>}
         {!row.ranked && <span className="bh-muted shrink-0 whitespace-nowrap" title={row.not_ranked_because ?? undefined}> ({NOT_RANKED[row.listing] ?? row.listing})</span>}
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1.5 shrink-0 align-middle" title={row.api_exposure_note ?? apiExplanation}>API</span>}
         {isNew && <span className="bh-new-tag ml-1.5 shrink-0 align-middle" data-bh-jev14-new={row.key}>new</span>}
         {!reference && <UseModelEntry row={row} name={name ?? shortName(row.display)} benchmark={benchmark} />}
       </span>
+      {metric === 'score' && viewRank == null && row.epoch_ties?.A && <span className="block"><JevEpochTie neighbour={row.epoch_ties.A} /></span>}
       {row.listing === 'preliminary' && row.preliminary?.label && <span className="bh-thin-tag bh-partial-tag mt-1 block whitespace-normal text-[10.5px] sm:text-right" data-bh-jev-preliminary-label={row.key}>{row.preliminary.label}</span>}
       {row.listing === 'pending' && row.not_ranked_because && <span className="bh-muted mt-0.5 block whitespace-normal text-[10.5px] sm:text-right" data-bh-jev-pending-note={row.key}>{row.not_ranked_because}</span>}
       {viewRank != null && <span className="bh-muted mt-0.5 block text-[10.5px] sm:text-right" data-bh-jev-view-rank={viewRank} data-bh-jev-official-rank={row.rank ?? undefined}>view #{viewRank} · {row.rank != null ? `official #${row.rank}` : 'not officially ranked'}</span>}

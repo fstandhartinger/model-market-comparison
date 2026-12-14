@@ -11,7 +11,7 @@ const OG_ART_REVISION = 'og4'; // Keep the live board share card evergreen acros
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'JevBench — AI decision model benchmark & leaderboard';
-  const description = 'Compare AI decision models on accuracy, calibration, latency and cost. JevBench ranks open-weight and hosted decision models on a common scale.';
+  const description = 'Compare AI decision models on accuracy, calibration, latency and cost. Compare open-weight and hosted models on a common scale with the JevBench Capability Score.';
   const imageAlt = 'JevBench by Benchmark Heaven: evaluation of AI decision models and Jev-compatible systems across intelligence, calibration, speed, and cost.';
   const image = `https://benchmarkheaven.com/jev-models/opengraph-image?v=${OG_ART_REVISION}`;
   return {
@@ -27,8 +27,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function JevModelsPage() {
   const unified = await readUnifiedJevbench();
+  const fallback = async () => {
+    const release = await readCurrentJevbench();
+    return <JevBenchV16ReleaseRoute live release={release} versionPath={CURRENT_JEVBENCH_PAGE} scope="open" />;
+  };
   return <>
-    {unified ? <JevUnifiedBoard board={unified} /> : <JevBenchV16ReleaseRoute live release={await readCurrentJevbench()} versionPath={CURRENT_JEVBENCH_PAGE} scope="open" />}
+    {unified ? <JevUnifiedBoard board={unified} /> : await fallback()}
     <JevHistoryLazy />
     {/* CR-291: Dataset + BreadcrumbList + FAQPage JSON-LD from the current release; its FAQ is rendered visibly below the history. */}
     <JevBenchMainJsonLd />
