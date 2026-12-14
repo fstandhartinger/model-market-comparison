@@ -23,6 +23,66 @@
           "quant": null
         }
       },
+      "starlord-27b-v2.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.4/blob/c4829ff3d1ef22447505613e2a508c215a9d41e9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration and a BF16 text backbone."
+          },
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.4/blob/c4829ff3d1ef22447505613e2a508c215a9d41e9/README.md",
+            "kind": "model-card",
+            "fact": "The model card names Qwen/Qwen3.8-27B. The native readout uses FP32 candidate and pointer projections."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": null
+        }
+      },
+      "blink-v0-5-26b-a4b-nvfp4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/PixilabAI/Blink-v0.5-26B-A4B-NVFP4/blob/98e7d53364e7f186cab8a32189382c062bdd6191/config.json",
+            "kind": "config.json",
+            "fact": "Gemma4ForConditionalGeneration with 128 text experts and ModelOpt NVFP4 quantization."
+          },
+          {
+            "url": "https://huggingface.co/PixilabAI/Blink-v0.5-26B-A4B-NVFP4/blob/98e7d53364e7f186cab8a32189382c062bdd6191/README.md",
+            "kind": "model-card",
+            "fact": "The author identifies Google Gemma 4 26B-A4B as the base and describes this as the Blackwell NVFP4 build."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": "NVFP4"
+        }
+      },
+      "blink-v0-5-26b-a4b-bf16": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/PixilabAI/Blink-v0.5-26B-A4B/blob/3129ed51c0f9a54c3f341c0ebf0ec2dea8b41031/config.json",
+            "kind": "config.json",
+            "fact": "Gemma4ForConditionalGeneration with 128 text experts and BF16 weights."
+          },
+          {
+            "url": "https://huggingface.co/PixilabAI/Blink-v0.5-26B-A4B/blob/3129ed51c0f9a54c3f341c0ebf0ec2dea8b41031/README.md",
+            "kind": "model-card",
+            "fact": "The model card identifies the unquantized reference weights, with 26B total and 4B active parameters."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": null
+        }
+      },
       "vera-large-3o": {
         "arch": "open-llm-decoder",
         "evidence": [

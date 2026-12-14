@@ -165,6 +165,7 @@ test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header 
   });
   const e2Page = await compiled('../app/jev-models/epoch-2/page.tsx', {
     'next/navigation': { notFound: () => { throw new Error('NOT_FOUND'); } },
+    '../../../lib/jevbench-v1834-release.mjs': { readJevbenchV1834ForBoard: async () => null },
     '../../../lib/jevbench-v1833-release.mjs': { readJevbenchV1833ForBoard: async () => null },
     '../../../lib/jevbench-v1832-release.mjs': { readJevbenchV1832ForBoard: async () => null },
     '../../../lib/jevbench-v1831-release.mjs': { readJevbenchV1831ForBoard: async () => release },
@@ -190,7 +191,7 @@ test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header 
   const source = await readFile('components/JevBenchV16Board.tsx', 'utf8');
   for (const component of ['JevBenchV16Charts', 'JevScoreChart', 'JevCompareV15', 'LanguageView', 'JevV15AllDataGrid', 'Method']) assert.ok(source.includes(`<${component}`));
   const notes = await compiled('../components/JevPoolEpochNotes.tsx');
-  const noteHtml = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2' }));
+  const noteHtml = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2', revision: 'v1.8.31' }));
   for (const pattern of [/7–10/, /2–3/, /0.12/, /40.19/, /45.53/, /15 d1122/, /Subject-topic radar is omitted/, /score_v16/, /0\.15/]) assert.match(noteHtml, pattern);
 });
 
