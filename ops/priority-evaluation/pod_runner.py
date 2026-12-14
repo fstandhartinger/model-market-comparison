@@ -1221,6 +1221,11 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 state['runtime_supplement'] = starlord_v22_runtime_supplement.build(provider, pod_id)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
+            import starlord_v24_runtime_supplement
+            if starlord_v24_runtime_supplement.active(job_dir or job, recipe):
+                state['runtime_supplement'] = starlord_v24_runtime_supplement.build(provider, pod_id)
+                image = state['runtime_supplement']['effective_image']
+                save_state()
             import vlx_decide_runtime_supplement
             if vlx_decide_runtime_supplement.active(job_dir or job, recipe):
                 # Fixed-order offline overlay of VLX-Decide-1.0-27B's recorded stack on the official torch 2.10.0+cu126 image:
