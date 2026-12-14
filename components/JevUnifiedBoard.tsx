@@ -72,6 +72,6 @@ export function JevUnifiedBoard({ board }: { board: UnifiedBoard }) {
       carry={carry} carrySha256={carrySha256} scope="all" live previousKeys={[]} comparisonCategories={categoryView}
       allDataVersion={UNIFIED_BOARD_VERSION} hideMethod />
     <EpochMethod board={board} />
-    <Suspense fallback={null}><JevReleaseHistory /></Suspense>
+    <Suspense fallback={null}><JevReleaseHistory unified /></Suspense>
   </>;
 }
