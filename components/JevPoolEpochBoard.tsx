@@ -5,7 +5,7 @@ import { jevbenchCategoryView } from '../lib/jevbench-categories.mjs';
 type EpochRelease = NonNullable<Awaited<ReturnType<typeof readJevbenchV1831ForBoard>>>;
 export function JevPoolEpochBoard({ release }: { release: EpochRelease }) {
   const rev = release.artifact.revision;
-  const leadersAdded = rev === 'v1.8.32';
+  const leadersAdded = rev !== 'v1.8.31';
   return <>
     <header className="bh-page-head" data-bh-jev-e2-header>
       <div className="bh-eyebrow">JevBench {rev} · Pool Epoch 2 (Dec 2026+)</div>
