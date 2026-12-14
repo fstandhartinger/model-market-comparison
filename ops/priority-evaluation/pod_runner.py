@@ -1032,6 +1032,7 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
         state['attempt_contingency_usd'] = extra
         state['spent_upper_bound_usd'] = state.get('spent_upper_bound_usd', 0.0) + state['attempt_reserved_upper_bound_usd'] + extra
         state['reservation_id'] = reservation
+        state['attempt_provider'] = provider.name
         state['input_dispatched'] = False
         state['execution_started'] = False
         state['measurement_completed'] = False
@@ -1649,6 +1650,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     # Fail closed: no implicit provider, and sealed inputs only reach an explicitly trusted host (e.g. VerdaProvider).
     if provider is None or getattr(provider, 'sealed_custody_ok', False) is not True:
         raise measurement_dispatch.OperationalHold('sealed_run_needs_trusted_provider')
+    chain = provider_chain(provider, fallback_providers)
     output = Path(output)
     if output.is_symlink():
         raise measurement_dispatch.OperationalHold("measurement_output_unsafe")
@@ -1684,6 +1686,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                 state['spent_upper_bound_usd'] = state.get('spent_upper_bound_usd', 0.0) + state['attempt_reserved_upper_bound_usd']
                 _save_pod_state(state_path, state)
             if state.get('pod_id'):
+                original_provider = next((route for route in chain if route.name == state.get('attempt_provider')), None)
+                if original_provider is None:
+                    raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_requires_reconciliation')
                 if state.get('input_dispatched') or state.get('execution_started'):
                     for name in benchmarks:
                         target = output / name if recipe['kind'] == 'aplomb_native' or 'imagejevbench' in benchmarks else output
@@ -1691,17 +1696,17 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                         remote = f'/work/out/{name}/raw.jsonl' if target != output else '/work/out/raw.jsonl'
                         try:
                             if not (target / 'raw.jsonl').exists():
-                                provider.scp_from(state['pod_id'], remote, str(target / 'raw.jsonl'))
+                                original_provider.scp_from(state['pod_id'], remote, str(target / 'raw.jsonl'))
                         except Exception:
                             pass
                     try:
                         if not (output / 'scored-loop-started.json').exists():
-                            provider.scp_from(state['pod_id'], '/work/out/scored-loop-started.json', str(output / 'scored-loop-started.json'))
+                            original_provider.scp_from(state['pod_id'], '/work/out/scored-loop-started.json', str(output / 'scored-loop-started.json'))
                     except Exception:
                         pass
                     state['scored_dispatch_uncertain'] = True
                     _save_pod_state(state_path, state)
-                _teardown(provider, job, state['pod_id'], state.get('reservation_id'), alert)
+                _teardown(original_provider, job, state['pod_id'], state.get('reservation_id'), alert)
                 state.update(last_pod_id=state['pod_id'], pod_id=None,
                              torn_down_at=datetime.now(timezone.utc).isoformat(), cleanup_uncertain=False)
                 _save_pod_state(state_path, state)
@@ -1784,7 +1789,6 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
             staging_path = _stage_tarball(staging)
         run_error: Exception | None = None
         quote_budget = {'remaining': 2}
-        chain = provider_chain(provider, fallback_providers)
         provider_index = 0  # advances only after a capacity miss; the attempt budget below is unchanged
         single_attempt = catalogue_readiness is not None or strands_e2b or scoped or (
             rid == '3687485f-5a51-4964-bd9a-73973f3494d7' and allocation_gate is not None)
