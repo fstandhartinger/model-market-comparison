@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
 import { readJevAllDataInput } from '../lib/jevbench-alldata-input.mjs';
 import { readJevbenchV1833ForBoard } from '../lib/jevbench-v1833-release.mjs';
 import { buildE2V1834Artifact, buildE2V1834Categories, E2_NEW_KEYS, readJevbenchV1834ForBoard } from '../lib/jevbench-v1834-release.mjs';
@@ -71,4 +73,33 @@ test('v1.8.34 rejects incomplete category coverage or per-item source fields', (
     assert.ok([...Object.values(row.languages), ...Object.values(row.usecases)].every(cell => cell.n >= 30));
     assert.equal(row.topics, undefined);
   }
+});
+
+
+test('v1.8.34 renders the current E2 leaders without retaining archived placements', async () => {
+  const require = createRequire(import.meta.url);
+  const ts = require('typescript');
+  const React = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const jsx = await readFile('components/JevPoolEpochBoard.tsx', 'utf8');
+  const code = ts.transpileModule(jsx, { compilerOptions: {
+    module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX,
+  } }).outputText;
+  const module = { exports: {} };
+  const stubs = {
+    './JevBenchV16Board': { JevBenchV16Board: () => null },
+    '../lib/jevbench-categories.mjs': { jevbenchCategoryView: () => ({}) },
+  };
+  runInNewContext(code, { module, exports: module.exports, require: name => stubs[name] ?? require(name) });
+  const { JevPoolEpochBoard } = module.exports;
+  const render = release => renderToStaticMarkup(React.createElement(JevPoolEpochBoard, { release }));
+  const current = render(candidate);
+  assert.match(current, /Torchcast Decision 31B v1\.0 leads Capability/);
+  assert.match(current, /Torchcast Decision 4B \(v1\.3\) leads Composite A/);
+  assert.doesNotMatch(current, /Vera Large 3o at #2\/#3/);
+  assert.match(render(previous), /Vera Large 3o at #2\/#3/);
+
+  const changed = structuredClone(candidate);
+  changed.epoch2.board.capability.order[0] = 'starlord-27b-v2.4';
+  assert.match(render(changed), /Starlord-27B-v2\.4 leads Capability/);
 });
