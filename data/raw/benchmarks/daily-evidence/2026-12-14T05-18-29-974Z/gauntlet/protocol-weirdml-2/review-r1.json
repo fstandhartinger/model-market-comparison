@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "weirdml::2 / c1 (registry version, scoring, description vs primary protocol)",
+      "evidence": "Row claims version '2', published, metric 'Average Max Accuracy ... 17 tasks'. SOURCE 1 (htihle.github.io/weirdml.html, captured 2026-12-14) is the current protocol page for 'WeirdML v3': 11 tasks, scoring = 80% normalized AUC on log token axis + 20% final value, effective scores 'not raw accuracy'. It only links to a separate 'WeirdML v2' page, whose text is not captured. No packet evidence transcribes the v2 protocol, so the row's metric, task count (17), description and published-version-2 continuity cannot be verified against v2's actual primary text; if the identity were silently tracking the current page, the row's scoring would directly conflict with the v3 text.",
+      "repair": "Supply an exact excerpt of the WeirdML v2 protocol page (htihle.github.io v2 URL) and re-verify metric, units, description and that '2' copies the maintainer's published v2 identifier; do not fill from memory."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "weirdml::2 / c2 (superseded_by)",
+      "evidence": "Row sets superseded_by:null. SOURCE 1 labels 'WeirdML v2' and 'WeirdML v1' as 'Previous versions' under the current 'WeirdML v3' protocol, i.e. the protocol names a successor version/board. Per criterion c2, superseded_by:null is a mismatch when the protocol names a successor.",
+      "repair": "Set superseded_by to our registry id for the WeirdML v3 board; that id is not present in the packet, so it must come from the registry, not be invented here. Status 'active' can remain (judged independently; SOURCE 2 shows 9 changed 'avg_acc' values today)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Unit/range check passed per c1's admissible summary: SOURCE 3 reports 162 served 'avg_acc' values, lowest 1.729411764705882, highest 93.57264705882352, all inside the row's [0,100] percent range; protocol text need not state scale.",
+    "SOURCE 2/3 are run-generated summaries of the maintainer's weirdml_data.csv capture; they support only activity (status) and served scale, not methodology, task set, harness, judges or version, and it is ambiguous whether the served 'avg_acc' payload corresponds to v2 or v3 results.",
+    "Whether the v3 page's 'previous versions' note is the governing protocol passage for the v2 board, versus the uncaptured v2 page, could change the F2 reading; the excerpt we have does name v3 as current.",
+    "Owner hash verification, transport and qualification checks are executed separately by the owner; I cannot recompute SHA-256 values or fetch pages, and this limitation is not itself missing evidence beyond the v2 protocol text in F1."
+  ],
+  "missing_evidence": [
+    "Exact protocol excerpt for WeirdML v2 (task set, scoring rule, units, published release identifier) from the maintainer's v2 page, needed to verify row weirdml::2's metric, description and version under c1"
+  ]
+}
