@@ -1,0 +1,18 @@
+{
+  "artifact_id": "protocol-ugi-natint-snapshot-2026-09-10",
+  "artifact_sha256": "e8c5fbf22b910a838194bcb65eebffca49c38a4d0aa0ea7ac52b6a1ef07c9120",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["ugi-natint::snapshot-2026-09-10", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row hash binding (row sha256 76793055...) and source hashes were taken as supplied; I cannot recompute hashes or run transport/qualification checks.",
+    "The app.py excerpt contains no release identifier for NatInt, supporting version_status 'snapshot'; but the excerpt is bounded, so absence of an identifier in the unseen remainder cannot be fully ruled out.",
+    "Snapshot date 2026-09-10 predates the 2026-12-14 retrieval; the criteria treat the row as freezing the methodology observed that day, and the guard text appropriately flags re-import risk.",
+    "UNIT/range check: served values 0.56-81.9 (Source 4) do not contradict range [null,null] since null bounds are a declined claim; unit 'score' is not contradicted. higher_better:true is consistent with descending sort and greaterThanOrEqual filter defaults for NatInt in app.py.",
+    "The activity summary (Source 3) is this run's own generated comparison, used only to affirm status 'active', per criteria."
+  ],
+  "missing_evidence": []
+}

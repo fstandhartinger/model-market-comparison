@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-6",
+  "artifact_sha256": "7bf91f5a86af9523ae75b9a8ceeb20c154a8e793ae9e9561ab982158e7c0b672",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["public:d64b8af6be9adf08a0f82711","public:2dc33948379d4006b5e75ee8","public:412de64fbc2a8a02379689e5","public:1fe17ef563b104a767248f07","public:88fdf2755112faf9f09755a6","public:05838d3b2f31f6f161908958","public:7e533d791ef6a0fbde41642e","public:07e2cf9781ffa6f5e51bc023","public:9f46182121a2f7b6d719da3d","public:209ac35ddb7d5fa3ec350350","public:7f9fcdafb2a2205df9532efc","public:1af1579188cb7b1e848f0a17","public:5f24d452f6164f736948292d","public:5239c679e2433f477d615761","public:e55874d839ee52842ffce1ee","c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Could not recompute any SHA-256 (artifact, row bindings, or captures); relied on owner-provided hashes as given.",
+    "Transport/qualification checks are owner-executed; the producer receipt confirms identity only and I cannot independently verify output_sha256 fdf6a8c3...31ed79 against the artifact.",
+    "SOURCE 3 (Space HTML page) is largely empty shell text; it does not add protocol content beyond confirming the Space exists, but SOURCE 2 app.py and the CSV rows supply the published protocol and values.",
+    "UGI weighting is unpublished (registry notes); basis 'measured' as published composite transcription is appropriate and no derivation is claimed beyond direct field projection of 'UGI 🏆'.",
+    "SOURCE 4/5 are this run's own generated summaries, treated as context, not maintainer text; not needed for per-row verification."
+  ],
+  "missing_evidence": []
+}

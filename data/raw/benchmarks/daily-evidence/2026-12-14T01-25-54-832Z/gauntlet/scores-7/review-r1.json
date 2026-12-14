@@ -1,0 +1,17 @@
+{
+  "artifact_id": "scores-7",
+  "artifact_sha256": "07631c7d579f5d074782701851d912d2df62904b191b6eee86c63e52c04b6411",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["public:4cf58af450eeb9b9593c558c", "public:ee576f41bfd42503e7880285", "public:6924f1b7fab047b1483b5ab9", "public:85a398a33f8d2e52b1dbd6df", "public:fe8e6a12d19b0b52c9545b31", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hash or transport checks; owner-computed row and response SHA-256s (e.g. 811f6e64...eb7ab) were accepted as binding per packet design, not verified.",
+    "All five rows are transcription/mapping records of UGI CSV cells; I verified numeric equality (42.71, 54.76, 52.89, 52.76, 42.7), unit 'score', basis 'measured', benchmark id ugi::snapshot-2026-09-10 per the registry in each source, and protocol fields (Prompt Template, Test Date 12/13/2026, Model Link, Is Thinking Model) which all match the primary rows exactly.",
+    "Registry notes state UGI's weighting/bounds are unverified by the board's publishers; this methodological caveat is inherited, not a row error.",
+    "Rows 1414-1418 are consecutive; row-level binding relied on the packet's stated per-row canonical SHA-256 values rather than recomputation."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks: version_status",
+      "evidence": "Row claims version_status \"published\" with version \"40-tasks\". c2 requires \"published\" only where the maintainer publishes a release identifier that the version copies. Neither SOURCE 1 (page text), SOURCE 3 (README: initial release news entry names task counts, not a board release version), nor any other source shows a maintainer-published release identifier for this board; \"40-tasks\" is the row's own task-set identity. The page publishes no release identifier, which under c2 supports \"snapshot\", and \"published\" is a mismatch in that case.",
+      "repair": "Set version_status to \"snapshot\" (frozen dated identity) or supply primary evidence of a maintainer-published release identifier that \"40-tasks\" transcribes."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Could not recompute hashes or fetch pages; relied on owner-computed SHA-256 bindings and supplied excerpts only.",
+    "Row's scoring.notes claim 'coverage differs (33 to 40 of 40 on 2026-09-21)' is retained prior context; not verified against current payload and not required by criteria.",
+    "SOURCE 1 excerpt is truncated page markup; it does show the '50 = matches original paper' text confirming that scoring-rule detail.",
+    "SOURCE 5 served values (12.41–21.12, 21 finite values) fall within the row's range [0,100]; unit/range judged only on bounds per c1.",
+    "SOURCE 4 activity summary (10 changed values) is admissible only for status \"active\"; it settles nothing about version or methodology."
+  ],
+  "missing_evidence": []
+}
