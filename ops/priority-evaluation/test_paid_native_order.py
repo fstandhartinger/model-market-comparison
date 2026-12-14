@@ -59,19 +59,18 @@ class NativeOrderTests(unittest.TestCase):
         # The legacy-path budget tests are about cost, so make the fake emit the pinned row count.
         return {'rows': self.pins['profile']['inputs']['jevbench']['count']}
 
-    def test_native_text_missing_or_invalid_quote_holds_before_pod(self):
+    def test_native_image_missing_or_invalid_quote_holds_before_pod(self):
         for rate in (None, True, 2.00):
             runtime = {'backend': 'gpu_pod'}
             if rate is not None:
                 runtime['gpu_usd_h'] = rate
-            # A JevBench order without a host-recorded v1.6 admission now holds first with
-            # official_method_retired_requires_admission (urgent-autofix-394). This test is about the quote
-            # check that follows, so the order is admitted the same way test_retired_method_guard admits one.
+            # ImageJevBench still uses this dispatch path and shares the native quote check.
             with self.subTest(rate=rate), \
                  mock.patch.object(ap, 'validate_review_gate', return_value={'source_pins': {}}), \
-                 mock.patch.object(ap, 'load_row', return_value={'benchmarks': ['jevbench']}), \
-                 mock.patch.object(ap, 'load_state', return_value={'v16_profile_admission': {'verdict': 'ACCEPTED'}}), \
-                 mock.patch.object(ap, 'load_json_file', side_effect=[{'jevbench': runtime}, {'jevbench': {}}, self.recipe, self.recipe]), \
+                 mock.patch.object(ap, 'load_row', return_value={'benchmarks': ['imagejevbench']}), \
+                 mock.patch.object(ap, 'auto_admit_hook', return_value=None), \
+                 mock.patch.object(ap, 'load_state', return_value={}), \
+                 mock.patch.object(ap, 'load_json_file', side_effect=[{'imagejevbench': runtime}, {'imagejevbench': {}}, self.recipe, self.recipe]), \
                  mock.patch.object(md, 'runtime_spec'), \
                  mock.patch.object(md, 'validate_api_meta'), \
                  mock.patch.object(pr.native_admission, 'validate_native_admission'), \
@@ -137,6 +136,7 @@ class NativeOrderTests(unittest.TestCase):
         self.assertEqual(fake.next_pod, 1)
         state = json.loads((self.root / 'pods/00000000-0000-4000-8000-000000000088.json').read_text())
         self.assertEqual(state['creation_attempts'], 1)
+        self.assertEqual(state['attempt_provider'], fake.name)
         self.assertGreaterEqual(state['spent_upper_bound_usd'], 0)
 
     def test_gated_weights_fail_before_reservation_without_credential_route(self):
@@ -238,9 +238,11 @@ class NativeOrderTests(unittest.TestCase):
     def test_restart_cleans_exact_pod_before_partial_hold_and_preserves_raw(self):
         recipe=self._legacy_recipe();pods=self.root/'known-crash';pods.mkdir()
         statefile=pods/'00000000-0000-4000-8000-000000000088.json'
-        statefile.write_text(json.dumps({'creation_attempts':1,'spent_upper_bound_usd':15,'attempt_reserved_upper_bound_usd':15,'pod_id':'pod-owned','cleanup_uncertain':True,'input_dispatched':True,'reservation_id':'owned-reservation'}))
+        statefile.write_text(json.dumps({'creation_attempts':1,'spent_upper_bound_usd':15,'attempt_reserved_upper_bound_usd':15,'pod_id':'pod-owned','cleanup_uncertain':True,'input_dispatched':True,'reservation_id':'owned-reservation','attempt_provider':'original'}))
         output=self.root/'known-out';output.mkdir();raw=output/'raw.jsonl';raw.write_bytes(b'original partial evidence\n')
         class Fake(_FakeProvider):
+            name = 'original'
+
             def scp_from(self,pod,remote,local):
                 self.calls.append(('scp_from',pod,remote))
                 if remote.endswith('scored-loop-started.json'):
@@ -248,12 +250,68 @@ class NativeOrderTests(unittest.TestCase):
                 else:
                     raise AssertionError('must not overwrite existingraw')
         fake=Fake();fake.pods['pod-owned']=True
-        with mock.patch.object(md,'pins',return_value=self.pins),mock.patch.object(pr,'PODS_DIR',pods),self.assertRaisesRegex(md.OperationalHold,'gpu_pod_cleanup_requires_reconciliation'):
-            pr.run('00000000-0000-4000-8000-000000000088',self.job,recipe,output,self.pins,20,provider=fake,alert=lambda x:None)
+        primary = _FakeProvider()
+        with mock.patch.object(md, 'pins', return_value=self.pins), mock.patch.object(pr, 'PODS_DIR', pods), \
+             mock.patch.object(pr, 'ADMITTED_PROVIDER_ORDER', ('original',)), \
+             self.assertRaisesRegex(md.OperationalHold, 'gpu_pod_cleanup_requires_reconciliation'):
+            pr.run('00000000-0000-4000-8000-000000000088', self.job, recipe, output, self.pins, 20,
+                   provider=primary, fallback_providers=(fake,), alert=lambda x: None)
+        self.assertEqual(primary.calls, [])
         self.assertEqual(fake.removed,['pod-owned']);self.assertEqual(fake.releases,1)
         self.assertEqual(fake.next_pod,0);self.assertEqual(raw.read_bytes(),b'original partial evidence\n')
         self.assertTrue((output/'scored-loop-started.json').is_file())
         self.assertIsNone(json.loads(statefile.read_text())['pod_id'])
+
+    def test_capacity_fallback_persists_provider_before_create(self):
+        rid = '00000000-0000-4000-8000-000000000088'
+        pods = self.root / 'fallback-pods'
+        statefile = pods / f'{rid}.json'
+        test = self
+
+        class NoCapacity(_FakeProvider):
+            def preflight(self, *args):
+                raise pr.PodCapacityError('no box at primary provider')
+
+        class Fallback(_FakeProvider):
+            name = 'fallback'
+
+            def create(self, *args, **kwargs):
+                state = json.loads(statefile.read_text())
+                test.assertEqual(state['attempt_provider'], self.name)
+                test.assertTrue(state['reservation_id'])
+                return super().create(*args, **kwargs)
+
+        primary = NoCapacity()
+        fallback = Fallback(self._pinned_rows())
+        with mock.patch.object(md, 'pins', return_value=self.pins), mock.patch.object(pr, 'PODS_DIR', pods), \
+             mock.patch.object(pr, 'ADMITTED_PROVIDER_ORDER', ('fallback',)), \
+             mock.patch.object(primary, 'preflight', wraps=primary.preflight) as preflight:
+            pr.run(rid, self.job, self._legacy_recipe(), self.root / 'fallback-output', self.pins, 20,
+                   provider=primary, fallback_providers=(fallback,), alert=lambda x: None)
+        preflight.assert_called_once()
+        self.assertEqual(primary.calls, [])
+        self.assertEqual(fallback.removed, ['pod-1'])
+
+    def test_restart_with_missing_or_unadmitted_original_provider_preserves_exact_liability(self):
+        rid = '00000000-0000-4000-8000-000000000088'
+        state = {'creation_attempts': 1, 'spent_upper_bound_usd': 15,
+                 'attempt_reserved_upper_bound_usd': 15, 'pod_id': 'pod-owned',
+                 'cleanup_uncertain': True, 'input_dispatched': True, 'reservation_id': 'owned-reservation'}
+        recipe = self._legacy_recipe()
+        for route in (None, 'unadmitted'):
+            with self.subTest(route=route):
+                pods = self.root / str(route)
+                pods.mkdir()
+                stored = state if route is None else dict(state, attempt_provider=route)
+                statefile = pods / f'{rid}.json'
+                statefile.write_text(json.dumps(stored))
+                primary = _FakeProvider()
+                with mock.patch.object(md, 'pins', return_value=self.pins), mock.patch.object(pr, 'PODS_DIR', pods), \
+                     self.assertRaisesRegex(md.OperationalHold, 'gpu_pod_cleanup_requires_reconciliation'):
+                    pr.run(rid, self.job, recipe, self.root / 'out', self.pins, 20,
+                           provider=primary, alert=lambda x: None)
+                self.assertEqual(primary.calls, [])
+                self.assertEqual(json.loads(statefile.read_text()), stored)
 
     def test_image_price_is_source_reviewed_and_cannot_override_scorer(self):
         runtime = {'backend': 'gpu_pod', 'model': 'fixture', 'credential': 'none',
