@@ -3,6 +3,26 @@
   "checked_utc": "2026-10-08T08:38:12Z",
   "benchmarks": {
     "jevbench": {
+      "clef-2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/config.json",
+            "kind": "config.json",
+            "fact": "Qwen4MoeForConditionalGeneration, with 256 text experts and eight selected per token."
+          },
+          {
+            "url": "https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/README.md",
+            "kind": "model-card",
+            "fact": "The decision model uses the Qwen4-35B-A3B backbone in BF16, including its vision encoder."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "35B-A3B",
+          "quant": null
+        }
+      },
       "vera-large-3o": {
         "arch": "open-llm-decoder",
         "evidence": [
