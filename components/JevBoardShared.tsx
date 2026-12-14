@@ -19,7 +19,7 @@ import { JEV_REMEASURE_PENDING_LABEL } from '../lib/jev-decision-limit.mjs';
 export type JevBoardRow = {
   key: string; display: string; author: string; repo: string | null; class: string; arch?: string; archBadges?: JevArchBadges;
   rank: number | null; ranked: boolean; listing: string; not_ranked_because: string | null;
-  priority_run?: boolean; epoch_conversion?: 'e1'; epoch_ties?: { A?: string }; api_flag: boolean; api_exposure_note: string | null;
+  priority_run?: boolean; epoch_conversion?: 'e2'; epoch_ties?: { A?: string }; api_flag: boolean; api_exposure_note: string | null;
   jevbench_score: number | null;
   axes: { intelligence: number | null; calibration: number | null; speed: number | null; cost: number | null };
   public_accuracy: number | null; sealed_accuracy: number | null; public_minus_sealed_gap_pp: number | null;

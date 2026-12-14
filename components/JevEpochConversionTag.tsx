@@ -1,7 +1,7 @@
-export function JevEpochConversionTag({ row }: { row: { key: string; epoch_conversion?: 'e1' } }) {
-  if (row.epoch_conversion !== 'e1') return null;
+export function JevEpochConversionTag({ row }: { row: { key: string; epoch_conversion?: 'e2' } }) {
+  if (row.epoch_conversion !== 'e2') return null;
   return <a className="bh-thin-tag ml-1.5 shrink-0 align-middle" href="#jev-epoch-conversion"
-    data-bh-jev-converted={row.key} aria-label="Epoch 1 result converted to the Epoch 2 scale">≈E1</a>;
+    data-bh-jev-converted={row.key} aria-label="Epoch 2 result converted to the Epoch 1 scale">≈E2</a>;
 }
 
 export function JevEpochTie({ neighbour }: { neighbour?: string }) {

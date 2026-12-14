@@ -116,7 +116,7 @@ export async function JevReleaseHistory({ unified = false }: { unified?: boolean
   const releases = JEVBENCH_RELEASES.filter((r) => !hidden.has(r.version));
   return <section className="mt-10 max-w-4xl" id="jev-release-history" aria-labelledby="jev-release-history-title" data-bh-jev-release-history>
     <h2 id="jev-release-history-title" className="text-2xl font-bold">Release history</h2>
-    {unified ? <p className="bh-muted mt-1 text-sm">The unified leaderboard uses the Epoch 2 scale. Epoch 1 results are shown as estimates until a direct Epoch 2 measurement is available. See the <a className="text-accent underline" href="#jev-epoch-conversion">conversion method and reference results</a>.</p>
+    {unified ? <p className="bh-muted mt-1 text-sm">The unified leaderboard keeps the Epoch 1 score scale. December-only results are converted using models measured in both epochs. See the <a className="text-accent underline" href="#jev-epoch-conversion">conversion method and reference results</a>.</p>
       : <p className="bh-muted mt-1 text-sm">The board above is always the current merged board: every system with its latest measurement. Each release stays readable as published.</p>}
     {v170
       ? <p className="bh-muted mt-1 text-sm" data-bh-jev-method-in-force>Since v1.7.0: a decision that takes longer than 10 seconds (measured time) counts as a wrong answer and as zero calibration for that item, and Speed uses all decisions. The v1.6 values stay visible on every row.</p>

@@ -16,19 +16,19 @@ function EpochMethod({ board }: { board: UnifiedBoard }) {
   return <section id="jev16-method" data-bh-jev16-method className="bh-panel mt-6 p-4 text-sm" aria-labelledby="jev-epoch-conversion-title">
     <div id="jev-epoch-conversion" />
     <h2 id="jev-epoch-conversion-title" className="text-lg font-semibold">How the epochs are combined</h2>
-    <p className="mt-2"><strong>≈E1</strong> marks results measured on Pool Epoch 1 and converted to the Epoch 2 scale using {references.length} models measured on both pools.
-      A direct Epoch 2 measurement supersedes the estimate. The comparison margins are 2.1 points for Composite A and 3.5 for Capability.
+    <p className="mt-2"><strong>≈E2</strong> marks December-only results converted to the Epoch 1 scale using {references.length} models measured on both pools.
+      Systems measured in Epoch 1 retain their published scores. The comparison margins are 2.1 points for Composite A and 3.5 for Capability.
       “About equal” marks neighbouring official ranks within that margin when either score is converted.</p>
     <p className="mt-2">See the original measurements on <a className="text-accent underline" href={`/jev-models/${artifact.revision}`}>Pool Epoch 1</a> and{' '}
       <a className="text-accent underline" href={`/jev-models/${artifact.revision}/epoch-2`}>Pool Epoch 2</a>.</p>
     <details className="mt-3">
       <summary className="cursor-pointer text-accent">Conversion formula and reference results</summary>
-      <p className="mt-2">For each axis we add the median Epoch 2 minus Epoch 1 difference across the reference models:
+      <p className="mt-2">Each converted axis adds the median of Epoch 1 minus Epoch 2 across the reference models.
         Intelligence {signed(shift.intelligence)}, Calibration {signed(shift.calibration)}, Speed {signed(shift.speed)} and Cost {signed(shift.cost)}.
         Adjusted axes are clipped to 0–100. Capability averages Intelligence and Calibration. Composite A, B and C use the published weighted harmonic means and quadratic floors.
         Cost in dollars, measured latency and the eligibility caps retain their original basis.</p>
       <p className="mt-2">The references span {min.toFixed(1)}–{max.toFixed(1)} on the Epoch 1 Capability scale. Outside that range, the conversion extrapolates. Six pairs share an exact model pin. Quyet uses the same hosted model identifier across both epochs.
-        Residuals are measured Epoch 2 points minus estimated Epoch 2 points. The root mean square residual is {rmse('compositeResidual')} points for Composite A and {rmse('capabilityResidual')} for Capability.</p>
+        Residuals are measured Epoch 1 points minus estimated Epoch 1 points. The root mean square residual is {rmse('compositeResidual')} points for Composite A and {rmse('capabilityResidual')} for Capability.</p>
       <div className="mt-3 overflow-x-auto">
         <table className="min-w-full text-right tabular-nums">
           <caption className="sr-only">Reference model scores and conversion residuals</caption>
@@ -58,7 +58,7 @@ export function JevUnifiedBoard({ board }: { board: UnifiedBoard }) {
       <div className="bh-eyebrow" data-bh-jev-frozen-version>JevBench · {artifact.revision}{date && <> released <time dateTime={date}>{date}</time></>}</div>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">JevBench — decision model benchmark &amp; leaderboard</h1>
       <p className="mt-2 max-w-3xl text-lg" data-bh-jev-own>Compare open-weight models and hosted APIs on decision accuracy, calibration, latency and cost.</p>
-      <p className="bh-muted mt-3 text-sm" data-bh-jev-meta>{artifact.systems.length} measured systems · {artifact.n_ranked} Composite-ranked · Epoch 2 scale</p>
+      <p className="bh-muted mt-3 text-sm" data-bh-jev-meta>{artifact.systems.length} measured systems · {artifact.n_ranked} Composite-ranked · Epoch 1 scale</p>
       <nav className="mt-3 flex flex-wrap gap-3 text-sm" aria-label="JevBench resources">
         <a className="text-accent underline" href="#jev-epoch-conversion" data-bh-jev-how-it-works>How it works</a>
         <a className="text-accent underline" href="#jev-release-history" data-bh-jev-release-history-link>Release history</a>
@@ -67,7 +67,7 @@ export function JevUnifiedBoard({ board }: { board: UnifiedBoard }) {
         <a className="text-accent underline" href="/image-jev-bench" data-bh-image-jev-link>ImageJevBench</a>
       </nav>
     </header>
-    <p className="bh-muted mt-3 text-sm"><a className="text-accent underline" href="#jev-epoch-conversion">≈E1</a> marks an Epoch 1 score converted to the Epoch 2 scale.</p>
+    <p className="bh-muted mt-3 text-sm"><a className="text-accent underline" href="#jev-epoch-conversion">≈E2</a> marks a December-only result converted to the Epoch 1 scale.</p>
     <JevBenchV16Board artifact={artifact} sha256={sha256} categories={categories} categoriesSha256={categoriesSha256}
       carry={carry} carrySha256={carrySha256} scope="all" live previousKeys={[]} comparisonCategories={categoryView}
       allDataVersion={UNIFIED_BOARD_VERSION} hideMethod />
