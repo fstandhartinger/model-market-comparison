@@ -35,6 +35,6 @@ export default async function JevModelsPage() {
     {unified ? <JevUnifiedBoard board={unified} /> : await fallback()}
     <JevHistoryLazy />
     {/* CR-291: Dataset + BreadcrumbList + FAQPage JSON-LD from the current release; its FAQ is rendered visibly below the history. */}
-    <JevBenchMainJsonLd />
+    <JevBenchMainJsonLd unified={unified?.artifact} />
   </>;
 }

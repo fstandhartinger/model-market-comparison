@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { buildUnifiedJevbench } from '../lib/jevbench-unified.mjs';
+import { jevbenchUnifiedFaq, jevbenchMainJsonLd } from '../lib/jevbench-seo-jsonld.mjs';
 
 const prefix = 'data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.34';
 const [e1, e2] = await Promise.all(['results', 'epoch2'].map(async name =>
@@ -62,4 +63,14 @@ test('conversion ties apply only to adjacent official ranks involving a converte
     }
     assert.ok(ties > 0);
   }
+});
+
+test('the public FAQ and structured data describe the same unified ranking and data download', () => {
+  const faq = jevbenchUnifiedFaq(artifact);
+  const json = jevbenchMainJsonLd({ artifact, date: '2026-12-14' }, { faq, downloadPath: '/api/jevbench-alldata/board-unified' });
+  assert.match(faq[1].answer, /Torchcast Decision 31B v1\.0/);
+  assert.match(faq[2].answer, /hosted APIs appear together/);
+  assert.equal(json['@graph'][0].version, 'v1.8.34');
+  assert.match(json['@graph'][0].distribution.contentUrl, /\/board-unified$/);
+  assert.equal(json['@graph'][2].mainEntity[1].acceptedAnswer.text, faq[1].answer);
 });

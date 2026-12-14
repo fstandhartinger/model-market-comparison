@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { JevBenchV16Board } from './JevBenchV16Board';
 import { JevReleaseHistory } from './JevReleaseHistory';
 import { type readUnifiedJevbench, UNIFIED_BOARD_VERSION } from '../lib/jevbench-unified.mjs';
@@ -71,6 +72,6 @@ export function JevUnifiedBoard({ board }: { board: UnifiedBoard }) {
       carry={carry} carrySha256={carrySha256} scope="all" live previousKeys={[]} comparisonCategories={categoryView}
       allDataVersion={UNIFIED_BOARD_VERSION} hideMethod />
     <EpochMethod board={board} />
-    <JevReleaseHistory />
+    <Suspense fallback={null}><JevReleaseHistory /></Suspense>
   </>;
 }
