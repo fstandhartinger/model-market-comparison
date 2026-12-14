@@ -191,7 +191,7 @@ test('v1.8.31: real static E1 and E2 pages render accessible epoch tabs, header 
   const source = await readFile('components/JevBenchV16Board.tsx', 'utf8');
   for (const component of ['JevBenchV16Charts', 'JevScoreChart', 'JevCompareV15', 'LanguageView', 'JevV15AllDataGrid', 'Method']) assert.ok(source.includes(`<${component}`));
   const notes = await compiled('../components/JevPoolEpochNotes.tsx');
-  const noteHtml = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2' }));
+  const noteHtml = renderToStaticMarkup(React.createElement(notes.JevPoolEpochNotes, { epoch: 'e2', revision: 'v1.8.31' }));
   for (const pattern of [/7–10/, /2–3/, /0.12/, /40.19/, /45.53/, /15 d1122/, /Subject-topic radar is omitted/, /score_v16/, /0\.15/]) assert.match(noteHtml, pattern);
 });
 
