@@ -1,3 +1,4 @@
+import { JevEpochConversionTag, JevEpochTie } from './JevEpochConversionTag';
 import { JevArchitectureBadge } from './JevArchitecture';
 import { jevRowArch } from './jevTypes';
 import type { JevArchBadges } from '../lib/jevbench-architecture.mjs';
@@ -18,7 +19,7 @@ import { JEV_REMEASURE_PENDING_LABEL } from '../lib/jev-decision-limit.mjs';
 export type JevBoardRow = {
   key: string; display: string; author: string; repo: string | null; class: string; arch?: string; archBadges?: JevArchBadges;
   rank: number | null; ranked: boolean; listing: string; not_ranked_because: string | null;
-  priority_run?: boolean; api_flag: boolean; api_exposure_note: string | null;
+  priority_run?: boolean; epoch_conversion?: 'e1'; epoch_ties?: { A?: string }; api_flag: boolean; api_exposure_note: string | null;
   jevbench_score: number | null;
   axes: { intelligence: number | null; calibration: number | null; speed: number | null; cost: number | null };
   public_accuracy: number | null; sealed_accuracy: number | null; public_minus_sealed_gap_pp: number | null;
@@ -159,6 +160,8 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
           ? <a href={source} target="_blank" rel="noopener noreferrer" title={`${row.display} — opens ${source.replace(/^https:\/\/(www\.)?/, '').split('/')[0]}`} className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent hover:decoration-current" data-bh-jev-source={row.key}>{name ?? shortName(row.display)}</a>
           : <Link href={pageHref ?? page} title={row.display} className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent hover:decoration-current">{name ?? shortName(row.display)}</Link>}
         </span>
+        <JevEpochConversionTag row={row} />
+        {metric === 'score' && viewRank == null && <JevEpochTie neighbour={row.epoch_ties?.A} />}
         {row.priority_run === true && <span className="bh-thin-tag ml-1.5 shrink-0 align-middle" data-bh-jev14-priority-run={row.key}>priority run</span>}
         {!row.ranked && <span className="bh-muted shrink-0 whitespace-nowrap" title={row.not_ranked_because ?? undefined}> ({NOT_RANKED[row.listing] ?? row.listing})</span>}
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1.5 shrink-0 align-middle" title={row.api_exposure_note ?? apiExplanation}>API</span>}

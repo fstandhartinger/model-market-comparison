@@ -21,7 +21,8 @@ export default async function JevModelsEpoch2Page() {
   if (!epochRelease) notFound();
   return <>
     <PageJsonLd meta={metadata} />
-    <JevPoolEpochSwitcher epoch="e2" />
+    <p className="mt-4"><a className="text-accent underline" href="/jev-models">Unified JevBench leaderboard</a></p>
+    <JevPoolEpochSwitcher epoch="e2" basePath={`/jev-models/${epochRelease.artifact.revision}`} />
     <div role="tabpanel" id="jev-epoch-panel" aria-labelledby="jev-epoch-e2">
       <JevPoolEpochBoard release={epochRelease} />
     </div>

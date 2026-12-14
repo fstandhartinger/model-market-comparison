@@ -1,4 +1,5 @@
 'use client';
+import { JevEpochConversionTag, JevEpochTie } from './JevEpochConversionTag';
 import { jevLatencyView, latencySeconds, JEV_LATENCY_LABEL, type JevSpeedLike } from '../lib/jev-latency.mjs';
 import { jevRowArch } from './jevTypes';
 import { JevMethodTag } from './JevMethodTag';
@@ -131,6 +132,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
         <span className="min-w-0 break-words leading-tight [overflow-wrap:anywhere] sm:text-right" data-bh-jev-capability-name={row.key}>{link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent" data-bh-jev-source={row.key}>{name}</a> : name}</span>
         {/* The ⓘ sits outside the name so long names keep their tap target. */}
         <JevCapabilityTip label={`Details for ${row.display}`} title={tipTitle}>{tipBody}</JevCapabilityTip>
+        <JevEpochConversionTag row={row} />
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
         <UseModelEntry row={row} name={name} benchmark={benchmark} className="max-sm:!hidden" />
       </span>
@@ -147,7 +149,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     </span>
     <span className="tabular col-start-3 row-start-1 text-right sm:col-start-4">{intelligence == null ? '—' : one(intelligence)}</span>
     <span className="tabular col-start-4 row-start-1 text-right sm:col-start-5">{costScore == null ? '—' : one(costScore)}</span>
-    <b className="tabular col-start-5 row-start-1 text-right sm:col-start-6 sm:text-base">{one(capability)}</b>
+    <b className="tabular col-start-5 row-start-1 text-right sm:col-start-6 sm:text-base">{one(capability)}<JevEpochTie neighbour={row.epoch_ties?.capability} /></b>
     <span className="tabular col-start-6 row-start-1 text-right font-mono sm:col-start-7">{cost == null ? '—' : usd(cost)}{row.cost?.kind === 'estimate' ? '*' : ''}</span>
     {/* Phones have no room beside the name: the entry sits on its own line under the bars. */}
     <UseModelEntry row={row} name={name} benchmark={benchmark} label="Use this model" className="col-start-2 col-end-7 row-start-5 mt-1.5 justify-self-start !ml-0 sm:!hidden" />
