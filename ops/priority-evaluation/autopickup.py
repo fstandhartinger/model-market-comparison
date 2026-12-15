@@ -2762,9 +2762,12 @@ def manage_evaluation(row: dict[str, Any], state: dict[str, Any], effects: Effec
                     if retry_at is None and reason in IMMEDIATE_RETRY_HOLD_REASONS:
                         retry_at = now
                     if retry_at is None:
-                        operational["next_retry_at"] = iso(now + timedelta(minutes=HOLD_RETRY_BACKOFF_MINUTES[retries]))
+                        # The fetch already failed in the evaluation unit. The next pickup claim
+                        # may be several minutes later, so count the existing cooldown from the failure.
+                        failed_at = parse_ts(operational.get("at")) if reason == "fetch_source_transient" else None
+                        retry_at = min(failed_at or now, now) + timedelta(minutes=HOLD_RETRY_BACKOFF_MINUTES[retries])
+                        operational["next_retry_at"] = iso(retry_at)
                         save_state(state)
-                        return
                     if now < retry_at:
                         return
                     # Backoff over: drop the hold and let the bounded evaluation restart below.

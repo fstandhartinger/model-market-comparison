@@ -2936,6 +2936,30 @@ def _set_operational_hold(rid: str, reason: str, *, transient: bool = True, retr
 class OperationalHoldRetryTests(DatabaseTestCase):
     """PR1a: transient holds self-heal on a bounded backoff; everything else escalates once."""
 
+    def test_source_fetch_retry_uses_the_recorded_failure_time(self):
+        rid = insert_order()
+        fx = FakeEffects()
+        ap.cycle(fx)
+        ap.sql(f"UPDATE {ap.TABLE} SET evaluation_status='pending' WHERE id='{rid}'")
+        reason = "fetch_source_transient"
+        failed_at = datetime.now(timezone.utc)
+        with mock.patch.object(ap, "utcnow", return_value=failed_at):
+            state = _set_operational_hold(rid, reason)
+        retry_at = failed_at + timedelta(minutes=15)
+        initial_starts = len(fx.started)
+
+        ap.manage_evaluation(row(rid), state, fx, failed_at + timedelta(minutes=4))
+
+        state = ap.load_state(rid)
+        self.assertEqual(state["operational_hold"]["next_retry_at"], ap.iso(retry_at))
+        self.assertEqual(len(fx.started), initial_starts)
+
+        ap.manage_evaluation(row(rid), state, fx, retry_at)
+
+        self.assertIsNone(ap.load_state(rid).get("operational_hold"))
+        self.assertEqual(ap.load_state(rid)["hold_retries"][reason], 1)
+        self.assertEqual(len(fx.started), initial_starts + 1)
+
     def test_transient_hold_retries_then_clears_and_restarts(self):
         rid = insert_order()
         fx = FakeEffects()
