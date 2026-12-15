@@ -8535,6 +8535,26 @@
           }
         ]
       },
+      "starlord-4b-v2.4": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-4B-v2.4/blob/4dcd0af990d59ec19960b92a847839d2b4df24fb/config.json",
+            "kind": "config.json",
+            "fact": "The pinned Qwen3.5 text configuration has 32 layers and a BF16 dtype."
+          },
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-4B-v2.4/blob/4dcd0af990d59ec19960b92a847839d2b4df24fb/README.md",
+            "kind": "model-card",
+            "fact": "The model card names Qwen/Qwen3.5-4B as the base and describes merged BF16 weights."
+          }
+        ]
+      },
       "starlord-4b-v2.3-preview": {
         "arch": "open-llm-decoder",
         "badges": {
