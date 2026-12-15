@@ -41,11 +41,20 @@ class Starlord4BRuntimeTests(unittest.TestCase):
         with self.assertRaises(measurement_dispatch.OperationalHold):
             supplement.require(*args)
 
-    def test_build_evidence_preserves_builder_pin(self):
-        evidence = {'module_sha256': 'builder', 'effective_image': 'immutable'}
-        with patch.object(supplement.v24, 'build', return_value=evidence):
-            self.assertEqual(supplement.build(None, 'pod'), {
-                'builder_sha256': 'builder',
-                'module_sha256': supplement.v24.sha256(supplement.__file__),
-                'effective_image': 'immutable',
-            })
+    def test_ampere_builder_uses_pinned_context_and_offline_docker(self):
+        image = 'sha256:' + 'a' * 64
+        archive = supplement.REMOTE + '/context.tar'
+        outputs = ['', f'{supplement.CONTEXT_SHA} {archive}', '', '', image, image]
+        provider = unittest.mock.Mock()
+        with patch.object(supplement, 'require_context') as context, \
+                patch.object(supplement.pod_runner, '_exec', side_effect=[
+                    SimpleNamespace(stdout=output) for output in outputs
+                ]) as execute:
+            evidence = supplement.build(provider, 'pod')
+        context.assert_called_once_with()
+        provider.scp_to.assert_called_once_with('pod', str(supplement.CONTEXT), archive,
+                                                timeout=supplement.v24.SCP_TIMEOUT_S)
+        self.assertIn('--network', execute.call_args_list[3].args[2])
+        self.assertIn('none', execute.call_args_list[3].args[2])
+        self.assertEqual(evidence['context_sha256'], supplement.CONTEXT_SHA)
+        self.assertEqual(evidence['effective_image'], image)
