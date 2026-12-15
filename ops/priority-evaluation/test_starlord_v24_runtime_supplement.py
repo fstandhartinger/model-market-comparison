@@ -93,7 +93,13 @@ class RepeatAdmissionTests(unittest.TestCase):
                         'files': [{'path': name, 'mode': '100644', **(
                             {} if name == 'config.json' else {'lfs_oid_sha256': digest}
                         )} for name, digest in self.weights.items()]}
-        (self.source / 'TREE-LISTING-model.json').write_text(json.dumps(self.listing))
+        serve = self.serve.read_bytes()
+        blob = b'blob ' + str(len(serve)).encode() + b'\0' + serve
+        self.listing['files'].append({'path': 'inference/serve.py', 'mode': '100644',
+                                      'git_blob_oid': hashlib.sha1(blob).hexdigest()})
+        self.listing['file_count'] = len(self.listing['files'])
+        self.listing_path = self.source / 'TREE-LISTING-model.json'
+        self.listing_path.write_text(json.dumps(self.listing))
         self.recipe = {
             'schema_version': 1, 'kind': 'http_typesafe', 'image': v24.BASE_IMAGE, 'min_vram_gb': 80,
             'weights': [{'repo': 'xsdfasfgsa/Starlord-27B-v2.4', 'revision': commit,
@@ -145,6 +151,27 @@ class RepeatAdmissionTests(unittest.TestCase):
         self.recipe['weights'][0]['sha256']['tokenizer.json'] = 'c' * 64
         (self.bundle / 'POD-RECIPE.json').write_text(json.dumps(self.recipe))
         self.assertIsNone(supplement_admission.write_receipt(self.job, self.bundle))
+
+    def test_refuses_git_files_absent_from_the_sparse_checkout(self):
+        self.assertIsNotNone(supplement_admission.write_receipt(self.job, self.bundle))
+        self.listing['files'].append({'path': 'inference/additional.dat', 'mode': '100644',
+                                      'git_blob_oid': '1' * 40})
+        self.listing['file_count'] = len(self.listing['files'])
+        self.listing_path.write_text(json.dumps(self.listing))
+        self.assertIsNone(supplement_admission.write_receipt(self.job, self.bundle))
+        self.assertFalse((self.bundle / supplement_admission.RECEIPT).exists())
+        self.assertIsNone(supplement_admission.evaluate(self.job, v24.FAMILY))
+
+    def test_frozen_recipe_requires_matching_revision_and_weight_hash(self):
+        self.freeze()
+        for field in ('tree', 'weight'):
+            with self.subTest(field=field):
+                altered = copy.deepcopy(self.recipe)
+                if field == 'tree':
+                    altered['code']['tree'] = 'f' * 40
+                else:
+                    altered['weights'][0]['sha256']['model.safetensors'] = 'd' * 64
+                self.assertFalse(v24.active(self.job, altered))
 
     def test_pickup_routes_repeat_to_native_owner_before_generic_admission(self):
         self.freeze()

@@ -84,14 +84,11 @@ def matches_recipe(job, recipe):
         if digest != RECIPE_SHAPE_SHA:
             return False
         source = Path(job) / 'source'
-        fetch = supplement_admission._load_json(source / 'FETCH-RECEIPT-model.json')
-        listing = supplement_admission._load_json(source / 'TREE-LISTING-model.json')
+        listing = supplement_admission.tree_listing(source, 'model')
         code = recipe['code']
         weight = recipe['weights'][0]
-        if (native_owner.repo_key(fetch['url']) != MODEL_REPO
-                or fetch['which'] != 'model' or listing['which'] != 'model'
-                or listing['schema_version'] != 1 or listing['provenance'] != 'trusted_host_pinned_git_ls_tree'
-                or any(fetch[key] != code[key] or listing[key] != code[key] for key in ('commit', 'tree'))
+        if (supplement_admission.repo_keys(source, ('model',))['model'] != MODEL_REPO
+                or any(listing[key] != code[key] for key in ('commit', 'tree'))
                 or weight['revision'] != code['commit']):
             return False
         files = {entry['path']: entry for entry in listing['files']}

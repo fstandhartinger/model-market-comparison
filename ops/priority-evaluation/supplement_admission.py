@@ -117,10 +117,19 @@ def file_sha256(source: Path, relative: str) -> str:
 
 
 def tree_sha256(source: Path, relative: str) -> str:
-    """Hash the sorted map of source-relative paths to file digests, including added files."""
+    """Hash the complete Git subtree after checking the matching sparse checkout bytes."""
     root = source / relative
     if any(path.is_symlink() or not path.is_dir() for path in (source, root.parent, root)):
         raise ValueError('stack directory is missing or unsafe')
+    which, subtree = relative.split('/', 1)
+    prefix = subtree + '/'
+    entries = {}
+    for entry in tree_listing(source, which)['files']:
+        if entry['path'].startswith(prefix):
+            path = which + '/' + entry['path']
+            if path in entries or entry['mode'] not in ('100644', '100755'):
+                raise ValueError('stack tree lists a duplicate or nonregular file')
+            entries[path] = entry['git_blob_oid']
     files = {}
 
     def onerror(error):
@@ -133,7 +142,13 @@ def tree_sha256(source: Path, relative: str) -> str:
             if len(files) >= 128:
                 raise ValueError('stack directory has too many files')
             path = (Path(directory) / name).relative_to(source).as_posix()
-            files[path] = file_sha256(source, path)
+            data = _regular(source / path, source).read_bytes()
+            blob = b'blob ' + str(len(data)).encode() + b'\0' + data
+            if hashlib.sha1(blob).hexdigest() != entries.get(path):
+                raise ValueError('stack file differs from the fetched Git tree')
+            files[path] = hashlib.sha256(data).hexdigest()
+    if files.keys() != entries.keys():
+        raise ValueError('stack checkout omits files from the fetched Git tree')
     return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 
 
@@ -177,6 +192,24 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def tree_listing(source: Path, which: str) -> dict:
+    """Return the host Git listing bound to the corresponding fetch receipt."""
+    try:
+        fetch = _load_json(source / f'FETCH-RECEIPT-{which}.json')
+        listing = _load_json(source / f'TREE-LISTING-{which}.json')
+        if (fetch['which'] == listing['which'] == which
+                and listing['schema_version'] == 1
+                and listing['provenance'] == 'trusted_host_pinned_git_ls_tree'
+                and all(fetch[key] == listing[key] and re.fullmatch(r'[0-9a-f]{40}', str(fetch[key]))
+                        for key in ('commit', 'tree'))
+                and isinstance(listing['files'], list)
+                and listing['file_count'] == len(listing['files'])):
+            return listing
+    except (KeyError, TypeError):
+        pass
+    raise ValueError('Git tree listing does not match the host fetch receipt')
+
+
 def repo_keys(source: Path, which: tuple[str, ...]) -> dict[str, str]:
     """Repository keys from the host-written fetch receipts (never from customer free text)."""
     keys = {}
@@ -218,7 +251,7 @@ def evaluate(job_dir: Path | str, family: str) -> dict[str, Any] | None:
             if digest != expected:
                 return None
             hashes[f'{relative}#{PIP_DIGEST}'] = digest
-    except (OSError, ValueError, UnicodeError, RecursionError):
+    except (OSError, AttributeError, KeyError, TypeError, ValueError, RecursionError):
         return None
     return {'schema_version': 1, 'order': job_dir.name, 'family': family, 'module': spec['module'],
             'precedent_order': spec['precedent'], 'repositories': keys, 'stack_sha256': hashes}
