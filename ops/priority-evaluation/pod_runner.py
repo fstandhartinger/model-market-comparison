@@ -1806,7 +1806,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         starlord_v24.require_context()
     if exact_starlord_4b:
         candidates = [candidate for candidate in candidates if candidate == starlord_4b_v24.GPU]
-        starlord_v24.require_context()
+        starlord_4b_v24.require_context()
     if not candidates:
         raise measurement_dispatch.OperationalHold("pod_recipe_invalid")
     started = datetime.now(timezone.utc)
