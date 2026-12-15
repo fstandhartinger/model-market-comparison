@@ -1205,7 +1205,7 @@
         "speed_n": 1500,
         "treatment": "share"
       },
-      "disclosure": "Answered all 1,500 decisions within 10 seconds. Three choice prompts were truncated at the published 16,384-token render budget. The published threshold was zero, with no second views. The tokenizer uses the compact 65,536-entry vocabulary. The declared base is Torchcast Decision 4B v1.3.1, with its inherited 0.801 confidence floor for decisions without options. Cost uses the 4B-active dense Qwen GPU-time estimate (61,525 tok/s). Intelligence was 47.09 on the open subset and 6.00 on the sealed subset before draw equating. The standard draw-specific gap adjustment applied a factor of 1.00.",
+      "disclosure": "Answered all 1,500 decisions within 10 seconds. Three choice prompts were truncated at the published 16,384-token render budget. The published threshold was zero, with no second views. The tokenizer uses the compact 65,536-entry vocabulary. The declared base is Torchcast Decision 4B v1.3.1, with its inherited 0.801 confidence floor on yes/no decisions. Cost uses the 4B-active dense Qwen GPU-time estimate (61,525 tok/s). Intelligence was 47.09 on the open subset and 6.00 on the sealed subset before draw equating. The standard draw-specific gap adjustment applied a factor of 1.00.",
       "display": "Forge 1.99B v1.0",
       "endpoint_kind": "gpu",
       "full_coverage": true,
