@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -272,7 +273,9 @@ class DecisioBase(unittest.TestCase):
         manifest = b'{"files": {}}'
         (self.job / 'trusted-runner/POD-RECIPE.json').write_bytes(frozen)
         (self.job / 'trusted-runner/UPSTREAM-MANIFEST.json').write_bytes(manifest)
-        (self.job / 'review' / decisio.PROBE).write_bytes(PROBE_BYTES)
+        probe = self.job / 'review' / decisio.PROBE
+        probe.write_bytes(PROBE_BYTES)
+        probe.chmod(0o600)
         # The real pins name the real order's bytes; these tests pin their synthetic stand-ins instead.
         self._patch(decisio, 'RECIPE_SHA', sha(frozen))
         self._patch(decisio, 'RUNNER_SHA', sha(manifest))
@@ -805,12 +808,14 @@ class AdmissionTests(DecisioBase):
                          'review/' + decisio.PROBE):
             path = self.job / relative
             original = path.read_bytes()
+            original_mode = stat.S_IMODE(path.stat().st_mode)
             for name, change in (('changed', lambda: path.write_bytes(original + b' ')), ('missing', path.unlink)):
                 with self.subTest(f'{relative} {name}'):
                     change()
                     with self.assertRaisesRegex(measurement_dispatch.OperationalHold, f'^{decisio.HOLD}$'):
                         decisio.Readiness(self.job, self.admission(), self.recipe, self.dispatch_recheck)
                     path.write_bytes(original)
+                    path.chmod(original_mode)
         with self.subTest('recipe argument differs'), self.assertRaises(measurement_dispatch.OperationalHold):
             decisio.Readiness(self.job, self.admission(), {**self.recipe, 'model': 'other'}, self.dispatch_recheck)
 
