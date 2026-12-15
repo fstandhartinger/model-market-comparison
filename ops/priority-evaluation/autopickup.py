@@ -3631,6 +3631,13 @@ def dispatch_measurement(rid: str, job_dir: Path) -> None:
         raise measurement_dispatch.OperationalHold("separate_native_measurement_wrapper_required")
     review = validate_review_gate(job_dir)
     row = load_row(rid)
+    if job_dir.name == rid and (job_dir / "trusted-runner/POD-RECIPE.json").is_file():
+        family = native_owner.match_supplement(row or {})
+        if family and family['family'] == 'starlord_v24':
+            import starlord_v24_runtime_supplement
+            recipe = load_json_file(job_dir / "trusted-runner/POD-RECIPE.json", 100_000)
+            if starlord_v24_runtime_supplement.repeat_route(job_dir, recipe):
+                raise measurement_dispatch.OperationalHold(native_owner.STARLORD_REPEAT_HOLD)
     retry_hold = auto_admit_hook(rid, job_dir, row, review)
     state = load_state(rid)
     if "v16_profile_admission" in state:

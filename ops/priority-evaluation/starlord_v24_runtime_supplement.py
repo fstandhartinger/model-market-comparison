@@ -1,21 +1,30 @@
-"""Offline CUDA-runtime supplement for paid Starlord-27B-v2.4 order c849204e (CR-981).
+"""Offline CUDA runtime for the reviewed Starlord-27B-v2.4 stack (CR-981).
 
 The digest-pinned base provides Python 3.11, torch 2.9.0+cu128 and Triton 3.5.0.
 The context keeps the reviewed v2.2 stack except for FLA and fla-core 0.4.2.
 It builds flash-attn 2.8.3 offline for Hopper and Blackwell, using the reviewed
 causal-conv1d 1.7.0 release wheel. The launcher mounts the reviewed customer source.
 """
+import hashlib
+import json
 import re
 import tarfile
 from pathlib import Path
 
 import measurement_dispatch
+import native_owner
 import pod_runner
+import supplement_admission
 from starlord_v22_runtime_supplement import (
     BASE_IMAGE, BUILD_TIMEOUT_S, CONTEXT_LIMIT, MEMBER_LIMIT, SCP_TIMEOUT_S, _sha256_stream, sha256,
 )
 
 ORDER = 'c849204e-6f17-44f4-9723-a351b5e3f375'
+FAMILY = 'starlord_v24'
+MODEL_REPO = 'huggingface.co/xsdfasfgsa/starlord-27b-v2.4'
+REPEAT_GPU = ('RTXPRO6000', 96)
+# SHA-256 of the reviewed recipe shape with order-specific digests replaced and weight names retained.
+RECIPE_SHAPE_SHA = 'c71516c76a23862b7aded1ae71035a057faad7919d231a6a6322b463e4b26492'
 CONTEXT = Path('/home/flori/jobs/fastlane-native-c849204e/supplement/PUBLIC-BUILD-CONTEXT.tar')
 CONTEXT_SHA = '6b0d8d74ae60e850eb41ae8b5a3d6ce3dc2d8efab77530ba95ebaaedea4c12b8'
 REMOTE_ROOT = '/runtime-supplement/starlord-v24'
@@ -60,8 +69,61 @@ FILES = {
 
 
 def active(job, recipe):
-    return (Path(job).name == ORDER and isinstance(recipe, dict)
-            and recipe.get('kind') == 'http_typesafe' and recipe.get('image') == BASE_IMAGE)
+    if not isinstance(recipe, dict) or recipe.get('kind') != 'http_typesafe' or recipe.get('image') != BASE_IMAGE:
+        return False
+    if Path(job).name == ORDER:
+        return True
+    return matches_recipe(job, recipe) and supplement_admission.admitted(job, FAMILY)
+
+
+def matches_recipe(job, recipe):
+    """Match the reviewed service shape and this order's host-verified source and weight pins."""
+    try:
+        shape = native_owner._recipe_shape(recipe, keep_weight_names=True)
+        digest = hashlib.sha256(json.dumps(shape, sort_keys=True).encode()).hexdigest()
+        if digest != RECIPE_SHAPE_SHA:
+            return False
+        source = Path(job) / 'source'
+        listing = supplement_admission.tree_listing(source, 'model')
+        code = recipe['code']
+        weight = recipe['weights'][0]
+        if (supplement_admission.repo_keys(source, ('model',))['model'] != MODEL_REPO
+                or any(listing[key] != code[key] for key in ('commit', 'tree'))
+                or weight['revision'] != code['commit']):
+            return False
+        files = {entry['path']: entry for entry in listing['files']}
+        if len(files) != len(listing['files']) or (
+            {name for name in files if name.endswith('.safetensors')}
+            != {name for name in weight['sha256'] if name.endswith('.safetensors')}
+        ):
+            return False
+        for name, expected in weight['sha256'].items():
+            entry = files[name]
+            if entry['mode'] not in ('100644', '100755'):
+                return False
+            actual = entry.get('lfs_oid_sha256')
+            if actual is None and not name.endswith('.safetensors') and name != 'tokenizer.json':
+                actual = supplement_admission.file_sha256(source, 'model/' + name)
+            if actual != expected:
+                return False
+    except (OSError, AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return False
+    return True
+
+
+def repeat_route(job, recipe):
+    """Keep the original order separate and recognize repeats even when their recipe fails admission."""
+    if Path(job).name == ORDER or not isinstance(recipe, dict) or recipe.get('image') != BASE_IMAGE:
+        return False
+    weights = recipe.get('weights')
+    if isinstance(weights, list):
+        repository = MODEL_REPO.split('/', 1)[1]
+        if any(isinstance(entry, dict) and str(entry.get('repo')).lower() == repository for entry in weights):
+            return True
+    try:
+        return supplement_admission.repo_keys(Path(job) / 'source', ('model',))['model'] == MODEL_REPO
+    except (OSError, ValueError, RecursionError):
+        return False
 
 
 def check_context(context=CONTEXT):
@@ -85,15 +147,22 @@ def binding():
     return {'module_sha256': sha256(__file__), 'context_sha256': CONTEXT_SHA, 'base_image': BASE_IMAGE}
 
 
+def require_context(context=CONTEXT):
+    try:
+        check_context(context)
+    except (OSError, ValueError, tarfile.TarError):
+        raise measurement_dispatch.OperationalHold('runtime_supplement_unaccepted') from None
+
+
 def build(provider, pod_id, context=CONTEXT):
     """Build the derived image on the owned pod; returns its evidence record.
 
     A host-side pin problem is an operational hold (no retry); a pod-side failure raises PodRunError via
     pod_runner._exec and is eligible for the ordinary single fresh-pod retry."""
+    require_context(context)
     try:
-        check_context(context)
         evidence = binding()
-    except (OSError, ValueError, tarfile.TarError):
+    except OSError:
         raise measurement_dispatch.OperationalHold('runtime_supplement_unaccepted') from None
     pod_runner._exec(provider, pod_id, ['mkdir', '-p', REMOTE_ROOT])
     # ~220 MB of pinned public artefacts (causal-conv1d alone is 197 MB); a generous timeout for slow pod uplinks (8c7dbe11 lesson).

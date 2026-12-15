@@ -37,7 +37,8 @@ STRANDS_E2B_ORDER = "0616c39d-e505-4365-b9e8-db157fc67539"
 OWNER_PREFIX = "fastlane-native-"
 UNIT = "jevbench-native-owner@{}.service"
 # Hold reasons that mean "no automatic runtime exists for this model" rather than a transient fault.
-REASONS = frozenset({"unsupported_measurement_backend"})
+STARLORD_REPEAT_HOLD = "starlord_v24_repeat_needs_native_wrapper"
+REASONS = frozenset({"unsupported_measurement_backend", STARLORD_REPEAT_HOLD})
 # Hold reasons that start the owner for an order without a host v16 admission (CR-841 for one registered family; CR-853
 # also for no or several families): the generator hint can make an order skip the unsupported route, so this hold is its
 # owner trigger.
@@ -143,7 +144,7 @@ SUPPLEMENTS: tuple[dict[str, Any], ...] = (
 # dir, min_vram_gb, model and argv paths differ) and whose code side matches the precedent's: source "code" needs a code_link
 # of exactly the code repository, source "model" needs an order without any code_link (see `_precedent_applies`).
 # Left out on purpose (r2/r3 review of CR-841, measured on the real precedent folders):
-# * the 3 supplement_admission.FAMILIES (standardone, lychee, torchcast): their conditional hint ("unless a host admission
+# * supplement_admission.FAMILIES: their conditional hint ("unless a host admission
 #   note follows ... needs an owner") is the byte-identical-stack discriminator and stays the only text for them;
 # * recipes whose services argv carries inline source: sieve (22 KB python), jeva (6.5 KB), cue_reflex (1.9 KB),
 #   minimodels_decision (1.9 KB incl. file hashes), krino (399-char `sh -c` launcher with the base-model revision);
@@ -361,7 +362,7 @@ def _scrub(value: Any, *, top: bool = False) -> Any:
     return value
 
 
-def _recipe_shape(recipe: dict[str, Any]) -> dict[str, Any]:
+def _recipe_shape(recipe: dict[str, Any], *, keep_weight_names: bool = False) -> dict[str, Any]:
     """The POD-RECIPE.json shape: weights revision/file digests and code commit/tree become typed placeholders."""
     recipe = dict(recipe)
     weights = recipe.get("weights")
@@ -372,7 +373,11 @@ def _recipe_shape(recipe: dict[str, Any]) -> dict[str, Any]:
             if "revision" in weight:
                 weight["revision"] = _PIN_REVISION
             if "sha256" in weight:
-                weight["sha256"] = {"<file>": _PIN_FILE_SHA} if isinstance(weight["sha256"], dict) else _PIN_FILE_SHA
+                hashes = weight["sha256"]
+                if isinstance(hashes, dict):
+                    weight["sha256"] = dict.fromkeys(hashes if keep_weight_names else ("<file>",), _PIN_FILE_SHA)
+                else:
+                    weight["sha256"] = _PIN_FILE_SHA
             shaped.append(weight)
         recipe["weights"] = shaped
     elif weights is not None:
@@ -407,13 +412,16 @@ def _precedent_shapes(family: str, evaluations_root: Path | str) -> str | None:
     price is replaced by a placeholder; only the host-pinned `image@sha256:` digest stays. A precedent whose strings carry
     inline source (multi-line or longer than 300 characters), a non-digest image or an unexpected shape gives None."""
     pinned = GENERATOR_PRECEDENTS.get(family)
-    if pinned is None:
-        return None
-    order, *digests, _repo, _code_repo = pinned
+    return precedent_shapes(evaluations_root, *pinned[:3]) if pinned is not None else None
+
+
+def precedent_shapes(evaluations_root: Path | str, order: str, recipe_sha: str, runtime_sha: str,
+                     *, keep_weight_names: bool = False) -> str | None:
+    """Read and sanitize a separately pinned pair of precedent files."""
     shapes = []
     try:
-        for name, digest, shape in (("POD-RECIPE.json", digests[0], _recipe_shape),
-                                    ("RUNTIME.json", digests[1], _runtime_shape)):
+        for name, digest, shape in (("POD-RECIPE.json", recipe_sha, _recipe_shape),
+                                    ("RUNTIME.json", runtime_sha, _runtime_shape)):
             raw = _read_precedent_file(evaluations_root, order, name)
             if hashlib.sha256(raw).hexdigest() != digest:
                 return None
@@ -423,8 +431,9 @@ def _precedent_shapes(family: str, evaluations_root: Path | str) -> str | None:
             note = ("every 40/64-hex string (weights revision and file digests, code commit and tree) is replaced by "
                     "a placeholder; only the host-pinned `image@sha256:` digest is kept" if name == "POD-RECIPE.json"
                     else "the previous order's prices are replaced by a placeholder")
+            shaped = _recipe_shape(value, keep_weight_names=True) if keep_weight_names and shape is _recipe_shape else shape(value)
             shapes.append(f"Precedent `{name}` (host data, frozen, sha256 {digest[:12]}; {note}):\n```json\n"
-                          + json.dumps(shape(value), indent=2, sort_keys=True) + "\n```\n")
+                          + json.dumps(shaped, indent=2, sort_keys=True) + "\n```\n")
     except (OSError, ValueError, TypeError, AttributeError, UnicodeError, RecursionError):
         return None
     return "".join(shapes)
@@ -510,6 +519,8 @@ and manifest on the pod.
             why += ". Its fetched source matches the reviewed Skyfall recipe"
         else:
             why = "its fetched source matches the previously reviewed native runtime"
+    if reason == STARLORD_REPEAT_HOLD:
+        why = "its reviewed Starlord v2.4 runtime still needs the per-order Verda launch and public smoke"
     if entry:
         supplement = (f"- Matching reviewed supplement: `{entry['family']}` "
                       f"(`ops/priority-evaluation/{entry['module']}`; installed copy under "
@@ -539,6 +550,14 @@ and manifest on the pod.
                       "new order-scoped supplement following the existing *_runtime_supplement.py modules (exact order id, "
                       "digest-pinned base, SHA-256-pinned public wheels, offline build), and delete any "
                       "CATALOGUE-REQUEST.json / CATALOGUE-OVERLAY.json from the bundle before the freeze.")
+    if entry and entry['family'] == 'starlord_v24':
+        supplement = (
+            "- Compare the frozen recipe and host repeat-stack admission to CR-981. Reuse its pinned v2.4 runtime "
+            "when the host checks pass. Use the reviewed Verda launcher shape from fastlane-native-c849204e with "
+            "this order's own review, checkout/draw, public smoke, host network cut and exact teardown. "
+            "The original order's smoke or authorization cannot qualify a repeat. Resolve a source or recipe mismatch "
+            "before any allocation."
+        )
     if reviewed:
         supplement += ("\n- Use the reviewed Skyfall preparation from `fastlane-native-7fe01794` for this match. "
                        "Export the exact bound commit with `execution_source.export_bound_source` on the first attempt. "

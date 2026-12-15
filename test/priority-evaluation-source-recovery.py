@@ -14,6 +14,9 @@ from types import SimpleNamespace
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+# The functions under test are compiled into a fresh namespace for each case.
+# Parse the immutable source once so the short Node timeout also works on the queue host.
+AUTOPICKUP_TREE = ast.parse((ROOT / 'ops/priority-evaluation/autopickup.py').read_text())
 RID='acad951a-1b9d-4f3c-a449-350d1c04bd23'
 URL='https://huggingface.co/empiriolabsai/aplomb-1'
 
@@ -42,7 +45,8 @@ class Recovery(unittest.TestCase):
   def atomic(path,value):Path(path).write_text(value)
   def atomic_approval(path,value):Path(path).write_text(json.dumps(value))
   self.ns={'Path':Path,'re':re,'base64':base64,'os':os,'tempfile':tempfile,'request_id':lambda x:x,'load_row':load_row,'PickupError':ValueError,'job_directory':lambda *x:self.job,'JOB_ROOT':self.base,'subprocess':SimpleNamespace(run=lambda *a,**k:SimpleNamespace(returncode=3,stdout='inactive\n')),'EVAL_UNIT':'eval@{}.service','json':json,'SHA40_RE':re.compile('^[0-9a-f]{40}$'),'parse_ts':lambda x:datetime.datetime.fromisoformat(x) if x else None,'git':lambda d,*args:'a'*40 if args[-1]=='HEAD' else 'b'*40,'STATE_ROOT':self.state,'hashlib':hashlib,'fcntl':fcntl,'CHANGE_HOLD_REASON':'customer_changes','atomic_write':atomic,'utcnow':lambda:datetime.datetime(2026,10,8,10,tzinfo=datetime.timezone.utc),'iso':lambda x:x.isoformat(),'refusal_approval':SimpleNamespace(atomic=atomic_approval),'sql_text':lambda v:"'"+v.replace("'","''")+"'",'update_row':update_row,'Any':object,'load_state':lambda rid:copy.deepcopy(self.runtime),'save_state':save_state,'datetime':datetime.datetime,'Effects':SimpleNamespace,'active_hold':lambda row:bool(row.get('customer_hold_started_at')),'TRANSIENT_HOLD_REASONS':frozenset({'fetch_source_transient'}),'MAX_EVALUATION_ATTEMPTS':3,'BOARD_HANDOFF_THREAD':'measurements','deadline_for':lambda row:datetime.datetime(2026,10,9,23,31,27,tzinfo=datetime.timezone.utc),'owner_for':lambda rid:'original-synthetic-owner','order_ref':lambda rid:str(rid)[:8],'HOLD_MAX_RETRIES':3}
-  tree=ast.parse((ROOT/'ops/priority-evaluation/autopickup.py').read_text());self.ns['ROW_FIELDS']=ast.literal_eval(next(n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='ROW_FIELDS' for t in n.targets)));nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ['migrate_source_recovery_projection','recover_source_access','row_json_sql','hold_retries','set_operational_hold','manage_evaluation','operational_escalate','hold_reason_label','card_identity','card_context_line','rescue_card','agent_status_card','step','step_done','finish_ok','post_gpu_capacity_handoff_once']];exec(compile(ast.Module(body=nodes,type_ignores=[]),'trusted-recovery','exec'),self.ns)
+  tree = AUTOPICKUP_TREE
+  self.ns['ROW_FIELDS']=ast.literal_eval(next(n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='ROW_FIELDS' for t in n.targets)));nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ['migrate_source_recovery_projection','recover_source_access','row_json_sql','hold_retries','set_operational_hold','manage_evaluation','operational_escalate','hold_reason_label','card_identity','card_context_line','rescue_card','agent_status_card','step','step_done','finish_ok','post_gpu_capacity_handoff_once']];exec(compile(ast.Module(body=nodes,type_ignores=[]),'trusted-recovery','exec'),self.ns)
   # Presentation dependencies are extracted with the same inert AST harness; no runtime import.
   assignments = {
    target.id: node.value
@@ -130,7 +134,8 @@ class Recovery(unittest.TestCase):
   helper_ns={'os':SimpleNamespace(environ={}), 'envelope':lambda *a:(self.draft['draft'],self.draft['digest']), 'fcntl':fcntl,'json':json,'atomic':lambda *a:self.fail('withdrawn approval must never send/write')}
   exec(compile(ast.Module(body=[node],type_ignores=[]),'actual-approval-advance','exec'),helper_ns)
   self.ns['refusal_approval'].advance=helper_ns['advance'];self.ns['change_request_message']=lambda *a:('inert subject','inert body');self.ns['alert']=lambda *a,**k:None;self.ns['order_ref']=lambda x:x[:8]
-  tree=ast.parse((ROOT/'ops/priority-evaluation/autopickup.py').read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='advance_change_request');exec(compile(ast.Module(body=[node],type_ignores=[]),'actual-change-request-advance','exec'),self.ns)
+  tree = AUTOPICKUP_TREE
+  node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='advance_change_request');exec(compile(ast.Module(body=[node],type_ignores=[]),'actual-change-request-advance','exec'),self.ns)
   update=self.ns['update_row']
   def interleave(rid,assignments,guard):
    self.assertEqual(assignments,"change_request_email_status='held'");self.row['change_request_email_status']='held';return True
@@ -208,7 +213,8 @@ class Recovery(unittest.TestCase):
    pairs=re.findall(r"'([a-z_]+)',r\.([a-z_]+)(?:::text)?",statement)
    self.assertTrue(all(key==column for key,column in pairs))
    return {key:self.row.get(column) for key,column in pairs}
-  tree=ast.parse((ROOT/'ops/priority-evaluation/autopickup.py').read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='load_row');query_ns=dict(self.ns,sql_json=sql_json,TABLE='bh_priority_evaluation_requests');exec(compile(ast.Module(body=[node],type_ignores=[]),'actual-load-row-projection','exec'),query_ns)
+  tree = AUTOPICKUP_TREE
+  node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='load_row');query_ns=dict(self.ns,sql_json=sql_json,TABLE='bh_priority_evaluation_requests');exec(compile(ast.Module(body=[node],type_ignores=[]),'actual-load-row-projection','exec'),query_ns)
   loaded=query_ns['load_row'](RID);self.assertEqual(loaded['release_attempts'],0);self.assertEqual(loaded['evaluation_attempts'],self.original['evaluation_attempts']);self.assertEqual(loaded['paid_at'],self.original['paid_at']);self.assertEqual(len(captured),1)
   self.ns['load_row']=query_ns['load_row'];self.call();self.assertEqual(self.row['release_attempts'],0)
  def test_legacy_projection_migrates_only_observed_zero_and_preserves_original_bytes(self):

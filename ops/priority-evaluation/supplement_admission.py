@@ -70,6 +70,29 @@ FAMILIES: dict[str, dict[str, Any]] = {
         # README prose changes every version; only the documented install commands define the stack.
         'pip_lines': ('code/README.md', '4703c95409b574a955a7c31e9a96ac2087b4277b509f7e349a4d79cc21bb94e7'),
     },
+    'starlord_v24': {
+        'module': 'starlord_v24_runtime_supplement',
+        'precedent': 'c849204e-6f17-44f4-9723-a351b5e3f375',
+        'receipts': ('model',),
+        'model_only': True,
+        'files': {
+            'model/.gitattributes': '34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930',
+            'model/README.md': '85396fe37175e4724fec70fb8e3cd2c7d766b190b9428e81a90d4930a6a63d30',
+            'model/requirements.txt': '10f2c98740784092bb8a46563435096af5ecc2f48954b9eedf40dd4e6514eee9',
+            'model/config.json': 'b957efeeab22876b90b87ee232f1a6fabb9002515924036cabdb189bc41c1a69',
+            'model/preprocessor_config.json': '27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516',
+            'model/processor_config.json': '14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b',
+            'model/readout_config.json': 'c9f61966c2a35cb4dbeeb9ea48bb56c4123ad4fa2a2a3235c9f25aa28d1bdd76',
+            'model/tokenizer_config.json': 'e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182',
+            'model/chat_template.jinja': 'c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041',
+        },
+        # The full serving closure, including nested imports, requirements and calibration.
+        'tree': ('model/inference', '57f481cef840bcc4fa84581684eee11003e92fb14c5d49724e2a96bffdb08668'),
+        'prompt_pins': (
+            '1bb69dae97895cf9ae2819cd2688d06108b2d464f0e5bdf22a2e4c2c15267f02',
+            'b683b6c1cfde7be1c58453f6e435cf5f0accfab2a2c3a3c3322a86604ee22ca9',
+        ),
+    },
 }
 
 _REGISTRY = {entry['family']: entry for entry in native_owner.SUPPLEMENTS}
@@ -91,6 +114,42 @@ def _regular(path: Path, root: Path) -> Path:
 
 def file_sha256(source: Path, relative: str) -> str:
     return hashlib.sha256(_regular(source / relative, source).read_bytes()).hexdigest()
+
+
+def tree_sha256(source: Path, relative: str) -> str:
+    """Hash the complete Git subtree after checking the matching sparse checkout bytes."""
+    root = source / relative
+    if any(path.is_symlink() or not path.is_dir() for path in (source, root.parent, root)):
+        raise ValueError('stack directory is missing or unsafe')
+    which, subtree = relative.split('/', 1)
+    prefix = subtree + '/'
+    entries = {}
+    for entry in tree_listing(source, which)['files']:
+        if entry['path'].startswith(prefix):
+            path = which + '/' + entry['path']
+            if path in entries or entry['mode'] not in ('100644', '100755'):
+                raise ValueError('stack tree lists a duplicate or nonregular file')
+            entries[path] = entry['git_blob_oid']
+    files = {}
+
+    def onerror(error):
+        raise error
+
+    for directory, dirs, names in os.walk(root, onerror=onerror):
+        if any((Path(directory) / name).is_symlink() for name in dirs):
+            raise ValueError('stack directory contains a symlink')
+        for name in names:
+            if len(files) >= 128:
+                raise ValueError('stack directory has too many files')
+            path = (Path(directory) / name).relative_to(source).as_posix()
+            data = _regular(source / path, source).read_bytes()
+            blob = b'blob ' + str(len(data)).encode() + b'\0' + data
+            if hashlib.sha1(blob).hexdigest() != entries.get(path):
+                raise ValueError('stack file differs from the fetched Git tree')
+            files[path] = hashlib.sha256(data).hexdigest()
+    if files.keys() != entries.keys():
+        raise ValueError('stack checkout omits files from the fetched Git tree')
+    return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
 
 
 _INSTALL = re.compile(r'(?:^|[\s;&|(`!])(?:pip3?|uv\s+pip|conda|mamba|micromamba)\s+install\b')
@@ -133,6 +192,24 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def tree_listing(source: Path, which: str) -> dict:
+    """Return the host Git listing bound to the corresponding fetch receipt."""
+    try:
+        fetch = _load_json(source / f'FETCH-RECEIPT-{which}.json')
+        listing = _load_json(source / f'TREE-LISTING-{which}.json')
+        if (fetch['which'] == listing['which'] == which
+                and listing['schema_version'] == 1
+                and listing['provenance'] == 'trusted_host_pinned_git_ls_tree'
+                and all(fetch[key] == listing[key] and re.fullmatch(r'[0-9a-f]{40}', str(fetch[key]))
+                        for key in ('commit', 'tree'))
+                and isinstance(listing['files'], list)
+                and listing['file_count'] == len(listing['files'])):
+            return listing
+    except (KeyError, TypeError):
+        pass
+    raise ValueError('Git tree listing does not match the host fetch receipt')
+
+
 def repo_keys(source: Path, which: tuple[str, ...]) -> dict[str, str]:
     """Repository keys from the host-written fetch receipts (never from customer free text)."""
     keys = {}
@@ -153,19 +230,28 @@ def evaluate(job_dir: Path | str, family: str) -> dict[str, Any] | None:
         return None
     source = job_dir / 'source'
     try:
+        code_receipt = source / 'FETCH-RECEIPT-code.json'
+        if spec.get('model_only') and (code_receipt.exists() or code_receipt.is_symlink()):
+            return None
         keys = repo_keys(source, spec['receipts'])
         if not set(keys.values()) <= set(_REGISTRY[family]['repos']):
             return None
         hashes = {relative: file_sha256(source, relative) for relative in spec['files']}
         if hashes != spec['files']:
             return None
+        if 'tree' in spec:
+            relative, expected = spec['tree']
+            digest = tree_sha256(source, relative)
+            if digest != expected:
+                return None
+            hashes[relative + '#tree'] = digest
         if 'pip_lines' in spec:
             relative, expected = spec['pip_lines']
             digest = pip_digest(source, relative)
             if digest != expected:
                 return None
             hashes[f'{relative}#{PIP_DIGEST}'] = digest
-    except (OSError, ValueError, UnicodeError, RecursionError):
+    except (OSError, AttributeError, KeyError, TypeError, ValueError, RecursionError):
         return None
     return {'schema_version': 1, 'order': job_dir.name, 'family': family, 'module': spec['module'],
             'precedent_order': spec['precedent'], 'repositories': keys, 'stack_sha256': hashes}
@@ -188,6 +274,14 @@ def write_receipt(job_dir: Path | str, bundle_dir: Path | str) -> dict[str, Any]
     if target.is_symlink() or (target.exists() and not target.is_file()):
         raise ValueError('admission receipt path is unsafe')
     record = find(job_dir)
+    if record and record['family'] == 'starlord_v24':
+        import starlord_v24_runtime_supplement
+        try:
+            recipe = _load_json(bundle_dir / 'POD-RECIPE.json')
+        except (OSError, ValueError, RecursionError):
+            recipe = None
+        if not starlord_v24_runtime_supplement.matches_recipe(job_dir, recipe):
+            record = None
     if record is None:
         if target.exists():
             target.unlink()
@@ -225,7 +319,21 @@ def generator_hint(job_dir: Path | str) -> str:
     record = find(job_dir)
     if record is None:
         return ''
-    precedent = Path(job_dir).parent / record['precedent_order'] / 'trusted-runner'
+    evaluations_root = Path(job_dir).parent
+    spec = FAMILIES[record['family']]
+    if 'prompt_pins' in spec:
+        shapes = native_owner.precedent_shapes(
+            evaluations_root, record['precedent_order'], *spec['prompt_pins'], keep_weight_names=True)
+        if shapes is None:
+            return ''
+        return (f"\nThe host matched this order's fetched repository and stack to the reviewed "
+                f"`{record['family']}` supplement. Use this pinned recipe and `gpu_pod` for the text benchmark. "
+                "Keep the exact recipe fields and the entire weight filename set shown below. Fill the code "
+                "commit/tree from this order's model fetch receipt, and the weights revision and every file digest "
+                "from this order's host source and weight pins. For tokenizer.json, use the LFS content digest "
+                "from TREE-LISTING-model.json. Use this order's pricing review. All ordinary source "
+                "review and paid launch checks still apply.\n" + shapes)
+    precedent = evaluations_root / record['precedent_order'] / 'trusted-runner'
     shapes = []
     for name in ('POD-RECIPE.json', 'RUNTIME.json'):
         try:
