@@ -252,6 +252,12 @@ def measure(job_dir, *, scoped_topup=False, provider=None, dispatch_recheck=None
                                  job, admission, recipe, dispatch_recheck)}
     else:
         runtime_preflight = jeff_runtime_preflight.callback(job, admission, recipe, runtime_recheck, output)
+    if not decisio and allocation_gate is None:
+        from fin03_worker import load_caller
+        caller = load_caller()
+        route = caller.for_order(job, admission, recipe) if caller is not None else None
+        if route is not None:
+            catalogue_options['fin03'] = route
     record = pod_runner.run(job.name, job, recipe, output, measured, allocation_gate.lifetime_cap_usd if scoped_topup else pod_runner.PER_ORDER_CAP_USD,
                             measurement_pins_factory=lambda: accepted(job)[1], pre_upload_gate=pre_upload, allocation_gate=allocation_gate, runtime_preflight=runtime_preflight,
                             **catalogue_options)
