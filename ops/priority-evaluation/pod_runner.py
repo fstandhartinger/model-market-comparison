@@ -954,7 +954,7 @@ def _teardown(provider, job, pod_id, reservation, alert):
 
 
 def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, ttl, budget,
-               alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None):
+               alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None, starlord_v24_repeat=False):
     """One pod attempt; raises PodRunError on any step failure (teardown still runs)."""
     if getattr(runtime_preflight, 'supplemented', False):
         import ryotide_runtime_supplement
@@ -1223,7 +1223,10 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 image = state['runtime_supplement']['effective_image']
                 save_state()
             import starlord_v24_runtime_supplement
-            if starlord_v24_runtime_supplement.active(job_dir or job, recipe):
+            if starlord_v24_repeat or (Path(job_dir or job).name == starlord_v24_runtime_supplement.ORDER
+                                       and starlord_v24_runtime_supplement.active(job_dir or job, recipe)):
+                if starlord_v24_repeat and image != recipe['image']:
+                    raise measurement_dispatch.OperationalHold('runtime_supplement_conflict')
                 state['runtime_supplement'] = starlord_v24_runtime_supplement.build(provider, pod_id)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
@@ -1352,6 +1355,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             save_state()
         # Optional trusted context holds the canonical custody lock across upload.
         with pre_upload_gate() if pre_upload_gate is not None else nullcontext():
+            if starlord_v24_repeat:
+                provider.verify_cut(pod_id)
             if type(allocation_gate) is ScopedTopUp:
                 allocation_gate.check_created_hardware(pod_id, state)
             if "host_staging" in recipe or readiness_container is not None:
@@ -1607,6 +1612,18 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                 or getattr(provider, 'sealed_custody_ok', False) is not True):
             raise measurement_dispatch.OperationalHold(decisio.HOLD)
     validate_recipe(recipe, job_dir)
+    import starlord_v24_runtime_supplement as starlord_v24
+    starlord_v24_repeat = starlord_v24.repeat_route(job_dir, recipe)
+    if starlord_v24_repeat and (
+        Path(job_dir).name != rid or tuple(benchmarks) != ('jevbench',)
+        or runtime_preflight is not None or not starlord_v24.active(job_dir, recipe)
+    ):
+        raise measurement_dispatch.OperationalHold('runtime_supplement_unaccepted')
+    if starlord_v24_repeat and (
+        getattr(provider, 'name', None) != 'verda' or getattr(provider, 'sealed_custody_ok', False) is not True
+        or fallback_providers or not callable(getattr(provider, 'verify_cut', None)) or not callable(pre_upload_gate)
+    ):
+        raise measurement_dispatch.OperationalHold(native_owner.STARLORD_REPEAT_HOLD)
     current = measurement_pins_factory() if measurement_pins_factory is not None else measurement_dispatch.pins()
     if current != expected_pins:
         raise measurement_dispatch.OperationalHold("measurement_pins_differ_from_review")
@@ -1771,6 +1788,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         if state.get('native_launch', strands_launch) != strands_launch:
             raise measurement_dispatch.OperationalHold('existing_measurement_receipt_changed')
         state['native_launch'] = strands_launch
+    if starlord_v24_repeat:
+        candidates = [candidate for candidate in candidates if candidate == starlord_v24.REPEAT_GPU]
+        starlord_v24.require_context()
     if not candidates:
         raise measurement_dispatch.OperationalHold("pod_recipe_invalid")
     started = datetime.now(timezone.utc)
@@ -1816,7 +1836,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                                    current['profile']['inputs']['jevbench']['count'], pre_upload_gate, allocation_gate, runtime_preflight,
                                    job_dir=job_dir, image_context_provider=image_context_provider, weights_streamer=weights_streamer, native_code_archive=code_tar, candidate_pins=current,
                                    catalogue_readiness=catalogue_readiness, public_staging_path=public_staging_path,
-                                   catalogue_selected=catalogue_selected)
+                                   catalogue_selected=catalogue_selected, starlord_v24_repeat=starlord_v24_repeat)
                 break
             except PodCapacityError as exc:
                 _note_capacity_offer(state, chain[provider_index % len(chain)], gpu_choice, exc)
