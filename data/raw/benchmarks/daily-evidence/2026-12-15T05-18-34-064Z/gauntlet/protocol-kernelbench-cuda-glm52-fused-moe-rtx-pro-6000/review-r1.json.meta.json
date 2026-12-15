@@ -1,0 +1,75 @@
+{
+  "started_at": "2026-12-15T05:37:38.560Z",
+  "mode": "critic",
+  "requested_model": "deepseek/deepseek-v4-flash-0731",
+  "producers": [
+    "z-ai/glm-5.3-flash"
+  ],
+  "qualification": {
+    "id": "deepseek/deepseek-v4-flash-0731",
+    "family": "deepseek",
+    "free": false,
+    "input_per_1m": 0.06,
+    "output_per_1m": 0.18,
+    "context": 1048576,
+    "epoch_eci": 154.33,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "deepseek-v4-flash-0731::max"
+    ]
+  },
+  "input_sha256": "e778b9c28d8fad054e12be9ede2ca625dd332c1f6e621708b35b6ec0b28fcb7b",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-15T05:34:19.563Z"
+  },
+  "request_limits": {
+    "max_tokens": 32768,
+    "timeout_seconds": 600,
+    "input_bytes": 82834
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "deepseek/deepseek-v4-flash-0731",
+  "usage": {
+    "prompt_tokens": 27021,
+    "completion_tokens": 9459,
+    "total_tokens": 36480,
+    "cost": 0.003748102578,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0037859622,
+      "upstream_inference_prompt_cost": 0.0012320322,
+      "upstream_inference_completions_cost": 0.00255393
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7616,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Wafer",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-15T05:39:47.119Z",
+  "output_sha256": "6c3d44034e5254c8d2918172f21f2bacb200716a10e6445c57fb28ba58ee8d4a"
+}

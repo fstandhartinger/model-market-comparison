@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "row-version-guard-deck-count",
+      "severity": "major",
+      "location": "row.version_guard and row.scoring.notes",
+      "evidence": "version_guard requires the problem to stay in a 'four-problem deck'; scoring notes repeatedly treat problem 04 as current ('bug muse/muse-spark-1.3 [ultra] cell on 04', 'SPS against the 150M peak_sps anchor for 04'). SPEC.md states 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09'; leaderboard.json problems list contains only 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode.",
+      "repair": "Change version_guard to reference the current three-problem deck and remove or explicitly mark as historical all references to problem 04 in scoring.notes."
+    },
+    {
+      "id": "row-scoring-misattributed-cells",
+      "severity": "major",
+      "location": "row.scoring.notes",
+      "evidence": "Notes claim a 'bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)' and a 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04'. In leaderboard.json, muse/muse-spark-1.3 [ultra] has 03 peak_fraction 0.0333 annotation 'interesting'; the cell with peak_fraction 0.2056 is codex/gpt-6.3-astra [persistent] on 03 with annotation 'reward_hack'; deepseek-claude/deepseek-v4-pro has no 04 entry. 'Opus 5 reaches 196.10% on 04' is also unsupported; or-opus/claude-opus-5 has 03 peak_fraction 0.0655.",
+      "repair": "Correct or delete the misattributed cell references and values, aligning all examples with the actual leaderboard entries for the three-problem deck."
+    },
+    {
+      "id": "row-version-status-version-mismatch",
+      "severity": "major",
+      "location": "row.version_status and row.version",
+      "evidence": "version_status is 'published' but version is 'rtx-pro-6000', the hardware slug, not a release identifier. Neither SPEC.md nor leaderboard.json publishes a release version for this board; SPEC.md only has a deck version in a table and leaderboard.json has schema_version/environment, none of which is copied into version.",
+      "repair": "If the maintainer publishes no release identifier, set version_status to 'snapshot' and version to 'snapshot-2026-12-15' (the capture date); if a release identifier exists, set version to that identifier while keeping version_status 'published'."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot re-run hash or transport checks; the supplied SHA-256 bindings are accepted as given.",
+    "Source 7 says the served peak_fraction values are 0.97 to 8.12, while leaderboard.json stores 0.0097 to 0.0812; the row interprets these as percentages (×100), which matches the website display, but the raw JSON's units are fractions.",
+    "The exact boundary of 'release identifier' for this board is not explicit in the packet; I inferred from the absence of a board-level version token besides schema_version."],
+  "missing_evidence": []
+}

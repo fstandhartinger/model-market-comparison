@@ -1,0 +1,43 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000-notes-problem04",
+      "severity": "blocker",
+      "location": "scoring.notes of kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+      "evidence": "Notes assert a `bug` muse/muse-spark-1.3 [ultra] cell on 04 with peak_fraction 0.2056, a `reward_hack` deepseek-claude/deepseek-v4-pro cell on 04, an Opus 5 reaching 196.10% on 04, and an SPS 150M peak_sps anchor for 04. Captured evidence contradicts each: leaderboard.json problems list is only [01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode]; SPEC.md states 'Problem 04 … was retired 2026-11-09'; published_runs.json excluded lists ~25 entries 'problem 04 retired 2026-11-09'. The value 0.2056 belongs to codex/gpt-6.3-astra [persistent] on 03 (annotation_verdict reward_hack, excluded from the 03 ranked list); deepseek-v4-pro has no reward_hack cell (its 01/02/03 rows are clean/interesting); the served scale summary max is 14.399999999999999, so no served value approaches 196.10. The `suspect` kinetic-claude/kinetic-0715[1m] 03 cell (0.0622) is genuine and present in the 03 ranked list, but the other asserted excluded-cell claims are fabricated.",
+      "repair": "Rewrite scoring.notes against the current three-problem deck: drop all problem-04 references (muse bug 0.2056, deepseek-v4-pro reward_hack, Opus 5 196.10%, 04 SPS anchor). State the actual excluded cells from the payload (e.g. reward_hack codex/gpt-6.3-astra on 03 at 0.2056, and correct:false cells omitted from ranked lists such as or-fable/deepseek/deepseek-v4-flash-0731 on 02)."
+    },
+    {
+      "id": "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000-versionguard-deck",
+      "severity": "major",
+      "location": "version_guard of kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck'. Current primary protocol states a three-problem deck: SPEC.md 'deck stays at three since 2026-11-09' after retired problem 04, and leaderboard.json problems has exactly three entries. A four-problem deck no longer exists, so the guard's identity condition is contradicted by the protocol.",
+      "repair": "Change version_guard to require continuation in the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), noting problem 04 retired 2026-11-09."
+    },
+    {
+      "id": "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000-harness-list",
+      "severity": "minor",
+      "location": "scoring.notes agent-harness enumeration of kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+      "evidence": "Notes enumerate agent harnesses '(codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy)'. The captured payload also contains models run by harnesses ergo-codex (ergo-codex/global.amazon.ergo-1.0 [max]) and kimi (kimi/kimi-code/k3.1-pro [max]), which the enumeration omits.",
+      "repair": "Amend the enumeration to include ergo-codex and kimi, or reword to a non-exhaustive list ('e.g. …') to avoid a materially incomplete claim."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "version_status 'published': the maintainer publishes board identifiers (RTX_PRO_6000 in published_runs.json, tag v2 in leaderboard.json generated_from_summary, 'v1'/'v2' in SPEC.md), so 'published' is defensible for version 'rtx-pro-6000', but it is not a formal release-version identifier; I could not confirm which identifier the row's version is meant to copy.",
+    "Description says 'GLM-5.2’s MoE forward pass' while SPEC.md labels problem 01 'GLM-5.3 Fused MoE' and the sample published model is zai-claude/glm-5.3; the maintainer's own text is internally inconsistent (problem id glm52_fused_moe vs GLM-5.3 prose), so I did not fail the row on that wording.",
+    "I cannot independently recompute row hashes or re-run transport/qualification checks; those are owner-executed and outside my read-only scope.",
+    "The speculative latency-anchored standing rule explanation for problem 02 and the 'cross-check' role of per_problem ranked lists align with SPEC.md but involve interpretive judgement beyond the literal excerpt."
+  ],
+  "missing_evidence": []
+}

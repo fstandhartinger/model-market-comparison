@@ -1,0 +1,45 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": 1,
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 scoring.metric (c1)",
+      "evidence": "SPEC.md states for problems 01/02 the scoring rule is roofline peak_fraction, but the Latency-anchored standing rule (2026-07-15) makes the headline milliseconds for 02 and the persisted score a geomean speedup vs the frozen eager reference, with peak_fraction only a context column. The row's metric claims the published value for 02 is peak_fraction (×100), i.e., it promotes the context column to the metric.",
+      "repair": "Set the metric to the protocol's persisted score (geomean speedup against the frozen eager reference) and align unit/description accordingly; do not present the context column as the metric."
+    },
+    {
+      "id": 2,
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 scoring.unit/range (c1) and SOURCE 7",
+      "evidence": "leaderboard.json serves peak_fraction as fractions (e.g., 1.3619, 0.0251), yet SOURCE 7's generated scale summary reports lowest 2.51 and highest 136.19 (a 100x factor). The row's unit 'percent of roofline' therefore does not describe the board's actual fraction scale, and the summary contradicts the raw payload it claims to read.",
+      "repair": "Correct the scale summary to the raw fraction values and set the row unit to 'fraction of roofline' with a matching range, or if a percent scale is intended, ensure the served values match that scale."
+    },
+    {
+      "id": 3,
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 version/version_status (c2)",
+      "evidence": "Row version is 'rtx-pro-6000' (a hardware name) and version_status is 'published', which requires the version to copy a maintainer-published release identifier. SPEC.md provides no release identifier for this board (only 'Last updated: 2026-11-09'); leaderboard.json has schema_version/tag but the row copies neither.",
+      "repair": "Set version_status to 'snapshot' with version 'snapshot-<capture-date>', or if a published identifier exists, copy it exactly into version."
+    },
+    {
+      "id": 4,
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 version_guard and notes (c1 identity)",
+      "evidence": "SPEC.md documents that problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09, and the current deck is three problems (01, 02, 03). The row's version_guard still references a 'four-problem deck' and notes discuss problem 04 cells (e.g., reward_hack cell) as if live.",
+      "repair": "Update version_guard and notes to reflect the three-problem deck and remove stale problem-04 references."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently verify owner-computed hashes or transport/qualification checks; relied on quoted packet values.",
+    "SOURCE 7 scale summary conflicts with the raw leaderboard.json fractions (100x discrepancy); treated as a defect affecting c1 unit/range judgement.",
+    "The row's claim that it publishes the context column for problem 02 is a deliberate representation choice, but SPEC.md's protocol metric is the geomean speedup; that mismatch is flagged."
+  ],
+  "missing_evidence": []
+}

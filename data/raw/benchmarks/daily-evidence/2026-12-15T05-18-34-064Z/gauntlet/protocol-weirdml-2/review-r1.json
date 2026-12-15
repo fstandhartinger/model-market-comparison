@@ -1,0 +1,39 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "row-weirdml::2-version-identity",
+      "severity": "blocker",
+      "location": "row 'weirdml::2' version and version_status",
+      "evidence": "SOURCE1 header reads 'WeirdML v3' and lists 'Previous versions: WeirdML v2 · WeirdML v1'; the row claims version '2' with version_status 'published', but the published page is v3 and v2 is only a previous version with no live results shown.",
+      "repair": "Align the row to the current v3 identity (version '3', published) or, if the board is intentionally v2, mark it retained and supply v2-specific primary evidence; do not claim a published current '2'."
+    },
+    {
+      "id": "row-weirdml::2-scoring-metric",
+      "severity": "blocker",
+      "location": "row 'weirdml::2' scoring.metric and description",
+      "evidence": "SOURCE1 scoring states the official score is 80% normalized area under the best-so-far curve plus 20% final value, on 11 tasks with effective scores, not raw accuracy; the row says 'Average Max Accuracy ... 17 tasks', which appears nowhere in the protocol and contradicts the v3 scoring rule.",
+      "repair": "Replace the metric and description with the v3 protocol's scoring definition (normalized area under curve, 11 tasks) or provide v2 evidence that supports the claimed 'Average Max Accuracy' metric."
+    },
+    {
+      "id": "row-weirdml::2-lifecycle",
+      "severity": "blocker",
+      "location": "row 'weirdml::2' status, version_status, superseded_by",
+      "evidence": "SOURCE1 shows v3 as current and lists v2 under 'Previous versions', indicating v2 is superseded/retained; the row states status 'active', version_status 'published', and superseded_by null, which contradicts the protocol's naming of v3 as successor.",
+      "repair": "Set status to 'retained', version_status to 'retained', and superseded_by to the successor board registry id (e.g., weirdml::3 once confirmed); do not keep active/published/null."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot recompute hashes or execute transport/qualification checks in this read-only review; owner-stated hashes are accepted as binding.",
+    "The successor board registry id (likely weirdml::3) is not present in the packet, so the repair cannot state the exact superseded_by value.",
+    "No v2-specific primary evidence is included, so any claims unique to v2 (metric, task count, iteration details) cannot be independently verified.",
+    "Unit '%' and range [0,100] are consistent with SOURCE3's served-value summary (low 1.729411764705882, high 93.57264705882352), so no unit/range mismatch is asserted."
+  ],
+  "missing_evidence": []
+}
