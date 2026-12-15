@@ -1,3 +1,4 @@
+import { readJevbenchV1835ForBoard } from '../../../lib/jevbench-v1835-release.mjs';
 import { readJevbenchV1834ForBoard } from '../../../lib/jevbench-v1834-release.mjs';
 import { readJevbenchV1833ForBoard } from '../../../lib/jevbench-v1833-release.mjs';
 import type { Metadata } from 'next';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function JevModelsEpoch2Page() {
-  const epochRelease = await readJevbenchV1834ForBoard() ?? await readJevbenchV1833ForBoard() ?? await readJevbenchV1832ForBoard() ?? await readJevbenchV1831ForBoard();
+  const epochRelease = await readJevbenchV1835ForBoard() ?? await readJevbenchV1834ForBoard() ?? await readJevbenchV1833ForBoard() ?? await readJevbenchV1832ForBoard() ?? await readJevbenchV1831ForBoard();
   if (!epochRelease) notFound();
   return <>
     <PageJsonLd meta={metadata} />
