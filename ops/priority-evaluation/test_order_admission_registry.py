@@ -36,6 +36,7 @@ EXTENDED = ('cue_reflex', 'sieve', 'starlord', 'starlord_v2', 'starlord_v22', 'w
 NOT_EXTENDED = ('ryotide',  # order-specific recovery flow with its own state checks and no BASE_IMAGE constant
                 'strands_decider_e2b',  # single-order (0616c39d) build with its own scoped pip check; added on main after CR-829, kept exact-order
                 'starlord_v24',  # post-fetch repeat-stack admission through the frozen bundle
+                'starlord_4b_v24',  # CR-988: exact-order recipe pin
                 'catalogue')  # CR-839: admits by reviewed catalogue image id + hash-locked overlay lock (its own data gate), not per order
 
 
@@ -802,7 +803,7 @@ class CliTests(TempCase):
         match, problem = self.cli.family_match(native_owner, fams['starlord_v2'], row)
         self.assertIsNone(problem)
         self.assertEqual((match['kind'], match['families']),
-                         ('namespace-shared', ['starlord', 'starlord_v2', 'starlord_v22', 'starlord_v24']))
+                         ('namespace-shared', ['starlord', 'starlord_4b_v24', 'starlord_v2', 'starlord_v22', 'starlord_v24']))
 
     def test_r2_S1_code_listed_order_is_refused(self):
         self.assertEqual(self.cli.code_listed_in('00000000-0000-0000-0000-000000000000'), [])
