@@ -62,6 +62,31 @@ export async function DecisionMethodology({ version = null }: { version?: string
       <p>Artifact SHA-256: <code className="break-all">{m.artifact_sha256}</code>. The <a className="text-accent underline" href="/jev-models/data">data card</a> documents model pins, measurement dates, price bases and latency adjustments. Unknown pins and dates remain null; hosted service names do not guarantee immutable weights.</p>
       <p>Sealed questions, identifiers and predictions are not downloadable. Public-split experiments can be reproduced, and aggregate Composite scores can be recalculated from the published axes. Complete independent reruns of the sealed evaluation require the official evaluation process.</p>
     </section>
+    {!version && <section className="space-y-3" id="option-order">
+      <h2 className="text-2xl font-semibold">Sensitivity to option order</h2>
+      <p>On 16 December 2026, we tested 150 public JevBench choice items in their original option order, in every cyclic shift of that order, and with one repeat of the original order. A flip is a change in the selected answer relative to the original order. We compare answer meanings across shifts. This gives 605 shifted pairs and 150 repeat pairs per model.</p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm tabular-nums">
+          <caption className="sr-only">Cyclic-shift results on the public choice items</caption>
+          <thead><tr className="border-b border-line">
+            <th className="p-2" scope="col">Model</th>
+            <th className="p-2" scope="col">Responses</th>
+            <th className="p-2" scope="col">Flips among answered pairs</th>
+            <th className="p-2" scope="col">Flips including failed pairs</th>
+            <th className="p-2" scope="col">Same-order agreement</th>
+            <th className="p-2" scope="col">Accuracy across shifts</th>
+          </tr></thead>
+          <tbody>
+            <tr className="border-b border-line"><th className="p-2 font-normal" scope="row">Torchcast Decision 31B v1.0</th><td className="p-2">905/905</td><td className="p-2">3.8% (23/605)</td><td className="p-2">3.8% (23/605)</td><td className="p-2">100.0% (150/150)</td><td className="p-2">92.1% (695/755)</td></tr>
+            <tr className="border-b border-line"><th className="p-2 font-normal" scope="row">Torchcast Decision 4B v1.3</th><td className="p-2">905/905</td><td className="p-2">4.3% (26/605)</td><td className="p-2">4.3% (26/605)</td><td className="p-2">100.0% (150/150)</td><td className="p-2">87.8% (663/755)</td></tr>
+            <tr className="border-b border-line"><th className="p-2 font-normal" scope="row">Elf 1 12B r2</th><td className="p-2">905/905</td><td className="p-2">9.8% (59/605)</td><td className="p-2">9.8% (59/605)</td><td className="p-2">100.0% (150/150)</td><td className="p-2">79.6% (601/755)</td></tr>
+            <tr className="border-b border-line"><th className="p-2 font-normal" scope="row">H2O Lightning 31B v1.3.4 (partial)</th><td className="p-2">575/905</td><td className="p-2">0.9% (4/425)</td><td className="p-2">30.4% (184/605)</td><td className="p-2">Unavailable</td><td className="p-2">Incomplete</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>H2O Lightning reached the run time limit after 575 responses. Its answered-pair rate covers 425 of 605 pairs, and zero repeat pairs completed. The error-inclusive rate counts pairs with a missing or failed answer as flips.</p>
+      <p>Accuracy across shifts includes the original order and excludes same-order repeats. These figures describe a public-set diagnostic. The leaderboard uses separate evaluations.</p>
+    </section>}
     <section className="space-y-3"><h2 className="text-2xl font-semibold">Limitations and historical methods</h2>
       <p>Coverage is finite and uneven across languages and domains. Cost is modeled from a stated hardware or list-price basis; latency depends on the measured runtime and location. Confidence, coherence, robustness and real-world error costs need additional workload-specific checks. Training on the public split must be disclosed, and a sealed split is not a guarantee of no prior exposure.</p>
       <p>{m.historical_note} ImageJevBench {m.image.revision} has a separate image pool and frozen eligibility envelope; core and computer-use tracks remain separate. Its reserve size is not the number of decisions answered by each model.</p>

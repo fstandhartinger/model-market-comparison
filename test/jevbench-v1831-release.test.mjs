@@ -187,8 +187,8 @@ test('v1.8.31: the E2 detail page keeps the accessible epoch tabs and the hub di
   assert.match(html, /href="\/jev-models\/v1\.8\.31\/epoch-2"/);
   assert.match(html, /href="\/api\/jevbench\/v1\.8\.31\/epoch-2"/);
   assert.match(html, /12 Composite-ranked · 11 inside the Jev-class caps/);
-  assert.match(html, /statistically tied: 0\.12 Capability points apart/);
-  assert.match(html, /E1 leaders are being re-measured on E2/);
+  assert.match(html, /Capability\.<\/strong> APUS-Reflex-v2\.3 and Vera Large 3o are tied within the reported 95% intervals\./);
+  assert.match(html, /href="#jev16-method"/);
   assert.match(html, /data-real-e2-board-input="13"/); assert.doesNotMatch(html, /data-e1-existing-board/);
   assert.deepEqual(boardProps.artifact, e2); assert.equal(boardProps.allDataVersion, 'v1.8.31-e2');
   assert.equal(boardProps.scope, 'all'); assert.equal(Object.keys(boardProps.comparisonCategories.systems).length, 13);
