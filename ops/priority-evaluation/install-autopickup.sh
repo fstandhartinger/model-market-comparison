@@ -34,6 +34,14 @@ fi
 BIN="$HOME/bin"
 SHARE="$HOME/.local/share/priority-evaluation"
 STATE="$HOME/.local/state/fastlane-autopickup"
+FIN03_SHA256=3c4279ece626b820fabea45de8ad5f488cadf5c3fb424dccf39d64453474b201
+FIN03_SOURCE="$SHARE/worker-assets/$FIN03_SHA256.tar.gz"
+if [ -e "$FIN03_SOURCE" ]; then
+  printf '%s  %s\n' "$FIN03_SHA256" "$FIN03_SOURCE" | sha256sum --check --status
+elif [ -e "$SHARE/fin03-callback/paid-worker.json" ]; then
+  echo "install-autopickup: configured FIN-03 worker bundle is missing" >&2
+  exit 1
+fi
 UNITS="$HOME/.config/systemd/user"
 install -d -m 700 "$SHARE" "$STATE" "$STATE/requests" "$HOME/jobs/fastlane-evaluations"
 REPLY_GUARD="$HOME/jobs/fastlane-refusal-reply-guard-20260929"
@@ -43,9 +51,27 @@ install -d -m 700 "$SHARE/runtime" "$HOME/wt" "$HOME/.local/state/bh" \
   "$HOME/.local/state/telegram-reply-broker/callback-status.d"
 install -m 600 "$SRC/native-image-launch-preflight.patch" "$SHARE/native-image-launch-preflight.patch"
 install -m 600 "$SRC/decisio-native-source-policy.json" "$SHARE/runtime/decisio-native-source-policy.json"
-for f in autopickup.py hf_git_credential.py refusal_approval.py access_key_purge.py refund_approval.py sla_decision.py pod_runner.py pod_capacity.py paid_lane_caps.py paid-lane-caps.json lium_bounded_up.py recover_wald_capacity.py execution_source.py source_metadata.py native_source_selection.py ryotide-native-source-policy.json native_admission.py native_stage_launcher.py v16_allocation.py scoped_native_topup.py scoped_native_topup_operator.py v16_profiles.py decisio_catalogue_readiness.py v16_adoption.py jeff_runtime_preflight.py jeff_runtime_inspector.py ryotide_runtime_preflight.py ryotide_runtime_inspector.py ryotide_runtime_supplement.py ryotide_native_proof.py ryotide_supplement_metadata.py standardone_runtime_supplement.py krino_runtime_supplement.py torchcast_runtime_supplement.py lychee_runtime_supplement.py jeva_runtime_supplement.py chon_runtime_supplement.py cue_reflex_runtime_supplement.py sieve_runtime_supplement.py wps_decision_runtime_supplement.py karpo_decision_runtime_supplement.py starlord_runtime_supplement.py starlord_v2_runtime_supplement.py starlord_v22_runtime_supplement.py starlord_v24_runtime_supplement.py starlord_4b_v24_runtime_supplement.py vlx_decide_runtime_supplement.py apus_reflex_runtime_supplement.py minimodels_decision_runtime_supplement.py minimodels_hard_candy_runtime_supplement.py quyet_runtime_supplement.py strands_decider_e2b_runtime_supplement.py verda_provider.py verda_deadman.py host_evidence.py decisor_runtime_inspector.py decisor_runtime_preflight.py decisor_shim.py decisor_native_preinput.py decisor_native_proof.py decisor_late_completion.py decisor_preprovider_reconcile.py official_score_v16.py official_scoring_v16.py PREP-OPEN-WEIGHTS-PROMPT.txt official_scoring.py official_score.py official-profiles.json release_render.py host_github.py public_artifacts.py measurement_dispatch.py measurement_driver.py measurement-profiles.json static_agent.py MEASUREMENT-CONTRACT.md METHOD-v1.5-ADDENDUM-PRICING.md METHOD-v1.5-ADDENDUM-PRICING-INTERPRETATION-1.md lfs_exact_fetch.py lfs_stream_to_pod.py pod_weights_streamer.py host_staging_glue.py build_model_dir_manifest.py aplomb_5090_preflight.py native_owner.py supplement_admission.py order_admission_registry.py catalogue_runtime_supplement.py catalogue_overlay_lock.py runtime_catalogue.json intake_review.py ranked_release_plan.py text-offer-bindings-empty.json; do
+for f in autopickup.py hf_git_credential.py refusal_approval.py access_key_purge.py refund_approval.py sla_decision.py pod_runner.py pod_capacity.py paid_lane_caps.py paid-lane-caps.json lium_bounded_up.py recover_wald_capacity.py execution_source.py source_metadata.py native_source_selection.py ryotide-native-source-policy.json native_admission.py native_stage_launcher.py v16_allocation.py scoped_native_topup.py scoped_native_topup_operator.py v16_profiles.py decisio_catalogue_readiness.py v16_adoption.py jeff_runtime_preflight.py jeff_runtime_inspector.py ryotide_runtime_preflight.py ryotide_runtime_inspector.py ryotide_runtime_supplement.py ryotide_native_proof.py ryotide_supplement_metadata.py standardone_runtime_supplement.py krino_runtime_supplement.py torchcast_runtime_supplement.py lychee_runtime_supplement.py jeva_runtime_supplement.py chon_runtime_supplement.py cue_reflex_runtime_supplement.py sieve_runtime_supplement.py wps_decision_runtime_supplement.py karpo_decision_runtime_supplement.py starlord_runtime_supplement.py starlord_v2_runtime_supplement.py starlord_v22_runtime_supplement.py starlord_v24_runtime_supplement.py starlord_4b_v24_runtime_supplement.py vlx_decide_runtime_supplement.py apus_reflex_runtime_supplement.py minimodels_decision_runtime_supplement.py minimodels_hard_candy_runtime_supplement.py quyet_runtime_supplement.py strands_decider_e2b_runtime_supplement.py verda_provider.py verda_deadman.py host_evidence.py decisor_runtime_inspector.py decisor_runtime_preflight.py decisor_shim.py decisor_native_preinput.py decisor_native_proof.py decisor_late_completion.py decisor_preprovider_reconcile.py official_score_v16.py official_scoring_v16.py PREP-OPEN-WEIGHTS-PROMPT.txt official_scoring.py official_score.py official-profiles.json release_render.py host_github.py public_artifacts.py measurement_dispatch.py measurement_driver.py measurement-profiles.json static_agent.py MEASUREMENT-CONTRACT.md METHOD-v1.5-ADDENDUM-PRICING.md METHOD-v1.5-ADDENDUM-PRICING-INTERPRETATION-1.md lfs_exact_fetch.py lfs_stream_to_pod.py pod_weights_streamer.py host_staging_glue.py build_model_dir_manifest.py aplomb_5090_preflight.py native_owner.py supplement_admission.py order_admission_registry.py catalogue_runtime_supplement.py catalogue_overlay_lock.py runtime_catalogue.json intake_review.py ranked_release_plan.py text-offer-bindings-empty.json fin03_worker.py; do
   install -m 600 "$SRC/$f" "$SHARE/runtime/$f"
 done
+if [ -f "$FIN03_SOURCE" ]; then
+  (
+    umask 077
+    cd "$SHARE/runtime"
+    bundle="fin03-bundle-$FIN03_SHA256"
+    staging="$(mktemp -d .fin03-install.XXXXXXXX)"
+    trap 'rm -rf -- "$staging"' EXIT
+    tar --extract --gzip --file "$FIN03_SOURCE" --directory "$staging" --no-same-owner
+    if [ ! -d "$bundle" ]; then
+      mv -- "$staging" "$bundle"
+      staging="$(mktemp -d .fin03-install.XXXXXXXX)"
+    else
+      diff -qr --exclude=__pycache__ -- "$staging" "$bundle"
+    fi
+    ln -s -- "$bundle" "$staging/fin03-bundle"
+    mv -Tf -- "$staging/fin03-bundle" fin03-bundle
+  )
+fi
 install -d -m 700 "$SHARE/runtime/pod_drivers"
 for f in pod_driver_v16.py pod_driver.py pod_entry.sh pod_order_driver.py native_image.py aplomb_loader.py scored_marker.py; do
   install -m 600 "$SRC/pod_drivers/$f" "$SHARE/runtime/pod_drivers/$f"

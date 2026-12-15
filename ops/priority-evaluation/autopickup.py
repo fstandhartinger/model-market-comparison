@@ -7102,7 +7102,8 @@ def evaluate_v16_generation(rid: str, job_dir: Path, row: dict[str, Any]) -> int
         raise PickupError("v16 host generation adoption failed") from exc
     except measurement_dispatch.OperationalHold as exc:
         state = load_state(rid)
-        set_operational_hold(state, str(exc), transient=False)
+        reason = str(exc)
+        set_operational_hold(state, reason, transient=reason == 'fin03_paid_boot_retry')
         update_row(rid, "evaluation_status='pending'", "evaluation_status IN ('starting','running')")
         return 0
 

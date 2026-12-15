@@ -18,6 +18,7 @@ score_measurement work unchanged.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import io
 import json
@@ -954,13 +955,13 @@ def _teardown(provider, job, pod_id, reservation, alert):
 
 
 def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, ttl, budget,
-               alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None, starlord_v24_repeat=False):
+               alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None, starlord_v24_repeat=False, fin03=None):
     """One pod attempt; raises PodRunError on any step failure (teardown still runs)."""
     import starlord_4b_v24_runtime_supplement
+    from scoped_native_topup import ScopedTopUp
 
     if getattr(runtime_preflight, 'supplemented', False):
         import ryotide_runtime_supplement
-        from scoped_native_topup import ScopedTopUp
         if type(allocation_gate) is ScopedTopUp:
             allocation_gate.recovery_bounds(job_dir, state, ttl, budget)
         else:
@@ -980,145 +981,147 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
     if strands_e2b:
         lease_hours += strands_decider_e2b_runtime_supplement.CLEANUP_HOURS
     try:
-        attempts = state.get('creation_attempts', 0)
-        try:
-            allocations = pod_capacity.allocation_count(state, PODS_DIR)
-            limit = allocation_gate('check', state) if allocation_gate is not None else caps().max_pod_allocations
-            if catalogue_readiness is not None:
-                limit = min(limit, 1)
-            from scoped_native_topup import ScopedTopUp
-            ceiling = allocation_gate.allowed_total if type(allocation_gate) is ScopedTopUp else pod_capacity.MAX_ALLOCATIONS
-            if type(limit) is not int or not 1 <= limit <= ceiling:
-                raise PodRunError('invalid trusted allocation limit')
-            if allocations >= limit:
-                raise PodRunError('original per-order fresh-pod retry budget exhausted')
-            recipe_binding = hashlib.sha256(json.dumps(
-                {'recipe': recipe, 'benchmarks': list(benchmarks)}, sort_keys=True).encode()).hexdigest()
-            allow_two = state.get('two_gpu_placement_recipe_sha256') == recipe_binding
-            if quote_budget['remaining'] <= 0:
-                error = PodCapacityError('original per-run read-only quote budget exhausted')
-                error.read_only_preflight = True
-                raise error
-            selection = provider.preflight(gpu_choice[0], recipe, benchmarks,
-                quote_budget['remaining'], allow_two)
-            if selection is not None:
-                used = selection.get('quote_count', len(selection['refusals']) + (1 if selection['quote'] else 0))
-                if type(used) is not int or not 0 < used <= quote_budget['remaining']:
-                    raise pod_capacity.CapacityEvidenceError('read-only quote budget differs')
-                quote_budget['remaining'] -= used
-                for proof in selection['refusals']:
-                    pod_capacity.store_refusal(state, PODS_DIR, proof)
-                    save_state()
-                if selection['quote'] is None:
-                    error = PodCapacityError('authenticated preflight proved no capacity')
+        if fin03 is not None:
+            pod_id, reservation = fin03.open(job, state, save_state, ttl, budget, recipe, candidate_pins)
+        else:
+            attempts = state.get('creation_attempts', 0)
+            try:
+                allocations = pod_capacity.allocation_count(state, PODS_DIR)
+                limit = allocation_gate('check', state) if allocation_gate is not None else caps().max_pod_allocations
+                if catalogue_readiness is not None:
+                    limit = min(limit, 1)
+                ceiling = allocation_gate.allowed_total if type(allocation_gate) is ScopedTopUp else pod_capacity.MAX_ALLOCATIONS
+                if type(limit) is not int or not 1 <= limit <= ceiling:
+                    raise PodRunError('invalid trusted allocation limit')
+                if allocations >= limit:
+                    raise PodRunError('original per-order fresh-pod retry budget exhausted')
+                recipe_binding = hashlib.sha256(json.dumps(
+                    {'recipe': recipe, 'benchmarks': list(benchmarks)}, sort_keys=True).encode()).hexdigest()
+                allow_two = state.get('two_gpu_placement_recipe_sha256') == recipe_binding
+                if quote_budget['remaining'] <= 0:
+                    error = PodCapacityError('original per-run read-only quote budget exhausted')
                     error.read_only_preflight = True
                     raise error
-                state['placement_quote'] = selection['quote']
-                save_state()
-        except pod_capacity.CapacityEvidenceError as exc:
-            raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain') from exc
-        if allocation_gate is not None:
-            allocation_gate('before_reserve', state)
-        import apus_reflex_runtime_supplement
-        apus_rate = apus_reflex_runtime_supplement.attempt_rate(job_dir or job, recipe)  # exact order 7aa24bfa only, else None
-        reserve_hourly = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else (
-            apus_rate if apus_rate is not None else caps().max_hourly_usd)
-        reservation = provider.reserve(job, "pod-measure", reserve_hourly, budget, lease_hours)
-        state['creation_attempts'] = attempts + 1
-        state['attempt_started_at'] = datetime.now(timezone.utc).isoformat()
-        state.pop('torn_down_at', None)
-        state['cleanup_uncertain'] = True
-        state['attempt_ttl_hours'] = ttl
-        state['attempt_reserved_upper_bound_usd'] = lease_hours * _attempt_rate(recipe, job_dir or job)
-        extra = allocation_gate.contingency_usd if allocation_gate is not None else 0
-        state['attempt_contingency_usd'] = extra
-        state['spent_upper_bound_usd'] = state.get('spent_upper_bound_usd', 0.0) + state['attempt_reserved_upper_bound_usd'] + extra
-        state['reservation_id'] = reservation
-        state['attempt_provider'] = provider.name
-        state['input_dispatched'] = False
-        state['execution_started'] = False
-        state['measurement_completed'] = False
-        save_state()
-        try:
-            if allocation_gate is not None:
-                try:
-                    allocation_gate('before_create', state)
-                except Exception:
-                    if strands_e2b:
-                        # The exact order's reservation remains for audited reconciliation.
-                        raise
-                    # No create call happened. Release only our reservation; keep
-                    # monotonic attempts and full conservative charge/one-use claim.
-                    provider.release(job, None, reservation)
-                    reservation = None
-                    state['cleanup_uncertain'] = False
-                    state['torn_down_at'] = datetime.now(timezone.utc).isoformat()
+                selection = provider.preflight(gpu_choice[0], recipe, benchmarks,
+                    quote_budget['remaining'], allow_two)
+                if selection is not None:
+                    used = selection.get('quote_count', len(selection['refusals']) + (1 if selection['quote'] else 0))
+                    if type(used) is not int or not 0 < used <= quote_budget['remaining']:
+                        raise pod_capacity.CapacityEvidenceError('read-only quote budget differs')
+                    quote_budget['remaining'] -= used
+                    for proof in selection['refusals']:
+                        pod_capacity.store_refusal(state, PODS_DIR, proof)
+                        save_state()
+                    if selection['quote'] is None:
+                        error = PodCapacityError('authenticated preflight proved no capacity')
+                        error.read_only_preflight = True
+                        raise error
+                    state['placement_quote'] = selection['quote']
                     save_state()
-                    raise
-            if strands_e2b:
-                strands_rate = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD
-                work_budget = budget - strands_decider_e2b_runtime_supplement.CLEANUP_HOURS * strands_rate
-                pod = provider.create(gpu_choice[0], ttl, work_budget, max_hourly=strands_rate)
-            elif "host_staging" in recipe or _attempt_rate(recipe, job_dir or job) != caps().max_hourly_usd:
-                # Provider-side price ceiling = the pinned price the charge is accounted at, so the recorded
-                # upper bound holds even for an unclear create or a failed teardown.
-                pod = provider.create(gpu_choice[0], ttl, budget, max_hourly=_attempt_rate(recipe, job_dir or job))
-            else:
-                pod = provider.create(gpu_choice[0], ttl, budget)
-        except PodCapacityError as exc:
-            if strands_e2b:
-                # Never credit a charged attempt or release a reservation from a
-                # generic capacity exception. Reconcile its exact journal first.
-                raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_requires_reconciliation') from exc
-            proof = getattr(exc, 'proof', None)
-            if isinstance(provider, LiumProvider) and proof is None:
+            except pod_capacity.CapacityEvidenceError as exc:
                 raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain') from exc
-            # Release must be confirmed before creating an immutable credit.
-            provider.release(job, None, reservation)
-            reservation = None
-            if proof:
-                try:
-                    pod_capacity.store_refusal(state, PODS_DIR, proof, attempt=attempts + 1,
-                        before=exc.before_ids, after=exc.after_ids, released=True)
-                except pod_capacity.CapacityEvidenceError as evidence_error:
-                    raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain') from evidence_error
-            state['cleanup_uncertain'] = False
-            state['spent_upper_bound_usd'] -= state['attempt_reserved_upper_bound_usd']
-            state['attempt_reserved_upper_bound_usd'] = 0.0
-            state['torn_down_at'] = datetime.now(timezone.utc).isoformat()
+            if allocation_gate is not None:
+                allocation_gate('before_reserve', state)
+            import apus_reflex_runtime_supplement
+            apus_rate = apus_reflex_runtime_supplement.attempt_rate(job_dir or job, recipe)  # exact order 7aa24bfa only, else None
+            reserve_hourly = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else (
+                apus_rate if apus_rate is not None else caps().max_hourly_usd)
+            reservation = provider.reserve(job, "pod-measure", reserve_hourly, budget, lease_hours)
+            state['creation_attempts'] = attempts + 1
+            state['attempt_started_at'] = datetime.now(timezone.utc).isoformat()
+            state.pop('torn_down_at', None)
+            state['cleanup_uncertain'] = True
+            state['attempt_ttl_hours'] = ttl
+            state['attempt_reserved_upper_bound_usd'] = lease_hours * _attempt_rate(recipe, job_dir or job)
+            extra = allocation_gate.contingency_usd if allocation_gate is not None else 0
+            state['attempt_contingency_usd'] = extra
+            state['spent_upper_bound_usd'] = state.get('spent_upper_bound_usd', 0.0) + state['attempt_reserved_upper_bound_usd'] + extra
+            state['reservation_id'] = reservation
+            state['attempt_provider'] = provider.name
+            state['input_dispatched'] = False
+            state['execution_started'] = False
+            state['measurement_completed'] = False
             save_state()
-            raise
-        pod_id = pod["pod_id"]
-        hourly = pod.get("hourly_usd")
-        state.update(pod_id=pod_id, gpu=pod.get("gpu", gpu_choice[0]),
-                     hourly_usd=hourly, reservation_id=reservation,
-                     created_at=datetime.now(timezone.utc).isoformat())
-        save_state()  # persist immediately: a crashed process must find this pod by exact id
-        if pod.get('metadata_invalid'):
-            raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
-        if strands_e2b:
-            strands_decider_e2b_runtime_supplement.verify_created_pod(pod, state['native_launch'])
-        try:
-            hourly = float(hourly)
-        except (TypeError, ValueError):
-            hourly = 0.0
-        hourly_cap = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else (
-            apus_rate if apus_rate is not None else caps().max_hourly_usd)
-        if not 0 < hourly <= hourly_cap:
-            raise PodCapacityError(f"pod {pod_id} hourly price {pod.get('hourly_usd')} "
-                                   f"exceeds the {hourly_cap} cap")
-        if (recipe['kind'] == 'aplomb_native' or 'imagejevbench' in benchmarks) and (
-                hourly > recipe.get('hourly_usd') if 'host_staging' in recipe else hourly != recipe.get('hourly_usd')):
-            # Host-staged recipes: the pinned price is the accounted AND provider-side ceiling; a cheaper node is safe
-            # (real spend <= recorded spend), a dearer one can never be created. Other recipes keep exact equality.
-            raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
-        placement = state.get('placement_quote') if selection is not None else None
-        if placement and (hourly != placement['hourly_usd'] or pod.get('gpu_count') != placement['gpu_count']):
-            raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
-        provider.attach(reservation, job, pod_id, hourly)
-        if type(allocation_gate) is ScopedTopUp:
-            allocation_gate.bind_created_hardware(provider, pod_id, state)
-            save_state()
+            try:
+                if allocation_gate is not None:
+                    try:
+                        allocation_gate('before_create', state)
+                    except Exception:
+                        if strands_e2b:
+                            # The exact order's reservation remains for audited reconciliation.
+                            raise
+                        # No create call happened. Release only our reservation; keep
+                        # monotonic attempts and full conservative charge/one-use claim.
+                        provider.release(job, None, reservation)
+                        reservation = None
+                        state['cleanup_uncertain'] = False
+                        state['torn_down_at'] = datetime.now(timezone.utc).isoformat()
+                        save_state()
+                        raise
+                if strands_e2b:
+                    strands_rate = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD
+                    work_budget = budget - strands_decider_e2b_runtime_supplement.CLEANUP_HOURS * strands_rate
+                    pod = provider.create(gpu_choice[0], ttl, work_budget, max_hourly=strands_rate)
+                elif "host_staging" in recipe or _attempt_rate(recipe, job_dir or job) != caps().max_hourly_usd:
+                    # Provider-side price ceiling = the pinned price the charge is accounted at, so the recorded
+                    # upper bound holds even for an unclear create or a failed teardown.
+                    pod = provider.create(gpu_choice[0], ttl, budget, max_hourly=_attempt_rate(recipe, job_dir or job))
+                else:
+                    pod = provider.create(gpu_choice[0], ttl, budget)
+            except PodCapacityError as exc:
+                if strands_e2b:
+                    # Never credit a charged attempt or release a reservation from a
+                    # generic capacity exception. Reconcile its exact journal first.
+                    raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_requires_reconciliation') from exc
+                proof = getattr(exc, 'proof', None)
+                if isinstance(provider, LiumProvider) and proof is None:
+                    raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain') from exc
+                # Release must be confirmed before creating an immutable credit.
+                provider.release(job, None, reservation)
+                reservation = None
+                if proof:
+                    try:
+                        pod_capacity.store_refusal(state, PODS_DIR, proof, attempt=attempts + 1,
+                            before=exc.before_ids, after=exc.after_ids, released=True)
+                    except pod_capacity.CapacityEvidenceError as evidence_error:
+                        raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain') from evidence_error
+                state['cleanup_uncertain'] = False
+                state['spent_upper_bound_usd'] -= state['attempt_reserved_upper_bound_usd']
+                state['attempt_reserved_upper_bound_usd'] = 0.0
+                state['torn_down_at'] = datetime.now(timezone.utc).isoformat()
+                save_state()
+                raise
+            pod_id = pod["pod_id"]
+            hourly = pod.get("hourly_usd")
+            state.update(pod_id=pod_id, gpu=pod.get("gpu", gpu_choice[0]),
+                         hourly_usd=hourly, reservation_id=reservation,
+                         created_at=datetime.now(timezone.utc).isoformat())
+            save_state()  # persist immediately: a crashed process must find this pod by exact id
+            if pod.get('metadata_invalid'):
+                raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
+            if strands_e2b:
+                strands_decider_e2b_runtime_supplement.verify_created_pod(pod, state['native_launch'])
+            try:
+                hourly = float(hourly)
+            except (TypeError, ValueError):
+                hourly = 0.0
+            hourly_cap = strands_decider_e2b_runtime_supplement.MAX_HOURLY_USD if strands_e2b else (
+                apus_rate if apus_rate is not None else caps().max_hourly_usd)
+            if not 0 < hourly <= hourly_cap:
+                raise PodCapacityError(f"pod {pod_id} hourly price {pod.get('hourly_usd')} "
+                                       f"exceeds the {hourly_cap} cap")
+            if (recipe['kind'] == 'aplomb_native' or 'imagejevbench' in benchmarks) and (
+                    hourly > recipe.get('hourly_usd') if 'host_staging' in recipe else hourly != recipe.get('hourly_usd')):
+                # Host-staged recipes: the pinned price is the accounted AND provider-side ceiling; a cheaper node is safe
+                # (real spend <= recorded spend), a dearer one can never be created. Other recipes keep exact equality.
+                raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
+            placement = state.get('placement_quote') if selection is not None else None
+            if placement and (hourly != placement['hourly_usd'] or pod.get('gpu_count') != placement['gpu_count']):
+                raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
+            provider.attach(reservation, job, pod_id, hourly)
+            if type(allocation_gate) is ScopedTopUp:
+                allocation_gate.bind_created_hardware(provider, pod_id, state)
+                save_state()
         image = recipe["image"]
         weights_image = None
         if "host_staging" in recipe:
@@ -1542,7 +1545,10 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             raise measurement_dispatch.OperationalHold('partial_measurement_requires_reconciliation') from None
         raise
     finally:
-        if pod_id:
+        if fin03 is not None:
+            if pod_id:
+                fin03.return_attempt(job, state, save_state)
+        elif pod_id:
             # Full TTL worst-case charge is durable before create/teardown and is
             # retained until separately authenticated billing reconciliation.
             if strands_e2b:
@@ -1600,7 +1606,7 @@ def _order_supplement_active(job_dir, recipe) -> bool:
 
 
 def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dict, max_usd: float,
-        *, provider: Provider | None = None, alert=None, benchmarks=('jevbench',), native_source_pins=None, measurement_pins_factory=None, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, image_context_provider=None, weights_streamer=None, fallback_providers=(), catalogue_readiness=None) -> dict:
+        *, provider: Provider | None = None, alert=None, benchmarks=('jevbench',), native_source_pins=None, measurement_pins_factory=None, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, image_context_provider=None, weights_streamer=None, fallback_providers=(), catalogue_readiness=None, fin03=None) -> dict:
     """Measure the reviewed recipe on one disposable GPU pod; idempotent via receipt + pod state."""
     import native_owner
     import strands_decider_e2b_runtime_supplement
@@ -1677,10 +1683,20 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         except (OSError, ValueError):
             raise measurement_dispatch.OperationalHold('native_admission_missing') from None
         admission_binding = native_admission.validate_native_admission(job_dir, request_state, recipe, benchmarks, native_source_pins)
-    # Fail closed: no implicit provider, and sealed inputs only reach an explicitly trusted host (e.g. VerdaProvider).
-    if provider is None or getattr(provider, 'sealed_custody_ok', False) is not True:
-        raise measurement_dispatch.OperationalHold('sealed_run_needs_trusted_provider')
-    chain = provider_chain(provider, fallback_providers)
+    if fin03 is not None:
+        from fin03_worker import load_caller
+        caller = load_caller()
+        if (caller is None or type(fin03) is not caller.PaidFin03 or provider is not None or fallback_providers
+                or allocation_gate is not None or catalogue_readiness is not None
+                or tuple(benchmarks) != ('jevbench',) or pre_upload_gate is None
+                or recipe['kind'] not in ('http_typesafe', 'python_inprocess')
+                or 'host_staging' in recipe or _order_supplement_active(job_dir, recipe)):
+            raise measurement_dispatch.OperationalHold('fin03_paid_route_incompatible')
+        chain = (fin03.transport,)
+    else:
+        if provider is None or getattr(provider, 'sealed_custody_ok', False) is not True:
+            raise measurement_dispatch.OperationalHold('sealed_run_needs_trusted_provider')
+        chain = provider_chain(provider, fallback_providers)
     output = Path(output)
     if output.is_symlink():
         raise measurement_dispatch.OperationalHold("measurement_output_unsafe")
@@ -1692,6 +1708,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     state_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     job = f"fastlane-eval-{str(uuid.UUID(rid))[:8]}"
     state = {}
+    resume_fin03 = False
     if state_path.exists():
         # A previous attempt may have died mid-lifecycle; remove its recorded pod by exact id.
         try:
@@ -1701,7 +1718,16 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         state = previous
         if state.get('request_id', rid) != rid:
             raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_uncertain')
-        if state.get('pod_id') or state.get('cleanup_uncertain') or (state.get('attempt_started_at') and not state.get('torn_down_at')):
+        active = state.get('pod_id') or state.get('cleanup_uncertain') or (
+            state.get('attempt_started_at') and not state.get('torn_down_at'))
+        if active and state.get('attempt_provider') == 'verda-fin03':
+            if fin03 is None:
+                raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_requires_reconciliation')
+            if state.get('input_dispatched') or state.get('execution_started'):
+                fin03.collect(job, state, output, lambda: _save_pod_state(state_path, state), recipe, current)
+                raise measurement_dispatch.OperationalHold('partial_measurement_requires_reconciliation')
+            resume_fin03 = True
+        elif active:
             if strands_e2b:
                 # Exact-order recovery authenticates the original provider journal.
                 raise measurement_dispatch.OperationalHold('gpu_pod_cleanup_requires_reconciliation')
@@ -1781,6 +1807,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     budget -= prior_spend
     if allocation_gate is not None:
         budget = min(budget, allocation_gate.max_new_usd)
+    if resume_fin03:
+        # The saved term was already charged in full. A restart cannot create a new lease.
+        budget = state['attempt_reserved_upper_bound_usd']
     if budget <= 0:
         raise measurement_dispatch.OperationalHold("gpu_pod_budget_exhausted")
     ttl_cap = _order_ttl_cap(job_dir, recipe)
@@ -1826,7 +1855,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         run_error: Exception | None = None
         quote_budget = {'remaining': 2}
         provider_index = 0  # advances only after a capacity miss; the attempt budget below is unchanged
-        single_attempt = catalogue_readiness is not None or strands_e2b or scoped or (
+        single_attempt = fin03 is not None or catalogue_readiness is not None or strands_e2b or scoped or (
             rid == '3687485f-5a51-4964-bd9a-73973f3494d7' and allocation_gate is not None)
         if single_attempt:
             max_attempts = 1
@@ -1837,7 +1866,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         for attempt in range(max_attempts):
             gpu_choice = candidates[attempt % len(candidates)]
             run_spend = state.get('spent_upper_bound_usd', 0.0) - prior_spend
-            remaining = min(budget - run_spend, cap - state.get('spent_upper_bound_usd', 0.0))
+            remaining = budget if resume_fin03 else min(budget - run_spend, cap - state.get('spent_upper_bound_usd', 0.0))
             if remaining <= 0:
                 raise measurement_dispatch.OperationalHold('gpu_pod_budget_exhausted')
             ttl = min(ttl_cap, remaining / _attempt_rate(recipe, job_dir),
@@ -1852,7 +1881,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                                    current['profile']['inputs']['jevbench']['count'], pre_upload_gate, allocation_gate, runtime_preflight,
                                    job_dir=job_dir, image_context_provider=image_context_provider, weights_streamer=weights_streamer, native_code_archive=code_tar, candidate_pins=current,
                                    catalogue_readiness=catalogue_readiness, public_staging_path=public_staging_path,
-                                   catalogue_selected=catalogue_selected, starlord_v24_repeat=starlord_v24_repeat)
+                                   catalogue_selected=catalogue_selected, starlord_v24_repeat=starlord_v24_repeat, fin03=fin03)
                 break
             except PodCapacityError as exc:
                 _note_capacity_offer(state, chain[provider_index % len(chain)], gpu_choice, exc)
@@ -1918,7 +1947,13 @@ def run(*args, **kwargs):
     Strands) runs on the original accounting those authorities are written against, whatever the config says."""
     config = caps()
     with paid_lane_caps.pinned(_original_caps(config) if kwargs.get('allocation_gate') is not None else config):
-        return _run(*args, **kwargs)
+        if kwargs.get('fin03') is None:
+            return _run(*args, **kwargs)
+        rid = str(uuid.UUID(args[0] if args else kwargs['rid']))
+        PODS_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with (PODS_DIR / f'{rid}.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return _run(*args, **kwargs)
 
 
 run.__name__ = run.__qualname__ = 'run'
