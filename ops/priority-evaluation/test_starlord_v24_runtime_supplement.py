@@ -110,11 +110,13 @@ class RepeatAdmissionTests(unittest.TestCase):
             'model': 'starlord', 'endpoint': 'http://127.0.0.1:8000',
         }
         shape = native_owner._recipe_shape(self.recipe, keep_weight_names=True)
-        self.enterContext(patch.object(v24, 'RECIPE_SHAPE_SHA', hashlib.sha256(
+        patches = contextlib.ExitStack()
+        self.addCleanup(patches.close)
+        patches.enter_context(patch.object(v24, 'RECIPE_SHAPE_SHA', hashlib.sha256(
             json.dumps(shape, sort_keys=True).encode()).hexdigest()))
         # Unit fixture pins from our own source. The precedent replay checks the shipped pins separately.
         spec = supplement_admission.FAMILIES[v24.FAMILY]
-        self.enterContext(patch.dict(supplement_admission.FAMILIES, {v24.FAMILY: {
+        patches.enter_context(patch.dict(supplement_admission.FAMILIES, {v24.FAMILY: {
             **spec, 'files': {'model/config.json': self.weights['config.json']},
             'tree': ('model/inference', supplement_admission.tree_sha256(self.source, 'model/inference')),
         }}))
@@ -184,13 +186,13 @@ class RepeatAdmissionTests(unittest.TestCase):
         self.assertTrue(autopickup.native_owner_due(self.job.name, native_owner.STARLORD_REPEAT_HOLD))
 
     def test_pod_runner_requires_admission_and_native_wrapper_before_input_reads(self):
-        pins = self.enterContext(patch.object(pod_runner.measurement_dispatch, 'pins'))
-        with self.assertRaisesRegex(pod_runner.measurement_dispatch.OperationalHold, 'runtime_supplement_unaccepted'):
-            pod_runner.run(self.job.name, self.job, self.recipe, self.root / 'out', {}, 20)
-        self.freeze()
-        with self.assertRaisesRegex(pod_runner.measurement_dispatch.OperationalHold, native_owner.STARLORD_REPEAT_HOLD):
-            pod_runner.run(self.job.name, self.job, self.recipe, self.root / 'out', {}, 20)
-        pins.assert_not_called()
+        with patch.object(pod_runner.measurement_dispatch, 'pins') as pins:
+            with self.assertRaisesRegex(pod_runner.measurement_dispatch.OperationalHold, 'runtime_supplement_unaccepted'):
+                pod_runner.run(self.job.name, self.job, self.recipe, self.root / 'out', {}, 20)
+            self.freeze()
+            with self.assertRaisesRegex(pod_runner.measurement_dispatch.OperationalHold, native_owner.STARLORD_REPEAT_HOLD):
+                pod_runner.run(self.job.name, self.job, self.recipe, self.root / 'out', {}, 20)
+            pins.assert_not_called()
 
     def test_synthetic_native_run_checks_network_cut_before_upload(self):
         self.freeze()
