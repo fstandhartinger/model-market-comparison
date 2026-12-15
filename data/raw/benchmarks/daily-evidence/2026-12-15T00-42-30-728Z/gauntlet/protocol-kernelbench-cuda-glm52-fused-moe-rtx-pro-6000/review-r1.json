@@ -1,0 +1,23 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently verify the row's canonical hash or the packet's owner-executed hashing/transport; relied on specified row binding sha256=69efa0288e2ba57f087fce1facaca9407a3cd212674650211765da1900754695.",
+    "The row's scoring 'unit' is 'percent of roofline' and 'range' is [0,null]; the served value-scale summary reports 32 finite values ranging 4.11 to 14.4 (percent of roofline), consistent with the row's unit and low-bound 0; upper bound null is unbounded and never contradicted.",
+    "Activity summary reports 14 added, 0 changed, 0 removed peak_fraction values, supporting status:'active' per criterion c2.",
+    "SPEC.md and board page confirm the protocol publishes no separate release identifier for this board; 'version_status':'published' treats 'rtx-pro-6000' as the published hardware identifier, which is not contradicted by the sources; deeper intent of this field is a documented design decision, not verifiable from the captured text alone.",
+    "The row describes the four-problem deck and scoring rules referencing SPEC.md quotes; the sources excerpt shows three problems (01,02,03) with problem 04 retired, which the row notes as part of its own scoring context; the protocol continuity check (c1) considers the board identity and metric continuity, which are established."
+  ],
+  "missing_evidence": [],
+  "verdict_detail": "All required criteria c1 and c2 checked. Row fields and supporting evidence are consistent with the primary sources. No mismatches or missing relevant evidence found."
+}

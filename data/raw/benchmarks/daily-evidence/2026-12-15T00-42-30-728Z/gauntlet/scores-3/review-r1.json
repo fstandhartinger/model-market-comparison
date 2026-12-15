@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "ad9a66addf507e6f654da42a5726db24ec626102d2e59ee26a6c67bda72f3e8f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "benchmark_id / benchmark version in row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+      "evidence": "Primary source Table 6 labels the row only as 'Aider-Polyglot (Acc.)' and contains no version, snapshot date, or dataset identifier. The artifact's benchmark_id includes 'snapshot-2026-09-10', which is absent from the supplied primary evidence, so the claimed benchmark version cannot be verified.",
+      "repair": "Provide source evidence supporting the 'snapshot-2026-09-10' version/snapshot, or remove the unsupported snapshot from benchmark_id and adjust the row id if the required identity permits; otherwise explicitly mark the benchmark version as unknown."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The subject.source_id contains 'December 2024 update'; the primary evidence does not explicitly say 'December 2024 update', but the arXiv identifier 2412.19437 and paper content imply a December 2024 DeepSeek-V3 release. This is a wording/date nuance, not a numeric mismatch.",
+    "I cannot execute hash verification, transport checks, or qualification checks; these are owner-side limitations and not treated as missing source evidence."
+  ],
+  "missing_evidence": [
+    "Aider-Polyglot benchmark version/snapshot identifier (specifically 'snapshot-2026-09-10') claimed in benchmark_id but not present in the primary source evidence."
+  ]
+}

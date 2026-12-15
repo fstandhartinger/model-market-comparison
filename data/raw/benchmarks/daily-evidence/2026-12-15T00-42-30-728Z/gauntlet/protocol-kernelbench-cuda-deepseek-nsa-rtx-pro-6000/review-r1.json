@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+      "severity": "major",
+      "location": "version_guard",
+      "evidence": "SPEC.md (source 3) states problem 04 was retired 2026-11-09 and the deck stays at three; leaderboard.json (source 2) lists only problems 01,02,03. The row's version_guard claims 'the problem must stay in the stated four-problem deck,' which contradicts the current protocol.",
+      "repair": "Change version_guard to reference the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) and remove the 'four-problem' statement."
+    },
+    {
+      "id": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+      "severity": "blocker",
+      "location": "notes",
+      "evidence": "Notes assert problem 04 cells persist: a 'bug' muse/muse-spark-1.3 [ultra] cell on 04 (0.2056), a 'reward_hack' deepseek-claude/deepseek-v4-pro cell on 04, and Opus 5 reaching 196.10% on 04. Source 2 has no problem 04; 0.2056 is the peak_fraction of codex/gpt-6.3-astra on problem 03 with annotation_verdict reward_hack; deepseek-v4-pro has no reward_hack; no 196.10% value appears (the maximum served is 136.19% on problem 02). These claims are unsupported and misattribute data.",
+      "repair": "Remove all problem-04 references from the notes, correct the reward_hack attribution to codex/gpt-6.3-astra on problem 03, and align any cross-check statements with the current three-problem leaderboard."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "We could not execute hash checks or transport/qualification verification; these are owner responsibilities and our inability to run them is a limitation, not missing source evidence.",
+    "version_status 'published' is inferred because the maintainer publishes a board/hardware identifier ('RTX PRO 6000 Blackwell Workstation') in leaderboard.json; the protocol does not explicitly use the words 'release', so we treated that identifier as the published release identifier for this board."
+  ],
+  "missing_evidence": []
+}

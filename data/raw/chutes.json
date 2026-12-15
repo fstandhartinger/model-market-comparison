@@ -1,6 +1,6 @@
 {
   "source": "Chutes — llm.chutes.ai/v1/models (first-party, public catalog)",
-  "collected_at": "2026-12-14",
+  "collected_at": "2026-12-15",
   "method": "scripts/fetch-chutes-catalog.mjs: one GET of the public catalog; prices are price.{input,output,input_cache_read}.usd per 1M tokens; curated model_name/provider_org carried over by exact tee_model_id; new ids marked mapping=derived. See chutes.method.md.",
   "models": [
     {
@@ -67,6 +67,27 @@
       "tee_model_id": "zai-org/GLM-5.1-TEE"
     },
     {
+      "model_name": "Ergo",
+      "input_per_1m_usd": 0.85,
+      "output_per_1m_usd": 2.65,
+      "cache_read_per_1m_usd": 0.028475,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "Amazon-FMR/Ergo-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Qwen3.5-27B",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.18,
+      "output_per_1m_usd": 1.5,
+      "cache_read_per_1m_usd": 0.045,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "Qwen/Qwen3.5-27B-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "GLM-5.3-Flash-UNCENSORED",
       "input_per_1m_usd": 0.165,
       "output_per_1m_usd": 0.55,
@@ -88,37 +109,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Qwen3.6-27B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.249,
-      "output_per_1m_usd": 2.43,
-      "cache_read_per_1m_usd": 0.09462,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "Qwen/Qwen3.6-27B-TEE"
-    },
-    {
-      "model_name": "Qwen3.5-27B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.18,
-      "output_per_1m_usd": 1.5,
-      "cache_read_per_1m_usd": 0.045,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "Qwen/Qwen3.5-27B-TEE",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "Ergo",
-      "input_per_1m_usd": 0.85,
-      "output_per_1m_usd": 2.65,
-      "cache_read_per_1m_usd": 0.028475,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "Amazon-FMR/Ergo-TEE",
-      "mapping": "derived"
-    },
-    {
       "model_name": "Inkling-2-Mini",
       "input_per_1m_usd": 0.0241,
       "output_per_1m_usd": 0.0965,
@@ -127,6 +117,16 @@
       "confidential_compute": true,
       "tee_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
       "mapping": "derived"
+    },
+    {
+      "model_name": "Qwen3.6-27B",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.249,
+      "output_per_1m_usd": 2.43,
+      "cache_read_per_1m_usd": 0.09462,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "Qwen/Qwen3.6-27B-TEE"
     },
     {
       "model_name": "Kimi K3",
@@ -161,17 +161,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4-Pro-0813",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.85,
-      "output_per_1m_usd": 2.65,
-      "cache_read_per_1m_usd": 0.15,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-      "mapping": "derived"
-    },
-    {
       "model_name": "GLM-5.2-Fast",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 2.45,
@@ -183,6 +172,17 @@
       "mapping": "derived"
     },
     {
+      "model_name": "DeepSeek-V4-Pro-0813",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.85,
+      "output_per_1m_usd": 2.65,
+      "cache_read_per_1m_usd": 0.15,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "mapping": "derived"
+    },
+    {
       "model_name": "GLM-5.3",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 1.225,
@@ -191,6 +191,17 @@
       "context_length": 1048576,
       "confidential_compute": false,
       "tee_model_id": "zai-org/GLM-5.3",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-Flash-1214",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.35,
+      "output_per_1m_usd": 1.4,
+      "cache_read_per_1m_usd": 0.049,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE",
       "mapping": "derived"
     },
     {
@@ -248,9 +259,11 @@
       "mapping": "derived"
     }
   ],
-  "response_sha256": "60c6309e706804b797906c12ac68509e7574c27efd75733bde016bb3261d5fdd",
+  "response_sha256": "5348f6ba4edf3c9c08adb6ecc2cd6af6ff3d55110547941a8b26fc56af270dd7",
   "diff": {
-    "added": [],
+    "added": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE"
+    ],
     "removed": [],
     "price_changed": []
   },

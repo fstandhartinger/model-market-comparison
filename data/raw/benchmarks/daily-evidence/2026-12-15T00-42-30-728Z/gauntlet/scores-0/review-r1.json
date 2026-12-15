@@ -1,0 +1,21 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "03b07b85973f715bda2d0a724468e31b34a4fc03b2d70d6075bad61bba0e1c25",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Unit 'percent' for TAU2-Retail/Airline/Telecom is inferred from TAU-bench semantics; the captured README table prints bare numbers (e.g., 71.9) without '%' signs, so the unit is not literally stated in primary evidence.",
+    "Source published_at is null because the README primary evidence contains no explicit publication date; the row faithfully records null and retrieved_at matches the source record.",
+    "I am a read-only critic and cannot recompute SHA-256 hashes or re-execute transport/qualification checks; owner-performed hash/qualification results are accepted as binding."
+  ],
+  "missing_evidence": []
+}

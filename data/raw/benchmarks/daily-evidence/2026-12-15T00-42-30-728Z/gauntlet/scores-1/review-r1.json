@@ -1,0 +1,63 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "3fcc27cb9d61b92b65388b66a36387e3da9dc61734acd198cb461002e563c1cf",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 6,
+  "findings": [
+    {
+      "id": "row1-benchmark-version",
+      "severity": "major",
+      "location": "benchmark_id for vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 1 text only says 'SWE-bench Verified' (e.g. 'reaches 72.2% on SWE-bench Verified'); no occurrence of 'snapshot-2026-09-10'. Candidate benchmark_id 'swe-bench-verified::snapshot-2026-09-10' adds an unsupported version.",
+      "repair": "Either set benchmark_id to source-supported 'swe-bench-verified' or add primary evidence that identifies snapshot-2026-09-10."
+    },
+    {
+      "id": "row2-benchmark-version",
+      "severity": "major",
+      "location": "benchmark_id for vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 2 text only says 'SWE-bench Verified' (e.g. 'Devstral Small 2 scores 68.0% on SWE-bench Verified'); no occurrence of 'snapshot-2026-09-10'. Candidate benchmark_id 'swe-bench-verified::snapshot-2026-09-10' adds an unsupported version.",
+      "repair": "Either set benchmark_id to source-supported 'swe-bench-verified' or add primary evidence that identifies snapshot-2026-09-10."
+    },
+    {
+      "id": "row1-source-date",
+      "severity": "major",
+      "location": "source.published_at for vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 1 header shows 'December 9, 2025'; candidate source.published_at is null, so the required source date is not recorded.",
+      "repair": "Set published_at (or equivalent source-date field) to 2025-12-09 from the article header."
+    },
+    {
+      "id": "row2-source-date",
+      "severity": "major",
+      "location": "source.published_at for vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 2 header shows 'December 9, 2025'; candidate source.published_at is null, so the required source date is not recorded.",
+      "repair": "Set published_at (or equivalent source-date field) to 2025-12-09 from the article header."
+    },
+    {
+      "id": "row1-model-identifier",
+      "severity": "major",
+      "location": "subject.source_id and subject.model_id for vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 1 names the model as 'Devstral 2' with 123B and the model card shows 'devstral-2512'; it does not contain 'mistralai/Devstral-2-123B-Instruct-2512' or 'devstral-2-123b::default'. Exact checkpoint identity is unsupported.",
+      "repair": "Use only source-verified identity (Devstral 2 / 123B) or supply evidence for the exact source_id and model_id."
+    },
+    {
+      "id": "row2-model-identifier",
+      "severity": "major",
+      "location": "subject.source_id and subject.model_id for vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "SOURCE 2 names the model as 'Devstral Small 2' with 24B; it does not contain 'mistralai/Devstral-Small-2-24B-Instruct-2512' or 'devstral-small-2::default'. Exact checkpoint identity is unsupported.",
+      "repair": "Use only source-verified identity (Devstral Small 2 / 24B) or supply evidence for the exact source_id and model_id."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Unable to recompute SHA-256 hashes; owner-verified hashes accepted per instructions.",
+    "The suffixes '::snapshot-2026-09-10' and '::default' are not present in the source pages and their exact meaning is unclear.",
+    "Model identifiers such as 'Instruct-2512' may come from an external catalog not supplied in the packet; this could not be confirmed."
+  ],
+  "missing_evidence": []
+}

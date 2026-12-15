@@ -1,0 +1,25 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "f02516f890610f01c53c3f5cb64240223e2793ed307301f113e761579606212e",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "benchmark_id / row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+      "evidence": "Primary source (arXiv 2412.19437v2, PDF page 31, Table 6) lists 'SWE-Bench Verified' with no snapshot/version. The artifact sets benchmark_id 'swe-bench-verified::snapshot-2026-09-10' and protocol omits any source for that snapshot date. The required row id includes the snapshot, but the source does not support it.",
+      "repair": "Remove the 'snapshot-2026-09-10' suffix from benchmark_id (or set to null) unless a primary source explicitly states that version; if retention is required, document the source of the snapshot in the packet."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Hash verification and transport/qualification checks are not executable in this read-only review; owner-side hashes are trusted as given."
+  ],
+  "missing_evidence": []
+}
