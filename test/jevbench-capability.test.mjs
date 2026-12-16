@@ -105,7 +105,7 @@ test('CR-169 / D207: the ⓘ trigger is a small inline glyph that does not stret
 test('CR-169 follow-up: long names keep their ⓘ trigger visible', () => {
   // On a 390 px phone the name ellipsis also clipped the trigger, so rows with long names had no tap target.
   const source = readFileSync(path.join(root, 'components/JevCapabilityRanking.tsx'), 'utf8');
-  const nameCell = source.match(/<span className="col-start-2 row-start-1([^"]*)"[^>]*>\s*<span className="([^"]*)">\s*<span className="[^"]*" data-bh-jev-capability-name=[\s\S]*?<\/span>\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?<JevCapabilityTip /);
+  const nameCell = source.match(/<span className="col-start-2 row-start-1([^"]*)"[^>]*>\s*<span className="([^"]*)">\s*<span className="[^"]*" data-bh-jev-capability-name=[\s\S]*?<\/span>\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?(?:\{cleanRows && <UseModelEntry[^>]*\/>\}\s*)?<JevCapabilityTip /);
   assert.ok(nameCell, 'the ⓘ trigger is a sibling of the name, not inside it');
   assert.doesNotMatch(nameCell[1], /truncate/, 'the cell that holds the trigger does not clip it');
   assert.doesNotMatch(nameCell[2], /truncate/, 'the name line does not clip it either');

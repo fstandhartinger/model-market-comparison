@@ -184,6 +184,7 @@ test('CR-254 every text detail branch and shared leaderboard surface includes th
 
 // Render the actual shared client table/chart using React SSR; only Next's Link is adapted.
 const sharedAliases = {
+  './JevCapabilityTip': await compileReactModule(file('../components/JevCapabilityTip.tsx')),
   'next/link': linkStub,
   './BaseModelDisplay': await compileReactModule(componentUrl),
   // CR-439: the shared latency cell (measured value + labelled estimate) is imported by the board table.
@@ -258,4 +259,14 @@ test('CR-254 Image Capability tooltips render scoped provenance and citations fo
     assert.ok(html.includes(`data-bh-base-model-tip="${row.key}"`), row.key);
     for (const source of baseModelFor('imagejevbench', row.key).sources) assert.ok(html.includes(source.url.replaceAll('&', '&amp;')), row.key);
   }
+});
+
+test('CR-1002 live Composite row shows a shared number and keeps metadata behind info', async () => {
+  const { artifact } = await readJevbenchV154Release();
+  const row = { ...jevV15BoardRow(artifact.systems[0]), priority_run: true, leader_status: { A: 'Tie' }, rank_note: 'Mapped with shared reference models.' };
+  const html = renderToStaticMarkup(React.createElement(JevScoreBar, { row, cleanRows: true, displayRank: '1' }));
+  assert.match(html, /data-bh-jev-row-number[^>]*>1<\/span>/);
+  assert.match(html, /aria-label="Details for /);
+  assert.match(html, /Mapped with shared reference models\./);
+  assert.doesNotMatch(html, /data-bh-jev-leader-status=|data-bh-jev14-priority-run=|is-partial/);
 });
