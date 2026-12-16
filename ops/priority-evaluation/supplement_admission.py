@@ -351,25 +351,24 @@ def generator_hint(job_dir: Path | str) -> str:
     evaluations_root = Path(job_dir).parent
     spec = FAMILIES[record['family']]
     if 'prompt_pins' in spec:
+        exact_revision = 'revision' in spec
         shapes = native_owner.precedent_shapes(
-            evaluations_root, record['precedent_order'], *spec['prompt_pins'], keep_weight_names=True)
+            evaluations_root, record['precedent_order'], *spec['prompt_pins'],
+            keep_weight_names=True, keep_weight_pins=exact_revision)
         if shapes is None:
             return ''
-        exact_recipe_note = ""
-        if 'revision' in spec:
-            exact_recipe_note = (
-                "The full recipe must match the pinned precedent. If small non-LFS configuration files are "
-                "absent from the sparse checkout, hash the matching local Git blobs listed in TREE-LISTING-model.json "
-                "without hydrating from the network. "
-            )
+        weight_note = (
+            "Use the file digests shown below. The host matched this order to the exact reviewed repository, "
+            "commit and tree, including files absent from the source packet. "
+            if exact_revision else
+            "Fill every file digest from this order's host source and weight pins. "
+            "For tokenizer.json, use the LFS content digest from TREE-LISTING-model.json. "
+        )
         return (f"\nThe host matched this order's fetched repository and stack to the reviewed "
                 f"`{record['family']}` supplement. Use this pinned recipe and `gpu_pod` for the text benchmark. "
                 "Keep the exact recipe fields and the entire weight filename set shown below. Fill the code "
-                "commit/tree from this order's model fetch receipt, and the weights revision and every file digest "
-                "from this order's host source and weight pins. For tokenizer.json, use the LFS content digest "
-                "from TREE-LISTING-model.json. " + exact_recipe_note +
-                "Use this order's pricing review. All ordinary source "
-                "review and paid launch checks still apply.\n" + shapes)
+                "commit/tree and weights revision from this order's model fetch receipt. " + weight_note +
+                "Use this order's pricing review. All ordinary source review and paid launch checks still apply.\n" + shapes)
     precedent = evaluations_root / record['precedent_order'] / 'trusted-runner'
     shapes = []
     for name in ('POD-RECIPE.json', 'RUNTIME.json'):

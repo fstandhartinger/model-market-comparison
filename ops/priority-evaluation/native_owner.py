@@ -421,7 +421,7 @@ def _precedent_shapes(family: str, evaluations_root: Path | str) -> str | None:
 
 
 def precedent_shapes(evaluations_root: Path | str, order: str, recipe_sha: str, runtime_sha: str,
-                     *, keep_weight_names: bool = False) -> str | None:
+                     *, keep_weight_names: bool = False, keep_weight_pins: bool = False) -> str | None:
     """Read and sanitize a separately pinned pair of precedent files."""
     shapes = []
     try:
@@ -437,9 +437,23 @@ def precedent_shapes(evaluations_root: Path | str, order: str, recipe_sha: str, 
                     "a placeholder; only the host-pinned `image@sha256:` digest is kept" if name == "POD-RECIPE.json"
                     else "the previous order's prices are replaced by a placeholder")
             shaped = _recipe_shape(value, keep_weight_names=True) if keep_weight_names and shape is _recipe_shape else shape(value)
+            if keep_weight_pins and shape is _recipe_shape:
+                # The caller already bound this order to the exact reviewed
+                # repository and tree. The static generator cannot read Git
+                # objects omitted from its sparse source packet.
+                weights, = value['weights']
+                hashes = weights['sha256']
+                if not isinstance(hashes, dict) or not hashes or any(
+                    not re.fullmatch(r'[A-Za-z0-9_./-]{1,200}', path) or not re.fullmatch(r'[0-9a-f]{64}', digest)
+                    for path, digest in hashes.items()
+                ):
+                    return None
+                shaped['weights'][0]['sha256'] = hashes
+                note = ("file digests are for the host-matched exact fetched tree. Take the revision and "
+                        "code commit/tree from this order's model fetch receipt")
             shapes.append(f"Precedent `{name}` (host data, frozen, sha256 {digest[:12]}; {note}):\n```json\n"
                           + json.dumps(shaped, indent=2, sort_keys=True) + "\n```\n")
-    except (OSError, ValueError, TypeError, AttributeError, UnicodeError, RecursionError):
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, UnicodeError, RecursionError):
         return None
     return "".join(shapes)
 
@@ -597,6 +611,18 @@ and manifest on the pod.
         "The retired v1.5 profile is unavailable."
         if reviewed else "Confirm the generator's reason from trusted-runner/RUNTIME.json and PRICING-REVIEW.md."
     )
+    runtime_steps = """2. Runtime: a matching reviewed supplement with unchanged pins needs no PR: after step 3 freezes the recipe run
+   `fastlane-admit <order-id> <family> --basis <board id>` (add --dry-run first). A new or changed supplement needs a
+   CR + PR through the Benchmark Heaven merge queue (exact order ids, no wildcard, tests). Install with
+   ops/priority-evaluation/install-worker.sh from main.
+3. Write the hand-built bundle (POD-RECIPE, RUNTIME gpu_pod credential none, MEASUREMENT-META) into the order
+   trusted-runner/, freeze it with autopickup.freeze_runner_bundle, independent review -> review/NATIVE-SOURCE-REVIEW.md."""
+    if reason == STARLORD_4B_REPEAT_HOLD:
+        runtime_steps = """2. Verify the pinned CR-989 A100 build context and this order's exact public source and recipe.
+3. Reuse the reviewed frozen recipe and SUPPLEMENT-ADMISSION.json when present and valid. For a fresh preparation,
+   write the recipe, RUNTIME (gpu_pod, credential none), and MEASUREMENT-META into runner-prepare/trusted-runner.
+   Run supplement_admission.write_receipt on that preparation before autopickup.freeze_runner_bundle.
+   Obtain the independent source review for this order's freeze before the public smoke."""
     return f"""# Paid fast-lane order {ref} — native measurement owner (started automatically)
 
 You own this order end to end until the customer result is delivered (DELIVERED + RESULT.md + FINAL DONE).
@@ -619,12 +645,7 @@ Your board name also answers to @fastlane-eval-{ref}. Post on thread #11 that yo
 ## Plan
 1. {review_basis} Do not redo a clean source review that already passed
    (review/CODE-REVIEW.md), but do review any customer code you will run.
-2. Runtime: a matching reviewed supplement with unchanged pins needs no PR: after step 3 freezes the recipe run
-   `fastlane-admit <order-id> <family> --basis <board id>` (add --dry-run first). A new or changed supplement needs a
-   CR + PR through the Benchmark Heaven merge queue (exact order ids, no wildcard, tests); install with
-   ops/priority-evaluation/install-worker.sh from main.
-3. Write the hand-built bundle (POD-RECIPE, RUNTIME gpu_pod credential none, MEASUREMENT-META) into the order
-   trusted-runner/, freeze it with autopickup.freeze_runner_bundle, independent review -> review/NATIVE-SOURCE-REVIEW.md.
+{runtime_steps}
 4. Run the kit's packet check and use only public inputs for the smoke. Before production, compare the actual runtime
    and input digests with the exact frozen packet that passed review, and verify draw eligibility and one-use admission.
    Use the reviewed launcher, its eligible company cloud and the current sealed-data policy in

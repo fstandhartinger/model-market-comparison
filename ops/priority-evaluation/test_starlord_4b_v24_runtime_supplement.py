@@ -118,6 +118,22 @@ class RepeatAdmissionTests(unittest.TestCase):
         self.assertEqual(admitted['family'], supplement.FAMILY)
         autopickup.freeze_runner_bundle(self.job)
 
+    def test_static_generator_gets_weight_pins_without_precedent_commit_or_prices(self):
+        precedent = self.root / supplement.ORDER / 'trusted-runner'
+        precedent.mkdir(parents=True)
+        recipe, runtime = precedent / 'POD-RECIPE.json', precedent / 'RUNTIME.json'
+        recipe.write_text(json.dumps(self.recipe))
+        runtime.write_text(json.dumps({'jevbench': {'backend': 'gpu_pod', 'price_input_per_m': 1.23456789}}))
+        prompt_pins = tuple(hashlib.sha256(path.read_bytes()).hexdigest() for path in (recipe, runtime))
+        spec = supplement_admission.FAMILIES[supplement.FAMILY]
+        with patch.dict(spec, prompt_pins=prompt_pins):
+            hint = supplement_admission.generator_hint(self.job)
+            self.assertIn(self.recipe['weights'][0]['sha256']['model.safetensors'], hint)
+            self.assertNotIn(self.recipe['code']['commit'], hint)
+            self.assertNotIn('1.23456789', hint)
+            recipe.write_text('{}')
+            self.assertEqual(supplement_admission.generator_hint(self.job), '')
+
     def test_receipt_requires_exact_recipe_and_is_frozen_per_order(self):
         self.assertFalse(supplement.active(self.job, self.recipe))
         wrong = self.recipe | {'min_vram_gb': 80}
