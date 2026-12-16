@@ -12,7 +12,7 @@ export function middleware(req: NextRequest, event?: NextFetchEvent) {
     }
     // /go/* are first-party redirects (lib/use-go.mjs), not pages: they record their own click event and must not count as page loads.
     if (path.startsWith("/go/")) return NextResponse.next();
-    if (path === "/jev-models" || path === "/jev-models/v1.8.31" || path === "/jev-models/v1.8.34" || path === "/jev-models/v1.8.33" || path === "/jev-models/v1.8.32") {
+    if (path === "/jev-models" || path === "/jev-models/v1.8.31" || path === "/jev-models/v1.8.35" || path === "/jev-models/v1.8.34" || path === "/jev-models/v1.8.33" || path === "/jev-models/v1.8.32") {
       const epoch = req.nextUrl.searchParams.get("epoch");
       if (epoch === "e2" || epoch === "e1") {
         return NextResponse.redirect(epochRedirectUrl(req, epoch === "e2" ? `${path}/epoch-2` : path), 307);
@@ -44,7 +44,7 @@ export function middleware(req: NextRequest, event?: NextFetchEvent) {
   if (req.method === "OPTIONS") {
     return new NextResponse(null, { status: 204, headers: cors });
   }
-  if (path === "/api/jevbench/v1.8.34" || path === "/api/jevbench/v1.8.33" || path === "/api/jevbench/v1.8.32") {
+  if (path === "/api/jevbench/v1.8.35" || path === "/api/jevbench/v1.8.34" || path === "/api/jevbench/v1.8.33" || path === "/api/jevbench/v1.8.32") {
     const epoch = req.nextUrl.searchParams.get("epoch");
     if (epoch === "e2" || epoch === "e1") {
       const redir = NextResponse.redirect(epochRedirectUrl(req, epoch === "e2" ? `${path}/epoch-2` : path), 307);

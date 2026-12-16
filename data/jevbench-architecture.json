@@ -6603,6 +6603,46 @@
           }
         ]
       },
+      "forge-3-31b-v1-0": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": null,
+          "params": "3.31B",
+          "quant": null
+        },
+        "evidence": [
+          {
+            "url": "https://huggingface.co/devabuilds/forge-3.31B-fast/blob/3b7e3f9aba8244d7c5bc8d931a71502360b9ce8a/decoder/config.json",
+            "kind": "config.json",
+            "fact": "The pinned Qwen3_5TextModel decoder uses BF16, 24 layers and a vocabulary size of 248,320."
+          },
+          {
+            "url": "https://huggingface.co/devabuilds/forge-3.31B-fast/blob/3b7e3f9aba8244d7c5bc8d931a71502360b9ce8a/README.md",
+            "kind": "model-card",
+            "fact": "The model card names Torchcast Decision 4B v1.3.1 as the base."
+          }
+        ]
+      },
+      "forge-1-99b-v1-0": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": null,
+          "params": "1.99B",
+          "quant": null
+        },
+        "evidence": [
+          {
+            "url": "https://github.com/deva670/forge-1.99B/blob/27813ec66262519b7228409ddf336dc64ef7e3ff/decoder/config.json",
+            "kind": "config.json",
+            "fact": "The pinned Qwen3_5TextModel decoder uses BF16, 24 layers and a vocabulary size of 65,569."
+          },
+          {
+            "url": "https://github.com/deva670/forge-1.99B/blob/27813ec66262519b7228409ddf336dc64ef7e3ff/README.md",
+            "kind": "model-card",
+            "fact": "The model card names Torchcast Decision 4B v1.3.1 as the base."
+          }
+        ]
+      },
       "torchcast-decision-4b-v1.3": {
         "arch": "open-llm-decoder",
         "badges": {
