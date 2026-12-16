@@ -6,7 +6,7 @@ import ts from 'typescript';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
-  CTA_COPY, CTA_GO_PATH, CTA_TARGET_HREF, ctaDetailPage, ctaVariant,
+  CTA_COPY, CTA_GO_PATH, CTA_PREVIOUS_GO_PATH, CTA_TARGET_HREF, ctaDetailPage, ctaVariant,
 } from '../lib/jev-cta.mjs';
 import { handleUseGo, resolveTarget, SERVICE_UA } from '../lib/use-go.mjs';
 import { documentPageview } from '../lib/umami-pageview.mjs';
@@ -56,7 +56,7 @@ test('the CTA is a single static placement per page with the same destination in
         continue;
       }
       assert.match(html, new RegExp(`data-bh-jev-cta="${slot}"`));
-      assert.match(html, /href="\/go\/use\/reax-1\.4"/);
+      assert.match(html, /href="\/go\/use\/reax-1\.5"/);
       assert.match(html, /rel="nofollow noopener"/);
       assert.match(html, /referrerPolicy="no-referrer"/i);
       assert.match(html, /Decision Models is run by the same company as Benchmark Heaven/);
@@ -78,7 +78,7 @@ test('native navigation counts the box identically for any referrer, with no req
     assert.equal(sent.length, 1);
     const body = JSON.parse(sent[0].init.body);
     assert.equal(body.payload.url, '/jev-cta');
-    assert.deepEqual(body.payload.data, { model: 'reax-1.4', target: 'cta' });
+    assert.deepEqual(body.payload.data, { model: 'reax-1.5', target: 'cta' });
     assert.doesNotMatch(sent[0].init.body, /fixture|203\.0\.113\.10/);
     assert.deepEqual(sent[0].init.headers, {
       'content-type': 'application/json', 'user-agent': SERVICE_UA,
@@ -87,13 +87,23 @@ test('native navigation counts the box identically for any referrer, with no req
   }
 });
 
+test('the former REAX 1.4 link still resolves to the current box destination and counts the same way', () => {
+  const sent = [];
+  const response = handleUseGo(new Request(`http://localhost:3000${CTA_PREVIOUS_GO_PATH}`, {
+    headers: { 'user-agent': CHROME, 'x-forwarded-host': 'benchmarkheaven.com' },
+  }), { website: 'site-id', log: () => {}, fetchImpl: async (url, init) => { sent.push({ url, init }); return new Response('ok'); } });
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get('location'), CTA_TARGET_HREF);
+  assert.equal(JSON.parse(sent[0].init.body).payload.url, '/jev-cta');
+});
+
 test('privacy opt-outs follow the same tagged route without a click event', () => {
   for (const headers of [{ 'sec-gpc': '1' }, { dnt: '1' }]) {
     const { response, sent } = run(origin + '/jev-models/api', headers);
     assert.equal(response.headers.get('location'), CTA_TARGET_HREF);
     assert.equal(sent.length, 0);
   }
-  assert.match(CTA_TARGET_HREF, /[?&]ref=jevbench&.*utm_campaign=bh-use-button&.*utm_content=reax-1\.4$/);
+  assert.match(CTA_TARGET_HREF, /[?&]ref=jevbench&.*utm_campaign=bh-use-button&.*utm_content=reax-1\.5$/);
 });
 
 test('wording rules: Jev-compatible, no rank/score claims, no endorsement by the Decision Index, our models are never called Jev', () => {
@@ -101,9 +111,9 @@ test('wording rules: Jev-compatible, no rank/score claims, no endorsement by the
   assert.match(words, /Jev-compatible/);
   assert.ok(words.includes('never affects scores or ranks'), 'the disclosure keeps the existing independence sentence');
   assert.doesNotMatch(words.replace('never affects scores or ranks', ''), /#\s?1\b|number one|\bbest\b|top[- ]?\d|rank|score|index|leaderboard|\bfree\b|cheapest|fastest/i);
-  assert.doesNotMatch(words.replace(/REAX 1\.4/g, ''), /\d/, 'no numbers except the model name');
-  assert.equal(CTA_COPY.headline, 'REAX 1.4 on Decision Models');
-  assert.doesNotMatch(renderDetail('amber-4b').replace(/reax-1\.4|REAX 1\.4/g, ''), /\b(?:Jev 1|our Jev|Jev model)\b/);
+  assert.doesNotMatch(words.replace(/REAX 1\.5/g, ''), /\d/, 'no numbers except the model name');
+  assert.equal(CTA_COPY.headline, 'REAX 1.5 on Decision Models');
+  assert.doesNotMatch(renderDetail('amber-4b').replace(/reax-1\.5|REAX 1\.5/g, ''), /\b(?:Jev 1|our Jev|Jev model)\b/);
 });
 
 test('detail pages use canonical slugs and omit REAX model pages', () => {
