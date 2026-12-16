@@ -1,7 +1,7 @@
 {
   "source": "Nebius Token Factory — tokenfactory.nebius.com/api/public/models_info (first-party, public catalog)",
   "region": "mixed (eu-north1 / eu-west2 / us-central1 / uk-south1)",
-  "collected_at": "2026-12-15",
+  "collected_at": "2026-12-16",
   "listing_url": "https://tokenfactory.nebius.com/models",
   "method": "scripts/fetch-nebius-catalog.mjs: one GET of the public catalog (allowed by robots.txt); prices are flavors[].input/output_price_per_million_tokens in native USD; region from flavors[].regions[].country_code (EU member state → eu, US → us, UK → uk); non-chat types and zero-output-price rows (embeddings) omitted; curated model_name/provider_org carried over by exact model_id; new ids marked mapping=derived; catalog status kept per row. See nebius.method.md.",
   "models": [
@@ -250,14 +250,14 @@
       "provider_org": "Z.ai",
       "input_per_1m_usd": 1.4,
       "output_per_1m_usd": 4.4,
-      "region": "us",
+      "region": "eu",
       "model_id": "zai-org/GLM-5.4",
       "context_length": 1048576,
       "status": "active",
-      "notes": "flavor: cheap; served region: us-north1 (US); id zai-org/GLM-5.4"
+      "notes": "flavor: cheap; served region: eu-south1 (ES); id zai-org/GLM-5.4"
     }
   ],
-  "response_sha256": "7043854f282011e815275493850d4ddc3681e4d5ea5508f6f5e1a67d529bc51b",
+  "response_sha256": "d11ad7e355f738626119380e689b65b1de062828b3fcad7469980def212bb942",
   "skipped": [
     "Qwen/Qwen3-Embedding-8B"
   ],
@@ -265,6 +265,8 @@
     "added": [],
     "removed": [],
     "price_changed": [],
-    "region_changed": []
+    "region_changed": [
+      "zai-org/GLM-5.4"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "source": "GitHub Copilot (current usage-based billing plus annual-plan legacy request billing)",
-  "collected_at": "2026-12-15",
-  "method": "scripts/fetch-github-copilot-catalog.mjs (2026-12-15): current_models[] = the intersection of the supported-models catalog table (https://docs.github.com/en/copilot/reference/ai-models/supported-models) and the per-token pricing tables (https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), matched by exact name after footnote markers are removed; Default and Long context tiers are folded into one row (long_context carries the threshold and higher price); promotion end dates come from the pricing footnotes. models[] = the legacy annual-plan multiplier table (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans) with effective USD per request = multiplier × per_premium_request_usd; the page's \"subject to change\" list sets the note. Plan allowances (plans[]) are documented on separate billing pages and keep plans_checked_at. See github-copilot.method.md.",
+  "collected_at": "2026-12-16",
+  "method": "scripts/fetch-github-copilot-catalog.mjs (2026-12-16): current_models[] = the intersection of the supported-models catalog table (https://docs.github.com/en/copilot/reference/ai-models/supported-models) and the per-token pricing tables (https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), matched by exact name after footnote markers are removed; Default and Long context tiers are folded into one row (long_context carries the threshold and higher price); promotion end dates come from the pricing footnotes. models[] = the legacy annual-plan multiplier table (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans) with effective USD per request = multiplier × per_premium_request_usd; the page's \"subject to change\" list sets the note. Plan allowances (plans[]) are documented on separate billing pages and keep plans_checked_at. See github-copilot.method.md.",
   "pricing_model": "ai_credits_per_token_with_legacy_per_premium_request",
   "ai_credit_usd": 0.01,
   "per_premium_request_usd": 0.04,
@@ -253,16 +253,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Claude Fable 5",
-      "provider_org": "Anthropic",
-      "release_status": "GA",
-      "category": "Powerful",
-      "input_per_1m_usd": 10,
-      "cached_input_per_1m_usd": 1,
-      "cache_write_per_1m_usd": 12.5,
-      "output_per_1m_usd": 50
-    },
-    {
       "model_name": "Claude Fable 5.1",
       "provider_org": "Anthropic",
       "release_status": "GA",
@@ -364,27 +354,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Gemini 3.8 Flash",
-      "provider_org": "Google",
-      "release_status": "GA",
-      "category": "Versatile",
-      "input_per_1m_usd": 0.75,
-      "cached_input_per_1m_usd": 0.075,
-      "output_per_1m_usd": 3.75,
-      "promotion_ends_at": "2026-12-31",
-      "notes": "Official promotional token rates through December 31, 2026; no post-promotion rate inferred."
-    },
-    {
-      "model_name": "Gemini 4 Argon",
-      "provider_org": "Google",
-      "release_status": "GA",
-      "category": "Powerful",
-      "input_per_1m_usd": 4,
-      "cached_input_per_1m_usd": 0.2,
-      "output_per_1m_usd": 20,
-      "mapping": "derived"
-    },
-    {
       "model_name": "Gemini 4 Carbon",
       "provider_org": "Google",
       "release_status": "GA",
@@ -453,22 +422,17 @@
       "output_per_1m_usd": 15
     },
     {
-      "model_name": "Grok 4.5",
-      "provider_org": "xAI",
+      "model_name": "Kimi K3.1 Pro",
+      "provider_org": "Moonshot AI",
       "release_status": "GA",
-      "category": "Versatile",
+      "category": "Powerful",
       "input_per_1m_usd": 2,
-      "cached_input_per_1m_usd": 0.5,
-      "output_per_1m_usd": 6,
-      "long_context": {
-        "input_per_1m_usd": 4,
-        "cached_input_per_1m_usd": 1,
-        "output_per_1m_usd": 12,
-        "threshold_input_tokens_gt": 200000
-      }
+      "cached_input_per_1m_usd": 0.2,
+      "output_per_1m_usd": 10,
+      "mapping": "derived"
     },
     {
-      "model_name": "Grok 4.6",
+      "model_name": "Grok 4.5",
       "provider_org": "xAI",
       "release_status": "GA",
       "category": "Versatile",
@@ -564,6 +528,31 @@
   ],
   "plans_checked_at": "2026-09-24",
   "retirement_history": [
+    {
+      "name": "Claude Fable 5",
+      "retirement_date": "2026-12-14",
+      "alternative": "Latest Claude Fable model"
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "retirement_date": "2026-12-14",
+      "alternative": "Latest Claude Haiku model"
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "retirement_date": "2026-12-14",
+      "alternative": "Gemini 4 Hydrogen"
+    },
+    {
+      "name": "Gemini 4 Argon",
+      "retirement_date": "2026-12-14",
+      "alternative": "Gemini 4 Carbon"
+    },
+    {
+      "name": "Grok 4.6",
+      "retirement_date": "2026-12-14",
+      "alternative": "Latest Grok model"
+    },
     {
       "name": "Claude Opus 4.8 (fast mode) (preview)",
       "retirement_date": "2026-11-30",
@@ -795,17 +784,25 @@
     "Claude Sonnet 4"
   ],
   "retirement_overlap": [
+    "Claude Haiku 4.5 (2026-12-14)",
     "Claude Opus 4.8 (2026-11-16)",
     "Claude Sonnet 4.6 (2026-09-01)"
   ],
   "response_sha256": {
-    "supported": "904ade4fb94b8ddcfc4c06d6929b6f55e408fbb0e535a210b9ec0fbbdee49f8c",
-    "pricing": "78fe884fb0f63c539a60e142fadab051b57dca36271c8620cd5877ebe12cf1e1",
-    "multipliers": "84fea559550b782cfb0bd713f9a43345fc95a172ffd3cdae41df0c97a93a241c"
+    "supported": "839b004da0c9a850e5aea3cf9ee12d554c17be74246da751f2cb9d452f5caaf9",
+    "pricing": "6fbba81b1ce49c4a3b006bd763113622aaaf00d51ce4630b0555db5e8094f455",
+    "multipliers": "82e872f1322605c2201be4936f06cd2a1942ead8a3131940d5031475d76e4ecf"
   },
   "diff": {
-    "current_added": [],
-    "current_removed": [],
+    "current_added": [
+      "Kimi K3.1 Pro"
+    ],
+    "current_removed": [
+      "Claude Fable 5",
+      "Gemini 3.8 Flash",
+      "Gemini 4 Argon",
+      "Grok 4.6"
+    ],
     "current_price_changed": [],
     "legacy_added": [],
     "legacy_removed": [],

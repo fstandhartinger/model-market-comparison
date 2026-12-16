@@ -1,0 +1,34 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "352c09bbeab3a3a65621680fc3e7c2db1a1895f8472ed9dc732edb7ebc245a85",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "c1"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 source.published_at",
+      "evidence": "Artifact sets published_at=null, but SOURCE 1 (same sha256) visibly shows a publication date: 'Introducing: Devstral 2 and Mistral Vibe CLI. December 9, 2025 By Mistral'. Criterion c1 requires verifying the source date; an evidenced date is recorded as null.",
+      "repair": "Set published_at to 2025-12-09 per the dated byline in the captured page; otherwise document explicitly why the byline date is not treated as the publication date."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 source.published_at",
+      "evidence": "Artifact sets published_at=null, but SOURCE 2 (same sha256) shows the same dated byline: 'December 9, 2025 By Mistral'. Criterion c1 requires verifying the source date.",
+      "repair": "Set published_at to 2025-12-09 per the captured page byline, or document the reason it is left null."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash binding not executable here: row sha256 values and source sha256 (3c0ceb99dbe5109b160e6ee430de7f7a45d118e1f416caaf5f030e3666cd1e09, consistent across artifact field and packet header) are taken as given; transport/qualification checks are executed separately by the owner.",
+    "benchmark_id suffix 'snapshot-2026-09-10' is treated as the internal immutable dataset-snapshot label for SWE-bench Verified, not a vendor-claimed measurement version; the source evidences only 'SWE-bench Verified' with no dated snapshot, which cannot be confirmed from the page text.",
+    "subject.source_id values (mistralai/Devstral-2-123B-Instruct-2512, mistralai/Devstral-Small-2-24B-Instruct-2512), model_id and variant are treated as a fixed prior accepted subject identity per criterion c1; the page text names the models as 'Devstral 2 (123B)' and 'Devstral Small 2 (24B)' and shows API slug 'devstral-2512', which is consistent with, but not a verbatim transcription of, those ids.",
+    "Value checks are numeric-equality per criterion c1: 72.2 equals the served '72.2%' (SOURCE 1); artifact 68 equals served '68.0%' (SOURCE 2); trailing zero ignored by rule.",
+    "Harness=null is supported: the source ties Cline scaffolding only to separate human evaluations, not to the SWE-bench Verified figures; both protocol strings accurately describe this and basis=self_reported matches the vendor-headline nature of the figures.",
+    "Page footer reads 'Mistral AI © 2026' while the byline reads December 9, 2025 and retrieval is 2026-12-16; only the byline is used as the publication date."
+  ],
+  "missing_evidence": []
+}
