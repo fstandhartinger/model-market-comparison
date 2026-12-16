@@ -114,7 +114,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     <dt className="text-gray-400">Latency vs cap</dt><dd className="tabular"><RatioDetail value={latency != null ? (latencyView.adjusted ? `measured p50 ${latencySeconds(latencyView.measured, 3)} · ${JEV_LATENCY_LABEL}: ${secs(latency)}` : secs(latency)) : latencyRatio != null ? `${secs(latencyRatio * reference.latency)} equivalent (derived from Speed axis; p50 not reported)` : 'not reported'} ratio={latencyRatio} factor={latencyFactor} referenceLabel={referenceLabel} kind="latency" /></dd>
     {latencyView.adjusted && <><dt className="text-gray-400">Latency basis</dt><dd data-bh-jev-latency-tip>{latencyView.tooltip}</dd></>}
     {basePrice && <><dt className="text-gray-400">Pricing</dt><dd data-bh-jev-capability-base-price-tip>{basePrice.detail}</dd></>}
-    <dt className="text-gray-400">Rank</dt><dd className="tabular">Capability Score {leaderStatus ?? (rank || `outside ${classLabel}`)} · Composite A {row.leader_status?.A ?? (row.rank == null ? 'unranked' : `#${row.rank}`)}</dd>
+    <dt className="text-gray-400">Rank</dt><dd className="tabular">Capability Score {leaderStatus ?? (rank || `outside ${classLabel}`)} · {row.leader_status?.A ? `Composite A ${row.leader_status.A}` : `official ${row.rank == null ? 'unranked' : `#${row.rank}`}`}</dd>
     <dt className="text-gray-400">Colours</dt><dd>Green ≤ reference; amber ≤ cap; red &gt; cap. Shorter is cheaper or faster.</dd>
   </dl>;
   const style = { '--jev-t': `var(${jevTypeVarName(jevRowArch(row))})` } as CSSProperties;

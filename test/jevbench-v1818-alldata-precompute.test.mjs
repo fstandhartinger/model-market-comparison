@@ -20,7 +20,7 @@ test('cold route serves the release cells and correct notes in under two seconds
     return mod.exports;
   };
   const modules = {};
-  for (const name of ['jevbench-alldata-input', 'jevbench-categories', 'jevbench-api-full-addenda', 'jev-base-model', 'jevbench-v15-board', 'jevbench-jev-class']) modules[`./${name}.mjs`] = await import(`../lib/${name}.mjs`);
+  for (const name of ['jevbench-alldata-input', 'jevbench-measurement-display', 'jevbench-categories', 'jevbench-api-full-addenda', 'jev-base-model', 'jevbench-v15-board', 'jevbench-jev-class']) modules[`./${name}.mjs`] = await import(`../lib/${name}.mjs`);
   const types = await compile('components/jevTypes.ts', { '../lib/jevbench-architecture.mjs': await import('../lib/jevbench-architecture.mjs') });
   // The chart's shortName is presentation-only; keep the real class calculation.
   modules['../components/jevClassView'] = await compile('components/jevClassView.ts', {
