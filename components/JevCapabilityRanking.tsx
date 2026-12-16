@@ -1,5 +1,6 @@
 'use client';
 import { JevEpochConversionTag, JevEpochTie } from './JevEpochConversionTag';
+import { displayRanks, DISPLAY_RANK_NOTE } from '../lib/jev-display-ranks.mjs';
 import { jevLatencyView, latencySeconds, JEV_LATENCY_LABEL, type JevSpeedLike } from '../lib/jev-latency.mjs';
 import { jevRowArch } from './jevTypes';
 import { JevMethodTag } from './JevMethodTag';
@@ -79,12 +80,12 @@ function basePriceCheck(row: JevV14System, reference: JevClassResult['reference'
   return { short, detail, fits, ratio };
 }
 
-function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenceLabel, classLabel, note, costCap, benchmark = 'jevbench', compactName = false, deferRowDetails }: {
+function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenceLabel, classLabel, note, costCap, benchmark = 'jevbench', compactName = false, deferRowDetails, cleanRows = false }: {
   item: JevClassRow; rank: string; reference: JevClassResult['reference']; costFactor: number; latencyFactor: number;
   referenceLabel: string; classLabel: string; note?: string; costCap: number; benchmark?: BaseModelBenchmark;
   /** Pinned reference rows drop the draw chip so the full name fits the name column; the draw stays in the name's tooltip. */
   compactName?: boolean;
-  deferRowDetails: boolean;
+  deferRowDetails: boolean; cleanRows?: boolean;
 }) {
   const [detailsReady, setDetailsReady] = useState(false);
   const showDetails = !deferRowDetails || detailsReady;
@@ -102,6 +103,10 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   // the row is gone, the ⓘ is the way in (desktop hover/focus panel, touch modal in JevCapabilityTip).
   const tipTitle = `${row.display} · ${JEV_TYPE_LABEL[jevRowArch(row)] ?? row.class}`;
   const leaderStatus = row.leader_status?.capability;
+  const rankNote = (row as unknown as { rank_note?: string }).rank_note;
+  const drawTag = (row as unknown as { draw?: JevDrawTagData | null }).draw;
+  const methodRow = row as unknown as Parameters<typeof JevMethodTag>[0]['row'];
+  const link = benchmark === 'imagejevbench' ? imageJevSourceUrl(row.key, row.repo) : jevSourceUrl(row.key, row.repo);
   const tipBody = <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1" data-bh-jev-capability-tip-dl>
     <dt className="text-gray-400">Base model</dt><dd data-bh-base-model-tip={row.key}>
       <BaseModelDisplay benchmark={benchmark} systemKey={row.key} prefix="" />
@@ -115,28 +120,38 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     {latencyView.adjusted && <><dt className="text-gray-400">Latency basis</dt><dd data-bh-jev-latency-tip>{latencyView.tooltip}</dd></>}
     {basePrice && <><dt className="text-gray-400">Pricing</dt><dd data-bh-jev-capability-base-price-tip>{basePrice.detail}</dd></>}
     <dt className="text-gray-400">Rank</dt><dd className="tabular">Capability Score {leaderStatus ?? (rank || `outside ${classLabel}`)} · {row.leader_status?.A ? `Composite A ${row.leader_status.A}` : `official ${row.rank == null ? 'unranked' : `#${row.rank}`}`}</dd>
+    {cleanRows && <><dt className="text-gray-400">Position</dt><dd>{rank}. {DISPLAY_RANK_NOTE}</dd></>}
+    {cleanRows && <>
+    {rankNote && <><dt className="text-gray-400">Scale comparison</dt><dd>{rankNote}</dd></>}
+    <dt className="text-gray-400">Measurement</dt><dd>{drawTag && `${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}. `}{jevMethodView(methodRow)?.title}{row.epoch_conversion && ' Epoch 2 converted to the Epoch 1 scale.'}{row.priority_run && ' Priority run.'}{leaderStatus && ` ${leaderStatus}.`}{row.epoch_ties?.capability && ` About equal to ${row.epoch_ties.capability}.`}{row.api_flag && ` ${row.api_exposure_note ?? apiExplanation}`}{note && ` ${note}`}</dd>
+    <dt className="text-gray-400">Type</dt><dd>{JEV_TYPE_LABEL[jevRowArch(row)]}</dd>
+    {link && <><dt className="text-gray-400">Source</dt><dd><a href={link} target="_blank" rel="noopener noreferrer" className="text-accent underline">Model source</a></dd></>}
+    </>}
     <dt className="text-gray-400">Colours</dt><dd>Green ≤ reference; amber ≤ cap; red &gt; cap. Shorter is cheaper or faster.</dd>
   </dl>;
   const style = { '--jev-t': `var(${jevTypeVarName(jevRowArch(row))})` } as CSSProperties;
-  const link = benchmark === 'imagejevbench' ? imageJevSourceUrl(row.key, row.repo) : jevSourceUrl(row.key, row.repo);
-  const drawTag = (row as unknown as { draw?: JevDrawTagData | null }).draw;
-  const methodRow = row as unknown as Parameters<typeof JevMethodTag>[0]['row'];
   const nameTitle = compactName && drawTag ? `${row.display} · measured on the ${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}` : row.display;
   return <li className={`group relative ${grid} min-h-[43px] items-center text-[11px] sm:text-sm`} style={style}
     onPointerEnter={revealDetails} onFocus={revealDetails}
     data-bh-jev14-capability-row={row.key} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
-    <span className="bh-muted tabular col-start-1 row-start-1 text-right">{leaderStatus ? '–' : rank || '–'}</span>
+    <span className="bh-muted tabular col-start-1 row-start-1 text-right">{cleanRows ? rank : leaderStatus ? '–' : rank || '–'}</span>
     {/* v1.7.0 audit (Florian 24 Oct 2026): the draw and method chips sit on their own line under the name, so they never
         squeeze the name column; the name keeps the full column width. */}
     <span className="col-start-2 row-start-1 flex min-w-0 flex-col justify-center sm:items-end" title={nameTitle} data-bh-jev-capability-name-cell={row.key}>
       <span className="flex min-w-0 max-w-full items-center sm:justify-end">
         <span className="min-w-0 break-words leading-tight [overflow-wrap:anywhere] sm:text-right" data-bh-jev-capability-name={row.key}>{link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent" data-bh-jev-source={row.key}>{name}</a> : name}</span>
         {/* The ⓘ sits outside the name so long names keep their tap target. */}
+        {cleanRows ? <>
+          <UseModelEntry row={row} name={name} benchmark={benchmark} />
+          <JevCapabilityTip label={`Details for ${row.display}`} title={tipTitle}>{tipBody}</JevCapabilityTip>
+        </> : <>
         <JevCapabilityTip label={`Details for ${row.display}`} title={tipTitle}>{tipBody}</JevCapabilityTip>
         <JevEpochConversionTag row={row} />
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
         <UseModelEntry row={row} name={name} benchmark={benchmark} className="max-sm:!hidden" />
+        </>}
       </span>
+      {!cleanRows && <>
       {leaderStatus ? <span className="bh-thin-tag" data-bh-jev-leader-status={row.key}>{leaderStatus}</span>
         : <JevEpochTie neighbour={row.epoch_ties?.capability} />}
       {!compactName && (drawTag || jevMethodView(methodRow) || row.priority_run === true) && <span className="flex max-w-full flex-wrap gap-x-1 gap-y-0.5 text-[10px] leading-none sm:justify-end" data-bh-jev-capability-chips={row.key}>
@@ -144,9 +159,10 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
         <JevMethodTag row={methodRow} className={`!ml-0 !text-[10px] ${jevMethodView(methodRow)?.kind === 'v1.7' ? 'max-sm:hidden' : ''}`} />
         <JevPriorityRunTag active={row.priority_run === true} rowKey={row.key} />
       </span>}
+      </>}
     </span>
     <span className="col-start-2 col-end-7 row-start-2 mt-0.5 flex min-w-0 flex-col justify-center gap-[3px] sm:col-start-3 sm:col-end-4 sm:row-start-1 sm:mt-0">
-      <span className="bh-jevc-grid flex h-[10px] rounded-sm" aria-hidden="true"><span className={'bh-jevc-bar' + (row.ranked ? '' : ' is-partial')} style={{ width: percent(Math.max(0, Math.min(100, capability))) }} /></span>
+      <span className="bh-jevc-grid flex h-[10px] rounded-sm" aria-hidden="true"><span className={'bh-jevc-bar' + (cleanRows || row.ranked ? '' : ' is-partial')} style={{ width: percent(Math.max(0, Math.min(100, capability))) }} /></span>
       <TrafficLightBar kind="cost" ratio={item.costRatio} factor={costFactor} referenceLabel={referenceLabel} />
       <TrafficLightBar kind="latency" ratio={latencyRatio} factor={latencyFactor} referenceLabel={referenceLabel} derived={derived} />
     </span>
@@ -154,10 +170,12 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     <span className="tabular col-start-4 row-start-1 text-right sm:col-start-5">{costScore == null ? '—' : one(costScore)}</span>
     <b className="tabular col-start-5 row-start-1 text-right sm:col-start-6 sm:text-base">{one(capability)}</b>
     <span className="tabular col-start-6 row-start-1 text-right font-mono sm:col-start-7">{cost == null ? '—' : usd(cost)}{row.cost?.kind === 'estimate' ? '*' : ''}</span>
+    {!cleanRows && <>
     {/* Phones have no room beside the name: the entry sits on its own line under the bars. */}
     <UseModelEntry row={row} name={name} benchmark={benchmark} label="Use this model" className="col-start-2 col-end-7 row-start-5 mt-1.5 justify-self-start !ml-0 sm:!hidden" />
     {note && <span className="bh-muted col-start-2 col-end-7 row-start-3 mt-0.5 text-[11px] leading-snug sm:col-start-3 sm:col-end-8 sm:row-start-2" data-bh-jev-capability-note>{note}</span>}
-    {basePrice && <span className={`bh-muted col-start-2 col-end-7 ${note ? 'row-start-4 sm:row-start-3' : 'row-start-3 sm:row-start-2'} mt-0.5 text-[11px] leading-snug sm:col-start-3 sm:col-end-8`}
+    </>}
+    {!cleanRows && basePrice && <span className={`bh-muted col-start-2 col-end-7 ${note ? 'row-start-4 sm:row-start-3' : 'row-start-3 sm:row-start-2'} mt-0.5 text-[11px] leading-snug sm:col-start-3 sm:col-end-8`}
       title={basePrice.detail} data-bh-jev-capability-base-price={basePrice.fits ? 'within-cap' : 'exceeds-cap'} data-bh-jev-capability-base-price-ratio={basePrice.ratio.toFixed(3)}>{basePrice.short}</span>}
     {/* Desktop hover/focus panel (touch gets JevCapabilityTip's modal; globals.css scopes .bh-jev-cap-tip
         to precise pointers so a tapped row never shows the floating panel). The name and class head it. */}
@@ -234,6 +252,7 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
     const timer = window.setTimeout(() => window.dispatchEvent(new CustomEvent(JEV_V15_ELIGIBILITY_CHANGE_EVENT, { detail: { eligibilityByKey } })), 0);
     return () => window.clearTimeout(timer);
   }, [benchmark, eligibilityResult]);
+  const cleanRows = revision === 'board' && benchmark === 'jevbench';
   const filteredRows = rows.filter((r) => visibleKeys.has(r.row.key));
   // Review 6 Oct 2026: the correlation's n covers the visible systems only, like the counts around it (hidden API rows were counted).
   const paired = systems.filter((row) => visibleKeys.has(row.key))
@@ -246,15 +265,20 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
   const outside = filteredRows.filter((r) => !r.inClass);
   const speedFallback = inside.filter((r) => r.latencyBasis === 'speed-axis');
   const refName = shortName(reference.display);
+  const positions = displayRanks(inside.map(r => r.row), row => (row.axes.intelligence! + row.axes.calibration!) / 2, 'capability', revision);
+  const byKey = new Map(inside.map(r => [r.row.key, r]));
   let n = 0;
-  const numbered = inside.map((r) => ({ r, label: r.row.ranked ? String(++n) : '–' }));
-  const lead = numbered.find((x) => x.r.row.ranked) ?? numbered[0];
+  const numbered = cleanRows ? positions.ordered.map(row => ({ r: byKey.get(row.key)!, label: positions.ranks.get(row.key)! }))
+    : inside.map(r => ({ r, label: r.row.ranked ? String(++n) : '–' }));
+  const lead = numbered.find(x => x.r.row.ranked) ?? numbered[0];
   const isPinned = ({ r }: { r: JevClassRow }) => !r.row.ranked && Boolean(pinnedKeys?.includes(r.row.key));
   const { head, rest } = jevFoldWithPinned(numbered, HEADLINE_TOP, isPinned);
   const bar = (item: { r: JevClassRow; label: string }) => { const { r, label } = item; return <RankingRow key={r.row.key} compactName={isPinned(item)} item={r} rank={label} reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark}
-    deferRowDetails={deferRowDetails}
+    cleanRows={cleanRows} deferRowDetails={deferRowDetails}
     note={r.isReference ? referenceNote(classLabel) : !r.row.ranked ? unrankedNote(r.row.listing, benchName, (r.row as { preliminary?: { label?: string | null } | null }).preliminary) : undefined} />; };
-  const outsideBar = (r: JevClassRow) => <RankingRow key={r.row.key} item={r} rank="" reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark} deferRowDetails={deferRowDetails} note={`Outside: ${r.reasons.join(', ')}`} />;
+  const outsidePositions = displayRanks(outside.map(r => r.row), row => (row.axes.intelligence! + row.axes.calibration!) / 2, 'capability', revision);
+  const outsideByKey = new Map(outside.map(r => [r.row.key, r]));
+  const outsideBar = (r: JevClassRow) => <RankingRow key={r.row.key} item={r} cleanRows={cleanRows} rank={cleanRows ? outsidePositions.ranks.get(r.row.key)! : ""} reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark} deferRowDetails={deferRowDetails} note={`Outside: ${r.reasons.join(', ')}`} />;
   const types = jevLegendTypes(filteredRows.map((r) => jevRowArch(r.row)));
 
   // F-197 (pass 36): mt-6 not mt-8 — with the guides nav folded out of the page head the first Capability row
@@ -310,7 +334,7 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
         <summary className="cursor-pointer text-sm font-semibold text-accent">Show all {numbered.length} {classLabel} systems ({rest.length} more)</summary>
         <ol className="mt-2.5 space-y-2.5">{rest.map(bar)}</ol>
       </details>}
-      <p className="bh-muted mt-2 text-[11.5px] leading-snug">Wide coloured bar = Capability Score (0–100). Thin bars: cost above, median latency below; shared log ratio scale 0.25× … 64× {referenceLabel}, {official ? <>ticks at 1× and {limits.factor}× (cap).</> : <>ticks at 1×{costFactor !== Infinity && costFactor !== 1 ? ` and ${formatCap(costFactor)} (cost cap)` : ''}{latencyFactor !== Infinity && latencyFactor !== 1 ? ` and ${formatCap(latencyFactor)} (latency cap)` : ''}; cost {formatCap(costFactor)}, latency {formatCap(latencyFactor)}. An uncapped axis never turns red.</>} Shorter is cheaper or faster. * = est. (estimated cost). # counts ranked {classLabel} systems; “–” marks unranked or outside systems. Tap ⓘ or hover a row or thin bar for details.</p>
+      <p className="bh-muted mt-2 text-[11.5px] leading-snug">Wide coloured bar = Capability Score (0–100). Thin bars: cost above, median latency below; shared log ratio scale 0.25× … 64× {referenceLabel}, {official ? <>ticks at 1× and {limits.factor}× (cap).</> : <>ticks at 1×{costFactor !== Infinity && costFactor !== 1 ? ` and ${formatCap(costFactor)} (cost cap)` : ''}{latencyFactor !== Infinity && latencyFactor !== 1 ? ` and ${formatCap(latencyFactor)} (latency cap)` : ''}; cost {formatCap(costFactor)}, latency {formatCap(latencyFactor)}. An uncapped axis never turns red.</>} Shorter is cheaper or faster. * = est. (estimated cost). {cleanRows ? DISPLAY_RANK_NOTE : <># counts ranked {classLabel} systems; “–” marks unranked or outside systems.</>} Tap ⓘ or hover a row or thin bar for details.</p>
       <p className="bh-muted mt-1 text-[11.5px] leading-snug" data-bh-cost-latency-correlation>{costLatencySpearman != null && Math.abs(costLatencySpearman) < 0.2 ? 'Cost and latency are shown separately because they are nearly independent across systems' : costLatencySpearman == null ? 'Cost and latency are shown separately' : 'Cost and latency correlate here'} (Spearman ρ = {costLatencySpearman == null ? 'unavailable' : costLatencySpearman.toFixed(2)}, n = {pairedCount}){correlationReason && costLatencySpearman != null && Math.abs(costLatencySpearman) >= 0.2 ? `, ${correlationReason}` : ''}.</p>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px]" aria-label="Ranking colour legend" data-bh-jev-capability-legend>
         {types.map((type) => <li key={type} style={{ '--jev-t': `var(${jevTypeVarName(type)})` } as CSSProperties}><span className="bh-jevc-swatch mr-1.5" />{JEV_TYPE_LABEL[type]} ({filteredRows.filter((r) => jevRowArch(r.row) === type).length})</li>)}
@@ -321,8 +345,8 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
       <div className="bh-jev-class-divider" role="separator" data-bh-jev-class-divider>Outside the {classLabel} limits · {outside.length} systems</div>
       <details className="mt-2" open={outsideOpen || undefined} data-bh-jev-class-outside>
         <summary className="cursor-pointer text-sm font-semibold text-accent">{official ? 'Show general-purpose LLMs and other systems outside the limits' : 'Show systems outside the selected limits'}</summary>
-        <p className="bh-muted mt-2 text-[12.5px]">Sorted by Capability Score, not numbered. Each row says which limit it misses, measured against {refName} ({usd(reference.cost)} per 1,000 decisions, median {secs(reference.latency)}).</p>
-        <ol className="mt-2.5 space-y-2.5">{outside.map(outsideBar)}</ol>
+        <p className="bh-muted mt-2 text-[12.5px]">{cleanRows ? 'Numbered by Capability Score within this group; wrappers and systems without a price follow the priced systems.' : 'Sorted by Capability Score, not numbered.'} Each row says which limit it misses, measured against {refName} ({usd(reference.cost)} per 1,000 decisions, median {secs(reference.latency)}).</p>
+        <ol className="mt-2.5 space-y-2.5">{cleanRows ? outsidePositions.ordered.map(row => outsideBar(outsideByKey.get(row.key)!)) : outside.map(outsideBar)}</ol>
       </details>
     </figure>
     <p id="jev-class-method" className="bh-panel mt-3 max-w-4xl scroll-mt-6 p-3 text-[13.5px] leading-snug" data-bh-jev-class-rule>

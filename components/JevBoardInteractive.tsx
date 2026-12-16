@@ -1,4 +1,5 @@
 "use client";
+import { displayRanks, displayRankLast, DISPLAY_RANK_NOTE } from '../lib/jev-display-ranks.mjs';
 import { JevEpochConversionTag } from './JevEpochConversionTag';
 import { JevArchitectureBadge } from './JevArchitecture';
 import { jevRowArch } from './jevTypes';
@@ -109,12 +110,14 @@ const sortValue = (row: JevBoardViewRow, key: SortKey): number | string | null =
 
 /** Missing values always sink to the end; ties keep the official order. The official order lists unranked rows after
  *  the ranked ones, by score. */
-function sortRows(rows: JevBoardViewRow[], sort: Sort, official: Map<string, number>) {
+function sortRows(rows: JevBoardViewRow[], sort: Sort, official: Map<string, number>, cleanRows = false) {
   const byOfficial = (a: JevBoardViewRow, b: JevBoardViewRow) => (official.get(a.key) ?? 0) - (official.get(b.key) ?? 0);
   // Reversing the official order keeps the unranked rows last: they have no rank to reverse. v1.7.3: the Jev reference
   // and API offerings on a scoped board keep their score position (the official map already interleaves them).
   const placed = (r: JevBoardViewRow) => r.ranked || JEV_INTERLEAVED_LISTINGS.has(r.listing) || r.listing === JEV_REMEASURE_PENDING;
-  if (sort.key === 'rank') return [...rows].sort((a, b) => placed(a) !== placed(b) ? (placed(a) ? -1 : 1) : sort.dir === 'asc' || !placed(a) ? byOfficial(a, b) : byOfficial(b, a));
+  if (sort.key === 'rank' && !cleanRows) return [...rows].sort((a, b) => placed(a) !== placed(b) ? (placed(a) ? -1 : 1) : sort.dir === 'asc' || !placed(a) ? byOfficial(a, b) : byOfficial(b, a));
+  if (sort.key === 'rank' && cleanRows) return [...rows].sort((a, b) => Number(displayRankLast(a)) - Number(displayRankLast(b)) ||
+    (sort.dir === 'asc' ? (b.jevbench_score ?? -Infinity) - (a.jevbench_score ?? -Infinity) : (a.jevbench_score ?? -Infinity) - (b.jevbench_score ?? -Infinity)) || byOfficial(a, b));
   const sign = sort.dir === 'asc' ? 1 : -1;
   return [...rows].sort((a, b) => {
     const x = sortValue(a, sort.key), y = sortValue(b, sort.key);
@@ -272,7 +275,7 @@ export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness
   const [hideLlms, setHideLlms] = useState(true);
   const llmCount = useMemo(() => rows.filter((r) => r.class === GENERAL_LLM).length, [rows]);
   const hidingLlms = view === 'intelligence' && hideLlms && llmCount > 0;
-  const shown = useMemo(() => sortRows(applyFilters(rows, filters), sort, official).filter((r) => !hidingLlms || r.class !== GENERAL_LLM), [rows, filters, sort, official, hidingLlms]);
+  const shown = useMemo(() => sortRows(applyFilters(rows, filters), sort, official, revision === 'board' && benchmark === 'jevbench').filter((r) => !hidingLlms || r.class !== GENERAL_LLM), [rows, filters, sort, official, hidingLlms]);
   const unranked = rows.filter((r) => !r.ranked).length;
   const visibleRankedCount = globallyVisibleRows.filter((row) => row.ranked).length;
   const types = jevLegendTypes(rows.map((r) => jevRowArch(r)));
@@ -327,8 +330,9 @@ export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness
   // weights and the Overall view only, because the published interval belongs to the official score, not to a re-scored one.
   const officialOverall = !custom && view === 'overall';
   const showViewRank = !officialOverall || sort.key !== 'rank' || sort.dir !== 'asc';
+  const positions = displayRanks(shown, row => row.jevbench_score, 'A', revision);
   const viewRanks = new Map(shown.map((row, index) => [row.key, index + 1]));
-  const bar = (row: JevBoardViewRow) => <JevScoreBar key={row.key} row={row} viewRank={showViewRank ? viewRanks.get(row.key) : undefined} metric={metric} heat={heat} isNew={row.isNew} name={(collide.get(shortName(row.display)) ?? 0) > 1 ? row.display : undefined} ci={officialOverall ? row.ci ?? null : null} alternative={jevBoardAlternative(row, rows, weights, rescore)} benchmark={benchmark} pageHref={systemAnchorPrefix ? `${systemAnchorPrefix}${row.key}` : undefined} gate={gates.get(row.key) ?? null} baseNote={baseNotes.index.get(row.key)} />;
+  const bar = (row: JevBoardViewRow) => <JevScoreBar key={row.key} row={row} cleanRows={revision === 'board' && benchmark === 'jevbench'} displayRank={showViewRank ? undefined : positions.ranks.get(row.key)} viewRank={showViewRank ? viewRanks.get(row.key) : undefined} metric={metric} heat={heat} isNew={row.isNew} name={(collide.get(shortName(row.display)) ?? 0) > 1 ? row.display : undefined} ci={officialOverall ? row.ci ?? null : null} alternative={jevBoardAlternative(row, rows, weights, rescore)} benchmark={benchmark} pageHref={systemAnchorPrefix ? `${systemAnchorPrefix}${row.key}` : undefined} gate={gates.get(row.key) ?? null} baseNote={baseNotes.index.get(row.key)} />;
   const status = `${shown.length} of ${rows.length} systems, sorted by ${SORT_LABEL[sort.key]}, ${dirWords(sort)}.`;
 
   return <figure className="bh-panel mt-6 p-4 sm:p-5" data-bh-jev14-chart data-bh-jev14-view={view} data-bh-jev14-compact={compactMobile ? '1' : undefined} aria-labelledby="jev14-chart-title">
@@ -403,7 +407,7 @@ export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness
     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px]" aria-label="Legend" data-bh-jev14-legend>
       {types.map((t) => <li key={t} style={typeVar(t)} data-bh-jev14-class={t} data-bh-jev14-class-labelled={JEV_TYPE_LABEL[t] ? '1' : '0'}><span className="bh-jevc-swatch mr-1.5" />{JEV_TYPE_LABEL[t]} ({rows.filter((r) => jevRowArch(r) === t).length})</li>)}
       {rows.some((r) => r.alt) && <li><span className="bh-jev-alt-bar mr-1.5 inline-block h-[6px] w-4" style={typeVar(jevRowArch(rows.find((r) => r.alt)!))} />Striped bar = same system under the labelled alternative price assumption</li>}
-      {unranked > 0 && <li><span className="bh-jevc-swatch is-partial mr-1.5" />Shown, not ranked</li>}
+      {revision === 'board' && benchmark === 'jevbench' ? <li>{DISPLAY_RANK_NOTE}</li> : unranked > 0 && <li><span className="bh-jevc-swatch is-partial mr-1.5" />Shown, not ranked</li>}
     </ul>
     <figcaption className="bh-muted mt-3 text-[11.5px] leading-snug">I, C, S, K = Intelligence, Calibration, Speed, Cost; the est. pill = <a href={costHref} className="text-accent underline">estimated cost</a>; ann. = announced price; API = the operator&apos;s endpoint saw held-out benchmark inputs, without answers{newLabel ? <>; new = first listed in {newLabel}</> : null}; $/1k decisions = US dollars per 1,000 decisions (not heat-shaded). <span className="hidden sm:inline">Click a column heading to sort. </span>Names link to each project.</figcaption>
   </figure>;
