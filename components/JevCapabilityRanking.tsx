@@ -269,6 +269,7 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
   const numbered = cleanRows ? positions.ordered.map(row => ({ r: byKey.get(row.key)!, label: positions.ranks.get(row.key)! }))
     : inside.map(r => ({ r, label: r.row.ranked ? String(++n) : '–' }));
   const lead = numbered.find(x => x.r.row.ranked) ?? numbered[0];
+  const sharedLeaders = cleanRows && lead ? numbered.filter(item => item.label === lead.label) : [];
   const isPinned = ({ r }: { r: JevClassRow }) => !r.row.ranked && Boolean(pinnedKeys?.includes(r.row.key));
   const { head, rest } = jevFoldWithPinned(numbered, HEADLINE_TOP, isPinned);
   const bar = (item: { r: JevClassRow; label: string }) => { const { r, label } = item; return <RankingRow key={r.row.key} compactName={isPinned(item)} item={r} rank={label} reference={reference} costFactor={costFactor} latencyFactor={latencyFactor} referenceLabel={referenceLabel} classLabel={classLabel} costCap={limits.cost} benchmark={benchmark}
@@ -287,7 +288,7 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
     <p className="bh-muted mt-1 text-[13px]">Capability ranking of {classLabel} systems{!official && <> <span className="bh-jevc-notdefault ml-1" data-bh-jev-caps-custom>Custom caps: cost {formatCap(costFactor)} · latency {formatCap(latencyFactor)} — not the official ranking</span></>}</p>
     <p className="mt-2 max-w-4xl text-[15px] leading-snug">
       Capability Score averages <b>Intelligence</b> and <b>Calibration</b>.
-      {lead && <> <b>{shortName(lead.r.row.display)}</b> leads the {classLabel} systems with {one(lead.r.capability)}.</>}
+      {sharedLeaders.length > 1 ? <> <b>{sharedLeaders.map(item => shortName(item.r.row.display)).join(', ')}</b> share rank {lead.label}.</> : lead && <> <b>{shortName(lead.r.row.display)}</b> leads the {classLabel} systems with {one(lead.r.capability)}.</>}
     </p>
     <p className="bh-muted mt-2 text-[13px] leading-snug" data-bh-jev-class-summary>
       {official ? <>{classLabel} means at most {limits.factor}× the cost and median latency of {referenceLabel}.</> : <>{classLabel} uses {formatCap(costFactor)} for cost and {formatCap(latencyFactor)} for median latency vs {referenceLabel}.</>} <a className="text-accent underline" href="#jev-class-method">How we choose ↘</a>
