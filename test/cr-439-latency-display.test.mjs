@@ -160,6 +160,7 @@ async function compileReact(path, aliases = {}) {
 }
 test('CR-439 render: the board table shows 0.029 s with the est. line for H2O-Lightning-4B and plain values for API rows', async () => {
   const aliases = {
+    './JevCapabilityTip': await compileReact('components/JevCapabilityTip.tsx'),
     'next/link': moduleUrl(`import {createElement} from ${JSON.stringify(`file://${require.resolve('react')}`)}; export default function Link({href,children,...p}){return createElement('a',{href,...p},children)}`),
     './BaseModelDisplay': await compileReact('components/BaseModelDisplay.tsx'),
     './JevLatency': await compileReact('components/JevLatency.tsx'),
