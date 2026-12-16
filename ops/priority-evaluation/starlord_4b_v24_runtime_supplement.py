@@ -1,4 +1,4 @@
-"""Use the reviewed v2.4 stack on a single Ampere VM for the exact paid 4B order."""
+"""Use the reviewed v2.4 stack on a single Ampere VM for the paid 4B order and exact repeats."""
 import hashlib
 import json
 from pathlib import Path
@@ -6,10 +6,14 @@ import re
 import tarfile
 
 import measurement_dispatch
+import native_owner
 import pod_runner
 import starlord_v24_runtime_supplement as v24
+import supplement_admission
 
 ORDER = '7e6b4d68-84fe-4d68-871d-5e67fd8da08e'
+FAMILY = 'starlord_4b_v24'
+MODEL_REPO = 'huggingface.co/xsdfasfgsa/starlord-4b-v2.4'
 RECIPE_SHA256 = 'f4e8f39a851765a1ce055220d470413d172d0f1a1f356c304e6d39dace05bcc9'
 BASE_IMAGE = v24.BASE_IMAGE
 CONTEXT = Path('/home/flori/jobs/fastlane-native-7e6b4d68/supplement/PUBLIC-BUILD-CONTEXT-A100.tar')
@@ -20,18 +24,54 @@ REMOTE = '/runtime-supplement/starlord-4b-a100'
 GPU = ('A100', 40)
 
 
+def recipe_matches(recipe):
+    return isinstance(recipe, dict) and (
+        hashlib.sha256(json.dumps(recipe, sort_keys=True).encode()).hexdigest() == RECIPE_SHA256
+    )
+
+
 def active(job, recipe):
-    if Path(job).name != ORDER or not isinstance(recipe, dict):
+    if not recipe_matches(recipe):
         return False
-    return hashlib.sha256(json.dumps(recipe, sort_keys=True).encode()).hexdigest() == RECIPE_SHA256
+    return Path(job).name == ORDER or supplement_admission.admitted(job, FAMILY)
+
+
+def repeat_route(job, recipe):
+    """Recognize the 4B supplement route before accepting the recipe or reading model inputs."""
+    if Path(job).name == ORDER:
+        return False
+    # The exact fetched revision belongs on the reviewed native route even if
+    # the generator supplied a different image.
+    if supplement_admission.evaluate(job, FAMILY) is not None:
+        return True
+    if not isinstance(recipe, dict) or recipe.get('image') != BASE_IMAGE:
+        return False
+    weights = recipe.get('weights')
+    if isinstance(weights, list) and any(
+        isinstance(entry, dict) and str(entry.get('repo')).lower() == MODEL_REPO.split('/', 1)[1]
+        for entry in weights
+    ):
+        return True
+    try:
+        return supplement_admission.repo_keys(Path(job) / 'source', ('model',))['model'] == MODEL_REPO
+    except (OSError, ValueError, RecursionError):
+        return False
 
 
 def require(job, rid, recipe, provider, benchmarks, pre_upload_gate, fallback_providers, runtime_preflight):
-    if rid != ORDER or not active(job, recipe) or tuple(benchmarks) != ('jevbench',) or runtime_preflight is not None:
+    if Path(job).name != rid or not active(job, recipe) or tuple(benchmarks) != ('jevbench',) or runtime_preflight is not None:
         raise measurement_dispatch.OperationalHold('runtime_supplement_unaccepted')
     if (getattr(provider, 'name', None) != 'verda' or getattr(provider, 'sealed_custody_ok', False) is not True
             or fallback_providers or not callable(getattr(provider, 'verify_cut', None)) or not callable(pre_upload_gate)):
-        raise measurement_dispatch.OperationalHold('starlord_4b_v24_needs_native_wrapper')
+        raise measurement_dispatch.OperationalHold(native_owner.STARLORD_4B_REPEAT_HOLD)
+
+
+def require_repeat_gpu(provider, pod_id):
+    inventory = pod_runner._exec(provider, pod_id, [
+        'nvidia-smi', '--query-gpu=name,compute_cap', '--format=csv,noheader,nounits',
+    ], timeout=30)
+    if not re.fullmatch(r'(?:NVIDIA )?A100-(?:SXM4|PCIE)-40GB,\s*8\.0', inventory.stdout.strip()):
+        raise measurement_dispatch.OperationalHold('starlord_4b_v24_gpu_unaccepted')
 
 
 def check_context(context=CONTEXT):

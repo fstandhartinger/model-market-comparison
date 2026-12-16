@@ -38,7 +38,8 @@ OWNER_PREFIX = "fastlane-native-"
 UNIT = "jevbench-native-owner@{}.service"
 # Hold reasons that mean "no automatic runtime exists for this model" rather than a transient fault.
 STARLORD_REPEAT_HOLD = "starlord_v24_repeat_needs_native_wrapper"
-REASONS = frozenset({"unsupported_measurement_backend", STARLORD_REPEAT_HOLD})
+STARLORD_4B_REPEAT_HOLD = "starlord_4b_v24_needs_native_wrapper"
+REASONS = frozenset({"unsupported_measurement_backend", STARLORD_REPEAT_HOLD, STARLORD_4B_REPEAT_HOLD})
 # Hold reasons that start the owner for an order without a host v16 admission (CR-841 for one registered family; CR-853
 # also for no or several families): the generator hint can make an order skip the unsupported route, so this hold is its
 # owner trigger.
@@ -523,7 +524,7 @@ and manifest on the pod.
             why += ". Its fetched source matches the reviewed Skyfall recipe"
         else:
             why = "its fetched source matches the previously reviewed native runtime"
-    if reason == STARLORD_REPEAT_HOLD:
+    if reason in (STARLORD_REPEAT_HOLD, STARLORD_4B_REPEAT_HOLD):
         why = "its reviewed Starlord v2.4 runtime still needs the per-order Verda launch and public smoke"
     if entry:
         supplement = (f"- Matching reviewed supplement: `{entry['family']}` "
@@ -561,6 +562,14 @@ and manifest on the pod.
             "this order's own review, checkout/draw, public smoke, host network cut and exact teardown. "
             "The original order's smoke or authorization cannot qualify a repeat. Resolve a source or recipe mismatch "
             "before any allocation."
+        )
+    if entry and entry['family'] == 'starlord_4b_v24':
+        supplement = (
+            "- Compare the frozen recipe and host repeat-stack admission to CR-989. Use the reviewed FIN-02 "
+            "Verda A100 40 GB launcher shape from fastlane-native-7e6b4d68 for the exact revision and recipe. "
+            "Use this order's review, checkout/draw, public smoke on its own VM, host network cut and exact teardown. "
+            "The original order's smoke, spend scope and draw apply only to the original order. Resolve a source "
+            "or recipe mismatch before allocating."
         )
     if reviewed:
         supplement += ("\n- Use the reviewed Skyfall preparation from `fastlane-native-7fe01794` for this match. "

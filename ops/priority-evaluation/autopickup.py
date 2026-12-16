@@ -3641,6 +3641,11 @@ def dispatch_measurement(rid: str, job_dir: Path) -> None:
             recipe = load_json_file(job_dir / "trusted-runner/POD-RECIPE.json", 100_000)
             if starlord_v24_runtime_supplement.repeat_route(job_dir, recipe):
                 raise measurement_dispatch.OperationalHold(native_owner.STARLORD_REPEAT_HOLD)
+        elif family and family['family'] == 'starlord_4b_v24':
+            import starlord_4b_v24_runtime_supplement
+            recipe = load_json_file(job_dir / "trusted-runner/POD-RECIPE.json", 100_000)
+            if starlord_4b_v24_runtime_supplement.repeat_route(job_dir, recipe):
+                raise measurement_dispatch.OperationalHold(native_owner.STARLORD_4B_REPEAT_HOLD)
     retry_hold = auto_admit_hook(rid, job_dir, row, review)
     state = load_state(rid)
     if "v16_profile_admission" in state:
@@ -7071,6 +7076,11 @@ def evaluate_v16_generation(rid: str, job_dir: Path, row: dict[str, Any]) -> int
                 raise PickupError("recorded v1.6 generation is missing its original receipt")
             if state.get('scoped_native_topup') is not None:
                 raise PickupError('owned scoped topup requires exact continuation')
+            if native_owner.repo_key(row.get('model_link')) == 'huggingface.co/xsdfasfgsa/starlord-4b-v2.4':
+                import starlord_4b_v24_runtime_supplement
+                recipe = load_json_file(job_dir / "trusted-runner/POD-RECIPE.json", 100_000)
+                if starlord_4b_v24_runtime_supplement.repeat_route(job_dir, recipe):
+                    raise measurement_dispatch.OperationalHold(native_owner.STARLORD_4B_REPEAT_HOLD)
             # Same live paid/hold/deadline CAS as legacy, immediately before
             # creating a measurement. Existing completed raw needs no new rental
             # transition and may wait idempotently for the cohort baseline.
