@@ -5,3 +5,10 @@ test-results
 *.tsbuildinfo
 .env
 .env*.local
+# CR-1003: historical JevBench run scratch directories (~1.7 GB) and test/local-scratch paths never used in build or runtime.
+r1[0-9]*
+test
+ops/priority-evaluation
+.worktrees
+.phase*-work
+.playwright-mcp
