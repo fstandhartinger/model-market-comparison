@@ -1,3 +1,4 @@
+import drawBridge from '../data/jevbench-draw-bridge.json';
 import { Suspense } from 'react';
 import { JevBenchV16Board } from './JevBenchV16Board';
 import { JevReleaseHistory } from './JevReleaseHistory';
@@ -16,9 +17,10 @@ function EpochMethod({ board }: { board: UnifiedBoard }) {
   return <section id="jev16-method" data-bh-jev16-method className="bh-panel mt-6 p-4 text-sm" aria-labelledby="jev-epoch-conversion-title">
     <div id="jev-epoch-conversion" />
     <h2 id="jev-epoch-conversion-title" className="text-lg font-semibold">How the epochs are combined</h2>
-    <p className="mt-2"><strong>≈E2</strong> marks December-only results converted to the Epoch 1 scale using {references.length} models measured on both pools.
+    <p className="mt-2">December-only results are converted to the Epoch 1 scale using {references.length} models measured on both pools.
       Systems measured in Epoch 1 retain their published scores. The comparison margins are 2.1 points for Composite A and 3.5 for Capability.
-      “About equal” marks neighbouring official ranks within that margin when either score is converted.</p>
+      Systems within the comparison margin share a rank number when either score uses an estimated scale conversion; details are in ⓘ.</p>
+    <p className="mt-2">{drawBridge.method} {drawBridge.check.note} {drawBridge.limits}</p>
     <p className="mt-2">See the original measurements on <a className="text-accent underline" href={`/jev-models/${artifact.revision}`}>Pool Epoch 1</a> and{' '}
       <a className="text-accent underline" href={`/jev-models/${artifact.revision}/epoch-2`}>Pool Epoch 2</a>.</p>
     <details className="mt-3">
@@ -67,7 +69,7 @@ export function JevUnifiedBoard({ board }: { board: UnifiedBoard }) {
         <a className="text-accent underline" href="/image-jev-bench" data-bh-image-jev-link>ImageJevBench</a>
       </nav>
     </header>
-    <p className="bh-muted mt-3 text-sm"><a className="text-accent underline" href="#jev-epoch-conversion">≈E2</a> marks a December-only result converted to the Epoch 1 scale.</p>
+    <p className="bh-muted mt-3 text-sm">December-only results are converted to the Epoch 1 scale; details are in ⓘ.</p>
     <JevBenchV16Board artifact={artifact} sha256={sha256} categories={categories} categoriesSha256={categoriesSha256}
       carry={carry} carrySha256={carrySha256} scope="all" live previousKeys={[]} comparisonCategories={categoryView}
       allDataVersion={UNIFIED_BOARD_VERSION} hideMethod />

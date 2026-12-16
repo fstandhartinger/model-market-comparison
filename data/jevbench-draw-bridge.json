@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "jevbench-draw-bridge",
+  "decided": "Florian, 16 Dec 2026: rows without a rank are placed on the comparison scale and ranked; only rows that cannot be compared (no price, wrapper) stay at the end.",
+  "method": "No model was measured on both the 22 Nov 2026 draw and another draw, so there is no shared reference model. Every draw does contain the same 300 public questions. On the reference draw, a line is fitted from public to held-out Intelligence (and from public Intelligence to Calibration) over rows with public Intelligence of at least 45. The shift is the median distance from that line on the reference draw minus the same median on the new draw; Intelligence is halved because held-out items carry half its weight. Intervals: 1,000 bootstrap resamples of systems, seed 16. A shift is applied only when its 95% interval excludes zero.",
+  "check": {
+    "draw": "v1.6-regular-20261027",
+    "n_rows": 28,
+    "bridge": {
+      "I": -3.15,
+      "C": -1.87
+    },
+    "anchor_equating": {
+      "I": -2.88,
+      "C": -1.85
+    },
+    "note": "The same estimate on the 27 Oct draw agrees with the shift measured there with four reference models."
+  },
+  "limits": "Fewer rows support this estimate than a reference-model run would. It assumes the 22 Nov systems were tuned on the public questions about as much as the reference systems.",
+  "draws": [
+    {
+      "draw": "v1.6-regular-20261122",
+      "n_rows": 6,
+      "estimate": {
+        "I": 0.2,
+        "C": 2.49
+      },
+      "estimate_ci95": {
+        "I": [
+          -1.04,
+          3.83
+        ],
+        "C": [
+          -0.45,
+          4.68
+        ]
+      },
+      "offset": {
+        "I": 0,
+        "C": 0
+      },
+      "note": "Measured on the 22 Nov 2026 draw. No model ran on both that draw and another one, so its scale was checked with the 300 public questions that every draw shares. The estimated shift cannot be told apart from zero (Intelligence +0.2, 95% interval -1.0 to +3.8; Calibration +2.5, -0.5 to +4.7; 6 systems), so the score is unchanged. Nearby places can change when the model is measured again."
+    }
+  ],
+  "notes": {
+    "equated": "Measured on the 27 Oct 2026 draw and placed on the reference scale with four reference models (Intelligence -2.9, Calibration -1.9 points). The 95% interval of that shift is -5.9 to +1.1 Intelligence points, so nearby places can change.",
+    "remeasure_pending": "Decision times for this row were recorded on a loaded CPU host and could not be scored under the 10-second limit. The rank uses its v1.6 values until it is measured again.",
+    "listed": "A fixed reasoning setting of a hosted model, measured on the reference draw."
+  }
+}

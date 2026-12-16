@@ -1,3 +1,5 @@
+import { JevCapabilityTip } from './JevCapabilityTip';
+import { DISPLAY_RANK_NOTE } from '../lib/jev-display-ranks.mjs';
 import { JevEpochConversionTag, JevEpochTie } from './JevEpochConversionTag';
 import { JevArchitectureBadge } from './JevArchitecture';
 import { jevRowArch } from './jevTypes';
@@ -19,7 +21,7 @@ import { JEV_REMEASURE_PENDING_LABEL } from '../lib/jev-decision-limit.mjs';
 export type JevBoardRow = {
   key: string; display: string; author: string; repo: string | null; class: string; arch?: string; archBadges?: JevArchBadges;
   rank: number | null; ranked: boolean; listing: string; not_ranked_because: string | null;
-  priority_run?: boolean; epoch_conversion?: 'e2'; epoch_ties?: { A?: string }; api_flag: boolean; api_exposure_note: string | null;
+  rank_note?: string; shared_ranks?: Partial<Record<string, number | null>>; priority_run?: boolean; epoch_conversion?: 'e2'; epoch_ties?: { A?: string }; api_flag: boolean; api_exposure_note: string | null;
   leader_status?: Partial<Record<'A' | 'B' | 'C' | 'capability', 'Equating pending' | 'Tie'>>;
   jevbench_score: number | null;
   axes: { intelligence: number | null; calibration: number | null; speed: number | null; cost: number | null };
@@ -136,7 +138,7 @@ export function gateSentence(gate: JevGatePenalty, score: number | null | undefi
   return `Low-axis gate: ${parts.join('; ')}. Score before the gate ${one(gate.ungated)} → ${one(score)}.`;
 }
 
-export function JevScoreBar({ row, viewRank, reference = false, metric = 'score', heat, isNew = false, name, ci = null, alternative = null, pageHref, benchmark = 'jevbench', gate = null, baseNote }: { row: JevBoardRow; viewRank?: number; reference?: boolean; metric?: BarMetric; heat?: HeatScales; isNew?: boolean; name?: string; ci?: [number, number] | null; alternative?: JevBoardAlternative | null; pageHref?: string; benchmark?: BaseModelBenchmark; gate?: JevGatePenalty | null; baseNote?: number }) {
+export function JevScoreBar({ row, displayRank, cleanRows = false, viewRank, reference = false, metric = 'score', heat, isNew = false, name, ci = null, alternative = null, pageHref, benchmark = 'jevbench', gate = null, baseNote }: { row: JevBoardRow; displayRank?: string; cleanRows?: boolean; viewRank?: number; reference?: boolean; metric?: BarMetric; heat?: HeatScales; isNew?: boolean; name?: string; ci?: [number, number] | null; alternative?: JevBoardAlternative | null; pageHref?: string; benchmark?: BaseModelBenchmark; gate?: JevGatePenalty | null; baseNote?: number }) {
   const source = benchmark === 'imagejevbench' ? imageJevSourceUrl(row.key, row.repo) : jevSourceUrl(row.canonical_system_key ?? row.key, row.repo);
   const page = benchmark === 'imagejevbench' ? imageJevSystemPath(row.key) : jevSystemPath(row.canonical_system_key ?? row.key);
   const s = row.jevbench_score;
@@ -151,9 +153,19 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
   const leaderStatus = metric === 'score' ? row.leader_status?.A : undefined;
   const rankText = leaderStatus ?? (row.rank ? `official rank ${row.rank}` : `${NOT_RANKED[row.listing] ?? row.listing}, not ranked`);
   const label = `${row.display}: ${one(s)}${viewRank != null ? `, view position ${viewRank}` : ''}, ${rankText}. Intelligence ${one(row.axes?.intelligence)}, calibration ${row.axes?.calibration == null ? 'none' : one(row.axes.calibration)}, speed ${one(row.axes?.speed)}, cost ${one(row.axes?.cost)}.${ciLo != null && ciHi != null ? ` 95% interval ${one(ciLo)} to ${one(ciHi)}${row.draw_tag?.ci_basis ? ` (${row.draw_tag.ci_basis})` : ''}.` : ''}${alternative ? ` ${alternative.label}: ${one(alternative.score)} (would be #${alternative.rank}). ${alternative.note}` : ''}${gate?.gates.length ? ` ${gateSentence(gate, s)}` : ''}`;
-  return <li style={typeVar(jevRowArch(row))} className="grid grid-cols-[1.4rem_minmax(0,1fr)_3.3rem] items-center gap-x-2 text-sm sm:grid-cols-[1.6rem_14rem_minmax(0,1fr)_3.2rem_21rem]"
+  const info = <div className="space-y-1">
+    <p>Position {cleanRows ? displayRank ?? viewRank ?? row.rank : viewRank ?? (leaderStatus ? '–' : row.rank ?? '')}. {DISPLAY_RANK_NOTE}</p>
+    {row.rank_note && <p>{row.rank_note}</p>}
+    <p>{rankText}. {row.not_ranked_because}</p>
+    <p>{row.draw_tag && `${row.draw_tag.label ?? 'Measurement draw'} (${row.draw_tag.release}), ${row.draw_tag.measured_on}. `}{row.method && `Method ${row.method}. `}{row.epoch_conversion && 'Epoch 2 converted to the Epoch 1 scale.'}{row.priority_run && ' Priority run.'}{isNew && ' New in this release.'}{row.api_flag && ` ${row.api_exposure_note ?? apiExplanation}`}</p>
+    <p>{gate && gateSentence(gate, s)}</p>
+    <JevArchitectureBadge row={row} benchmark={benchmark} />
+    <BaseModelDisplay benchmark={benchmark} systemKey={row.canonical_system_key ?? row.key} footnote={baseNote} />
+    {source && <a href={source} target="_blank" rel="noopener noreferrer" className="text-accent underline">Model source</a>}
+  </div>;
+  return <li style={typeVar(jevRowArch(row))} className="group relative grid grid-cols-[1.4rem_minmax(0,1fr)_3.3rem] items-center gap-x-2 text-sm sm:grid-cols-[1.6rem_14rem_minmax(0,1fr)_3.2rem_21rem]"
     data-bh-jev14-bar={row.key} data-bh-jev14-bar-score={s == null ? '' : s.toFixed(3)} data-bh-jev14-bar-metric={metric === 'score' ? undefined : metric} data-bh-jev14-reference={reference ? '1' : undefined} aria-label={label}>
-    <span className="bh-muted tabular col-start-1 row-start-1 text-right text-xs" data-bh-jev-row-number title={viewRank != null ? 'Position in the current view' : 'Official rank'}>{viewRank ?? (leaderStatus ? '–' : row.rank ?? '')}</span>
+    <span className="bh-muted tabular col-start-1 row-start-1 text-right text-xs" data-bh-jev-row-number title={viewRank != null ? 'Position in the current view' : 'Official rank'}>{cleanRows ? displayRank ?? viewRank ?? row.rank : viewRank ?? (leaderStatus ? '–' : row.rank ?? '')}</span>
     <span className="col-start-2 row-start-1 min-w-0 sm:text-right" title={row.display}>
       {/* Review 6 Oct 2026: only the name truncates; the tags (API, new, not ranked) are flex-none siblings so a long name keeps its API pill. */}
       <span className="flex min-w-0 items-baseline sm:justify-end" data-bh-jev-name-row>
@@ -163,13 +175,19 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
           ? <a href={source} target="_blank" rel="noopener noreferrer" title={`${row.display} — opens ${source.replace(/^https:\/\/(www\.)?/, '').split('/')[0]}`} className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent hover:decoration-current" data-bh-jev-source={row.key}>{name ?? shortName(row.display)}</a>
           : <Link href={pageHref ?? page} title={row.display} className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent hover:decoration-current">{name ?? shortName(row.display)}</Link>}
         </span>
+        {cleanRows ? <>
+        {!reference && <UseModelEntry row={row} name={name ?? shortName(row.display)} benchmark={benchmark} />}
+        <JevCapabilityTip label={`Details for ${row.display}`} title={row.display}>{info}</JevCapabilityTip>
+        </> : <>
         <JevEpochConversionTag row={row} />
         {row.priority_run === true && <span className="bh-thin-tag ml-1.5 shrink-0 align-middle" data-bh-jev14-priority-run={row.key}>priority run</span>}
         {!row.ranked && <span className="bh-muted shrink-0 whitespace-nowrap" title={row.not_ranked_because ?? undefined}> ({NOT_RANKED[row.listing] ?? row.listing})</span>}
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1.5 shrink-0 align-middle" title={row.api_exposure_note ?? apiExplanation}>API</span>}
         {isNew && <span className="bh-new-tag ml-1.5 shrink-0 align-middle" data-bh-jev14-new={row.key}>new</span>}
         {!reference && <UseModelEntry row={row} name={name ?? shortName(row.display)} benchmark={benchmark} />}
+        </>}
       </span>
+      {!cleanRows && <>
       {leaderStatus && <span className="bh-thin-tag" data-bh-jev-leader-status={row.key}>{leaderStatus}</span>}
       {!leaderStatus && metric === 'score' && viewRank == null && row.epoch_ties?.A && <span className="block"><JevEpochTie neighbour={row.epoch_ties.A} /></span>}
       {row.listing === 'preliminary' && row.preliminary?.label && <span className="bh-thin-tag bh-partial-tag mt-1 block whitespace-normal text-[10.5px] sm:text-right" data-bh-jev-preliminary-label={row.key}>{row.preliminary.label}</span>}
@@ -181,9 +199,12 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
       {/* CR-254 (2026-10-01): the cited base-model overlay, presentation only. Every row shows it, ranked, unranked or wrapper. */}
       <JevArchitectureBadge row={row} benchmark={benchmark} />
       <BaseModelDisplay benchmark={benchmark} systemKey={row.canonical_system_key ?? row.key} footnote={baseNote} className="mt-0.5 block text-[10.5px] leading-tight sm:text-right" />
+
+      </>}
+      {cleanRows && <div role="tooltip" className="bh-panel bh-jev-cap-tip pointer-events-none absolute left-0 right-0 top-full z-20 hidden max-w-[560px] p-3 text-left text-xs leading-relaxed shadow-xl group-hover:block group-focus-within:block">{info}</div>}
     </span>
     <span className="bh-jevc-grid relative col-start-2 row-start-2 mt-1 flex h-4 sm:col-start-3 sm:row-start-1 sm:mt-0 sm:h-6" aria-hidden="true">
-      {value != null && <span className={`bh-jevc-bar ${row.ranked ? '' : 'is-partial'} ${reference ? 'is-reference' : ''}`} style={{ width: `${Math.max(0, Math.min(100, value)).toFixed(4)}%` }} />}
+      {value != null && <span className={`bh-jevc-bar ${cleanRows || row.ranked ? '' : 'is-partial'} ${reference ? 'is-reference' : ''}`} style={{ width: `${Math.max(0, Math.min(100, value)).toFixed(4)}%` }} />}
       {ciLo != null && ciHi != null && <span className="bh-jevc-ci" data-bh-jev14-ci={row.key} title={row.draw_tag?.ci_basis ? `95% interval, ${row.draw_tag.ci_basis}` : undefined} data-bh-jev14-ci-lo={ciLo.toFixed(3)} data-bh-jev14-ci-hi={ciHi.toFixed(3)} style={{ left: `${ciLo.toFixed(3)}%`, width: `${(ciHi - ciLo).toFixed(3)}%` }} />}
     </span>
     {alternative && <>
@@ -192,7 +213,7 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
       </span>
       <span className="bh-muted col-start-2 row-start-4 mt-0.5 min-w-0 text-[11px] leading-snug sm:col-start-3 sm:col-end-6 sm:row-start-3" title={alternative.note}>{alternative.label}: {one(alternative.score)} (would be #{alternative.rank})</span>
     </>}
-    <b className={`tabular col-start-3 row-span-2 row-start-1 self-center text-right text-base sm:col-start-4 sm:row-span-1 sm:text-lg ${row.ranked ? '' : 'bh-muted font-normal'}`} data-bh-jev14-bar-value title={row.ranked ? undefined : 'Not ranked: this score is shown for reference only'}>{one(s)}</b>
+    <b className={`tabular col-start-3 row-span-2 row-start-1 self-center text-right text-base sm:col-start-4 sm:row-span-1 sm:text-lg ${row.ranked ? '' : 'bh-muted font-normal'}`} data-bh-jev14-bar-value title={cleanRows ? DISPLAY_RANK_NOTE : row.ranked ? undefined : 'Not ranked: this score is shown for reference only'}>{one(s)}</b>
     <span className={`bh-muted col-start-2 ${alternative ? 'row-start-5' : 'row-start-3'} mt-0.5 flex min-w-0 flex-wrap gap-x-2 font-mono text-[10.5px] sm:col-start-5 sm:row-start-1 sm:mt-0 sm:grid sm:grid-cols-[1fr_1fr_1fr_1fr_2.1fr] sm:gap-x-1 sm:whitespace-nowrap sm:text-right sm:text-[12px]`} data-bh-jev14-bar-axes>
       {(['intelligence', 'calibration', 'speed', 'cost'] as const).map((axis) => <span key={axis} className="whitespace-nowrap sm:block"><span className="sm:hidden">{AXIS_LETTER[axis]} </span><AxisValue level={level(axis)}>{f0(row.axes?.[axis])}</AxisValue></span>)}
       {/* CR-176.4: the $/1k cell is not heat-shaded, and est./ann. are left-of-the-number pills (no `~` prefix). */}

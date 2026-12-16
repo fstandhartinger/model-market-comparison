@@ -11,6 +11,7 @@ const dataUrl = (code) => `data:text/javascript;base64,${Buffer.from(code).toStr
 const hooksUrl = dataUrl(`export const useState=(...a)=>globalThis.__cr269Hooks.useState(...a);
 export const useMemo=(fn)=>fn(); export const useId=()=>globalThis.__cr269Hooks.useId();
 export const useEffect=(...a)=>globalThis.__cr269Hooks.useEffect(...a);
+export const useRef=(value)=>globalThis.__cr269Hooks.useState(()=>({current:value}))[0];
 export const createContext=(value)=>({ value }); export const useContext=(context)=>context.value;`);
 const linkUrl = dataUrl(`import {jsx} from ${JSON.stringify(`file://${require.resolve('react/jsx-runtime')}`)};
 export default function Link(p){return jsx('a',p)}`);
