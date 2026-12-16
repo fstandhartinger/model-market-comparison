@@ -251,7 +251,7 @@ export function JevCapabilityRanking({ systems, eligibilitySystems = systems, re
     const timer = window.setTimeout(() => window.dispatchEvent(new CustomEvent(JEV_V15_ELIGIBILITY_CHANGE_EVENT, { detail: { eligibilityByKey } })), 0);
     return () => window.clearTimeout(timer);
   }, [benchmark, eligibilityResult]);
-  const cleanRows = revision === 'board' && benchmark === 'jevbench';
+  const cleanRows = revision === 'board' && benchmark === 'jevbench' && systems.some(row => 'shared_ranks' in row);
   const filteredRows = rows.filter((r) => visibleKeys.has(r.row.key));
   // Review 6 Oct 2026: the correlation's n covers the visible systems only, like the counts around it (hidden API rows were counted).
   const paired = systems.filter((row) => visibleKeys.has(row.key))

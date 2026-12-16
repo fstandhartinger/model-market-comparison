@@ -270,3 +270,16 @@ test('CR-1002 live Composite row shows a shared number and keeps metadata behind
   assert.match(html, /Mapped with shared reference models\./);
   assert.doesNotMatch(html, /data-bh-jev-leader-status=|data-bh-jev14-priority-run=|is-partial/);
 });
+
+test('CR-1002 the unified Composite transport enables clean rows and shared numbers', async () => {
+  const { artifact } = await readJevbenchV154Release();
+  const first = { ...jevV15BoardRow(artifact.systems[0]), shared_ranks: { A: 1 }, leader_status: { A: 'Tie' } };
+  const rows = [first, { ...first, key: first.key + '-tie' }];
+  const html = renderToStaticMarkup(React.createElement(interactive.JevScoreChart, {
+    rows, revision: 'board', rankedCount: 2, newLabel: null, fairness: null,
+    capabilityHref: null, scoreKind: 'v15',
+  }));
+  assert.equal((html.match(/data-bh-jev-row-number[^>]*>1<\/span>/g) ?? []).length, 2);
+  assert.doesNotMatch(html, /data-bh-jev-leader-status=/);
+  assert.match(html, /aria-label="Details for /);
+});

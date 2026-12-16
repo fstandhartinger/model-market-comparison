@@ -141,7 +141,8 @@ test('archive Capability ranking renders byte-identically before and after note 
   const input = { systems, revision: 'v1.8.20', officialHref: '#jev16-method', ...JEV_V16_CLASS_OPTIONS, nearCapPrecision: true, referenceLabel: JEV_V16_REFERENCE_LABEL };
   const actual = render(JevCapabilityRanking, input), expected = render(OriginalRanking, input);
   assert.ok(actual === expected, 'archive ranking markup is byte-identical');
-  const live = render(JevCapabilityRanking, { ...input, revision: 'board' });
+  const live = render(JevCapabilityRanking, { ...input, revision: 'board',
+    systems: systems.map(row => ({ ...row, shared_ranks: { A: row.rank, capability: row.rank } })) });
   assert.notEqual(live, expected, 'the live row presentation is intentionally simplified');
   assert.doesNotMatch(live, /data-bh-jev-capability-chips=/, 'live names have no measurement chips');
   console.info(`Archive ranking equality: ${Buffer.byteLength(actual)} bytes, sha256 ${createHash('sha256').update(actual).digest('hex')}`);

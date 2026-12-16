@@ -243,6 +243,7 @@ const GENERAL_LLM = 'llm-baseline';
 export type JevFairness = { leadName: string; topName: string; leadInt: number; topInt: number; leadsOn: string[] } | null;
 
 export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness, approvedNote = null, tieNote = null, capabilityHref, presets = [], compactMobile = false, scoreKind = 'v14', methodLink, benchName = 'JevBench', scoreLabel, costHref = '#jev-costs', systemAnchorPrefix, benchmark = 'jevbench', capabilityLabel = 'Capability ↑', headline = false, pinnedKeys }: { pinnedKeys?: readonly string[]; capabilityLabel?: string; headline?: boolean; revision: string; rows: JevBoardViewRow[]; rankedCount: number; newLabel: string | null; fairness: JevFairness; approvedNote?: string | null; tieNote?: string | null; capabilityHref: string | null; presets?: JevPreset[]; compactMobile?: boolean; scoreKind?: 'v14' | 'v15'; methodLink?: { href: string; label: string }; benchName?: string; scoreLabel?: string; costHref?: string; systemAnchorPrefix?: string; benchmark?: BaseModelBenchmark }) {
+  const cleanRows = revision === 'board' && benchmark === 'jevbench' && officialRows.some(row => row.shared_ranks != null);
   // Florian 25 Sep 2026: weight sliders. Equal weights are the official score; any other mix re-scores every row with
   // the same formula and re-sorts by it, clearly marked as not the official ranking.
   // CR-205: scoreKind 'v15' re-scores with the v1.5 composite — its low-axis gates apply even at weight 0.
@@ -275,7 +276,7 @@ export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness
   const [hideLlms, setHideLlms] = useState(true);
   const llmCount = useMemo(() => rows.filter((r) => r.class === GENERAL_LLM).length, [rows]);
   const hidingLlms = view === 'intelligence' && hideLlms && llmCount > 0;
-  const shown = useMemo(() => sortRows(applyFilters(rows, filters), sort, official, revision === 'board' && benchmark === 'jevbench').filter((r) => !hidingLlms || r.class !== GENERAL_LLM), [rows, filters, sort, official, hidingLlms]);
+  const shown = useMemo(() => sortRows(applyFilters(rows, filters), sort, official, cleanRows).filter((r) => !hidingLlms || r.class !== GENERAL_LLM), [rows, filters, sort, official, hidingLlms, cleanRows]);
   const unranked = rows.filter((r) => !r.ranked).length;
   const visibleRankedCount = globallyVisibleRows.filter((row) => row.ranked).length;
   const types = jevLegendTypes(rows.map((r) => jevRowArch(r)));
@@ -332,7 +333,7 @@ export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness
   const showViewRank = !officialOverall || sort.key !== 'rank' || sort.dir !== 'asc';
   const positions = displayRanks(shown, row => row.jevbench_score, 'A', revision);
   const viewRanks = new Map(shown.map((row, index) => [row.key, index + 1]));
-  const bar = (row: JevBoardViewRow) => <JevScoreBar key={row.key} row={row} cleanRows={revision === 'board' && benchmark === 'jevbench'} displayRank={showViewRank ? undefined : positions.ranks.get(row.key)} viewRank={showViewRank ? viewRanks.get(row.key) : undefined} metric={metric} heat={heat} isNew={row.isNew} name={(collide.get(shortName(row.display)) ?? 0) > 1 ? row.display : undefined} ci={officialOverall ? row.ci ?? null : null} alternative={jevBoardAlternative(row, rows, weights, rescore)} benchmark={benchmark} pageHref={systemAnchorPrefix ? `${systemAnchorPrefix}${row.key}` : undefined} gate={gates.get(row.key) ?? null} baseNote={baseNotes.index.get(row.key)} />;
+  const bar = (row: JevBoardViewRow) => <JevScoreBar key={row.key} row={row} cleanRows={cleanRows} displayRank={showViewRank ? undefined : positions.ranks.get(row.key)} viewRank={showViewRank ? viewRanks.get(row.key) : undefined} metric={metric} heat={heat} isNew={row.isNew} name={(collide.get(shortName(row.display)) ?? 0) > 1 ? row.display : undefined} ci={officialOverall ? row.ci ?? null : null} alternative={jevBoardAlternative(row, rows, weights, rescore)} benchmark={benchmark} pageHref={systemAnchorPrefix ? `${systemAnchorPrefix}${row.key}` : undefined} gate={gates.get(row.key) ?? null} baseNote={baseNotes.index.get(row.key)} />;
   const status = `${shown.length} of ${rows.length} systems, sorted by ${SORT_LABEL[sort.key]}, ${dirWords(sort)}.`;
 
   return <figure className="bh-panel mt-6 p-4 sm:p-5" data-bh-jev14-chart data-bh-jev14-view={view} data-bh-jev14-compact={compactMobile ? '1' : undefined} aria-labelledby="jev14-chart-title">
@@ -407,7 +408,7 @@ export function JevScoreChart({ revision, rows: officialRows, newLabel, fairness
     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px]" aria-label="Legend" data-bh-jev14-legend>
       {types.map((t) => <li key={t} style={typeVar(t)} data-bh-jev14-class={t} data-bh-jev14-class-labelled={JEV_TYPE_LABEL[t] ? '1' : '0'}><span className="bh-jevc-swatch mr-1.5" />{JEV_TYPE_LABEL[t]} ({rows.filter((r) => jevRowArch(r) === t).length})</li>)}
       {rows.some((r) => r.alt) && <li><span className="bh-jev-alt-bar mr-1.5 inline-block h-[6px] w-4" style={typeVar(jevRowArch(rows.find((r) => r.alt)!))} />Striped bar = same system under the labelled alternative price assumption</li>}
-      {revision === 'board' && benchmark === 'jevbench' ? <li>{DISPLAY_RANK_NOTE}</li> : unranked > 0 && <li><span className="bh-jevc-swatch is-partial mr-1.5" />Shown, not ranked</li>}
+      {cleanRows ? <li>{DISPLAY_RANK_NOTE}</li> : unranked > 0 && <li><span className="bh-jevc-swatch is-partial mr-1.5" />Shown, not ranked</li>}
     </ul>
     <figcaption className="bh-muted mt-3 text-[11.5px] leading-snug">I, C, S, K = Intelligence, Calibration, Speed, Cost; the est. pill = <a href={costHref} className="text-accent underline">estimated cost</a>; ann. = announced price; API = the operator&apos;s endpoint saw held-out benchmark inputs, without answers{newLabel ? <>; new = first listed in {newLabel}</> : null}; $/1k decisions = US dollars per 1,000 decisions (not heat-shaded). <span className="hidden sm:inline">Click a column heading to sort. </span>Names link to each project.</figcaption>
   </figure>;
