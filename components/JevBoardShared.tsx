@@ -20,6 +20,7 @@ export type JevBoardRow = {
   key: string; display: string; author: string; repo: string | null; class: string; arch?: string; archBadges?: JevArchBadges;
   rank: number | null; ranked: boolean; listing: string; not_ranked_because: string | null;
   priority_run?: boolean; epoch_conversion?: 'e2'; epoch_ties?: { A?: string }; api_flag: boolean; api_exposure_note: string | null;
+  leader_status?: Partial<Record<'A' | 'B' | 'C' | 'capability', 'Equating pending' | 'Tie'>>;
   jevbench_score: number | null;
   axes: { intelligence: number | null; calibration: number | null; speed: number | null; cost: number | null };
   public_accuracy: number | null; sealed_accuracy: number | null; public_minus_sealed_gap_pp: number | null;
@@ -147,10 +148,12 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
   const usd = row.cost?.usd_per_1000;
   const kind = row.cost?.kind;
   const level = (column: HeatColumn) => heat ? heatLevel(heat, column, row) : null;
-  const label = `${row.display}: ${one(s)}${viewRank != null ? `, view position ${viewRank}` : ''}${row.rank ? `, official rank ${row.rank}` : `, ${NOT_RANKED[row.listing] ?? row.listing}, not ranked`}. Intelligence ${one(row.axes?.intelligence)}, calibration ${row.axes?.calibration == null ? 'none' : one(row.axes.calibration)}, speed ${one(row.axes?.speed)}, cost ${one(row.axes?.cost)}.${ciLo != null && ciHi != null ? ` 95% interval ${one(ciLo)} to ${one(ciHi)}${row.draw_tag?.ci_basis ? ` (${row.draw_tag.ci_basis})` : ''}.` : ''}${alternative ? ` ${alternative.label}: ${one(alternative.score)} (would be #${alternative.rank}). ${alternative.note}` : ''}${gate?.gates.length ? ` ${gateSentence(gate, s)}` : ''}`;
+  const leaderStatus = metric === 'score' ? row.leader_status?.A : undefined;
+  const rankText = leaderStatus ?? (row.rank ? `official rank ${row.rank}` : `${NOT_RANKED[row.listing] ?? row.listing}, not ranked`);
+  const label = `${row.display}: ${one(s)}${viewRank != null ? `, view position ${viewRank}` : ''}, ${rankText}. Intelligence ${one(row.axes?.intelligence)}, calibration ${row.axes?.calibration == null ? 'none' : one(row.axes.calibration)}, speed ${one(row.axes?.speed)}, cost ${one(row.axes?.cost)}.${ciLo != null && ciHi != null ? ` 95% interval ${one(ciLo)} to ${one(ciHi)}${row.draw_tag?.ci_basis ? ` (${row.draw_tag.ci_basis})` : ''}.` : ''}${alternative ? ` ${alternative.label}: ${one(alternative.score)} (would be #${alternative.rank}). ${alternative.note}` : ''}${gate?.gates.length ? ` ${gateSentence(gate, s)}` : ''}`;
   return <li style={typeVar(jevRowArch(row))} className="grid grid-cols-[1.4rem_minmax(0,1fr)_3.3rem] items-center gap-x-2 text-sm sm:grid-cols-[1.6rem_14rem_minmax(0,1fr)_3.2rem_21rem]"
     data-bh-jev14-bar={row.key} data-bh-jev14-bar-score={s == null ? '' : s.toFixed(3)} data-bh-jev14-bar-metric={metric === 'score' ? undefined : metric} data-bh-jev14-reference={reference ? '1' : undefined} aria-label={label}>
-    <span className="bh-muted tabular col-start-1 row-start-1 text-right text-xs" data-bh-jev-row-number title={viewRank != null ? 'Position in the current view' : 'Official rank'}>{viewRank ?? row.rank ?? ''}</span>
+    <span className="bh-muted tabular col-start-1 row-start-1 text-right text-xs" data-bh-jev-row-number title={viewRank != null ? 'Position in the current view' : 'Official rank'}>{viewRank ?? (leaderStatus ? '–' : row.rank ?? '')}</span>
     <span className="col-start-2 row-start-1 min-w-0 sm:text-right" title={row.display}>
       {/* Review 6 Oct 2026: only the name truncates; the tags (API, new, not ranked) are flex-none siblings so a long name keeps its API pill. */}
       <span className="flex min-w-0 items-baseline sm:justify-end" data-bh-jev-name-row>
@@ -167,10 +170,11 @@ export function JevScoreBar({ row, viewRank, reference = false, metric = 'score'
         {isNew && <span className="bh-new-tag ml-1.5 shrink-0 align-middle" data-bh-jev14-new={row.key}>new</span>}
         {!reference && <UseModelEntry row={row} name={name ?? shortName(row.display)} benchmark={benchmark} />}
       </span>
-      {metric === 'score' && viewRank == null && row.epoch_ties?.A && <span className="block"><JevEpochTie neighbour={row.epoch_ties.A} /></span>}
+      {leaderStatus && <span className="bh-thin-tag" data-bh-jev-leader-status={row.key}>{leaderStatus}</span>}
+      {!leaderStatus && metric === 'score' && viewRank == null && row.epoch_ties?.A && <span className="block"><JevEpochTie neighbour={row.epoch_ties.A} /></span>}
       {row.listing === 'preliminary' && row.preliminary?.label && <span className="bh-thin-tag bh-partial-tag mt-1 block whitespace-normal text-[10.5px] sm:text-right" data-bh-jev-preliminary-label={row.key}>{row.preliminary.label}</span>}
       {row.listing === 'pending' && row.not_ranked_because && <span className="bh-muted mt-0.5 block whitespace-normal text-[10.5px] sm:text-right" data-bh-jev-pending-note={row.key}>{row.not_ranked_because}</span>}
-      {viewRank != null && <span className="bh-muted mt-0.5 block text-[10.5px] sm:text-right" data-bh-jev-view-rank={viewRank} data-bh-jev-official-rank={row.rank ?? undefined}>view #{viewRank} · {row.rank != null ? `official #${row.rank}` : 'not officially ranked'}</span>}
+      {viewRank != null && <span className="bh-muted mt-0.5 block text-[10.5px] sm:text-right" data-bh-jev-view-rank={viewRank} data-bh-jev-official-rank={row.rank ?? undefined}>view #{viewRank} · {leaderStatus ?? (row.rank != null ? `official #${row.rank}` : 'not officially ranked')}</span>}
       {/* CR-256: outside the truncated name so a long name never hides the gate. */}
       {gate && gate.gates.length > 0 && <span className="mt-0.5 block sm:text-right"><span className="bh-thin-tag bh-gate-tag whitespace-nowrap" title={gateSentence(gate, s)} data-bh-jev-gate={row.key} data-bh-jev-gate-factor={gate.factor.toFixed(4)} data-bh-jev-gate-axes={gate.gates.map((g) => g.axis).join(' ')}>{gate.gates.length === 1 ? `${GATE_AXIS[gate.gates[0].axis]} gate` : 'gates'} ×{gate.factor.toFixed(2)}</span></span>}
       {benchmark === 'imagejevbench' && source && <Link href={page} className="block text-[10.5px] text-accent underline" data-bh-mm-system-details={row.key}>details</Link>}

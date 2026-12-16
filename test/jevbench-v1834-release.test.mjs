@@ -76,7 +76,7 @@ test('v1.8.34 rejects incomplete category coverage or per-item source fields', (
 });
 
 
-test('v1.8.34 renders the current E2 leaders without retaining archived placements', async () => {
+test('v1.8.34 renders Capability and Composite interval ties without claiming a unique leader', async () => {
   const require = createRequire(import.meta.url);
   const ts = require('typescript');
   const React = require('react');
@@ -94,12 +94,11 @@ test('v1.8.34 renders the current E2 leaders without retaining archived placemen
   const { JevPoolEpochBoard } = module.exports;
   const render = release => renderToStaticMarkup(React.createElement(JevPoolEpochBoard, { release }));
   const current = render(candidate);
-  assert.match(current, /Torchcast Decision 31B v1\.0 leads Capability/);
-  assert.match(current, /Torchcast Decision 4B \(v1\.3\) leads Composite A/);
-  assert.doesNotMatch(current, /Vera Large 3o at #2\/#3/);
-  assert.match(render(previous), /Vera Large 3o at #2\/#3/);
-
+  assert.match(current, /Torchcast Decision 31B v1\.0 and Starlord-27B-v2\.4 are tied/);
+  assert.match(current, /Torchcast Decision 4B \(v1\.3\) and Torchcast Decision 31B v1\.0 are tied/);
+  assert.doesNotMatch(current, /leads Capability|leads Composite A|#1/);
   const changed = structuredClone(candidate);
-  changed.epoch2.board.capability.order[0] = 'starlord-27b-v2.4';
-  assert.match(render(changed), /Starlord-27B-v2\.4 leads Capability/);
+  const order = changed.epoch2.board.capability.order;
+  [order[0], order[1]] = [order[1], order[0]];
+  assert.match(render(changed), /Starlord-27B-v2\.4 and Torchcast Decision 31B v1\.0 are tied/);
 });

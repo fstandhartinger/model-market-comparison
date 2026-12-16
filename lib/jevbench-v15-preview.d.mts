@@ -3,6 +3,7 @@ export type JevV15Option = 'A' | 'B' | 'C';
 export type JevV15Type = 'choice' | 'noul' | 'score';
 export type JevV15Cell = { cc: number | null; tiers: Record<'easy' | 'standard' | 'judge' | 'hard', number | null>; n: Record<'easy' | 'standard' | 'judge' | 'hard', number> };
 export type JevV15System = {
+  tokens_per_decision?: number | null;
   key: string; display: string; author: string; repo: string | null; class: string; licence: string; open: string;
   underlying?: string | null;
   addendum: { id: string; release: string; label: string } | null;
@@ -26,7 +27,8 @@ export type JevV15System = {
   not_scored_reason?: string;
 };
 export type JevV15NotMeasured = { key: string; display: string; author: string; status: string; reason: string | null; addendum: JevV15System['addendum']; rows?: number; missing?: number; answered_ok?: number };
-export type JevV15Marker = { upper: string; lower: string; tie: boolean; diff_ci95: [number, number]; p_upper_wins: number };
+export type JevV15Marker = { upper: string; lower: string; tie: boolean; diff_ci95: [number, number]; p_upper_wins: number }
+  | { upper: string; lower: string; tie: boolean; reason: 'draws-not-equated' | 'epoch-conversion-margin' | 'overlapping-95-intervals' };
 export type JevV15Artifact = {
   benchmark: 'JevBench'; revision: string; protocol: string; status: string; run_kind: 'diagnostic' | 'official';
   source_sha256: string; method_sha256: string; pricing_addendum_sha256: string;

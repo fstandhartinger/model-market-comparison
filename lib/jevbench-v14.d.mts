@@ -24,6 +24,7 @@ export interface JevV14System {
   api_exposure_note: string | null;
   priority_run?: boolean;
   epoch_conversion?: 'e2';
+  leader_status?: Partial<Record<'A' | 'B' | 'C' | 'capability', 'Equating pending' | 'Tie'>>;
   epoch_ties?: { capability?: string; A?: string };
   not_ranked_because: string | null;
   /** Published sealed-tier aggregate. `answered_valid`/`n` carry the sealed-answer shortfall (D238). */

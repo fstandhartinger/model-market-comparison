@@ -183,7 +183,7 @@ test('v1.8.32: real static pages and board render accurate counts, leaders and v
     '../lib/jevbench-categories.mjs': { jevbenchCategoryView },
   });
   const html = renderToStaticMarkup(React.createElement(board.JevPoolEpochBoard, { release }));
-  for (const pattern of [/16 measured systems/, /15 Composite-ranked/, /14 inside/, /#1 Capability/, /#1 Composite A/, /0.12/, /0.34–0.80/, /v1.8.32\/epoch-2/]) assert.match(html, pattern);
+  for (const pattern of [/16 measured systems/, /15 Composite-ranked/, /14 inside/, /Capability\.<\/strong> Torchcast Decision 31B v1\.0 and APUS-Reflex-v2\.3 are tied within the reported 95% intervals\./, /Composite A\.<\/strong> Torchcast Decision 4B \(v1\.3\) and Torchcast Decision 31B v1\.0 are tied within the reported 95% intervals\./, /v1.8.32\/epoch-2/]) assert.match(html, pattern);
   assert.equal(boardProps.allDataVersion, 'v1.8.32-e2');
   for (const epoch of ['e1', 'e2']) {
     const path = `app/jev-models/v1.8.32/${epoch === 'e2' ? 'epoch-2/' : ''}page.tsx`;

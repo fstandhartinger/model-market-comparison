@@ -101,6 +101,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   // F-200 (pass 36): the ⓘ panel is a definition list, not one sentence; the 300-character native title on
   // the row is gone, the ⓘ is the way in (desktop hover/focus panel, touch modal in JevCapabilityTip).
   const tipTitle = `${row.display} · ${JEV_TYPE_LABEL[jevRowArch(row)] ?? row.class}`;
+  const leaderStatus = row.leader_status?.capability;
   const tipBody = <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1" data-bh-jev-capability-tip-dl>
     <dt className="text-gray-400">Base model</dt><dd data-bh-base-model-tip={row.key}>
       <BaseModelDisplay benchmark={benchmark} systemKey={row.key} prefix="" />
@@ -113,7 +114,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     <dt className="text-gray-400">Latency vs cap</dt><dd className="tabular"><RatioDetail value={latency != null ? (latencyView.adjusted ? `measured p50 ${latencySeconds(latencyView.measured, 3)} · ${JEV_LATENCY_LABEL}: ${secs(latency)}` : secs(latency)) : latencyRatio != null ? `${secs(latencyRatio * reference.latency)} equivalent (derived from Speed axis; p50 not reported)` : 'not reported'} ratio={latencyRatio} factor={latencyFactor} referenceLabel={referenceLabel} kind="latency" /></dd>
     {latencyView.adjusted && <><dt className="text-gray-400">Latency basis</dt><dd data-bh-jev-latency-tip>{latencyView.tooltip}</dd></>}
     {basePrice && <><dt className="text-gray-400">Pricing</dt><dd data-bh-jev-capability-base-price-tip>{basePrice.detail}</dd></>}
-    <dt className="text-gray-400">Rank</dt><dd className="tabular">Capability Score {rank || `outside ${classLabel}`} · official {row.rank == null ? 'unranked' : `#${row.rank}`}</dd>
+    <dt className="text-gray-400">Rank</dt><dd className="tabular">Capability Score {leaderStatus ?? (rank || `outside ${classLabel}`)} · {row.leader_status?.A ? `Composite A ${row.leader_status.A}` : `official ${row.rank == null ? 'unranked' : `#${row.rank}`}`}</dd>
     <dt className="text-gray-400">Colours</dt><dd>Green ≤ reference; amber ≤ cap; red &gt; cap. Shorter is cheaper or faster.</dd>
   </dl>;
   const style = { '--jev-t': `var(${jevTypeVarName(jevRowArch(row))})` } as CSSProperties;
@@ -124,7 +125,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   return <li className={`group relative ${grid} min-h-[43px] items-center text-[11px] sm:text-sm`} style={style}
     onPointerEnter={revealDetails} onFocus={revealDetails}
     data-bh-jev14-capability-row={row.key} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
-    <span className="bh-muted tabular col-start-1 row-start-1 text-right">{rank || '–'}</span>
+    <span className="bh-muted tabular col-start-1 row-start-1 text-right">{leaderStatus ? '–' : rank || '–'}</span>
     {/* v1.7.0 audit (Florian 24 Oct 2026): the draw and method chips sit on their own line under the name, so they never
         squeeze the name column; the name keeps the full column width. */}
     <span className="col-start-2 row-start-1 flex min-w-0 flex-col justify-center sm:items-end" title={nameTitle} data-bh-jev-capability-name-cell={row.key}>
@@ -136,7 +137,8 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
         <UseModelEntry row={row} name={name} benchmark={benchmark} className="max-sm:!hidden" />
       </span>
-      <JevEpochTie neighbour={row.epoch_ties?.capability} />
+      {leaderStatus ? <span className="bh-thin-tag" data-bh-jev-leader-status={row.key}>{leaderStatus}</span>
+        : <JevEpochTie neighbour={row.epoch_ties?.capability} />}
       {!compactName && (drawTag || jevMethodView(methodRow) || row.priority_run === true) && <span className="flex max-w-full flex-wrap gap-x-1 gap-y-0.5 text-[10px] leading-none sm:justify-end" data-bh-jev-capability-chips={row.key}>
         <JevDrawTag tag={drawTag} rowKey={row.key} className="!ml-0 !text-[10px]" />
         <JevMethodTag row={methodRow} className={`!ml-0 !text-[10px] ${jevMethodView(methodRow)?.kind === 'v1.7' ? 'max-sm:hidden' : ''}`} />

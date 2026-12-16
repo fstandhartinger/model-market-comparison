@@ -10,6 +10,7 @@ import spokeExceptions from '../data/jevbench-radar-spoke-exceptions.json';
 import { languageRoster } from '../lib/jevbench-language-roster.mjs';
 import { JevArchitectureMethod } from './JevArchitecture';
 import type { JevV15Artifact } from '../lib/jevbench-v15-preview.mjs';
+import { withMeasurementDisplay } from '../lib/jevbench-measurement-display.mjs';
 import { jevV15LeaderSentence } from '../lib/jevbench-board-wording.mjs';
 import { jevV15SliderPresets, jevV16ChartRow, jevV15BoardRow, jevV15CompareRow } from '../lib/jevbench-v15-board.mjs';
 import type { JevV16ReleaseArtifact, JevV16Categories, JevV16Carry } from '../lib/jevbench-v16-release.mjs';
@@ -621,7 +622,7 @@ function ApiPublicSet({ measured }: { measured: ReadonlySet<string> }) {
   </section>;
 }
 
-export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSha256, carry, carrySha256, previousKeys, scope = 'all', apiKeys = [], apiListed = [], live = false, comparisonCategories, hideMethod = false, allDataVersion }: {
+export function JevBenchV16Board({ artifact, sha256, categories, categoriesSha256, carry, carrySha256, previousKeys, scope = 'all', apiKeys = [], apiListed = [], live = false, comparisonCategories, hideMethod = false, allDataVersion }: {
   allDataVersion?: string;
   hideMethod?: boolean;
   comparisonCategories?: ReturnType<typeof jevbenchCategoryView>;
@@ -632,6 +633,8 @@ export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSh
   /** v1.7: 'open' = open-weights board with the API toggle, 'api' = API leaderboard, 'all' = archived release as published. */
   scope?: JevScope; apiKeys?: string[];
 }) {
+  const pool = (artifact as { pool_epoch?: string }).pool_epoch;
+  const a = pool === 'e1' || pool === 'e2' ? withMeasurementDisplay(artifact) : artifact;
   // Fresh native cohorts (v1.6.2, v1.6.3) only ever use the categories passed from their own release; never a historical artifact.
   const fresh = isFreshJevbenchV16Revision(a.revision);
   const v15 = a as unknown as JevV15Artifact; // same per-system aggregate schema (score_v16 extends score_v15)
@@ -679,7 +682,12 @@ export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSh
   const compareSources = ['v1.6.3', 'v1.6.4'].includes(a.revision) ? freshJevbenchCategoryRows(a.systems) : ranked;
   const compareRows = compareSources.filter((s) => s.listing !== JEV_PRELIMINARY_LISTING && s.listing !== JEV_PENDING_LISTING && !remeasure(s)).map(jevV15CompareRow);
   const named = new Map(a.systems.map((s) => [s.key, short(s.display)]));
-  const leader = unified ? null : jevV15LeaderSentence(v15.board[a.headline], (key) => named.get(key) ?? key);
+  const view = v15.board[a.headline];
+  const leader = epoch2 ? null : view?.markers?.some(marker => 'reason' in marker) ? view.leader_wording
+    : unified ? null : jevV15LeaderSentence(view, (key) => named.get(key) ?? key);
+  const capability = a.board.capability;
+  const capabilityLeader = !epoch2 && capability?.markers?.some(marker =>
+    marker != null && typeof marker === 'object' && 'reason' in marker) ? capability.leader_wording : null;
   // v1.7.1 (Florian 6 Oct 2026): ranking headings name the board; the API board leads with the Composite.
   const scopeLabel = scope === 'open' ? 'open weights' : scope === 'api' ? 'API offerings' : live ? 'all groups' : undefined;
   const capabilityCharts = <JevBenchV16Charts systems={chartSystems} eligibilitySystems={allChartSystems} revision={live ? 'board' : a.revision} officialHref="#jev16-method"
@@ -688,7 +696,10 @@ export function JevBenchV16Board({ artifact: a, sha256, categories, categoriesSh
     <section data-bh-jevbench-v16-release data-bh-jev-scope={scope}>
       <JevV15FilterVisibilityBridge />
       {!unified && (scope === 'open' || live) && <JevApiOfferingsToggle scope={scope} measured={a.systems.filter((s) => (s as { scope?: string; listing?: string }).scope === 'api' && (s as { listing?: string }).listing !== 'listed').length} />}
-      {scope !== 'api' && capabilityCharts}
+      {scope !== 'api' && (capabilityLeader ? <>
+        <p className="bh-muted mt-2 text-sm" data-bh-jev-capability-leader><strong>Capability.</strong> {capabilityLeader}</p>
+        {capabilityCharts}
+      </> : capabilityCharts)}
       {scope !== 'api' && <JevV15FilterPanel />}
       {scope === 'api' && extra.length > 0 && <p className="mt-6 max-w-4xl text-sm" data-bh-jev-api-preliminary-note><span className="bh-thin-tag bh-partial-tag mr-1.5 align-middle">preliminary</span><b>Public-set hatched rows are preliminary:</b> API offerings scored on the 300 public v1.6 items only (no sealed items, so no gap penalty; Calibration reads a few points lower on 300 items than on 1,500). They are not ranked and compare strictly only with the anchor rows in the public-set table; each row is replaced by its full result once it has been run on a fresh sealed set. <span className="bh-thin-tag bh-partial-tag mx-1 align-middle">pending</span>Greyed rows have no v1.6 figure yet; their v1.5 score is in the tooltip and in the <a className="text-accent underline" href="#jev-api-public-set">public-set table</a>.</p>}
       <JevScoreChart revision={live ? 'board' : a.revision} rows={viewRows} rankedCount={a.n_ranked} newLabel={null} fairness={null} approvedNote={leader} tieNote={null} capabilityHref="#jev-capability" presets={jevV15SliderPresets(v15)} compactMobile scoreKind="v15" methodLink={{ href: '#jev16-method', label: 'Method notes ↓' }}

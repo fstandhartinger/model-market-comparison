@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { buildUnifiedJevbench } from '../lib/jevbench-unified.mjs';
+import { tokensPerDecision, withMeasurementDisplay } from "../lib/jevbench-measurement-display.mjs";
 import { jevbenchUnifiedFaq, jevbenchMainJsonLd } from '../lib/jevbench-seo-jsonld.mjs';
 
 const prefix = 'data/raw/benchmarks/jevbench/v1.8/jevbench-v1.8.34';
@@ -83,4 +84,27 @@ test('the public FAQ and structured data describe the same unified ranking and d
   assert.equal(json['@graph'][0].version, 'v1.8.34');
   assert.match(json['@graph'][0].distribution.contentUrl, /\/board-unified$/);
   assert.equal(json['@graph'][2].mainEntity[1].acceptedAnswer.text, faq[1].answer);
+});
+
+test('current leaders carry comparable-score caveats and token usage through the unified download', () => {
+  const capability = artifact.board.capability;
+  assert.equal(capability.markers[0].reason, 'epoch-conversion-margin');
+  assert.match(capability.leader_wording, /tied within the epoch conversion margin/);
+  assert.equal(unified.get(capability.order[0]).leader_status.capability, 'Tie');
+  const composite = artifact.board.A;
+  assert.equal(composite.markers[0].reason, 'draws-not-equated');
+  assert.match(composite.leader_wording, /draws have yet to be equated/);
+  assert.equal(unified.get(composite.order[0]).leader_status.A, 'Equating pending');
+  assert.equal(unified.get('torchcast-decision-31b-v1.0').tokens_per_decision, 560794 / 1489);
+  assert.ok(artifact.systems.every(row => Object.hasOwn(row, 'tokens_per_decision')));
+});
+
+test('Epoch 2 marks both headline comparisons using each score axis’s own interval', () => {
+  const projected = withMeasurementDisplay(e2);
+  assert.equal(projected.board.capability.markers[0].reason, 'overlapping-95-intervals');
+  assert.equal(projected.board.A.markers[0].reason, 'overlapping-95-intervals');
+  assert.deepEqual(projected.board.A.order, e2.board.A.order);
+  const torchcast = projected.systems.find(row => row.key === 'torchcast-decision-4b-v1.3');
+  assert.ok(Math.abs(torchcast.tokens_per_decision - 1202797 / 1500) < 0.1);
+  assert.equal(tokensPerDecision({ cost: { basis: 'No eligible public tariff.' } }), null);
 });
