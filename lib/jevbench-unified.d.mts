@@ -2,6 +2,12 @@ import type { JevV16ReleaseArtifact, JevV16Categories, JevV16Carry } from './jev
 import type { jevbenchCategoryView } from './jevbench-categories.mjs';
 
 export const UNIFIED_BOARD_VERSION: 'board-unified';
+/** Extra fields on every unified board row. */
+export type UnifiedRankFields = {
+  shared_ranks: Record<'A' | 'B' | 'C' | 'capability', number | null>;
+  rank_note?: string | null;
+  scale_estimate?: string;
+};
 export function readUnifiedJevbench(root?: string): Promise<{
   artifact: JevV16ReleaseArtifact;
   shift: { intelligence: number; calibration: number; speed: number; cost: number };
