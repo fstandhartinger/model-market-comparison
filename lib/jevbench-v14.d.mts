@@ -23,6 +23,8 @@ export interface JevV14System {
   api_flag: boolean;
   api_exposure_note: string | null;
   priority_run?: boolean;
+  epoch_conversion?: 'e2';
+  epoch_ties?: { capability?: string; A?: string };
   not_ranked_because: string | null;
   /** Published sealed-tier aggregate. `answered_valid`/`n` carry the sealed-answer shortfall (D238). */
   sealed_aggregate?: { answered_valid?: number; n?: number; [key: string]: unknown };

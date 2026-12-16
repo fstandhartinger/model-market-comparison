@@ -1,4 +1,5 @@
 "use client";
+import { JevEpochConversionTag } from './JevEpochConversionTag';
 import { JevArchitectureBadge } from './JevArchitecture';
 import { jevRowArch } from './jevTypes';
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
@@ -440,6 +441,7 @@ function SystemName({ row, benchmark = 'jevbench' }: { row: JevBoardViewRow; ben
         {row.note && <NoteMarker row={row} note={row.note} />}
       </span>
     </span>
+    <JevEpochConversionTag row={row} />
     {row.priority_run === true && <span className="bh-thin-tag ml-2 align-middle" data-bh-jev14-priority-run={row.key}>priority run</span>}
     {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-2 align-middle" data-bh-jev14-api-flag={row.key} title={row.api_exposure_note ?? apiExplanation} aria-label={apiExplanation}>API</span>}
     <JevDrawTag tag={(row as unknown as { draw_tag?: JevDrawTagData | null }).draw_tag} rowKey={row.key} />

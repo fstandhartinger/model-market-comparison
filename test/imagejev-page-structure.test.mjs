@@ -38,7 +38,7 @@ test('ImageJevBench production page keeps the shared section order, full roster,
       assert.ok(history.includes(frozen.ranking[0].name), `${revision} contains its recorded winner`);
     }
     const linked = (await (await fetch(`${base}/jev-models`)).text()).replace(/<!--[\s\S]*?-->/g, '');
-    assert.match(linked, /Explore ImageJevBench v0\.3\.0/); // CR-371: consistent ImageJevBench name; frozen roster/order checks remain above
+    assert.match(linked, /<a\b[^>]*href="\/image-jev-bench"[^>]*>[^<]*\bImageJevBench\b[^<]*<\/a>/);
   } finally {
     server.kill('SIGTERM');
     if (server.exitCode === null) await new Promise((resolve) => server.once('exit', resolve));

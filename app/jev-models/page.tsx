@@ -1,5 +1,5 @@
-import { readJevbenchV1831ForBoard } from '../../lib/jevbench-v1831-release.mjs';
-import { JevPoolEpochSwitcher } from '../../components/JevPoolEpochSwitcher';
+import { JevUnifiedBoard } from '../../components/JevUnifiedBoard';
+import { readUnifiedJevbench } from '../../lib/jevbench-unified.mjs';
 import type { Metadata } from 'next';
 import { readCurrentJevbench, CURRENT_JEVBENCH_PAGE } from '../../lib/jevbench-current.mjs';
 import { JevBenchV16ReleaseRoute } from '../../components/JevBenchV16ReleaseRoute';
@@ -11,7 +11,7 @@ const OG_ART_REVISION = 'og4'; // Keep the live board share card evergreen acros
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'JevBench — AI decision model benchmark & leaderboard';
-  const description = 'Compare AI decision models on accuracy, calibration, latency and cost. JevBench ranks open-weights decision models by the JevBench Capability Score.';
+  const description = 'Compare AI decision models on accuracy, calibration, latency and cost. Compare open-weight and hosted models on a common scale with the JevBench Capability Score.';
   const imageAlt = 'JevBench by Benchmark Heaven: evaluation of AI decision models and Jev-compatible systems across intelligence, calibration, speed, and cost.';
   const image = `https://benchmarkheaven.com/jev-models/opengraph-image?v=${OG_ART_REVISION}`;
   return {
@@ -26,15 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function JevModelsPage() {
-  const epochRelease = await readJevbenchV1831ForBoard();
-  const release = await readCurrentJevbench();
+  const unified = await readUnifiedJevbench();
+  const fallback = async () => {
+    const release = await readCurrentJevbench();
+    return <JevBenchV16ReleaseRoute live release={release} versionPath={CURRENT_JEVBENCH_PAGE} scope="open" />;
+  };
   return <>
-    {epochRelease && <JevPoolEpochSwitcher epoch="e1" />}
-    <div role={epochRelease ? "tabpanel" : undefined} id={epochRelease ? "jev-epoch-panel" : undefined} aria-labelledby={epochRelease ? "jev-epoch-e1" : undefined}>
-    <JevBenchV16ReleaseRoute live release={release} versionPath={CURRENT_JEVBENCH_PAGE} scope="open" />
-    </div>
+    {unified ? <JevUnifiedBoard board={unified} /> : await fallback()}
     <JevHistoryLazy />
     {/* CR-291: Dataset + BreadcrumbList + FAQPage JSON-LD from the current release; its FAQ is rendered visibly below the history. */}
-    <JevBenchMainJsonLd />
+    <JevBenchMainJsonLd unified={unified?.artifact} />
   </>;
 }

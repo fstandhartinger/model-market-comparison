@@ -16,7 +16,7 @@ const frozenV14 = jevbenchV14View(await readJevbenchV14());
 test('CR-131: the changing JevBench board has evergreen Open Graph and X metadata', () => {
   const metadata = page.slice(page.indexOf('export async function generateMetadata'), page.indexOf('\nexport default async function'));
   assert.match(metadata, /JevBench — AI decision model benchmark & leaderboard/);
-  assert.match(metadata, /open-weights decision models/);
+  assert.match(metadata, /open-weight and hosted models on a common scale/);
   assert.match(metadata, /intelligence, calibration, speed, and cost/);
   assert.match(metadata, /alternates: \{ canonical: '\/jev-models' \}/);
   assert.match(metadata, /card: 'summary_large_image'/);

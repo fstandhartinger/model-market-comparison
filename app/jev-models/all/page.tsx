@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JevUnifiedBoard } from '../../../components/JevUnifiedBoard';
+import { readUnifiedJevbench } from '../../../lib/jevbench-unified.mjs';
 import { readCurrentJevbench } from '../../../lib/jevbench-current.mjs';
 import { JevBenchV16ReleaseRoute } from '../../../components/JevBenchV16ReleaseRoute';
 import { JevHistoryLazy } from '../../../components/JevHistoryLazy';
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function JevModelsAllPage() {
-  const release = await readCurrentJevbench();
+  const unified = await readUnifiedJevbench();
   const url = 'https://benchmarkheaven.com/jev-models/all';
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': `${url}#page`, url, name: 'JevBench: all decision models', isPartOf: { '@id': 'https://benchmarkheaven.com/#website' } },
@@ -25,7 +27,7 @@ export default async function JevModelsAllPage() {
   ] };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-    <JevBenchV16ReleaseRoute live scope="all" release={release} versionPath="/jev-models/all" />
+    {unified ? <JevUnifiedBoard board={unified} /> : <JevBenchV16ReleaseRoute live scope="all" release={await readCurrentJevbench()} versionPath="/jev-models/all" />}
     <JevHistoryLazy />
   </>;
 }

@@ -163,6 +163,7 @@ test('CR-439 render: the board table shows 0.029 s with the est. line for H2O-Li
     'next/link': moduleUrl(`import {createElement} from ${JSON.stringify(`file://${require.resolve('react')}`)}; export default function Link({href,children,...p}){return createElement('a',{href,...p},children)}`),
     './BaseModelDisplay': await compileReact('components/BaseModelDisplay.tsx'),
     './JevLatency': await compileReact('components/JevLatency.tsx'),
+    './JevEpochConversionTag': await compileReact('components/JevEpochConversionTag.tsx'),
     './JevArchitecture': await compileReact('components/JevArchitecture.tsx'),
     './JevMethodTag': await compileReact('components/JevMethodTag.tsx'),
     './JevDecisionLimitCell': await compileReact('components/JevDecisionLimitCell.tsx'),

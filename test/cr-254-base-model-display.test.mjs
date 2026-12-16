@@ -188,6 +188,7 @@ const sharedAliases = {
   './BaseModelDisplay': await compileReactModule(componentUrl),
   // CR-439: the shared latency cell (measured value + labelled estimate) is imported by the board table.
   './JevLatency': await compileReactModule(file('../components/JevLatency.tsx')),
+  './JevEpochConversionTag': await compileReactModule(file('../components/JevEpochConversionTag.tsx')),
   './JevArchitecture': await compileReactModule(file('../components/JevArchitecture.tsx')),
   // v1.7.0: method tag and the 10 s cell are imported by the board table.
   './JevMethodTag': await compileReactModule(file('../components/JevMethodTag.tsx')),
