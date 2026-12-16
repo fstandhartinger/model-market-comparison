@@ -1240,7 +1240,9 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             if starlord_4b_repeat or starlord_4b_v24_runtime_supplement.active(job_dir or job, recipe):
                 if image != recipe['image']:
                     raise measurement_dispatch.OperationalHold('runtime_supplement_conflict')
-                state['runtime_supplement'] = starlord_4b_v24_runtime_supplement.build(provider, pod_id)
+                context = (starlord_4b_v24_runtime_supplement.REPEAT_CONTEXT if starlord_4b_repeat
+                           else starlord_4b_v24_runtime_supplement.CONTEXT)
+                state['runtime_supplement'] = starlord_4b_v24_runtime_supplement.build(provider, pod_id, context=context)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
             import vlx_decide_runtime_supplement
@@ -1841,7 +1843,8 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         candidates = [starlord_4b_v24.GPU]
     if exact_starlord_4b or starlord_4b_repeat:
         candidates = [candidate for candidate in candidates if candidate == starlord_4b_v24.GPU]
-        starlord_4b_v24.require_context()
+        context = starlord_4b_v24.REPEAT_CONTEXT if starlord_4b_repeat else starlord_4b_v24.CONTEXT
+        starlord_4b_v24.require_context(context)
     if not candidates:
         raise measurement_dispatch.OperationalHold("pod_recipe_invalid")
     started = datetime.now(timezone.utc)

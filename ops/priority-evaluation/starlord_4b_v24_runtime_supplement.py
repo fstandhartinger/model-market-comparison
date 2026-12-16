@@ -18,6 +18,7 @@ RECIPE_SHA256 = 'f4e8f39a851765a1ce055220d470413d172d0f1a1f356c304e6d39dace05bcc
 BASE_IMAGE = v24.BASE_IMAGE
 CONTEXT = Path('/home/flori/jobs/fastlane-native-7e6b4d68/supplement/PUBLIC-BUILD-CONTEXT-A100.tar')
 CONTEXT_SHA = '6a44ef495a19a2a7494ca354b26dc870f2e3658d770d4bcde2f4e95bc472bd06'
+REPEAT_CONTEXT = Path.home() / '.local/share/priority-evaluation/worker-assets' / f'starlord-4b-a100-{CONTEXT_SHA}.tar'
 DOCKERFILE = 'Dockerfile.runtime-supplement'
 DOCKERFILE_SHA = '9657d4a35bb0335d7fb8c1f6ebe473a07f00bf63b7eba969086d2efddc51d730'
 REMOTE = '/runtime-supplement/starlord-4b-a100'
@@ -91,21 +92,21 @@ def check_context(context=CONTEXT):
                     raise ValueError('Ampere build context member pin')
 
 
-def require_context():
+def require_context(context=CONTEXT):
     try:
-        check_context()
+        check_context(context)
     except (OSError, ValueError, tarfile.TarError):
         raise measurement_dispatch.OperationalHold('runtime_supplement_unaccepted') from None
 
 
-def build(provider, pod_id):
-    require_context()
+def build(provider, pod_id, context=CONTEXT):
+    require_context(context)
     evidence = {'context_sha256': CONTEXT_SHA, 'base_image': BASE_IMAGE,
                 'module_sha256': v24.sha256(__file__), 'builder_sha256': v24.sha256(v24.__file__)}
     archive = REMOTE + '/context.tar'
     iid_file = REMOTE + '/image.iid'
     pod_runner._exec(provider, pod_id, ['mkdir', '-p', REMOTE])
-    provider.scp_to(pod_id, str(CONTEXT), archive, timeout=v24.SCP_TIMEOUT_S)
+    provider.scp_to(pod_id, str(context), archive, timeout=v24.SCP_TIMEOUT_S)
     remote_sha = pod_runner._exec(provider, pod_id, ['sha256sum', archive]).stdout.split()
     if remote_sha != [CONTEXT_SHA, archive]:
         raise pod_runner.PodRunError('Ampere build context changed in transfer')

@@ -61,7 +61,7 @@ class Starlord4BRuntimeTests(unittest.TestCase):
                     SimpleNamespace(stdout=output) for output in outputs
                 ]) as execute:
             evidence = supplement.build(provider, 'pod')
-        context.assert_called_once_with()
+        context.assert_called_once_with(supplement.CONTEXT)
         provider.scp_to.assert_called_once_with('pod', str(supplement.CONTEXT), archive,
                                                 timeout=supplement.v24.SCP_TIMEOUT_S)
         self.assertIn('--network', execute.call_args_list[3].args[2])
@@ -215,7 +215,7 @@ class RepeatAdmissionTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, stdout=stdout, stderr='')
 
         provider = CutProvider()
-        with patch.object(pod_runner, 'PODS_DIR', self.root / 'pods'), patch.object(supplement, 'require_context'), \
+        with patch.object(pod_runner, 'PODS_DIR', self.root / 'pods'), patch.object(supplement, 'require_context') as context, \
                 patch.object(supplement, 'build', return_value={'effective_image': IID}) as build:
             def run():
                 return pod_runner.run(
@@ -223,7 +223,7 @@ class RepeatAdmissionTests(unittest.TestCase):
                     measurement_pins_factory=lambda: pins, pre_upload_gate=nullcontext)
             if hardware == 'NVIDIA A100-SXM4-40GB, 8.0':
                 result = run()
-                build.assert_called_once_with(provider, 'pod-1')
+                build.assert_called_once_with(provider, 'pod-1', context=supplement.REPEAT_CONTEXT)
                 self.assertEqual(result['network_mode'], 'none')
                 self.assertLess(provider.calls.index(('verify_cut', 'pod-1')),
                                 provider.calls.index(('scp_to', 'pod-1', '/work/stage.tar')))
@@ -232,6 +232,7 @@ class RepeatAdmissionTests(unittest.TestCase):
                     run()
                 build.assert_not_called()
                 self.assertFalse(any(call[0] == 'scp_to' for call in provider.calls))
+        context.assert_called_once_with(supplement.REPEAT_CONTEXT)
         self.assertEqual(next(call[1] for call in provider.calls if call[0] == 'create'), 'A100')
         self.assertEqual(provider.removed, ['pod-1'])
 
