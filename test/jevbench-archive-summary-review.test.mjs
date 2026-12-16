@@ -113,7 +113,7 @@ test('server archive rejects an artifact from a different version', async () => 
   assert.throws(() => JevBenchArchiveBoard({ ...props, version: 'v1.8.21' }), /Archive v1\.8\.21 received artifact v1\.8\.20/);
 });
 
-test('live Capability ranking renders byte-identically before and after note extraction on v1.8.20', async () => {
+test('archive Capability ranking renders byte-identically before and after note extraction on v1.8.20', async () => {
   const file = 'components/JevCapabilityRanking.tsx';
   // Frozen 2746b840 source keeps this oracle independent of git history and the extracted note helpers.
   const source = await readFile(new URL('./fixtures/jevbench-capability-ranking-baseline.txt', import.meta.url), 'utf8');
@@ -138,8 +138,11 @@ test('live Capability ranking renders byte-identically before and after note ext
   const OriginalRanking = module.exports.JevCapabilityRanking;
   const props = await readJevArchiveBoardProps('v1.8.20');
   const systems = jevV16BoardRows(props.artifact, props.scope).map(jevV16ChartRow);
-  const input = { systems, revision: 'board', officialHref: '#jev16-method', ...JEV_V16_CLASS_OPTIONS, nearCapPrecision: true, referenceLabel: JEV_V16_REFERENCE_LABEL };
+  const input = { systems, revision: 'v1.8.20', officialHref: '#jev16-method', ...JEV_V16_CLASS_OPTIONS, nearCapPrecision: true, referenceLabel: JEV_V16_REFERENCE_LABEL };
   const actual = render(JevCapabilityRanking, input), expected = render(OriginalRanking, input);
-  assert.ok(actual === expected, 'live ranking markup is byte-identical');
-  console.info(`Live ranking equality: ${Buffer.byteLength(actual)} bytes, sha256 ${createHash('sha256').update(actual).digest('hex')}`);
+  assert.ok(actual === expected, 'archive ranking markup is byte-identical');
+  const live = render(JevCapabilityRanking, { ...input, revision: 'board' });
+  assert.notEqual(live, expected, 'the live row presentation is intentionally simplified');
+  assert.doesNotMatch(live, /data-bh-jev-capability-chips=/, 'live names have no measurement chips');
+  console.info(`Archive ranking equality: ${Buffer.byteLength(actual)} bytes, sha256 ${createHash('sha256').update(actual).digest('hex')}`);
 });
