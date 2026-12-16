@@ -157,7 +157,7 @@ export function JevScoreBar({ row, displayRank, cleanRows = false, viewRank, ref
     <p>Position {cleanRows ? displayRank ?? viewRank ?? row.rank : viewRank ?? (leaderStatus ? '–' : row.rank ?? '')}. {DISPLAY_RANK_NOTE}</p>
     {row.rank_note && <p>{row.rank_note}</p>}
     <p>{rankText}. {row.not_ranked_because}</p>
-    <p>{row.draw_tag && `${row.draw_tag.label} (${row.draw_tag.release}), ${row.draw_tag.measured_on}. `}{row.method && `Method ${row.method}. `}{row.epoch_conversion && 'Epoch 2 converted to the Epoch 1 scale.'}{row.priority_run && ' Priority run.'}{isNew && ' New in this release.'}{row.api_flag && ` ${row.api_exposure_note ?? apiExplanation}`}</p>
+    <p>{row.draw_tag && `${row.draw_tag.label ?? 'Measurement draw'} (${row.draw_tag.release}), ${row.draw_tag.measured_on}. `}{row.method && `Method ${row.method}. `}{row.epoch_conversion && 'Epoch 2 converted to the Epoch 1 scale.'}{row.priority_run && ' Priority run.'}{isNew && ' New in this release.'}{row.api_flag && ` ${row.api_exposure_note ?? apiExplanation}`}</p>
     <p>{gate && gateSentence(gate, s)}</p>
     <JevArchitectureBadge row={row} benchmark={benchmark} />
     <BaseModelDisplay benchmark={benchmark} systemKey={row.canonical_system_key ?? row.key} footnote={baseNote} />

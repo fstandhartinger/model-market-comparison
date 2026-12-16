@@ -104,6 +104,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   const tipTitle = `${row.display} · ${JEV_TYPE_LABEL[jevRowArch(row)] ?? row.class}`;
   const leaderStatus = row.leader_status?.capability;
   const rankNote = (row as unknown as { rank_note?: string }).rank_note;
+  const sharedRanks = (row as unknown as { shared_ranks?: { A?: number | null } }).shared_ranks;
   const drawTag = (row as unknown as { draw?: JevDrawTagData | null }).draw;
   const methodRow = row as unknown as Parameters<typeof JevMethodTag>[0]['row'];
   const link = benchmark === 'imagejevbench' ? imageJevSourceUrl(row.key, row.repo) : jevSourceUrl(row.key, row.repo);
@@ -119,18 +120,18 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
     <dt className="text-gray-400">Latency vs cap</dt><dd className="tabular"><RatioDetail value={latency != null ? (latencyView.adjusted ? `measured p50 ${latencySeconds(latencyView.measured, 3)} · ${JEV_LATENCY_LABEL}: ${secs(latency)}` : secs(latency)) : latencyRatio != null ? `${secs(latencyRatio * reference.latency)} equivalent (derived from Speed axis; p50 not reported)` : 'not reported'} ratio={latencyRatio} factor={latencyFactor} referenceLabel={referenceLabel} kind="latency" /></dd>
     {latencyView.adjusted && <><dt className="text-gray-400">Latency basis</dt><dd data-bh-jev-latency-tip>{latencyView.tooltip}</dd></>}
     {basePrice && <><dt className="text-gray-400">Pricing</dt><dd data-bh-jev-capability-base-price-tip>{basePrice.detail}</dd></>}
-    <dt className="text-gray-400">Rank</dt><dd className="tabular">Capability Score {leaderStatus ?? (rank || `outside ${classLabel}`)} · {row.leader_status?.A ? `Composite A ${row.leader_status.A}` : `official ${row.rank == null ? 'unranked' : `#${row.rank}`}`}</dd>
+    <dt className="text-gray-400">Rank</dt><dd className="tabular">{cleanRows ? <>Capability #{rank} · Composite {sharedRanks?.A == null ? 'outside ranking' : `#${sharedRanks.A}`}</> : <>Capability Score {leaderStatus ?? (rank || `outside ${classLabel}`)} · {row.leader_status?.A ? `Composite A ${row.leader_status.A}` : `official ${row.rank == null ? 'unranked' : `#${row.rank}`}`}</>}</dd>
     {cleanRows && <><dt className="text-gray-400">Position</dt><dd>{rank}. {DISPLAY_RANK_NOTE}</dd></>}
     {cleanRows && <>
     {rankNote && <><dt className="text-gray-400">Scale comparison</dt><dd>{rankNote}</dd></>}
-    <dt className="text-gray-400">Measurement</dt><dd>{drawTag && `${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}. `}{jevMethodView(methodRow)?.title}{row.epoch_conversion && ' Epoch 2 converted to the Epoch 1 scale.'}{row.priority_run && ' Priority run.'}{leaderStatus && ` ${leaderStatus}.`}{row.epoch_ties?.capability && ` About equal to ${row.epoch_ties.capability}.`}{row.api_flag && ` ${row.api_exposure_note ?? apiExplanation}`}{note && ` ${note}`}</dd>
+    <dt className="text-gray-400">Measurement</dt><dd>{drawTag && `${drawTag.label ?? 'Measurement draw'} (${drawTag.release}), ${drawTag.measured_on}. `}{jevMethodView(methodRow)?.title}{row.epoch_conversion && ' Epoch 2 converted to the Epoch 1 scale.'}{row.priority_run && ' Priority run.'}{leaderStatus && ` ${leaderStatus}.`}{row.epoch_ties?.capability && ` About equal to ${row.epoch_ties.capability}.`}{row.api_flag && ` ${row.api_exposure_note ?? apiExplanation}`}{note && ` ${note}`}</dd>
     <dt className="text-gray-400">Type</dt><dd>{JEV_TYPE_LABEL[jevRowArch(row)]}</dd>
     {link && <><dt className="text-gray-400">Source</dt><dd><a href={link} target="_blank" rel="noopener noreferrer" className="text-accent underline">Model source</a></dd></>}
     </>}
     <dt className="text-gray-400">Colours</dt><dd>Green ≤ reference; amber ≤ cap; red &gt; cap. Shorter is cheaper or faster.</dd>
   </dl>;
   const style = { '--jev-t': `var(${jevTypeVarName(jevRowArch(row))})` } as CSSProperties;
-  const nameTitle = compactName && drawTag ? `${row.display} · measured on the ${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}` : row.display;
+  const nameTitle = compactName && drawTag ? `${row.display} · measured on the ${drawTag.label ?? 'Measurement draw'} (${drawTag.release}), ${drawTag.measured_on}` : row.display;
   return <li className={`group relative ${grid} min-h-[43px] items-center text-[11px] sm:text-sm`} style={style}
     onPointerEnter={revealDetails} onFocus={revealDetails}
     data-bh-jev14-capability-row={row.key} data-bh-jev-clean-row={cleanRows ? '1' : undefined} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
