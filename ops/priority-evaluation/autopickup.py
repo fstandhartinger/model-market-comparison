@@ -4920,7 +4920,7 @@ def open_public_release_pr(rid: str, row: dict[str, Any], job_dir: Path, state: 
             except json.JSONDecodeError as exc:
                 raise PickupError("CR allocator returned invalid JSON") from exc
             cr = allocation.get("cr") if isinstance(allocation, dict) else None
-            if not isinstance(cr, str) or not re.fullmatch(r"CR-\d{1,3}", cr) \
+            if not isinstance(cr, str) or not re.fullmatch(r"CR-\d{1,4}", cr) \
                     or allocation.get("owner") != owner_for(rid):
                 raise PickupError("CR allocator returned an invalid identifier or owner")
             artifact_paths = {detail["artifact_path"] for detail in plan["results"].values()}
