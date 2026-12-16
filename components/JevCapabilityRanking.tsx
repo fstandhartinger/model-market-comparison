@@ -133,7 +133,7 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   const nameTitle = compactName && drawTag ? `${row.display} · measured on the ${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}` : row.display;
   return <li className={`group relative ${grid} min-h-[43px] items-center text-[11px] sm:text-sm`} style={style}
     onPointerEnter={revealDetails} onFocus={revealDetails}
-    data-bh-jev14-capability-row={row.key} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
+    data-bh-jev14-capability-row={row.key} data-bh-jev-clean-row={cleanRows ? '1' : undefined} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
     <span className="bh-muted tabular col-start-1 row-start-1 text-right">{cleanRows ? rank : leaderStatus ? '–' : rank || '–'}</span>
     {/* v1.7.0 audit (Florian 24 Oct 2026): the draw and method chips sit on their own line under the name, so they never
         squeeze the name column; the name keeps the full column width. */}

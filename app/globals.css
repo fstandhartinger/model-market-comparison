@@ -834,3 +834,12 @@ html[data-bh-use-model-open] .bh-jev-cap-tip { display: none !important; }
 .bh-jev-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 16px; padding: 12px 16px; }
 .bh-jev-cta-main { min-width: 0; flex: 1 1 320px; }
 .bh-jev-cta-btn { min-height: 32px; padding: 0 12px; font-size: 12px; }
+/* Live JevBench rows: keep the full model name usable beside Use and info on phones. */
+@media (max-width: 639px) {
+  [data-bh-jev-clean-row="1"] > [data-bh-jev-capability-name-cell] { grid-column-end: 7; }
+  [data-bh-jev-clean-row="1"] > .col-start-3,
+  [data-bh-jev-clean-row="1"] > .col-start-4,
+  [data-bh-jev-clean-row="1"] > .col-start-5,
+  [data-bh-jev-clean-row="1"] > .col-start-6 { grid-row-start: 2; }
+  [data-bh-jev-clean-row="1"] > .row-start-2 { grid-row-start: 3; }
+}
