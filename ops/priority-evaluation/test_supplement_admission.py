@@ -15,6 +15,7 @@ import lychee_runtime_supplement
 import native_owner
 import standardone_runtime_supplement
 import starlord_v24_runtime_supplement
+import starlord_4b_v24_runtime_supplement
 import supplement_admission as A
 import torchcast_runtime_supplement
 
@@ -207,7 +208,8 @@ class Registry(unittest.TestCase):
     def test_families_are_registered_supplements_with_a_family_constant(self):
         registry = {entry['family'] for entry in native_owner.SUPPLEMENTS}
         modules = {'standardone': standardone_runtime_supplement, 'lychee': lychee_runtime_supplement,
-                   'torchcast': torchcast_runtime_supplement, 'starlord_v24': starlord_v24_runtime_supplement}
+                   'torchcast': torchcast_runtime_supplement, 'starlord_v24': starlord_v24_runtime_supplement,
+                   'starlord_4b_v24': starlord_4b_v24_runtime_supplement}
         self.assertEqual(set(A.FAMILIES), set(modules))
         for family, module in modules.items():
             self.assertIn(family, registry)
@@ -225,7 +227,8 @@ class RealPrecedents(unittest.TestCase):
 
     def test_reviewed_orders_are_admitted_to_their_family(self):
         cases = {'standardone': ('a8731403', '3a081599'), 'lychee': ('a5d49ab5',),
-                 'torchcast': ('529be5d5', '39e2266a', '9494e9ea'), 'starlord_v24': ('c849204e',)}
+                 'torchcast': ('529be5d5', '39e2266a', '9494e9ea'), 'starlord_v24': ('c849204e',),
+                 'starlord_4b_v24': ('7e6b4d68',)}
         for family, prefixes in cases.items():
             for prefix in prefixes:
                 matches = [p for p in EVALS.glob(prefix + '-*') if p.is_dir()]

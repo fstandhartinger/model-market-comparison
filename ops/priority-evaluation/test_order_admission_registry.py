@@ -36,7 +36,7 @@ EXTENDED = ('cue_reflex', 'sieve', 'starlord', 'starlord_v2', 'starlord_v22', 'w
 NOT_EXTENDED = ('ryotide',  # order-specific recovery flow with its own state checks and no BASE_IMAGE constant
                 'strands_decider_e2b',  # single-order (0616c39d) build with its own scoped pip check; added on main after CR-829, kept exact-order
                 'starlord_v24',  # post-fetch repeat-stack admission through the frozen bundle
-                'starlord_4b_v24',  # CR-988: exact-order recipe pin
+                'starlord_4b_v24',  # CR-995: frozen repeat-stack receipt and exact CR-989 recipe
                 'catalogue')  # CR-839: admits by reviewed catalogue image id + hash-locked overlay lock (its own data gate), not per order
 
 

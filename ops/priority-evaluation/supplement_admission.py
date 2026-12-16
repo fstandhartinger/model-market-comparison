@@ -93,6 +93,26 @@ FAMILIES: dict[str, dict[str, Any]] = {
             'b683b6c1cfde7be1c58453f6e435cf5f0accfab2a2c3a3c3322a86604ee22ca9',
         ),
     },
+    'starlord_4b_v24': {
+        'module': 'starlord_4b_v24_runtime_supplement',
+        'precedent': '7e6b4d68-84fe-4d68-871d-5e67fd8da08e',
+        'receipts': ('model',),
+        'model_only': True,
+        'revision': ('4dcd0af990d59ec19960b92a847839d2b4df24fb', '54054555bcb92a7c6e73a2bc8b0eb980ef629269'),
+        'files': {
+            'model/.gitattributes': '34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930',
+            'model/README.md': 'c0df8f764ac0700aef5cd334b0ffb7ab80be0d506f9467ed7bb5d02fb7ea8f9c',
+            'model/requirements.txt': '10f2c98740784092bb8a46563435096af5ecc2f48954b9eedf40dd4e6514eee9',
+            'model/config.json': 'd8eeb092a9ffb0efdce7d319e954ee8cfbdceda540868a3c55f5cde98ea0495a',
+            'model/model.safetensors.index.json': '5eeb17e46b8a9845461bf0479758817ad33db077dfd23fae21660134a6ac3840',
+            'model/chat_template.jinja': 'a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715',
+        },
+        'tree': ('model/inference', 'a120f7ad1dc87b8faff49e69957f74cb22ea92cbc180de8885c7281ba8bf3a17'),
+        'prompt_pins': (
+            '39393474202292ea57c88479c98154b1854d0d527e3165eaa4d27b466e28df0e',
+            'abeed870253e57b538b70f742f0494d214256fb1401d2fa7078f93b7999cd1c9',
+        ),
+    },
 }
 
 _REGISTRY = {entry['family']: entry for entry in native_owner.SUPPLEMENTS}
@@ -236,6 +256,10 @@ def evaluate(job_dir: Path | str, family: str) -> dict[str, Any] | None:
         keys = repo_keys(source, spec['receipts'])
         if not set(keys.values()) <= set(_REGISTRY[family]['repos']):
             return None
+        if 'revision' in spec:
+            listing = tree_listing(source, 'model')
+            if (listing['commit'], listing['tree']) != spec['revision']:
+                return None
         hashes = {relative: file_sha256(source, relative) for relative in spec['files']}
         if hashes != spec['files']:
             return None
@@ -274,13 +298,18 @@ def write_receipt(job_dir: Path | str, bundle_dir: Path | str) -> dict[str, Any]
     if target.is_symlink() or (target.exists() and not target.is_file()):
         raise ValueError('admission receipt path is unsafe')
     record = find(job_dir)
-    if record and record['family'] == 'starlord_v24':
-        import starlord_v24_runtime_supplement
+    if record and record['family'] in ('starlord_v24', 'starlord_4b_v24'):
         try:
             recipe = _load_json(bundle_dir / 'POD-RECIPE.json')
         except (OSError, ValueError, RecursionError):
             recipe = None
-        if not starlord_v24_runtime_supplement.matches_recipe(job_dir, recipe):
+        if record['family'] == 'starlord_v24':
+            import starlord_v24_runtime_supplement
+            matched = starlord_v24_runtime_supplement.matches_recipe(job_dir, recipe)
+        else:
+            import starlord_4b_v24_runtime_supplement
+            matched = starlord_4b_v24_runtime_supplement.recipe_matches(recipe)
+        if not matched:
             record = None
     if record is None:
         if target.exists():
@@ -322,17 +351,24 @@ def generator_hint(job_dir: Path | str) -> str:
     evaluations_root = Path(job_dir).parent
     spec = FAMILIES[record['family']]
     if 'prompt_pins' in spec:
+        exact_revision = 'revision' in spec
         shapes = native_owner.precedent_shapes(
-            evaluations_root, record['precedent_order'], *spec['prompt_pins'], keep_weight_names=True)
+            evaluations_root, record['precedent_order'], *spec['prompt_pins'],
+            keep_weight_names=True, keep_weight_pins=exact_revision)
         if shapes is None:
             return ''
+        weight_note = (
+            "Use the file digests shown below. The host matched this order to the exact reviewed repository, "
+            "commit and tree, including files absent from the source packet. "
+            if exact_revision else
+            "Fill every file digest from this order's host source and weight pins. "
+            "For tokenizer.json, use the LFS content digest from TREE-LISTING-model.json. "
+        )
         return (f"\nThe host matched this order's fetched repository and stack to the reviewed "
                 f"`{record['family']}` supplement. Use this pinned recipe and `gpu_pod` for the text benchmark. "
                 "Keep the exact recipe fields and the entire weight filename set shown below. Fill the code "
-                "commit/tree from this order's model fetch receipt, and the weights revision and every file digest "
-                "from this order's host source and weight pins. For tokenizer.json, use the LFS content digest "
-                "from TREE-LISTING-model.json. Use this order's pricing review. All ordinary source "
-                "review and paid launch checks still apply.\n" + shapes)
+                "commit/tree and weights revision from this order's model fetch receipt. " + weight_note +
+                "Use this order's pricing review. All ordinary source review and paid launch checks still apply.\n" + shapes)
     precedent = evaluations_root / record['precedent_order'] / 'trusted-runner'
     shapes = []
     for name in ('POD-RECIPE.json', 'RUNTIME.json'):
