@@ -4,8 +4,15 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-# CR-848: .next/cache (~1.1 GB webpack cache) is build-only; dropping it keeps every deploy image smaller on sandy-prod.
-RUN npm run build && rm -rf .next/cache
+# CR-848: .next/cache (~1.4 GB webpack cache) is build-only; dropping it keeps every deploy image smaller on sandy-prod.
+# CR-1003: prebuild (validate-benchmark-scores.mjs) reads history/, daily-evidence/ and rebuild-2026-09/evidence/,
+# but next start and scripts/seed-db.mjs never read them at runtime; drop them after build (~3.9 GB smaller run image).
+RUN npm run build && rm -rf \
+    .next/cache \
+    .next/types \
+    data/raw/benchmarks/history \
+    data/raw/benchmarks/daily-evidence \
+    ops/rebuild-2026-09/evidence
 
 FROM node:20-slim AS run
 # eMudhra CA distrust (Oct 2026): current CA bundle, and make Node trust it instead of its bundled root list
