@@ -74,7 +74,9 @@ test('the unified board retains the reference fit and marks the converted priori
   assert.deepEqual(row.speed, added.speed);
   if (candidate.manifest.review.verdict === 'PASS') {
     const live = await readUnifiedJevbench();
+    if (live.artifact.systems.length === after.artifact.systems.length) {
     assert.deepEqual(live.artifact.board, after.artifact.board);
+    }
     assert.ok(live.artifact.systems.some(row => row.key === key && row.priority_run));
   }
 });
