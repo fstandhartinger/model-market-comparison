@@ -144,3 +144,40 @@ test("must still fail: a dead-endpoint answer (404 page/text) is not a catalog",
   assert.throws(() => parseTrustedTokensCatalog('<html><body><h1>404</h1><p>/api/service/models</p></body></html>', { models: [] }, fx), /not JSON/);
   assert.throws(() => parseTrustedTokensCatalog('{"default_provider":"tng"}', { models: [] }, fx), /no models array/);
 });
+
+test("skips non-chat endpoints (e.g. System One decisions with output 0) without relaxing chat price or size guards", () => {
+  const baseChat = [
+    publicRow("zai-org/GLM-5.3", { input: 1.5e-6, output: 4.5e-6, cache: 3e-7, ctx: 230000, attributes: ["flagship", "production-stable"] }),
+    publicRow("zai-org/GLM-5.3-Flash", { input: 3e-7, output: 6e-7, attributes: ["production-stable"] }),
+    publicRow("deepseek-ai/DeepSeek-V4.1-Flash-1017", { input: 3e-7, output: 6e-7, attributes: ["production-stable"] }),
+    publicRow("tngtech/DeepSeek-TNG-R1T2-Chimera"),
+    publicRow("google/gemma-4-26B-A4B-it", { input: 3e-7, output: 8e-7, attributes: ["experimental"] }),
+    publicRow("openai/gpt-oss-120b", { input: 1.5e-7, output: 6e-7, attributes: ["long-term-stable"] }),
+    publicRow("Qwen/Qwen3.8-27B", { input: 4e-7, output: 2.7e-6 }),
+    publicRow("Qwen/Qwen4-35B-A3B-FP8", { input: 2.5e-7, output: 1.5e-6, attributes: ["experimental"] }),
+  ];
+  const decider = {
+    ...publicRow("perplexity-ai/pplx-decider-flash-v1.2", { input: 2e-8, output: 0, cache: 2e-8, ctx: 262144, attributes: [] }),
+    capabilities: ["decisions"],
+    supported_endpoints: ["/v1/decisions", "/openai/v1/decisions", "/typesafe/v1/systemone", "/v1/systemone"],
+  };
+  const embedCapOnly = {
+    ...publicRow("mistralai/mistral-embed", { input: 1e-7, output: 0, cache: null, attributes: [] }),
+    capabilities: ["embeddings"],
+    supported_endpoints: [],
+  };
+  const previous = { models: parseTrustedTokensCatalog(publicPage(baseChat), { models: [] }, fx).models };
+  const { models, skipped, diff } = parseTrustedTokensCatalog(publicPage([...baseChat, decider, embedCapOnly]), previous, fx);
+  assert.deepEqual(models, previous.models);
+  assert.deepEqual(skipped, ["perplexity-ai/pplx-decider-flash-v1.2", "mistralai/mistral-embed"]);
+  assert.deepEqual(diff, { added: [], removed: [], eur_price_changed: [] });
+
+  // Non-chat rows cannot satisfy the minimum chat catalog size guard, must still pass slug/duplicate checks,
+  // and chat models with output 0 or input 0 must still fail closed.
+  assert.throws(() => parseTrustedTokensCatalog(publicPage([...baseChat.slice(0, 7), decider]), previous, fx), /only 7 catalog models/);
+  assert.throws(() => parseTrustedTokensCatalog(publicPage([...baseChat, decider, decider]), previous, fx), /pplx-decider-flash-v1\.2 listed twice/);
+  assert.throws(() => parseTrustedTokensCatalog(publicPage([...baseChat, { ...decider, name: "bad name" }]), previous, fx), /unexpected model name "bad name"/);
+  assert.throws(() => parseTrustedTokensCatalog(publicPage([...baseChat, publicRow("qwen/qwen-zero-out", { output: 0 })]), previous, fx), /unreadable output price 0/);
+  assert.throws(() => parseTrustedTokensCatalog(publicPage([...baseChat, publicRow("qwen/qwen-zero-in", { input: 0 })]), previous, fx), /unreadable input price 0/);
+  assert.throws(() => parseTrustedTokensCatalog(publicPage(baseChat.map((r) => ({ ...r, supported_endpoints: ["/v2/chat"] }))), previous, fx), /only 0 catalog models/);
+});

@@ -12,6 +12,14 @@ method in E3.
 model identity. The collector records it in `skipped` and excludes it from the minimum catalog
 count. All other entries must identify a model in `vendor/model` form.
 
+**17 December 2026:** The catalog added `perplexity-ai/pplx-decider-flash-v1.2`, a System One
+decisions endpoint (`capabilities: ["decisions"]`, `supported_endpoints` without
+`/v1/chat/completions`, input-only pricing with `output: 0`). Non-chat entries (rows whose
+non-empty `supported_endpoints` omit `/v1/chat/completions`, or whose non-empty `capabilities`
+omit `chat` when `supported_endpoints` is absent) are recorded in `skipped` and excluded from
+the minimum catalog count. Chat models still require positive input and output prices and fail
+closed on `0`.
+
 **Operator and hosting (audited 2026-09-15, see
 `/home/flori/jobs/bh-data-verification-20260915/TRUSTEDTOKENS.md`):** TrustedTokens is operated by
 TNG Technology Consulting GmbH (Unterföhring, Germany; HRB 135082 München). The FAQ states all
