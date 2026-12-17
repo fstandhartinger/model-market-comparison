@@ -26,6 +26,7 @@ import { JevV15FilterProvider, JevV15FilterPanel, type JevV15RowMeta } from './J
 import { JevV15FilterVisibilityBridge } from './JevV15FilterVisibilityBridge';
 import { JevV15AllDataGrid } from './JevV15AllDataGrid';
 import { JevApiOfferingsToggle } from './JevApiOfferingsToggle';
+import { JevBoardScopeSwitch } from './JevBoardScopeSwitch';
 import { JevLanguageTableControls } from './JevLanguageTableControls';
 import { encodeLanguageCell } from '../lib/jevbench-language-table-controls.mjs';
 import { JevLatencyValue, JevLatencyLegend, JevLatencyMethodNote } from './JevLatency';
@@ -534,7 +535,7 @@ function ApiRoster({ a, carry, listed, eligibility }: { a: JevV16ReleaseArtifact
         {head(ranked.some((s) => (s as { a4?: unknown }).a4) ? `Ranked on the ${a.revision} scale (full set, or A4 ∪ P re-run equated)` : `Ranked on ${a.revision}`, ranked.length)}
         {ranked.map((s) => { const e = eligibility.get(s.key); const selfReported = (s as unknown as { self_reported?: unknown }).self_reported; return <tr key={s.key} className="border-t border-line">
           <th scope="row" className="p-2 font-normal">{name(s.display, s.repo, s.key, s.endpoint_kind)}</th>
-          <td className="p-2">Composite #{s.rank}<span className="bh-muted block text-xs" data-bh-jev-api-roster-basis>{basisLine(s as { a4?: { n_items: number } }, a.v16.counts.selfhosted_input)}</span>{e?.status === 'outside' && <span className="bh-muted block text-xs">outside Jev-class caps: {e.reason}</span>}
+          <td className="p-2">Composite #{(s as { shared_ranks?: { A?: number | null } }).shared_ranks?.A ?? s.rank}<span className="bh-muted block text-xs" data-bh-jev-api-roster-basis>{basisLine(s as { a4?: { n_items: number } }, a.v16.counts.selfhosted_input)}</span>{e?.status === 'outside' && <span className="bh-muted block text-xs">outside Jev-class caps: {e.reason}</span>}
             {/* v1.8.10: a vendor's own (self-reported) figure, shown beside its row with its basis; only rows that carry one. */}
             {typeof selfReported === 'string' && <span className="bh-muted block max-w-md text-xs" data-bh-jev-api-roster-self-reported={s.key}>{selfReported}</span>}</td>
           <td className="p-2">{one(s.jevbench_score)}</td><td className="p-2">{rosterCapability(s)}</td>
@@ -691,11 +692,11 @@ export function JevBenchV16Board({ artifact, sha256, categories, categoriesSha25
   // v1.7.1 (Florian 6 Oct 2026): ranking headings name the board; the API board leads with the Composite.
   const scopeLabel = scope === 'open' ? 'open weights' : scope === 'api' ? 'API offerings' : live ? 'all groups' : undefined;
   const capabilityCharts = <JevBenchV16Charts systems={chartSystems} eligibilitySystems={allChartSystems} revision={live ? 'board' : a.revision} officialHref="#jev16-method"
-    scopeLabel={scopeLabel} outsideOpen={scope === 'api'} headline={scope !== 'api'} pareto={live} pinnedKeys={scope === 'open' ? JEV_OPEN_REFERENCE_KEYS : undefined} />;
-  return <JevV15FilterProvider rows={filterRows} apiKeys={scope === 'open' ? apiKeys : undefined}>
+    scopeLabel={scopeLabel} outsideOpen={scope === 'api'} headline={scope !== 'api'} pareto={live} pinnedKeys={!unified && scope === 'open' ? JEV_OPEN_REFERENCE_KEYS : undefined} />;
+  return <JevV15FilterProvider rows={filterRows} apiKeys={!unified && scope === 'open' ? apiKeys : undefined}>
     <section data-bh-jevbench-v16-release data-bh-jev-scope={scope}>
       <JevV15FilterVisibilityBridge />
-      {!unified && (scope === 'open' || live) && <JevApiOfferingsToggle scope={scope} measured={a.systems.filter((s) => (s as { scope?: string; listing?: string }).scope === 'api' && (s as { listing?: string }).listing !== 'listed').length} />}
+      {unified ? <JevBoardScopeSwitch scope={scope} /> : (scope === 'open' || live) && <JevApiOfferingsToggle scope={scope} measured={a.systems.filter((s) => (s as { scope?: string; listing?: string }).scope === 'api' && (s as { listing?: string }).listing !== 'listed').length} />}
       {scope !== 'api' && (capabilityLeader ? <>
         <p className="bh-muted mt-2 text-sm" data-bh-jev-capability-leader><strong>Capability.</strong> {capabilityLeader}</p>
         {capabilityCharts}
@@ -703,7 +704,8 @@ export function JevBenchV16Board({ artifact, sha256, categories, categoriesSha25
       {scope !== 'api' && <JevV15FilterPanel />}
       {scope === 'api' && extra.length > 0 && <p className="mt-6 max-w-4xl text-sm" data-bh-jev-api-preliminary-note><span className="bh-thin-tag bh-partial-tag mr-1.5 align-middle">preliminary</span><b>Public-set hatched rows are preliminary:</b> API offerings scored on the 300 public v1.6 items only (no sealed items, so no gap penalty; Calibration reads a few points lower on 300 items than on 1,500). They are not ranked and compare strictly only with the anchor rows in the public-set table; each row is replaced by its full result once it has been run on a fresh sealed set. <span className="bh-thin-tag bh-partial-tag mx-1 align-middle">pending</span>Greyed rows have no v1.6 figure yet; their v1.5 score is in the tooltip and in the <a className="text-accent underline" href="#jev-api-public-set">public-set table</a>.</p>}
       <JevScoreChart revision={live ? 'board' : a.revision} rows={viewRows} rankedCount={a.n_ranked} newLabel={null} fairness={null} approvedNote={leader} tieNote={null} capabilityHref="#jev-capability" presets={jevV15SliderPresets(v15)} compactMobile scoreKind="v15" methodLink={{ href: '#jev16-method', label: 'Method notes ↓' }}
-        scoreLabel={scopeLabel ? `JevBench Composite Score (${scopeLabel})` : undefined} headline={scope === 'api'} pinnedKeys={scope === 'open' ? JEV_OPEN_REFERENCE_KEYS : undefined} capabilityLabel={scope === 'api' ? 'Capability ↓' : undefined} />
+        scoreLabel={scopeLabel ? `JevBench Composite Score (${scopeLabel})` : undefined} headline={scope === 'api'} pinnedKeys={!unified && scope === 'open' ? JEV_OPEN_REFERENCE_KEYS : undefined} capabilityLabel={scope === 'api' ? 'Capability ↓' : undefined} />
+      {scope === 'api' && capabilityLeader && <p className="bh-muted mt-2 text-sm" data-bh-jev-capability-leader><strong>Capability.</strong> {capabilityLeader}</p>}
       {scope === 'api' && capabilityCharts}
       {scope === 'api' && <ApiRoster a={a} carry={carry} listed={apiListed} eligibility={eligibilityByKey} />}
       {scope === 'api' && <ApiPublicSet measured={measuredKeys} />}
@@ -721,7 +723,7 @@ export function JevBenchV16Board({ artifact, sha256, categories, categoriesSha25
       <LanguageView carry={carry} scope={scope} a={a} categories={categories} hiddenApi={hiddenApi} />
       <NoulAndGate a={a} hiddenApi={hiddenApi} />
       <JevV15AllDataGrid key={live ? `board-${scope}` : a.revision} version={allDataVersion ?? (live ? `board-${scope}` : a.revision)} revision={a.revision} />
-      {(scope === 'open' || unified) && <div className="mt-10"><JevGpuCostCalculator systems={ranked.filter((s) => s.v16.lane !== 'api' && !remeasure(s)).map((s) => ({
+      {(scope === 'open' || (unified && scope !== 'api')) && <div className="mt-10"><JevGpuCostCalculator systems={ranked.filter((s) => s.v16.lane !== 'api' && !remeasure(s)).map((s) => ({
         key: s.key, display: short(s.display), gpu: (s as { gpu?: string | null }).gpu ?? null, p50_s_raw: s.speed?.p50_s_raw ?? null,
         officialUsdPer1000: s.cost?.usd_per_1000 ?? null, ranked: !!s.ranked }))} /></div>}
       {live && <DecisionCosts scope={scope} rows={ranked.filter((s) => s.listing !== JEV_PRELIMINARY_LISTING && s.listing !== JEV_PENDING_LISTING && !remeasure(s) && !hiddenApi.has(s.key))} />}
