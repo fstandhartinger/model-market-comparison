@@ -5,6 +5,7 @@ import test from 'node:test';
 import { readJevAllDataInput } from '../lib/jevbench-alldata-input.mjs';
 import { buildUnifiedJevbench, readUnifiedJevbench } from '../lib/jevbench-unified.mjs';
 import { readJevbenchV1840ForBoard } from '../lib/jevbench-v1840-release.mjs';
+import { baseModelFor } from '../lib/jev-base-model.mjs';
 import { E2_NEW_KEYS, readJevbenchV1841ForBoard } from '../lib/jevbench-v1841-release.mjs';
 
 const previous = await readJevbenchV1840ForBoard();
@@ -75,5 +76,35 @@ test('the published downloads and current board match their digest-bound candida
   }
   for (const { path, sha256 } of Object.values(candidate.manifest.files)) {
     assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'), sha256);
+  }
+});
+
+test('CR-1011 cites disclosed base models for all v1.8.41 rows and pairs H2O in-sample label with 1 Dec author statement', () => {
+  const expectedBase = {
+    'lp-decision-31b': {
+      label: 'google/gemma-4-31B-it',
+      url: 'https://huggingface.co/listeningpost/LP-Decision-31B/blob/3127381cbc6299d4079c7cd786d2af12ecf477a1/README.md',
+    },
+    'h2o-lightning-4b-v2.0': {
+      label: 'Qwen/Qwen3.5-4B',
+      url: 'https://huggingface.co/h2oai/h2o-lightning-4b/blob/2e0521ad2d941b98d276bc205c67382a2ceacb3a/README.md',
+    },
+    'h2o-lightning-4b-v2.0-jevbench': {
+      label: 'Qwen/Qwen3.5-4B',
+      url: 'https://huggingface.co/h2oai/h2o-lightning-4b/blob/2e0521ad2d941b98d276bc205c67382a2ceacb3a/README.md',
+    },
+  };
+  for (const [key, want] of Object.entries(expectedBase)) {
+    const entry = baseModelFor('jevbench', key);
+    assert.equal(entry.status, 'disclosed', key);
+    assert.equal(entry.label, want.label, key);
+    assert.ok(entry.sources.some(source => source.url === want.url), key);
+  }
+  for (const key of ['h2o-lightning-4b-v2.0', 'h2o-lightning-4b-v2.0-jevbench']) {
+    const row = after.artifact.systems.find(item => item.key === key);
+    assert.ok(row, key);
+    assert.match(row.disclosure, /231 public JevBench items remain labelled in-sample/);
+    assert.match(row.disclosure, /Author's statement \(1 Dec 2026\):/);
+    assert.match(row.disclosure, /generic sentence matches/);
   }
 });
