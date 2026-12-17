@@ -6253,6 +6253,66 @@
           }
         ]
       },
+      "lp-decision-31b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "FP8"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/listeningpost/LP-Decision-31B/blob/3127381cbc6299d4079c7cd786d2af12ecf477a1/README.md",
+            "fact": "Pinned model card describes google/gemma-4-31B-it full-parameter System 1 backbone (31.27B, FP8) paired with a 1.50B rank-192/96 thinking LoRA toggle and bundled 0.47B MTP drafter (33.24B unique parameters), Apache-2.0."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/listeningpost/LP-Decision-31B/blob/3127381cbc6299d4079c7cd786d2af12ecf477a1/sys1/config.json",
+            "fact": "architectures: [\"Gemma4Model\"]; model_type: \"gemma4\"; dtype: bfloat16; served in FP8 with adaptive System 2 vLLM thinking enabled by default."
+          }
+        ]
+      },
+      "h2o-lightning-4b-v2.0": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b/blob/2e0521ad2d941b98d276bc205c67382a2ceacb3a/README.md",
+            "fact": "Pinned v2.0.6 card (v2.0 weights byte-identical to tag v2.0 @35eee9e2): Qwen/Qwen3.5-4B fine-tune, Apache-2.0, two-way per-request attention via h2oai/vllm @a36449a1 and Y_FR residual calibration head; default serve.sh aa mode with text re-read."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b/blob/2e0521ad2d941b98d276bc205c67382a2ceacb3a/config.json",
+            "fact": "architectures: [\"Qwen3_5ForConditionalGeneration\"]; model_type: \"qwen3_5\"; 4.66B BF16 parameters."
+          }
+        ]
+      },
+      "h2o-lightning-4b-v2.0-jevbench": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b/blob/2e0521ad2d941b98d276bc205c67382a2ceacb3a/README.md",
+            "fact": "Same pinned v2.0 weights / v2.0.6 server as h2o-lightning-4b-v2.0 (Qwen/Qwen3.5-4B fine-tune, Apache-2.0), run in the author's labelled JevBench mode (run_default.sh / --profile two-way: single read, BM25 selector v2, IDK rule off)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b/blob/2e0521ad2d941b98d276bc205c67382a2ceacb3a/config.json",
+            "fact": "architectures: [\"Qwen3_5ForConditionalGeneration\"]; model_type: \"qwen3_5\"; 4.66B BF16 parameters."
+          }
+        ]
+      },
       "jev-1.16.0": {
         "arch": "jev-reference",
         "badges": {
