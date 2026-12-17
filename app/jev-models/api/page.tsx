@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { JevUnifiedBoard } from '../../../components/JevUnifiedBoard';
+import { readUnifiedJevbench, scopeUnifiedJevbench } from '../../../lib/jevbench-unified.mjs';
 import { readCurrentJevbench } from '../../../lib/jevbench-current.mjs';
 import { JevBenchV16ReleaseRoute } from '../../../components/JevBenchV16ReleaseRoute';
 import { JevHistoryLazy } from '../../../components/JevHistoryLazy';
 import { seoTitle } from '../../../lib/seo';
 import { JevReaxCta } from '../../../components/JevReaxCta';
 
-// JevBench v1.7.0 (Florian, 5 Oct 2026): the API-provider leaderboard. Same release data as /jev-models; only the
-// ranked set differs (hosted API offerings plus Jev, ranked among themselves).
+// JevBench v1.7.0 (Florian, 5 Oct 2026) & 17 Dec 2026: the API-provider leaderboard on the unified Epoch 1 scale.
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Decision API Benchmark & Leaderboard — JevBench';
   const description = 'Compare hosted decision APIs on typed decision accuracy, probability calibration, measured latency and modeled list-price cost. JevBench by Benchmark Heaven.';
@@ -21,12 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function JevModelsApiPage() {
-  const release = await readCurrentJevbench();
+  const unified = await readUnifiedJevbench();
+  const scoped = unified ? scopeUnifiedJevbench(unified, 'api') : null;
+  const release = scoped ? null : await readCurrentJevbench();
+  const version = scoped ? scoped.artifact.revision : release!.artifact.revision;
   // Review 6 Oct 2026: structured data like /jev-models (this page had none); no FAQ, the open board carries it.
   const url = 'https://benchmarkheaven.com/jev-models/api';
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': `${url}#page`, url, name: 'JevBench API leaderboard: hosted decision APIs', isPartOf: { '@id': 'https://benchmarkheaven.com/#website' } },
-    { '@type': 'Dataset', name: 'JevBench API leaderboard', url, version: release.artifact.revision,
+    { '@type': 'Dataset', name: 'JevBench API leaderboard', url, version,
       description: 'JevBench results for hosted decision APIs: Composite and Capability Score from Intelligence, Calibration, measured endpoint latency and list-price cost per 1,000 decisions.',
       creator: { '@type': 'Organization', name: 'Benchmark Heaven', url: 'https://benchmarkheaven.com' }, isAccessibleForFree: true,
       distribution: { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://benchmarkheaven.com/api/jevbench/latest' } },
@@ -38,8 +42,11 @@ export default async function JevModelsApiPage() {
   ] };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-    <JevBenchV16ReleaseRoute live scope="api" release={release} versionPath="/jev-models/api"
-      ctaAfterHeader={<JevReaxCta group="guide" slug="api" slot="a" />} ctaAfterBoard={<JevReaxCta group="guide" slug="api" slot="b" />} />
+    {scoped
+      ? <JevUnifiedBoard board={scoped} scope="api"
+          ctaAfterHeader={<JevReaxCta group="guide" slug="api" slot="a" />} ctaAfterBoard={<JevReaxCta group="guide" slug="api" slot="b" />} />
+      : <JevBenchV16ReleaseRoute live scope="api" release={release!} versionPath="/jev-models/api"
+          ctaAfterHeader={<JevReaxCta group="guide" slug="api" slot="a" />} ctaAfterBoard={<JevReaxCta group="guide" slug="api" slot="b" />} />}
     <JevHistoryLazy />
   </>;
 }

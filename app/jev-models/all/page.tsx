@@ -27,7 +27,7 @@ export default async function JevModelsAllPage() {
   ] };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-    {unified ? <JevUnifiedBoard board={unified} /> : <JevBenchV16ReleaseRoute live scope="all" release={await readCurrentJevbench()} versionPath="/jev-models/all" />}
+    {unified ? <JevUnifiedBoard board={unified} scope="all" /> : <JevBenchV16ReleaseRoute live scope="all" release={await readCurrentJevbench()} versionPath="/jev-models/all" />}
     <JevHistoryLazy />
   </>;
 }
