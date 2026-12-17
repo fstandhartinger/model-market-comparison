@@ -1,0 +1,18 @@
+{
+  "artifact_id": "protocol-mazur-creative-story-writing-snapshot-2026-09-10",
+  "artifact_sha256": "d0bedc67f03020a1918d640a6c576ae6937e5130eb4cf9579a6d457ab8fc7a3e",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["mazur-creative-story-writing::snapshot-2026-09-10", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row identity, metric, units, description and higher_better checked against SOURCE 1: pairwise comparison of stories to constrained briefs, LLM evaluators, relative comparison scores, 'Scores are centered at zero', 'Higher ratings mean stronger estimated performance' — all consistent with scoring.metric, higher_better:true, unit:'points'.",
+    "Criterion c1 scale: row states unit 'points' with range [null,null], i.e. no claimed bounds; SOURCE 3 summary shows served values -5.404 to 4.264 on a centered points-like scale, which does not contradict null/unbounded bounds. Row is correct on scale per c1 rules.",
+    "Criterion c1 continuity: no release identifier for this board is published in the page (no version number for the methodology), supporting version_status 'snapshot' and version 'snapshot-2026-09-10'; recent updates show continued additions (Dec 14, 2026 latest), so methodology observed 2026-09-10 predates current content — the version_guard note appropriately requires re-review before reusing later results.",
+    "Criterion c2: status 'active' supported by SOURCE 2 (68 changed/1 added model-row values today). superseded_by null consistent: page names no successor board (Related Benchmarks are separate boards, not successors). status and supersession judged independently; both consistent.",
+    "I cannot recompute the row/artifact SHA-256 or verify the transport/qualification checks; owner-computed hashes and receipt are taken as given per instructions (limitation, not evidence gap)."
+  ],
+  "missing_evidence": []
+}

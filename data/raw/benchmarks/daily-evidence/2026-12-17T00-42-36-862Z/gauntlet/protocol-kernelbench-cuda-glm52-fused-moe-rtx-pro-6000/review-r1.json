@@ -1,0 +1,32 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, field version_guard (c1)",
+      "evidence": "version_guard states the problem 'must stay in the stated four-problem deck', but SPEC.md (SOURCE 3) states problem 04 was retired 2026-11-09 and 'deck stays at three since 2026-11-09'; leaderboard.json (SOURCE 2) lists exactly three problems. The notes also cite retired problem-04 cells (muse 'bug' 0.2056 on 04, 'Opus 5 reaches 196.10% on 04') that no longer exist on the current board.",
+      "repair": "Update version_guard to reference the current three-problem deck per SPEC.md and remove or mark the retired problem-04 references as historical context."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, field version_status (c2)",
+      "evidence": "version_status is 'published', which requires the maintainer to publish a release identifier that 'version' copies. The packet shows no release identifier the value 'rtx-pro-6000' copies: SPEC.md gives only 'Last updated: 2026-11-09' (a date, not a release id); leaderboard.json gives schema_version 1, environment 'v2_containerized', tag 'v2' — none matches 'rtx-pro-6000'. 'rtx-pro-6000' is the hardware board name, not a maintainer release identifier.",
+      "repair": "Either set version_status to 'snapshot' with version 'snapshot-<date>' if no release identifier is published, or cite the exact published release identifier that 'version' copies. On the current evidence 'snapshot' is the supported reading."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row description says 'GLM-5.2's MoE' while SPEC.md's table says 'GLM-5.3 Fused MoE' for problem 01_glm52_fused_moe; this appears to be the maintainer's own labeling inconsistency (problem id is glm52, site lists a GLM-5.3 model row), so no mismatch is charged.",
+    "SPEC.md's latency-anchored rule names 02 as headline-in-ms while the row publishes the peak_fraction context column for 02; the row explicitly discloses this choice, and SOURCE 4 confirms ms is the site's headline for NSA, so it is judged a disclosed presentation decision, not an error.",
+    "I cannot recompute row hashes or verify transport/qualification checks; the owner receipt is accepted as identity-only evidence per packet rules.",
+    "Metric/units/range for c1 are supported: SOURCE 7 summary shows 33 served peak_fraction values on a 4.11–14.4 percent scale, agreeing with unit 'percent of roofline' and range [0,null]."
+  ],
+  "missing_evidence": []
+}

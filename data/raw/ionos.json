@@ -1,9 +1,9 @@
 {
   "source": "IONOS AI Model Hub",
   "region": "eu (Germany)",
-  "collected_at": "2026-12-16",
+  "collected_at": "2026-12-17",
   "currency_note": "USD fields use IONOS' official localized USD price table at https://cloud.ionos.com/prices; EUR source prices are preserved in notes and are not converted locally.",
-  "method": "scripts/fetch-ionos-catalog.mjs (2026-12-16): one GET each of the server-rendered IONOS Cloud price pages https://cloud.ionos.com/prices (official localized USD, used for the price fields) and https://cloud.ionos.de/preise (original EUR, recorded as \"€in/€out\" at the start of each row's notes); every AI Model Hub table with an input- and an output-token price is included (Large language models, Vision-Language Models, Code Models); embedding, reranker and image tables are out of scope. Curated rows kept by catalog_name, normalized name or the page name in the notes; new rows mapping=derived; rows no longer listed are dropped. OpenAI-compatible pay-per-use, EU-sovereign (DE). See ionos.method.md.",
+  "method": "scripts/fetch-ionos-catalog.mjs (2026-12-17): one GET each of the server-rendered IONOS Cloud price pages https://cloud.ionos.com/prices (official localized USD, used for the price fields) and https://cloud.ionos.de/preise (original EUR, recorded as \"€in/€out\" at the start of each row's notes); every AI Model Hub table with an input- and an output-token price is included (Large language models, Vision-Language Models, Code Models); embedding, reranker and image tables are out of scope. Curated rows kept by catalog_name, normalized name or the page name in the notes; new rows mapping=derived; rows no longer listed are dropped. OpenAI-compatible pay-per-use, EU-sovereign (DE). See ionos.method.md.",
   "models": [
     {
       "model_name": "Qwen3.5 9B",
@@ -12,8 +12,7 @@
       "output_per_1m_usd": 0.17,
       "region": "eu",
       "notes": "€0.10/€0.15; qwen3-5-9b; marked New on the price pages; docs name it as successor to the retiring Llama 3.1 8B",
-      "catalog_name": "Qwen3.5-9B",
-      "catalog_section": "Large language models"
+      "catalog_name": "Qwen3.5-9B"
     },
     {
       "model_name": "Qwen3.8-27B New",
@@ -22,8 +21,7 @@
       "input_per_1m_usd": 0.45,
       "output_per_1m_usd": 2.7,
       "region": "eu",
-      "catalog_section": "Large language models",
-      "notes": "EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; Qwen3.8-27B New",
+      "notes": "EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; Qwen3.8-27B New",
       "mapping": "derived"
     },
     {
@@ -33,8 +31,7 @@
       "output_per_1m_usd": 4,
       "region": "eu",
       "notes": "€0.60/€3.60; Qwen3.5-397B-A17B (MoE, 17B active); marked 'New' upstream; new vs prior snapshot",
-      "catalog_name": "Qwen3.5-397B-A17B",
-      "catalog_section": "Large language models"
+      "catalog_name": "Qwen3.5-397B-A17B"
     },
     {
       "model_name": "Mistral Small 24B Instruct New",
@@ -43,8 +40,7 @@
       "input_per_1m_usd": 0.11,
       "output_per_1m_usd": 0.33,
       "region": "eu",
-      "catalog_section": "Large language models",
-      "notes": "EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; Mistral Small 24B Instruct New",
+      "notes": "EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; EUR price not listed on cloud.ionos.de/preise at collection time; Mistral Small 24B Instruct New",
       "mapping": "derived"
     },
     {
@@ -54,8 +50,7 @@
       "output_per_1m_usd": 0.71,
       "region": "eu",
       "notes": "€0.15/€0.65",
-      "catalog_name": "gpt-oss-120b",
-      "catalog_section": "Large language models"
+      "catalog_name": "gpt-oss-120b"
     },
     {
       "model_name": "Llama 3.3 70B",
@@ -64,8 +59,7 @@
       "output_per_1m_usd": 0.71,
       "region": "eu",
       "notes": "€0.65/€0.65",
-      "catalog_name": "Llama 3.3 70B Instruct",
-      "catalog_section": "Large language models"
+      "catalog_name": "Llama 3.3 70B Instruct"
     },
     {
       "model_name": "LightOnOCR 2",
@@ -74,8 +68,7 @@
       "output_per_1m_usd": 0.33,
       "region": "eu",
       "notes": "€0.15/€0.30; vision-language OCR model, listed under Vision-Language Models; new vs prior snapshot",
-      "catalog_name": "LightOnOCR 2",
-      "catalog_section": "Vision-Language Models"
+      "catalog_name": "LightOnOCR 2"
     },
     {
       "model_name": "Qwen3 Coder Next",
@@ -84,13 +77,12 @@
       "output_per_1m_usd": 0.89,
       "region": "eu",
       "notes": "€0.15/€0.80; Qwen/Qwen3-Coder-Next; 80B coding specialist; listed under Code Models.",
-      "catalog_name": "Qwen3-Coder-Next (80B)",
-      "catalog_section": "Code Models"
+      "catalog_name": "Qwen3-Coder-Next (80B)"
     }
   ],
   "response_sha256": {
-    "usd": "1d17375a31104750453c33acb7e34b10e63ba52ea577fb447c3f22422ffc0f9a",
-    "eur": "5d91a3b7799d1965d44817f5531a3be792401bdf8e36b5089e163574d3cf9c3a"
+    "usd": "bace2cf587f56d22ee6b0f953ab4769b76bbda1b8778c5b8ea656d944646769d",
+    "eur": "89c1d04f09681e97545ce73c196a4c0a8dafa8644e5c61b6d2fb263bbdb35aee"
   },
   "eur_missing": [
     "Qwen3.8-27B New",
