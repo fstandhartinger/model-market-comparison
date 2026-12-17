@@ -6253,6 +6253,26 @@
           }
         ]
       },
+      "bev-large": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/aisquared/Bev-large/blob/df514c42009be287afaa230c86943df275eff640/README.md",
+            "fact": "Bev-large is a merged LoRA fine-tune of Poindexter-Labs/Copernicus-31B."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/aisquared/Bev-large/blob/df514c42009be287afaa230c86943df275eff640/config.json",
+            "fact": "Gemma4ForConditionalGeneration, model type gemma4, BF16."
+          }
+        ]
+      },
       "lp-decision-31b": {
         "arch": "open-llm-decoder",
         "badges": {
