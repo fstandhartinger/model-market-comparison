@@ -1,0 +1,29 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "ca5b293cebfc6e3a4dcc6d7c53b6a0378cd091e70a8dee44de1faf5132acd62f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10", "c1"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10: benchmark_id '::snapshot-2026-09-10' suffix",
+      "evidence": "The row and id claim benchmark version snapshot-2026-09-10. Primary evidence (SOURCE 1, arXiv 2412.19437v2 Table 6, 'SWE Verified (Resolved) ... 42.0') supplies the value, harness ('SWE-Bench verified is evaluated using the agentless framework (Xia et al., 2024)'), output limit (8192 tokens) and sampling note, but contains no date or version identifier for a SWE-bench Verified snapshot; published_at is null in the row. No packet element attests 2026-09-10 as the benchmark version.",
+      "repair": "Either substantiate the snapshot-2026-09-10 version attribution with a locator/date from primary evidence, or drop/relabel the unsupported snapshot suffix to a version the source supports."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Could not recompute row SHA-256 b4e75650... or verify owner transport/qualification checks; per instructions these are executed separately by the owner, so this is a limitation, not missing evidence.",
+    "Numeric value verified as equal after parsing: artifact 42 vs served cell 42.0 (percent) in Table 6 DeepSeek-V3 column; trailing-zero-only formatting difference permitted by c1.",
+    "Unit (percent, 'SWE Verified (Resolved)'), harness ('agentless framework (Xia et al., 2024)'), protocol (overall; chat-model Table 6; 8K output limit; <1000-sample multi-run note) all match Table 6 text verbatim.",
+    "Subject identity: 'DeepSeek-V3' chat-model column of Table 6 (MoE, 671B/37B params) matches the artifact's DeepSeek V3 Dec '24 chat model self_reported basis; paper is the model owner's report, so self_reported is correct.",
+    "source.date/published_at is null; the row cites the paper (2412.19437v2) as evidence, which the packet reproduces; source_date ambiguity folded into finding f1's version question.",
+    "Locator string matches the served Table 6 row character-for-character including column values 22.6/23.8/24.5/50.8/38.8/42.0."
+  ],
+  "missing_evidence": [
+    "Primary-evidence date or version identifier supporting the claimed benchmark_id suffix 'snapshot-2026-09-10' for swe-bench-verified"
+  ]
+}

@@ -108,14 +108,13 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4.1-Flash-1017",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.3,
-      "output_per_1m_usd": 1.2,
-      "cache_read_per_1m_usd": 0.03,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "model_name": "Inkling-2-Mini",
+      "input_per_1m_usd": 0.0241,
+      "output_per_1m_usd": 0.0965,
+      "cache_read_per_1m_usd": 0.0113993,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
       "mapping": "derived"
     },
     {
@@ -141,14 +140,26 @@
       "notes": "Added 2026-08-26 from llm.chutes.ai"
     },
     {
-      "model_name": "Inkling-2-Mini",
-      "input_per_1m_usd": 0.0241,
-      "output_per_1m_usd": 0.0965,
-      "cache_read_per_1m_usd": 0.0113993,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
+      "model_name": "DeepSeek-V4.1-Flash-1017",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.3,
+      "output_per_1m_usd": 1.2,
+      "cache_read_per_1m_usd": 0.03,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.2",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.25,
+      "output_per_1m_usd": 3.95,
+      "cache_read_per_1m_usd": 0.125,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "zai-org/GLM-5.2-TEE",
+      "notes": " | 2026-07-31: price cut 1.40/4.40->1.25/3.95, cache-read 0.625 (live llm.chutes.ai)."
     },
     {
       "model_name": "DeepSeek-V4-Pro-0813",
@@ -192,17 +203,6 @@
       "confidential_compute": false,
       "tee_model_id": "zai-org/GLM-5.3",
       "mapping": "derived"
-    },
-    {
-      "model_name": "GLM-5.2",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.25,
-      "output_per_1m_usd": 3.95,
-      "cache_read_per_1m_usd": 0.125,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "zai-org/GLM-5.2-TEE",
-      "notes": " | 2026-07-31: price cut 1.40/4.40->1.25/3.95, cache-read 0.625 (live llm.chutes.ai)."
     },
     {
       "model_name": "GLM-5.2-Fast",
@@ -259,7 +259,7 @@
       "mapping": "derived"
     }
   ],
-  "response_sha256": "8b8b183857ef3192dc9148dcd633887119b2a6288c060537370d056e6bc2e8ad",
+  "response_sha256": "cd46bb8310f4becf6c326c5715f8cc114b0b0f14a5c05fcf1afd4fe2d725c442",
   "diff": {
     "added": [],
     "removed": [],

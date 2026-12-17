@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-gso-opt1-102",
+  "artifact_sha256": "eedef18bb298a4ecee13a356eb383d9eb5c33428b80c95017bb7ef88b2383f9f",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["gso::opt1-102", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row gso::opt1-102, field version_status",
+      "evidence": "Row claims version_status=\"published\" with version=\"opt1-102\". Per criterion c2, \"published\" requires the maintainer to publish a release identifier that the version copies. SOURCE 1 (protocol page) and SOURCE 2 (leaderboard.json) contain no maintainer-published release identifier for this board; leaderboard.json metadata only has last_updated 2026-09-27 and total_tasks 102. The row's version is our own derived identity, not a copied release id.",
+      "repair": "Change version_status to \"snapshot\" and, per the row's own version_guard semantics, express the version as the dated frozen identity (e.g. snapshot-<capture date>) unless the maintainer page actually publishes a release identifier; keep the guard text documenting the derivation."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row's scoring.notes correctly cite changelog entries 2026-04-27 (iteration budget) and 2026-07-12 (network isolation); the 2026-09-27 elicitation change is present in the page but not enumerated in notes — wording completeness only, not a mismatch.",
+    "Owner hash verification of SOURCE 1/2 payloads and the row sha256 binding could not be executed by this reviewer; per instructions this is a limitation, not missing evidence.",
+    "Metric/units check (c1) passes: page defines Opt@1 as fraction of tasks reaching ≥95% human speedup with correctness; served scores span 0–88.24 (SOURCE 4), consistent with unit percent and range [0,100].",
+    "status=\"active\" is supported by SOURCE 3: 4 newly added score rows in today's capture.",
+    "superseded_by=null is consistent: neither source names a successor board."
+  ],
+  "missing_evidence": []
+}

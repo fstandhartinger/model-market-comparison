@@ -1,0 +1,73 @@
+{
+  "started_at": "2026-12-17T05:34:48.293Z",
+  "mode": "oneshot",
+  "requested_model": "deepseek/deepseek-v4-flash-0731",
+  "producers": [],
+  "qualification": {
+    "id": "deepseek/deepseek-v4-flash-0731",
+    "family": "deepseek",
+    "free": false,
+    "input_per_1m": 0.06,
+    "output_per_1m": 0.18,
+    "context": 1048576,
+    "epoch_eci": 154.32,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "deepseek-v4-flash-0731::max"
+    ]
+  },
+  "input_sha256": "9d1a9ba142a069d51a2e0ba9f7d3a4dfbc7f293b8e91307e8792c4921003daf1",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-17T05:33:54.427Z"
+  },
+  "request_limits": {
+    "max_tokens": 16384,
+    "timeout_seconds": 600,
+    "input_bytes": 82414
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "deepseek/deepseek-v4-flash-0731",
+  "usage": {
+    "prompt_tokens": 26814,
+    "completion_tokens": 8792,
+    "total_tokens": 35606,
+    "cost": 0.005206400892,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0052589908,
+      "upstream_inference_prompt_cost": 0.0031664948,
+      "upstream_inference_completions_cost": 0.002092496
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8618,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "DigitalOcean",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-17T05:35:34.633Z",
+  "output_sha256": "2cd39178e48d3f61fb6b81aee5bb90f282d203012db8c4b1f827995faf29c0e3"
+}

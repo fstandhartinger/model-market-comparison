@@ -1,0 +1,42 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row weirdml::2 field version/scoring vs SOURCE 1",
+      "evidence": "SOURCE 1 (retrieved 2026-12-17) presents the current primary protocol as 'WeirdML v3' with '11 complex hand-made tasks' and official score = 80% normalized area under the token curve + 20% final value; it links 'WeirdML v2' only as a previous version and gives no v2 protocol text. The row claims version '2' with scoring 'Average Max Accuracy ... maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks' and description 'unusual machine-learning tasks ... fixed compute and time limits'. The packet contains no primary excerpt of the v2 protocol, so the row's metric wording (5 iterations, 17 tasks), description and its continuity with a published v2 release identifier cannot be verified from supplied evidence; a changed task set and scoring on the current page cannot silently reuse this identity.",
+      "repair": "Either supply the v2 protocol page excerpt establishing the published version identifier, the Average Max Accuracy rule, 5 iterations and 17 tasks, or remap the row to the currently published v3 identity, metric (80% AUC + 20% final effective score, 11 tasks / 15 configurations) and description. Do not fill from memory."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row weirdml::2 field superseded_by vs SOURCE 1 (c2)",
+      "evidence": "SOURCE 1 names the successor board: the page's current board is 'WeirdML v3' and lists 'WeirdML v2' under 'Previous versions:', i.e. the protocol names v3 as the board replacing v2 going forward. The row sets superseded_by null, which per c2 is a mismatch when the protocol names a successor.",
+      "repair": "Set superseded_by to the registry id for WeirdML v3 (e.g. weirdml::3) after confirming the successor's own registry id; status and superseded_by are judged independently, so status may remain as assessed."
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "location": "row weirdml::2 field version_guard (c1)",
+      "evidence": "version_guard 'Verify the published version 2 before reading results.' cannot be satisfied from the packet: SOURCE 1 shows v3 as current and provides no v2 release text, so the guard is unexecutable against supplied evidence.",
+      "repair": "Update the guard to reference the evidence actually needed (v2 protocol excerpt or v3 remap) once F1 is resolved."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "SOURCE 2/SOURCE 3 summarize the maintainer-served 'avg_acc' field (162 values, min 1.729411764705882, max 93.57264705882352; 9 changed rows) but do not state which board version the CSV serves; it supports status 'active' and the percent-scale [0,100] unit/range agreement for this board, and settles nothing about metric meaning, task set, harness, judges or version.",
+    "Supplied activity summary (9 changed values) is affirmative evidence for status 'active'; judged only as permitted by c2.",
+    "I cannot execute hashes, transport or qualification checks (owner-side); the executed producer receipt is accepted as identity/qualification evidence only.",
+    "SOURCE 1 is an exact excerpt bounded to the v3 page text; I could not verify it against the full page."
+  ],
+  "missing_evidence": [
+    "Primary v2 protocol excerpt establishing the published 'WeirdML v2' release identifier and its scoring rule (Average Max Accuracy, 5 iterations, 17 tasks) as claimed in row weirdml::2.",
+    "Confirmation of which board version the served weirdml_data.csv 'avg_acc' payload belongs to (v2 or v3), needed to bind the row's values to its claimed version."
+  ]
+}
