@@ -8078,6 +8078,66 @@
         ],
         "note": "Gemma-4-31B-it fine-tune with a linear readout; measured with the pinned serving code on an evaluator-owned RTX PRO 6000."
       },
+      "nvidia-nemotron-3.5-decision-8b-nvfp4": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8B",
+          "quant": "NVFP4"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535/README.md",
+            "fact": "Pinned model card describes ModelOpt 0.48.0 mixed-precision NVFP4/FP8 quantization of NVIDIA-Nemotron-3.5-Decision-8B-BF16 (Ministral-3-8B bidirectional dense Transformer)."
+          }
+        ]
+      },
+      "nvidia-nemotron-3.5-decision-8b-bf16": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+            "fact": "Pinned model card describes Ministral-3-8B dense Transformer with bidirectional attention derived from nvidia/Nemotron-Labs-Diffusion-8B."
+          }
+        ]
+      },
+      "apus-reflex-2.1-think": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/gump2049/APUS-Reflex-2.1-Think/blob/c7a2030ebde3d58aa31a385991578fe0bce596f2/README.md",
+            "fact": "Pinned Qwen3.5-27B text architecture with prefix-bidirectional attention and adaptive T3-A/T3-B LoRA self-drafting (rank 32)."
+          }
+        ]
+      },
+      "apus-reflex-2.1-think-s": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/gump2049/APUS-Reflex-2.1-Think-S/blob/976782f2b22aa6e082327791181723f544a5c5e9/README.md",
+            "fact": "Pinned Qwen3.5-27B text architecture with prefix-bidirectional attention and adaptive T3-A/T3-B LoRA self-drafting (rank 16)."
+          }
+        ]
+      },
       "gemini-decision-2": {
         "arch": "closed-api",
         "badges": {
