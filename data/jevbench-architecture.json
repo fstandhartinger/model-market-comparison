@@ -6253,6 +6253,86 @@
           }
         ]
       },
+      "knowline-31b-gen2": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/PelaAI/KnowLine-31B-Gen2/blob/fd99a9ed2255d8a67dd47a44cc429e638f611593/README.md",
+            "fact": "Fine-tune of google/gemma-4-31B-it (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/PelaAI/KnowLine-31B-Gen2/blob/fd99a9ed2255d8a67dd47a44cc429e638f611593/config.json",
+            "fact": "Gemma4ForConditionalGeneration, model type gemma4, BF16; merged LoRA with folded readout temperature T=1.27, served with SGLang + read-twice front end."
+          }
+        ]
+      },
+      "knowline-12b-gen1": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "12B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/PelaAI/KnowLine-12B-Gen1/blob/f26fbc2d64092bb2f8caaedbec243172bb3e908f/README.md",
+            "fact": "Fine-tune of google/gemma-4-12B-it (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/PelaAI/KnowLine-12B-Gen1/blob/f26fbc2d64092bb2f8caaedbec243172bb3e908f/config.json",
+            "fact": "Gemma4UnifiedForConditionalGeneration, model type gemma4_unified, BF16; merged LoRA with folded readout temperature T=1.47, served with SGLang + read-twice front end."
+          }
+        ]
+      },
+      "knowline-9b-gen2": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/PelaAI/KnowLine-9B-Gen2/blob/8ec8eb609bc10aa6050ae3754aee419d458fae42/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-9B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/PelaAI/KnowLine-9B-Gen2/blob/8ec8eb609bc10aa6050ae3754aee419d458fae42/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model type qwen3_5, BF16; merged LoRA with folded readout temperature T=1.63, served with SGLang + read-twice front end."
+          }
+        ]
+      },
+      "copernicus-31b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/Poindexter-Labs/Copernicus-31B/blob/ae28efb0ae759c3494a1078c0a56eda10a9adb38/README.md",
+            "fact": "Evolutionary merge derived from google/gemma-4-31B-it (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/Poindexter-Labs/Copernicus-31B/blob/ae28efb0ae759c3494a1078c0a56eda10a9adb38/config.json",
+            "fact": "Gemma4ForConditionalGeneration, model type gemma4, BF16; evolutionary merge of PelaAI/KnowLine-31B-Gen1 and sthanika-ai/Sieve-31B-v3, served with SGLang + read-twice front end."
+          }
+        ]
+      },
       "pplx-decider-v1.3": {
         "arch": "open-llm-decoder",
         "badges": {
