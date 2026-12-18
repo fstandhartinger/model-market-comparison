@@ -4,10 +4,111 @@
   "scale": "v0.4",
   "revision": "v0.4-A",
   "data_kind": "measured",
-  "built_utc": "2026-12-18T00:57:06.000Z",
+  "built_utc": "2026-12-18T11:47:22.000Z",
   "items": 300,
-  "method_disclosure": "ImageJevBench v0.4-A Reasoning uses 300 items with generated images per evaluation pool. Every image is generated, including diagrams, charts and simulated interfaces. The pool tests visual reasoning on tasks such as spatial relationships, interpreting diagrams and reading charts. Scores use the v0.4 scale. Compare models only within the same evaluation pool.\n\nPool: 300 items from 141 generator families (150 multiple-choice, 75 yes/no/unsure and 75 score questions; 135 of them hard), drawn by our custody agent with its own seed on 23 Nov 2026. Each item carries an answer computed by its generator and checked by independent verifier code, and every family passed shortcut tests (an answer must not be guessable from position or layout alone). Anthropic Claude and OpenAI Codex agents wrote and reviewed the items. Google had no role in writing or reviewing them, and there is no human expert panel.\n\nScoring: Intelligence is chance-corrected accuracy. Calibration scores the probabilities the model states with each answer. Raw Capability is (Intelligence + Calibration) / 2. The item mix differs from v0.3, so v0.4 scores are on their own scale and are not ranked against the v0.3 board.\n\nGemini Decision 1: Google Gemini API (Decisions API v1beta), model id gemini-decision-1, request-pinned. The image is sent inline at medium resolution, one item per request, with no retries. Measured on 23 Nov 2026. 299 of 300 requests were answered; one network error counts as a wrong answer. Accuracy 172 of 300 (57.3 %) against a chance level of 30.7 %. Cost basis: Google list price USD 0.10 per 1M input tokens (text and image), output not billed, times the API-reported usage (203,285 input tokens, 0 output tokens); the failed request counts as zero tokens. Latency was measured from our server in Germany, request send to full response, network time included, over the 299 answered requests: p50 0.684 s, p95 1.237 s. Composite uses the same four axes and gates as the v0.3 board (Intelligence, Calibration, Speed, Cost); here the Intelligence and Cost gates apply because both axes are below 50.\n\nH2O-Lightning-4B v2.0.6 (self-hosted open weights): h2oai/h2o-lightning-4b pinned at 2e0521ad (Apache-2.0), served with the author's unmodified serve.sh (vLLM 0.30.0 + h2oai two-way attention overlay a36449a1, default aa mode, BF16 weights, residual calibrator, inline base64 PNG images, external image URLs disabled) on one disposable RTX PRO 6000 96 GB VM inside an offline (--network none) container after public image conformance checks. Measured on 18 Dec 2026 over the same 300-item draw1 pool, one item per request, no retries. 300 of 300 requests were valid (0 over the 10.0 s cap). Accuracy 149 of 300 (49.7 %) against a chance level of 30.7 %. Token usage: 432,480 input tokens (759,308 processed including the server's built-in confidence-gated image reread). Raw loopback latency: p50 0.195 s, p95 0.293 s (adjusted for serving overhead to p50 0.540 s, p95 0.736 s for the Speed axis). Cost basis: measured GPU seconds x USD 1.19/GPU-hour = USD 0.06285 per 1,000 decisions (pod rental USD 2.19/h, disclosed separately). Composite uses the same four axes and gates as the v0.3 board.\n\nGoogle has now seen this pool, so a later Gemini re-measure uses a different sealed pool. Anthropic and OpenAI models are not listed on this pool because agents from those vendors wrote and reviewed its items.",
+  "method_disclosure": "ImageJevBench v0.4-A Reasoning uses 300 items with generated images per evaluation pool. Every image is generated, including diagrams, charts and simulated interfaces. The pool tests visual reasoning on tasks such as spatial relationships, interpreting diagrams and reading charts. Scores use the v0.4 scale. Compare models only within the same evaluation pool.\n\nPool: 300 items from 141 generator families (150 multiple-choice, 75 yes/no/unsure and 75 score questions; 135 of them hard), drawn by our custody agent with its own seed on 23 Nov 2026. Each item carries an answer computed by its generator and checked by independent verifier code, and every family passed shortcut tests (an answer must not be guessable from position or layout alone). Anthropic Claude and OpenAI Codex agents wrote and reviewed the items. Google had no role in writing or reviewing them, and there is no human expert panel.\n\nScoring: Intelligence is chance-corrected accuracy. Calibration scores the probabilities the model states with each answer. Raw Capability is (Intelligence + Calibration) / 2. The item mix differs from v0.3, so v0.4 scores are on their own scale and are not ranked against the v0.3 board.\n\nGemini Decision 1: Google Gemini API (Decisions API v1beta), model id gemini-decision-1, request-pinned. The image is sent inline at medium resolution, one item per request, with no retries. Measured on 23 Nov 2026. 299 of 300 requests were answered; one network error counts as a wrong answer. Accuracy 172 of 300 (57.3 %) against a chance level of 30.7 %. Cost basis: Google list price USD 0.10 per 1M input tokens (text and image), output not billed, times the API-reported usage (203,285 input tokens, 0 output tokens); the failed request counts as zero tokens. Latency was measured from our server in Germany, request send to full response, network time included, over the 299 answered requests: p50 0.684 s, p95 1.237 s. Composite uses the same four axes and gates as the v0.3 board (Intelligence, Calibration, Speed, Cost); here the Intelligence and Cost gates apply because both axes are below 50.\n\nH2O-Lightning-4B v2.0.6 (self-hosted open weights): h2oai/h2o-lightning-4b pinned at 2e0521ad (Apache-2.0), served with the author's unmodified serve.sh (vLLM 0.30.0 + h2oai two-way attention overlay a36449a1, default aa mode, BF16 weights, residual calibrator, inline base64 PNG images, external image URLs disabled) on one disposable RTX PRO 6000 96 GB VM inside an offline (--network none) container after public image conformance checks. Measured on 18 Dec 2026 over the same 300-item draw1 pool, one item per request, no retries. 300 of 300 requests were valid (0 over the 10.0 s cap). Accuracy 149 of 300 (49.7 %) against a chance level of 30.7 %. Token usage: 432,480 input tokens (759,308 processed including the server's built-in confidence-gated image reread). Raw loopback latency: p50 0.195 s, p95 0.293 s (adjusted for serving overhead to p50 0.540 s, p95 0.736 s for the Speed axis). Cost basis: measured GPU seconds x USD 1.19/GPU-hour = USD 0.06285 per 1,000 decisions (pod rental USD 2.19/h, disclosed separately). Composite uses the same four axes and gates as the v0.3 board.\n\nOpenChoice v2 Compact 9B (self-hosted, Q4_K_M): Lutr0/OpenChoice-v2-Compact-9B-GGUF@4ca0ba74 (baselabs/elephant-1 (Qwen3.5 9B Q4_K_M + synthetic Path A LoRA + mmproj-F16); MIT/Apache-2.0 component licences; issue #253 discloses public-suite training on Base Labs text backbones), served on lutr0/openchoice@145a237b with offline-built llama.cpp 56354d96 + gemma4-dense-only.patch using the submitted issue #253 image profile (--gpu force --gpu-layers 999 --kv-q8 --max-context 16384 --symmetry none) inside an offline (--network none, read-only) container on one disposable RTX PRO 6000 96 GB VM after 27-case two-pass public conformance checks. Measured on 18 Dec 2026 over the same 300-item draw1 pool, one item per request, no retries. 300 of 300 requests were valid (0 over the 10.0 s cap). Accuracy 141 of 300 (47.0 %) against a chance level of 30.7 %. Raw loopback latency: p50 0.268 s, p95 0.458 s (adjusted for serving overhead to p50 0.687 s, p95 1.066 s for the Speed axis). Cost basis: measured GPU seconds x USD 1.19/GPU-hour = USD 0.09211 per 1,000 decisions (pod rental USD 2.19/h, disclosed separately). Composite uses the same four axes and gates as the v0.3 board.\n\nOpenChoice v2 Pro 26B-A4B (self-hosted, Q4_K_M): Lutr0/OpenChoice-v2-Pro-26B-A4B-GGUF@4c34e7f4 (baselabs/groundhog-1 (Gemma 4 26B-A4B MoE Q4_K_M + mmproj-F16); MIT/Apache-2.0 component licences; issue #253 discloses public-suite training on Base Labs text backbones), served on lutr0/openchoice@145a237b with offline-built llama.cpp 56354d96 + gemma4-dense-only.patch using the submitted issue #253 image profile (--gpu force --gpu-layers 999 --kv-q8 --max-context 16384 --symmetry none --cpu-moe off) inside an offline (--network none, read-only) container on one disposable RTX PRO 6000 96 GB VM after 27-case two-pass public conformance checks. Measured on 18 Dec 2026 over the same 300-item draw1 pool, one item per request, no retries. 300 of 300 requests were valid (0 over the 10.0 s cap). Accuracy 137 of 300 (45.7 %) against a chance level of 30.7 %. Raw loopback latency: p50 0.123 s, p95 0.147 s (adjusted for serving overhead to p50 0.396 s, p95 0.444 s for the Speed axis). Cost basis: measured GPU seconds x USD 1.19/GPU-hour = USD 0.04167 per 1,000 decisions (pod rental USD 2.19/h, disclosed separately). Composite uses the same four axes and gates as the v0.3 board.\n\nOpenChoice v2 Ultra 31B (self-hosted, Q4_K_M): Lutr0/OpenChoice-v2-Ultra-31B-GGUF@5844e6fc (baselabs/bison-1 (Gemma 4 31B Q4_K_M + mmproj-F16); MIT/Apache-2.0 component licences; issue #253 discloses public-suite training on Base Labs text backbones), served on lutr0/openchoice@145a237b with offline-built llama.cpp 56354d96 + gemma4-dense-only.patch using the submitted issue #253 image profile (--gpu force --gpu-layers 999 --kv-q8 --max-context 16384 --symmetry none) inside an offline (--network none, read-only) container on one disposable RTX PRO 6000 96 GB VM after 27-case two-pass public conformance checks. Measured on 18 Dec 2026 over the same 300-item draw1 pool, one item per request, no retries. 300 of 300 requests were valid (0 over the 10.0 s cap). Accuracy 174 of 300 (58.0 %) against a chance level of 30.7 %. Raw loopback latency: p50 0.222 s, p95 0.247 s (adjusted for serving overhead to p50 0.593 s, p95 0.644 s for the Speed axis). Cost basis: measured GPU seconds x USD 1.19/GPU-hour = USD 0.07392 per 1,000 decisions (pod rental USD 2.19/h, disclosed separately). Composite uses the same four axes and gates as the v0.3 board.\n\nGoogle has now seen this pool, so a later Gemini re-measure uses a different sealed pool. Anthropic and OpenAI models are not listed on this pool because agents from those vendors wrote and reviewed its items.",
   "rows": [
+    {
+      "id": "openchoice-v2-ultra",
+      "name": "OpenChoice v2 Ultra 31B (self-hosted, Q4_K_M)",
+      "n": 300,
+      "measured_utc": "2026-12-18T11:46:24.000Z",
+      "intelligence": 39.4037,
+      "calibration": 88.4578,
+      "composite": 26.8952,
+      "latency_p50_s": 0.222,
+      "usd_per_1000": 0.0739247,
+      "breakdowns": {
+        "use_case": [
+          {
+            "chance": 0.310201,
+            "correct": 70,
+            "id": "diagram-planning",
+            "label": "Diagram planning",
+            "n": 116
+          },
+          {
+            "chance": 0.335606,
+            "correct": 41,
+            "id": "chart-decision",
+            "label": "Chart decisions",
+            "n": 66
+          },
+          {
+            "chance": 0.272222,
+            "correct": 28,
+            "id": "document-check",
+            "label": "Document checks",
+            "n": 42
+          },
+          {
+            "chance": 0.28125,
+            "correct": 25,
+            "id": "ui-agent-action",
+            "label": "UI agent actions",
+            "n": 40
+          },
+          {
+            "chance": 0.3125,
+            "correct": 10,
+            "id": "count-inspect",
+            "label": "Count and inspect",
+            "n": 36
+          }
+        ],
+        "image_type": [
+          {
+            "chance": 0.334722,
+            "correct": 42,
+            "id": "g1",
+            "label": "Maths, logic and engineering diagrams",
+            "n": 60
+          },
+          {
+            "chance": 0.283929,
+            "correct": 28,
+            "id": "g2",
+            "label": "Spatial, maps and board puzzles",
+            "n": 56
+          },
+          {
+            "chance": 0.306944,
+            "correct": 15,
+            "id": "g3",
+            "label": "Charts, including trap charts",
+            "n": 36
+          },
+          {
+            "chance": 0.28125,
+            "correct": 25,
+            "id": "g4",
+            "label": "UI screens and agent safety",
+            "n": 40
+          },
+          {
+            "chance": 0.278704,
+            "correct": 26,
+            "id": "g5",
+            "label": "Documents, receipts and small text",
+            "n": 36
+          },
+          {
+            "chance": 0.347222,
+            "correct": 28,
+            "id": "g6",
+            "label": "Multi-panel and multilingual",
+            "n": 36
+          },
+          {
+            "chance": 0.3125,
+            "correct": 10,
+            "id": "g7",
+            "label": "Counting and surface inspection",
+            "n": 36
+          }
+        ]
+      }
+    },
     {
       "id": "gemini-decision-1",
       "name": "Gemini Decision 1 (Google, hosted API)",
@@ -110,6 +211,107 @@
       }
     },
     {
+      "id": "openchoice-v2-compact",
+      "name": "OpenChoice v2 Compact 9B (self-hosted, Q4_K_M)",
+      "n": 300,
+      "measured_utc": "2026-12-18T11:46:24.000Z",
+      "intelligence": 23.5332,
+      "calibration": 78.9849,
+      "composite": 6.513,
+      "latency_p50_s": 0.268,
+      "usd_per_1000": 0.0921148,
+      "breakdowns": {
+        "use_case": [
+          {
+            "chance": 0.310201,
+            "correct": 57,
+            "id": "diagram-planning",
+            "label": "Diagram planning",
+            "n": 116
+          },
+          {
+            "chance": 0.335606,
+            "correct": 32,
+            "id": "chart-decision",
+            "label": "Chart decisions",
+            "n": 66
+          },
+          {
+            "chance": 0.272222,
+            "correct": 18,
+            "id": "document-check",
+            "label": "Document checks",
+            "n": 42
+          },
+          {
+            "chance": 0.28125,
+            "correct": 22,
+            "id": "ui-agent-action",
+            "label": "UI agent actions",
+            "n": 40
+          },
+          {
+            "chance": 0.3125,
+            "correct": 12,
+            "id": "count-inspect",
+            "label": "Count and inspect",
+            "n": 36
+          }
+        ],
+        "image_type": [
+          {
+            "chance": 0.334722,
+            "correct": 27,
+            "id": "g1",
+            "label": "Maths, logic and engineering diagrams",
+            "n": 60
+          },
+          {
+            "chance": 0.283929,
+            "correct": 30,
+            "id": "g2",
+            "label": "Spatial, maps and board puzzles",
+            "n": 56
+          },
+          {
+            "chance": 0.306944,
+            "correct": 12,
+            "id": "g3",
+            "label": "Charts, including trap charts",
+            "n": 36
+          },
+          {
+            "chance": 0.28125,
+            "correct": 22,
+            "id": "g4",
+            "label": "UI screens and agent safety",
+            "n": 40
+          },
+          {
+            "chance": 0.278704,
+            "correct": 16,
+            "id": "g5",
+            "label": "Documents, receipts and small text",
+            "n": 36
+          },
+          {
+            "chance": 0.347222,
+            "correct": 22,
+            "id": "g6",
+            "label": "Multi-panel and multilingual",
+            "n": 36
+          },
+          {
+            "chance": 0.3125,
+            "correct": 12,
+            "id": "g7",
+            "label": "Counting and surface inspection",
+            "n": 36
+          }
+        ]
+      }
+    },
+    {
       "id": "h2o-lightning-4b-v2",
       "name": "H2O-Lightning-4B v2.0.6 (self-hosted)",
       "n": 300,
@@ -203,6 +405,107 @@
           {
             "chance": 0.3125,
             "correct": 10,
+            "id": "g7",
+            "label": "Counting and surface inspection",
+            "n": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "openchoice-v2-pro",
+      "name": "OpenChoice v2 Pro 26B-A4B (self-hosted, Q4_K_M)",
+      "n": 300,
+      "measured_utc": "2026-12-18T11:46:24.000Z",
+      "intelligence": 21.6095,
+      "calibration": 77.1806,
+      "composite": 8.2917,
+      "latency_p50_s": 0.123,
+      "usd_per_1000": 0.0416664,
+      "breakdowns": {
+        "use_case": [
+          {
+            "chance": 0.310201,
+            "correct": 60,
+            "id": "diagram-planning",
+            "label": "Diagram planning",
+            "n": 116
+          },
+          {
+            "chance": 0.335606,
+            "correct": 31,
+            "id": "chart-decision",
+            "label": "Chart decisions",
+            "n": 66
+          },
+          {
+            "chance": 0.272222,
+            "correct": 19,
+            "id": "document-check",
+            "label": "Document checks",
+            "n": 42
+          },
+          {
+            "chance": 0.28125,
+            "correct": 18,
+            "id": "ui-agent-action",
+            "label": "UI agent actions",
+            "n": 40
+          },
+          {
+            "chance": 0.3125,
+            "correct": 9,
+            "id": "count-inspect",
+            "label": "Count and inspect",
+            "n": 36
+          }
+        ],
+        "image_type": [
+          {
+            "chance": 0.334722,
+            "correct": 30,
+            "id": "g1",
+            "label": "Maths, logic and engineering diagrams",
+            "n": 60
+          },
+          {
+            "chance": 0.283929,
+            "correct": 30,
+            "id": "g2",
+            "label": "Spatial, maps and board puzzles",
+            "n": 56
+          },
+          {
+            "chance": 0.306944,
+            "correct": 15,
+            "id": "g3",
+            "label": "Charts, including trap charts",
+            "n": 36
+          },
+          {
+            "chance": 0.28125,
+            "correct": 18,
+            "id": "g4",
+            "label": "UI screens and agent safety",
+            "n": 40
+          },
+          {
+            "chance": 0.278704,
+            "correct": 18,
+            "id": "g5",
+            "label": "Documents, receipts and small text",
+            "n": 36
+          },
+          {
+            "chance": 0.347222,
+            "correct": 17,
+            "id": "g6",
+            "label": "Multi-panel and multilingual",
+            "n": 36
+          },
+          {
+            "chance": 0.3125,
+            "correct": 9,
             "id": "g7",
             "label": "Counting and surface inspection",
             "n": 36
