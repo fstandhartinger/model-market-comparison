@@ -6253,6 +6253,126 @@
           }
         ]
       },
+      "pplx-decider-v1.3": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3/blob/1e8da83870a39a7213293b152d895c69ca8182e1/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.8-27B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3/blob/1e8da83870a39a7213293b152d895c69ca8182e1/config.json",
+            "fact": "Qwen3_5Model, model type qwen3_5, BF16; native marker readout without generation via pplx_decider 0.5.0."
+          }
+        ]
+      },
+      "pplx-decider-flash-v1.3": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3/blob/3df8d577c17facbdc995536bfb65785f1582a1e6/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-4B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3/blob/3df8d577c17facbdc995536bfb65785f1582a1e6/config.json",
+            "fact": "Qwen3_5Model, model type qwen3_5, BF16; native marker readout without generation via pplx_decider 0.5.0."
+          }
+        ]
+      },
+      "kudhab": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/plantwaterer/kudhab/blob/a5d5477944be10e7aa632d800dc73ae098e8a7f3/README.md",
+            "fact": "Fine-tune of google/gemma-4-31B-it (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/plantwaterer/kudhab/blob/a5d5477944be10e7aa632d800dc73ae098e8a7f3/config.json",
+            "fact": "Gemma4ForConditionalGeneration, model type gemma4, BF16; karpo_decision DecisionIndexEngine joint view."
+          }
+        ]
+      },
+      "valen-decision-1.5-27b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B/blob/23d8e60778a9c3078328eb77d3033f01cb498278/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.8-27B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B/blob/23d8e60778a9c3078328eb77d3033f01cb498278/config.json",
+            "fact": "ValenQwenForDecisionMaking, model type valen_qwen, BF16 backbone / FP32 head; hybrid Gated DeltaNet."
+          }
+        ]
+      },
+      "valen-decision-1.5-9b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B/blob/fbcca2709c82d0ff668b2247557b8cfac91e75c7/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-9B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B/blob/fbcca2709c82d0ff668b2247557b8cfac91e75c7/config.json",
+            "fact": "ValenQwenForDecisionMaking, model type valen_qwen, BF16 backbone / FP32 head; hybrid Gated DeltaNet."
+          }
+        ]
+      },
+      "valen-decision-1.5-4b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B/blob/f3cf3ade53ec01c2ee46c878853947fdabd3b220/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-4B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B/blob/f3cf3ade53ec01c2ee46c878853947fdabd3b220/config.json",
+            "fact": "ValenQwenForDecisionMaking, model type valen_qwen, BF16 backbone / FP32 head; hybrid Gated DeltaNet."
+          }
+        ]
+      },
       "t-decision-1-27b": {
         "arch": "open-llm-decoder",
         "badges": {
