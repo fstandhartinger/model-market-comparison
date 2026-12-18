@@ -6253,6 +6253,66 @@
           }
         ]
       },
+      "t-decision-1-27b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/t-tech/T-Decision-1-27B/blob/5f0d49f7b8d666552ba710310d51ad3c72c961a4/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.8-27B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/t-tech/T-Decision-1-27B/blob/5f0d49f7b8d666552ba710310d51ad3c72c961a4/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model type qwen3_5, is_causal=false (bidirectional attention), BF16."
+          }
+        ]
+      },
+      "t-decision-1-9b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/t-tech/T-Decision-1-9B/blob/3b15aac70481b8715e412a9d178b5da2c1344595/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-9B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/t-tech/T-Decision-1-9B/blob/3b15aac70481b8715e412a9d178b5da2c1344595/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model type qwen3_5, is_causal=false (bidirectional attention), BF16."
+          }
+        ]
+      },
+      "lg-decision-4b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/dream-only/lg-decision-4B/blob/607b3f390d542a91665e49196d9d2245ae95f33f/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-4B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/dream-only/lg-decision-4B/blob/607b3f390d542a91665e49196d9d2245ae95f33f/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model type qwen3_5, 32 layers (8 full / 24 linear), BF16."
+          }
+        ]
+      },
       "bev-large": {
         "arch": "open-llm-decoder",
         "badges": {
