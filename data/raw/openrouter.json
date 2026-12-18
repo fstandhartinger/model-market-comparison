@@ -74,11 +74,43 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000105",
-        "completion": "0.0000003",
-        "input_cache_read": "0.0000000125"
+        "prompt": "0.000000084",
+        "completion": "0.00000024",
+        "input_cache_read": "0.00000001"
       },
       "endpoints": [
+        {
+          "provider_name": "Mistral",
+          "tag": "mistral/contributor",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000084",
+            "completion": "0.00000024",
+            "input_cache_read": "0.00000001",
+            "discount": 0.5
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
         {
           "provider_name": "Mistral",
           "tag": "mistral/zdr",
@@ -180,11 +212,43 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.0000000525",
-        "completion": "0.00000015",
-        "input_cache_read": "0.00000000625"
+        "prompt": "0.000000042",
+        "completion": "0.00000012",
+        "input_cache_read": "0.000000005"
       },
       "endpoints": [
+        {
+          "provider_name": "Mistral",
+          "tag": "mistral/contributor",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000042",
+            "completion": "0.00000012",
+            "input_cache_read": "0.000000005",
+            "discount": 0.5
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
         {
           "provider_name": "Mistral",
           "tag": "mistral/zdr",
@@ -769,6 +833,42 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "Anyscale",
+          "tag": "anyscale",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "frequency_penalty",
+            "max_completion_tokens",
+            "max_tokens",
+            "parallel_tool_calls",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "temperature",
+            "top_k",
+            "top_p",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000054",
+            "completion": "0.000000216",
+            "input_cache_read": "0.00000000108",
+            "discount": 0.7
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "Together",
           "tag": "together/spot",
           "quantization": "unknown",
@@ -836,6 +936,36 @@
             "prompt": "0.000000066",
             "completion": "0.0000005",
             "input_cache_read": "0.0000000065",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Hyperbolic",
+          "tag": "hyperbolic/fp4",
+          "quantization": "fp4",
+          "context_length": 1048576,
+          "max_completion_tokens": 131072,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "top_p",
+            "max_tokens",
+            "stop",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000007",
+            "completion": "0.00000028",
+            "input_cache_read": "0.0000000014",
             "discount": 0
           },
           "status": 0,
@@ -1516,6 +1646,76 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "Doubleword",
+          "tag": "doubleword/us/fast",
+          "quantization": "fp4",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "frequency_penalty",
+            "logit_bias",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "stop",
+            "temperature",
+            "top_k",
+            "top_p",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000011",
+            "completion": "0.00000044",
+            "input_cache_read": "0.0000000022",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Doubleword",
+          "tag": "doubleword/fast",
+          "quantization": "fp4",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "frequency_penalty",
+            "logit_bias",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "stop",
+            "temperature",
+            "top_k",
+            "top_p",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000011",
+            "completion": "0.00000044",
+            "input_cache_read": "0.0000000022",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "Ionstream",
           "tag": "ionstream",
           "quantization": "unknown",
@@ -1769,8 +1969,8 @@
             "input_cache_read": "0.000000003",
             "discount": 0
           },
-          "status": -2,
-          "uptime_last_30m": 96.66666666666667
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Fireworks",
@@ -1995,39 +2195,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp8",
-          "quantization": "fp8",
-          "context_length": 1048576,
-          "max_completion_tokens": 393216,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.000000175",
-            "completion": "0.0000007",
-            "input_cache_read": "0.0000000245",
-            "discount": 0.5
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "Fireworks",
           "tag": "fireworks/us",
           "quantization": "unknown",
@@ -2124,7 +2291,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 93.33333333333333
         },
         {
           "provider_name": "Crusoe",
@@ -2284,6 +2451,42 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "Together",
+          "tag": "together/us",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "top_k",
+            "repetition_penalty",
+            "logit_bias",
+            "min_p",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.000000006",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "Inworld",
           "tag": "inworld",
           "quantization": "unknown",
@@ -2366,6 +2569,39 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp8",
+          "quantization": "fp8",
+          "context_length": 1048576,
+          "max_completion_tokens": 393216,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000035",
+            "completion": "0.0000014",
+            "input_cache_read": "0.000000049",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": null
+        },
+        {
           "provider_name": "Fireworks",
           "tag": "fireworks/ultrafast",
           "quantization": "unknown",
@@ -2395,76 +2631,6 @@
             "prompt": "0.000000375",
             "completion": "0.0000015",
             "input_cache_read": "0.0000000075",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
-          "provider_name": "Doubleword",
-          "tag": "doubleword/us/fast",
-          "quantization": "fp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 943718,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "frequency_penalty",
-            "logit_bias",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "seed",
-            "stop",
-            "temperature",
-            "top_k",
-            "top_p",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000045",
-            "completion": "0.0000018",
-            "input_cache_read": "0.000000009",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
-          "provider_name": "Doubleword",
-          "tag": "doubleword/fast",
-          "quantization": "fp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 943718,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "frequency_penalty",
-            "logit_bias",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "seed",
-            "stop",
-            "temperature",
-            "top_k",
-            "top_p",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "response_format",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000045",
-            "completion": "0.0000018",
-            "input_cache_read": "0.000000009",
             "discount": 0
           },
           "status": 0,
@@ -2862,7 +3028,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -3107,7 +3273,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Azure",
@@ -3145,7 +3311,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "OpenAI",
@@ -3828,39 +3994,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp4",
-          "quantization": "fp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 65536,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.000000029",
-            "completion": "0.000000175",
-            "input_cache_read": "0.00000000145",
-            "discount": 0
-          },
-          "status": -2,
-          "uptime_last_30m": 91.30434782608695
-        },
-        {
           "provider_name": "PrimeIntellect",
           "tag": "primeintellect/flex",
           "quantization": "fp8",
@@ -3892,6 +4025,39 @@
             "prompt": "0.00000003",
             "completion": "0.00000018",
             "input_cache_read": "0.0000000015",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp4",
+          "quantization": "fp4",
+          "context_length": 1048576,
+          "max_completion_tokens": 65536,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000036",
+            "completion": "0.00000022",
+            "input_cache_read": "0.0000000018",
             "discount": 0
           },
           "status": 0,
@@ -4386,9 +4552,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000029",
-        "completion": "0.000000175",
-        "input_cache_read": "0.00000000145"
+        "prompt": "0.000000036",
+        "completion": "0.00000022",
+        "input_cache_read": "0.0000000018"
       },
       "endpoints": [
         {
@@ -4418,9 +4584,9 @@
             "reasoning_effort"
           ],
           "pricing": {
-            "prompt": "0.000000029",
-            "completion": "0.000000175",
-            "input_cache_read": "0.00000000145",
+            "prompt": "0.000000036",
+            "completion": "0.00000022",
+            "input_cache_read": "0.0000000018",
             "discount": 0
           },
           "status": 0,
@@ -5085,7 +5251,7 @@
             "input_cache_read": "0.00000026",
             "discount": 0
           },
-          "status": -2,
+          "status": 0,
           "uptime_last_30m": 100
         },
         {
@@ -5210,7 +5376,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Inferact vLLM",
@@ -5349,44 +5515,11 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000001",
-        "completion": "0.000003",
-        "web_search": "0.012",
-        "input_cache_read": "0.00000003"
+        "prompt": "0.00000078",
+        "completion": "0.00000234",
+        "input_cache_read": "0.00000002574"
       },
       "endpoints": [
-        {
-          "provider_name": "Chutes",
-          "tag": "chutes/mxfp4",
-          "quantization": "mxfp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 131072,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice"
-          ],
-          "pricing": {
-            "prompt": "0.0000006375",
-            "completion": "0.0000019875",
-            "input_cache_read": "0.00000002135625",
-            "discount": 0.25
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
         {
           "provider_name": "Doubleword",
           "tag": "doubleword/mxfp4/eu",
@@ -5450,6 +5583,38 @@
             "prompt": "0.00000078",
             "completion": "0.00000234",
             "input_cache_read": "0.00000002574",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Chutes",
+          "tag": "chutes/mxfp4",
+          "quantization": "mxfp4",
+          "context_length": 1048576,
+          "max_completion_tokens": 131072,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice"
+          ],
+          "pricing": {
+            "prompt": "0.00000085",
+            "completion": "0.00000265",
+            "input_cache_read": "0.000000028475",
             "discount": 0
           },
           "status": 0,
@@ -5555,44 +5720,7 @@
             "discount": 0.05
           },
           "status": 0,
-          "uptime_last_30m": 96.66666666666667
-        },
-        {
-          "provider_name": "Particle AI",
-          "tag": "particle-ai/mxfp4",
-          "quantization": "mxfp4",
-          "context_length": 1048576,
-          "max_completion_tokens": 131072,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "logprobs",
-            "top_logprobs",
-            "temperature",
-            "top_p",
-            "top_k",
-            "min_p",
-            "max_tokens",
-            "stop",
-            "seed",
-            "frequency_penalty",
-            "presence_penalty",
-            "repetition_penalty",
-            "logit_bias",
-            "parallel_tool_calls"
-          ],
-          "pricing": {
-            "prompt": "0.000001",
-            "completion": "0.000003",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          },
-          "status": -5,
-          "uptime_last_30m": 90
+          "uptime_last_30m": 95.23809523809523
         },
         {
           "provider_name": "Wafer",
@@ -5661,7 +5789,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Reka",
@@ -5732,8 +5860,8 @@
             "input_cache_read": "0.00000003",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 0
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Amazon Bedrock",
@@ -5787,7 +5915,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 96.55172413793103
+          "uptime_last_30m": null
         }
       ]
     },
@@ -5853,9 +5981,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.0000006375",
-        "completion": "0.0000019875",
-        "input_cache_read": "0.00000002135625"
+        "prompt": "0.00000085",
+        "completion": "0.00000265",
+        "input_cache_read": "0.000000028475"
       },
       "endpoints": [
         {
@@ -5884,13 +6012,13 @@
             "top_logprobs"
           ],
           "pricing": {
-            "prompt": "0.0000006375",
-            "completion": "0.0000019875",
-            "input_cache_read": "0.00000002135625",
-            "discount": 0.25
+            "prompt": "0.00000085",
+            "completion": "0.00000265",
+            "input_cache_read": "0.000000028475",
+            "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -6440,7 +6568,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -6939,44 +7067,11 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.00000006",
-        "completion": "0.00000024",
-        "input_cache_read": "0.000000012"
+        "prompt": "0.00000002475",
+        "completion": "0.000000099",
+        "input_cache_read": "0.00000001176"
       },
       "endpoints": [
-        {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp4",
-          "quantization": "fp4",
-          "context_length": 262144,
-          "max_completion_tokens": 65536,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.0000000241",
-            "completion": "0.0000000965",
-            "input_cache_read": "0.0000000113993",
-            "discount": 0
-          },
-          "status": -5,
-          "uptime_last_30m": 30.76923076923077
-        },
         {
           "provider_name": "Darkbloom",
           "tag": "darkbloom/nvfp4",
@@ -7043,6 +7138,39 @@
             "prompt": "0.0000000375",
             "completion": "0.00000015",
             "input_cache_read": "0.0000000075",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp4",
+          "quantization": "fp4",
+          "context_length": 262144,
+          "max_completion_tokens": 65536,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000006",
+            "completion": "0.00000024",
+            "input_cache_read": "0.00000002838",
             "discount": 0
           },
           "status": 0,
@@ -7369,9 +7497,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.0000000241",
-        "completion": "0.0000000965",
-        "input_cache_read": "0.0000000113993"
+        "prompt": "0.00000006",
+        "completion": "0.00000024",
+        "input_cache_read": "0.00000002838"
       },
       "endpoints": [
         {
@@ -7401,13 +7529,13 @@
             "reasoning_effort"
           ],
           "pricing": {
-            "prompt": "0.0000000241",
-            "completion": "0.0000000965",
-            "input_cache_read": "0.0000000113993",
+            "prompt": "0.00000006",
+            "completion": "0.00000024",
+            "input_cache_read": "0.00000002838",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 44.44444444444444
+          "status": 0,
+          "uptime_last_30m": null
         }
       ]
     },
@@ -8731,7 +8859,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "OpenAI",
@@ -11137,7 +11265,7 @@
             "input_cache_write": "0.000000375",
             "discount": 0
           },
-          "status": 0,
+          "status": -2,
           "uptime_last_30m": 100
         },
         {
@@ -11615,7 +11743,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "PrimeIntellect",
@@ -11820,8 +11948,8 @@
             "input_cache_read": "0.00000003",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 83.33333333333334
+          "status": -2,
+          "uptime_last_30m": 95.45454545454545
         },
         {
           "provider_name": "PrimeIntellect",
@@ -11892,8 +12020,8 @@
             "input_cache_read": "0.00000003",
             "discount": 0
           },
-          "status": -2,
-          "uptime_last_30m": 96.42857142857143
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Modal",
@@ -13587,7 +13715,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -14090,7 +14218,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "OpenAI",
@@ -15313,43 +15441,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "Morph",
-          "tag": "morph/fp8",
-          "quantization": "fp8",
-          "context_length": 1048576,
-          "max_completion_tokens": 943718,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "stop",
-            "top_p",
-            "top_k",
-            "min_p",
-            "frequency_penalty",
-            "presence_penalty",
-            "repetition_penalty",
-            "seed",
-            "logit_bias",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "logprobs",
-            "top_logprobs",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.000001475",
-            "completion": "0.000009652",
-            "input_cache_read": "0.000000185",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "Relace",
           "tag": "relace/fp4",
           "quantization": "fp4",
@@ -15379,6 +15470,43 @@
           },
           "status": 0,
           "uptime_last_30m": null
+        },
+        {
+          "provider_name": "Morph",
+          "tag": "morph/fp8",
+          "quantization": "fp8",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "stop",
+            "top_p",
+            "top_k",
+            "min_p",
+            "frequency_penalty",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "logit_bias",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000001573",
+            "completion": "0.000010299",
+            "input_cache_read": "0.000000197",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Particle AI",
@@ -15662,7 +15790,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Inferact vLLM",
@@ -16162,7 +16290,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "PrimaLabs",
@@ -16718,9 +16846,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.0000003",
-        "input_cache_read": "0.0000000075",
+        "prompt": "0.00000015",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000015",
         "overrides": [
           {
             "utc_start": 1500,
@@ -16739,48 +16867,6 @@
         ]
       },
       "endpoints": [
-        {
-          "provider_name": "Minimax",
-          "tag": "minimax",
-          "quantization": "unknown",
-          "context_length": 1048576,
-          "max_completion_tokens": 524288,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "tools",
-            "tool_choice",
-            "response_format",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.000000075",
-            "completion": "0.0000003",
-            "input_cache_read": "0.0000000075",
-            "discount": 0,
-            "overrides": [
-              {
-                "utc_start": 1500,
-                "utc_end": 100,
-                "prompt": "0.000000075",
-                "completion": "0.0000003",
-                "input_cache_read": "0.0000000075"
-              },
-              {
-                "utc_start": 100,
-                "utc_end": 1500,
-                "prompt": "0.00000015",
-                "completion": "0.0000006",
-                "input_cache_read": "0.000000015"
-              }
-            ]
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
         {
           "provider_name": "ModelRun",
           "tag": "modelrun/fp4",
@@ -16810,7 +16896,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 96.66666666666667
         },
         {
           "provider_name": "Venice",
@@ -16874,7 +16960,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 96.66666666666667
         },
         {
           "provider_name": "Fireworks",
@@ -16908,8 +16994,8 @@
             "input_cache_read": "0.000000015",
             "discount": 0
           },
-          "status": 0,
-          "uptime_last_30m": 100
+          "status": -2,
+          "uptime_last_30m": 60
         },
         {
           "provider_name": "InferenceNet",
@@ -17003,7 +17089,7 @@
             "discount": 0.5
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Parasail",
@@ -17107,6 +17193,48 @@
             "completion": "0.0000006",
             "input_cache_read": "0.000000015",
             "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Minimax",
+          "tag": "minimax",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 524288,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000015",
+            "discount": 0,
+            "overrides": [
+              {
+                "utc_start": 1500,
+                "utc_end": 100,
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000075"
+              },
+              {
+                "utc_start": 100,
+                "utc_end": 1500,
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000015"
+              }
+            ]
           },
           "status": 0,
           "uptime_last_30m": 100
@@ -17367,8 +17495,8 @@
             "input_cache_read": "0.0000000025",
             "discount": 0
           },
-          "status": 0,
-          "uptime_last_30m": 100
+          "status": -2,
+          "uptime_last_30m": 66.66666666666666
         },
         {
           "provider_name": "Cohere",
@@ -17895,37 +18023,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "StreamLake",
-          "tag": "streamlake/fp8",
-          "quantization": "fp8",
-          "context_length": 1024000,
-          "max_completion_tokens": 384000,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "logprobs",
-            "top_logprobs",
-            "strict_tool_schemas",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000009",
-            "completion": "0.00000036",
-            "input_cache_read": "0.0000000018",
-            "discount": 0.7
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "DeepInfra",
           "tag": "deepinfra/fp8",
           "quantization": "fp8",
@@ -18057,6 +18154,37 @@
             "completion": "0.00000042",
             "input_cache_read": "0.0000000021",
             "discount": 0.3
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "StreamLake",
+          "tag": "streamlake/fp8",
+          "quantization": "fp8",
+          "context_length": 1024000,
+          "max_completion_tokens": 384000,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "strict_tool_schemas",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000105",
+            "completion": "0.00000042",
+            "input_cache_read": "0.0000000021",
+            "discount": 0.65
           },
           "status": 0,
           "uptime_last_30m": 100
@@ -18232,7 +18360,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Fireworks",
@@ -18297,7 +18425,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Inceptron",
@@ -18474,6 +18602,12 @@
             "logprobs",
             "top_logprobs",
             "strict_tool_schemas",
+            "frequency_penalty",
+            "logit_bias",
+            "min_p",
+            "repetition_penalty",
+            "stop",
+            "top_k",
             "reasoning_effort"
           ],
           "pricing": {
@@ -18588,6 +18722,64 @@
             "prompt": "0.000000225",
             "completion": "0.0000009",
             "input_cache_read": "0.0000000045",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "BaseTen",
+          "tag": "baseten/us",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "tools",
+            "tool_choice",
+            "strict_tool_schemas",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000231",
+            "completion": "0.000000924",
+            "input_cache_read": "0.0000000054",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "BaseTen",
+          "tag": "baseten",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 262144,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "tools",
+            "tool_choice",
+            "strict_tool_schemas",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000231",
+            "completion": "0.000000924",
+            "input_cache_read": "0.0000000054",
             "discount": 0
           },
           "status": 0,
@@ -18720,7 +18912,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 96.66666666666667
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Inworld",
@@ -18789,7 +18981,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Google",
@@ -19069,64 +19261,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "BaseTen",
-          "tag": "baseten/us",
-          "quantization": "unknown",
-          "context_length": 1048576,
-          "max_completion_tokens": 262144,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "tools",
-            "tool_choice",
-            "strict_tool_schemas",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000039",
-            "completion": "0.00000156",
-            "input_cache_read": "0.0000000091",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
-          "provider_name": "BaseTen",
-          "tag": "baseten",
-          "quantization": "unknown",
-          "context_length": 1048576,
-          "max_completion_tokens": 262144,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "tools",
-            "tool_choice",
-            "strict_tool_schemas",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000039",
-            "completion": "0.00000156",
-            "input_cache_read": "0.0000000091",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "Fireworks",
           "tag": "fireworks/us",
           "quantization": "unknown",
@@ -19324,9 +19458,9 @@
             "reasoning_effort"
           ],
           "pricing": {
-            "prompt": "0.0000006",
-            "completion": "0.0000024",
-            "input_cache_read": "0.000000014",
+            "prompt": "0.00000078",
+            "completion": "0.00000312",
+            "input_cache_read": "0.0000000182",
             "discount": 0
           },
           "status": 0,
@@ -19867,7 +20001,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -20173,7 +20307,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Together",
@@ -20209,7 +20343,43 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
+        },
+        {
+          "provider_name": "Together",
+          "tag": "together/us",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "top_k",
+            "repetition_penalty",
+            "logit_bias",
+            "min_p",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.0000005",
+            "completion": "0.0000015",
+            "input_cache_read": "0.00000005",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": null
         }
       ]
     },
@@ -20295,7 +20465,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -20556,7 +20726,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Fireworks",
@@ -21065,7 +21235,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -23794,8 +23964,8 @@
               }
             ]
           },
-          "status": -2,
-          "uptime_last_30m": 90
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Amazon Bedrock",
@@ -24948,7 +25118,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -25481,8 +25651,8 @@
               }
             ]
           },
-          "status": 0,
-          "uptime_last_30m": 100
+          "status": -2,
+          "uptime_last_30m": 91.30434782608695
         },
         {
           "provider_name": "OpenAI",
@@ -26276,7 +26446,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Azure",
@@ -26616,7 +26786,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "OpenAI",
@@ -27623,7 +27793,7 @@
             "discount": 0
           },
           "status": -2,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 90
         },
         {
           "provider_name": "Xiaomi",
@@ -27944,8 +28114,8 @@
             "input_cache_read": "0.0000000144",
             "discount": 0.4
           },
-          "status": 0,
-          "uptime_last_30m": 100
+          "status": -2,
+          "uptime_last_30m": 86.66666666666667
         }
       ]
     },
@@ -28206,7 +28376,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "xAI",
@@ -28764,7 +28934,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -29738,7 +29908,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -29996,8 +30166,8 @@
             "input_cache_read": "0.00000000336",
             "discount": 0.3
           },
-          "status": -5,
-          "uptime_last_30m": 0
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "River",
@@ -30657,7 +30827,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "BaseTen",
@@ -31205,7 +31375,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Amazon Bedrock",
@@ -32671,7 +32841,7 @@
             "discount": 0.5
           },
           "status": -2,
-          "uptime_last_30m": 90.9090909090909
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Google AI Studio",
@@ -33255,7 +33425,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Anthropic",
@@ -33696,9 +33866,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000042",
-        "completion": "0.000000184",
-        "input_cache_read": "0.000000041"
+        "prompt": "0.000000074",
+        "completion": "0.00000024",
+        "input_cache_read": "0.00000002"
       },
       "endpoints": []
     },
@@ -34041,9 +34211,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000042",
-        "completion": "0.000000184",
-        "input_cache_read": "0.000000041"
+        "prompt": "0.000000074",
+        "completion": "0.00000024",
+        "input_cache_read": "0.00000002"
       },
       "endpoints": [
         {
@@ -34150,34 +34320,6 @@
             "prompt": "0.0000000585",
             "completion": "0.000000235",
             "input_cache_read": "0.0000000156",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
-          "provider_name": "Hyperbolic",
-          "tag": "hyperbolic/bf16",
-          "quantization": "bf16",
-          "context_length": 1048576,
-          "max_completion_tokens": 131072,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "temperature",
-            "top_p",
-            "max_tokens",
-            "stop",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000006375",
-            "completion": "0.0000002175",
-            "input_cache_read": "0.000000016",
             "discount": 0
           },
           "status": 0,
@@ -35040,7 +35182,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Modal",
@@ -35341,7 +35483,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Sail Research",
@@ -35373,7 +35515,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Together",
@@ -35479,8 +35621,8 @@
             "input_cache_read": "0.00000004",
             "discount": 0
           },
-          "status": -2,
-          "uptime_last_30m": 80
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "BaseTen",
@@ -37510,7 +37652,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 96.66666666666667
         },
         {
           "provider_name": "Reka",
@@ -37788,7 +37930,7 @@
             "discount": 0.15
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Together",
@@ -37863,40 +38005,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "Featherless",
-          "tag": "featherless",
-          "quantization": "unknown",
-          "context_length": 262144,
-          "max_completion_tokens": 32768,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "repetition_penalty",
-            "top_k",
-            "min_p",
-            "seed",
-            "tools",
-            "tool_choice",
-            "strict_tool_schemas",
-            "response_format",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.0000014",
-            "completion": "0.0000044",
-            "input_cache_read": "0.00000026",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": null
-        },
-        {
           "provider_name": "SambaNova",
           "tag": "sambanova",
           "quantization": "unknown",
@@ -37926,7 +38034,7 @@
             "discount": 0.5
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Mistral",
@@ -37997,7 +38105,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Parasail",
@@ -38101,7 +38209,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Z.AI",
@@ -38265,7 +38373,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "BaseTen",
@@ -38327,7 +38435,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Doubleword",
@@ -38470,7 +38578,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "BaseTen",
@@ -39052,9 +39160,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.00000045",
-        "completion": "0.000003",
-        "input_cache_read": "0.0000001"
+        "prompt": "0.00000004",
+        "completion": "0.00000135",
+        "input_cache_read": "0.000000018"
       },
       "endpoints": [
         {
@@ -39159,40 +39267,6 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp8",
-          "quantization": "fp8",
-          "context_length": 262144,
-          "max_completion_tokens": 65536,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "strict_tool_schemas",
-            "reasoning_effort"
-          ],
-          "pricing": {
-            "prompt": "0.00000006",
-            "completion": "0.00000125",
-            "input_cache_read": "0.00000001632",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "PrimeIntellect",
           "tag": "primeintellect/flex",
           "quantization": "fp8",
@@ -39220,9 +39294,9 @@
             "reasoning_effort"
           ],
           "pricing": {
-            "prompt": "0.00000006",
-            "completion": "0.00000195",
-            "input_cache_read": "0.00000005",
+            "prompt": "0.000000059",
+            "completion": "0.000001925",
+            "input_cache_read": "0.000000049",
             "discount": 0
           },
           "status": 0,
@@ -39261,6 +39335,40 @@
             "prompt": "0.00000006",
             "completion": "0.00000196",
             "input_cache_read": "0.000000059",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp8",
+          "quantization": "fp8",
+          "context_length": 262144,
+          "max_completion_tokens": 65536,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "strict_tool_schemas",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.000000075",
+            "completion": "0.00000156",
+            "input_cache_read": "0.0000000204",
             "discount": 0
           },
           "status": 0,
@@ -39498,7 +39606,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "AkashML",
@@ -39567,9 +39675,9 @@
             "reasoning_effort"
           ],
           "pricing": {
-            "prompt": "0.00000024",
-            "completion": "0.0000022",
-            "input_cache_read": "0.00000005",
+            "prompt": "0.000000227",
+            "completion": "0.000002079",
+            "input_cache_read": "0.000000047",
             "discount": 0
           },
           "status": 0,
@@ -39675,7 +39783,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Alibaba",
@@ -40042,9 +40150,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.00000006",
-        "completion": "0.00000125",
-        "input_cache_read": "0.00000001632"
+        "prompt": "0.000000075",
+        "completion": "0.00000156",
+        "input_cache_read": "0.0000000204"
       },
       "endpoints": [
         {
@@ -40075,9 +40183,9 @@
             "reasoning_effort"
           ],
           "pricing": {
-            "prompt": "0.00000006",
-            "completion": "0.00000125",
-            "input_cache_read": "0.00000001632",
+            "prompt": "0.000000075",
+            "completion": "0.00000156",
+            "input_cache_read": "0.0000000204",
             "discount": 0
           },
           "status": 0,
@@ -40312,7 +40420,7 @@
             "discount": 0.5
           },
           "status": -2,
-          "uptime_last_30m": 0
+          "uptime_last_30m": 75
         },
         {
           "provider_name": "Google AI Studio",
@@ -41400,7 +41508,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Pearl Research",
@@ -41517,7 +41625,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 96.66666666666667
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -41780,6 +41888,12 @@
             "logprobs",
             "top_logprobs",
             "structured_outputs",
+            "frequency_penalty",
+            "logit_bias",
+            "min_p",
+            "repetition_penalty",
+            "stop",
+            "top_k",
             "reasoning_effort"
           ],
           "pricing": {
@@ -41817,7 +41931,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "DeepInfra",
@@ -41852,7 +41966,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Parasail",
@@ -42769,7 +42883,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -43338,7 +43452,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "DeepInfra",
@@ -43409,7 +43523,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Together",
@@ -43445,7 +43559,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -44752,7 +44866,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -45588,7 +45702,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Anthropic",
@@ -46718,8 +46832,8 @@
             "input_cache_write": "0.0000000416666666666667",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 36.36363636363637
+          "status": 0,
+          "uptime_last_30m": 96.66666666666667
         },
         {
           "provider_name": "Google AI Studio",
@@ -47159,7 +47273,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -47525,7 +47639,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Makora",
@@ -47699,7 +47813,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 0
+          "uptime_last_30m": null
         },
         {
           "provider_name": "InferenceNet",
@@ -48215,7 +48329,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Alibaba",
@@ -48249,6 +48363,40 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "Together",
+          "tag": "together/us",
+          "quantization": "unknown",
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "top_k",
+            "repetition_penalty",
+            "logit_bias",
+            "min_p",
+            "response_format",
+            "structured_outputs",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "pricing": {
+            "prompt": "0.00000375",
+            "completion": "0.00001875",
+            "input_cache_read": "0.000000375",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": null
+        },
+        {
           "provider_name": "Parasail",
           "tag": "parasail/fast",
           "quantization": "fp4",
@@ -48271,6 +48419,8 @@
             "structured_outputs",
             "logprobs",
             "top_logprobs",
+            "tools",
+            "tool_choice",
             "reasoning_effort"
           ],
           "pricing": {
@@ -49735,7 +49885,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "OpenAI",
@@ -50000,7 +50150,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Azure",
@@ -50417,7 +50567,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "OpenAI",
@@ -50664,7 +50814,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Amazon Bedrock",
@@ -51743,7 +51893,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Google",
@@ -52497,8 +52647,8 @@
             "input_cache_write": "0.000000375",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 100
+          "status": 0,
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Google",
@@ -52883,8 +53033,8 @@
             "input_cache_read": "0.000000084",
             "discount": 0.25
           },
-          "status": -2,
-          "uptime_last_30m": 100
+          "status": 0,
+          "uptime_last_30m": 96.66666666666667
         },
         {
           "provider_name": "DeepInfra",
@@ -53176,7 +53326,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Nebius",
@@ -53343,8 +53493,8 @@
           "provider_name": "Parasail",
           "tag": "parasail/fp4",
           "quantization": "fp4",
-          "context_length": 262144,
-          "max_completion_tokens": 235929,
+          "context_length": 1048576,
+          "max_completion_tokens": 943718,
           "supported_parameters": [
             "reasoning",
             "include_reasoning",
@@ -53925,7 +54075,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -54655,7 +54805,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Fireworks",
@@ -54760,7 +54910,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 96.66666666666667
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -54894,7 +55044,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -56627,7 +56777,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Anthropic",
@@ -57903,7 +58053,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -58001,7 +58151,7 @@
             "input_cache_write": "0.0000000416666666666667",
             "discount": 0
           },
-          "status": 0,
+          "status": -2,
           "uptime_last_30m": 96.66666666666667
         },
         {
@@ -60110,8 +60260,8 @@
             "input_cache_read": "0.000000035",
             "discount": 0
           },
-          "status": 0,
-          "uptime_last_30m": 100
+          "status": -2,
+          "uptime_last_30m": 60
         },
         {
           "provider_name": "AkashML",
@@ -60178,7 +60328,7 @@
             "input_cache_read": "0.0000001",
             "discount": 0
           },
-          "status": 0,
+          "status": -2,
           "uptime_last_30m": 100
         },
         {
@@ -60248,8 +60398,8 @@
             "input_cache_read": "0.00000015",
             "discount": 0
           },
-          "status": 0,
-          "uptime_last_30m": null
+          "status": -5,
+          "uptime_last_30m": 0
         },
         {
           "provider_name": "PrimeIntellect",
@@ -60283,7 +60433,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "SiliconFlow",
@@ -60386,38 +60536,6 @@
       },
       "endpoints": [
         {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp8",
-          "quantization": "fp8",
-          "context_length": 262144,
-          "max_completion_tokens": 65536,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "response_format"
-          ],
-          "pricing": {
-            "prompt": "0.000000249",
-            "completion": "0.00000243",
-            "input_cache_read": "0.00000009462",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "DeepInfra",
           "tag": "deepinfra/fp8/flex",
           "quantization": "fp8",
@@ -60474,6 +60592,38 @@
           "pricing": {
             "prompt": "0.0000003",
             "completion": "0.0000032",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": null
+        },
+        {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp8",
+          "quantization": "fp8",
+          "context_length": 262144,
+          "max_completion_tokens": 65536,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "response_format"
+          ],
+          "pricing": {
+            "prompt": "0.00000031",
+            "completion": "0.00000304",
+            "input_cache_read": "0.0000001178",
             "discount": 0
           },
           "status": 0,
@@ -60541,7 +60691,7 @@
             "completion": "0.0000027",
             "discount": 0
           },
-          "status": -2,
+          "status": 0,
           "uptime_last_30m": 100
         },
         {
@@ -60608,7 +60758,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -60676,9 +60826,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000249",
-        "completion": "0.00000243",
-        "input_cache_read": "0.00000009462"
+        "prompt": "0.00000031",
+        "completion": "0.00000304",
+        "input_cache_read": "0.0000001178"
       },
       "endpoints": [
         {
@@ -60707,9 +60857,9 @@
             "top_logprobs"
           ],
           "pricing": {
-            "prompt": "0.000000249",
-            "completion": "0.00000243",
-            "input_cache_read": "0.00000009462",
+            "prompt": "0.00000031",
+            "completion": "0.00000304",
+            "input_cache_read": "0.0000001178",
             "discount": 0
           },
           "status": 0,
@@ -60805,7 +60955,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -61713,7 +61863,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -63257,7 +63407,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -64057,43 +64207,11 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.0000000765",
-        "completion": "0.0000002295",
-        "input_cache_read": "0.00000003825"
+        "prompt": "0.000000032878",
+        "completion": "0.000000120553",
+        "input_cache_read": "0.000000009225"
       },
       "endpoints": [
-        {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp4",
-          "quantization": "fp4",
-          "context_length": 262144,
-          "max_completion_tokens": 65536,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice"
-          ],
-          "pricing": {
-            "prompt": "0.000000032",
-            "completion": "0.000000117",
-            "input_cache_read": "0.00000000864",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
         {
           "provider_name": "Darkbloom",
           "tag": "darkbloom/int4",
@@ -64123,6 +64241,38 @@
             "prompt": "0.000000032878",
             "completion": "0.000000120553",
             "input_cache_read": "0.000000009225",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp4",
+          "quantization": "fp4",
+          "context_length": 262144,
+          "max_completion_tokens": 65536,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice"
+          ],
+          "pricing": {
+            "prompt": "0.00000004",
+            "completion": "0.000000146",
+            "input_cache_read": "0.0000000108",
             "discount": 0
           },
           "status": 0,
@@ -64295,6 +64445,40 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect/bf16",
+          "quantization": "bf16",
+          "context_length": 262144,
+          "max_completion_tokens": 32768,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "temperature",
+            "top_p",
+            "top_k",
+            "min_p",
+            "presence_penalty",
+            "repetition_penalty",
+            "stop",
+            "max_tokens",
+            "max_completion_tokens",
+            "logprobs",
+            "top_logprobs"
+          ],
+          "pricing": {
+            "prompt": "0.000000098",
+            "completion": "0.000000351",
+            "input_cache_read": "0.000000049",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "CoreWeave",
           "tag": "coreweave/bf16",
           "quantization": "bf16",
@@ -64355,40 +64539,6 @@
           "pricing": {
             "prompt": "0.0000001",
             "completion": "0.0000003",
-            "input_cache_read": "0.00000005",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
-          "provider_name": "PrimeIntellect",
-          "tag": "primeintellect/bf16",
-          "quantization": "bf16",
-          "context_length": 262144,
-          "max_completion_tokens": 32768,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "temperature",
-            "top_p",
-            "top_k",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "stop",
-            "max_tokens",
-            "max_completion_tokens",
-            "logprobs",
-            "top_logprobs"
-          ],
-          "pricing": {
-            "prompt": "0.0000001",
-            "completion": "0.00000036",
             "input_cache_read": "0.00000005",
             "discount": 0
           },
@@ -64511,7 +64661,7 @@
             "completion": "0.0000006",
             "discount": 0
           },
-          "status": -2,
+          "status": 0,
           "uptime_last_30m": 100
         }
       ]
@@ -64667,9 +64817,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000032",
-        "completion": "0.000000117",
-        "input_cache_read": "0.00000000864"
+        "prompt": "0.00000004",
+        "completion": "0.000000146",
+        "input_cache_read": "0.0000000108"
       },
       "endpoints": [
         {
@@ -64698,13 +64848,13 @@
             "top_logprobs"
           ],
           "pricing": {
-            "prompt": "0.000000032",
-            "completion": "0.000000117",
-            "input_cache_read": "0.00000000864",
+            "prompt": "0.00000004",
+            "completion": "0.000000146",
+            "input_cache_read": "0.0000000108",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 0
+          "status": 0,
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -64780,11 +64930,11 @@
       },
       "endpoints": [
         {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp4",
-          "quantization": "fp4",
-          "context_length": 131072,
-          "max_completion_tokens": 65536,
+          "provider_name": "Featherless",
+          "tag": "featherless/fp8",
+          "quantization": "fp8",
+          "context_length": 262144,
+          "max_completion_tokens": 32768,
           "supported_parameters": [
             "reasoning",
             "include_reasoning",
@@ -64794,18 +64944,19 @@
             "stop",
             "frequency_penalty",
             "presence_penalty",
-            "seed",
-            "top_k",
             "repetition_penalty",
+            "top_k",
+            "min_p",
+            "seed",
             "response_format",
+            "structured_outputs",
             "tools",
-            "tool_choice",
-            "structured_outputs"
+            "tool_choice"
           ],
           "pricing": {
             "prompt": "0.000000096",
-            "completion": "0.000000296",
-            "input_cache_read": "0.00000005664",
+            "completion": "0.000000288",
+            "input_cache_read": "0.00000008",
             "discount": 0.2
           },
           "status": 0,
@@ -64833,7 +64984,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 96.66666666666667
         },
         {
           "provider_name": "KT",
@@ -64937,11 +65088,11 @@
           "uptime_last_30m": 100
         },
         {
-          "provider_name": "Featherless",
-          "tag": "featherless/fp8",
-          "quantization": "fp8",
-          "context_length": 262144,
-          "max_completion_tokens": 32768,
+          "provider_name": "Chutes",
+          "tag": "chutes/fp4",
+          "quantization": "fp4",
+          "context_length": 131072,
+          "max_completion_tokens": 65536,
           "supported_parameters": [
             "reasoning",
             "include_reasoning",
@@ -64951,19 +65102,18 @@
             "stop",
             "frequency_penalty",
             "presence_penalty",
-            "repetition_penalty",
-            "top_k",
-            "min_p",
             "seed",
+            "top_k",
+            "repetition_penalty",
             "response_format",
-            "structured_outputs",
             "tools",
-            "tool_choice"
+            "tool_choice",
+            "structured_outputs"
           ],
           "pricing": {
             "prompt": "0.00000012",
-            "completion": "0.00000036",
-            "input_cache_read": "0.0000001",
+            "completion": "0.00000037",
+            "input_cache_read": "0.0000000708",
             "discount": 0
           },
           "status": 0,
@@ -65227,6 +65377,39 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "AkashML",
+          "tag": "akashml/fp4",
+          "quantization": "fp4",
+          "context_length": 131072,
+          "max_completion_tokens": 117964,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "temperature",
+            "top_p",
+            "top_k",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "max_tokens",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "logprobs",
+            "top_logprobs"
+          ],
+          "pricing": {
+            "prompt": "0.0000002",
+            "completion": "0.000000335",
+            "input_cache_read": "0.0000001",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "PrimeIntellect",
           "tag": "primeintellect/fp8",
           "quantization": "fp8",
@@ -65247,39 +65430,6 @@
             "max_tokens",
             "max_completion_tokens",
             "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "logprobs",
-            "top_logprobs"
-          ],
-          "pricing": {
-            "prompt": "0.000000195",
-            "completion": "0.000000327",
-            "input_cache_read": "0.000000098",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
-          "provider_name": "AkashML",
-          "tag": "akashml/fp4",
-          "quantization": "fp4",
-          "context_length": 131072,
-          "max_completion_tokens": 117964,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "temperature",
-            "top_p",
-            "top_k",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "repetition_penalty",
-            "seed",
-            "max_tokens",
             "structured_outputs",
             "tools",
             "tool_choice",
@@ -65425,7 +65575,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 96
         },
         {
           "provider_name": "Modal",
@@ -65480,7 +65630,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "SiliconFlow",
@@ -65663,9 +65813,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000096",
-        "completion": "0.000000296",
-        "input_cache_read": "0.00000005664"
+        "prompt": "0.00000012",
+        "completion": "0.00000037",
+        "input_cache_read": "0.0000000708"
       },
       "endpoints": [
         {
@@ -65694,13 +65844,13 @@
             "top_logprobs"
           ],
           "pricing": {
-            "prompt": "0.000000096",
-            "completion": "0.000000296",
-            "input_cache_read": "0.00000005664",
-            "discount": 0.2
+            "prompt": "0.00000012",
+            "completion": "0.00000037",
+            "input_cache_read": "0.0000000708",
+            "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -66607,7 +66757,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "xAI",
@@ -66705,7 +66855,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -67291,7 +67441,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Azure",
@@ -68145,9 +68295,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.000000085",
-        "completion": "0.000000125",
-        "input_cache_read": "0.0000000765"
+        "prompt": "0.000000079",
+        "completion": "0.000000116",
+        "input_cache_read": "0.000000071"
       },
       "endpoints": [
         {
@@ -68174,9 +68324,9 @@
             "top_logprobs"
           ],
           "pricing": {
-            "prompt": "0.000000035",
-            "completion": "0.000000051",
-            "input_cache_read": "0.000000031",
+            "prompt": "0.0000000425",
+            "completion": "0.0000000625",
+            "input_cache_read": "0.00000003825",
             "discount": 0
           },
           "status": 0,
@@ -68217,6 +68367,40 @@
           "uptime_last_30m": 100
         },
         {
+          "provider_name": "PrimeIntellect",
+          "tag": "primeintellect/bf16",
+          "quantization": "bf16",
+          "context_length": 262144,
+          "max_completion_tokens": 40960,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "temperature",
+            "top_p",
+            "top_k",
+            "min_p",
+            "presence_penalty",
+            "repetition_penalty",
+            "stop",
+            "max_tokens",
+            "max_completion_tokens",
+            "logprobs",
+            "top_logprobs"
+          ],
+          "pricing": {
+            "prompt": "0.000000079",
+            "completion": "0.000000116",
+            "input_cache_read": "0.000000071",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "DeepInfra",
           "tag": "deepinfra/bf16/flex",
           "quantization": "bf16",
@@ -68244,40 +68428,6 @@
           "pricing": {
             "prompt": "0.00000008",
             "completion": "0.00000012",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": null
-        },
-        {
-          "provider_name": "PrimeIntellect",
-          "tag": "primeintellect/bf16",
-          "quantization": "bf16",
-          "context_length": 262144,
-          "max_completion_tokens": 40960,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice",
-            "temperature",
-            "top_p",
-            "top_k",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "stop",
-            "max_tokens",
-            "max_completion_tokens",
-            "logprobs",
-            "top_logprobs"
-          ],
-          "pricing": {
-            "prompt": "0.000000085",
-            "completion": "0.000000125",
-            "input_cache_read": "0.0000000765",
             "discount": 0
           },
           "status": 0,
@@ -68367,7 +68517,9 @@
             "response_format",
             "structured_outputs",
             "logprobs",
-            "top_logprobs"
+            "top_logprobs",
+            "tools",
+            "tool_choice"
           ],
           "pricing": {
             "prompt": "0.0000001",
@@ -68471,8 +68623,8 @@
             "completion": "0.00000025",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 66.66666666666666
+          "status": 0,
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -68849,7 +69001,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Azure",
@@ -69892,38 +70044,6 @@
       },
       "endpoints": [
         {
-          "provider_name": "Chutes",
-          "tag": "chutes/fp8",
-          "quantization": "fp8",
-          "context_length": 262144,
-          "max_completion_tokens": 235929,
-          "supported_parameters": [
-            "reasoning",
-            "include_reasoning",
-            "max_tokens",
-            "temperature",
-            "top_p",
-            "stop",
-            "frequency_penalty",
-            "presence_penalty",
-            "seed",
-            "top_k",
-            "repetition_penalty",
-            "response_format",
-            "structured_outputs",
-            "tools",
-            "tool_choice"
-          ],
-          "pricing": {
-            "prompt": "0.00000018",
-            "completion": "0.0000015",
-            "input_cache_read": "0.000000045",
-            "discount": 0
-          },
-          "status": 0,
-          "uptime_last_30m": 100
-        },
-        {
           "provider_name": "Alibaba",
           "tag": "alibaba",
           "quantization": "unknown",
@@ -69989,6 +70109,38 @@
           "uptime_last_30m": null
         },
         {
+          "provider_name": "Chutes",
+          "tag": "chutes/fp8",
+          "quantization": "fp8",
+          "context_length": 262144,
+          "max_completion_tokens": 235929,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "seed",
+            "top_k",
+            "repetition_penalty",
+            "response_format",
+            "structured_outputs",
+            "tools",
+            "tool_choice"
+          ],
+          "pricing": {
+            "prompt": "0.000000225",
+            "completion": "0.00000188",
+            "input_cache_read": "0.00000005625",
+            "discount": 0
+          },
+          "status": 0,
+          "uptime_last_30m": 100
+        },
+        {
           "provider_name": "SiliconFlow",
           "tag": "siliconflow/fp8",
           "quantization": "fp8",
@@ -70015,7 +70167,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -70148,9 +70300,9 @@
         "top_p"
       ],
       "pricing": {
-        "prompt": "0.00000018",
-        "completion": "0.0000015",
-        "input_cache_read": "0.000000045"
+        "prompt": "0.000000225",
+        "completion": "0.00000188",
+        "input_cache_read": "0.00000005625"
       },
       "endpoints": [
         {
@@ -70179,9 +70331,9 @@
             "top_logprobs"
           ],
           "pricing": {
-            "prompt": "0.00000018",
-            "completion": "0.0000015",
-            "input_cache_read": "0.000000045",
+            "prompt": "0.000000225",
+            "completion": "0.00000188",
+            "input_cache_read": "0.00000005625",
             "discount": 0
           },
           "status": 0,
@@ -70775,7 +70927,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -71850,7 +72002,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Anthropic",
@@ -72462,8 +72614,8 @@
             "completion": "0.00000234",
             "discount": 0
           },
-          "status": -2,
-          "uptime_last_30m": 86.66666666666667
+          "status": 0,
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -72981,7 +73133,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 96.55172413793103
         },
         {
           "provider_name": "Amazon Bedrock",
@@ -73985,7 +74137,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -74416,7 +74568,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -74604,7 +74756,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "DeepInfra",
@@ -74865,7 +75017,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 95.45454545454545
         },
         {
           "provider_name": "Google AI Studio",
@@ -77242,7 +77394,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 90
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Baidu",
@@ -77603,7 +77755,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -77901,7 +78053,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 95
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -78059,7 +78211,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Azure",
@@ -78142,7 +78294,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -78422,7 +78574,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -79508,8 +79660,8 @@
             "completion": "0.000001",
             "discount": 0
           },
-          "status": 0,
-          "uptime_last_30m": 0
+          "status": -2,
+          "uptime_last_30m": 75
         }
       ]
     },
@@ -80293,8 +80445,8 @@
           "provider_name": "Parasail",
           "tag": "parasail/fp8",
           "quantization": "fp8",
-          "context_length": 131072,
-          "max_completion_tokens": 32768,
+          "context_length": 262144,
+          "max_completion_tokens": 235929,
           "supported_parameters": [
             "structured_outputs",
             "response_format",
@@ -80566,7 +80718,7 @@
             ]
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -81108,7 +81260,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -81261,8 +81413,8 @@
             "input_cache_read": "0.000000125",
             "discount": 0
           },
-          "status": -5,
-          "uptime_last_30m": 53.333333333333336
+          "status": 0,
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -81556,7 +81708,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 90
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -82065,7 +82217,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 95.83333333333334
         },
         {
           "provider_name": "Nebius",
@@ -82185,7 +82337,7 @@
             "discount": 0
           },
           "status": -5,
-          "uptime_last_30m": 0
+          "uptime_last_30m": null
         },
         {
           "provider_name": "Parasail",
@@ -82788,7 +82940,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Amazon Bedrock",
@@ -83162,7 +83314,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -84021,7 +84173,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "Z.AI",
@@ -84634,8 +84786,8 @@
           "provider_name": "Parasail",
           "tag": "parasail/fp8",
           "quantization": "fp8",
-          "context_length": 131072,
-          "max_completion_tokens": 117964,
+          "context_length": 262144,
+          "max_completion_tokens": 235929,
           "supported_parameters": [
             "max_tokens",
             "temperature",
@@ -84801,7 +84953,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -85114,7 +85266,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -87062,7 +87214,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -87450,7 +87602,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         },
         {
           "provider_name": "DeepInfra",
@@ -87659,7 +87811,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": null
         }
       ]
     },
@@ -88388,7 +88540,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -89028,7 +89180,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": 100
+          "uptime_last_30m": 96.66666666666667
         }
       ]
     },
@@ -89604,7 +89756,7 @@
             "discount": 0
           },
           "status": 0,
-          "uptime_last_30m": null
+          "uptime_last_30m": 100
         }
       ]
     },
@@ -89860,6 +90012,7 @@
         "max_tokens",
         "presence_penalty",
         "repetition_penalty",
+        "response_format",
         "seed",
         "stop",
         "structured_outputs",
@@ -89892,7 +90045,8 @@
             "logit_bias",
             "structured_outputs",
             "logprobs",
-            "top_logprobs"
+            "top_logprobs",
+            "response_format"
           ],
           "pricing": {
             "prompt": "0.00000005",
@@ -93116,6 +93270,15 @@
         "quantization": "mxfp4",
         "withdrawn_at": "2026-12-17",
         "last_seen": "2026-12-16"
+      },
+      {
+        "model_id": "amazon/ergo-1.0",
+        "identity": "Particle AI/particle-ai/mxfp4/mxfp4",
+        "provider_name": "Particle AI",
+        "tag": "particle-ai/mxfp4",
+        "quantization": "mxfp4",
+        "withdrawn_at": "2026-12-18",
+        "last_seen": "2026-12-18"
       },
       {
         "model_id": "amazon/ergo-1.0",
@@ -100859,6 +101022,15 @@
       },
       {
         "model_id": "z-ai/glm-5.3",
+        "identity": "Featherless/featherless/unknown",
+        "provider_name": "Featherless",
+        "tag": "featherless",
+        "quantization": "unknown",
+        "withdrawn_at": "2026-12-18",
+        "last_seen": "2026-12-18"
+      },
+      {
+        "model_id": "z-ai/glm-5.3",
         "identity": "Friendli/friendli/zdr/unknown",
         "provider_name": "Friendli",
         "tag": "friendli/zdr",
@@ -101135,6 +101307,15 @@
         "quantization": "fp8",
         "withdrawn_at": "2026-11-21",
         "last_seen": "2026-11-17"
+      },
+      {
+        "model_id": "z-ai/glm-5.3-flash",
+        "identity": "Hyperbolic/hyperbolic/bf16/bf16",
+        "provider_name": "Hyperbolic",
+        "tag": "hyperbolic/bf16",
+        "quantization": "bf16",
+        "withdrawn_at": "2026-12-18",
+        "last_seen": "2026-12-18"
       },
       {
         "model_id": "z-ai/glm-5.3-flash",
@@ -101473,251 +101654,39 @@
   },
   "withdrawal_run": {
     "date": "2026-12-18",
-    "withdrawn_models": [
-      {
-        "id": "meta/muse-spark-1.3-contributor",
-        "name": "Meta: Muse Spark 1.3 Contributor",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17",
-        "endpoint_count": 1
-      },
-      {
-        "id": "meta/muse-spark-1.2-contributor",
-        "name": "Meta: Muse Spark 1.2 Contributor",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17",
-        "endpoint_count": 1
-      },
-      {
-        "id": "morph/morph-v3-fast:batch",
-        "name": "Morph: Morph V3 Fast (batch)",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17",
-        "endpoint_count": 1
-      }
-    ],
+    "withdrawn_models": [],
     "withdrawn_endpoints": [
       {
-        "model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "identity": "Particle AI/particle-ai/us/fast/unknown",
-        "provider_name": "Particle AI",
-        "tag": "particle-ai/us/fast",
-        "quantization": "unknown",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "identity": "Particle AI/particle-ai/us/unknown",
-        "provider_name": "Particle AI",
-        "tag": "particle-ai/us",
-        "quantization": "unknown",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "identity": "Relace/relace/fp4/fp4",
-        "provider_name": "Relace",
-        "tag": "relace/fp4",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "identity": "Relace/relace/prime/fp4",
-        "provider_name": "Relace",
-        "tag": "relace/prime",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
         "model_id": "amazon/ergo-1.0",
-        "identity": "Io Net/io-net/fp4/fp4",
-        "provider_name": "Io Net",
-        "tag": "io-net/fp4",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "particle-ai/particle-1",
-        "identity": "Particle AI/particle-ai/us/unknown",
+        "identity": "Particle AI/particle-ai/mxfp4/mxfp4",
         "provider_name": "Particle AI",
-        "tag": "particle-ai/us",
-        "quantization": "unknown",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "moonshotai/kimi-k3.1-pro",
-        "identity": "Pareto Inference/pareto-inference/mxfp4/mxfp4",
-        "provider_name": "Pareto Inference",
-        "tag": "pareto-inference/mxfp4",
+        "tag": "particle-ai/mxfp4",
         "quantization": "mxfp4",
         "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Morph/morph/fast/fp8",
-        "provider_name": "Morph",
-        "tag": "morph/fast",
-        "quantization": "fp8",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Morph/morph/fp8/fp8",
-        "provider_name": "Morph",
-        "tag": "morph/fp8",
-        "quantization": "fp8",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Particle AI/particle-ai/us/fast/unknown",
-        "provider_name": "Particle AI",
-        "tag": "particle-ai/us/fast",
-        "quantization": "unknown",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Particle AI/particle-ai/us/unknown",
-        "provider_name": "Particle AI",
-        "tag": "particle-ai/us",
-        "quantization": "unknown",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Relace/relace/fp4/fp4",
-        "provider_name": "Relace",
-        "tag": "relace/fp4",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Relace/relace/prime/fp4",
-        "provider_name": "Relace",
-        "tag": "relace/prime",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017:batch",
-        "identity": "Morph/morph/fp8/fp8",
-        "provider_name": "Morph",
-        "tag": "morph/fp8",
-        "quantization": "fp8",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash",
-        "identity": "Relace/relace/fp4/fp4",
-        "provider_name": "Relace",
-        "tag": "relace/fp4",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash",
-        "identity": "Relace/relace/prime/fp4",
-        "provider_name": "Relace",
-        "tag": "relace/prime",
-        "quantization": "fp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
+        "last_seen": "2026-12-18"
       },
       {
         "model_id": "z-ai/glm-5.3-flash",
-        "identity": "Morph/morph/turbo/nvfp4",
-        "provider_name": "Morph",
-        "tag": "morph/turbo",
-        "quantization": "nvfp4",
+        "identity": "Hyperbolic/hyperbolic/bf16/bf16",
+        "provider_name": "Hyperbolic",
+        "tag": "hyperbolic/bf16",
+        "quantization": "bf16",
         "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
+        "last_seen": "2026-12-18"
       },
       {
         "model_id": "z-ai/glm-5.3",
-        "identity": "Ionstream/ionstream/nvfp4/nvfp4",
-        "provider_name": "Ionstream",
-        "tag": "ionstream/nvfp4",
-        "quantization": "nvfp4",
+        "identity": "Featherless/featherless/unknown",
+        "provider_name": "Featherless",
+        "tag": "featherless",
+        "quantization": "unknown",
         "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "z-ai/glm-5.3",
-        "identity": "Mistral/mistral/nvfp4/eu/nvfp4",
-        "provider_name": "Mistral",
-        "tag": "mistral/nvfp4/eu",
-        "quantization": "nvfp4",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
-      },
-      {
-        "model_id": "qwen/qwen3.8-27b",
-        "identity": "Pearl Research/pearl-research/fp8/fp8",
-        "provider_name": "Pearl Research",
-        "tag": "pearl-research/fp8",
-        "quantization": "fp8",
-        "withdrawn_at": "2026-12-18",
-        "last_seen": "2026-12-17"
+        "last_seen": "2026-12-18"
       }
     ],
     "reviewed_endpoint_withdrawals": 0,
     "restored_models": [],
-    "restored_endpoints": [
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash",
-        "identity": "Relace/relace/unknown",
-        "withdrawn_at": "2026-10-31",
-        "restored_at": "2026-12-18"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1017",
-        "identity": "Relace/relace/unknown",
-        "withdrawn_at": "2026-10-31",
-        "restored_at": "2026-12-18"
-      },
-      {
-        "model_id": "deepseek/deepseek-v4.1-flash-1214",
-        "identity": "Featherless/featherless/fp8/fp8",
-        "withdrawn_at": "2026-12-17",
-        "restored_at": "2026-12-18"
-      },
-      {
-        "model_id": "moonshotai/kimi-k3.1-pro",
-        "identity": "Io Net/io-net/fp4/fp4",
-        "withdrawn_at": "2026-12-02",
-        "restored_at": "2026-12-18"
-      },
-      {
-        "model_id": "z-ai/glm-5.3",
-        "identity": "Mistral/mistral/nvfp4/nvfp4",
-        "withdrawn_at": "2026-12-17",
-        "restored_at": "2026-12-18"
-      },
-      {
-        "model_id": "z-ai/glm-5.4",
-        "identity": "Nebius/nebius/fp8/fp8",
-        "withdrawn_at": "2026-12-17",
-        "restored_at": "2026-12-18"
-      }
-    ],
+    "restored_endpoints": [],
     "limits": {
       "models": 10,
       "endpoints": 70

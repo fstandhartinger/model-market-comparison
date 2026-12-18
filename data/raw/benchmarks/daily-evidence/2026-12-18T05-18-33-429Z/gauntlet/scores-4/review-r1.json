@@ -1,0 +1,21 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "3d5ec6494c9ad8cebeda977a2c4985fa592c3c6749c263dbb89fc8fcae9eb073",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Row-level hash binding: owner-supplied row sha256=648d0ad288e093780c8d68f4fc3bd5ed917c97a133f515de029ca127a6d914eb and artifact sha256 were accepted as owner-computed; I cannot execute hash or transport checks (owner's responsibility), so this is a limitation, not missing evidence.",
+    "Value verified numerically: primary Table 6 row 'Aider-Polyglot (Acc.)' DeepSeek-V3 column ends 49.6; artifact value 49.6 equal after parsing; unit percent matches accuracy-as-percent.",
+    "Harness/protocol verified: paper p.31 'We use the \"diff\" format to evaluate the Aider-related benchmarks' and 'maximum of 8192 tokens'; Table 6 caption 'limits the output length to 8K' match harness 'aider, diff edit format' and protocol text.",
+    "Basis self_reported is correct: the paper is DeepSeek's own technical report evaluating DeepSeek-V3 in Table 6.",
+    "Source metadata match: url arXiv 2412.19437v2, sha256, retrieved_at, and locator string match SOURCE 1 header and excerpt character-for-character on the cited line.",
+    "The 'snapshot-2026-09-10' component of benchmark_id is a packet-mandated canonical identifier (it appears verbatim in REQUIRED_ROW_IDS) but is not attested as a version in the paper itself; retained as-is since the packet fixes the row id, noted as unverifiable rather than a mismatch.",
+    "Subject 'chat model, December 2024 update' is consistent with the arXiv 2412 id and Table 6 chat-model evaluation section, but the bounded excerpt does not literally print the phrase 'December 2024 update'; subject identity is a prior accepted value per criteria, so no alias inference was made.",
+    "published_at is null; the December 2024 date is inferable from the arXiv identifier but no explicit publication date value is printed in the bounded excerpt; treated as a caveat, not a failed verification."
+  ],
+  "missing_evidence": []
+}

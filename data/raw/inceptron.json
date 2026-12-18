@@ -98,12 +98,6 @@
       "model_name": "DeepSeek V4.1 Flash 1214",
       "api_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "provider_org": "DeepSeek",
-      "price_status": "n/a",
-      "price_source": {
-        "url": "https://www.inceptron.io/models",
-        "date": "2026-12-18",
-        "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
-      },
       "api_catalog_price": {
         "input_per_1m_usd": 0.15,
         "output_per_1m_usd": 0.6,
@@ -115,7 +109,13 @@
       "quantization": "fp4",
       "region": "eu",
       "mapping": "derived",
-      "notes": "Listed by api.inceptron.io/v1/models as deepseek-ai/DeepSeek-V4.1-Flash-1214; fp4 quant; 1,048,576 context; text+image"
+      "notes": "Listed by api.inceptron.io/v1/models as deepseek-ai/DeepSeek-V4.1-Flash-1214; fp4 quant; 1,048,576 context; text+image",
+      "price_status": "n/a",
+      "price_source": {
+        "url": "https://www.inceptron.io/models",
+        "date": "2026-12-18",
+        "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
+      }
     },
     {
       "model_name": "GLM 5.3 Flash",
@@ -144,9 +144,7 @@
   "response_sha256": "c0c42addf3f65ccef62e74065fd0d2caa50f0a578767fa775576debdc8ee6230",
   "skipped": [],
   "diff": {
-    "added": [
-      "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-    ],
+    "added": [],
     "removed": [],
     "price_changed": []
   },
@@ -154,7 +152,7 @@
   "availability": {
     "state": "list_prices_withdrawn_by_source",
     "observed_since": "2026-11-05",
-    "checked_at": "2026-12-18T00:57:04.760Z",
+    "checked_at": "2026-12-18T05:31:59.372Z",
     "url": "https://www.inceptron.io/models",
     "note": "Inceptron's models page lists the models without prices; its pricing page points to the models page. Direct prices are not published until they reappear."
   }

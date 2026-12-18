@@ -1,0 +1,28 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row weirdml::2, fields version/scoring.metric/scoring.notes/description vs SOURCE 1",
+      "evidence": "SOURCE 1 (retrieved 2026-12-18) shows the current WeirdML page is 'WeirdML v3' with 11 tasks and a scoring rule of '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value' over a 500k-50M token window. The row instead claims version '2' with metric 'Average Max Accuracy ... maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks'. The packet contains no capture of the WeirdML v2 page (only a 'Previous versions: WeirdML v2' link), so the v2 identity, metric, 17-task description and 'percent' unit cannot be verified against primary protocol text. The CSV summaries (SOURCE 2/3) are this run's own reads and settle nothing about metric meaning, task set or version.",
+      "repair": "Supply the hash-verified WeirdML v2 protocol page content (or an exact projection of its identity/version/scoring fields) establishing that v2 publishes the claimed release identifier and that its scoring, task count and units match the row; otherwise re-derive the row's identity/metric/version fields from the actual current protocol."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-computed row and packet hashes and producer qualification/transport checks were not executed by this reviewer; that is a limitation, not missing source evidence.",
+    "c1 scale check per the admissible summary: the row states unit 'percent', range [0,100]; SOURCE 3 reports 162 served 'avg_acc' values, lowest 1.729..., highest 93.572..., all within [0,100] percent scale, so no contradiction on this point. That summary cannot confirm the metric's meaning or which version produced the values.",
+    "c2 status: SOURCE 2 (9 added/changed 'avg_acc' values today) is affirmative evidence for status 'active' for this board per c2, and SOURCE 1 names no explicit retirement of v2; treated as supported.",
+    "c2 superseded_by: null is only contradicted if the protocol names a successor board; SOURCE 1 presents v3 as the current version and lists v2 under 'Previous versions'. Whether this constitutes naming v3 as v2's successor board is ambiguous; flagged here rather than as a finding, and c2 says a supersession note alone is not a retirement.",
+    "version_status 'published' depends on the v2 page publishing a release identifier '2'; that page's content is not in the packet (see f1)."
+  ],
+  "missing_evidence": [
+    "WeirdML v2 protocol page content (identity, release identifier, scoring rule, task count, metric and units) needed to verify row weirdml::2's version, scoring.metric and description against primary text; SOURCE 1 only links to it."
+  ]
+}

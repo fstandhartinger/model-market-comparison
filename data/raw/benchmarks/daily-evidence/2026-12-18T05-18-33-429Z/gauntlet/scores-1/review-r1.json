@@ -1,0 +1,17 @@
+{
+"artifact_id": "scores-1",
+"artifact_sha256": "46bb5379c04453fefa971da2667cccb8dd43dfdaa997b509702c1f0f9583b838",
+"round": 1,
+"verdict": "pass",
+"coverage_checked": ["vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail","vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline","vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom","c1"],
+"errors_found": 0,
+"findings": [],
+"fixed": [],
+"uncertainties": [
+"Could not recompute row or artifact SHA-256 hashes; relied on owner-provided canonical hashes for binding. Hash and transport/qualification checks are owner-executed; the producer receipt (deepseek/deepseek-v4-flash-0731) was treated as identity/qualification only, not as evidence for row values.",
+"Protocol strings state temperature 0.6, TopP 0.95, TopK 20, MinP 0 and output lengths; the README presents these as 'Best Practices' recommendations rather than an explicit TAU2 evaluation-config table. Mapping them into the protocol field is a reasonable transcription of the vendor's stated settings for non-reasoning/coding tasks (32,768 tokens applies to TAU2 rows per the footnote), but it is an interpretive mapping, not a verbatim TAU2-specific protocol statement.",
+"Row sha256 values were not verifiable against the JSON rows by me; consistent-looking bindings accepted per packet instructions.",
+"published_at is null in all rows; source date is represented by retrieved_at (2026-12-18), consistent with a live vendor README that carries no per-score publication date."
+],
+"missing_evidence": []
+}

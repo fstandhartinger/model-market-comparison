@@ -1,0 +1,33 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+"artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{
+"id": "F1",
+"severity": "major",
+"location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, version_guard",
+"evidence": "version_guard states 'the problem must stay in the stated four-problem deck'. SOURCE 2 (leaderboard.json, schema_version 1) lists exactly three problems (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) and SOURCE 3 (SPEC.md, updated 2026-11-09) states 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09'. The guard asserts a deck size the current protocol contradicts.",
+"repair": "Rewrite version_guard to say the problem must stay in the current three-problem deck (01/02/03), or drop the deck-size clause; do not reference a four-problem deck."
+},
+{
+"id": "F2",
+"severity": "major",
+"location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, scoring.notes (ranked-list cross-check claims)",
+"evidence": "Notes claim the published per_problem ranked list 'still holds' the suspect kinetic-claude/kinetic-0715[1m] cell on 04-era problem 04 (muse/muse-spark-1.3 [ultra] 0.2056 on 04) and the reward_hack deepseek-claude/deepseek-v4-pro cell on 04. SOURCE 2's current payload has only three problems (no problem 04); muse-spark-1.3 [ultra] appears on 03 at 0.0333, and the 0.2056 value in the payload belongs to codex/gpt-6.3-astra [persistent] on 03_megaqwen_decode with verdict reward_hack. The kinetic-claude/kinetic-0715[1m] suspect cell on 03 (0.0622) is present as claimed.",
+"repair": "Update the notes: the 04 references are stale since problem 04 was retired 2026-11-09; either cite only cells verifiable in the current payload (e.g. kinetic 0715[1m] suspect 0.0622 on 03, gpt-6.3-astra reward_hack 0.2056 on 03) or explicitly mark the 04 examples as historical."
+}
+],
+"fixed": [],
+"uncertainties": [
+"I cannot recompute row or source hashes; binding relies on the owner-provided per-row sha256 and transport/qualification checks, which the owner executes separately.",
+"c1 continuity: row version 'rtx-pro-6000' matches the maintainer-published board identifiers (leaderboard.json hardware 'RTX PRO 6000', published_runs.json 'hardware': 'RTX_PRO_6000', SPEC harness path 'problems-rtxpro6000'); schema_version 1 and environment v2_containerized in the row's notes match SOURCE 2 exactly.",
+"c1 scale: row unit 'percent of roofline' and range [0,null] are consistent with SOURCE 7 (28 finite peak_fraction values, low 2.51, high 151.74, i.e. ×100 scaling, values above 100 possible); no contradiction.",
+"c2: version_status 'published' is supported if the maintainer-published hardware/deck identifier (RTX_PRO_6000) counts as a release identifier; SOURCE 2 publishes schema_version 1 and tag 'v2' but no explicit board release identifier, so this reading is a judgement, recorded here rather than as missing evidence. status 'active' is affirmatively supported by SOURCE 6 (16 newly served values). superseded_by null is consistent: no source names a successor for this board.",
+"Only problem-02 fields were compared per-row scope; 01/03/04 values in sources are context and were not required for this row's claims except where the notes assert facts about them (finding F2)."
+],
+"missing_evidence": []
+}

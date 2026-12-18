@@ -1,0 +1,21 @@
+{
+  "artifact_id": "scores-5",
+  "artifact_sha256": "300ab8e5a2b9560df68151033a8fb55b994a79d0dc0b0a2990329e816a59a859",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:DeepSeek-V3:longbench::2", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner row hash 2fc53714... and artifact/file hashes could not be recomputed by me; binding relies on the packet's stated values, per scope this is an executed owner check outside my capability, not missing numeric evidence.",
+    "Row value 48.7 unit percent matches primary evidence: Table 6 row 'LongBench v2 (Acc.) 31.6 35.4 39.4 36.1 41.0 48.1 48.7'; the 7th numeric column is DeepSeek-V3, confirming exact numeric equality after parsing.",
+    "Basis self_reported is correct: DeepSeek authors report their own DeepSeek-V3 chat-model column in Table 6.",
+    "Subject source_id phrase 'December 2024 update' is inferred from the arXiv identifier 2412.19437v2; the captured text does not state that date verbatim. Identity as DeepSeek-V3 chat model evaluated in Table 6 is directly supported by the captured table and Section 5.3.",
+    "published_at is null in the row; the packet provides retrieved_at (2026-12-18T05:29:50.827188+00:00) and the arXiv v2 URL as source dating; no conflicting date is claimed, so no mismatch exists to verify.",
+    "Protocol text ('original evaluation protocols with default prompts from dataset creators', 8K output limit, <1000-sample multi-temperature averaging) matches captured page 31 text and Table 6 caption; whether LongBench v2 specifically falls in the <1000-sample multi-run category is not stated per-benchmark in the captured excerpt.",
+    "comparison_key is null, consistent with the rule that unknown configurations cannot create comparison_key values.",
+    "I cannot run transport/qualification checks; the producer receipt covers identity/qualification only and was treated as executed by the owner."
+  ],
+  "missing_evidence": []
+}

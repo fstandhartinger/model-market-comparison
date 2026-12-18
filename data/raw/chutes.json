@@ -6,9 +6,9 @@
     {
       "model_name": "gemma-4-26B-A4B-it",
       "provider_org": "Google",
-      "input_per_1m_usd": 0.032,
-      "output_per_1m_usd": 0.117,
-      "cache_read_per_1m_usd": 0.00864,
+      "input_per_1m_usd": 0.04,
+      "output_per_1m_usd": 0.146,
+      "cache_read_per_1m_usd": 0.0108,
       "context_length": 262144,
       "confidential_compute": true,
       "tee_model_id": "google/gemma-4-26B-A4B-it-TEE",
@@ -27,9 +27,9 @@
     {
       "model_name": "Qwen3.8 27B",
       "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.06,
-      "output_per_1m_usd": 1.25,
-      "cache_read_per_1m_usd": 0.01632,
+      "input_per_1m_usd": 0.075,
+      "output_per_1m_usd": 1.56,
+      "cache_read_per_1m_usd": 0.0204,
       "confidential_compute": true,
       "context_length": 262144,
       "tee_model_id": "Qwen/Qwen3.8-27B-TEE",
@@ -38,9 +38,9 @@
     {
       "model_name": "Qwen4-35B-A3B",
       "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.029,
-      "output_per_1m_usd": 0.175,
-      "cache_read_per_1m_usd": 0.00145,
+      "input_per_1m_usd": 0.036,
+      "output_per_1m_usd": 0.22,
+      "cache_read_per_1m_usd": 0.0018,
       "context_length": 1048576,
       "confidential_compute": true,
       "tee_model_id": "Qwen/Qwen4-35B-A3B-TEE",
@@ -57,26 +57,6 @@
       "tee_model_id": "zai-org/GLM-5.1-TEE"
     },
     {
-      "model_name": "DeepSeek-V4.1-Flash-1017-UNCENSORED",
-      "input_per_1m_usd": 0.35,
-      "output_per_1m_usd": 1.4,
-      "cache_read_per_1m_usd": 0.049,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "Inkling-2-Mini",
-      "input_per_1m_usd": 0.0241,
-      "output_per_1m_usd": 0.0965,
-      "cache_read_per_1m_usd": 0.0113993,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
-      "mapping": "derived"
-    },
-    {
       "model_name": "Qwen4-Max",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 1.5,
@@ -88,11 +68,31 @@
       "mapping": "derived"
     },
     {
+      "model_name": "DeepSeek-V4.1-Flash-1017-UNCENSORED",
+      "input_per_1m_usd": 0.35,
+      "output_per_1m_usd": 1.4,
+      "cache_read_per_1m_usd": 0.049,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Inkling-2-Mini",
+      "input_per_1m_usd": 0.06,
+      "output_per_1m_usd": 0.24,
+      "cache_read_per_1m_usd": 0.02838,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Qwen3.6-27B",
       "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.249,
-      "output_per_1m_usd": 2.43,
-      "cache_read_per_1m_usd": 0.09462,
+      "input_per_1m_usd": 0.31,
+      "output_per_1m_usd": 3.04,
+      "cache_read_per_1m_usd": 0.1178,
       "context_length": 262144,
       "confidential_compute": true,
       "tee_model_id": "Qwen/Qwen3.6-27B-TEE"
@@ -121,9 +121,9 @@
     {
       "model_name": "Qwen3.5-27B",
       "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.18,
-      "output_per_1m_usd": 1.5,
-      "cache_read_per_1m_usd": 0.045,
+      "input_per_1m_usd": 0.225,
+      "output_per_1m_usd": 1.88,
+      "cache_read_per_1m_usd": 0.05625,
       "context_length": 262144,
       "confidential_compute": true,
       "tee_model_id": "Qwen/Qwen3.5-27B-TEE",
@@ -183,6 +183,16 @@
       "mapping": "derived"
     },
     {
+      "model_name": "DeepSeek-V4.1-Flash-1214-UNCENSORED",
+      "input_per_1m_usd": 0.32,
+      "output_per_1m_usd": 1.28,
+      "cache_read_per_1m_usd": 0.0448,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Kimi-K2.7-Code",
       "provider_org": "Moonshot AI",
       "input_per_1m_usd": 0.832,
@@ -238,16 +248,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4.1-Flash-1214-UNCENSORED",
-      "input_per_1m_usd": 0.32,
-      "output_per_1m_usd": 1.28,
-      "cache_read_per_1m_usd": 0.0448,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
-      "mapping": "derived"
-    },
-    {
       "model_name": "gemma-4-31B-it-heretic",
       "input_per_1m_usd": 0.4,
       "output_per_1m_usd": 1.2,
@@ -269,13 +269,18 @@
       "mapping": "derived"
     }
   ],
-  "response_sha256": "ae12d6b94ca175aebe509b10fa9155cb4db7252c62902b0f06d9c17625a6817e",
+  "response_sha256": "c45dfa86544618dcaf27500c29894b5f2db6ecdf6f96030b9c7d873fc3d7d778",
   "diff": {
-    "added": [
-      "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE"
-    ],
+    "added": [],
     "removed": [],
-    "price_changed": []
+    "price_changed": [
+      "google/gemma-4-26B-A4B-it-TEE",
+      "Qwen/Qwen3.8-27B-TEE",
+      "Qwen/Qwen4-35B-A3B-TEE",
+      "thinkingmachines/Inkling-2-Mini-TEE",
+      "Qwen/Qwen3.6-27B-TEE",
+      "Qwen/Qwen3.5-27B-TEE"
+    ]
   },
   "skipped_unpriced": []
 }

@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "7c827bcda33bb76344060ef630a0f0b0303d49b819503a76cae800fefabd4308",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["public:c1e4dfce51e6b4a983b08071", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute SHA-256/hash or transport/qualification checks; per packet the owner performs these, so absence of my execution is not missing numeric evidence. Row hash d72f8a47...f1519ad and file hash 94d8485b...1272 are owner bindings, not recomputed by me.",
+    "Row published_at is null while SOURCE 1 native_source_row provides dateAdded \"2026-12-12\". The packet specifies no mapping of dateAdded to published_at, so I do not treat this as a mismatch or missing value; if the mapping is later specified, published_at should be populated from dateAdded.",
+    "c1 'source date' was verified as retrieved_at 2026-12-18T05:28:11.708127+00:00 matching SOURCE 1's retrieved_at; source-internal dateAdded noted above is not mapped by any stated rule.",
+    "Criterion fields for which the source publishes nothing (model_id, variant, harness) are null in the artifact; no alias inference or comparison_key was created, consistent with 'unknown configurations cannot create comparison_key values' and the fixed prior accepted subject identity 'GPT-6.3 Astra'."
+  ],
+  "missing_evidence": [],
+  "row_verification_summary_note": "Row public:c1e4dfce51e6b4a983b08071: value 86.6 equals parsed SOURCE 1 score \"86.6%\" under c1 numeric-equality rule (text formatting '%' is unit, numeric value 86.6 identical); unit percent matches registry unit and scoring metric 'Score (AVG@5): percent accuracy averaged over 5 runs'; benchmark_id simple-bench::snapshot-2026-09-26 matches registry id and version; subject name/source_id 'GPT-6.3 Astra' exactly transcribes native model field via parser name_field=model; protocol string matches SOURCE 1 protocol verbatim, including temperature 0.7 and top-p 0.95 except o1 series; locator 'simplebench; source row 7; GPT-6.3 Astra; field score' matches parser kind simplebench, source_index 7, model, and value_field=score; basis measured is consistent with maintainer-published AVG@5 leaderboard score; sha256 and retrieved_at match SOURCE 1 header."
+}
