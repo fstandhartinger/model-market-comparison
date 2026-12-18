@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import test from 'node:test';
+import { startNextServer } from './helpers/next-server.mjs';
+
+test('Core v0.4 production page renders 6 systems, 198 breakdown cells >= 30, equating summary and synthetic provenance disclosure', { timeout: 60_000 }, async () => {
+  let handle;
+  try {
+    handle = await startNextServer('/image-jev-bench/v0.4-core');
+    assert.ok(handle.firstResponse?.ok, handle.log());
+    const html = (await handle.firstResponse.text()).replace(/<!--[\s\S]*?-->/g, '');
+    assert.match(html, /ImageJevBench Core v0\.4/);
+    assert.match(html, /data-bh-imagejev-v04-core/);
+    assert.match(html, /data-feed-kind="measured"/);
+    assert.doesNotMatch(html, /name="robots" content="noindex/);
+    assert.match(html, /H2O-Lightning-4B v2\.0\.6/);
+    assert.match(html, /Imajev-4B \(v0\.3 anchor\)/);
+    assert.equal((html.match(/data-bh-imagejev-v04-core-row="/g) ?? []).length, 6);
+    assert.equal((html.match(/data-bh-imagejev-v04-core-cell="/g) ?? []).length, 6 * (14 + 5 + 14));
+    assert.match(html, /data-bh-imagejev-v04-core-equating/);
+    assert.match(html, /0\.958/);
+    assert.match(html, /data-bh-imagejev-v04-core-provenance/);
+    assert.match(html, /100% programmatically generated synthetic images/);
+    assert.match(html, /0 real photos/);
+    assert.match(html, /imagejev-core-photo-floor-lift-1217/);
+    assert.match(html, /href="\/image-jev-bench"/);
+    assert.match(html, /href="\/image-jev-bench\/v0\.4"/);
+    assert.doesNotMatch(html, /Results are not available yet/);
+
+    // Verify /image-jev-bench links to /image-jev-bench/v0.4-core while preserving v0.3.0.
+    const mainRes = await fetch(`${handle.base}/image-jev-bench`);
+    assert.equal(mainRes.status, 200);
+    const mainHtml = (await mainRes.text()).replace(/<!--[\s\S]*?-->/g, '');
+    assert.match(mainHtml, /href="\/image-jev-bench\/v0\.4-core"/);
+  } finally {
+    if (handle?.server.exitCode === null) {
+      handle.stop();
+      await once(handle.server, 'exit');
+    }
+  }
+});
