@@ -1,0 +1,24 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "9910e51ef66f2cede201b47ded3cd2998d4bd6c542e54f5641362730ce71c94a",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["public:c1e4dfce51e6b4a983b08071", "c1"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row public:c1e4dfce51e6b4a983b08071 / source.published_at",
+      "evidence": "Primary SOURCE 1 native_source_row.source_row.dateAdded is '2026-12-12', the date the maintainer published this model's score on the board; candidate source.published_at is null and no other row field records a source date. Criterion c1 requires verifying source date.",
+      "repair": "Set source.published_at to '2026-12-12' from the source row dateAdded, or add an explicit source_date field carrying dateAdded, and document the mapping; do not leave the source date unrecorded."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Could not execute sha256/transport/qualification checks; per review instructions these are owner-executed and my inability is a limitation, not missing numeric source evidence.",
+    "Mapping of the source row dateAdded field to source.published_at is inferred from schema semantics; the primary evidence does not define this mapping explicitly.",
+    "SOURCES 2-4 were used as context only; SOURCE 1 is the exact projection of the relevant fields for this observation."
+  ],
+  "missing_evidence": []
+}

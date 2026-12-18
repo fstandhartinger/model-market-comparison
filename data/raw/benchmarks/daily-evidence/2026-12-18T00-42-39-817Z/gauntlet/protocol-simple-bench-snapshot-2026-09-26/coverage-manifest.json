@@ -1,0 +1,143 @@
+{
+  "artifact_id": "protocol-simple-bench-snapshot-2026-09-26",
+  "rounds_used": 1,
+  "rows": {
+    "total": 1,
+    "accepted": [
+      "simple-bench::snapshot-2026-09-26"
+    ],
+    "quarantined": []
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1",
+    "c2"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "z-ai/glm-5.3-flash",
+      "rows_covered": 1
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 1,
+      "criteria_covered": 2,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.000240747705,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-18T00-42-39-817Z/gauntlet/protocol-simple-bench-snapshot-2026-09-26/producer-r1.json",
+      "output_sha256": "2dc54835164c9bf9a9235cc5ff25b91d66c0c07f2e69478f93546db8b17087cb",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.041999999999999996,
+        "output_per_1m": 0.184,
+        "context": 1048576,
+        "epoch_eci": 153.64,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3237,
+        "completion_tokens": 229,
+        "total_tokens": 3466,
+        "cost": 0.000240747705,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0002431795,
+          "upstream_inference_prompt_cost": 0.0001893645,
+          "upstream_inference_completions_cost": 0.000053815
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 109,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "deepseek/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.0007994745,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-18T00-42-39-817Z/gauntlet/protocol-simple-bench-snapshot-2026-09-26/review-r1.json",
+      "output_sha256": "2067849c4bfd24d357d6a06b77bce399a071f095f8154fc2c716e28d6057a6a6",
+      "qualification": {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.049999999999999996,
+        "output_per_1m": 0.48,
+        "context": 1048576,
+        "epoch_eci": 156.82,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4.1-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3817,
+        "completion_tokens": 1175,
+        "total_tokens": 4992,
+        "cost": 0.0007994745,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00080755,
+          "upstream_inference_prompt_cost": 0.00057255,
+          "upstream_inference_completions_cost": 0.000235
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 932,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

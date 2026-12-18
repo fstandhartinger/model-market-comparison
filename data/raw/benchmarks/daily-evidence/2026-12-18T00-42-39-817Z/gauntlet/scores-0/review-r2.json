@@ -1,0 +1,24 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "4a73bc70584f023ff66d150a73cded14ca366e85a2e5fedb5f4b4b0c143e26f4",
+  "round": 2,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:35ddab92057c2f893562164b",
+    "public:26cc08057603fc1167743325",
+    "public:6cff0e907209eec41d02e1f6",
+    "public:4b38030b4e90ab38f14933b9",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I could not independently recompute row or source hashes or execute transport checks; owner-executed hash/transport verification is outside my read-only scope.",
+    "The source.locator uses parser field source_row 30-33 while parser source_index values are 28-31; both are internally consistent with the supplied native_source_row projections, but the underlying row-numbering convention could not be independently re-derived from the raw JSON.",
+    "source.published_at is null while the source JSON metadata has last_updated 2026-09-27; the run date is captured in each protocol source row, so no numeric claim is affected, but the null published_at remains a representational choice I cannot fully validate.",
+    "Source-level generated summaries report 32 score values while the supplied full JSON excerpt contains 34 model entries including two Opt@10 rows; this does not affect the four reviewed Opt@1 observations.",
+    "The distinction between raw score and hack-adjusted score is preserved: values match the 'score' field, and score_hack_adjusted/score_hack_control values are recorded in the protocol as context."
+  ],
+  "missing_evidence": []
+}

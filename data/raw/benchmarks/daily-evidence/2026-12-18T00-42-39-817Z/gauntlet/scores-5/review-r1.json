@@ -1,0 +1,29 @@
+{
+  "artifact_id": "scores-5",
+  "artifact_sha256": "36980db45a3b5d84b613cdba00196a487868f9c3f840a44a46b4152e81215519",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10, field benchmark_id / id",
+      "evidence": "Primary evidence (PDF page 31, Table 6) lists 'Aider-Polyglot (Acc.)' with value 49.6 for DeepSeek V3, but contains no benchmark version, snapshot date, or identifier such as 'snapshot-2026-09-10'. The claimed benchmark version is unsupported by the supplied source.",
+      "repair": "Provide primary evidence that specifies the benchmark snapshot/version, or revise the benchmark_id and id to remove the unsupported snapshot suffix (e.g., use a version that is actually attested in the source)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner performs hash and transport verification; I cannot recompute SHA-256 or confirm the file contents beyond the provided evidence snippet.",
+    "The 'December 2024 update' in subject.source_id is inferred from the arXiv identifier 2412.19437v2; the evidence snippet does not explicitly state that wording, but it is consistent with the arXiv ID.",
+    "The snapshot-2026-09-10 may exist in an external benchmark registry not included in this packet; this is not verifiable from the supplied primary evidence."
+  ],
+  "missing_evidence": [
+    "Benchmark version 'snapshot-2026-09-10' is not present in the primary source evidence; the source only identifies 'Aider-Polyglot' without any version or snapshot date."
+  ]
+}

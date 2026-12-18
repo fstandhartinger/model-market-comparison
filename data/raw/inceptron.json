@@ -1,9 +1,9 @@
 {
   "source": "Inceptron",
   "region": "eu (Finland; HQ Sweden)",
-  "collected_at": "2026-12-17",
+  "collected_at": "2026-12-18",
   "listing_url": "https://www.inceptron.io/models",
-  "method": "scripts/fetch-inceptron-catalog.mjs (2026-12-17): the served model list comes from Inceptron's unauthenticated OpenAI-compatible catalog https://api.inceptron.io/v1/models (text output, chat feature, both token prices); the DIRECT price of each model comes from Inceptron's published list https://www.inceptron.io/models (server-rendered; input / output / cache read in USD per 1M tokens; the pricing page www.inceptron.io/pricing says \"Serverless inference: see models page\"). CR-329.1 (7 Oct 2026): the API catalog prices carry an openrouter.slug and equal the OpenRouter Inceptron route, so they are the OpenRouter feed, not the direct price; they are kept per model as api_catalog_price for reference only. A served model missing from the list page gets price_status \"n/a\" and no direct price. Curated rows kept by api_model_id, the id in their notes, or name; new ids mapping=derived; ids no longer listed are dropped. HQ Sweden (SE), datacenter Finland (FI) per OpenRouter provider metadata. See inceptron.method.md.",
+  "method": "scripts/fetch-inceptron-catalog.mjs (2026-12-18): the served model list comes from Inceptron's unauthenticated OpenAI-compatible catalog https://api.inceptron.io/v1/models (text output, chat feature, both token prices); the DIRECT price of each model comes from Inceptron's published list https://www.inceptron.io/models (server-rendered; input / output / cache read in USD per 1M tokens; the pricing page www.inceptron.io/pricing says \"Serverless inference: see models page\"). CR-329.1 (7 Oct 2026): the API catalog prices carry an openrouter.slug and equal the OpenRouter Inceptron route, so they are the OpenRouter feed, not the direct price; they are kept per model as api_catalog_price for reference only. A served model missing from the list page gets price_status \"n/a\" and no direct price. Curated rows kept by api_model_id, the id in their notes, or name; new ids mapping=derived; ids no longer listed are dropped. HQ Sweden (SE), datacenter Finland (FI) per OpenRouter provider metadata. See inceptron.method.md.",
   "models": [
     {
       "model_name": "GLM 5.3",
@@ -14,16 +14,16 @@
       "context_length": 1048576,
       "quantization": "fp4",
       "api_catalog_price": {
-        "input_per_1m_usd": 0.8,
-        "output_per_1m_usd": 2.665,
-        "cache_read_per_1m_usd": 0.0974,
+        "input_per_1m_usd": 0.6,
+        "output_per_1m_usd": 3.08,
+        "cache_read_per_1m_usd": 0.0004,
         "url": "https://api.inceptron.io/v1/models",
         "note": "provider feed ingested by OpenRouter; equals the OpenRouter route"
       },
       "price_status": "n/a",
       "price_source": {
         "url": "https://www.inceptron.io/models",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
       }
     },
@@ -45,7 +45,7 @@
       "price_status": "n/a",
       "price_source": {
         "url": "https://www.inceptron.io/models",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
       }
     },
@@ -67,7 +67,7 @@
       "price_status": "n/a",
       "price_source": {
         "url": "https://www.inceptron.io/models",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
       }
     },
@@ -90,9 +90,32 @@
       "price_status": "n/a",
       "price_source": {
         "url": "https://www.inceptron.io/models",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
       }
+    },
+    {
+      "model_name": "DeepSeek V4.1 Flash 1214",
+      "api_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "provider_org": "DeepSeek",
+      "price_status": "n/a",
+      "price_source": {
+        "url": "https://www.inceptron.io/models",
+        "date": "2026-12-18",
+        "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
+      },
+      "api_catalog_price": {
+        "input_per_1m_usd": 0.15,
+        "output_per_1m_usd": 0.6,
+        "cache_read_per_1m_usd": 0.003,
+        "url": "https://api.inceptron.io/v1/models",
+        "note": "provider feed ingested by OpenRouter; equals the OpenRouter route"
+      },
+      "context_length": 1048576,
+      "quantization": "fp4",
+      "region": "eu",
+      "mapping": "derived",
+      "notes": "Listed by api.inceptron.io/v1/models as deepseek-ai/DeepSeek-V4.1-Flash-1214; fp4 quant; 1,048,576 context; text+image"
     },
     {
       "model_name": "GLM 5.3 Flash",
@@ -104,7 +127,7 @@
       "mapping": "derived",
       "notes": "Listed by api.inceptron.io/v1/models as zai-org/GLM-5.3-Flash; fp8 quant; 1,048,576 context; text",
       "api_catalog_price": {
-        "input_per_1m_usd": 0.13,
+        "input_per_1m_usd": 0.15,
         "output_per_1m_usd": 0.5,
         "cache_read_per_1m_usd": 0.03,
         "url": "https://api.inceptron.io/v1/models",
@@ -113,15 +136,17 @@
       "price_status": "n/a",
       "price_source": {
         "url": "https://www.inceptron.io/models",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "basis": "Inceptron's models page currently shows no prices; the OpenRouter feed price is not copied"
       }
     }
   ],
-  "response_sha256": "bcea05fa8486f92886a792be39f3b13e9565583c906ee19d1009c233d7ad28de",
+  "response_sha256": "c0c42addf3f65ccef62e74065fd0d2caa50f0a578767fa775576debdc8ee6230",
   "skipped": [],
   "diff": {
-    "added": [],
+    "added": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    ],
     "removed": [],
     "price_changed": []
   },
@@ -129,7 +154,7 @@
   "availability": {
     "state": "list_prices_withdrawn_by_source",
     "observed_since": "2026-11-05",
-    "checked_at": "2026-12-17T05:33:00.109Z",
+    "checked_at": "2026-12-18T00:57:04.760Z",
     "url": "https://www.inceptron.io/models",
     "note": "Inceptron's models page lists the models without prices; its pricing page points to the models page. Direct prices are not published until they reappear."
   }

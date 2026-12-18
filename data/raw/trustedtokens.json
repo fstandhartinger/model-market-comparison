@@ -12,7 +12,7 @@
       "cache_read_per_1m_eur": 0.06,
       "cache_read_per_1m_usd": 0.06,
       "context_length": 1048576,
-      "status": "production",
+      "status": "deprecated",
       "eu_hosted": true,
       "hosting_class": "sovereign_germany",
       "region": "eu",
@@ -30,7 +30,7 @@
       "cache_read_per_1m_eur": 0.06,
       "cache_read_per_1m_usd": 0.06,
       "context_length": 1048576,
-      "status": "experimental",
+      "status": "production",
       "eu_hosted": true,
       "hosting_class": "sovereign_germany",
       "region": "eu",
@@ -234,26 +234,25 @@
     }
   ],
   "source": "TrustedTokens — trustedtokens.eu/api/public/models (first-party, public; the endpoint the /models page itself loads)",
-  "collected_at": "2026-12-17",
-  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-17): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
+  "collected_at": "2026-12-18",
+  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-18): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
   "currency": "EUR",
-  "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-16: 1 EUR = 1.0704 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
+  "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-17: 1 EUR = 1.0711 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
   "usd_normalization": {
     "status": "applied",
-    "eur_to_usd": 1.0704,
-    "fx_rate_date": "2026-12-16",
+    "eur_to_usd": 1.0711,
+    "fx_rate_date": "2026-12-17",
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "a159a592e75294c76657a995d0cb03be2180a488ea6bd432d0fda5e85f3bdeb3",
+  "response_sha256": "2fd3ba65872f4b8c83caf24e20cca978a2a3e14a600b3a3f336bdff0e9dcd212",
   "skipped": [
     "auto",
-    "perplexity-ai/pplx-decider-flash-v1.2"
+    "perplexity-ai/pplx-decider-flash-v1.2",
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4"
   ],
   "diff": {
-    "added": [
-      "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-    ],
+    "added": [],
     "removed": [],
     "eur_price_changed": []
   }

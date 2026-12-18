@@ -1,0 +1,78 @@
+{
+  "started_at": "2026-12-18T01:06:30.973Z",
+  "mode": "oneshot",
+  "requested_model": "z-ai/glm-5.3-flash",
+  "producers": [],
+  "qualification": {
+    "id": "z-ai/glm-5.3-flash",
+    "family": "z-ai",
+    "free": false,
+    "input_per_1m": 0.041999999999999996,
+    "output_per_1m": 0.184,
+    "context": 1048576,
+    "epoch_eci": 153.64,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "glm-5.3-flash::max"
+    ]
+  },
+  "input_sha256": "1355e3267095c7b1389528084ea02340a35f4951e8f4aef775831e96b2f58e72",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [
+    "deepseek/deepseek-v4-flash-0731"
+  ],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-18T01:03:42.733Z"
+  },
+  "request_limits": {
+    "max_tokens": 16384,
+    "timeout_seconds": 600,
+    "input_bytes": 82517
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [
+    "Wafer",
+    "OpenInference"
+  ],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "z-ai/glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 26583,
+    "completion_tokens": 1598,
+    "total_tokens": 28181,
+    "cost": 0.0022218867,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00224433,
+      "upstream_inference_prompt_cost": 0.00186081,
+      "upstream_inference_completions_cost": 0.00038352
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1290,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Pearl Research",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-18T01:06:45.853Z",
+  "output_sha256": "5692c29328f115b94f4c3487494021d7d7c073c4e36f12a2284b250082cab817"
+}

@@ -1,0 +1,40 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 2,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "f1-status-mismatch",
+      "severity": "blocker",
+      "location": "weirdml::2.status",
+      "evidence": "Source 1 states 'WeirdML v3' and lists 'Previous versions: WeirdML v2 · WeirdML v1', showing v2 is retired/replaced and no longer reported. The row's status 'active' claims still publishing results, contradicting the protocol.",
+      "repair": "Set status to 'retained' and adjust any dependent fields accordingly."
+    },
+    {
+      "id": "f2-superseded-null",
+      "severity": "major",
+      "location": "weirdml::2.superseded_by",
+      "evidence": "Source 1 explicitly names WeirdML v3 as successor to v2. The row's superseded_by null is therefore contradicted by the protocol.",
+      "repair": "Populate superseded_by with the registry id of the WeirdML v3 board (e.g., weirdml::3 if that row exists) so the successor is identified."
+    },
+    {
+      "id": "f3-metric-mismatch",
+      "severity": "major",
+      "location": "weirdml::2.scoring.metric",
+      "evidence": "Source 1 v3 protocol defines scoring as '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value' across 11 tasks, whereas the row claims 'Average Max Accuracy: ... averaged over all 17 tasks'. This does not match the current protocol, and the v2 protocol needed to verify this field is not provided.",
+      "repair": "Align the metric to v3 if the row refers to the current board, or supply and cite the v2 protocol text that supports the claimed metric; otherwise correct the row to reflect the actual v2 scoring definition."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The generated activity summary (Source 2) refers to the maintainer's current results payload (v3 data) and therefore cannot affirm active status for the v2 board; it should not be used to override the protocol's retirement indication.",
+    "The registry id for the successor v3 board is not supplied, so the exact value for superseded_by cannot be determined; only that null is incorrect.",
+    "Version_status 'published' appears acceptable because the protocol names 'WeirdML v2' as a published version, but the version string '2' is a transcription of the numeric part and may need normalization per registry rules."
+  ],
+  "missing_evidence": [
+    "v2 protocol text (description and scoring metric) for WeirdML v2 is absent from the packet, preventing verification of the row's description and metric against that board's own primary source."
+  ]
+}

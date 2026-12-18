@@ -1,0 +1,29 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "researchclawbench::40-tasks",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1-version-status",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks, field version_status",
+      "evidence": "Sources 1 and 3 (home page and README) publish no release identifier for this board. The home page title is ResearchClawBench with no version or release tag. The README shows badges 'Domains-10' and 'Tasks-40', dated news entries starting 2026-03-19, and arXiv 2606.07591, but no release identifier for the board. Source 2 is app.js (mean ranking). Sources 4-5 are generated summaries of the leaderboard 'value' field only. Criterion c2 defines version_status 'published' as the maintainer publishing a release identifier that the row's version copies, while a page publishing no release identifier supports 'snapshot'. The row's version '40-tasks' is the registry/task-count identity, not a maintainer release identifier, and c2 forbids treating the absence of our vocabulary or of a snapshot-<date> name as missing evidence.",
+      "repair": "Set version_status to 'snapshot' and record the dated snapshot-<date> identity (or, if the complete protocol does publish a release identifier for this board, quote that identifier and keep 'published'). Leaving 'published' without a maintainer-published release identifier is a lifecycle mismatch."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-computed hashes and transport/qualification receipts cannot be executed by this read-only reviewer; I relied on the supplied row hash c5fdb566224abbcae131a2564277117c08d02e4aff4bcdd8e9d81a51fc86dda0 and producer receipt.",
+    "version_guard details about leaderboard.json keys {tasks, agents, scores, frontier}, the 40 reviewed task-id list, and ResearchHarness row fields have no counterpart in the supplied projections (Sources 4-5 cover only today's activity count and value scale), so they are unverified rather than contradicted.",
+    "scoring.notes claims that Pass@1 is the page's default and that coverage was '33 to 40 of 40 on 2026-09-21' have no direct supporting excerpt; the README only records Pass@5 addition (2026-07-01) and a 2026-10-28 '33 retained tasks' item.",
+    "The home-page static excerpt shows 'No scored runs yet' while Source 4 reports 10 changed values today; criterion c2 directs the activity summary to be affirmative evidence for status 'active', so I did not treat the static text as a lifecycle contradiction."
+  ],
+  "missing_evidence": []
+}
