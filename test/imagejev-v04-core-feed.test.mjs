@@ -15,7 +15,7 @@ const copy = () => structuredClone(feedData);
 test('committed Core v0.4 feed validates with >= 30 items per cell and mandatory provenance disclosure', () => {
   const valid = validateImageJevV04CoreFeed(feedData);
   assert.ok(valid, 'data/imagejev-v04-core.json must validate');
-  assert.equal(valid.rows.length, 9);
+  assert.equal(valid.rows.length, 12);
   assert.equal(valid.items_sealed, 1200);
   assert.equal(valid.items_public, 300);
   assert.equal(valid.provenance.decision_key, IMAGEJEV_V04_CORE_PROVENANCE_DECISION);

@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import test from 'node:test';
 import { startNextServer } from './helpers/next-server.mjs';
 
-test('Core v0.4 production page renders 9 systems, 297 breakdown cells >= 30, equating summary and synthetic provenance disclosure', { timeout: 60_000 }, async () => {
+test('Core v0.4 production page renders 12 systems, 396 breakdown cells >= 30, equating summary and synthetic provenance disclosure', { timeout: 60_000 }, async () => {
   let handle;
   try {
     handle = await startNextServer('/image-jev-bench/v0.4-core');
@@ -17,9 +17,12 @@ test('Core v0.4 production page renders 9 systems, 297 breakdown cells >= 30, eq
     assert.match(html, /OpenChoice v2 Pro 26B-A4B/);
     assert.match(html, /OpenChoice v2 Compact 9B/);
     assert.match(html, /H2O-Lightning-4B v2\.0\.6/);
+    assert.match(html, /JDI-decision-1\.6/);
+    assert.match(html, /DecideVision/);
+    assert.match(html, /VisionJEV-v0\.2-9B/);
     assert.match(html, /Imajev-4B \(v0\.3 anchor\)/);
-    assert.equal((html.match(/data-bh-imagejev-v04-core-row="/g) ?? []).length, 9);
-    assert.equal((html.match(/data-bh-imagejev-v04-core-cell="/g) ?? []).length, 9 * (14 + 5 + 14));
+    assert.equal((html.match(/data-bh-imagejev-v04-core-row="/g) ?? []).length, 12);
+    assert.equal((html.match(/data-bh-imagejev-v04-core-cell="/g) ?? []).length, 12 * (14 + 5 + 14));
     assert.match(html, /data-bh-imagejev-v04-core-equating/);
     assert.match(html, /0\.958/);
     assert.match(html, /data-bh-imagejev-v04-core-provenance/);
