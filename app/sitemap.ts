@@ -1,3 +1,4 @@
+import { hasPublishedJevbenchV1845Release } from '../lib/jevbench-v1845-release.mjs';
 import { hasPublishedJevbenchV1844Release } from '../lib/jevbench-v1844-release.mjs';
 import { hasPublishedJevbenchV1843Release } from '../lib/jevbench-v1843-release.mjs';
 import { hasPublishedJevbenchV1842Release } from '../lib/jevbench-v1842-release.mjs';
@@ -113,6 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const v1824Visible = await hasPublishedJevbenchV1824Release();
   const v1825Visible = await hasPublishedJevbenchV1825Release();
   const v1826Visible = await hasPublishedJevbenchV1826Release();
+  const v1845Visible = await hasPublishedJevbenchV1845Release();
   const v1844Visible = await hasPublishedJevbenchV1844Release();
   const v1843Visible = await hasPublishedJevbenchV1843Release();
   const v1842Visible = await hasPublishedJevbenchV1842Release();
@@ -132,6 +134,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const v1828Visible = await hasPublishedJevbenchV1828Release();
   const v1827Visible = await hasPublishedJevbenchV1827Release();
   const releasePages = JEVBENCH_RELEASES
+    .filter((r: { version: string }) => r.version !== 'v1.8.45' || v1845Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.44' || v1844Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.43' || v1843Visible)
     .filter((r: { version: string }) => r.version !== 'v1.8.42' || v1842Visible)
@@ -153,7 +156,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((r: { version: string }) => r.version !== 'v1.8.26' || v1826Visible)
     .filter((r: { version: string }) => (r.version !== 'v1.7.12' || v1712Visible) && (r.version !== 'v1.7.13' || v1713Visible) && (r.version !== 'v1.7.14' || v1714Visible) && (r.version !== 'v1.7.15' || v1715Visible) && (r.version !== 'v1.7.16' || v1716Visible) && (r.version !== 'v1.7.17' || v1717Visible) && (r.version !== 'v1.7.18' || v1718Visible) && (r.version !== 'v1.7.19' || v1719Visible) && (r.version !== 'v1.7.20' || v1720Visible) && (r.version !== 'v1.7.21' || v1721Visible) && (r.version !== 'v1.7.22' || v1722Visible) && (r.version !== 'v1.7.23' || v1723Visible) && (r.version !== 'v1.8.0' || v180Visible) && (r.version !== 'v1.8.1' || v181Visible) && (r.version !== 'v1.8.2' || v182Visible) && (r.version !== 'v1.8.3' || v183Visible) && (r.version !== 'v1.8.4' || v184Visible) && (r.version !== 'v1.8.5' || v185Visible) && (r.version !== 'v1.8.6' || v186Visible) && (r.version !== 'v1.8.7' || v187Visible) && (r.version !== 'v1.8.8' || v188Visible) && (r.version !== 'v1.8.9' || v189Visible) && (r.version !== 'v1.8.10' || v1810Visible) && (r.version !== 'v1.8.11' || v1811Visible) && (r.version !== 'v1.8.12' || v1812Visible) && (r.version !== 'v1.8.13' || v1813Visible) && (r.version !== 'v1.8.14' || v1814Visible) && (r.version !== 'v1.8.15' || v1815Visible) && (r.version !== 'v1.8.16' || v1816Visible) && (r.version !== 'v1.8.17' || v1817Visible) && (r.version !== 'v1.8.18' || v1818Visible) && (r.version !== 'v1.8.19' || v1819Visible) && (r.version !== 'v1.8.20' || v1820Visible) && (r.version !== 'v1.8.21' || v1821Visible) && (r.version !== 'v1.8.22' || v1822Visible) && (r.version !== 'v1.8.23' || v1823Visible) && (r.version !== 'v1.8.24' || v1824Visible) && (r.version !== 'v1.8.25' || v1825Visible))
     .map((r: { href: string }) => r.href);
-  const epochPages = [...(v1831Visible ? ['/jev-models/epoch-2', '/jev-models/v1.8.31/epoch-2'] : []), ...(v1832Visible ? ['/jev-models/v1.8.32/epoch-2'] : []), ...(v1833Visible ? ['/jev-models/v1.8.33/epoch-2'] : []), ...(v1834Visible ? ['/jev-models/v1.8.34/epoch-2'] : []), ...(v1835Visible ? ['/jev-models/v1.8.35/epoch-2'] : []), ...(v1836Visible ? ['/jev-models/v1.8.36/epoch-2'] : []), ...(v1837Visible ? ['/jev-models/v1.8.37/epoch-2'] : []), ...(v1838Visible ? ['/jev-models/v1.8.38/epoch-2'] : []), ...(v1839Visible ? ['/jev-models/v1.8.39/epoch-2'] : []), ...(v1840Visible ? ['/jev-models/v1.8.40/epoch-2'] : []), ...(v1841Visible ? ['/jev-models/v1.8.41/epoch-2'] : []), ...(v1842Visible ? ['/jev-models/v1.8.42/epoch-2'] : []), ...(v1843Visible ? ['/jev-models/v1.8.43/epoch-2'] : []), ...(v1844Visible ? ['/jev-models/v1.8.44/epoch-2'] : [])];
+  const epochPages = [...(v1831Visible ? ['/jev-models/epoch-2', '/jev-models/v1.8.31/epoch-2'] : []), ...(v1832Visible ? ['/jev-models/v1.8.32/epoch-2'] : []), ...(v1833Visible ? ['/jev-models/v1.8.33/epoch-2'] : []), ...(v1834Visible ? ['/jev-models/v1.8.34/epoch-2'] : []), ...(v1835Visible ? ['/jev-models/v1.8.35/epoch-2'] : []), ...(v1836Visible ? ['/jev-models/v1.8.36/epoch-2'] : []), ...(v1837Visible ? ['/jev-models/v1.8.37/epoch-2'] : []), ...(v1838Visible ? ['/jev-models/v1.8.38/epoch-2'] : []), ...(v1839Visible ? ['/jev-models/v1.8.39/epoch-2'] : []), ...(v1840Visible ? ['/jev-models/v1.8.40/epoch-2'] : []), ...(v1841Visible ? ['/jev-models/v1.8.41/epoch-2'] : []), ...(v1842Visible ? ['/jev-models/v1.8.42/epoch-2'] : []), ...(v1843Visible ? ['/jev-models/v1.8.43/epoch-2'] : []), ...(v1844Visible ? ['/jev-models/v1.8.44/epoch-2'] : []), ...(v1845Visible ? ['/jev-models/v1.8.45/epoch-2'] : [])];
   const urls = [...new Set([...PAGES, ...releasePages, ...epochPages, ...current.urls, ...await readImageJevSitemapPaths()])];
   return [
     ...urls.map((path) => {
