@@ -6253,6 +6253,46 @@
           }
         ]
       },
+      "h2o-lightning-27b-v2.0": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "FP8"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/README.md",
+            "fact": "Pinned v2.0 card (H2O Model Non-Commercial Licence v1.1, gated 'auto'): Qwen/Qwen3.8-27B fine-tune served via vLLM 0.30.0 + h2oai/vllm two-way per-request attention (@7d9346f9), online FP8 with float32 head, Y_FR residual calibration head; default serve.sh aa mode with adaptive reasoning (router_head.npz) and text re-read."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5, 27.78B BF16 weights (64 layers, 48 linear + 16 full attention), served with --quantization fp8 and float32 head."
+          }
+        ]
+      },
+      "h2o-lightning-27b-v2.0-jevbench": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "FP8"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/README.md",
+            "fact": "Same pinned v2.0 weights and engine as h2o-lightning-27b-v2.0 (Qwen/Qwen3.8-27B fine-tune, H2O Model Non-Commercial Licence v1.1, gated 'auto'), run in the author's labelled JevBench mode (run_default.sh / --profile two-way: single read, BM25 selector v2, adaptive reasoning off, 0.801 yes/no commit floor)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5, 27.78B BF16 weights served with --quantization fp8 and float32 head."
+          }
+        ]
+      },
       "adjudex-9b-v6": {
         "arch": "open-llm-decoder",
         "badges": {
