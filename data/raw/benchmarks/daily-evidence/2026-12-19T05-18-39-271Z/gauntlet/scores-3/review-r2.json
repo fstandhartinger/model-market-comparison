@@ -1,0 +1,21 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "29ce330114d5f03c83a86a619da9c3780360d8f3a7681204d01fe9c60f78f729",
+  "round": 2,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute the row or artifact hashes; the owner-computed row sha256 and packet artifact hash are treated as binding.",
+    "The benchmark_id snapshot suffix 'snapshot-2026-09-10' is a catalog-level version not explicitly shown in the 2024 paper; the paper's benchmark label 'Aider-Polyglot (Acc.)' and the row value/protocol/locator match the supplied primary evidence.",
+    "The row's internal model_id 'deepseek-v3-dec-24::default' and variant 'default' are catalog identifiers; the primary source column is 'DeepSeek V3' and its Table 6 caption identifies chat-model evaluation, which the row reflects.",
+    "source.published_at is null; the captured primary evidence does not contain an explicit publication-date field, although the source URL is arXiv 2412.19437v2 and the row subject cites December 2024.",
+    "The row's source.file path is not present in the supplied primary evidence; the supplied sha256 and retrieved_at match the source evidence, and the owner separately executes transport/hash checks."
+  ],
+  "missing_evidence": []
+}

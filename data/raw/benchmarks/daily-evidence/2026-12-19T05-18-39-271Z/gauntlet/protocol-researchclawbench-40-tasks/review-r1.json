@@ -1,0 +1,24 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "researchclawbench::40-tasks-version-status",
+      "severity": "blocker",
+      "location": "row researchclawbench::40-tasks, fields version and version_status",
+      "evidence": "Sources 1, 2, and 3 contain no release identifier for this board: the home page names only ResearchClawBench, app.js only a scoring function, and README.md uses descriptive labels like 'ResearchClawBench (AAAI 2027)', 'Initial release', '40 tasks', and a 'Tasks-40' badge. None of these is a maintainer-published release/version identifier such as a tag, version string, or release id; '40-tasks' is not published by the maintainer.",
+      "repair": "Since the protocol publishes no release identifier for this board, set version_status to \"snapshot\" and version to the dated identity snapshot-2026-12-19 (the capture/retrieval date), or provide primary evidence of a maintainer-published release identifier that the row's version copies."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot compute or verify SHA-256 hashes or transport/qualification checks; those are owner-side checks treated as limitations, not missing numeric evidence.",
+    "The packet does not include the full leaderboard.json payload; the version_guard's assertions about exact JSON keys and task ids rely on the generated summaries and README/app.js excerpts rather than the raw payload, but I treated those as guard/invariant statements rather than fresh observation claims.",
+    "The note citing coverage '33 to 40 of 40 on 2026-09-21' is not independently supported by the excerpts; I did not treat this as a finding because it appears to be retained context and is not part of the required c1/c2 checks."
+  ],
+  "missing_evidence": []
+}

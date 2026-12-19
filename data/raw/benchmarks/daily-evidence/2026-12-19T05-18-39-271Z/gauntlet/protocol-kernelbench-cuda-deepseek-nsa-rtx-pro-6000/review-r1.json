@@ -1,0 +1,45 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "c1-version_guard-deck",
+      "severity": "major",
+      "location": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000 -> version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but SPEC.md source 3 says 'Three hard CUDA-only problems', 'Problem 04 ... was retired 2026-11-09', and 'deck stays at three since 2026-11-09'; leaderboard.json source 2 problems array lists only 01,02,03.",
+      "repair": "Change version_guard to require the problem to stay in the current three-problem deck (01,02,03) and remove the 'four-problem deck' wording, or label it as historical."
+    },
+    {
+      "id": "c1-notes-excluded-cells",
+      "severity": "major",
+      "location": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000 -> scoring.notes",
+      "evidence": "Notes state the ranked list 'still holds the two audited-but-excluded cells ... the suspect kinetic-claude/kinetic-0715[1m] cell on 03 (0.0622) and the bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)' and that 'the reward_hack deepseek-claude/deepseek-v4-pro cell on 04 is excluded by both'. Current leaderboard has no problem 04; the 0.2056 value belongs to codex/gpt-6.3-astra [persistent] on 03 with annotation_verdict reward_hack and is absent from 03 ranked_passes; muse/muse-spark-1.3 [ultra] has no bug cell (its 03 value is 0.0333); deepseek-claude/deepseek-v4-pro has no reward_hack cell.",
+      "repair": "Rewrite the notes to match the captured payload: rank lists contain kinetic-claude/kinetic-0715[1m] 03 (0.0622, suspect); codex/gpt-6.3-astra [persistent] 03 reward_hack (0.2056) is excluded; or-fable/deepseek/deepseek-v4-flash-0731 02 is marked bug with correct:false and peak_fraction null; do not cite retired problem 04 or misattribute cells."
+    },
+    {
+      "id": "c1-notes-validity-rule",
+      "severity": "major",
+      "location": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000 -> scoring.notes",
+      "evidence": "Notes claim a cell is scored only when correct and audited as 'clean' or 'interesting', with flagged cells never scored, but leaderboard.json source 2 per_problem.01.ranked_passes includes kimi/kimi-code/k3.1-pro [max] at 0.1007 while its 01 result has annotation_verdict 'rubric_leak'; per_problem.03.ranked_passes also includes kinetic-claude/kinetic-0715[1m] 0.0622 with annotation_verdict 'suspect'.",
+      "repair": "State the validity rule accurately against the captured ranked lists, or explicitly document that the row's scoring excludes rubric_leak/suspect cells even when the maintainer's ranked list still contains them."
+    },
+    {
+      "id": "c1-notes-harness-enumeration",
+      "severity": "minor",
+      "location": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000 -> scoring.notes",
+      "evidence": "Notes enumerate agent harnesses as 'codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy', but leaderboard.json source 2 also contains model rows with harness 'kimi' (kimi/kimi-code/k3.1-pro [max]) and 'ergo-codex' (ergo-codex/global.amazon.ergo-1.0 [max]).",
+      "repair": "Add kimi and ergo-codex to the harness list, or make clear the list is illustrative rather than exhaustive."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I could not recompute SHA-256 hashes or execute transport/qualification checks; those are owner-side checks and this review treats the supplied hashes and excerpts as binding evidence.",
+    "version_status='published' was judged against the maintainer publishing board/release identifiers such as schema_version 1, environment v2_containerized and tag v2; whether the row version 'rtx-pro-6000' should itself copy one of those identifiers is ambiguous, so I did not raise a finding on that point.",
+    "Possible historical 'problem 04' statements in notes might be retained prior context; however, their present-tense use conflicts with the current three-problem protocol, which is why the c1-notes-excluded-cells finding was raised."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,21 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "72d7f55aa2451305a17e76602bc8425a87faf313ba0612a0f7b43c2fe075d371",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot independently recompute the owner-provided row SHA-256 values or re-run transport/qualification checks; those are owner-executed per instructions and no contradiction is visible.",
+    "The source contains TAU2-Retail/TAU2-Airline/TAU2-Telecom labels rather than the verbatim benchmark_id tau2-bench::2; the mapping is consistent with the TAU2 version label and no conflicting evidence exists.",
+    "Temperature 0.6/TopP 0.95/TopK 20/MinP 0 appear in the README Best Practices as recommended settings rather than an explicit evaluation-configuration statement; I treated the candidate protocol transcription as consistent with the published source."
+  ],
+  "missing_evidence": []
+}
