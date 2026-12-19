@@ -3916,6 +3916,26 @@
         ],
         "status": "disclosed"
       },
+      "adjudex-9b-v6": {
+        "status": "disclosed",
+        "label": "Qwen/Qwen3.5-9B",
+        "sources": [
+          {
+            "kind": "model card",
+            "url": "https://huggingface.co/newsbang/adjudex-9b-v6/blob/713de623dec035316b91fda10aa7d0267c29efed/README.md",
+            "title": "Author model card (evaluated revision)",
+            "evidence": "The pinned card metadata and README state Adjudex 9B v6 is a finetune built on Qwen/Qwen3.5-9B (revision c202236235762e1c871ad0ccb60c8ee5ba337b9a)."
+          },
+          {
+            "kind": "config",
+            "url": "https://huggingface.co/newsbang/adjudex-9b-v6/blob/713de623dec035316b91fda10aa7d0267c29efed/decision_config.json",
+            "title": "Author decision_config.json (evaluated revision)",
+            "evidence": "decision_config.json records base_model Qwen/Qwen3.5-9B at revision c202236235762e1c871ad0ccb60c8ee5ba337b9a."
+          }
+        ],
+        "cr": "CR-1024",
+        "checked_utc": "2026-12-19T00:36:00Z"
+      },
       "knowline-31b-gen2": {
         "status": "disclosed",
         "label": "google/gemma-4-31B-it",
