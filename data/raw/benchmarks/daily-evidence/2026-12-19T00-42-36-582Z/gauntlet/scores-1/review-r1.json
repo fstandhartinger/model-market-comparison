@@ -1,0 +1,63 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "b0951c1a9c2e2e53925b2033e936cdc9e670045b1d114f860dd3384abbf16ef2",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 6,
+  "findings": [
+    {
+      "id": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "major",
+      "location": "source.published_at",
+      "evidence": "Primary evidence (retrieved source text) contains 'December 9, 2025' as the publication date, but row records published_at as null.",
+      "repair": "Set published_at to the source's publication date (or an ISO timestamp derived from 'December 9, 2025') and document the basis; if intentionally unrecorded, justify why it is omitted despite the criterion requiring source date verification."
+    },
+    {
+      "id": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "major",
+      "location": "benchmark_id",
+      "evidence": "Source says only 'SWE-bench Verified'; row adds '::snapshot-2026-09-10' which appears nowhere in the primary evidence.",
+      "repair": "Remove the unsupported snapshot suffix or provide verifiable evidence that the benchmark version is exactly snapshot-2026-09-10."
+    },
+    {
+      "id": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "minor",
+      "location": "subject.model_id",
+      "evidence": "Source identifies the model as 'Devstral 2' and '123B' (and later 'devstral-2512'), but not 'devstral-2-123b::default'; the exact string is not in the evidence.",
+      "repair": "Align model_id to a source-backed identifier (e.g., 'devstral-2512' or 'Devstral 2 (123B)') or cite an authoritative mapping that justifies the internal canonical id."
+    },
+    {
+      "id": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "major",
+      "location": "source.published_at",
+      "evidence": "Primary evidence contains 'December 9, 2025' as the publication date, but row records published_at as null.",
+      "repair": "Set published_at to the source's publication date and document the basis; otherwise explain why it is omitted."
+    },
+    {
+      "id": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "major",
+      "location": "benchmark_id",
+      "evidence": "Source says only 'SWE-bench Verified'; row adds '::snapshot-2026-09-10' which is not present in the primary evidence.",
+      "repair": "Remove the unsupported snapshot suffix or provide verifiable evidence for the claimed benchmark version."
+    },
+    {
+      "id": "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+      "severity": "minor",
+      "location": "subject.model_id",
+      "evidence": "Source identifies the model as 'Devstral Small 2' and '24B', but not 'devstral-small-2::default'; the exact string is not in the evidence.",
+      "repair": "Align model_id to a source-backed identifier (e.g., 'Devstral Small 2 (24B)') or provide an authoritative mapping."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot independently recompute SHA-256 hashes or rerun transport/qualification checks; those remain owner-executed and were not verified in this review.",
+    "The source text does not provide an exact canonical model id string; the mapping from 'devstral-2-123b::default' / 'devstral-small-2::default' to the source is not directly evidenced and requires producer justification.",
+    "The snapshot suffix in benchmark_id is not verifiable from the provided source; its provenance is unknown."
+  ],
+  "missing_evidence": []
+}

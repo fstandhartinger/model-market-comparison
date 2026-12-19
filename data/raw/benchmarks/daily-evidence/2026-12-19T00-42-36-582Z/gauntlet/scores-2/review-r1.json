@@ -1,0 +1,19 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "2d9a8498a55b6e88fb2c87f31e1b6b450e3a81142faed0b8c25787455f5ddaaa",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-side SHA-256 binding and transport/qualification checks were not independently executable by this read-only reviewer; row and source hashes were accepted from the packet.",
+    "The snapshot-2026-09-10 component in the benchmark id is not explicitly printed in the captured PDF pages; it was treated as fixed required identity, not as a source-side claim requiring additional evidence.",
+    "source.published_at is null and no article publication date appears in the captured PDF pages; source-date verification relied on the packet's retrieved_at and URL identity."
+  ],
+  "missing_evidence": []
+}

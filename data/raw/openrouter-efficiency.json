@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-18T05:31:25.781Z",
+  "collected_at": "2026-12-19T00:56:29.199Z",
   "models": {
     "moonshotai/kimi-k3": {
       "or_model_id": "moonshotai/kimi-k3",
@@ -13064,76 +13064,6 @@
       "endpoints": [
         {
           "or_model_id": "openai/gpt-6-luna",
-          "endpoint_tag": "google-vertex/global",
-          "provider": "Google",
-          "endpoint_id": "e658fb39-8c61-4260-8c9c-599c76221205",
-          "cache_read_per_1m": 0.01,
-          "cache_write_per_1m": 0.125,
-          "cache_hit_rate": 0.4951868794135786,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "total_tokens": 20076141488,
-          "source_provider_name": "Google Vertex (2)",
-          "source_provider_slug": "google-vertex"
-        },
-        {
-          "or_model_id": "openai/gpt-6-luna",
-          "endpoint_tag": "openai",
-          "provider": "OpenAI",
-          "endpoint_id": "05e94e02-b9c2-4bbb-ba55-4082ee9ad687",
-          "cache_read_per_1m": 0.01,
-          "cache_write_per_1m": 0.125,
-          "cache_hit_rate": 0.6811271533065499,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "total_tokens": 562413510848,
-          "source_provider_name": "OpenAI (1)",
-          "source_provider_slug": "openai"
-        },
-        {
-          "or_model_id": "openai/gpt-6-luna",
-          "endpoint_tag": "openai/zdr",
-          "provider": "OpenAI",
-          "endpoint_id": "fb10fe9b-6976-4555-9570-a681b5fdd1e9",
-          "cache_read_per_1m": 0.01,
-          "cache_write_per_1m": 0.125,
-          "cache_hit_rate": 0.7385497420007106,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "total_tokens": 30685824292,
-          "source_provider_name": "OpenAI (6)",
-          "source_provider_slug": "openai"
-        },
-        {
-          "or_model_id": "openai/gpt-6-luna",
-          "endpoint_tag": "azure",
-          "provider": "Azure",
-          "endpoint_id": "4c3b5df9-1e2f-4f1c-ab3f-9f89216885bb",
-          "cache_read_per_1m": 0.01,
-          "cache_write_per_1m": 0.125,
-          "cache_hit_rate": 0.8531086168763428,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "total_tokens": 94103470301,
-          "source_provider_name": "Azure (1)",
-          "source_provider_slug": "azure"
-        },
-        {
-          "or_model_id": "openai/gpt-6-luna",
-          "endpoint_tag": "amazon-bedrock/global",
-          "provider": "Amazon Bedrock",
-          "endpoint_id": "5b2a59c1-0007-46e7-a51d-bc227829252d",
-          "cache_read_per_1m": 0.01,
-          "cache_write_per_1m": 0.125,
-          "cache_hit_rate": 0.614931441349718,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "total_tokens": 15981939421,
-          "source_provider_name": "Amazon Bedrock (2)",
-          "source_provider_slug": "amazon-bedrock"
-        },
-        {
-          "or_model_id": "openai/gpt-6-luna",
           "endpoint_tag": "openai/zdr/flex",
           "provider": "OpenAI",
           "endpoint_id": "96ac8013-0b17-4d6c-b6a4-17b24de76b9b",
@@ -13159,6 +13089,76 @@
           "total_tokens": 101020783568,
           "source_provider_name": "OpenAI (5)",
           "source_provider_slug": "openai"
+        },
+        {
+          "or_model_id": "openai/gpt-6-luna",
+          "endpoint_tag": "openai/zdr",
+          "provider": "OpenAI",
+          "endpoint_id": "fb10fe9b-6976-4555-9570-a681b5fdd1e9",
+          "cache_read_per_1m": 0.01,
+          "cache_write_per_1m": 0.125,
+          "cache_hit_rate": 0.7385497420007106,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 30685824292,
+          "source_provider_name": "OpenAI (6)",
+          "source_provider_slug": "openai"
+        },
+        {
+          "or_model_id": "openai/gpt-6-luna",
+          "endpoint_tag": "google-vertex/global",
+          "provider": "Google",
+          "endpoint_id": "e658fb39-8c61-4260-8c9c-599c76221205",
+          "cache_read_per_1m": 0.01,
+          "cache_write_per_1m": 0.125,
+          "cache_hit_rate": 0.4951868794135786,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 20076141488,
+          "source_provider_name": "Google Vertex (2)",
+          "source_provider_slug": "google-vertex"
+        },
+        {
+          "or_model_id": "openai/gpt-6-luna",
+          "endpoint_tag": "amazon-bedrock/global",
+          "provider": "Amazon Bedrock",
+          "endpoint_id": "5b2a59c1-0007-46e7-a51d-bc227829252d",
+          "cache_read_per_1m": 0.01,
+          "cache_write_per_1m": 0.125,
+          "cache_hit_rate": 0.614931441349718,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 15981939421,
+          "source_provider_name": "Amazon Bedrock (2)",
+          "source_provider_slug": "amazon-bedrock"
+        },
+        {
+          "or_model_id": "openai/gpt-6-luna",
+          "endpoint_tag": "openai",
+          "provider": "OpenAI",
+          "endpoint_id": "05e94e02-b9c2-4bbb-ba55-4082ee9ad687",
+          "cache_read_per_1m": 0.01,
+          "cache_write_per_1m": 0.125,
+          "cache_hit_rate": 0.6811271533065499,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 562413510848,
+          "source_provider_name": "OpenAI (1)",
+          "source_provider_slug": "openai"
+        },
+        {
+          "or_model_id": "openai/gpt-6-luna",
+          "endpoint_tag": "azure",
+          "provider": "Azure",
+          "endpoint_id": "4c3b5df9-1e2f-4f1c-ab3f-9f89216885bb",
+          "cache_read_per_1m": 0.01,
+          "cache_write_per_1m": 0.125,
+          "cache_hit_rate": 0.8531086168763428,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "total_tokens": 94103470301,
+          "source_provider_name": "Azure (1)",
+          "source_provider_slug": "azure"
         },
         {
           "or_model_id": "openai/gpt-6-luna",
@@ -13249,6 +13249,36 @@
         "status": "available",
         "daily": [
           {
+            "date": "2026-12-18",
+            "total_prompt_tokens": 1129654919377,
+            "total_completion_tokens": 49373557342,
+            "count": 106893341
+          },
+          {
+            "date": "2026-12-17",
+            "total_prompt_tokens": 1244501856126,
+            "total_completion_tokens": 50911518583,
+            "count": 109921477
+          },
+          {
+            "date": "2026-12-16",
+            "total_prompt_tokens": 1374575949062,
+            "total_completion_tokens": 55001297838,
+            "count": 122587764
+          },
+          {
+            "date": "2026-12-15",
+            "total_prompt_tokens": 1351416792123,
+            "total_completion_tokens": 50569823971,
+            "count": 112791152
+          },
+          {
+            "date": "2026-12-14",
+            "total_prompt_tokens": 1341594258809,
+            "total_completion_tokens": 49449819948,
+            "count": 103803283
+          },
+          {
             "date": "2026-12-13",
             "total_prompt_tokens": 994640896329,
             "total_completion_tokens": 43600849225,
@@ -13259,61 +13289,31 @@
             "total_prompt_tokens": 896262974249,
             "total_completion_tokens": 47253795822,
             "count": 82942264
-          },
-          {
-            "date": "2026-12-11",
-            "total_prompt_tokens": 1147712698649,
-            "total_completion_tokens": 45738477393,
-            "count": 98405184
-          },
-          {
-            "date": "2026-12-10",
-            "total_prompt_tokens": 1306153155252,
-            "total_completion_tokens": 51835331694,
-            "count": 117827605
-          },
-          {
-            "date": "2026-12-09",
-            "total_prompt_tokens": 1239941419058,
-            "total_completion_tokens": 54429872231,
-            "count": 111054879
-          },
-          {
-            "date": "2026-12-08",
-            "total_prompt_tokens": 1351086752809,
-            "total_completion_tokens": 58979226907,
-            "count": 115991077
-          },
-          {
-            "date": "2026-12-07",
-            "total_prompt_tokens": 1111662600142,
-            "total_completion_tokens": 49910375474,
-            "count": 105470832
           }
         ],
-        "total_prompt_tokens": 8047460496488,
-        "total_completion_tokens": 351747928746,
-        "total_requests": 713321428,
-        "input_output_ratio": 22.878487231403533
+        "total_prompt_tokens": 8332647646075,
+        "total_completion_tokens": 346160662729,
+        "total_requests": 720568868,
+        "input_output_ratio": 24.071619173546615
       },
-      "source_updated_at": "2026-12-14T05:31:16.972Z",
+      "source_updated_at": "2026-12-19T00:56:08.676Z",
       "window": {
-        "start_date": "2026-12-07",
-        "end_date": "2026-12-13"
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
       },
       "provenance": {
         "source": "OpenRouter model-page usage",
         "url": "https://openrouter.ai/openai/gpt-6-luna",
-        "collected_at": "2026-12-14T05:31:19.535Z",
+        "collected_at": "2026-12-19T00:56:31.796Z",
         "basis": "measured"
       },
-      "response_sha256": "8e1605437b71aaa788d842841f0a9b3a69b7fe86335596001fe1ae244773acdb",
+      "response_sha256": "28173bec6e6d4f2597924ca821f4ef3d5d44675eddedd91ba99e6bbf8a4472ad",
       "cache_attempt": {
         "source": "OpenRouter effective pricing statistics",
         "status": "fetch_or_parse_failed",
-        "reason": "Partial cache summary: 1 previous endpoint rates absent; retaining dated cache observation",
+        "reason": "Partial cache summary: 2 previous endpoint rates absent; retaining dated cache observation",
         "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=openai%2Fgpt-6-luna-20260922&variant=standard&shape=v7",
-        "collected_at": "2026-12-14T05:31:21.991Z"
+        "collected_at": "2026-12-19T00:56:34.096Z"
       },
       "cache": {
         "unjoined": [],
@@ -46033,6 +46033,414 @@
         "basis": "measured",
         "status": "available"
       }
+    },
+    "google/gemini-helium": {
+      "or_model_id": "google/gemini-helium",
+      "model_permaslug": "google/gemini-helium-20261218",
+      "variant": "standard",
+      "endpoints": [
+        {
+          "or_model_id": "google/gemini-helium",
+          "endpoint_tag": "google-ai-studio/flex",
+          "provider": "Google AI Studio",
+          "endpoint_id": "a57bd59c-6149-41ae-9969-235007b1a22f",
+          "cache_read_per_1m": 0.0375,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.9063649349858535,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google AI Studio (2)",
+          "source_provider_slug": "google-ai-studio",
+          "total_tokens": 638055212
+        },
+        {
+          "or_model_id": "google/gemini-helium",
+          "endpoint_tag": "google-vertex/global",
+          "provider": "Google",
+          "endpoint_id": "fbe3f11f-c711-47d3-83e9-c8a7ebb40bb1",
+          "cache_read_per_1m": 0.075,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.8476479654647684,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google Vertex (3)",
+          "source_provider_slug": "google-vertex",
+          "total_tokens": 1089100672
+        },
+        {
+          "or_model_id": "google/gemini-helium",
+          "endpoint_tag": "google-ai-studio",
+          "provider": "Google AI Studio",
+          "endpoint_id": "289116d4-8b3e-44c8-89b1-184d2f7a39bd",
+          "cache_read_per_1m": 0.075,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.8093513899968325,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google AI Studio (1)",
+          "source_provider_slug": "google-ai-studio",
+          "total_tokens": 99907178
+        },
+        {
+          "or_model_id": "google/gemini-helium",
+          "endpoint_tag": "google-vertex/us",
+          "provider": "Google",
+          "endpoint_id": "48d49180-6349-490e-80ed-47c29eaf085e",
+          "cache_read_per_1m": 0.0825,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.7211163815009317,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google Vertex (1)",
+          "source_provider_slug": "google-vertex",
+          "total_tokens": 24879
+        },
+        {
+          "or_model_id": "google/gemini-helium",
+          "endpoint_tag": "google-vertex/global/priority",
+          "provider": "Google",
+          "endpoint_id": "567079d8-4658-4e93-b4e6-d17e72ddc8eb",
+          "cache_read_per_1m": 0.135,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.9119931429289552,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google Vertex (2)",
+          "source_provider_slug": "google-vertex",
+          "total_tokens": 28612564
+        },
+        {
+          "or_model_id": "google/gemini-helium",
+          "endpoint_tag": "google-ai-studio/priority",
+          "provider": "Google AI Studio",
+          "endpoint_id": "ff130d9c-41be-4b97-8624-deb666b62b4a",
+          "cache_read_per_1m": 0.135,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.047867219124222406,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google AI Studio (3)",
+          "source_provider_slug": "google-ai-studio",
+          "total_tokens": 5349979
+        }
+      ],
+      "usage": {
+        "status": "incomplete_window",
+        "input_output_ratio": null,
+        "daily": [
+          {
+            "date": "2026-12-18",
+            "total_prompt_tokens": 13623024553,
+            "total_completion_tokens": 730347791,
+            "count": 379323
+          }
+        ]
+      },
+      "source_updated_at": "2026-12-19T00:55:48.920Z",
+      "window": {
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+      },
+      "provenance": {
+        "source": "OpenRouter model-page usage",
+        "url": "https://openrouter.ai/google/gemini-helium",
+        "collected_at": "2026-12-19T00:56:36.105Z",
+        "basis": "measured"
+      },
+      "response_sha256": "c299409e477f8c566c0a076a4c81aa1dc95c1259172cd7f30f51d5df4bb97b14",
+      "cache": {
+        "unjoined": [],
+        "returned_summaries": 6,
+        "summary_window": null,
+        "chart_date_range": {
+          "first": "2026-12-18 00:00:00",
+          "last": "2026-12-19 00:00:00"
+        },
+        "provenance": {
+          "source": "OpenRouter effective pricing statistics",
+          "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=google%2Fgemini-helium-20261218&variant=standard&shape=v7",
+          "collected_at": "2026-12-19T00:56:38.419Z",
+          "basis": "measured"
+        },
+        "response_sha256": "0946cb9bdbddb0d44e0280587fbf2e839f42750fa66918de4a105a0a1baa893b"
+      },
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=google%2Fgemini-helium-20261218&variant=standard&shape=v7",
+        "collected_at": "2026-12-19T00:56:38.419Z",
+        "basis": "measured",
+        "status": "available"
+      }
+    },
+    "nex-agi/nex-ic": {
+      "or_model_id": "nex-agi/nex-ic",
+      "model_permaslug": "nex-agi/nex-ic-20261217",
+      "variant": "standard",
+      "endpoints": [
+        {
+          "or_model_id": "nex-agi/nex-ic",
+          "endpoint_tag": "nex-agi/fp8",
+          "provider": "Nex AGI",
+          "endpoint_id": "2005bfc9-2ce1-4b35-b7be-2f4cc5fcb182",
+          "cache_read_per_1m": 0.012,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Nex AGI",
+          "source_provider_slug": "nex-agi",
+          "total_tokens": 2246804
+        }
+      ],
+      "usage": {
+        "status": "incomplete_window",
+        "input_output_ratio": null,
+        "daily": [
+          {
+            "date": "2026-12-18",
+            "total_prompt_tokens": 1889967,
+            "total_completion_tokens": 5474766,
+            "count": 1993
+          }
+        ]
+      },
+      "source_updated_at": "2026-12-19T00:55:48.934Z",
+      "window": {
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+      },
+      "provenance": {
+        "source": "OpenRouter model-page usage",
+        "url": "https://openrouter.ai/nex-agi/nex-ic",
+        "collected_at": "2026-12-19T00:56:40.425Z",
+        "basis": "measured"
+      },
+      "response_sha256": "2281572e0c73da8525fc058668215331f85646fd2d1d00d68c0347dd584e1e8e",
+      "cache": {
+        "unjoined": [],
+        "returned_summaries": 1,
+        "summary_window": null,
+        "chart_date_range": {
+          "first": "2026-12-18 00:00:00",
+          "last": "2026-12-19 00:00:00"
+        },
+        "provenance": {
+          "source": "OpenRouter effective pricing statistics",
+          "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=nex-agi%2Fnex-ic-20261217&variant=standard&shape=v7",
+          "collected_at": "2026-12-19T00:56:42.674Z",
+          "basis": "measured"
+        },
+        "response_sha256": "53b98133927589393c51c10b218b4a4237ff4c25fa7f246a45691fdda0f1a5af"
+      },
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=nex-agi%2Fnex-ic-20261217&variant=standard&shape=v7",
+        "collected_at": "2026-12-19T00:56:42.674Z",
+        "basis": "measured",
+        "status": "available"
+      }
+    },
+    "x-ai/grok-4.7": {
+      "or_model_id": "x-ai/grok-4.7",
+      "model_permaslug": "x-ai/grok-4.7-20260916",
+      "variant": "standard",
+      "endpoints": [
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "google-vertex/global",
+          "provider": "Google",
+          "endpoint_id": "d6c8cc0b-267d-413b-991f-d1f9c8fbf92e",
+          "cache_read_per_1m": 0.5,
+          "cache_write_per_1m": 0,
+          "cache_hit_rate": 0.28384094175621105,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google Vertex (2)",
+          "source_provider_slug": "google-vertex",
+          "total_tokens": 209689
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "amazon-bedrock/global",
+          "provider": "Amazon Bedrock",
+          "endpoint_id": "16b4996f-ba8b-4830-9e96-872bbb29ae14",
+          "cache_read_per_1m": 0.5,
+          "cache_write_per_1m": 0,
+          "cache_hit_rate": 0.8374875162259583,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Amazon Bedrock",
+          "source_provider_slug": "amazon-bedrock",
+          "total_tokens": 7596358
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "xai/zdr",
+          "provider": "xAI",
+          "endpoint_id": "48cfe052-27db-4511-bd21-db8053f20023",
+          "cache_read_per_1m": 0.5,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.8347001442847434,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "SpaceXSI (1)",
+          "source_provider_slug": "xai",
+          "total_tokens": 255167467
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "xai",
+          "provider": "xAI",
+          "endpoint_id": "c942f37a-87e1-4fa8-83d0-8c67fda4fb4a",
+          "cache_read_per_1m": 0.5,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.8906760854809112,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "SpaceXSI (5)",
+          "source_provider_slug": "xai",
+          "total_tokens": 769313862
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "google-vertex/us",
+          "provider": "Google",
+          "endpoint_id": "5a074dbc-b680-4dbe-ad44-c0875db1a209",
+          "cache_read_per_1m": 0.55,
+          "cache_write_per_1m": 0,
+          "cache_hit_rate": null,
+          "cache_status": "not_in_effective_pricing",
+          "cache_note": "The provider table statistics publish latency/throughput/uptime; no verified endpoint cache-hit observation in this payload."
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "xai/zdr/us",
+          "provider": "xAI",
+          "endpoint_id": "7d48a541-fd3d-4c92-b7ff-1d1577c761cc",
+          "cache_read_per_1m": 0.55,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.5592765972321186,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "SpaceXSI (3)",
+          "source_provider_slug": "xai",
+          "total_tokens": 438297
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "xai/zdr/priority",
+          "provider": "xAI",
+          "endpoint_id": "c5e3b495-e4c1-4e90-8784-3332f530f94e",
+          "cache_read_per_1m": 1,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.40785257828680677,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "SpaceXSI (4)",
+          "source_provider_slug": "xai",
+          "total_tokens": 130279
+        },
+        {
+          "or_model_id": "x-ai/grok-4.7",
+          "endpoint_tag": "xai/priority",
+          "provider": "xAI",
+          "endpoint_id": "4bc56579-3f09-4b95-9dfa-28b93c236dd1",
+          "cache_read_per_1m": 1,
+          "cache_write_per_1m": null,
+          "cache_hit_rate": 0.487062404870624,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "SpaceXSI (2)",
+          "source_provider_slug": "xai",
+          "total_tokens": 32493
+        }
+      ],
+      "usage": {
+        "status": "available",
+        "daily": [
+          {
+            "date": "2026-12-18",
+            "total_prompt_tokens": 24341689324,
+            "total_completion_tokens": 1033942387,
+            "count": 586351
+          },
+          {
+            "date": "2026-12-17",
+            "total_prompt_tokens": 25026185468,
+            "total_completion_tokens": 1967518913,
+            "count": 893538
+          },
+          {
+            "date": "2026-12-16",
+            "total_prompt_tokens": 20838137470,
+            "total_completion_tokens": 1262191806,
+            "count": 630917
+          },
+          {
+            "date": "2026-12-15",
+            "total_prompt_tokens": 40153619041,
+            "total_completion_tokens": 1289160682,
+            "count": 758719
+          },
+          {
+            "date": "2026-12-14",
+            "total_prompt_tokens": 21910781418,
+            "total_completion_tokens": 1041727767,
+            "count": 621849
+          },
+          {
+            "date": "2026-12-13",
+            "total_prompt_tokens": 17632577733,
+            "total_completion_tokens": 787123566,
+            "count": 487961
+          },
+          {
+            "date": "2026-12-12",
+            "total_prompt_tokens": 23852572551,
+            "total_completion_tokens": 1431774188,
+            "count": 658360
+          }
+        ],
+        "total_prompt_tokens": 173755563005,
+        "total_completion_tokens": 8813439309,
+        "total_requests": 4637695,
+        "input_output_ratio": 19.714841949109065
+      },
+      "source_updated_at": "2026-12-19T00:55:26.739Z",
+      "window": {
+        "start_date": "2026-12-12",
+        "end_date": "2026-12-18"
+      },
+      "provenance": {
+        "source": "OpenRouter model-page usage",
+        "url": "https://openrouter.ai/x-ai/grok-4.7",
+        "collected_at": "2026-12-19T00:56:44.679Z",
+        "basis": "measured"
+      },
+      "response_sha256": "75574a364bbaa118fd26f02e94285b8caa89740d04a9730face46782326b22ea",
+      "cache": {
+        "unjoined": [],
+        "returned_summaries": 7,
+        "summary_window": null,
+        "chart_date_range": {
+          "first": "2026-12-12 00:00:00",
+          "last": "2026-12-19 00:00:00"
+        },
+        "provenance": {
+          "source": "OpenRouter effective pricing statistics",
+          "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=x-ai%2Fgrok-4.7-20260916&variant=standard&shape=v7",
+          "collected_at": "2026-12-19T00:56:46.981Z",
+          "basis": "measured"
+        },
+        "response_sha256": "5d4410c6e21e70e5a261df04300feebaf255b04e3024114ae9cc7c14473f9e82"
+      },
+      "cache_attempt": {
+        "source": "OpenRouter effective pricing statistics",
+        "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=x-ai%2Fgrok-4.7-20260916&variant=standard&shape=v7",
+        "collected_at": "2026-12-19T00:56:46.981Z",
+        "basis": "measured",
+        "status": "available"
+      }
     }
   },
   "attempts": {
@@ -46655,7 +47063,7 @@
     "openai/gpt-6-luna": {
       "source": "OpenRouter model page",
       "url": "https://openrouter.ai/openai/gpt-6-luna",
-      "collected_at": "2026-12-14T05:31:19.535Z",
+      "collected_at": "2026-12-19T00:56:31.796Z",
       "status": "available",
       "http_status": 200
     },
@@ -48443,6 +48851,27 @@
       "collected_at": "2026-12-18T05:31:41.385Z",
       "status": "available",
       "http_status": 200
+    },
+    "google/gemini-helium": {
+      "source": "OpenRouter model page",
+      "url": "https://openrouter.ai/google/gemini-helium",
+      "collected_at": "2026-12-19T00:56:36.105Z",
+      "status": "incomplete_window",
+      "http_status": 200
+    },
+    "nex-agi/nex-ic": {
+      "source": "OpenRouter model page",
+      "url": "https://openrouter.ai/nex-agi/nex-ic",
+      "collected_at": "2026-12-19T00:56:40.425Z",
+      "status": "incomplete_window",
+      "http_status": 200
+    },
+    "x-ai/grok-4.7": {
+      "source": "OpenRouter model page",
+      "url": "https://openrouter.ai/x-ai/grok-4.7",
+      "collected_at": "2026-12-19T00:56:44.679Z",
+      "status": "available",
+      "http_status": 200
     }
   },
   "rankings": {
@@ -48451,228 +48880,228 @@
         "model_permaslug": "deepseek/deepseek-v4.1-flash-20261214",
         "variant": "standard",
         "variant_permaslug": "deepseek/deepseek-v4.1-flash-20261214",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 62892846285980,
-        "total_completion_tokens": 677298065920,
-        "total_requests": 558175131,
-        "input_output_ratio": 92.85844659920922
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 84209537294411,
+        "total_completion_tokens": 916348185159,
+        "total_requests": 760905642,
+        "input_output_ratio": 91.89687790978644
       },
       {
         "model_permaslug": "meta/muse-ember-1.1-20261208",
         "variant": "free",
         "variant_permaslug": "meta/muse-ember-1.1-20261208:free",
         "date": "2026-12-16 00:00:00",
-        "total_prompt_tokens": 18863391514848,
-        "total_completion_tokens": 917871157909,
-        "total_requests": 385244292,
-        "input_output_ratio": 20.551241154391043
+        "total_prompt_tokens": 15723428397565,
+        "total_completion_tokens": 813742223705,
+        "total_requests": 339327190,
+        "input_output_ratio": 19.322370081738686
       },
       {
         "model_permaslug": "z-ai/glm-5.4-20261202",
         "variant": "standard",
         "variant_permaslug": "z-ai/glm-5.4-20261202",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 3297922065955,
-        "total_completion_tokens": 47747233055,
-        "total_requests": 42805778,
-        "input_output_ratio": 69.07043308993688
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 3552350038397,
+        "total_completion_tokens": 51658504334,
+        "total_requests": 47289192,
+        "input_output_ratio": 68.7660257337136
       },
       {
         "model_permaslug": "typesafe/jev-1.13-20260917",
         "variant": "standard",
         "variant_permaslug": "typesafe/jev-1.13-20260917",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 4050160800820,
-        "total_completion_tokens": 307438069160,
-        "total_requests": 1108637708,
-        "input_output_ratio": 13.173907876425593
-      },
-      {
-        "model_permaslug": "anthropic/claude-sonnet-5.5-20260928",
-        "variant": "standard",
-        "variant_permaslug": "anthropic/claude-sonnet-5.5-20260928",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 3336728458847,
-        "total_completion_tokens": 54575211146,
-        "total_requests": 68570215,
-        "input_output_ratio": 61.14000090481665
-      },
-      {
-        "model_permaslug": "openai/gpt-6-luna-20260922",
-        "variant": "standard",
-        "variant_permaslug": "openai/gpt-6-luna-20260922",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 8350705425347,
-        "total_completion_tokens": 342525582780,
-        "total_requests": 712080711,
-        "input_output_ratio": 24.37980064896512
-      },
-      {
-        "model_permaslug": "deepseek/deepseek-v4.1-flash-20261017",
-        "variant": "standard",
-        "variant_permaslug": "deepseek/deepseek-v4.1-flash-20261017",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 73995887058650,
-        "total_completion_tokens": 975961729998,
-        "total_requests": 1358664617,
-        "input_output_ratio": 75.81843097351945
-      },
-      {
-        "model_permaslug": "typesafe/jev-1.14-20261014",
-        "variant": "standard",
-        "variant_permaslug": "typesafe/jev-1.14-20261014",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 2788456062921,
-        "total_completion_tokens": 226033776712,
-        "total_requests": 887419047,
-        "input_output_ratio": 12.336457424564028
-      },
-      {
-        "model_permaslug": "google/gemini-4-neon-20261118",
-        "variant": "standard",
-        "variant_permaslug": "google/gemini-4-neon-20261118",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 3148039021388,
-        "total_completion_tokens": 44750288944,
-        "total_requests": 28434156,
-        "input_output_ratio": 70.34678648281847
-      },
-      {
-        "model_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-        "variant": "standard",
-        "variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 11744197142819,
-        "total_completion_tokens": 292964331559,
-        "total_requests": 461517358,
-        "input_output_ratio": 40.08746416440064
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 4007564530757,
+        "total_completion_tokens": 308813939840,
+        "total_requests": 1090446143,
+        "input_output_ratio": 12.977278593166373
       },
       {
         "model_permaslug": "nvidia/nemotron-3.5-super-vl-20261015",
         "variant": "free",
         "variant_permaslug": "nvidia/nemotron-3.5-super-vl-20261015:free",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 2558656634742,
-        "total_completion_tokens": 59990045633,
-        "total_requests": 34374080,
-        "input_output_ratio": 42.65135336610755
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 2835623356738,
+        "total_completion_tokens": 68494179153,
+        "total_requests": 37735175,
+        "input_output_ratio": 41.39947936895309
+      },
+      {
+        "model_permaslug": "openai/gpt-6-luna-20260922",
+        "variant": "standard",
+        "variant_permaslug": "openai/gpt-6-luna-20260922",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 8332647646075,
+        "total_completion_tokens": 346160662729,
+        "total_requests": 720568868,
+        "input_output_ratio": 24.071619173546615
+      },
+      {
+        "model_permaslug": "typesafe/jev-1.14-20261014",
+        "variant": "standard",
+        "variant_permaslug": "typesafe/jev-1.14-20261014",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 2852945237432,
+        "total_completion_tokens": 222695699811,
+        "total_requests": 862596839,
+        "input_output_ratio": 12.810957911864804
+      },
+      {
+        "model_permaslug": "anthropic/claude-sonnet-5.5-20260928",
+        "variant": "standard",
+        "variant_permaslug": "anthropic/claude-sonnet-5.5-20260928",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 3296117876293,
+        "total_completion_tokens": 54177885547,
+        "total_requests": 68099106,
+        "input_output_ratio": 60.838806147825316
+      },
+      {
+        "model_permaslug": "google/gemini-4-neon-20261118",
+        "variant": "standard",
+        "variant_permaslug": "google/gemini-4-neon-20261118",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 3115429232607,
+        "total_completion_tokens": 45366435065,
+        "total_requests": 28037082,
+        "input_output_ratio": 68.67255996957407
       },
       {
         "model_permaslug": "anthropic/claude-haiku-5.5-20261007",
         "variant": "standard",
         "variant_permaslug": "anthropic/claude-haiku-5.5-20261007",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 3145668775186,
-        "total_completion_tokens": 180103527496,
-        "total_requests": 279434717,
-        "input_output_ratio": 17.465892083961897
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 3097663597147,
+        "total_completion_tokens": 183243908711,
+        "total_requests": 287925897,
+        "input_output_ratio": 16.90459245787224
+      },
+      {
+        "model_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+        "variant": "standard",
+        "variant_permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 11397938936627,
+        "total_completion_tokens": 296609854788,
+        "total_requests": 451597579,
+        "input_output_ratio": 38.427377757807825
+      },
+      {
+        "model_permaslug": "deepseek/deepseek-v4.1-flash-20261017",
+        "variant": "standard",
+        "variant_permaslug": "deepseek/deepseek-v4.1-flash-20261017",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 65650008328225,
+        "total_completion_tokens": 908292876081,
+        "total_requests": 1261280611,
+        "input_output_ratio": 72.27845781581408
       },
       {
         "model_permaslug": "openai/gpt-6.2-sol-20261117",
         "variant": "standard",
         "variant_permaslug": "openai/gpt-6.2-sol-20261117",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 2594069999737,
-        "total_completion_tokens": 22535420691,
-        "total_requests": 53242406,
-        "input_output_ratio": 115.11078649501303
-      },
-      {
-        "model_permaslug": "anthropic/claude-opus-5.5-20260921",
-        "variant": "standard",
-        "variant_permaslug": "anthropic/claude-opus-5.5-20260921",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 9607277162077,
-        "total_completion_tokens": 66027049714,
-        "total_requests": 82722299,
-        "input_output_ratio": 145.5051710426481
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 2582240788981,
+        "total_completion_tokens": 22982176040,
+        "total_requests": 53851497,
+        "input_output_ratio": 112.35841133958175
       },
       {
         "model_permaslug": "tencent/hy4-flash-20261116",
         "variant": "standard",
         "variant_permaslug": "tencent/hy4-flash-20261116",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 6346566666526,
-        "total_completion_tokens": 54303546937,
-        "total_requests": 70801642,
-        "input_output_ratio": 116.87204656979293
-      },
-      {
-        "model_permaslug": "z-ai/glm-5.3-flash-20260826",
-        "variant": "standard",
-        "variant_permaslug": "z-ai/glm-5.3-flash-20260826",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 11414225266366,
-        "total_completion_tokens": 275439534205,
-        "total_requests": 359204249,
-        "input_output_ratio": 41.44003982329854
-      },
-      {
-        "model_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
-        "variant": "free",
-        "variant_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 3418817709978,
-        "total_completion_tokens": 39930471041,
-        "total_requests": 44931161,
-        "input_output_ratio": 85.61926821418184
-      },
-      {
-        "model_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
-        "variant": "standard",
-        "variant_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 5809850230733,
-        "total_completion_tokens": 92764975897,
-        "total_requests": 85515141,
-        "input_output_ratio": 62.62978214087899
-      },
-      {
-        "model_permaslug": "minimax/minimax-m3.1-flash-20261019",
-        "variant": "standard",
-        "variant_permaslug": "minimax/minimax-m3.1-flash-20261019",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 3479743324727,
-        "total_completion_tokens": 64744708270,
-        "total_requests": 52674284,
-        "input_output_ratio": 53.745602037709205
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 6302186110222,
+        "total_completion_tokens": 54623953383,
+        "total_requests": 72765226,
+        "input_output_ratio": 115.37403867555582
       },
       {
         "model_permaslug": "z-ai/glm-5.3-20260816",
         "variant": "standard",
         "variant_permaslug": "z-ai/glm-5.3-20260816",
-        "date": "2026-12-17 00:00:00",
-        "total_prompt_tokens": 2359067823643,
-        "total_completion_tokens": 65969414976,
-        "total_requests": 76677592,
-        "input_output_ratio": 35.760023406320045
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 2365616879835,
+        "total_completion_tokens": 67461637219,
+        "total_requests": 76127889,
+        "input_output_ratio": 35.06610538009214
+      },
+      {
+        "model_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+        "variant": "free",
+        "variant_permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 3404113634920,
+        "total_completion_tokens": 38893440701,
+        "total_requests": 44910946,
+        "input_output_ratio": 87.52410621342833
+      },
+      {
+        "model_permaslug": "anthropic/claude-opus-5.5-20260921",
+        "variant": "standard",
+        "variant_permaslug": "anthropic/claude-opus-5.5-20260921",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 9322581755418,
+        "total_completion_tokens": 63854567168,
+        "total_requests": 80035348,
+        "input_output_ratio": 145.9971019910054
+      },
+      {
+        "model_permaslug": "minimax/minimax-m3.1-flash-20261019",
+        "variant": "standard",
+        "variant_permaslug": "minimax/minimax-m3.1-flash-20261019",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 3431458503384,
+        "total_completion_tokens": 62359973226,
+        "total_requests": 52734742,
+        "input_output_ratio": 55.026619253795765
+      },
+      {
+        "model_permaslug": "z-ai/glm-5.3-flash-20260826",
+        "variant": "standard",
+        "variant_permaslug": "z-ai/glm-5.3-flash-20260826",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 10331951520948,
+        "total_completion_tokens": 265530155829,
+        "total_requests": 333222500,
+        "input_output_ratio": 38.910652120438336
+      },
+      {
+        "model_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
+        "variant": "standard",
+        "variant_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
+        "date": "2026-12-18 00:00:00",
+        "total_prompt_tokens": 5434026061703,
+        "total_completion_tokens": 69263915748,
+        "total_requests": 79341402,
+        "input_output_ratio": 78.45392515019493
       }
     ],
     "window": {
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-17"
+      "start_date": "2026-12-12",
+      "end_date": "2026-12-18"
     },
     "provenance": {
       "source": "OpenRouter weekly model rankings",
       "url": "https://openrouter.ai/rankings?view=week",
-      "collected_at": "2026-12-18T05:31:26.469Z",
+      "collected_at": "2026-12-19T00:56:29.787Z",
       "basis": "measured"
     },
-    "response_sha256": "f9dd79f473c551f4ba0b5ca32cca099eb26c25993765dd629d1054adb9e9dad2"
+    "response_sha256": "49ce945a0e9f8d9af0f1452e7967059af4fe46c31b5e85168b0027d56283e6e1"
   },
   "rankings_attempt": {
     "source": "OpenRouter weekly model rankings",
     "url": "https://openrouter.ai/rankings?view=week",
-    "collected_at": "2026-12-18T05:31:26.469Z",
+    "collected_at": "2026-12-19T00:56:29.787Z",
     "basis": "measured",
     "status": "available"
   },
   "coverage": {
-    "catalog_models": 472,
-    "eligible_page_models": 303,
+    "catalog_models": 478,
+    "eligible_page_models": 305,
     "pages_selected": 4,
     "pages_succeeded_this_run": 4,
-    "retained_model_pages": 327,
+    "retained_model_pages": 330,
     "policy": "At most four model pages per normal daily run: one oldest-attempt-first page from the maintained GPT-6 model/mode priority set, then up to three oldest-attempt-first pages from the remaining catalog; explicit targeted batches are capped at twelve. Per-observation dates are retained."
   }
 }

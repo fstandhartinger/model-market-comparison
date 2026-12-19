@@ -1,0 +1,17 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "bf832cdd3a82d88e935bef43c6806131fee8e871529dfeeabc1c86e245f81cf8",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:longbench::2",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Cannot recompute SHA-256 hashes or verify transport/retrieval; these are owner-executed checks and are a limitation, not a missing numeric source. The supplied PDF capture contains the exact Table 6 row for LongBench v2 (Acc.) with DeepSeek V3 value 48.7, matching the candidate value. All other fields (model, benchmark version, units, basis, protocol, locator, URL, sha256, retrieved_at) agree with the primary evidence."
+  ],
+  "missing_evidence": []
+}

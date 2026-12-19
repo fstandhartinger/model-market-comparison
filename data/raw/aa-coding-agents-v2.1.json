@@ -1,13 +1,13 @@
 {
   "source": "ArtificialAnalysis Coding Agent Index",
   "version": "2.1",
-  "collected_at": "2026-12-18",
+  "collected_at": "2026-12-19",
   "endpoint": "https://artificialanalysis.ai/agents/coding-agents",
   "methodology_url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
   "method": "Decode Flight JSON and resolve benchmarkRows and harness comparisons references on the full coding-agents page; validate version, row count, identities, components and index arithmetic before atomic replacement.",
   "score_scale": "0-1",
   "basis": "measured",
-  "count": 84,
+  "count": 93,
   "components": [
     {
       "id": "frontiercode-v2.0",
@@ -150,6 +150,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.580808080808081,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "e00a520b90336304cd56ead289bb59f2",
+      "model_name": "Beam 1.0",
+      "harness": "Mirror",
+      "score": 0.154770250896058,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.0475626262626263,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.376344086021506,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.0404040404040404,
           "weight": 0.333333333333333
         }
       ]
@@ -311,32 +337,6 @@
       ]
     },
     {
-      "source_id": "e00a520b90336304cd56ead289bb59f2",
-      "model_name": "Beam 1.0",
-      "harness": "Mirror",
-      "score": 0.154770250896058,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.0475626262626263,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.376344086021506,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.0404040404040404,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
       "source_id": "8c895278ebc286c44186261ca2b8ec96",
       "model_name": "GPT-6.3 Astra (Medium)",
       "harness": "Codex",
@@ -384,6 +384,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.661616161616162,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "d2f54148e4c482373e6da4230a464711",
+      "model_name": "Kimi K3.1 Pro (High)",
+      "harness": "Kimi Code CLI",
+      "score": 0.39070087161942,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.17022904040404,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.57258064516129,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.429292929292929,
           "weight": 0.333333333333333
         }
       ]
@@ -1065,32 +1091,6 @@
       ]
     },
     {
-      "source_id": "7814cb87040ea234c69eca79cd85486d",
-      "model_name": "Gemini 4 Carbon (High)",
-      "harness": "Antigravity CLI",
-      "score": 0.554659278266536,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.380416414141414,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.637096774193548,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.646464646464647,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
       "source_id": "50bbc9b99245e3d4c258a6fbd7af8575",
       "model_name": "Claude Opus 5.5 (Medium, Default Fallback)",
       "harness": "Claude Code",
@@ -1112,6 +1112,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.54040404040404,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "7814cb87040ea234c69eca79cd85486d",
+      "model_name": "Gemini 4 Carbon (High)",
+      "harness": "Antigravity CLI",
+      "score": 0.554659278266536,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.380416414141414,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.637096774193548,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.646464646464647,
           "weight": 0.333333333333333
         }
       ]
@@ -1164,6 +1190,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.262626262626263,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "f948d81fa1db740316fb944419e33fd8",
+      "model_name": "Gemini 4 Neon (High)",
+      "harness": "Antigravity CLI",
+      "score": 0.551578505484957,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.414184848484848,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.594086021505376,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.646464646464646,
           "weight": 0.333333333333333
         }
       ]
@@ -1268,6 +1320,188 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.424242424242424,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "a633331915ac905dd65b69316cbe2d58",
+      "model_name": "Gemini 4 Neon Medium + GPT-6.2 Sol High",
+      "harness": "Devin Fusion CLI",
+      "score": 0.521086151840991,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.37590101010101,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.591397849462366,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.595959595959596,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "f2a45db5e76fe3bbb8d860dd7a5d63a2",
+      "model_name": "DeepSeek V4.1 Flash 1214 (High)",
+      "harness": "DeepSeek Harness",
+      "score": 0.465357966764418,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.251482828282828,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.594086021505376,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.55050505050505,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "eda1b3d9096e5f5cda6b3b4b4228d387",
+      "model_name": "Gemini 4 Hydrogen (High)",
+      "harness": "Antigravity CLI",
+      "score": 0.504098547300967,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.375687626262626,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.545698924731183,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.590909090909091,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "2f5da45a001605bc8eb5cc075b9d05b8",
+      "model_name": "Gemini Helium (High)",
+      "harness": "Antigravity CLI",
+      "score": 0.468800048875855,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.350763131313131,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.459677419354839,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.595959595959596,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "e6d81713c081507d87f06f0f1f530544",
+      "model_name": "Gemini Helium (Xhigh)",
+      "harness": "Antigravity CLI",
+      "score": 0.501167394373846,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.396789898989899,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.510752688172043,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.595959595959596,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "1565d634ee3ad94edd4724e6f8cbd0e6",
+      "model_name": "Gemini Helium (Medium)",
+      "harness": "Antigravity CLI",
+      "score": 0.337893803627675,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.237532828282828,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.306451612903226,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.46969696969697,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "3ce0ef67d90f20b548ea364d86088124",
+      "model_name": "Gemini Helium (Low)",
+      "harness": "Antigravity CLI",
+      "score": 0.137695576735093,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.0858628787878788,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.190860215053763,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.136363636363636,
           "weight": 0.333333333333333
         }
       ]
@@ -1533,6 +1767,84 @@
       ]
     },
     {
+      "source_id": "b2557f69840e380290b64385d1fb71dd",
+      "model_name": "GPT-6 Luna (Max)",
+      "harness": "mini-swe-agent",
+      "score": 0.250539668187249,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.239237121212121,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.370967741935484,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.141414141414141,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "3f41f2dc009ca8115d3ac2793a0aa4c5",
+      "model_name": "GPT-6 Luna (Max)",
+      "harness": "DeepSeek Harness",
+      "score": 0.219135635929184,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.223715151515152,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.32258064516129,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.111111111111111,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "3a3258eaf545a337b6138a06e5e7f743",
+      "model_name": "GPT-6 Luna (Max)",
+      "harness": "Claude Code",
+      "score": 0.222159313565765,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.221381818181818,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.344086021505376,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.101010101010101,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
       "source_id": "6c628b1c977e8577c72675a117254587",
       "model_name": "GPT-6 Luna (Max)",
       "harness": "Kimi Code CLI",
@@ -1793,79 +2105,79 @@
       ]
     },
     {
-      "source_id": "3a3258eaf545a337b6138a06e5e7f743",
-      "model_name": "GPT-6 Luna (Max)",
-      "harness": "Claude Code",
-      "score": 0.222159313565765,
+      "source_id": "e95951bb3d47e678e458c095051a40b5",
+      "model_name": "GLM-5.3-Flash (Max)",
+      "harness": "Grok Build",
+      "score": 0.354287699576409,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.221381818181818,
+          "score": 0.165013636363636,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.344086021505376,
+          "score": 0.564516129032258,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.101010101010101,
+          "score": 0.333333333333333,
           "weight": 0.333333333333333
         }
       ]
     },
     {
-      "source_id": "3f41f2dc009ca8115d3ac2793a0aa4c5",
-      "model_name": "GPT-6 Luna (Max)",
-      "harness": "DeepSeek Harness",
-      "score": 0.219135635929184,
+      "source_id": "8af1e279b720966f0d7d0edb8de49b56",
+      "model_name": "GLM-5.3-Flash (Max)",
+      "harness": "Pi",
+      "score": 0.29843260834148,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.223715151515152,
+          "score": 0.154502777777778,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.32258064516129,
+          "score": 0.473118279569893,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.111111111111111,
+          "score": 0.267676767676768,
           "weight": 0.333333333333333
         }
       ]
     },
     {
-      "source_id": "b2557f69840e380290b64385d1fb71dd",
-      "model_name": "GPT-6 Luna (Max)",
-      "harness": "mini-swe-agent",
-      "score": 0.250539668187249,
+      "source_id": "bee6601c0f98dfc96670b3f571896461",
+      "model_name": "GLM-5.3-Flash (Max)",
+      "harness": "Qwen Code",
+      "score": 0.347499557401977,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.239237121212121,
+          "score": 0.168516919191919,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.370967741935484,
+          "score": 0.545698924731183,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.141414141414141,
+          "score": 0.328282828282828,
           "weight": 0.333333333333333
         }
       ]
@@ -2100,84 +2412,6 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.343434343434343,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "bee6601c0f98dfc96670b3f571896461",
-      "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "Qwen Code",
-      "score": 0.347499557401977,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.168516919191919,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.545698924731183,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.328282828282828,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "8af1e279b720966f0d7d0edb8de49b56",
-      "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "Pi",
-      "score": 0.29843260834148,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.154502777777778,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.473118279569893,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.267676767676768,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "e95951bb3d47e678e458c095051a40b5",
-      "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "Grok Build",
-      "score": 0.354287699576409,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.165013636363636,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.564516129032258,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.333333333333333,
           "weight": 0.333333333333333
         }
       ]

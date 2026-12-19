@@ -1,0 +1,49 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "weirdml::2.version / version_guard / c1",
+      "evidence": "SOURCE 1 shows the current protocol page as 'WeirdML v3' and lists 'Previous versions: WeirdML v2' only as past. Row claims version '2' with status 'active' and version_status 'published', but no current v2 protocol excerpt is supplied; continuity from the v3 page to a v2 row cannot be established.",
+      "repair": "Either capture the actual WeirdML v2 protocol text supporting this row, or change the row to version '3' with v3's published scoring; if freezing v2, set status to 'retained' and supply v2-specific evidence."
+    },
+    {
+      "id": "f2",
+      "severity": "blocker",
+      "location": "weirdml::2.scoring.metric / c1",
+      "evidence": "SOURCE 1 states v3 has 11 tasks and its official score is '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value' with effective scores that 'are not raw accuracy'. Row claims 'Average Max Accuracy ... across the 5 iterations per run, averaged over all 17 tasks', which is a different task count and scoring rule; no evidence in the packet establishes that metric for this row.",
+      "repair": "Align the metric and task count with the supported protocol version, or add the v2 protocol evidence that defines Average Max Accuracy over 17 tasks; do not reuse v3 page text as proof."
+    },
+    {
+      "id": "f3",
+      "severity": "major",
+      "location": "weirdml::2.description / c1",
+      "evidence": "Row description asserts 'write, run, and iteratively improve PyTorch code under fixed compute and time limits'. SOURCE 1 describes v3 as agentic tasks to 'develop machine learning and data analysis pipelines' and mentions neither PyTorch nor fixed compute/time limits; no v2 description text is provided in the packet.",
+      "repair": "Replace the description with wording supported by the captured protocol excerpt, or supply the v2 page excerpt that contains these details."
+    },
+    {
+      "id": "f4",
+      "severity": "major",
+      "location": "weirdml::2.superseded_by / c2",
+      "evidence": "SOURCE 1 names 'WeirdML v3' as the current version and places 'WeirdML v2' under 'Previous versions', which names a successor for v2. Row sets superseded_by to null, contradicting the successor note.",
+      "repair": "Set superseded_by to the registry id for the WeirdML v3 board, if v3 is registered, or provide protocol text showing v2 has no successor."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hash verification, transport checks, or producer qualification; these are owner-executed per the review contract.",
+    "SOURCE 2's 9 changed model rows are treated only as affirmative evidence for status:'active' for this board and cannot validate the metric, task set, or version.",
+    "SOURCE 3's 162 finite avg_acc values within 1.729-93.57 are consistent with unit 'percent' and range [0,100], so I report no unit/range mismatch.",
+    "Whether 'Previous versions: WeirdML v2' alone is a retirement rather than a supersession note is ambiguous; I read it as a successor-naming note while SOURCE 2 supports continued active reporting."
+  ],
+  "missing_evidence": [
+    "WeirdML v2 protocol excerpt defining Average Max Accuracy, the 5-iteration scheme, and the 17-task set",
+    "WeirdML v2 description text supporting PyTorch write/run/improve tasks under fixed compute and time limits"
+  ]
+}

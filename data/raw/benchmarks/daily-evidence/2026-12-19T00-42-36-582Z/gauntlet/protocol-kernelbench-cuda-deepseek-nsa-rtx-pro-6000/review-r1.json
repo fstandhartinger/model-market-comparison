@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+      "severity": "major",
+      "location": "scoring.notes",
+      "evidence": "Notes claim the ranked list \"still holds the two audited-but-excluded cells the rule rejects, the `suspect` kinetic-claude/kinetic-0715[1m] cell on 03 (peak_fraction 0.0622) and the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)\", and that \"the `reward_hack` deepseek-claude/deepseek-v4-pro cell on 04 is excluded by both\". Captured leaderboard.json (SOURCE 2) shows 04 is absent (problems array is 01/02/03; SPEC.md retired 04 on 2026-11-09), muse/muse-spark-1.3 has no 04 cell, deepseek-claude/deepseek-v4-pro has no reward_hack cell, and 0.2056 is codex/gpt-6.3-astra [persistent]'s 03 cell with annotation_verdict \"reward_hack\", which is excluded from per_problem 03 ranked_passes. Only the kinetic suspect-cell example matches the payload.",
+      "repair": "Rewrite scoring.notes to reference only cells present in the 2026-12-19 payload: state that per_problem 03 ranked_passes still lists the suspect kinetic-claude/kinetic-0715[1m] cell (0.0622), the actual reward_hack codex/gpt-6.3-astra [persistent] cell (0.2056) is excluded from ranked lists, and omit all problem-04 examples since 04 was retired 2026-11-09."
+    },
+    {
+      "id": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+      "severity": "major",
+      "location": "version_guard and scoring.notes (problem-04 references)",
+      "evidence": "SPEC.md (SOURCE 3, retrieved 2026-12-19) states \"Problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09\" and \"deck stays at three since 2026-11-09\"; leaderboard.json has only 01/02/03. version_guard requires \"the problem must stay in the stated four-problem deck\", and scoring.notes defines 04's metric as \"SPS against the 150M `peak_sps` anchor\" and cites \"Opus 5 reaches 196.10% on 04\". No current protocol passage states a four-problem deck, and no 04 values exist in the captured payload; c1 forbids silently reusing identity across a changed task set, and these references describe a deck configuration that is no longer current.",
+      "repair": "Update version_guard to require the problem to stay in the published kernelbench-cuda problem deck (currently 01/02/03 since 04's 2026-11-09 retirement), and remove or label as historical the problem-04 metric definitions, the \"four-problem deck\" phrase, the 196.10% on 04 example, and any SPS/150M peak_sps anchor references in scoring."
+    },
+    {
+      "id": "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+      "severity": "minor",
+      "location": "version_status/version",
+      "evidence": "version_status is \"published\" and version is \"rtx-pro-6000\". The maintainer's payload publishes identifiers (schema_version 1 and generated_from_summary tag \"v2\" in leaderboard.json; \"build_v2_leaderboard.py\" in published_runs.json), but the row's version is a normalized hardware slug, not a copy of that identifier. This is ambiguous rather than contradicted: the hardware name \"RTX PRO 6000 Blackwell Workstation\" is published in leaderboard.json and the slug preserves it, so \"published\" is defensible.",
+      "repair": "Clarify in the row whether version \"rtx-pro-6000\" is the registry's normalisation of the published hardware name (keep version_status \"published\") or, if no published release identifier is being copied, switch to version_status \"snapshot\" with a snapshot-<date> version. Add one sentence to version_guard or notes stating this."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute the owner's hashing, transport or qualification checks; I rely on the owner-computed row sha256 89afb9631dd68148206573fccaec2f68ed427a2ec0bd0554baa7e1a7f020c662 and SOURCE hashes.",
+    "SOURCE 7 reports served peak_fraction scale as 2.51..151.74 ('exactly as the maintainer serves them') while SOURCE 2 leaderboard.json stores fractions (0.0251..1.5174); the summary appears to reflect the registry's ×100 mapping. I used it only for the unit/range judgement as instructed; the row's unit 'percent of roofline' and range [0,null] agree with that scale.",
+    "version_status 'published' rests on the maintainer publishing identifiers (schema_version 1, tag v2) and the hardware name; the criterion warns not to fail 'published' merely because the protocol lacks our vocabulary, but the version string not copying a release identifier is a residual ambiguity.",
+    "The 'one unlimited agent session per cell' and scoring/audit-rule details in notes are not fully established by the protocol excerpts (SPEC.md describes the scoring rule but not session limits); they are not contradicted by the payload, so I treated them as descriptive claims and did not fail the row on them.",
+    "I did not verify that every per_problem ranked_passes entry matches the corresponding model result entries in full; the cited discrepancies (kinetic 03 suspect, gpt-6.3-astra 03 reward_hack) were checked directly in SOURCE 2."
+  ],
+  "missing_evidence": [],
+  "coverage_note": "This key is provided for schema compatibility; the authoritative coverage list is coverage_checked."
+}
