@@ -6253,6 +6253,26 @@
           }
         ]
       },
+      "adjudex-9b-v6": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/newsbang/adjudex-9b-v6/blob/713de623dec035316b91fda10aa7d0267c29efed/README.md",
+            "fact": "Fine-tune of Qwen/Qwen3.5-9B (Apache-2.0)."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/newsbang/adjudex-9b-v6/blob/713de623dec035316b91fda10aa7d0267c29efed/config.json",
+            "fact": "Qwen3_5Model, model type qwen3_5, BF16; noncausal full attention, last-token pooling, BF16 [255, hidden] decision readout (readout.safetensors), served via bundled autojev.server (max_length=8192)."
+          }
+        ]
+      },
       "knowline-31b-gen2": {
         "arch": "open-llm-decoder",
         "badges": {
