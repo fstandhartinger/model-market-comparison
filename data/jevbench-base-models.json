@@ -3916,6 +3916,46 @@
         ],
         "status": "disclosed"
       },
+      "h2o-lightning-27b-v2.0": {
+        "status": "disclosed",
+        "label": "Qwen/Qwen3.8-27B",
+        "sources": [
+          {
+            "kind": "model card",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/README.md",
+            "title": "Author model card (evaluated revision)",
+            "evidence": "Pinned card metadata declares base_model: Qwen/Qwen3.8-27B (default serve.sh aa mode with adaptive reasoning ON)."
+          },
+          {
+            "kind": "config",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/serve_config.json",
+            "title": "Author serve_config.json (evaluated revision)",
+            "evidence": "serve_config.json records base_model Qwen/Qwen3.8-27B at revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0."
+          }
+        ],
+        "cr": "CR-1026",
+        "checked_utc": "2026-12-19T05:38:00Z"
+      },
+      "h2o-lightning-27b-v2.0-jevbench": {
+        "status": "disclosed",
+        "label": "Qwen/Qwen3.8-27B",
+        "sources": [
+          {
+            "kind": "model card",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/README.md",
+            "title": "Author model card (evaluated revision)",
+            "evidence": "Pinned card metadata declares base_model: Qwen/Qwen3.8-27B (labelled JevBench mode run_default.sh, same v2.0 weights)."
+          },
+          {
+            "kind": "config",
+            "url": "https://huggingface.co/h2oai/h2o-lightning-27b/blob/291e04b4a5949786b5910da92852a182bcffdc0c/serve_config.json",
+            "title": "Author serve_config.json (evaluated revision)",
+            "evidence": "serve_config.json records base_model Qwen/Qwen3.8-27B at revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0."
+          }
+        ],
+        "cr": "CR-1026",
+        "checked_utc": "2026-12-19T05:38:00Z"
+      },
       "adjudex-9b-v6": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.5-9B",
