@@ -626,6 +626,13 @@ class HostReceipt(unittest.TestCase):
         self.assertIn('do NOT write', hint)
 
     def bev_repeat(self):
+        preset = Path(self.tmp.name) / L.REPEAT_RECIPES.name
+        preset.write_bytes(L.REPEAT_RECIPES.read_bytes())
+        preset.chmod(0o600)
+        installed_preset = patch.object(L, 'REPEAT_RECIPES', preset)
+        installed_preset.start()
+        self.addCleanup(installed_preset.stop)
+
         source = self.job / 'source'
         (source / 'model' / '.git').mkdir(parents=True)
         url = 'https://huggingface.co/aisquared/Bev-large'
@@ -636,6 +643,7 @@ class HostReceipt(unittest.TestCase):
             'tree': '18af88e57eb405f6af1441edc00f245b05ccc844',
         }
         fetch_path.write_text(json.dumps(receipt))
+        fetch_path.chmod(0o600)
         order = {'access_type': 'open_weights', 'benchmarks': ['jevbench'], 'model_link': url}
         return order, fetch_path, receipt
 
