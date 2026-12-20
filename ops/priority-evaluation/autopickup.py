@@ -1815,7 +1815,7 @@ If the official run path is not clear, write a short blocker to `OUTPUT.md`; do 
     text += "\n" + (Path(__file__).resolve().parent / "PREP-OPEN-WEIGHTS-PROMPT.txt").read_text(encoding="utf-8")
     text += native_owner.generator_hint(row, job_dir.parent)
     text += supplement_admission.generator_hint(job_dir)
-    text += catalogue_overlay_lock.generator_hint()
+    text += catalogue_overlay_lock.generator_hint(job_dir, row)
     atomic_write(prompt, text)
     return prompt
 
@@ -7286,7 +7286,8 @@ def evaluate(rid: str) -> int:
                 # CATALOGUE-REQUEST.json into the hash-locked CATALOGUE-OVERLAY.json and its admission entry before the
                 # freeze; any generator-written lock is removed. A refusal writes no lock (the order then goes to the owner).
                 try:
-                    catalogue_result = catalogue_overlay_lock.write_receipt(job_dir, job_dir / "runner-prepare" / "trusted-runner")
+                    catalogue_result = catalogue_overlay_lock.write_receipt(
+                        job_dir, job_dir / "runner-prepare" / "trusted-runner", order=row)
                 except (OSError, ValueError) as exc:
                     raise PickupError("runtime catalogue lock could not be written") from exc
                 if isinstance(catalogue_result, dict) and "refused" in catalogue_result:
