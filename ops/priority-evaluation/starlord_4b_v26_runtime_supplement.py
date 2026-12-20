@@ -13,7 +13,7 @@ from starlord_v24_runtime_supplement import (
 
 
 ORDER = "f6e1926b-244a-4fc0-aaa8-8b6da1ee2039"
-RECIPE_SHA256 = "5d574e80bd57ca95e9cfec0843406b57c821fe7f05472467514caa8ebff90edf"
+RECIPE_SHA256 = "e24b7365dfb8cae6167dd0e449cbe057836cfb4cea3d5f2006760dd22bb44f90"
 CONTEXT = Path("/home/flori/jobs/fastlane-native-f6e1926b/supplement/PUBLIC-BUILD-CONTEXT.tar")
 CONTEXT_SHA = "350207477bf071a38d7e577e59b432740dc28075080bcdad1638b77ebad5bda6"
 DOCKERFILE = "Dockerfile.runtime-supplement"
