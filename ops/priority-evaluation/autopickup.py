@@ -7238,7 +7238,9 @@ def evaluate(rid: str) -> int:
                 if reviewed_native:
                     set_operational_hold(state, "unsupported_measurement_backend", transient=False,
                                          detail="exact reviewed native source; use its pinned Skyfall supplement")
-                    update_row(rid, "evaluation_status='pending'", "evaluation_status IN ('starting','running')")
+                    # The next Pickup cycle can start the native owner as soon as the hold is durable.
+                    update_row(rid, "evaluation_status='pending', last_pickup_attempt_at=NULL",
+                               "evaluation_status IN ('starting','running')")
                     return 0
                 if not consume_stage_attempt(state, "preparation", MAX_PREPARATION_ATTEMPTS):
                     mark_evaluation_exhausted(state, GENERATED_RUNNER_EXHAUSTED_REASON)
@@ -7308,7 +7310,8 @@ def evaluate(rid: str) -> int:
                                          detail="runner generator found no supported runtime")
                     append_state(job_dir, f"\n\nThe runner generator found no supported runtime at {iso(utcnow())}; "
                                           "the pickup starts a native owner job (no further preparation or review).\n")
-                    update_row(rid, "evaluation_status='pending'", "evaluation_status='running'")
+                    update_row(rid, "evaluation_status='pending', last_pickup_attempt_at=NULL",
+                               "evaluation_status='running'")
                     return 0
                 atomic_write(job_dir / "STATE.md", (job_dir / "STATE.md").read_text(encoding="utf-8")
                              + f"\n\nRequest-specific measurement adapter written without execution at {iso(utcnow())}; "

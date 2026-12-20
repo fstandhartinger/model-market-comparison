@@ -2001,7 +2001,6 @@ class EvaluateTests(DatabaseTestCase):
         hold = ap.load_state(rid)["operational_hold"]
         self.assertEqual((hold["reason"], hold["transient"]), ("unsupported_measurement_backend", False))
         notified = len(fx.notes)
-        make_due(rid)
         ap.cycle(fx)
         self.assertIn(f"jevbench-native-owner@{rid}.service", fx.started)
         self.assertNotIn(ap.EVAL_UNIT.format(rid), fx.started[-1:])
@@ -2031,7 +2030,6 @@ class EvaluateTests(DatabaseTestCase):
         self.assertEqual(stages, ["runner-prepare"])
         self.assertEqual(ap.load_state(rid)["operational_hold"]["reason"], "unsupported_measurement_backend")
         notified = len(fx.notes)
-        make_due(rid)
         ap.cycle(fx)
         self.assertIn(f"jevbench-native-owner@{rid}.service", fx.started)
         self.assertFalse(any("DRINGEND" in text for _, _, text in fx.notes[notified:]))
