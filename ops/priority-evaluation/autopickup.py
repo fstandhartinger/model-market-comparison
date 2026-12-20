@@ -173,7 +173,7 @@ STEP_LIMITS = {
     "finalize": 30,
     "result_mail": 10, "xpost": 1, "xpost_receipt": 6, "refund_notice": 10,
     "sla24_handoff": 8, "sla36_handoff": 8, "t18_parity_decision": 8, "t18_standard_prep": 8,
-    "native_api_release_handoff": 8, "v16_measured_delivery_handoff": 3,
+    "native_api_release_handoff": 8, "v16_measured_delivery_handoff": 3, "v16_checkout_release_handoff": 8,
 }
 BACKOFF_BASE_SECONDS = 300
 BACKOFF_CAP_SECONDS = 7200
@@ -983,7 +983,8 @@ class Effects:
         return ok
 
     # -- customer mail through the shared mail tool, in-process ---------------
-    def mail(self, to: str, subject: str, body: str, *, outbox_id: str | None = None) -> tuple[bool, str]:
+    def mail(self, to: str, subject: str, body: str, *, outbox_id: str | None = None,
+             standard_window: bool = False) -> tuple[bool, str]:
         self.last_refusal = None
         if not MAIL_RE.fullmatch(to):
             return False, "invalid_recipient"
@@ -998,8 +999,8 @@ class Effects:
         if spec is None or spec.loader is None:
             return False, "mail_tool_unavailable"
         overrides = {
-            "MAIL_APPROVED_BY_FLORIAN": "1",  # standing fast-lane rule for order confirmations/results
-            "MAIL_WEEKEND_OK": "1",
+            "MAIL_APPROVED_BY_FLORIAN": "" if standard_window else "1",
+            "MAIL_WEEKEND_OK": "" if standard_window else "1",
             "MAIL_DOMAIN_COOLDOWN_HOURS": "1",
         }
         if not self.dry_run:
@@ -1961,7 +1962,8 @@ def stage_transactional_mail(row: dict[str, Any], step_name: str, subject: str, 
 
 
 def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str, column: str,
-                      subject: str, body: str, effects: Effects, now: datetime, *, extra_guard: str = "TRUE") -> bool:
+                      subject: str, body: str, effects: Effects, now: datetime, *, extra_guard: str = "TRUE",
+                      standard_window: bool = False) -> bool:
     """Send one customer email with a DB claim, bounded retries and duplicate protection."""
     rid = request_id(row.get("id"))
     recipient = str(row.get("email") or "")
@@ -1985,7 +1987,8 @@ def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str
         return False
     begin_attempt(state, step_name, now)
     outbox_id = stage_transactional_mail(row, step_name, subject, body)
-    ok, reason = effects.mail(recipient, subject, body, outbox_id=outbox_id)
+    mail_options = {"standard_window": True} if standard_window else {}
+    ok, reason = effects.mail(recipient, subject, body, outbox_id=outbox_id, **mail_options)
     if ok:
         outbox_stamp = sql(f"SELECT sent_at::text FROM bh_priority_eval_transactional_mail WHERE id='{outbox_id}' AND state='sent'") if outbox_id and not effects.dry_run else ""
         sent_at = parse_ts(outbox_stamp.strip())
@@ -1997,6 +2000,15 @@ def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str
         finish_ok(state, step_name, now, dry_run=effects.dry_run, sent_at=iso(sent_at))
         return True
     update_row(rid, f"{column}='failed'", f"{column}='sending'")
+    if standard_window and reason == "gate_refused":
+        refusal = effects.last_refusal
+        retry_at = gate_retry_at(refusal, now)
+        if retry_at is not None and retry_at < deadline_for(row) \
+                and defer_until(state, step_name, retry_at, f"gate_temporary:{refusal['reason']}"):
+            return False
+        step(state, step_name)["attempts"] = STEP_LIMITS[step_name]
+        finish_fail(state, step_name, "mail_gate_needs_owner")
+        raise PickupError("checkout mail gate needs owner reconciliation")
     if finish_fail(state, step_name, reason):
         alert(state, f"{step_name}_exhausted", effects, urgent=True, text=agent_status_card(row, "is blocked: the automatic customer email failed",
                                    "Agents are investigating the failed customer email; the recorded delivery is unchanged."))
@@ -2483,6 +2495,8 @@ def handoff_v16_measured_delivery(row: dict[str, Any], state: dict[str, Any],
     if not isinstance(generation, str) or not generation or admission.get("generation", generation) != generation \
             or not isinstance(generations, dict) or generations.get(generation) != score:
         return False
+    if inputs.get("checkout_offer_id"):
+        return True  # advance_delivery owns the offer-bound result and its release handoff
     name = "v16_measured_delivery_handoff"
     if not step_due(state, name, now):
         return step(state, name)["status"] != "exhausted"
@@ -3750,6 +3764,7 @@ def dispatch_measurement(rid: str, job_dir: Path) -> None:
 V16_BASELINE_HOLD = "v16_completed_cohort_baseline_required"
 V16_SCORED_HOLD = "v16_cohort_public_release_required"
 V18_SCORER_SHA256 = "6363458d208a52f4ad5aaf73027cad1b7e0358ff962e581d57a3cc462c8f1978"
+V18_GPU_REFERENCE_SHA256 = "83f722dda177748a26ab1ecff3b86e812a30cb501ae9c49054833d14db4a3530"
 V18_DECISION_LIMIT = {"limit_s": 10, "treatment": "share"}
 V18_COST_POLICY = "min_list_gpu_time"
 
@@ -3789,7 +3804,28 @@ def v18_scoring_result_problem(output: object, expected_rows: int) -> str | None
     return None
 
 
-def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] | None = None) -> dict[str, Any]:
+def checkout_v16_result_problem(output: object, expected_rows: int) -> str | None:
+    """Check the checkout composite independently of the sandboxed scorer."""
+    aggregate = output.get("aggregate") if isinstance(output, dict) else None
+    if isinstance(aggregate, dict):
+        status = aggregate.get("status", {})
+        cost = aggregate.get("cost", {})
+        try:
+            if status["status"] == "complete" and status["rows"] == expected_rows \
+                    and status["missing"] == 0 and aggregate["full_coverage"] is True \
+                    and aggregate["v16"]["n_items"] == expected_rows \
+                    and 0 <= finite_number(cost["usd_per_1000"]) \
+                    and 0 < cost["common_basis"]["n_items"] <= expected_rows:
+                expected = _jev_v15_composite(aggregate["axes"], "A")
+                if _close_score(aggregate["scores"]["A"], expected) and _close_score(output["score"], expected):
+                    return None
+        except (KeyError, TypeError, PickupError):
+            pass
+    return "v16_checkout_missing_verified_score"
+
+
+def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] | None = None,
+                      cached_checkout: bool = False) -> dict[str, Any]:
     """Only host code reads official references; all numbers are derived from raw predictions."""
     gate_record = validate_review_gate(job_dir)
     order = load_row(rid)
@@ -3814,11 +3850,28 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
         metadata_pin = runner_pins["MEASUREMENT-META.json"]
         runtime_pin = runner_pins["RUNTIME.json"]
     draw_rows = None
+    checkout_plan = None
     if package:
         draw_rows = package[1]["profile"]["inputs"]["jevbench"]["count"]
-        problem = v18_scoring_pin_problem(method_pins)
-        if problem:
-            raise measurement_dispatch.OperationalHold(problem)
+        plan = text_checkout_plan(order)
+        if plan is not None:
+            admission = package[0]
+            verify_text_checkout_draw(plan, admission["draw_release"], method_pins["manifest_sha256"],
+                                      admission["references"]["freeze"]["sha256"])
+            if plan.get("mode") == "scores_only" and order.get("access_type") == "open_weights":
+                checkout_plan = plan
+        if checkout_plan is None:
+            problem = v18_scoring_pin_problem(method_pins)
+            if problem:
+                raise measurement_dispatch.OperationalHold(problem)
+        else:
+            profile = method_pins["profiles"]["jevbench"]
+            if "score_v16.py" not in profile["files"] or "score_v17.py" in profile["files"] \
+                    or "decision_limit" in profile or "cost_policy" in profile:
+                raise measurement_dispatch.OperationalHold(TEXT_CHECKOUT_BINDING_HOLD)
+    if cached_checkout and checkout_plan is None:
+        raise PickupError("result is outside the offer-bound checkout scoring route")
+    scoring_problem = checkout_v16_result_problem if checkout_plan else v18_scoring_result_problem
     metadata_path = job_dir / "trusted-runner/MEASUREMENT-META.json"
     metadata = load_json_file(metadata_path, 100_000, expected_sha256=metadata_pin)
     runtimes = load_json_file(job_dir / "trusted-runner/RUNTIME.json", 100_000, expected_sha256=runtime_pin)
@@ -3840,13 +3893,20 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
     for name, digest in raw_hashes.items():
         if records.get(name, {}).get("raw_sha256") != digest:
             raise PickupError("raw predictions have no matching host measurement receipt")
+    if checkout_plan is not None:
+        receipt, _, receipt_sha256 = v16_adoption.host_measurement(job_dir, package)
+        if records.get("jevbench") != receipt:
+            raise PickupError("v1.6 checkout needs the original host measurement receipt")
+        inputs.update(checkout_offer_id=checkout_plan["offerId"], host_receipt_sha256=receipt_sha256)
     prior = state.get("official_measurement")
     if isinstance(prior, dict) and prior.get("inputs") == inputs:
         if draw_rows is not None:
-            problem = v18_scoring_result_problem((prior.get("aggregates") or {}).get("jevbench"), draw_rows)
+            problem = scoring_problem((prior.get("aggregates") or {}).get("jevbench"), draw_rows)
             if problem:
                 raise measurement_dispatch.OperationalHold(problem)
         return prior
+    if cached_checkout:
+        raise PickupError("stored checkout scoring inputs changed")
     if "v16_scoring_continuation" in state:
         raise PickupError("stored v1.6 continuation score has stale inputs")
     aggregates = {}
@@ -3869,7 +3929,7 @@ def score_measurement(rid: str, job_dir: Path, *, continuation: dict[str, Any] |
         except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             raise PickupError("official isolated recomputation failed") from exc
         if draw_rows is not None and name == "jevbench":
-            problem = v18_scoring_result_problem(output, draw_rows)
+            problem = scoring_problem(output, draw_rows)
             if problem:
                 raise measurement_dispatch.OperationalHold(problem)
         if output.get("system_key") != meta["system_key"]:
@@ -3959,6 +4019,81 @@ def continue_v16_scoring(rid: str, manifest: Path, review: Path) -> dict[str, An
                                      "retries": hold_retries(state, V16_SCORED_HOLD), "at": iso(utcnow())}
         write_score_measurement(job, state, score)
     return binding
+
+
+def score_v16_publication(rid: str, manifest: Path, manifest_sha256: str,
+                          work_receipt: Path, work_sha256: str) -> dict[str, str]:
+    """Score the public row from the same raw receipt as the paid checkout."""
+    import official_scoring_v16
+    import v16_adoption
+
+    rid = request_id(rid)
+    row = load_row(rid)
+    if not row or row.get("stripe_mode") != "live" or row.get("synthetic_test") is not False \
+            or row.get("visibility") != "public" or not row.get("result_delivered_at") \
+            or row.get("refund_id") or row.get("refund_decision"):
+        raise PickupError("publication requires a delivered public checkout order")
+    job = job_directory(rid, JOB_ROOT)
+    checkout = score_measurement(rid, job, cached_checkout=True)
+    inputs = checkout["inputs"]
+    manifest_pin = v16_adoption.scoring_reference(job, manifest)
+    work_pin = v16_adoption.scoring_reference(job, work_receipt)
+    if manifest_pin["sha256"] != manifest_sha256 or work_pin["sha256"] != work_sha256:
+        raise PickupError("publication references differ from the supplied pins")
+    work = load_json_file(work_receipt, 10_000, expected_sha256=work_sha256)
+    if set(work) != {"raw_sha256", "review_sha256", "throughput_constant", "active_parameters_b", "basis"} \
+            or work["raw_sha256"] != inputs["raw_hashes"]["jevbench"] \
+            or work["review_sha256"] != inputs["review_sha256"]:
+        raise PickupError("publication work receipt differs from the checkout measurement and review")
+    publication = official_scoring_v16.pins(["jevbench"], manifest)
+    original_profile = inputs["official_methods"]["profiles"]["jevbench"]
+    public_profile = publication["profiles"]["jevbench"]
+    if publication["manifest_sha256"] != manifest_sha256 \
+            or {k: v for k, v in public_profile.items() if k not in ("files", "decision_limit", "cost_policy")} \
+            != {k: v for k, v in original_profile.items() if k != "files"} \
+            or {k: v for k, v in public_profile["files"].items() if k != "score_v17.py"} != original_profile["files"] \
+            or public_profile["files"].get("reference-params.json", {}).get("sha256") != V18_GPU_REFERENCE_SHA256:
+        raise PickupError("publication profile changes frozen checkout references")
+    problem = v18_scoring_pin_problem(publication)
+    if problem:
+        raise PickupError(problem)
+
+    state = load_state(rid)
+    package = v16_adoption.selected(job, state)
+    _, raw, receipt_sha = v16_adoption.host_measurement(job, package)
+    if receipt_sha != inputs["host_receipt_sha256"]:
+        raise PickupError("publication raw receipt differs from checkout")
+    metadata = load_json_file(job / "trusted-runner/MEASUREMENT-META.json", 100_000,
+                              expected_sha256=inputs["metadata_sha256"])["jevbench"]
+    try:
+        output = official_scoring_v16.run("jevbench", raw, metadata, publication, manifest=manifest,
+                                          publication_work=work)
+    except (OSError, ValueError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
+        raise PickupError("isolated publication scoring failed") from exc
+    problem = v18_scoring_result_problem(output, package[1]["profile"]["inputs"]["jevbench"]["count"])
+    if problem:
+        raise PickupError(problem)
+    if checkout_v16_result_problem(output, package[1]["profile"]["inputs"]["jevbench"]["count"]) \
+            or output["system_key"] != checkout["aggregates"]["jevbench"]["system_key"]:
+        raise PickupError("publication result failed independent verification")
+
+    result = {"request_id": rid, "verdict": "PASS", "checkout_offer_id": inputs["checkout_offer_id"],
+              "checkout_profile_sha256": inputs["official_methods"]["manifest_sha256"],
+              "publication_profile_sha256": manifest_sha256, "work_sha256": work_sha256,
+              "host_receipt_sha256": receipt_sha, "raw_sha256": inputs["raw_hashes"]["jevbench"],
+              "aggregate": output}
+    target = job / "results/OFFICIAL-PUBLICATION-SCORES.json"
+    with cycle_lock(blocking=True):
+        if score_measurement(rid, job, cached_checkout=True) != checkout \
+                or v16_adoption.scoring_reference(job, work_receipt) != work_pin \
+                or v16_adoption.scoring_reference(job, manifest) != manifest_pin:
+            raise PickupError("publication inputs changed before commit")
+        if target.exists():
+            if load_json_file(target, 2_000_000) != result:
+                raise PickupError("a different publication score is already recorded")
+        else:
+            atomic_write(target, json.dumps(result, indent=2, allow_nan=False) + "\n")
+    return {"verdict": "PASS", "publication_sha256": sha256_file(target)}
 
 
 def bind_raw_receipts(cited: dict[str, str], raw_hashes: dict[str, str], raw_paths: dict[str, str] | None = None) -> dict[str, str]:
@@ -4253,8 +4388,20 @@ def measured_result_message(row: dict[str, Any], summary: dict[str, Any]) -> tup
     public order, mailed as soon as it is verified, before the release train. Scores only, no rank or placement;
     the public row follows in the next release. Same subject as result_message, so one result mail per order."""
     rid = request_id(row.get("id"))
-    lines = [f"{BENCHMARK_NAMES[item['benchmark']]} {item['version']}: score {item['score']:.2f}"
-             for item in summary["results"]]
+    lines = []
+    for item in summary["results"]:
+        benchmark = BENCHMARK_NAMES[item["benchmark"]]
+        model = f"{item['checkout_model']} — " if "checkout_model" in item else ""
+        lines.append(f"{model}{benchmark} {item['version']}: score {item['score']:.2f}")
+        if "checkout_axes" in item:
+            axes = item["checkout_axes"]
+            lines.append("Scores by axis: " + ", ".join(
+                f"{name.capitalize()} {axes[name]:.2f}"
+                for name in ("intelligence", "calibration", "speed", "cost")))
+        if "checkout_cost" in item:
+            basis = item["checkout_cost"]["basis"]
+            rate = item["checkout_cost"]["usd_per_1000"]
+            lines.append(f"Cost used in the score: USD {rate:.6g} per 1,000 decisions ({basis}).")
     boards = ", ".join(dict.fromkeys(item["public_url"] for item in summary["results"]))
     body = fill_template(read_template("autopickup-result-measured-template.txt"),
                          {"ORDER_REF": order_ref(rid), "RESULT_LINES": "\n".join(lines), "LEADERBOARD": boards})
@@ -4282,8 +4429,9 @@ def deliver_measured_first(row: dict[str, Any], state: dict[str, Any], summary: 
         raise PickupError("pinned measured result differs from the current verification; explicit reconciliation required")
     if row.get("delivery_email_status") != "sent":
         subject, body = measured_result_message(row, pinned)
+        mail_options = {"standard_window": True} if pinned.get("checkout_offer_id") else {}
         if not send_tracked_mail(row, state, "result_mail", "delivery_email_status", subject, body, effects, now,
-                                 extra_guard=RESULT_DELIVERY_GUARD):
+                                 extra_guard=RESULT_DELIVERY_GUARD, **mail_options):
             return
         row = load_row(rid) or row
     if record_measured_delivery(row, state, pinned, now) and (load_row(rid) or {}).get("status") == "refund_due":
@@ -4310,7 +4458,8 @@ def measured_lines(summary: object) -> list[tuple]:
     if not isinstance(results, list):
         return []
     return [(item.get("benchmark"), item.get("version"), item.get("score"), item.get("system_key"),
-             item.get("public_url")) for item in results if isinstance(item, dict)]
+             item.get("public_url"), item.get("checkout_cost"), item.get("checkout_model"), item.get("checkout_axes"))
+            for item in results if isinstance(item, dict)]
 
 
 RESULT_DELIVERY_GUARD = (
@@ -4326,6 +4475,12 @@ def record_measured_delivery(row: dict[str, Any], state: dict[str, Any], summary
     subject, _ = measured_result_message(row, summary)
     mail_step = step(state, "result_mail")
     sent_at = parse_ts(mail_step.get("sent_at"))
+    if summary.get("checkout_offer_id"):
+        paid = parse_ts(row.get("paid_at"))
+        sends = audited_sends(str(row.get("email") or ""), subject)
+        if paid is None or len(sends) != 1 or sends[0] < paid:
+            raise PickupError("checkout delivery requires one exact paid-order sent audit")
+        sent_at = sends[0]
     if sent_at is None:
         sent_at = mail_sent_at(str(row.get("email") or ""), subject,
                                parse_ts(mail_step.get("last_attempt_at"))) or now
@@ -4340,6 +4495,7 @@ def record_measured_delivery(row: dict[str, Any], state: dict[str, Any], summary
         assignments += ", status='refund_due', refund_reason='sla_48h_payment', refund_status=NULL"
     return update_row(rid, assignments,
                       "status IN ('paid','review_passed') AND customer_hold_started_at IS NULL "
+                      "AND refund_id IS NULL AND refund_decision IS NULL "
                       "AND delivery_email_status='sent' AND result_delivered_at IS NULL")
 
 
@@ -5082,11 +5238,92 @@ def handoff_v16_delivery_reconciliation(row: dict[str, Any], state: dict[str, An
         finish_ok(state, step_name, now, **({"entry": entry} if entry is not None else {}))
 
 
+def advance_v16_checkout_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path,
+                                  effects: Effects, now: datetime) -> bool:
+    """Deliver the purchased score. Text Release verifies its own publication result."""
+    saved_score = state.get("official_measurement") or {}
+    offer_id = (saved_score.get("inputs") or {}).get("checkout_offer_id")
+    if not offer_id:
+        return False
+    if row.get("status") not in ("paid", "review_passed") or row.get("stripe_mode") != "live" \
+            or row.get("synthetic_test") is not False or active_hold(row) or row.get("refund_id") \
+            or row.get("refund_decision") or isinstance(state.get("native_owner"), dict):
+        return True
+    rid = request_id(row.get("id"))
+    try:
+        if not row.get("result_delivered_at"):
+            subject = f"Benchmark Heaven evaluation order {order_ref(rid)}: your result"
+            sends = audited_sends(str(row.get("email") or ""), subject)
+            if sends and (len(sends) != 1 or not state.get("measured_first")):
+                raise PickupError("prior checkout mail requires reconciliation")
+            # An audited acceptance remains recoverable after the deadline.
+            if not (sends or row.get("delivery_email_status") == "sent" or gate(rid)[0]):
+                return True
+            scored = score_measurement(rid, job_dir, cached_checkout=True)
+            generation = scored["inputs"]["generation"]
+            if scored.get("verdict") != "PASS" or scored.get("request_id") != rid or saved_score != scored \
+                    or state.get("v16_official_measurements", {}).get(generation) != scored \
+                    or load_json_file(job_dir / "results/OFFICIAL-SCORES.json", 2_000_000) != scored:
+                raise PickupError("checkout score differs from the verified host record")
+            output = scored["aggregates"]["jevbench"]
+            metadata = load_json_file(job_dir / "trusted-runner/MEASUREMENT-META.json", 100_000,
+                                      expected_sha256=scored["inputs"]["metadata_sha256"])
+            basis = ("public tariff" if metadata["jevbench"]["system"].get("price_kind") == "public"
+                     else "base-model estimate")
+            axes = {name: finite_number(output["aggregate"]["axes"][name])
+                    for name in ("intelligence", "calibration", "speed", "cost")}
+            summary = {"outcome": "delivered", "visibility": "public", "checkout_offer_id": offer_id,
+                       "results": [{"benchmark": "jevbench", "version": "v1.6 checkout", "score": output["score"],
+                                    "system_key": output["system_key"], "public_url": SITE + "/jev-models",
+                                    "checkout_cost": {"basis": basis,
+                                                      "usd_per_1000": output["aggregate"]["cost"]["usd_per_1000"]},
+                                    "checkout_model": card_identity(row)[1], "checkout_axes": axes}]}
+            if sends and row.get("delivery_email_status") != "sent":
+                if state.get("measured_summary") != summary:
+                    raise PickupError("audited checkout mail differs from the saved checkout result")
+                update_row(rid, "delivery_email_status='sent'",
+                           "status IN ('paid','review_passed') AND refund_id IS NULL AND refund_decision IS NULL")
+                row = load_row(rid) or row
+                if row.get("delivery_email_status") != "sent":
+                    return True
+            deliver_measured_first(row, state, summary, effects, now)
+            row = load_row(rid) or row
+            if row.get("result_delivered_at") and (state.get("operational_hold") or {}).get("reason") == V16_DELIVERY_SCORING_HOLD:
+                state.pop("operational_hold", None)
+                save_state(state)
+    except (PickupError, OSError, ValueError, KeyError, TypeError, measurement_dispatch.OperationalHold):
+        handoff_v16_delivery_reconciliation(row, state, effects, now)
+        return True
+    if not row.get("result_delivered_at"):
+        return True
+    name = "v16_checkout_release_handoff"
+    if not step_due(state, name, now):
+        return False
+    evidence = job_dir / "results/OFFICIAL-SCORES.json"
+    begin_attempt(state, name, now)
+    try:
+        posted = effects.board(
+            f"Paid text order {order_ref(rid)} has an audited checkout delivery. Use score-v16-publication with "
+            f"the paired profile and reviewed work receipt. Checkout evidence: {evidence}.",
+            "jevbench-add-requests-20260919", thread=BOARD_HANDOFF_THREAD, kind="handoff")
+    except (OSError, subprocess.SubprocessError):
+        posted = False
+    if posted:
+        entry = board_entry_id(effects)
+        finish_ok(state, name, now, **({"entry": entry} if entry is not None else {}))
+    else:
+        finish_fail(state, name, "board_post_failed")
+    return True
+
+
 def advance_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path, effects: Effects, now: datetime) -> None:
     rid = request_id(row.get("id"))
     if rid == native_owner.STRANDS_E2B_ORDER:
         # This order delivers via the reviewed customer-only operator. Public
         # finalization and announcements require a separate release decision.
+        return
+
+    if advance_v16_checkout_delivery(row, state, job_dir, effects, now):
         return
 
     if "v16_profile_admission" in state and row.get("release_status") == "verified" \
@@ -8597,6 +8834,12 @@ def main(argv: list[str] | None = None) -> int:
         scoring_parser.add_argument("--manifest", type=Path, required=True)
         if name == "continue-v16-scoring":
             scoring_parser.add_argument("--review", type=Path, required=True)
+    publication = sub.add_parser("score-v16-publication")
+    publication.add_argument("request_id")
+    publication.add_argument("--manifest", type=Path, required=True)
+    publication.add_argument("--manifest-sha256", required=True)
+    publication.add_argument("--work-receipt", type=Path, required=True)
+    publication.add_argument("--work-sha256", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "cycle":
@@ -8648,6 +8891,10 @@ def main(argv: list[str] | None = None) -> int:
             binding = continue_v16_scoring(args.request_id, args.manifest, args.review)
             print(json.dumps({"generation": binding["generation"], "binding_sha256": v16_adoption.binding_sha256(binding),
                               "verdict": "PASS"}, sort_keys=True))
+            return 0
+        if args.command == "score-v16-publication":
+            print(json.dumps(score_v16_publication(args.request_id, args.manifest, args.manifest_sha256,
+                                                   args.work_receipt, args.work_sha256), sort_keys=True))
             return 0
         if args.command == "status":
             rid = request_id(args.request_id)

@@ -197,6 +197,137 @@ class ScoringContinuationTests(unittest.TestCase):
         with self.assertRaisesRegex(pickup.PickupError, "raw scorer input changed"):
             pickup.verify_result(self.row, self.job, verified, effects)
 
+    def test_paid_checkout_delivers_the_frozen_checkout_score_once(self):
+        refs = self.root / "refs"
+        manifest_data = json.loads(self.manifest.read_text())
+        profile = manifest_data["profiles"]["jevbench"]
+        del profile["decision_limit"], profile["cost_policy"], profile["files"]["score_v17.py"]
+        scorer = refs / "score_v16.py"
+        scorer.write_text("# synthetic, never executed\n")
+        profile["files"][scorer.name] = pin(scorer)
+        checkout = write(self.root / "checkout-profile.json", manifest_data)
+        state = pickup.load_state(RID)
+        admission_path = self.job / "review/V16-PROFILE-ADMISSION.json"
+        admission = json.loads(admission_path.read_text())
+        admission["references"]["scoring"] = checkout
+        admission_pin = write(admission_path, admission)
+        independent = write(self.job / "review/V16-PROFILE-REVIEW.json", {
+            "verdict": "ACCEPTED", "reviewer_engine": "claude", "admission_sha256": admission_pin["sha256"]
+        })
+        state["v16_profile_admission"].update(receipt_sha256=admission_pin["sha256"],
+                                             independent_review_sha256=independent["sha256"])
+        gate = state["source_review_gate"]
+        methods = profiles.official_scoring.pins(["jevbench"], checkout["path"])
+        gate["source_pins"]["official_methods"] = methods
+        review = gate["review_result"]
+        review["source_pins"]["official_methods"] = methods
+        gate["review_sha256"] = write(self.job / "review/CODE-REVIEW.md", review)["sha256"]
+        write(self.job / "review/GATE.json", gate)
+        pickup.save_state(state)
+        offer_id = "1" * 64
+        expires = int(pickup.utcnow().timestamp()) + 3600
+        self.row.update(visibility="public", access_type="open_weights", email="synthetic@example.invalid",
+                        model_name="Synthetic v2", ranked_checkout_offer={"id": offer_id, "mode": "scores_only", "expiresAt": expires},
+                        delivery_email_status="not_due")
+        bindings = {"mode": "scores_only", "expiresAt": expires, "synthetic": False,
+                    "drawRelease": GENERATION, "scoringProfileSha256": checkout["sha256"],
+                    "drawFreezeSha256": admission["references"]["freeze"]["sha256"],
+                    "scoringEligibilityReceiptSha256": "2" * 64}
+        registry = pickup.STATE_ROOT / "config/text-offer-bindings.json"
+        write(registry, {offer_id: bindings})
+        now = pickup.utcnow()
+        sent = []
+        effects = Mock(spec=pickup.Effects, dry_run=True, last_board_entry=1)
+        effects.board.return_value = True
+
+        def offline(benchmark, raw, meta, expected, *, manifest):
+            self.assertEqual((benchmark, raw, expected, manifest), ("jevbench", self.raw, methods, checkout["path"]))
+            return {"system_key": "synthetic", "score": 80.0, "aggregate": {
+                "status": {"status": "complete", "rows": 1500, "missing": 0},
+                "full_coverage": True, "v16": {"n_items": 1500},
+                "cost": {"usd_per_1000": 0.03, "common_basis": {"n_items": 1499}},
+                "axes": dict.fromkeys(("intelligence", "calibration", "speed", "cost"), 80.0),
+                "scores": {"A": 80.0},
+            }}
+
+        def db_update(_, assignments, guard="TRUE"):
+            if assignments == "delivery_email_status='sent'":
+                self.row["delivery_email_status"] = "sent"
+            elif assignments.startswith("result_delivered_at="):
+                self.row["result_delivered_at"] = now.isoformat()
+            return True
+
+        def email(*args, **kwargs):
+            sent.append(now)
+            return True, ""
+
+        effects.mail.side_effect = email
+        with patch.object(adoption.official_scoring, "run", side_effect=offline) as score, \
+                patch.multiple(pickup, SHARE_ROOT=Path(__file__).parent, update_row=Mock(side_effect=db_update),
+                               stage_transactional_mail=Mock(return_value="synthetic-envelope"),
+                               audited_sends=Mock(side_effect=lambda *_: sent)):
+            self.assertEqual(pickup.evaluate_v16_generation(RID, self.job, self.row), 0)
+            score.assert_called_once()
+            state = pickup.load_state(RID)
+            measured = state["official_measurement"]
+            self.assertEqual(measured["inputs"]["checkout_offer_id"], offer_id)
+            self.assertEqual(measured["inputs"]["host_receipt_sha256"], self.receipt["sha256"])
+            self.assertNotIn("decision_limit", measured["aggregates"]["jevbench"]["aggregate"])
+
+            # A stale saved offer or changed receipt cannot stage an outbound envelope.
+            write(registry, {offer_id: {**bindings, "scoringProfileSha256": "f" * 64}})
+            pickup.advance_delivery(self.row, state, self.job, effects, now)
+            effects.mail.assert_not_called()
+            pickup.stage_transactional_mail.assert_not_called()
+            write(registry, {offer_id: bindings})
+            receipt_path = Path(self.receipt["path"])
+            original_receipt = receipt_path.read_bytes()
+            receipt_path.write_bytes(original_receipt + b"\n")
+            pickup.advance_delivery(self.row, pickup.load_state(RID), self.job, effects, now)
+            effects.mail.assert_not_called()
+            receipt_path.write_bytes(original_receipt)
+
+            for _ in range(2):
+                pickup.advance_delivery(self.row, pickup.load_state(RID), self.job, effects, now)
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(self.row["result_delivered_at"], now.isoformat())
+            pickup.stage_transactional_mail.assert_called_once()
+            effects.mail.assert_called_once()
+            self.assertTrue(effects.mail.call_args.kwargs["standard_window"])
+            body = effects.mail.call_args.args[2]
+            persisted_summary = pickup.load_state(RID)["measured_summary"]
+            _, retry_body = pickup.measured_result_message(self.row, persisted_summary)
+            self.assertEqual(body, retry_body)
+            self.assertIn("Synthetic v2 — JevBench v1.6 checkout: score 80.00", body)
+            self.assertIn("Intelligence 80.00, Calibration 80.00, Speed 80.00, Cost 80.00", body)
+            self.assertIn("Placements are provisional until the release review.", body)
+            self.assertIn("base-model estimate", body)
+            self.assertEqual(sum(call.kwargs.get("kind") == "handoff" for call in effects.board.call_args_list), 1)
+            score.assert_called_once()  # delivery revalidates the original score and does not rescore
+
+    def test_checkout_waits_for_temporary_mail_gate_or_hands_off_before_deadline(self):
+        now = pickup.utcnow()
+        retry = now.replace(microsecond=0) + timedelta(hours=12)
+        state = pickup.load_state(RID)
+        effects = Mock(spec=pickup.Effects, dry_run=True)
+        effects.mail.return_value = (False, "gate_refused")
+        effects.last_refusal = {"class": "temporary", "reason": "weekend", "recheck_at": retry.isoformat()}
+        with patch.multiple(pickup, update_row=Mock(return_value=True),
+                            stage_transactional_mail=Mock(return_value="fixture-envelope")):
+            self.assertFalse(pickup.send_tracked_mail(
+                self.row, state, "result_mail", "delivery_email_status", "fixture", "fixture",
+                effects, now, standard_window=True))
+            step = pickup.step(state, "result_mail")
+            self.assertEqual(step["attempts"], 0)
+            self.assertEqual(pickup.parse_ts(step["next_at"]), retry)
+            self.assertTrue(effects.mail.call_args.kwargs["standard_window"])
+            effects.last_refusal["recheck_at"] = (now + timedelta(hours=55)).isoformat()
+            with self.assertRaisesRegex(pickup.PickupError, "owner reconciliation"):
+                pickup.send_tracked_mail(
+                    self.row, state, "result_mail", "delivery_email_status", "fixture", "fixture",
+                    effects, retry, standard_window=True)
+            self.assertEqual(step["status"], "exhausted")
+
     def test_first_delivery_uses_exact_recomputed_result_and_rejects_stale_method(self):
         output = self.adapter_output()
         with patch.object(adoption.official_scoring, "run", return_value=output):
