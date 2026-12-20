@@ -6253,6 +6253,26 @@
           }
         ]
       },
+      "starlord-4b-v2.6-evod-preview": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/vincentjinchuan/Starlord-4B-v2.6-EVoD-preview/blob/757b3a068eb5fdd9ad4425e509c6a0ddfe97a143/README.md",
+            "fact": "Qwen3.5-4B backbone with adaptive-depth candidate readout, selective thinking and two rank-16 LoRA adapters."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/vincentjinchuan/Starlord-4B-v2.6-EVoD-preview/blob/757b3a068eb5fdd9ad4425e509c6a0ddfe97a143/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration backbone, bfloat16."
+          }
+        ]
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
