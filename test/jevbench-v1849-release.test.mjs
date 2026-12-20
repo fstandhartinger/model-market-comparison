@@ -34,7 +34,7 @@ test('v1.8.49 appends Starlord-4B-v2.6-EVoD-preview on d1216 while preserving v1
 test('v1.8.49 row retains d1216 coverage, cost estimate, 10-second count, priority flags, and breakdown floors', () => {
   assert.deepEqual(E2_NEW_KEYS, ['starlord-4b-v2.6-evod-preview']);
   const expectedCosts = {
-    'starlord-4b-v2.6-evod-preview': 0.10618265656335153,
+    'starlord-4b-v2.6-evod-preview': 0.03759698,
   };
   const expectedOver10 = {
     'starlord-4b-v2.6-evod-preview': 2,
@@ -51,6 +51,9 @@ test('v1.8.49 row retains d1216 coverage, cost estimate, 10-second count, priori
       assert.equal(row.speed.n, 1500);
       assert.equal(row.decision_limit.n_over_limit, expectedOver10[key]);
       assert.ok(Math.abs(row.cost.usd_per_1000 - expectedCosts[key]) < 1e-12, `${key}: ${row.cost.usd_per_1000}`);
+      assert.equal(row.cost.kind, 'estimate');
+      assert.ok(Math.abs(row.cost.gpu_time_usd_per_1000 - 0.10618265656335153) < 1e-12);
+      assert.equal(row.cost.usd_per_1000, Math.min(row.cost.list_usd_per_1000, row.cost.gpu_time_usd_per_1000));
       assert.equal(row.paid_fast_lane, true);
       assert.equal(row.priority_run, true);
       assert.equal(row.api_flag, false);

@@ -1,9 +1,9 @@
 {
   "G_med": 38.35917203971012,
   "draw": "v1.6-regular-20261216",
-  "source_sha256": "cff84086903d0819a44b47c5402c8c7075ae1cdc640b48f1372187811017f32d",
+  "source_sha256": "c4c905a0a750c7c6b2bac552277190fe89b45d1eedcad3179dddd31ff9251d80",
   "sources": {
-    "starlord-4b-v2.6-evod-preview": "cff84086903d0819a44b47c5402c8c7075ae1cdc640b48f1372187811017f32d"
+    "starlord-4b-v2.6-evod-preview": "c4c905a0a750c7c6b2bac552277190fe89b45d1eedcad3179dddd31ff9251d80"
   },
   "systems": [
     {
@@ -12,7 +12,7 @@
       "author": "vincentjinchuan",
       "axes": {
         "calibration": 81.72233708227039,
-        "cost": 39.21839239987832,
+        "cost": 52.74541115909323,
         "intelligence": 54.77291020450782,
         "speed": 74.83417499123433
       },
@@ -55,24 +55,26 @@
       "capability": 68.2476236433891,
       "composite_ci95": {
         "A": [
-          34.355023988222214,
-          36.209903539102854
+          61.45042510131784,
+          65.12144375170017
         ],
         "B": [
-          33.64434498236907,
-          36.21326778927995
+          58.897947463298685,
+          63.77018750835687
         ],
         "C": [
-          24.088569278444375,
-          35.017471225203984
+          43.100253820024044,
+          62.97181888116693
         ]
       },
       "cost": {
-        "basis": "JevBench v1.8 GPU-time estimate for adaptive thinking. Small Qwen 4B reference (61,525 tokens/s, RTX PRO 6000 at USD 1.5235/h and 70% utilization, USD 0.009826/M). On Verda A100, 1,067 requests with zero generated tokens served 1,069,436 input tokens in 89.95 seconds. Applied that within-run input rate to 1363.28 seconds across 1,500 requests, or 16,208,938 single-read equivalent tokens, for USD 0.106183 per 1,000 decisions.",
+        "basis": "JevBench v1.8 GPU-time estimate for adaptive thinking. Small Qwen 4B reference (61,525 tokens/s, RTX PRO 6000 at USD 1.5235/h and 70% utilization, USD 0.009826/M). On Verda A100, 1,067 requests with zero generated tokens served 1,069,436 input tokens in 89.95 seconds. Applied that within-run input rate to 1363.28 seconds across 1,500 requests, or 16,208,938 single-read equivalent tokens, for USD 0.106183 per 1,000 decisions. The frozen Qwen/Qwen3.5-4B list-price estimate uses USD 0.03/M input and USD 0.15/M output on measured usage, or USD 0.037597 per 1,000 decisions. The lower estimate is used.",
         "common_basis": null,
+        "gpu_time_usd_per_1000": 0.10618265656335153,
         "kind": "estimate",
+        "list_usd_per_1000": 0.03759698,
         "usage_estimated_rows": 0,
-        "usd_per_1000": 0.10618265656335153
+        "usd_per_1000": 0.03759698
       },
       "decision_limit": {
         "limit_s": 10,
@@ -83,7 +85,7 @@
         "speed_n": 1500,
         "treatment": "share"
       },
-      "disclosure": "Measured on a Verda A100 using the submitted BF16 adaptive-depth service, with CUDA graphs and selective thinking. Returned 1,500 responses, two beyond 10 seconds. Thinking generated 89,690 tokens across 433 requests. Estimate: USD 0.106183 per 1,000 decisions, based on measured request time and the no-generation path's input throughput under the standard Qwen 4B cost model. The author's submitted JevBench profile applies a 0.801 confidence floor to every yes/no decision. This preserves the preferred answer and moves it beyond the benchmark's 0.80 abstention threshold. The author reports using JevBench's public split for evaluation and tuning. Intelligence before equating was 69.33 on public controls and 40.21 on sealed items, with a draw-specific gap adjustment factor of 1.00.",
+      "disclosure": "Measured on a Verda A100 using the submitted BF16 adaptive-depth service, with CUDA graphs and selective thinking. Returned 1,500 responses, two beyond 10 seconds. Thinking generated 89,690 tokens across 433 requests. Estimated cost: USD 0.037597 per 1,000 decisions, using the lower of the frozen Qwen3.5-4B list-price estimate (USD 0.037597) and the work-adjusted GPU-time estimate (USD 0.106183). The author's submitted JevBench profile applies a 0.801 confidence floor to every yes/no decision. This preserves the preferred answer and moves it beyond the benchmark's 0.80 abstention threshold. The author reports using JevBench's public split for evaluation and tuning. Intelligence before equating was 69.33 on public controls and 40.21 on sealed items, with a draw-specific gap adjustment factor of 1.00.",
       "display": "Starlord-4B-v2.6-EVoD-preview",
       "endpoint_kind": "gpu",
       "full_coverage": true,
@@ -187,7 +189,7 @@
           }
         }
       },
-      "jevbench_score": 35.48318188437266,
+      "jevbench_score": 63.67841796533873,
       "key": "starlord-4b-v2.6-evod-preview",
       "licence": "CC BY-NC-ND 4.0",
       "listing": "ranked",
@@ -200,9 +202,9 @@
       "ranks": {},
       "repo": "https://huggingface.co/vincentjinchuan/Starlord-4B-v2.6-EVoD-preview",
       "scores": {
-        "A": 35.48318188437266,
-        "B": 35.11119386586513,
-        "C": 29.57002486750342
+        "A": 63.67841796533873,
+        "B": 61.672941686033624,
+        "C": 53.06661642956075
       },
       "speed": {
         "adjustment": "x2 + 0.15 s (assumption, not measured)",
@@ -1017,16 +1019,16 @@
           ],
           "composite": {
             "A": [
-              34.355023988222214,
-              36.209903539102854
+              61.45042510131784,
+              65.12144375170017
             ],
             "B": [
-              33.64434498236907,
-              36.21326778927995
+              58.897947463298685,
+              63.77018750835687
             ],
             "C": [
-              24.088569278444375,
-              35.017471225203984
+              43.100253820024044,
+              62.97181888116693
             ]
           },
           "seed": 16
@@ -1109,11 +1111,11 @@
         "set": "S+P"
       },
       "views": {
-        "Balanced 33:33:33": 32.31360406269578,
-        "Emphasis on Accuracy 60:20:20": 32.853521619595796,
-        "Emphasis on Cost 20:20:60": 28.452761241511965,
-        "Emphasis on Speed 20:60:20": 36.68911054234519,
-        "Intelligence only": 33.69809753527468
+        "Balanced 33:33:33": 59.3130664897261,
+        "Emphasis on Accuracy 60:20:20": 57.40958191538668,
+        "Emphasis on Cost 20:20:60": 56.49904895247218,
+        "Emphasis on Speed 20:60:20": 64.67901024992285,
+        "Intelligence only": 54.772910204507816
       }
     }
   ]
