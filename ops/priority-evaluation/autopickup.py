@@ -4396,7 +4396,8 @@ def measured_result_message(row: dict[str, Any], summary: dict[str, Any]) -> tup
         if "checkout_axes" in item:
             axes = item["checkout_axes"]
             lines.append("Scores by axis: " + ", ".join(
-                f"{name.capitalize()} {value:.2f}" for name, value in axes.items()))
+                f"{name.capitalize()} {axes[name]:.2f}"
+                for name in ("intelligence", "calibration", "speed", "cost")))
         if "checkout_cost" in item:
             basis = item["checkout_cost"]["basis"]
             rate = item["checkout_cost"]["usd_per_1000"]

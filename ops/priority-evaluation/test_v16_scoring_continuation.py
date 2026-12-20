@@ -295,6 +295,9 @@ class ScoringContinuationTests(unittest.TestCase):
             effects.mail.assert_called_once()
             self.assertTrue(effects.mail.call_args.kwargs["standard_window"])
             body = effects.mail.call_args.args[2]
+            persisted_summary = pickup.load_state(RID)["measured_summary"]
+            _, retry_body = pickup.measured_result_message(self.row, persisted_summary)
+            self.assertEqual(body, retry_body)
             self.assertIn("Synthetic v2 — JevBench v1.6 checkout: score 80.00", body)
             self.assertIn("Intelligence 80.00, Calibration 80.00, Speed 80.00, Cost 80.00", body)
             self.assertIn("Placements are provisional until the release review.", body)
