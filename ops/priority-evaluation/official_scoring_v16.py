@@ -58,7 +58,7 @@ def validate_meta(benchmark, meta):
         raise ValueError('invalid official image endpoint kind')
 
 
-def run(benchmark, raw, meta, expected_pins, *, manifest=None):
+def run(benchmark, raw, meta, expected_pins, *, manifest=None, publication_work=None):
     validate_meta(benchmark, meta)
     current = pins(list(expected_pins['profiles']), manifest)
     if current != expected_pins:
@@ -68,7 +68,8 @@ def run(benchmark, raw, meta, expected_pins, *, manifest=None):
         scratch = Path(tmp)
         # Snapshot evaluator-writable raw bytes. The scorer sees no sibling files or RESULT.
         shutil.copyfile(raw, scratch / 'raw.jsonl')
-        (scratch / 'meta.json').write_text(json.dumps(meta, allow_nan=False))
+        scoring_meta = meta if publication_work is None else {**meta, 'publication_work': publication_work}
+        (scratch / 'meta.json').write_text(json.dumps(scoring_meta, allow_nan=False))
         argv = ['/usr/bin/bwrap', '--die-with-parent', '--new-session', '--unshare-all',
                 '--tmpfs', '/', '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin',
                 '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',

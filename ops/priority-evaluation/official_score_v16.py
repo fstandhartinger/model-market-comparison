@@ -67,6 +67,47 @@ def jevbench(meta, raw, refs):
     return {'system_key': meta['system_key'], 'score': row['scores']['A'], 'aggregate': aggregate}
 
 
+def nonnegative_number(value):
+    return type(value) in (int, float) and math.isfinite(value) and value >= 0
+
+
+def publication_cost(system, rows, excluded, refs, work):
+    """Price both legs over the same reviewed work, including failed decisions."""
+    constant = work['throughput_constant']
+    if constant not in {'C_dense_gemma', 'C_dense_qwen', 'C_small', 'C_moe', 'C_moe_gemma', 'C_small_gemma'}:
+        raise ValueError('unknown publication architecture')
+    active_b = work['active_parameters_b']
+    rates = [system['price_in_per_m'], system['price_out_per_m']]
+    if not nonnegative_number(active_b) or active_b == 0 or not all(map(nonnegative_number, rates)):
+        raise ValueError('invalid publication architecture size or list rates')
+
+    table = json.loads((refs / 'reference-params.json').read_text())
+    scenario = table['scenarios']['c']
+    throughput = min(table['tok_s_max'], table[constant] / active_b)
+    common = [row for row in rows if (row.get('task_id') or row.get('id')) not in excluded]
+    usage = [row['usage'] for row in common]
+    columns = [[item.get(name) for item in usage] for name in ('input_tokens', 'output_tokens')]
+    if not all(nonnegative_number(value) for column in columns for value in column):
+        raise ValueError('missing token usage on the common publication cost basis')
+    totals = [sum(column) for column in columns]
+    list_cost = sum(tokens * rate for tokens, rate in zip(totals, rates)) / (1000 * len(common))
+
+    basis = work['basis']
+    if basis == 'input_output_tokens':
+        gpu_tokens = sum(totals)
+    elif basis == 'measured_work_tokens':
+        measured = [item.get('gpu_work_tokens') for item in usage]
+        if not all(map(nonnegative_number, measured)):
+            raise ValueError('missing measured GPU work on the common publication cost basis')
+        gpu_tokens = sum(measured)
+    else:
+        raise ValueError('invalid publication work basis')
+    gpu_cost = 1000 * gpu_tokens * scenario['usd_h'] / (3600 * scenario['load'] * throughput * len(common))
+    return {'list_usd_per_1000': list_cost, 'gpu_time_usd_per_1000': gpu_cost,
+            'usd_per_1000': min(list_cost, gpu_cost), 'common_basis': {'rule': 'common', 'n_items': len(common)},
+            'gpu_work_basis': basis}
+
+
 def jevbench_v16(meta, raw, refs, baseline):
     """One native entrant scored against the independently accepted cohort reference."""
     import os
@@ -109,10 +150,24 @@ def jevbench_v16(meta, raw, refs, baseline):
                     raise ValueError('missing valid native token usage')
     v.COST_BASIS = {'exclude': set(excluded), 'rule': cost.get('rule'),
                     'reference': cost.get('reference')}
+    scorer = v
+    published_cost = None
+    if (refs / 'score_v17.py').is_file():
+        if not all(nonnegative_number(row.get('latency_s')) for row in rows):
+            raise ValueError('publication scoring requires every raw request time')
+        published_cost = publication_cost(system, rows, set(excluded), refs, meta['publication_work'])
+        system['usd_per_1000_override'] = published_cost['usd_per_1000']
+        system['cost_basis'] = 'minimum of list price and GPU time on common rows'
+        os.environ['JEV_HARNESS'] = str(refs)
+        import score_v17
+        score_v17.CONFIG.update(limit=10, treatment='share')
+        scorer = score_v17
     key = meta['system_key']
-    result = v.score_release(gold, {key: system}, {key: rows}, B=1000, seed=16,
+    result = scorer.score_release(gold, {key: system}, {key: rows}, B=1000, seed=16,
                              workers=1, g_med_fixed=gm)
     row = result['systems'][0]
+    if published_cost is not None:
+        row['cost'].update(published_cost)
     if row['status']['status'] != 'complete' or not row['full_coverage'] \
             or row['cost'].get('common_basis') is None:
         raise ValueError('incomplete native v16 result')
