@@ -958,6 +958,9 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None, starlord_v24_repeat=False, starlord_4b_repeat=False, fin03=None):
     """One pod attempt; raises PodRunError on any step failure (teardown still runs)."""
     import starlord_4b_v24_runtime_supplement
+    import starlord_4b_v26_runtime_supplement as starlord_v26
+
+    exact_starlord_v26 = starlord_v26.active(job_dir or job, recipe)
     from scoped_native_topup import ScopedTopUp
 
     if getattr(runtime_preflight, 'supplemented', False):
@@ -1119,6 +1122,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             if placement and (hourly != placement['hourly_usd'] or pod.get('gpu_count') != placement['gpu_count']):
                 raise measurement_dispatch.OperationalHold('gpu_pod_quote_changed')
             provider.attach(reservation, job, pod_id, hourly)
+            if exact_starlord_v26:
+                starlord_v26.require_gpu(provider, pod_id)
             if starlord_4b_repeat:
                 starlord_4b_v24_runtime_supplement.require_repeat_gpu(provider, pod_id)
             if type(allocation_gate) is ScopedTopUp:
@@ -1245,6 +1250,12 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 state['runtime_supplement'] = starlord_4b_v24_runtime_supplement.build(provider, pod_id, context=context)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
+            if exact_starlord_v26:
+                if image != recipe["image"]:
+                    raise measurement_dispatch.OperationalHold("runtime_supplement_conflict")
+                state["runtime_supplement"] = starlord_v26.build(provider, pod_id)
+                image = state["runtime_supplement"]["effective_image"]
+                save_state()
             import vlx_decide_runtime_supplement
             if vlx_decide_runtime_supplement.active(job_dir or job, recipe):
                 # Fixed-order offline overlay of VLX-Decide-1.0-27B's recorded stack on the official torch 2.10.0+cu126 image:
@@ -1370,7 +1381,7 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
             save_state()
         # Optional trusted context holds the canonical custody lock across upload.
         with pre_upload_gate() if pre_upload_gate is not None else nullcontext():
-            if (starlord_v24_repeat or starlord_4b_repeat
+            if (starlord_v24_repeat or starlord_4b_repeat or exact_starlord_v26
                     or starlord_4b_v24_runtime_supplement.active(job_dir or job, recipe)):
                 provider.verify_cut(pod_id)
             if type(allocation_gate) is ScopedTopUp:
@@ -1631,6 +1642,10 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                 or getattr(provider, 'sealed_custody_ok', False) is not True):
             raise measurement_dispatch.OperationalHold(decisio.HOLD)
     validate_recipe(recipe, job_dir)
+    import starlord_4b_v26_runtime_supplement as starlord_v26
+    if starlord_v26.ORDER in (rid, Path(job_dir).name):
+        starlord_v26.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
+                             fallback_providers, runtime_preflight)
     import starlord_4b_v24_runtime_supplement as starlord_4b_v24
     exact_starlord_4b = starlord_4b_v24.ORDER in (rid, Path(job_dir).name)
     starlord_4b_repeat = not exact_starlord_4b and starlord_4b_v24.repeat_route(job_dir, recipe)
