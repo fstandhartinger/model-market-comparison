@@ -29,6 +29,10 @@ Persist all three token tiers as `input_per_1m_usd`, `cache_read_per_1m_usd`, an
 `output_per_1m_usd`. Do not leave cache pricing only in prose. In particular, the live row
 for `xiaomi/mimo-v2.5` is `$0.40 / $0.10 / $2.00`.
 
+**Update 2026-12-20.** The pricing table marks input-billed decision and embedding offers
+with a Model type badge and shows “No charge” for output. These offers are recorded in
+`skipped`. Unrecognised prices on chat rows still stop the refresh.
+
 ## Hosting metadata
 
 TensorX states that the service runs on EU-sovereign infrastructure, with Dublin, Helsinki,
@@ -38,13 +42,11 @@ therefore explicit provider evidence rather than an inference from company headq
 ## Refresh check
 
 After refreshing, verify that the count of included rows remains the total table count minus
-embedding-only rows and that every included model has numeric input, cache-read, and output
-prices:
+skipped rows and that every included model has numeric input and output prices:
 
 ```bash
 jq '[.models[] | select(
   (.input_per_1m_usd | type) == "number" and
-  (.cache_read_per_1m_usd | type) == "number" and
   (.output_per_1m_usd | type) == "number"
 )] | length' data/raw/tensorx.json
 ```

@@ -174,3 +174,9 @@ and temporary free Labs endpoints (Leanstral).
 | Mistral Nemo | 0.15 | 0.15 |
 | Mixtral 8x7B | 0.70 | 0.70 |
 | Mixtral 8x22B | 2.00 | 6.00 |
+
+
+**Update 2026-12-20.** The Mistral 5 Nano and Flash preview pages list two API IDs per offer.
+The collector uses the published versioned IDs `mistral-5-0-nano` and `mistral-5-0-flash`
+for new rows and checks that the linked page still lists each ID. The docs payload can
+label the cached-input tier with the `inputCached` direction.
