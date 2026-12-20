@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import time
 import urllib.request
 from datetime import datetime, timezone
@@ -39,6 +40,7 @@ REQUIREMENT_RE = re.compile(r'([A-Za-z0-9][A-Za-z0-9._-]{0,99})==([0-9][0-9A-Za-
 REQUEST_KEYS = {'schema', 'image_id', 'requirements'}
 MAX_REQUIREMENTS = 120
 AUDIT = 'catalogue-admissions.log'
+REPEAT_RECIPES = Path(__file__).with_name('catalogue-repeat-recipes.json')
 
 Fetch = Callable[[str], bytes]
 
@@ -381,9 +383,49 @@ def _ts(text: str) -> float:
         return 0.0
 
 
+def reviewed_repeat(job_dir: Path | str, order: dict[str, Any]) -> dict[str, Any] | None:
+    """Look up a qualified recipe by the host-fetched model repository, commit and tree."""
+    if order.get('access_type') != 'open_weights' or order.get('benchmarks') != ['jevbench'] or order.get('code_link'):
+        return None
+    import native_owner
+
+    source = Path(job_dir) / 'source'
+    code = source / 'FETCH-RECEIPT-code.json'
+    if code.exists() or code.is_symlink():
+        return None
+    try:
+        repo = native_owner.repo_key(order.get('model_link'))
+        presets = json.loads(cat.read_regular(REPEAT_RECIPES, cat.JSON_LIMIT, host_owned=True))
+        repeat = presets.get(repo)
+        if repeat is None:
+            return None
+        path = source / 'FETCH-RECEIPT-model.json'
+        cat._no_symlink_dirs(path)
+        receipt = json.loads(cat.read_regular(path, cat.JSON_LIMIT, host_owned=True))
+        recipe_code = repeat['recipe']['code']
+        if receipt['which'] == recipe_code['source'] == 'model' and native_owner.repo_key(receipt['url']) == repo \
+                and all(receipt[key] == recipe_code[key] for key in ('commit', 'tree')):
+            return repeat
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        return None
+    return None
+
+
+def _replace_data(path: Path, data: bytes) -> None:
+    """Replace a generated path without opening whatever the generator put there."""
+    fd, filename = tempfile.mkstemp(dir=path.parent, prefix='.catalogue-')
+    try:
+        with os.fdopen(fd, 'wb') as handle:
+            handle.write(data)
+        os.replace(filename, path)
+    finally:
+        Path(filename).unlink(missing_ok=True)
+
+
 def write_receipt(job_dir: Path | str, prep_trusted: Path | str, *, fetch: Fetch = default_fetch,
                   registry: Path | None = None, by: str = 'fastlane-autopickup',
-                  basis: str = 'host catalogue resolution before freeze') -> dict[str, Any] | None:
+                  basis: str = 'host catalogue resolution before freeze',
+                  order: dict[str, Any] | None = None) -> dict[str, Any] | None:
     """Host step before the freeze. Removes any generator-written lock; for a request, writes the host lock + admission.
 
     Returns the admission entry, None when there is no request, or {'refused': reason} when the request was refused
@@ -397,11 +439,30 @@ def write_receipt(job_dir: Path | str, prep_trusted: Path | str, *, fetch: Fetch
         if lock_path.is_dir() and not lock_path.is_symlink():
             raise cat.CatalogueError('lock path is a directory')
         lock_path.unlink()
-    if not (request_path.is_symlink() or request_path.exists()):
+    repeat = reviewed_repeat(job_dir, order) if order is not None else None
+    if repeat is None and not (request_path.is_symlink() or request_path.exists()):
         return None
     try:
-        request = json.loads(cat.read_regular(request_path, cat.JSON_LIMIT).decode('utf-8'))
-        lock = resolve(request, fetch=fetch)
+        if repeat is None:
+            request = json.loads(cat.read_regular(request_path, cat.JSON_LIMIT).decode('utf-8'))
+            lock = resolve(request, fetch=fetch)
+        else:
+            import measurement_dispatch
+            import pod_runner
+
+            recipe, lock = repeat['recipe'], repeat['overlay']
+            request = {'schema': cat.SCHEMA, 'image_id': lock['image_id'], 'requirements': lock['requested']}
+            _replace_data(request_path, cat.canonical_json(request))
+            runtime = json.loads(cat.read_regular(prep_trusted / 'RUNTIME.json', cat.JSON_LIMIT))
+            spec = measurement_dispatch.runtime_spec(runtime['jevbench'], 'jevbench')
+            if set(runtime) != {'jevbench'} or spec['backend'] != 'gpu_pod' or spec['model'] != recipe['model']:
+                raise cat.CatalogueError('qualified recipe requires the matching text GPU route')
+            image = cat.validate_lock(lock, cat.load_catalogue())
+            if recipe['image'] != image['image'] or recipe['kind'] not in image['kinds']:
+                raise cat.CatalogueError('qualified recipe and overlay use different catalogue bases')
+            pod_runner.validate_recipe(recipe, job_dir)
+            _replace_data(prep_trusted / 'POD-RECIPE.json', (json.dumps(recipe, indent=2) + '\n').encode())
+            basis = repeat['qualification']
         data = cat.canonical_json(lock)
         fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0), 0o644)
         with os.fdopen(fd, 'wb') as handle:
@@ -423,8 +484,16 @@ def request_without_lock(trusted: Path | str) -> bool:
 
 # ------------------------------------------------------------------------------------------------------ generator hint
 
-def generator_hint() -> str:
+def generator_hint(job_dir: Path | str | None = None, order: dict[str, Any] | None = None) -> str:
     """Prompt text for the runner generator (host data, not customer text)."""
+    repeat = reviewed_repeat(job_dir, order) if job_dir is not None and order is not None else None
+    if repeat is not None:
+        recipe = repeat['recipe']
+        return (f"\nThe host matched the fetched repository, commit and tree to a qualified catalogue recipe. "
+                f"Use the JevBench `gpu_pod` backend, model `{recipe['model']}` and credential `none`. "
+                "Use the current order's pricing evidence. The host supplies the exact recipe and the reviewed "
+                "wheel lock before freeze and independent source review. Use this recipe in the file output:\n"
+                + json.dumps(recipe, indent=2) + "\n")
     try:
         catalogue = cat.load_catalogue()
     except (OSError, ValueError):

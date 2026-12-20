@@ -625,6 +625,74 @@ class HostReceipt(unittest.TestCase):
         self.assertIn('CATALOGUE-REQUEST.json', hint)
         self.assertIn('do NOT write', hint)
 
+    def bev_repeat(self):
+        source = self.job / 'source'
+        (source / 'model' / '.git').mkdir(parents=True)
+        url = 'https://huggingface.co/aisquared/Bev-large'
+        fetch_path = source / 'FETCH-RECEIPT-model.json'
+        receipt = {
+            'url': url, 'which': 'model',
+            'commit': 'df514c42009be287afaa230c86943df275eff640',
+            'tree': '18af88e57eb405f6af1441edc00f245b05ccc844',
+        }
+        fetch_path.write_text(json.dumps(receipt))
+        order = {'access_type': 'open_weights', 'benchmarks': ['jevbench'], 'model_link': url}
+        return order, fetch_path, receipt
+
+    def test_exact_bev_repeat_refreezes_the_tested_recipe_and_lock_without_resolution(self):
+        import autopickup
+
+        order, _, _ = self.bev_repeat()
+        hint = L.generator_hint(self.job, order)
+        self.assertIn('USE_HUB_KERNELS', hint)
+        self.assertIn('Bev-large', hint)
+        self.assertNotIn('price_input_per_m', hint)
+        (self.prep / 'MEASUREMENT-META.json').write_text('{}')
+        (self.prep / 'RUNTIME.json').write_text(json.dumps({'jevbench': {
+            'backend': 'gpu_pod', 'model': 'Bev-large', 'credential': 'none',
+            'price_input_per_m': 0.3, 'price_output_per_m': 0.6,
+        }}))
+        (self.prep / 'POD-RECIPE.json').write_text('{}')
+        with patch.object(L, 'resolve', side_effect=AssertionError('repeat must not re-resolve')) as resolver:
+            entry = L.write_receipt(self.job, self.prep, registry=self.registry, order=order)
+            resolver.assert_not_called()
+        self.assertEqual(entry['order_id'], ORDER, entry)
+        manifest = autopickup.freeze_runner_bundle(self.job)
+        files = manifest['files']
+        self.assertEqual(files['POD-RECIPE.json']['sha256'],
+                         '280878b8e4dc4bc8fa3f8b3c1769f498507d7fc6bbe3d2b3989a0121f4bce55d')
+        self.assertEqual(files[C.LOCK]['sha256'],
+                         'e0dd3577551b54d33c07b80806a987d49c75eecbe79355ad312846f3f5224441')
+        trusted = self.job / 'trusted-runner'
+        qualified = json.loads((trusted / 'POD-RECIPE.json').read_text())
+        self.assertIn('USE_HUB_KERNELS=0', pod_runner.render_services_sh(qualified))
+        accepted = C.accept(self.job, qualified, registry=self.registry)
+        self.assertEqual(len(accepted['lock']['wheels']), 26)
+        self.assertEqual(json.loads((trusted / 'RUNTIME.json').read_text())['jevbench']['price_input_per_m'], 0.3)
+
+    def test_bev_repeat_requires_model_only_text_and_exact_host_source(self):
+        order, path, receipt = self.bev_repeat()
+        for change in ({'url': 'https://huggingface.co/other/Bev-large'}, {'commit': 'a' * 40}, {'tree': 'b' * 40}):
+            with self.subTest(change=change):
+                path.write_text(json.dumps(receipt | change))
+                self.assertIsNone(L.reviewed_repeat(self.job, order))
+                self.assertNotIn('USE_HUB_KERNELS', L.generator_hint(self.job, order))
+        path.write_text(json.dumps(receipt))
+        for change in ({'code_link': 'https://github.com/example/server'}, {'benchmarks': ['imagejevbench']},
+                       {'model_link': 'https://huggingface.co/other/Bev-large'}):
+            with self.subTest(change=change):
+                self.assertIsNone(L.reviewed_repeat(self.job, order | change))
+        path.with_name('FETCH-RECEIPT-code.json').touch()
+        self.assertIsNone(L.reviewed_repeat(self.job, order))
+
+    def test_bev_repeat_cannot_admit_an_unsupported_generated_route(self):
+        order, _, _ = self.bev_repeat()
+        (self.prep / 'RUNTIME.json').write_text('{"jevbench":{"backend":"unsupported"}}')
+        result = L.write_receipt(self.job, self.prep, registry=self.registry, order=order)
+        self.assertIn('refused', result)
+        self.assertFalse(self.registry.exists())
+        self.assertTrue(L.request_without_lock(self.prep))
+
 
 class PipCheckSimulation(unittest.TestCase):
     def test_baseline_matches_the_real_pod_pip_check_of_each_image(self):
@@ -670,7 +738,7 @@ class CriticRoundOneFixes(unittest.TestCase):
 
     def test_preflight_decision_is_carried_into_every_attempt(self):
         source = (HERE / 'pod_runner.py').read_text()
-        self.assertIn('catalogue_selected=catalogue_selected)', source)
+        self.assertRegex(source, r'catalogue_selected=catalogue_selected[,)]')
         self.assertIn('if catalogue_selected or (job_dir is not None and catalogue_runtime_supplement.selected(job_dir)):', source)
 
     def test_no_order_supplement_claims_a_synthetic_catalogue_order(self):
@@ -755,7 +823,8 @@ class CommandLine(unittest.TestCase):
         installer = (HERE / 'install-autopickup.sh').read_text()
         self.assertIn('install -m 755 "$SRC/fastlane-catalogue" "$BIN/fastlane-catalogue"', installer)
         loop = re.search(r'^for f in (.+?); do$', installer, re.M).group(1).split()
-        for name in ('catalogue_runtime_supplement.py', 'catalogue_overlay_lock.py', 'runtime_catalogue.json'):
+        for name in ('catalogue_runtime_supplement.py', 'catalogue_overlay_lock.py', 'runtime_catalogue.json',
+                     'catalogue-repeat-recipes.json'):
             self.assertIn(name, loop)
         self.assertIn('.local/share/priority-evaluation/runtime', (HERE / 'fastlane-catalogue').read_text())
 
