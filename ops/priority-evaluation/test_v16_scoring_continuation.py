@@ -227,7 +227,7 @@ class ScoringContinuationTests(unittest.TestCase):
         offer_id = "1" * 64
         expires = int(pickup.utcnow().timestamp()) + 3600
         self.row.update(visibility="public", access_type="open_weights", email="synthetic@example.invalid",
-                        ranked_checkout_offer={"id": offer_id, "mode": "scores_only", "expiresAt": expires},
+                        model_name="Synthetic v2", ranked_checkout_offer={"id": offer_id, "mode": "scores_only", "expiresAt": expires},
                         delivery_email_status="not_due")
         bindings = {"mode": "scores_only", "expiresAt": expires, "synthetic": False,
                     "drawRelease": GENERATION, "scoringProfileSha256": checkout["sha256"],
@@ -293,11 +293,37 @@ class ScoringContinuationTests(unittest.TestCase):
             self.assertEqual(self.row["result_delivered_at"], now.isoformat())
             pickup.stage_transactional_mail.assert_called_once()
             effects.mail.assert_called_once()
+            self.assertTrue(effects.mail.call_args.kwargs["standard_window"])
             body = effects.mail.call_args.args[2]
-            self.assertIn("v1.6 checkout", body)
+            self.assertIn("Synthetic v2 — JevBench v1.6 checkout: score 80.00", body)
+            self.assertIn("Intelligence 80.00, Calibration 80.00, Speed 80.00, Cost 80.00", body)
+            self.assertIn("Placements are provisional until the release review.", body)
             self.assertIn("base-model estimate", body)
             self.assertEqual(sum(call.kwargs.get("kind") == "handoff" for call in effects.board.call_args_list), 1)
             score.assert_called_once()  # delivery revalidates the original score and does not rescore
+
+    def test_checkout_waits_for_temporary_mail_gate_or_hands_off_before_deadline(self):
+        now = pickup.utcnow()
+        retry = now.replace(microsecond=0) + timedelta(hours=12)
+        state = pickup.load_state(RID)
+        effects = Mock(spec=pickup.Effects, dry_run=True)
+        effects.mail.return_value = (False, "gate_refused")
+        effects.last_refusal = {"class": "temporary", "reason": "weekend", "recheck_at": retry.isoformat()}
+        with patch.multiple(pickup, update_row=Mock(return_value=True),
+                            stage_transactional_mail=Mock(return_value="fixture-envelope")):
+            self.assertFalse(pickup.send_tracked_mail(
+                self.row, state, "result_mail", "delivery_email_status", "fixture", "fixture",
+                effects, now, standard_window=True))
+            step = pickup.step(state, "result_mail")
+            self.assertEqual(step["attempts"], 0)
+            self.assertEqual(pickup.parse_ts(step["next_at"]), retry)
+            self.assertTrue(effects.mail.call_args.kwargs["standard_window"])
+            effects.last_refusal["recheck_at"] = (now + timedelta(hours=55)).isoformat()
+            with self.assertRaisesRegex(pickup.PickupError, "owner reconciliation"):
+                pickup.send_tracked_mail(
+                    self.row, state, "result_mail", "delivery_email_status", "fixture", "fixture",
+                    effects, retry, standard_window=True)
+            self.assertEqual(step["status"], "exhausted")
 
     def test_first_delivery_uses_exact_recomputed_result_and_rejects_stale_method(self):
         output = self.adapter_output()

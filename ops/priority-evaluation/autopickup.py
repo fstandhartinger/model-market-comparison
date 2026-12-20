@@ -983,7 +983,8 @@ class Effects:
         return ok
 
     # -- customer mail through the shared mail tool, in-process ---------------
-    def mail(self, to: str, subject: str, body: str, *, outbox_id: str | None = None) -> tuple[bool, str]:
+    def mail(self, to: str, subject: str, body: str, *, outbox_id: str | None = None,
+             standard_window: bool = False) -> tuple[bool, str]:
         self.last_refusal = None
         if not MAIL_RE.fullmatch(to):
             return False, "invalid_recipient"
@@ -998,8 +999,8 @@ class Effects:
         if spec is None or spec.loader is None:
             return False, "mail_tool_unavailable"
         overrides = {
-            "MAIL_APPROVED_BY_FLORIAN": "1",  # standing fast-lane rule for order confirmations/results
-            "MAIL_WEEKEND_OK": "1",
+            "MAIL_APPROVED_BY_FLORIAN": "" if standard_window else "1",
+            "MAIL_WEEKEND_OK": "" if standard_window else "1",
             "MAIL_DOMAIN_COOLDOWN_HOURS": "1",
         }
         if not self.dry_run:
@@ -1961,7 +1962,8 @@ def stage_transactional_mail(row: dict[str, Any], step_name: str, subject: str, 
 
 
 def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str, column: str,
-                      subject: str, body: str, effects: Effects, now: datetime, *, extra_guard: str = "TRUE") -> bool:
+                      subject: str, body: str, effects: Effects, now: datetime, *, extra_guard: str = "TRUE",
+                      standard_window: bool = False) -> bool:
     """Send one customer email with a DB claim, bounded retries and duplicate protection."""
     rid = request_id(row.get("id"))
     recipient = str(row.get("email") or "")
@@ -1985,7 +1987,8 @@ def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str
         return False
     begin_attempt(state, step_name, now)
     outbox_id = stage_transactional_mail(row, step_name, subject, body)
-    ok, reason = effects.mail(recipient, subject, body, outbox_id=outbox_id)
+    mail_options = {"standard_window": True} if standard_window else {}
+    ok, reason = effects.mail(recipient, subject, body, outbox_id=outbox_id, **mail_options)
     if ok:
         outbox_stamp = sql(f"SELECT sent_at::text FROM bh_priority_eval_transactional_mail WHERE id='{outbox_id}' AND state='sent'") if outbox_id and not effects.dry_run else ""
         sent_at = parse_ts(outbox_stamp.strip())
@@ -1997,6 +2000,15 @@ def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str
         finish_ok(state, step_name, now, dry_run=effects.dry_run, sent_at=iso(sent_at))
         return True
     update_row(rid, f"{column}='failed'", f"{column}='sending'")
+    if standard_window and reason == "gate_refused":
+        refusal = effects.last_refusal
+        retry_at = gate_retry_at(refusal, now)
+        if retry_at is not None and retry_at < deadline_for(row) \
+                and defer_until(state, step_name, retry_at, f"gate_temporary:{refusal['reason']}"):
+            return False
+        step(state, step_name)["attempts"] = STEP_LIMITS[step_name]
+        finish_fail(state, step_name, "mail_gate_needs_owner")
+        raise PickupError("checkout mail gate needs owner reconciliation")
     if finish_fail(state, step_name, reason):
         alert(state, f"{step_name}_exhausted", effects, urgent=True, text=agent_status_card(row, "is blocked: the automatic customer email failed",
                                    "Agents are investigating the failed customer email; the recorded delivery is unchanged."))
@@ -4376,9 +4388,15 @@ def measured_result_message(row: dict[str, Any], summary: dict[str, Any]) -> tup
     public order, mailed as soon as it is verified, before the release train. Scores only, no rank or placement;
     the public row follows in the next release. Same subject as result_message, so one result mail per order."""
     rid = request_id(row.get("id"))
-    lines = [f"{BENCHMARK_NAMES[item['benchmark']]} {item['version']}: score {item['score']:.2f}"
-             for item in summary["results"]]
+    lines = []
     for item in summary["results"]:
+        benchmark = BENCHMARK_NAMES[item["benchmark"]]
+        model = f"{item['checkout_model']} — " if "checkout_model" in item else ""
+        lines.append(f"{model}{benchmark} {item['version']}: score {item['score']:.2f}")
+        if "checkout_axes" in item:
+            axes = item["checkout_axes"]
+            lines.append("Scores by axis: " + ", ".join(
+                f"{name.capitalize()} {value:.2f}" for name, value in axes.items()))
         if "checkout_cost" in item:
             basis = item["checkout_cost"]["basis"]
             rate = item["checkout_cost"]["usd_per_1000"]
@@ -4410,8 +4428,9 @@ def deliver_measured_first(row: dict[str, Any], state: dict[str, Any], summary: 
         raise PickupError("pinned measured result differs from the current verification; explicit reconciliation required")
     if row.get("delivery_email_status") != "sent":
         subject, body = measured_result_message(row, pinned)
+        mail_options = {"standard_window": True} if pinned.get("checkout_offer_id") else {}
         if not send_tracked_mail(row, state, "result_mail", "delivery_email_status", subject, body, effects, now,
-                                 extra_guard=RESULT_DELIVERY_GUARD):
+                                 extra_guard=RESULT_DELIVERY_GUARD, **mail_options):
             return
         row = load_row(rid) or row
     if record_measured_delivery(row, state, pinned, now) and (load_row(rid) or {}).get("status") == "refund_due":
@@ -4438,7 +4457,8 @@ def measured_lines(summary: object) -> list[tuple]:
     if not isinstance(results, list):
         return []
     return [(item.get("benchmark"), item.get("version"), item.get("score"), item.get("system_key"),
-             item.get("public_url"), item.get("checkout_cost")) for item in results if isinstance(item, dict)]
+             item.get("public_url"), item.get("checkout_cost"), item.get("checkout_model"), item.get("checkout_axes"))
+            for item in results if isinstance(item, dict)]
 
 
 RESULT_DELIVERY_GUARD = (
@@ -5249,11 +5269,14 @@ def advance_v16_checkout_delivery(row: dict[str, Any], state: dict[str, Any], jo
                                       expected_sha256=scored["inputs"]["metadata_sha256"])
             basis = ("public tariff" if metadata["jevbench"]["system"].get("price_kind") == "public"
                      else "base-model estimate")
+            axes = {name: finite_number(output["aggregate"]["axes"][name])
+                    for name in ("intelligence", "calibration", "speed", "cost")}
             summary = {"outcome": "delivered", "visibility": "public", "checkout_offer_id": offer_id,
                        "results": [{"benchmark": "jevbench", "version": "v1.6 checkout", "score": output["score"],
                                     "system_key": output["system_key"], "public_url": SITE + "/jev-models",
                                     "checkout_cost": {"basis": basis,
-                                                      "usd_per_1000": output["aggregate"]["cost"]["usd_per_1000"]}}]}
+                                                      "usd_per_1000": output["aggregate"]["cost"]["usd_per_1000"]},
+                                    "checkout_model": card_identity(row)[1], "checkout_axes": axes}]}
             if sends and row.get("delivery_email_status") != "sent":
                 if state.get("measured_summary") != summary:
                     raise PickupError("audited checkout mail differs from the saved checkout result")
