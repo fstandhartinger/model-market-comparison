@@ -7,7 +7,7 @@
   "method": "Decode Flight JSON and resolve benchmarkRows and harness comparisons references on the full coding-agents page; validate version, row count, identities, components and index arithmetic before atomic replacement.",
   "score_scale": "0-1",
   "basis": "measured",
-  "count": 93,
+  "count": 94,
   "components": [
     {
       "id": "frontiercode-v2.0",
@@ -25,313 +25,27 @@
   "completeness_note": "Complete v2.1 benchmarkRows and harness comparisons only. v1.4, v1.5 and v2.0 remain separate dated snapshots (v1.4 feeds the unchanged Composite); versions use different components and must never be combined or compared as one scale.",
   "rows": [
     {
-      "source_id": "67d0d20f297e10e1de111e2291ceebed",
-      "model_name": "Copilot Fusion (max)",
-      "harness": "GitHub Copilot",
-      "score": 0.601443523949169,
+      "source_id": "e00a520b90336304cd56ead289bb59f2",
+      "model_name": "Beam 1.0",
+      "harness": "Mirror",
+      "score": 0.154770250896058,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.457800757575757,
+          "score": 0.0475626262626263,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.634408602150538,
+          "score": 0.376344086021506,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.712121212121212,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "e9150db5061429910b5341e4f8bdc7a1",
-      "model_name": "Muse Wonder Full (Max)",
-      "harness": "Muse Code",
-      "score": 0.544774603562507,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.350192171717172,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.688172043010753,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.595959595959596,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "8e5d9d2dc96b716e4d0b96706efc4548",
-      "model_name": "Gemini 4 Hydrogen (Xhigh)",
-      "harness": "Antigravity CLI",
-      "score": 0.523166593352884,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.366339141414142,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.602150537634409,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.601010101010101,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "78442b1eea1f0b696ab08b6d12ec9354",
-      "model_name": "Claude Fable 5.2 (Max, Default Fallback)",
-      "harness": "Claude Code",
-      "score": 0.557395478983382,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.436034595959596,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.604838709677419,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.631313131313131,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "ab4f6cb89f990484067eca06109875b3",
-      "model_name": "Muse Ember (Max)",
-      "harness": "Muse Code",
-      "score": 0.396886187140219,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.20792803030303,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.548387096774193,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.434343434343434,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "b02d0ed1020688cc426aebb910ee1cd8",
-      "model_name": "Claude Fable 5.2 (Medium, Default Fallback)",
-      "harness": "Claude Code",
-      "score": 0.530418705875964,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.358199747474747,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.637096774193548,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.595959595959596,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "9820ee072540fb8c51becfc2b1f274c8",
-      "model_name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
-      "harness": "Claude Code",
-      "score": 0.584719045291626,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.491775252525253,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.620967741935484,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.641414141414142,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "5188996d2a6dad5165cdeebb51f983fe",
-      "model_name": "GLM-5.3 (Max)",
-      "harness": "Opencode",
-      "score": 0.401175602802216,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.213464898989899,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.586021505376344,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.404040404040404,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "291529f5989be92da6395f4bb93da395",
-      "model_name": "Kimi K3.1 Pro",
-      "harness": "Kimi Code CLI",
-      "score": 0.486380305745628,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.220219444444444,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.567204301075269,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.671717171717172,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "09e56f8cd938c59b1a9a600141535ab0",
-      "model_name": "Claude Fable 5.2 (Low, Default Fallback)",
-      "harness": "Claude Code",
-      "score": 0.479626849136527,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.309115151515152,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.599462365591398,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.53030303030303,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "37d7db5622db33bcc5c6824d564246e7",
-      "model_name": "Claude Fable 5.2 (High, Default Fallback)",
-      "harness": "Claude Code",
-      "score": 0.582357078853046,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.487377525252525,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.618279569892473,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.641414141414141,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "bdeb89e3a86551106e671c63fa1415bc",
-      "model_name": "Gemini 4 Argon (High)",
-      "harness": "Antigravity CLI",
-      "score": 0.454992429673075,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.248245454545455,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.551075268817204,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.565656565656566,
+          "score": 0.0404040404040404,
           "weight": 0.333333333333333
         }
       ]
@@ -363,27 +77,313 @@
       ]
     },
     {
-      "source_id": "e00a520b90336304cd56ead289bb59f2",
-      "model_name": "Beam 1.0",
-      "harness": "Mirror",
-      "score": 0.154770250896058,
+      "source_id": "bdeb89e3a86551106e671c63fa1415bc",
+      "model_name": "Gemini 4 Argon (High)",
+      "harness": "Antigravity CLI",
+      "score": 0.454992429673075,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.0475626262626263,
+          "score": 0.248245454545455,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.376344086021506,
+          "score": 0.551075268817204,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.0404040404040404,
+          "score": 0.565656565656566,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "37d7db5622db33bcc5c6824d564246e7",
+      "model_name": "Claude Fable 5.2 (High, Default Fallback)",
+      "harness": "Claude Code",
+      "score": 0.582357078853046,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.487377525252525,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.618279569892473,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.641414141414141,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "09e56f8cd938c59b1a9a600141535ab0",
+      "model_name": "Claude Fable 5.2 (Low, Default Fallback)",
+      "harness": "Claude Code",
+      "score": 0.479626849136527,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.309115151515152,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.599462365591398,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.53030303030303,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "291529f5989be92da6395f4bb93da395",
+      "model_name": "Kimi K3.1 Pro",
+      "harness": "Kimi Code CLI",
+      "score": 0.486380305745628,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.220219444444444,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.567204301075269,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.671717171717172,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "5188996d2a6dad5165cdeebb51f983fe",
+      "model_name": "GLM-5.3 (Max)",
+      "harness": "Opencode",
+      "score": 0.401175602802216,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.213464898989899,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.586021505376344,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.404040404040404,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "9820ee072540fb8c51becfc2b1f274c8",
+      "model_name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+      "harness": "Claude Code",
+      "score": 0.584719045291626,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.491775252525253,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.620967741935484,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.641414141414142,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "b02d0ed1020688cc426aebb910ee1cd8",
+      "model_name": "Claude Fable 5.2 (Medium, Default Fallback)",
+      "harness": "Claude Code",
+      "score": 0.530418705875964,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.358199747474747,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.637096774193548,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.595959595959596,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "ab4f6cb89f990484067eca06109875b3",
+      "model_name": "Muse Ember (Max)",
+      "harness": "Muse Code",
+      "score": 0.396886187140219,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.20792803030303,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.548387096774193,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.434343434343434,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "78442b1eea1f0b696ab08b6d12ec9354",
+      "model_name": "Claude Fable 5.2 (Max, Default Fallback)",
+      "harness": "Claude Code",
+      "score": 0.557395478983382,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.436034595959596,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.604838709677419,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.631313131313131,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "8e5d9d2dc96b716e4d0b96706efc4548",
+      "model_name": "Gemini 4 Hydrogen (Xhigh)",
+      "harness": "Antigravity CLI",
+      "score": 0.523166593352884,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.366339141414142,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.602150537634409,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.601010101010101,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "e9150db5061429910b5341e4f8bdc7a1",
+      "model_name": "Muse Wonder Full (Max)",
+      "harness": "Muse Code",
+      "score": 0.544774603562507,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.350192171717172,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.688172043010753,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.595959595959596,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "67d0d20f297e10e1de111e2291ceebed",
+      "model_name": "Copilot Fusion (max)",
+      "harness": "GitHub Copilot",
+      "score": 0.601443523949169,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.457800757575757,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.634408602150538,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.712121212121212,
           "weight": 0.333333333333333
         }
       ]
@@ -1429,6 +1429,32 @@
       ]
     },
     {
+      "source_id": "0c70e3c51d322e52abf51babf61600ed",
+      "model_name": "Muse Glimmer 1.5 (Xhigh)",
+      "harness": "Muse Code",
+      "score": 0.357851900727707,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.247716666666667,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.543010752688172,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.282828282828283,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
       "source_id": "e6d81713c081507d87f06f0f1f530544",
       "model_name": "Gemini Helium (Xhigh)",
       "harness": "Antigravity CLI",
@@ -1767,27 +1793,27 @@
       ]
     },
     {
-      "source_id": "8722627839efa6fb2bcdad00c61243aa",
+      "source_id": "850219a44de5b013a6c14881408a5e46",
       "model_name": "GPT-6 Luna (Max)",
-      "harness": "Devin CLI",
-      "score": 0.179859435755403,
+      "harness": "ZCode",
+      "score": 0.210987161942001,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.206652272727273,
+          "score": 0.210755555555556,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.201612903225806,
+          "score": 0.341397849462366,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.131313131313131,
+          "score": 0.0808080808080808,
           "weight": 0.333333333333333
         }
       ]
@@ -1819,27 +1845,27 @@
       ]
     },
     {
-      "source_id": "850219a44de5b013a6c14881408a5e46",
+      "source_id": "8722627839efa6fb2bcdad00c61243aa",
       "model_name": "GPT-6 Luna (Max)",
-      "harness": "ZCode",
-      "score": 0.210987161942001,
+      "harness": "Devin CLI",
+      "score": 0.179859435755403,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.210755555555556,
+          "score": 0.206652272727273,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.341397849462366,
+          "score": 0.201612903225806,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.0808080808080808,
+          "score": 0.131313131313131,
           "weight": 0.333333333333333
         }
       ]
@@ -2105,27 +2131,53 @@
       ]
     },
     {
-      "source_id": "1a01cc82b1cc49d878a39abd10332271",
+      "source_id": "c22f4fc2ed19f3839b073eee07189cb1",
       "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "Copilot CLI",
-      "score": 0.351931796459216,
+      "harness": "DeepSeek Harness",
+      "score": 0.373812656131205,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.151510606060606,
+          "score": 0.180170454545455,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.545698924731183,
+          "score": 0.57258064516129,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.358585858585859,
+          "score": 0.368686868686869,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "53505a729c3f149f67bdea5edc344694",
+      "model_name": "GLM-5.3-Flash (Max)",
+      "harness": "Mistral Vibe",
+      "score": 0.368038918757467,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.188101767676768,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.57258064516129,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.343434343434343,
           "weight": 0.333333333333333
         }
       ]
@@ -2157,27 +2209,27 @@
       ]
     },
     {
-      "source_id": "53505a729c3f149f67bdea5edc344694",
+      "source_id": "1a01cc82b1cc49d878a39abd10332271",
       "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "Mistral Vibe",
-      "score": 0.368038918757467,
+      "harness": "Copilot CLI",
+      "score": 0.351931796459216,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.188101767676768,
+          "score": 0.151510606060606,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.57258064516129,
+          "score": 0.545698924731183,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.343434343434343,
+          "score": 0.358585858585859,
           "weight": 0.333333333333333
         }
       ]
@@ -2412,32 +2464,6 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.333333333333333,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "c22f4fc2ed19f3839b073eee07189cb1",
-      "model_name": "GLM-5.3-Flash (Max)",
-      "harness": "DeepSeek Harness",
-      "score": 0.373812656131205,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.180170454545455,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.57258064516129,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.368686868686869,
           "weight": 0.333333333333333
         }
       ]

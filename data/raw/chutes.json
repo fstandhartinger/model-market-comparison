@@ -46,6 +46,16 @@
       "tee_model_id": "zai-org/GLM-5.1-TEE"
     },
     {
+      "model_name": "DeepSeek-V4.1-Flash-1214-UNCENSORED",
+      "input_per_1m_usd": 0.55,
+      "output_per_1m_usd": 1.4,
+      "cache_read_per_1m_usd": 0.077,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Qwen4-35B-A3B",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 0.036,
@@ -54,16 +64,6 @@
       "context_length": 1048576,
       "confidential_compute": true,
       "tee_model_id": "Qwen/Qwen4-35B-A3B-TEE",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "DeepSeek-V4.1-Flash-1214-UNCENSORED",
-      "input_per_1m_usd": 0.55,
-      "output_per_1m_usd": 1.4,
-      "cache_read_per_1m_usd": 0.077,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
       "mapping": "derived"
     },
     {
@@ -109,17 +109,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Kimi K3",
-      "provider_org": "Moonshot AI",
-      "input_per_1m_usd": 1.85,
-      "output_per_1m_usd": 9.5,
-      "cache_read_per_1m_usd": 0.140045,
-      "confidential_compute": true,
-      "context_length": 1048576,
-      "tee_model_id": "moonshotai/Kimi-K3-TEE",
-      "notes": "Added 2026-08-26 from llm.chutes.ai"
-    },
-    {
       "model_name": "GLM-5.2",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 1.25,
@@ -131,14 +120,15 @@
       "notes": " | 2026-07-31: price cut 1.40/4.40->1.25/3.95, cache-read 0.625 (live llm.chutes.ai)."
     },
     {
-      "model_name": "Qwen3.8-27B-Uncensored",
-      "input_per_1m_usd": 0.06,
-      "output_per_1m_usd": 1.5,
-      "cache_read_per_1m_usd": 0.03,
-      "context_length": 262144,
+      "model_name": "Kimi K3",
+      "provider_org": "Moonshot AI",
+      "input_per_1m_usd": 1.85,
+      "output_per_1m_usd": 9.5,
+      "cache_read_per_1m_usd": 0.140045,
       "confidential_compute": true,
-      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
-      "mapping": "derived"
+      "context_length": 1048576,
+      "tee_model_id": "moonshotai/Kimi-K3-TEE",
+      "notes": "Added 2026-08-26 from llm.chutes.ai"
     },
     {
       "model_name": "Inkling-2-Mini",
@@ -148,6 +138,16 @@
       "context_length": 262144,
       "confidential_compute": true,
       "tee_model_id": "thinkingmachines/Inkling-2-Mini-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Qwen3.8-27B-Uncensored",
+      "input_per_1m_usd": 0.06,
+      "output_per_1m_usd": 1.5,
+      "cache_read_per_1m_usd": 0.03,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
       "mapping": "derived"
     },
     {
@@ -237,6 +237,16 @@
       "mapping": "derived"
     },
     {
+      "model_name": "gemma-4-31B-it-heretic",
+      "input_per_1m_usd": 0.4,
+      "output_per_1m_usd": 1.2,
+      "cache_read_per_1m_usd": 0.2,
+      "context_length": 131072,
+      "confidential_compute": true,
+      "tee_model_id": "coder3101/gemma-4-31B-it-heretic-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "GLM-5.2-Fast",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 2.45,
@@ -245,16 +255,6 @@
       "context_length": 1048576,
       "confidential_compute": false,
       "tee_model_id": "zai-org/GLM-5.2-Fast",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "gemma-4-31B-it-heretic",
-      "input_per_1m_usd": 0.4,
-      "output_per_1m_usd": 1.2,
-      "cache_read_per_1m_usd": 0.2,
-      "context_length": 131072,
-      "confidential_compute": true,
-      "tee_model_id": "coder3101/gemma-4-31B-it-heretic-TEE",
       "mapping": "derived"
     },
     {
@@ -269,11 +269,9 @@
       "mapping": "derived"
     }
   ],
-  "response_sha256": "e3d9e215c7198898bbd1f1f78a41cfba290e5e5d8acec542418c8eaea99099ba",
+  "response_sha256": "85f443231b46160ac02948ed9b57d5cd0260e49314b36df4c42ac8ffe172817c",
   "diff": {
-    "added": [
-      "sn120/SN120-I-9B-TEE"
-    ],
+    "added": [],
     "removed": [],
     "price_changed": []
   },

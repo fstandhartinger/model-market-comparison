@@ -1,0 +1,34 @@
+{
+  "artifact_id": "scores-2",
+  "artifact_sha256": "cdcb5cbae636e2dc4e631eec1c00c0ff926800adec378d6d09f1b0133e15d1f9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10: benchmark_id/id and benchmark version",
+      "evidence": "Primary evidence (arXiv 2412.19437v2 pages 30-31) names only SWE-Bench Verified (OpenAI, 2024d) and shows the Table 6 row SWE Verified (Resolved) ... 42.0. No text or metadata in the packet mentions snapshot-2026-09-10, and a December 2024 paper cannot report a result on a 2026-09-10 dataset snapshot.",
+      "repair": "Change benchmark_id (and required row id if permissible) to a version supported by the evidence, e.g. swe-bench-verified, or supply primary evidence that the 42.0 value was measured on snapshot-2026-09-10."
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "location": "row vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10: subject.variant/model_id",
+      "evidence": "Primary evidence identifies the model only as DeepSeek V3 in Table 6 and does not publish a default variant or checkpoint suffix; the :default portion of model_id and variant default is not present in the source.",
+      "repair": "Remove the default variant label or cite primary evidence that names that variant. comparison_key is null, so no comparison key is improperly created."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-side SHA-256 row binding, transport, and qualification checks were not independently executed; they are outside my read-only scope.",
+    "Candidate source.file is not shown in the supplied primary-evidence header, so that internal path could not be compared; it does not affect the observed value.",
+    "Source published_at is null in both candidate and evidence; source date is read from the arXiv ID 2412.19437 (December 2024) rather than an explicit publication date."
+  ],
+  "missing_evidence": []
+}

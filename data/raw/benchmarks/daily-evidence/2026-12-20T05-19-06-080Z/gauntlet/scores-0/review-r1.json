@@ -1,0 +1,22 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "baced68066551cddfe7bc1e2b4c95f9b920c024f606e91cfb5f2919cab7a8df6",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline",
+    "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I could not independently recompute owner-supplied SHA-256 hashes or perform transport/qualification checks; those are owner-side responsibilities and I treat the supplied hashes as binding.",
+    "The README table does not print a percent sign; unit 'percent' is accepted as the benchmark's conventional scale, and no conversion or rounding was applied.",
+    "The README output-length footnote lists 'highly challenging tasks (including PolyMATH and all reasoning and coding tasks)'; TAU2 rows appear under Agent and are not explicitly classified, so the 32,768-token protocol claim is an interpretation consistent with 'all other tasks'.",
+    "Sampling parameters (temperature 0.6, TopP 0.95, TopK 20, MinP 0) appear in the README as recommended best practices; primary evidence does not explicitly confirm they were used for these benchmark rows, though no contrary evidence is present."
+  ],
+  "missing_evidence": []
+}

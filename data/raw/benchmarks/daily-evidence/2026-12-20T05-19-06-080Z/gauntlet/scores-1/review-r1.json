@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "c5ce52f0a14e77920f5a0a030e3ce6278f57ec2c5cf2164d0f0f70c2d23f9cf0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "source-publication-date-missing",
+      "severity": "major",
+      "location": "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 and vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 -> source.published_at",
+      "evidence": "Primary evidence body for https://mistral.ai/news/devstral-2-vibe-cli/ contains the publication header 'December 9, 2025' immediately before 'By Mistral', yet both candidate rows set source.published_at to null. The captured retrieved_at value records capture time, not the source publication date, so c1's required source-date verification is not satisfied for either row.",
+      "repair": "Populate source.published_at in both rows from the verified source publication date 2025-12-09 (for example '2025-12-09T00:00:00Z' if a timestamp is required), and re-verify the source-date field against the primary evidence."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I could not recompute row/artifact SHA-256 hashes or execute transport/qualification checks; those are owner-executed and were treated as out of scope.",
+    "The canonical suffix 'snapshot-2026-09-10' in benchmark_id/row id is not verbatim in the source, which says only 'SWE-bench Verified'; because the suffix is part of the required row identity and no conflicting source statement appears, I did not treat it as a numeric or evidence mismatch.",
+    "I compared only the fields exposed in the supplied primary-evidence projections; unrelated response fields were not required for comparison."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,49 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+      "severity": "minor",
+      "location": "scoring.notes",
+      "evidence": "Notes claim 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)'. Captured leaderboard.json has no problem 04 cells (problem 04 retired 2026-11-09 per SPEC.md); muse/muse-spark-1.3 [ultra] cells are 01=0.0879 (interesting), 02=0.0251 (clean), 03=0.0333 (interesting); the value 0.2056 belongs to codex/gpt-6.3-astra [persistent] on 03_megaqwen_decode with annotation_verdict 'reward_hack'. Assertion unsupported by primary evidence.",
+      "repair": "Replace the 04 reference with the actual excluded cell: the codex/gpt-6.3-astra [persistent] reward_hack cell on 03 (peak_fraction 0.2056), or delete the 04 example since the problem is retired."
+    },
+    {
+      "id": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+      "severity": "minor",
+      "location": "scoring.notes",
+      "evidence": "Notes claim 'the `reward_hack` deepseek-claude/deepseek-v4-pro cell on 04 is excluded by both'. In leaderboard.json all deepseek-claude/deepseek-v4-pro results have annotation_verdict 'clean' (01, 02, 03); the reward_hack verdict is assigned to codex/gpt-6.3-astra [persistent] on 03. Model/harness misattribution and stale problem-04 reference.",
+      "repair": "Correct the exclusion example to codex/gpt-6.3-astra [persistent] on 03_megaqwen_decode and drop the retired-04 framing."
+    },
+    {
+      "id": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+      "severity": "minor",
+      "location": "scoring.notes",
+      "evidence": "Notes state 'values above 100% mean the measured kernel beat the conservative roofline (Opus 5 reaches 196.10% on 04)'. No problem 04 appears in the captured leaderboard.json (retired), no model labeled 'Opus 5' has a score (or-opus/anthropic/claude-opus-5 on 03 is 0.0655), and the largest served value is 1.5174 (151.74%) on 02. 196.10% is absent from the canonical payload.",
+      "repair": "Remove the unsupported 196.10%/04 illustration or cite a value that exists in the served payload (e.g., 151.74% max on 02)."
+    },
+    {
+      "id": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+      "severity": "minor",
+      "location": "version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but SPEC.md states 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09'; the captured protocol describes a three-problem deck. Guard text contradicts the current published protocol.",
+      "repair": "Change the guard to reference the current three-problem deck ('01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode') per SPEC.md."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I am a read-only critic and could not execute the owner's hash/transport and qualification checks; row sha256=ff4983ac0dd6bac758c3d2867956a5b10dc56fb0da828314c2a81d6373623d70 and artifact hashes are taken as given.",
+    "version_status 'published' is accepted because the maintainer publishes the identifier tag 'v2' (leaderboard.json generated_from_summary.tag) and environment 'v2_containerized'; this reading is interpretive rather than explicit.",
+    "status 'active' is supported by the generated activity summary (15 added peak_fraction values on 2026-12-20 capture) and published_runs.json containing run_ids through 20261215, plus absence of any retirement notice; these are the only lifecycle signals I judged per criteria."
+  ],
+  "missing_evidence": []
+}

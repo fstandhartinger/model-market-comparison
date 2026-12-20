@@ -1,0 +1,34 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "49f860dc0b60e7a230c7c83aa3ce13bd1b7d263b83766120c2e06eafa5528f6f",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": ["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10", "c1"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "row:benchmark-version-missing",
+      "severity": "blocker",
+      "location": "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10 -> benchmark_id/source",
+      "evidence": "Primary evidence contains only the label 'Aider-Polyglot (Acc.)' with value 49.6 in Table 6; it does not identify any benchmark version or snapshot. The candidate's benchmark_id and row id claim 'snapshot-2026-09-10', which is not supported by the supplied source.",
+      "repair": "Add primary evidence identifying the Aider-Polyglot version/snapshot used, or remove the unverifiable snapshot claim from benchmark_id and row id."
+    },
+    {
+      "id": "row:source-date-missing",
+      "severity": "blocker",
+      "location": "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10 -> source.published_at / subject.source_id",
+      "evidence": "source.published_at is null and the packet contains no arXiv publication/update date. The subject.source_id asserts 'December 2024 update per arXiv 2412.19437v2', but no primary evidence in SOURCE 1 contains that date, so the source date and update claim cannot be verified.",
+      "repair": "Provide arXiv 2412.19437v2 publication/update metadata, or adjust subject.source_id to state only what the captured primary evidence supports."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The owner performs hash and transport qualification checks independently; I cannot execute them, so I rely on the supplied owner hash values.",
+    "The phrase 'aider harness' is inferred from the paper's footnote 1 and the explicit 'diff' format sentence; no Aider tool/package version is specified in the source.",
+    "Protocol wording 'overall' is a summarization of Table 6's chat-model evaluation context; it is not an explicit source phrase."
+  ],
+  "missing_evidence": [
+    "Aider-Polyglot benchmark version/snapshot identifier (candidate claims snapshot-2026-09-10 without primary evidence)",
+    "arXiv 2412.19437v2 publication or update date (candidate asserts 'December 2024 update'; source.published_at is null)"
+  ]
+}

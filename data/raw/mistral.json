@@ -1,16 +1,38 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-12-17",
+  "collected_at": "2026-12-20",
   "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing for an identified model. Record those checks and excluded family rows without an API endpoint in docs_sources. See mistral.method.md.",
   "models": [
+    {
+      "model_name": "Mistral 5 Nano",
+      "source_name": "Mistral 5 Nano",
+      "provider_org": "Mistral",
+      "input_per_1m_usd": 0.105,
+      "output_per_1m_usd": 0.3,
+      "cache_read_per_1m_usd": 0.0125,
+      "region": "eu",
+      "api_model_id": "mistral-5-0-nano",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Mistral 5 Flash",
+      "source_name": "Mistral 5 Flash",
+      "provider_org": "Mistral",
+      "input_per_1m_usd": 0.21,
+      "output_per_1m_usd": 0.6,
+      "cache_read_per_1m_usd": 0.025,
+      "region": "eu",
+      "api_model_id": "mistral-5-0-flash",
+      "mapping": "derived"
+    },
     {
       "model_name": "GLM-5.4",
       "source_name": "GLM-5.4",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 1.4,
       "output_per_1m_usd": 4.4,
-      "cache_read_per_1m_usd": 0.14,
+      "cache_read_per_1m_usd": 0.18,
       "region": "eu",
       "api_model_id": "zai-glm-5-4",
       "mapping": "derived"
@@ -100,33 +122,48 @@
       "source_name": "Ministral 3 (3B)"
     }
   ],
-  "response_sha256": "6bbf7d6fe2c23656c285dfc124e7fa764feb402f7083bc1eb4578add2a22c17a",
+  "response_sha256": "22c422d9af61ad31e0797a009689318cee6f5fae96070bc7e6f447cd3cb13a5b",
   "diff": {
-    "added": [],
+    "added": [
+      "mistral-5-0-nano",
+      "mistral-5-0-flash"
+    ],
     "removed": [],
     "price_changed": [],
     "cache_read_dropped": []
   },
   "docs_sources": [
     {
+      "model_name": "Mistral 5 Nano",
+      "reason": "api_id",
+      "url": "https://docs.mistral.ai/models/mistral-5-nano",
+      "response_sha256": "bc00cf0986ac455b446214e78ba630a98a4388551ea7109391b2ce898e514a9c"
+    },
+    {
+      "model_name": "Mistral 5 Flash",
+      "reason": "api_id",
+      "url": "https://docs.mistral.ai/models/mistral-5-flash",
+      "response_sha256": "3a2249762a0dab119db40bd5774ac4f32b8467704b6394c6b44050b08e9be4b0"
+    },
+    {
       "model_name": "Mistral 7B",
       "reason": "api_id",
       "url": "https://docs.mistral.ai/models/mistral-7b",
-      "response_sha256": "ae14f4d8ee8dc19351b238919d81399e8bbe9bd4d4c7edb7b7cbe7fe3bcc6705",
+      "response_sha256": "facc0fb11e0ce9e3e0d94cdd0c9d7f179eb1c2cf58a4d9ea9a59f7a532ac8463",
       "excluded_reason": "family_pricing_without_api_endpoint"
     },
     {
       "model_name": "Magistral Small",
       "reason": "api_id",
       "url": "https://docs.mistral.ai/models/magistral-small",
-      "response_sha256": "9e64cbdd4c74b15013b1cd36de78aed3cc53137af62b875cf22487eabaacf089",
+      "response_sha256": "38a2ec77a92c05da6e88fdbe32cdb56b95935fe5d2e956ae05f1b67e3a4c952f",
       "excluded_reason": "family_pricing_without_api_endpoint"
     },
     {
       "model_name": "Magistral Medium",
       "reason": "api_id",
       "url": "https://docs.mistral.ai/models/magistral-medium",
-      "response_sha256": "208b90fc4176b2275c1b3ea77316c28a5f5dce494c30a61da85b98a4b2310d98",
+      "response_sha256": "3095c75dfbb93637faa32c50dd1aae4bb08dce1dcdf3495624dcf56c0bd0582d",
       "excluded_reason": "family_pricing_without_api_endpoint"
     }
   ]

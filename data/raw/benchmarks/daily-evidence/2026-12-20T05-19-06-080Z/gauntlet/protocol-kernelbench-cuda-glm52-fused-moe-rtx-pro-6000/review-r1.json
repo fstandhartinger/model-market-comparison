@@ -1,0 +1,32 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "guard-four-problem-deck",
+      "severity": "major",
+      "location": "row.version_guard",
+      "evidence": "version_guard states 'the problem must stay in the stated four-problem deck', but SPEC.md (SOURCE 3) says 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09', and published_runs.json (SOURCE 5) lists all 04 runs under 'excluded' with reason 'problem 04 retired 2026-11-09'.",
+      "repair": "Reword the guard to reference the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) or drop the deck-count claim; the guard as written asserts a task set that the protocol no longer publishes."
+    },
+    {
+      "id": "description-model-version",
+      "severity": "minor",
+      "location": "row.description",
+      "evidence": "description says 'Fuse GLM-5.2’s MoE forward pass (256+shared experts, top-8 routing)' while SPEC.md (SOURCE 3) perfect-stack table labels problem 01 'GLM-5.3 Fused MoE (256+shared, top-8) fused'. The problem id in leaderboard.json is 01_glm52_fused_moe and the board includes a zai-claude/glm-5.3 row, so the model version named in the description conflicts with the protocol text.",
+      "repair": "Align the description with the protocol's 'GLM-5.3 Fused MoE' label, or explicitly document that the naming follows the glm52_fused_moe problem directory and historical glm-5.2 runs."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute the owner row/bind SHAs or execute hash/transport/qualification checks; those are owner-executed and outside my read-only scope.",
+    "version_status:\"published\" is defensible because the maintainer publishes the board hardware identifier 'RTX PRO 6000 Blackwell Workstation' (leaderboard.json hardware.name) and the row version copies 'rtx-pro-6000'; the extra tags (schema_version 1, environment v2_containerized, generated tag v2) do not alter that judgement.",
+    "GLM-5.2 vs GLM-5.3 has internal protocol tension (problem id glm52_fused_moe and historical glm-5.2 runs vs SPEC table 'GLM-5.3 Fused MoE'); I flagged it as minor rather than determinative.",
+    "The served-value scale summary (SOURCE 7) is owner-generated and was used only for the allowed unit/range judgement; it shows 4.11-14.4 served values consistent with the row's unit 'percent of roofline' and range [0,null]."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,31 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "weirdml::2 fields version, version_guard, scoring.metric",
+      "evidence": "SOURCE 1 currently names the board 'WeirdML v3' with '11 complex hand-made tasks' and defines the official score as '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value', adding that effective scores are 'not raw accuracy'. The row claims version '2', version_guard 'Verify the published version 2', and scoring.metric 'Average Max Accuracy ... averaged over all 17 tasks'. A changed release/task-set/scoring cannot silently keep this identity; the current protocol contradicts the row. SOURCE 3's 1.73–93.57 served values only support unit 'percent' and range [0,100], not the metric text or version.",
+      "repair": "Align the row to the current protocol (version '3', 11 tasks, official score of 80% normalized AUC on log-token axis plus 20% final effective score, not raw accuracy), or preserve v2 only with v2-specific protocol evidence and lifecycle marking it retained/superseded."
+    },
+    {
+      "id": "f2",
+      "severity": "blocker",
+      "location": "weirdml::2 fields superseded_by, status, version_status",
+      "evidence": "SOURCE 1 names the successor board: 'WeirdML v3' and lists 'Previous versions: WeirdML v2 · WeirdML v1'. The row has superseded_by: null, which c2 says is a mismatch when the protocol names a successor. Status 'active' is affirmatively supported by SOURCE 2's 9 changed avg_acc model rows today, and version_status 'published' is supported by the page's published release identifiers; those specific fields are not the issue.",
+      "repair": "Set superseded_by to our registry id for the WeirdML v3 successor board, or supply evidence that the protocol names no successor board."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute the owner hash verification or transport/qualification checks; row and source hashes are taken as supplied.",
+    "The generated SOURCE 2 and SOURCE 3 summaries are accepted only for the limited purposes the criteria allow; they settle nothing about metric meaning, task set, harness, judges, or version.",
+    "If weirdml::2 is intended as a historical v2 entry rather than the current board, the packet supplies no v2 protocol text for its claimed 17-task Average Max Accuracy scoring, so the row still cannot pass as active/current with the stated metric."
+  ],
+  "missing_evidence": []
+}

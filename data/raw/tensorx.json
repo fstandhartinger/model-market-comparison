@@ -1,9 +1,9 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-17",
+  "collected_at": "2026-12-20",
   "listing_url": "https://tensorx.ai/pricing/",
-  "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; rows without both token prices (embeddings) omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
+  "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; decision and embedding offers and rows without both token prices omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
     {
       "model_name": "Kimi K3.1 Pro",
@@ -26,7 +26,8 @@
       "region": "eu",
       "api_model_id": "deepseek/deepseek-v4.1-flash-1214",
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4.1-flash-1214; 1M ctx",
-      "mapping": "derived"
+      "mapping": "derived",
+      "quantization": "mxfp4"
     },
     {
       "model_name": "Deepseek V4.1 Flash 1017",
@@ -142,8 +143,10 @@
       "quantization": "fp8"
     }
   ],
-  "response_sha256": "d9dd309e9c11a3d7a06ba9ec6bd59b1c2bc9c603208d9fb9d5fb7295cbd7d5a0",
+  "response_sha256": "6adb295963cd8db0ea2037e676ef59fe5f8b374e6285502067a2ae8ec102bf1c",
   "skipped": [
+    "cloudflare/clef",
+    "cloudflare/clef-flash",
     "qwen/qwen3-embedding-8b"
   ],
   "diff": {
