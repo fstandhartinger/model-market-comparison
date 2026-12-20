@@ -6253,6 +6253,26 @@
           }
         ]
       },
+      "searchjev-27b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/SearchJev/SearchJev-27B/blob/5a81b572d36826e0d1894f94637a56fd279a664f/README.md",
+            "fact": "Rank-128 LoRA decision reader on Qwen/Qwen3.8-27B. The author's serving path merges the adapter into the BF16 base."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration with 48 linear-attention and 16 full-attention layers."
+          }
+        ]
+      },
       "h2o-lightning-27b-v2.0": {
         "arch": "open-llm-decoder",
         "badges": {
