@@ -87,3 +87,20 @@ test("fails closed on untitled badges, malformed or duplicate quantization badge
     badgeRow("z-ai/glm-5.2", "MXFP4", "1M", "$1.20", "$0.30", "$3.60"),
   ), previous), /twice/);
 });
+
+test("skips labelled decision and embedding offers with input-only billing", () => {
+  const withType = (html, type) => html.replace(
+    "</span></div></td>",
+    `</span><span title="Model type">${type}</span></div></td>`,
+  );
+  const chat = row("z-ai/glm-5.2", "1M", "$1.50", "$0.38", "$4.50");
+  const decision = badgeRow("cloudflare/clef", "BF16", "16K", "$0.24", "-", "No charge");
+  const embed = badgeRow("qwen/qwen3-embedding-8b", "BF16", "40K", "$0.02", "-", "No charge");
+  const { models, skipped } = parseTensorxPricing(page(
+    chat, withType(decision, "Decision"), withType(embed, "Embedding"),
+  ));
+  assert.deepEqual(models.map((model) => model.api_model_id), ["z-ai/glm-5.2"]);
+  assert.deepEqual(skipped, ["cloudflare/clef", "qwen/qwen3-embedding-8b"]);
+  assert.throws(() => parseTensorxPricing(page(chat, decision)), /unreadable price "No charge"/);
+  assert.throws(() => parseTensorxPricing(page(chat, withType(decision, "Decision"), withType(decision, "Decision"))), /listed twice/);
+});

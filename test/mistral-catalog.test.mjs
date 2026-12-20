@@ -165,6 +165,27 @@ test("November docs data binds the linked page and preserves a verified curated 
   assert.throws(() => parseMistralDocsModel(flight([prices[0], price("Output", "output", 0.9, "/Min")]), { path, expectedId }), /invalid output USD token price/);
 });
 
+test("Mistral 5 previews resolve the verified versioned IDs and cached-input tier", () => {
+  for (const [size, input, cached, output] of [
+    ["nano", 0.105, 0.0125, 0.3],
+    ["flash", 0.21, 0.025, 0.6],
+  ]) {
+    const path = `/models/mistral-5-${size}`;
+    const id = `mistral-5-0-${size}`;
+    const alias = `mistral-5-${size}`;
+    const model = { href: path, version: "5.0", modelIds: [alias, id], pricing: [
+      { label: "Input", direction: "input", priceUsd: input, unit: "/M Tokens" },
+      { label: "Cached input", direction: "inputCached", priceUsd: cached, unit: "/M Tokens" },
+      { label: "Output", direction: "output", priceUsd: output, unit: "/M Tokens" },
+    ] };
+    const flight = () => `<script>self.__next_f.push(${JSON.stringify([1, `24:${JSON.stringify({ model })}\n`])})</script>`;
+    assert.deepEqual(parseMistralDocsModel(flight(), { path }), { api_model_id: id, input, cached, output });
+    assert.equal(parseMistralDocsModel(flight(), { path, expectedId: alias }).api_model_id, alias);
+    model.modelIds = [alias, "unrelated-id"];
+    assert.throws(() => parseMistralDocsModel(flight(), { path }), /no unambiguous API id/);
+  }
+});
+
 test("family pricing without a documented endpoint does not freeze verified Mistral prices", () => {
   const path = "/models/mistral-7b";
   const summary = { href: path, version: null, modelIds: [], aliases: [], endpoints: [] };
