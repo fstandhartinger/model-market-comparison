@@ -1,0 +1,76 @@
+{
+  "started_at": "2026-12-20T01:50:04.370Z",
+  "mode": "oneshot",
+  "requested_model": "z-ai/glm-5.3-flash",
+  "producers": [],
+  "qualification": {
+    "id": "z-ai/glm-5.3-flash",
+    "family": "z-ai",
+    "free": false,
+    "input_per_1m": 0.041999999999999996,
+    "output_per_1m": 0.184,
+    "context": 1048576,
+    "epoch_eci": 153.66,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "glm-5.3-flash::max"
+    ]
+  },
+  "input_sha256": "1a6d0c3b4e36b863dd3fbd9650d5ab55a60ead4c3fecf3308b429496e1b5ab4c",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-20T01:47:27.306Z"
+  },
+  "request_limits": {
+    "max_tokens": 16384,
+    "timeout_seconds": 600,
+    "input_bytes": 16083
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [
+    "Wafer",
+    "OpenInference"
+  ],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "z-ai/glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 3225,
+    "completion_tokens": 262,
+    "total_tokens": 3487,
+    "cost": 0.000247730175,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0002502325,
+      "upstream_inference_prompt_cost": 0.0001886625,
+      "upstream_inference_completions_cost": 0.00006157
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 147,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Pareto Inference",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-20T01:50:11.852Z",
+  "output_sha256": "b4bd831961e11c70aaba6a424cefb3624018b1afef887d35fb0bc88cc7b23d1c"
+}

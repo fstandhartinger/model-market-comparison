@@ -1,0 +1,20 @@
+{
+  "artifact_id": "protocol-simple-bench-snapshot-2026-09-26",
+  "artifact_sha256": "c8df6b2b4a4f473f482313a7148dc11059283b983be1eb5e339cbc5cd6150502",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "simple-bench::snapshot-2026-09-26",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Primary evidence was retrieved 2026-12-20 while the row version is snapshot-2026-09-26; no 2026-09-26 capture itself is included, so temporal continuity of the dated identity is inferred from the matching current protocol text and the activity summary rather than from a same-date capture.",
+    "The protocol text labels the metric 'Score (AVG@5)' and gives settings but does not verbatim define 'percent accuracy averaged over 5 runs'; this wording is inferred from the label and the served value scale (lowest 8, highest 94.9).",
+    "The field higher_better=true is inferred from a ranked leaderboard where higher percentages are described as outperforming, rather than from an explicit protocol statement."
+  ],
+  "missing_evidence": []
+}

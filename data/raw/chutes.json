@@ -1,6 +1,6 @@
 {
   "source": "Chutes — llm.chutes.ai/v1/models (first-party, public catalog)",
-  "collected_at": "2026-12-19",
+  "collected_at": "2026-12-20",
   "method": "scripts/fetch-chutes-catalog.mjs: one GET of the public catalog; prices are price.{input,output,input_cache_read}.usd per 1M tokens; curated model_name/provider_org carried over by exact tee_model_id; new ids marked mapping=derived. See chutes.method.md.",
   "models": [
     {
@@ -57,16 +57,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Qwen3.6-27B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.31,
-      "output_per_1m_usd": 3.04,
-      "cache_read_per_1m_usd": 0.1178,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "Qwen/Qwen3.6-27B-TEE"
-    },
-    {
       "model_name": "DeepSeek-V4.1-Flash-1214-UNCENSORED",
       "input_per_1m_usd": 0.55,
       "output_per_1m_usd": 1.4,
@@ -74,6 +64,17 @@
       "context_length": 1048576,
       "confidential_compute": true,
       "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-Flash-1214",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.55,
+      "output_per_1m_usd": 1.4,
+      "cache_read_per_1m_usd": 0.077,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE",
       "mapping": "derived"
     },
     {
@@ -87,15 +88,14 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4.1-Flash-1214",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.55,
-      "output_per_1m_usd": 1.4,
-      "cache_read_per_1m_usd": 0.077,
-      "context_length": 1048576,
+      "model_name": "Qwen3.6-27B",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.31,
+      "output_per_1m_usd": 3.04,
+      "cache_read_per_1m_usd": 0.1178,
+      "context_length": 262144,
       "confidential_compute": true,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE",
-      "mapping": "derived"
+      "tee_model_id": "Qwen/Qwen3.6-27B-TEE"
     },
     {
       "model_name": "Qwen3.5-27B",
@@ -131,24 +131,13 @@
       "notes": " | 2026-07-31: price cut 1.40/4.40->1.25/3.95, cache-read 0.625 (live llm.chutes.ai)."
     },
     {
-      "model_name": "DeepSeek-V4.1-Flash-1017",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.3,
-      "output_per_1m_usd": 1.2,
+      "model_name": "Qwen3.8-27B-Uncensored",
+      "input_per_1m_usd": 0.06,
+      "output_per_1m_usd": 1.5,
       "cache_read_per_1m_usd": 0.03,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "Ergo",
-      "input_per_1m_usd": 0.85,
-      "output_per_1m_usd": 2.65,
-      "cache_read_per_1m_usd": 0.028475,
-      "context_length": 1048576,
+      "context_length": 262144,
       "confidential_compute": true,
-      "tee_model_id": "Amazon-FMR/Ergo-TEE",
+      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
       "mapping": "derived"
     },
     {
@@ -173,24 +162,24 @@
       "mapping": "derived"
     },
     {
-      "model_name": "GLM-5.3",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.225,
-      "output_per_1m_usd": 3.85,
-      "cache_read_per_1m_usd": 0.245,
-      "context_length": 1048576,
+      "model_name": "DeepSeek-V4.1-Flash-1017",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.3,
+      "output_per_1m_usd": 1.2,
+      "cache_read_per_1m_usd": 0.03,
+      "context_length": 1000000,
       "confidential_compute": false,
-      "tee_model_id": "zai-org/GLM-5.3",
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "mapping": "derived"
     },
     {
-      "model_name": "Qwen3.8-27B-Uncensored",
-      "input_per_1m_usd": 0.06,
-      "output_per_1m_usd": 1.5,
-      "cache_read_per_1m_usd": 0.03,
-      "context_length": 262144,
+      "model_name": "Ergo",
+      "input_per_1m_usd": 0.85,
+      "output_per_1m_usd": 2.65,
+      "cache_read_per_1m_usd": 0.028475,
+      "context_length": 1048576,
       "confidential_compute": true,
-      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+      "tee_model_id": "Amazon-FMR/Ergo-TEE",
       "mapping": "derived"
     },
     {
@@ -202,6 +191,17 @@
       "context_length": 1000000,
       "confidential_compute": false,
       "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.3",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.225,
+      "output_per_1m_usd": 3.85,
+      "cache_read_per_1m_usd": 0.245,
+      "context_length": 1048576,
+      "confidential_compute": false,
+      "tee_model_id": "zai-org/GLM-5.3",
       "mapping": "derived"
     },
     {
@@ -227,6 +227,16 @@
       "mapping": "derived"
     },
     {
+      "model_name": "SN120-I-9B",
+      "input_per_1m_usd": 0.0306,
+      "output_per_1m_usd": 0.1223,
+      "cache_read_per_1m_usd": 0.00306,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "sn120/SN120-I-9B-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "GLM-5.2-Fast",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 2.45,
@@ -235,6 +245,16 @@
       "context_length": 1048576,
       "confidential_compute": false,
       "tee_model_id": "zai-org/GLM-5.2-Fast",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "gemma-4-31B-it-heretic",
+      "input_per_1m_usd": 0.4,
+      "output_per_1m_usd": 1.2,
+      "cache_read_per_1m_usd": 0.2,
+      "context_length": 131072,
+      "confidential_compute": true,
+      "tee_model_id": "coder3101/gemma-4-31B-it-heretic-TEE",
       "mapping": "derived"
     },
     {
@@ -247,21 +267,13 @@
       "confidential_compute": false,
       "tee_model_id": "Qwen/Qwen3.8-Max-0902",
       "mapping": "derived"
-    },
-    {
-      "model_name": "gemma-4-31B-it-heretic",
-      "input_per_1m_usd": 0.4,
-      "output_per_1m_usd": 1.2,
-      "cache_read_per_1m_usd": 0.2,
-      "context_length": 131072,
-      "confidential_compute": true,
-      "tee_model_id": "coder3101/gemma-4-31B-it-heretic-TEE",
-      "mapping": "derived"
     }
   ],
-  "response_sha256": "3ce183ff493bfc6246716c63d7c087f55d391ec1aaa36e96382594ddf11cd170",
+  "response_sha256": "e3d9e215c7198898bbd1f1f78a41cfba290e5e5d8acec542418c8eaea99099ba",
   "diff": {
-    "added": [],
+    "added": [
+      "sn120/SN120-I-9B-TEE"
+    ],
     "removed": [],
     "price_changed": []
   },

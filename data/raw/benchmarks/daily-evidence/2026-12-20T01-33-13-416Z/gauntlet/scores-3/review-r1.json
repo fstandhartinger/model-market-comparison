@@ -1,0 +1,30 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "6eba49eea54f4373daeb414df63e89b46ebc992b31479a40ac2301da0415d12e",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "finding-1",
+      "severity": "blocker",
+      "location": "benchmark_id / row id: 'swe-bench-verified::snapshot-2026-09-10'",
+      "evidence": "Primary source (arXiv 2412.19437v2, pages 30-31) names the benchmark only as 'SWE-Bench Verified' and does not contain any snapshot identifier or date. The artifact claims benchmark_id 'swe-bench-verified::snapshot-2026-09-10' with no supporting evidence in the source. This violates criterion c1's requirement to verify the benchmark version and the rule that unknown configurations cannot create comparison keys.",
+      "repair": "Either remove the unsupported snapshot claim and align benchmark_id to the version that the source actually reports (e.g., 'swe-bench-verified' without a snapshot), or provide primary evidence that specifies the snapshot date used for this evaluation."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The source table does not explicitly label the SWE Verified metric unit as percent; percent is inferred from the benchmark name and typical reporting. This is a wording quibble, not a numeric discrepancy.",
+    "The paper's publication date is not present in the captured pages; the artifact lists published_at as null. This is an unverifiable field but not contradicted.",
+    "I cannot independently recompute hashes or verify retrieval transport; those checks are outside my read-only scope.",
+    "The exact benchmark snapshot (if any) used for the paper's evaluation is not stated in the source; this is the subject of the blocker finding."
+  ],
+  "missing_evidence": [
+    "Snapshot version (e.g., 'snapshot-2026-09-10') of SWE-Bench Verified claimed in benchmark_id is absent from the primary source packet."
+  ]
+}

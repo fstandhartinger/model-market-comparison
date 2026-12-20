@@ -1,0 +1,48 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 4,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "version_guard; scoring.notes",
+      "evidence": "SOURCE 3 states 'Three hard CUDA-only problems' and 'Problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09'. SOURCE 2 lists only problems 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode. SOURCE 5 excludes 04 runs as 'problem 04 retired 2026-11-09'. Candidate version_guard requires 'the stated four-problem deck' and notes reference 04 anchors/cells.",
+      "repair": "Update version_guard and notes to the current three-problem deck and remove problem-04-era assertions."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "description",
+      "evidence": "SOURCE 3 perfect-stack table says '01 | `glm52_fused_moe` | GLM-5.3 Fused MoE (256+shared, top-8) fused'. SOURCE 2 problem key is 01_glm52_fused_moe and the leaderboard model is zai-claude/glm-5.3. Candidate description says 'Fuse GLM-5.2’s MoE forward pass'.",
+      "repair": "Change the description to GLM-5.3, matching the published protocol for problem 01."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "location": "version; version_status",
+      "evidence": "No source in the packet publishes a release identifier for this board. The available identifiers are schema_version 1, environment v2_containerized, generated tag 'v2', and SPEC 'Last updated: 2026-11-09'. Candidate version 'rtx-pro-6000' is a hardware name, and version_status 'published' is therefore unsupported.",
+      "repair": "Set version_status to 'snapshot' and version to 'snapshot-2026-12-20', or supply a verified published release identifier that the version field copies."
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "location": "scoring.notes",
+      "evidence": "SOURCE 2 contains no problem 04 and no muse/muse-spark-1.3 'bug' cell. The value 0.2056 is codex/gpt-6.3-astra [persistent] on 03_megaqwen_decode with annotation_verdict 'reward_hack'. deepseek-claude/deepseek-v4-pro has no reward_hack and no 04. Nothing supports 'Opus 5 reaches 196.10% on 04'.",
+      "repair": "Delete or correct the unsupported 04 examples. Use current SOURCE 2 examples such as kinetic-claude/kinetic-0715[1m] on 03 (suspect, 0.0622) and codex/gpt-6.3-astra [persistent] on 03 (reward_hack, 0.2056) for the exclusion discussion."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute canonical hashes or re-execute the owner hash/transport/qualification checks; those are accepted as owner-separated and take no place in my review.",
+    "Source 6 and Source 7 are owner-generated summaries accepted only for the specific unit/range and activity judgements allowed by the criteria; I did not independently replay the capture comparison."
+  ],
+  "missing_evidence": []
+}

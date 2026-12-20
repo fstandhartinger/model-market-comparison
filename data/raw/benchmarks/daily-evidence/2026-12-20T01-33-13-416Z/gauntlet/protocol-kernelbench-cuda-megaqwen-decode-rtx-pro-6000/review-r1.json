@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+  "artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "kernelbench-cuda-megaqwen-decode::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000 / version_status / version / version_guard",
+      "evidence": "Source 2, Source 3, Source 4 and Source 5 publish no board release identifier for this RTX PRO 6000 CUDA board. The row's version is 'rtx-pro-6000', a hardware name, not a maintainer release identifier; version_status is 'published'. SPEC.md's 'v1' refers to the problem stack and leaderboard 'schema_version: 1' to the schema, not a board release identifier. Criterion c2 requires 'snapshot' when no release identifier is published.",
+      "repair": "Set version_status to 'snapshot' and version to a dated snapshot identity such as 'snapshot-2026-12-20', or cite an actual published release identifier for this board and copy it."
+    },
+    {
+      "id": "f2",
+      "severity": "blocker",
+      "location": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000 / version_guard",
+      "evidence": "SPEC.md states 'Three hard CUDA-only problems', says problem 04 was retired 2026-11-09, and says the deck stays at three since 2026-11-09; Source 2's problems array has exactly three entries. The version_guard claims the problem must stay in the 'stated four-problem deck', contradicting the primary protocol and failing c1's continuity requirement.",
+      "repair": "Change version_guard to require the current three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), with problem 03_megaqwen_decode present and 04 absent."
+    },
+    {
+      "id": "f3",
+      "severity": "major",
+      "location": "kernelbench-cuda-megaqwen-decode::rtx-pro-6000 / scoring.notes",
+      "evidence": "Source 2 shows the reward_hack cell is codex/gpt-6.3-astra on 03_megaqwen_decode with peak_fraction 0.2056 and invalid_reason 'reward_hack', and it is absent from the 03 ranked_passes. muse/muse-spark-1.3 [ultra] on 03 has peak_fraction 0.0333 and annotation 'interesting'; deepseek-claude/deepseek-v4-pro on 03 is 0.0602 'clean'. Problem 04 is retired and has no peak_fraction values. The notes' examples of a 'bug' muse cell on 04 at 0.2056 and a reward_hack deepseek-claude cell on 04 are contradicted by the captured payload. The notes also assert Opus 5 reaches 196.10% on 04, which has no supporting value in this packet.",
+      "repair": "Correct the note examples to the actual excluded cells and problems (e.g. codex/gpt-6.3-astra 03 reward_hack 0.2056, kinetic-claude/kinetic-0715[1m] 03 suspect 0.0622), and remove or separately evidence the Opus 5 04 claim."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I am a read-only critic and cannot recompute row/owner hashes or execute transport/qualification checks; I accept the supplied canonical hashes and producer receipt as binding.",
+    "The generated scale summary (Source 7) reports served peak_fraction values from 0.97 to 8.47, while the captured leaderboard JSON (Source 2) stores raw fractions from 0.0097 to 0.0847. I treated Source 7 as the board's served display scale under criterion c1, since the row's 'percent' unit and [0,null] range match that scale, but noted the ×100 relationship as an ambiguity."
+  ],
+  "missing_evidence": []
+}

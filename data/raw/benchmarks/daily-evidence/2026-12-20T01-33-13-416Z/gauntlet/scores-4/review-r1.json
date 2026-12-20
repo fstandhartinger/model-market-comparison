@@ -1,0 +1,20 @@
+{
+  "artifact_id": "scores-4",
+  "artifact_sha256": "1b96e8889af158eecb8ca6b607adda43c15fa053a4da36defadec587c4862d66",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute hashes or execute network/source retrieval; source-file sha256 and row sha256 are owner-provided and not independently verifiable here.",
+    "The served numeric cell equality is checked by value (49.6) as it appears in the PDF table; trailing or formatting differences are not an issue because the JSON numeric value 49.6 matches the PDF value exactly.",
+    "The source URL is the PDF (arxiv.org/pdf/2412.19437v2); the page numbers 30-31 referenced in the extracted text are consistent with the table content, but I did not verify the full PDF pagination myself.",
+    "The row basis is declared self_reported, which is appropriate for a model-paper table; no independent benchmark run is claimed."
+  ],
+  "missing_evidence": []
+}

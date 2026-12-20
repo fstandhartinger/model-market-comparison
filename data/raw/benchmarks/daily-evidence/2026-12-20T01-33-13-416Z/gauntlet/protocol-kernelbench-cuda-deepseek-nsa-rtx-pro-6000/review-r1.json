@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": [
+    "kernelbench-cuda-deepseek-nsa::rtx-pro-6000",
+    "c1",
+    "c2"
+  ],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "f1-version-status",
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 fields version/version_status",
+      "evidence": "Row sets version_status=published, version=rtx-pro-6000. No release/version identifier for this board appears in leaderboard.json (schema_version only) or SPEC.md (only 'Last updated' date, problem deck). Criterion c2: 'published' requires a published release identifier; otherwise version_status must be snapshot.",
+      "repair": "Set version_status to snapshot and version to snapshot-<capture-date> (e.g. snapshot-2026-12-20), documenting no published release identifier."
+    },
+    {
+      "id": "f2-version-guard-deck-count",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but SPEC.md states problem 04 retired 2026-11-09 and deck stays at three since 2026-11-09; current leaderboard problems are 01,02,03.",
+      "repair": "Update version_guard to reference the current three-problem deck or remove the deck-count statement."
+    },
+    {
+      "id": "f3-notes-04-cells",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 scoring.notes",
+      "evidence": "Notes claim current ranked list still holds a bug muse cell on 04 (0.2056) and a reward_hack deepseek-claude cell on 04, and Opus 5 reaches 196.10% on 04. Source 2 has no problem 04; SPEC says 04 retired; Source 5 excludes 04 runs. Only suspect kinetic-claude cell on 03 (0.0622) is in ranked list.",
+      "repair": "Remove or mark as historical all problem-04 claims in notes; do not assert current ranked list includes 04 cells."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Critic cannot execute owner hash/transport checks; per instructions this is a limitation, not missing numeric evidence.",
+    "Source 7's served-value summary was used only to confirm unit/range, not to establish metric semantics."
+  ],
+  "missing_evidence": []
+}

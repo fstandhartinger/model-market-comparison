@@ -1,0 +1,18 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "cb24bee71684cc5177ab01cbe6337743535d3feedc29e391cb1011d1b9588fca",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "public:692d8646013053b5c5b316f0",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-executed hash, transport, and qualification checks cannot be rerun in this read-only review; supplied SHA-256 values are treated as binding.",
+    "Source row also carries dateAdded and organization fields not mirrored in the artifact; I did not treat them as required because all c1-relevant source fields cited in the row match the primary evidence."
+  ],
+  "missing_evidence": []
+}
