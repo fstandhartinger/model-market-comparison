@@ -1237,6 +1237,13 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 state['runtime_supplement'] = starlord_v24_runtime_supplement.build(provider, pod_id)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
+            import starlord_27b_v26_runtime_supplement
+            if starlord_27b_v26_runtime_supplement.active(job_dir or job, recipe):
+                if image != recipe["image"]:
+                    raise measurement_dispatch.OperationalHold("runtime_supplement_conflict")
+                state["runtime_supplement"] = starlord_27b_v26_runtime_supplement.build(provider, pod_id)
+                image = state["runtime_supplement"]["effective_image"]
+                save_state()
             if starlord_4b_repeat or starlord_4b_v24_runtime_supplement.active(job_dir or job, recipe):
                 if image != recipe['image']:
                     raise measurement_dispatch.OperationalHold('runtime_supplement_conflict')
@@ -1631,6 +1638,10 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
                 or getattr(provider, 'sealed_custody_ok', False) is not True):
             raise measurement_dispatch.OperationalHold(decisio.HOLD)
     validate_recipe(recipe, job_dir)
+    import starlord_27b_v26_runtime_supplement as starlord_27b_v26
+    if starlord_27b_v26.ORDER in (rid, Path(job_dir).name):
+        starlord_27b_v26.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
+                                 fallback_providers, runtime_preflight)
     import starlord_4b_v24_runtime_supplement as starlord_4b_v24
     exact_starlord_4b = starlord_4b_v24.ORDER in (rid, Path(job_dir).name)
     starlord_4b_repeat = not exact_starlord_4b and starlord_4b_v24.repeat_route(job_dir, recipe)
