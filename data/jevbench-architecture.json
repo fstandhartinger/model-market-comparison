@@ -6293,6 +6293,21 @@
           }
         ]
       },
+      "triedecision-4b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/TrieDecision/TrieDecision-4B/blob/812bda72bbf14ce16bc743e667cdee3ab38fea19/README.md",
+            "fact": "Qwen3.5-4B backbone with a single-forward-pass probabilistic decision head."
+          }
+        ]
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
