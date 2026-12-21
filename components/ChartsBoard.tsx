@@ -8,7 +8,7 @@ import { SCORE_PICKER_LABELS, SCORE_SHORT_LABELS, type ScoreKey } from "../lib/t
 import { orgColor, counted } from "../lib/format";
 import { FIXED_BLENDS, SCORE_OPTIONS, modelPrice, scopedCatalogOffers, scopeFromSettings, priceContext, priceLabel, type PriceResult, type PriceSettings } from "../lib/cost";
 import { ScoreCostSliders } from "./ShortlistControls";
-import { SIMPLE_LIMIT, UNMEASURED_TASK_NOTE, activeCostMeasure, comparableTaskCost, costMeasureChoices, topCandidates } from "../lib/value-map.mjs";
+import { SIMPLE_LIMIT, activeCostMeasure, comparableTaskCost, costMeasureChoices, topCandidates } from "../lib/value-map.mjs";
 import { PriceValue, PriceAssumptions, priceNumber } from "./PriceValue";
 import { useSettings } from "./SettingsContext";
 import { CostCapabilityScatter } from "./CostCapabilityScatter";
@@ -196,8 +196,6 @@ export function ChartsBoard({ data }: { data: ClientData }) {
     [scoredShown, s.collapse, preferredId, score]);
   const leaderIncomplete = leaderboard.filter((d) => d.coverage).length;
 
-  // CR-326: an estimate on the assumed 1,000-token example task is not a comparable cost; it stays out of every cost panel.
-  const unmeasured = useMemo(() => pool.filter((x) => x.price.value != null && !comparableTaskCost(x.price)), [pool]);
   const cheapest = useMemo(() =>
     pool.filter((x) => comparableTaskCost(x.price)).sort((a, b) => (a.price.value as number) - (b.price.value as number)).slice(0, 18)
       .map((x) => ({ name: collapsedName(x.m, s.collapse, preferredId), value: x.price.value as number, org: x.m.org, price: x.price })),
@@ -276,7 +274,6 @@ export function ChartsBoard({ data }: { data: ClientData }) {
           <div className="hidden md:block">
             <CostDotPlot rows={cheapest} format={priceNumber} unit={unitShort} label={adjusted ? "Adjusted cost" : "Cost"} />
           </div>
-          {unmeasured.length > 0 && <p className="mt-1 text-[11px] text-gray-500" data-bh-unmeasured-task-note title={`${UNMEASURED_TASK_NOTE} ${unmeasured.map((x) => x.m.display_name).join(", ")}`}>{counted(unmeasured.length, "model")} without measured tokens per task left out (cost estimate unavailable).</p>}
           {/* The recharts tooltip is mouse-only, so every plotted price is also
               listed here with its exact inputs via the PriceValue expansion. */}
           <details className="mt-3">
