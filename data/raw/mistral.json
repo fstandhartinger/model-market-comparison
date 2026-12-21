@@ -1,7 +1,7 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-12-20",
+  "collected_at": "2026-12-21",
   "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing for an identified model. Record those checks and excluded family rows without an API endpoint in docs_sources. See mistral.method.md.",
   "models": [
     {
@@ -124,27 +124,12 @@
   ],
   "response_sha256": "22c422d9af61ad31e0797a009689318cee6f5fae96070bc7e6f447cd3cb13a5b",
   "diff": {
-    "added": [
-      "mistral-5-0-nano",
-      "mistral-5-0-flash"
-    ],
+    "added": [],
     "removed": [],
     "price_changed": [],
     "cache_read_dropped": []
   },
   "docs_sources": [
-    {
-      "model_name": "Mistral 5 Nano",
-      "reason": "api_id",
-      "url": "https://docs.mistral.ai/models/mistral-5-nano",
-      "response_sha256": "bc00cf0986ac455b446214e78ba630a98a4388551ea7109391b2ce898e514a9c"
-    },
-    {
-      "model_name": "Mistral 5 Flash",
-      "reason": "api_id",
-      "url": "https://docs.mistral.ai/models/mistral-5-flash",
-      "response_sha256": "3a2249762a0dab119db40bd5774ac4f32b8467704b6394c6b44050b08e9be4b0"
-    },
     {
       "model_name": "Mistral 7B",
       "reason": "api_id",

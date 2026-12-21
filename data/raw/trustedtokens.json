@@ -108,24 +108,6 @@
       "notes": "trustedtokens.eu/api/public/models thinkingmachines/Inkling-2-Mini; 1048576 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
-      "model_name": "DeepSeek TNG R1T2 Chimera",
-      "provider_org": "TNG Technology Consulting",
-      "api_model_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
-      "model_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
-      "input_per_1m_eur": 1,
-      "output_per_1m_eur": 3,
-      "input_per_1m_usd": 1.07,
-      "output_per_1m_usd": 3.21,
-      "cache_read_per_1m_eur": 0.2,
-      "cache_read_per_1m_usd": 0.21,
-      "context_length": 65536,
-      "status": "production",
-      "eu_hosted": true,
-      "hosting_class": "sovereign_germany",
-      "region": "eu",
-      "notes": "trustedtokens.eu/api/public/models tngtech/DeepSeek-TNG-R1T2-Chimera; 65536 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
-    },
-    {
       "model_name": "Qwen3.8 27B",
       "provider_org": "Alibaba",
       "api_model_id": "Qwen/Qwen3.8-27B",
@@ -142,6 +124,24 @@
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "notes": "trustedtokens.eu/api/public/models Qwen/Qwen3.8-27B; 1000000 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
+    },
+    {
+      "model_name": "DeepSeek TNG R1T2 Chimera",
+      "provider_org": "TNG Technology Consulting",
+      "api_model_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
+      "model_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
+      "input_per_1m_eur": 1,
+      "output_per_1m_eur": 3,
+      "input_per_1m_usd": 1.07,
+      "output_per_1m_usd": 3.21,
+      "cache_read_per_1m_eur": 0.2,
+      "cache_read_per_1m_usd": 0.21,
+      "context_length": 65536,
+      "status": "production",
+      "eu_hosted": true,
+      "hosting_class": "sovereign_germany",
+      "region": "eu",
+      "notes": "trustedtokens.eu/api/public/models tngtech/DeepSeek-TNG-R1T2-Chimera; 65536 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
       "model_name": "Qwen4 35B A3B FP8",
@@ -234,8 +234,8 @@
     }
   ],
   "source": "TrustedTokens — trustedtokens.eu/api/public/models (first-party, public; the endpoint the /models page itself loads)",
-  "collected_at": "2026-12-20",
-  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-20): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
+  "collected_at": "2026-12-21",
+  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-21): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
   "currency": "EUR",
   "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-18: 1 EUR = 1.0704 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
   "usd_normalization": {
@@ -245,11 +245,11 @@
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "cbed07cd1c682bf76ed0ca4e08372c210b7e7d44b2f8985f70209654efdfda78",
+  "response_sha256": "9948e45c3301039aa37b5ddf84eb2b7c9124b3350b891406d5cfcc7f1203d625",
   "skipped": [
     "auto",
-    "perplexity-ai/pplx-decider-flash-v1.2",
-    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4"
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "perplexity-ai/pplx-decider-flash-v1.2"
   ],
   "diff": {
     "added": [],
