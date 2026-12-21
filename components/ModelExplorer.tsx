@@ -208,7 +208,6 @@ export function ModelExplorer({ data, limit, defaultSort, defaultAsc, simple, gu
     if (!limit || r.length <= limit) return r;
     // F-74: the cap is decided apart from the display order — Pareto line first, then the
     // highest scores — so a list sorted by score or by cost never drops its cheapest member.
-    // CR-326: an assumed-task estimate cannot earn a Pareto slot.
     const keep = capShortlist(r.map((x) => ({ id: x.m.id, cost: comparableTaskCost(x.price) ? x.price.value : null, score: x.sc })), limit);
     return r.filter((x) => keep.has(x.m.id));
   }, [matching, sort, asc, limit, score]);
