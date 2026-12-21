@@ -1,0 +1,30 @@
+{
+  "artifact_id": "scores-1",
+  "artifact_sha256": "a8ed6ccb02fa291292955372fcec6ad7a8972c8fc1ba299aa18907c4e7b29a7e",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": [
+    "vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "unsupported-benchmark-version",
+      "severity": "major",
+      "location": "Both rows: vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 and vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10; field benchmark_id",
+      "evidence": "SOURCES 1 and 2 state only 'SWE-bench Verified'; neither source contains 'snapshot-2026-09-10' or any benchmark snapshot/version identifier. Candidate rows set benchmark_id to 'swe-bench-verified::snapshot-2026-09-10', so the claimed benchmark version has no primary-evidence support. Numeric values 72.2 and 68, units, basis, URLs, hashes, retrieved_at, and locators all otherwise match the supplied evidence.",
+      "repair": "Confirm 'snapshot-2026-09-10' from authoritative SWE-bench Verified dataset metadata and cite that mapping in the row, or change benchmark_id to the source-supported 'swe-bench-verified' and mark the snapshot version as unknown/unverified. Do not infer the snapshot from memory."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute SHA-256 hashes or execute network/transport/qualification checks; owner-provided row hashes and the evidence-header sha256 are accepted as binding for this review.",
+    "Source and model identifiers such as 'mistralai/Devstral-2-123B-Instruct-2512' and 'devstral-2-123b::default' are not literal in the article text; I treated them as prior accepted subject identity from the required row IDs rather than as source-transcribed strings.",
+    "The article displays 'December 9, 2025' but candidate published_at is null; since no timestamp/timezone is present, I did not treat published_at null as a numeric or locator mismatch."
+  ],
+  "missing_evidence": [
+    "Primary-source evidence for the benchmark snapshot/version 'snapshot-2026-09-10' claimed in both benchmark_id fields (source text contains only 'SWE-bench Verified')"
+  ]
+}

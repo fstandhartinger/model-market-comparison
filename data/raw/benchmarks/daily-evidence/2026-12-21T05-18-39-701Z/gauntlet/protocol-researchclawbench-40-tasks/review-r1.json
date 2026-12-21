@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks / version_status and version",
+      "evidence": "Protocol sources (homepage excerpt, README) publish no release identifier for this board: README badges give 'Tasks-40'/'Domains-10' and the text describes the benchmark as '40 tasks across 10 scientific domains', but no version tag appears. Criterion c2 defines 'published' as copying a maintainer-published release identifier; none is present, so 'snapshot' is the supported status, and the version would be a dated snapshot identity rather than '40-tasks'.",
+      "repair": "Set version_status to 'snapshot' and version to the dated snapshot identity (e.g. snapshot-2026-12-21), or cite a maintainer-published release identifier if one exists outside the packet."
+    },
+    {
+      "id": "f2",
+      "severity": "minor",
+      "location": "row researchclawbench::40-tasks / scoring.notes",
+      "evidence": "The note states 'coverage differs (33 to 40 of 40 on 2026-09-21)', but no captured source in the packet supports that date-specific range. The provided value-scale summary reports 21 finite values today, and the README mentions a 33-retained-task evaluation for jiutian-DeepInsight dated 2026-10-28; neither confirms the claimed 33-40 range for 2026-09-21.",
+      "repair": "Remove the date-specific coverage range from the note, or support it with captured evidence from that date."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute SHA-256 hashes or verify transport/network qualification; those checks are owner-executed and outside my read-only scope.",
+    "The homepage excerpt contains the UI placeholder text 'No scored runs yet.' alongside a payload summary of 21 served values; I interpret it as template text and do not treat it as contradicting status 'active'.",
+    "The f1 conclusion depends on interpreting '40-tasks' as not being a maintainer-published release identifier; if such an identifier exists outside this packet, f1 would need reversal.",
+    "The collection rule that only ResearchHarness rows are collected is Benchmark Heaven's own scoping note; it is consistent with the README agent list but not independently verified from maintainer text."
+  ],
+  "missing_evidence": [
+    "Source confirming the date-specific coverage range '33 to 40 of 40 on 2026-09-21' stated in scoring.notes."
+  ]
+}

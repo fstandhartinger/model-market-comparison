@@ -1,0 +1,20 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "fc7eb5b8499a7215c26cdccf7c9c2a5726343887110756a068f56255e3936412",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": [
+    "vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10",
+    "c1"
+  ],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-bound SHA-256 and transport/qualification checks were not independently executable by this read-only reviewer; supplied hashes were accepted as given.",
+    "Unit 'percent' is inferred from the table's 'Aider-Polyglot (Acc.)' metric and 0-100 scale values (e.g., 49.6); the captured pages do not print an explicit '%' symbol.",
+    "The row's 'published_at' is null and the captured pages do not print a publication date; the Dec '24 label is supported by the source URL's arXiv ID 2412.19437.",
+    "Artifact-normalized fields 'variant: default' and the 'snapshot-2026-09-10' component of the benchmark id are not verbatim in the primary PDF pages, but they are consistent with the required row id and do not change the observed value."
+  ],
+  "missing_evidence": []
+}
