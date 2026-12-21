@@ -6308,6 +6308,66 @@
           }
         ]
       },
+      "ubiagent-meteor-v1.0-27b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/chiranko/UbiAgent-Meteor-v1.0-27B/blob/3cd387598ae6da06bb09d118adbf8372147c5cce/README.md",
+            "fact": "Qwen backbone with a single-pass probabilistic decision head."
+          }
+        ]
+      },
+      "ubiagent-meteor-v1.0-9b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/chiranko/UbiAgent-Meteor-v1.0-9B/blob/169255647dd46299e56ca25f92805b5810d1acf3/README.md",
+            "fact": "Qwen backbone with a single-pass probabilistic decision head."
+          }
+        ]
+      },
+      "granite-switch-4.1.2-8b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/ibm-granite/granite-switch-4.1-8b/blob/0216c51afb2a6aef97d13c8d62f42edbab1bcdbb/README.md",
+            "fact": "Granite 4.1 backbone with a native decision aLoRA and single-token readout."
+          }
+        ]
+      },
+      "granite-switch-4.1.2-30b": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "30B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/ibm-granite/granite-switch-4.1-30b/blob/313fe6053dc58c4555b6b109149ede2a968fc438/README.md",
+            "fact": "Granite 4.1 backbone with a native decision aLoRA and single-token readout."
+          }
+        ]
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
