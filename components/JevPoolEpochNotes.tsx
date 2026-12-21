@@ -30,6 +30,7 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.49' && <p>From v1.8.49, Starlord-4B-v2.6-EVoD-preview joins on d1216, equated to d1203.</p>}
     {revision === 'v1.8.50' && <p>From v1.8.50, Starlord-27B-v2.6-EVoD-preview joins on d1216, equated to d1203.</p>}
     {revision === 'v1.8.51' && <p>From v1.8.51, TrieDecision-4B joins on d1216, equated to d1203.</p>}
+    {revision === 'v1.8.52' && <p>From v1.8.52, UbiAgent Meteor v1.0 and Granite Switch 4.1.2 join on d1216, equated to d1203.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}
