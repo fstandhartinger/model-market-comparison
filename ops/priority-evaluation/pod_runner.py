@@ -963,6 +963,7 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
 
     exact_starlord_v26 = starlord_v26.active(job_dir or job, recipe)
     from scoped_native_topup import ScopedTopUp
+    from starlord_4b_v25_runtime_supplement import ParisRecovery
 
     if getattr(runtime_preflight, 'supplemented', False):
         import ryotide_runtime_supplement
@@ -994,7 +995,8 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 limit = allocation_gate('check', state) if allocation_gate is not None else caps().max_pod_allocations
                 if catalogue_readiness is not None:
                     limit = min(limit, 1)
-                ceiling = allocation_gate.allowed_total if type(allocation_gate) is ScopedTopUp else pod_capacity.MAX_ALLOCATIONS
+                ceiling = (allocation_gate.allowed_total if type(allocation_gate) in (ScopedTopUp, ParisRecovery)
+                           else pod_capacity.MAX_ALLOCATIONS)
                 if type(limit) is not int or not 1 <= limit <= ceiling:
                     raise PodRunError('invalid trusted allocation limit')
                 if allocations >= limit:
@@ -1694,6 +1696,9 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     if starlord_4b_v25.ORDER in (rid, Path(job_dir).name):
         starlord_4b_v25.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
                                fallback_providers, runtime_preflight)
+    paris_recovery = type(allocation_gate) is starlord_4b_v25.ParisRecovery
+    if paris_recovery:
+        allocation_gate.require_entry(job_dir, rid, provider)
     current = measurement_pins_factory() if measurement_pins_factory is not None else measurement_dispatch.pins()
     if current != expected_pins:
         raise measurement_dispatch.OperationalHold("measurement_pins_differ_from_review")
@@ -1848,7 +1853,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     scoped = type(allocation_gate) is ScopedTopUp
     # Ordinary orders: the per-order cap. A scoped top-up carries its own lifetime cap; a fresh-generation authority
     # (v16_allocation.FreshAllocation) stays on the original USD 20 accounting it is hash-pinned to.
-    cap = allocation_gate.lifetime_cap_usd if scoped else (caps().per_order_cap_usd if allocation_gate is None else ORIGINAL_ORDER_CAP_USD)
+    cap = allocation_gate.lifetime_cap_usd if scoped or paris_recovery else (caps().per_order_cap_usd if allocation_gate is None else ORIGINAL_ORDER_CAP_USD)
     if scoped:
         allocation_gate('check', state)
     budget = min(cap, max_usd)
@@ -1909,7 +1914,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
         run_error: Exception | None = None
         quote_budget = {'remaining': 2}
         provider_index = 0  # advances only after a capacity miss; the attempt budget below is unchanged
-        single_attempt = fin03 is not None or catalogue_readiness is not None or strands_e2b or scoped or (
+        single_attempt = fin03 is not None or catalogue_readiness is not None or strands_e2b or scoped or paris_recovery or (
             rid == '3687485f-5a51-4964-bd9a-73973f3494d7' and allocation_gate is not None)
         if single_attempt:
             max_attempts = 1
@@ -2000,8 +2005,11 @@ def run(*args, **kwargs):
     (fail closed, no reservation, no pod). One dispatch then uses one snapshot from reserve to teardown, so an operator edit
     mid-run cannot change the accounting of an attempt in flight. Every allocation-gated order (FreshAllocation, ScopedTopUp,
     Strands) runs on the original accounting those authorities are written against, whatever the config says."""
+    from starlord_4b_v25_runtime_supplement import ParisRecovery
+
     config = caps()
-    with paid_lane_caps.pinned(_original_caps(config) if kwargs.get('allocation_gate') is not None else config):
+    gate = kwargs.get('allocation_gate')
+    with paid_lane_caps.pinned(_original_caps(config) if gate is not None and type(gate) is not ParisRecovery else config):
         if kwargs.get('fin03') is None:
             return _run(*args, **kwargs)
         rid = str(uuid.UUID(args[0] if args else kwargs['rid']))
