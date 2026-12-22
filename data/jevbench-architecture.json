@@ -6408,6 +6408,26 @@
           }
         ]
       },
+      "wemm-decision-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tencent/WeMM-Decision-27B/blob/b0c2ca225823bd6f62ffc51e8e5ff6be5ced5f93/config.json",
+            "kind": "config.json",
+            "fact": "The evaluated text runtime uses a Qwen3.5-27B backbone with a dedicated decision readout."
+          },
+          {
+            "url": "https://huggingface.co/api/models/tencent/WeMM-Decision-27B/revision/b0c2ca225823bd6f62ffc51e8e5ff6be5ced5f93",
+            "kind": "model-card",
+            "fact": "Pinned Apache-2.0 revision. Hugging Face manual approval applies to the weights."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": null
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
