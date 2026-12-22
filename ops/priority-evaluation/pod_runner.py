@@ -1672,7 +1672,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     ):
         raise measurement_dispatch.OperationalHold(native_owner.STARLORD_REPEAT_HOLD)
     import starlord_27b_v26_runtime_supplement as starlord_27b_v26
-    if starlord_27b_v26.ORDER in (rid, Path(job_dir).name):
+    if starlord_27b_v26.ORDERS.intersection((rid, Path(job_dir).name)):
         starlord_27b_v26.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
                                  fallback_providers, runtime_preflight)
     current = measurement_pins_factory() if measurement_pins_factory is not None else measurement_dispatch.pins()

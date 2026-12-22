@@ -22,6 +22,17 @@ class Starlord27BV26Tests(unittest.TestCase):
         self.assertFalse(supplement.active("f6e1926b-244a-4fc0-aaa8-8b6da1ee2039", self.recipe))
         self.assertFalse(supplement.active(supplement.ORDER, self.recipe | {"model": "changed"}))
 
+    def test_v261_binding_rejects_other_recipe_or_order(self):
+        new_recipe = self.recipe | {"model": "v261"}
+        encoded = json.dumps(new_recipe, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        with patch.object(supplement, "V261_RECIPE_SHA", hashlib.sha256(encoded.encode()).hexdigest()):
+            self.assertTrue(supplement.active(supplement.V261_ORDER, new_recipe))
+            self.assertFalse(supplement.active(supplement.ORDER, new_recipe))
+            self.assertFalse(supplement.active(supplement.V261_ORDER, self.recipe))
+            with self.assertRaises(measurement_dispatch.OperationalHold):
+                supplement.require(supplement.V261_ORDER, supplement.ORDER, self.recipe,
+                                   self.provider, ("jevbench",), lambda: None, (), None)
+
     def test_gate_requires_native_verda_and_context(self):
         args = (supplement.ORDER, supplement.ORDER, self.recipe)
         with patch.object(supplement, "require_context") as context:
