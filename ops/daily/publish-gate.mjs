@@ -6,7 +6,7 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { copyFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 // D249.2: the stage runs through `runStep`, whose timeout signals the child's process group. A gate
@@ -58,6 +58,27 @@ export function assessVerdict(verdict, { datasetSha256, commit, required }) {
 export const readVerdict = (runDir) => readFile(join(runDir, 'gate', 'verdict.json'), 'utf8').then(JSON.parse).catch(() => null);
 
 /**
+ * CR-1055: how often stage 2 is asked again when no critic model answered at all. On 22 Dec 2026 the one
+ * reachable critic outside the collector's family ended with `finish_reason: length`, so a candidate that
+ * had passed every deterministic check was dropped although nothing had been reviewed.
+ */
+export const CRITIC_REASKS = 2;
+
+/**
+ * True only for "nobody reviewed it": gates passed, the collector answered, no critic model completed, and
+ * the missing critic verdict is the sole problem of every sampled row. A critic FAIL, a value that differs
+ * from its source, a gate error or a missing verdict is a decision and is never asked again. A re-ask cannot
+ * publish by itself: publication still needs a PASS bound to the committed dataset (assessVerdict).
+ */
+export function criticUnanswered(verdict) {
+  const { producer, critic } = verdict?.models ?? {};
+  return verdict?.verdict === 'FAIL' && verdict.gates?.ok === true && Boolean(producer?.actual_model)
+    && Boolean(critic) && !critic.key && !critic.actual_model
+    && Array.isArray(verdict.rows) && verdict.rows.length > 0
+    && verdict.rows.every((row) => !row.critic && row.problems?.length === 1 && row.problems[0] === 'no critic verdict');
+}
+
+/**
  * Stage 1 before committing, stage 2 before pushing. `commit()` creates the local staging commit and
  * returns its sha; `push()` publishes it and is called only after a bound PASS.
  */
@@ -77,9 +98,15 @@ export async function gatedPublish({ home, work, runDir, env = process.env, comm
     return { published: false, gate, error: `publish gate stage 1 failed: ${gate.verdict?.reasons?.[0] ?? first.log.split('\n').filter(Boolean).at(-1) ?? 'no verdict'}` };
   }
   const sha = await commit();
-  const second = await run('prepush', { home, work, env, timeoutMs });
+  let second = await run('prepush', { home, work, env, timeoutMs });
   gate.stages.push(second);
-  const verdict = await readVerdict(runDir);
+  let verdict = await readVerdict(runDir);
+  for (let reask = 1; reask <= CRITIC_REASKS && !second.ok && criticUnanswered(verdict); reask++) {
+    await copyFile(join(runDir, 'gate', 'verdict.json'), join(runDir, 'gate', `verdict-unanswered-${reask}.json`));
+    second = await run('prepush', { home, work, env, timeoutMs });
+    gate.stages.push(second);
+    verdict = await readVerdict(runDir);
+  }
   gate.verdict = verdict;
   const datasetSha256 = createHash('sha256').update((await exec('git', ['show', 'HEAD:data/dataset.json'], { cwd: work, maxBuffer: 1e9, encoding: 'buffer' })).stdout).digest('hex');
   gate.decision = assessVerdict(verdict, { datasetSha256, commit: sha, required });

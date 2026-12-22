@@ -1,13 +1,13 @@
 // CR-66.2: daily publication goes through the publish gate explicitly (stub gate binary, real git).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import { assessVerdict, gatedPublish, gateRequirement } from '../ops/daily/publish-gate.mjs';
+import { CRITIC_REASKS, assessVerdict, criticUnanswered, gatedPublish, gateRequirement } from '../ops/daily/publish-gate.mjs';
 import { assertDailyAaPublicationAllowed, withPushRetry } from '../ops/daily/daily.mjs';
 
 const execAsync = promisify(execFile);
@@ -25,7 +25,7 @@ const realGit = async (name, args, cwd) => {
 // Stub gate: stage 1 writes a marker; stage 2 writes a verdict for HEAD as STUB_GATE says.
 const STUB = `import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 const stage = process.argv[2], mode = process.env.STUB_GATE, runDir = dirname(process.cwd());
 mkdirSync(join(runDir, 'gate'), { recursive: true });
@@ -34,6 +34,16 @@ if (stage === 'precommit') { if (mode === 'fail-stage1') { writeFileSync(join(ru
 if (mode === 'missing') process.exit(0);
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const sha = createHash('sha256').update(execFileSync('git', ['show', 'HEAD:data/dataset.json'])).digest('hex');
+// CR-1055 modes "unanswered:N[:then]": the first N stage-2 calls get no critic answer, later ones end as \`then\` (default pass).
+if (mode.startsWith('unanswered')) {
+  const [, n, then = 'pass'] = mode.split(':');
+  const call = readFileSync(join(runDir, 'gate/calls.txt'), 'utf8').trim().split('\\n').filter((l) => l.startsWith('prepush')).length;
+  const silent = call <= Number(n), ok = !silent && then === 'pass';
+  const row = { key: 'or_price|m', critic: silent ? null : { verdict: ok ? 'PASS' : 'FAIL', reason: 'stub' }, ok, problems: ok ? [] : [silent ? 'no critic verdict' : 'critic FAIL: stub'] };
+  writeFileSync(join(runDir, 'gate/verdict.json'), JSON.stringify({ verdict: ok ? 'PASS' : 'FAIL', reasons: row.problems.map((p) => row.key + ': ' + p), dataset_sha256: sha, commit: head, gates: { ok: true, failures: [] }, rows: [row],
+    models: { producer: { key: 'a', actual_model: 'a' }, critic: silent ? { key: null, actual_model: null } : { key: 'b', actual_model: 'b' } } }));
+  process.exit(ok ? 0 : 1);
+}
 const verdict = { verdict: mode === 'fail' ? 'FAIL' : 'PASS', reasons: mode === 'fail' ? ['critic FAIL on row 1'] : [], dataset_sha256: mode === 'wrong-hash' ? 'f'.repeat(64) : sha, commit: head };
 writeFileSync(join(runDir, 'gate/verdict.json'), JSON.stringify(verdict));
 process.exit(verdict.verdict === 'PASS' ? 0 : 1);
@@ -88,6 +98,58 @@ test('CR-66.2: gate PASS bound to the committed dataset publishes, and the verdi
     assert.deepEqual(result.gate.stages.map((s) => [s.stage, s.ok]), [['precommit', true], ['prepush', true]]);
     assert.equal((await readFile(join(f.runDir, 'gate/calls.txt'), 'utf8')).trim().split('\n').length, 2);
   } finally { await rm(f.dir, { recursive: true, force: true }); }
+});
+
+test('CR-1055: an unanswered critic is asked again, and only its PASS publishes', async () => {
+  const f = await fixture();
+  try {
+    const result = await gatedPublish(f.opts('unanswered:1'));
+    assert.equal(result.published, true, result.error);
+    assert.equal(f.remoteHead(), result.commit);
+    assert.equal(result.gate.verdict.verdict, 'PASS');
+    assert.deepEqual(result.gate.stages.map((s) => [s.stage, s.ok]), [['precommit', true], ['prepush', false], ['prepush', true]]);
+    const kept = JSON.parse(await readFile(join(f.runDir, 'gate/verdict-unanswered-1.json'), 'utf8'));
+    assert.equal(kept.verdict, 'FAIL', 'the unanswered verdict stays on disk as evidence');
+  } finally { await rm(f.dir, { recursive: true, force: true }); }
+});
+
+for (const [name, mode, prepushCalls] of [
+  ['a critic that never answers stays refused after the bounded re-asks', 'unanswered:99', 1 + CRITIC_REASKS],
+  ['a FAIL from the re-asked critic is final', 'unanswered:1:fail', 2],
+  ['a critic FAIL is never asked again', 'unanswered:0:fail', 1],
+  ['a FAIL without model evidence is never asked again', 'fail', 1],
+]) {
+  test(`CR-1055: ${name}`, async () => {
+    const f = await fixture();
+    try {
+      const before = f.remoteHead();
+      const result = await gatedPublish(f.opts(mode));
+      assert.equal(result.published, false);
+      assert.match(result.error, /publish gate refused: publish gate verdict FAIL/);
+      assert.equal(f.pushed.length, 0);
+      assert.equal(f.remoteHead(), before);
+      const calls = (await readFile(join(f.runDir, 'gate/calls.txt'), 'utf8')).split('\n').filter((l) => l.startsWith('prepush'));
+      assert.equal(calls.length, prepushCalls);
+      assert.equal((await readdir(join(f.runDir, 'gate'))).filter((n) => n.startsWith('verdict-unanswered-')).length, prepushCalls - 1);
+    } finally { await rm(f.dir, { recursive: true, force: true }); }
+  });
+}
+
+test('CR-1055: only a verdict that nobody reviewed counts as unanswered', () => {
+  const row = { key: 'k', critic: null, ok: false, problems: ['no critic verdict'] };
+  const v = { verdict: 'FAIL', gates: { ok: true }, rows: [row, row], models: { producer: { key: 'p', actual_model: 'p' }, critic: { key: null, actual_model: null } } };
+  assert.equal(criticUnanswered(v), true);
+  for (const [why, other] of Object.entries({
+    'no verdict': null,
+    'a PASS': { ...v, verdict: 'PASS' },
+    'failed gates': { ...v, gates: { ok: false } },
+    'no rows': { ...v, rows: [] },
+    'no collector': { ...v, models: { ...v.models, producer: { key: null, actual_model: null } } },
+    'a completed critic': { ...v, models: { ...v.models, critic: { key: 'c', actual_model: 'c' } } },
+    'a gate error without models': { verdict: 'FAIL', reasons: ['gate error: x'] },
+    'one row that also differs from its source': { ...v, rows: [row, { ...row, problems: ['published value differs from the source body', 'no critic verdict'] }] },
+    'one reviewed row': { ...v, rows: [row, { ...row, critic: { verdict: 'FAIL' }, problems: ['critic FAIL: x'] }] },
+  })) assert.equal(criticUnanswered(other), false, why);
 });
 
 test('CR-66.2: a gate that hangs is stopped by its own timeout and refuses publication', async () => {
