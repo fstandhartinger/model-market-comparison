@@ -16,20 +16,13 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { writeJSONAtomic } from "../lib/snapshot.mjs";
 import { captureLiveSource } from "../lib/live-source.mjs";
-import { parseProviderPolicyPage, applyOverrides, keepsDataPrivate, POLICY_OVERRIDES } from "../lib/openrouter-data-policy.mjs";
+import { parseProviderPolicyPage, facetCrosscheck, applyOverrides, keepsDataPrivate, POLICY_OVERRIDES } from "../lib/openrouter-data-policy.mjs";
 
 const PAGE = "https://openrouter.ai/providers";
 const target = new URL("../data/raw/openrouter-data-policy.json", import.meta.url);
 const ua = "BenchmarkHeaven/1.0 (+https://github.com/fstandhartinger/model-market-comparison)";
 const evidenceDir = process.argv.slice(2).find((a) => a.startsWith("--evidence-dir="))?.slice(15) || process.env.BH_EVIDENCE_DIR;
 const fixture = process.argv.slice(2).find((a) => a.startsWith("--fixture="))?.slice(10);
-
-/** The page facets print their own totals. Parsing that is the cheapest possible
- *  guard against a silent layout change turning into wrong policy data. */
-function facet(html, label) {
-  const m = html.match(new RegExp(`<span class="truncate">${label}</span><span[^>]*>(\\d+)</span>`));
-  return m ? Number(m[1]) : null;
-}
 
 async function get(url) {
   const { stdout } = await promisify(execFile)("curl",
@@ -51,21 +44,14 @@ try {
   const parsed = parseProviderPolicyPage(html);
   const providers = applyOverrides(parsed);
 
-  // Cross-check the parse against the counts the page prints for its own filters.
-  const expectRetention = facet(html, "Zero retention");
-  const expectTrain = facet(html, "Does not train");
-  const gotRetention = parsed.filter((p) => p.zero_retention === true).length;
-  const gotTrain = parsed.filter((p) => p.does_not_train === true).length;
-  const checks = [];
-  if (expectRetention != null && expectRetention !== gotRetention) checks.push(`zero-retention ${gotRetention} ≠ page facet ${expectRetention}`);
-  if (expectTrain != null && expectTrain !== gotTrain) checks.push(`does-not-train ${gotTrain} ≠ page facet ${expectTrain}`);
-  if (checks.length) throw new Error(`OpenRouter provider table parse disagrees with the page's own counts: ${checks.join("; ")}`);
+  // The cheapest guard against a silent layout change turning into wrong policy data; throws on any mismatch.
+  const facet_crosscheck = facetCrosscheck(html, parsed);
 
   const snapshot = {
     schema_version: 1,
     source: { url: PAGE, retrieved_at: new Date().toISOString(), sha256: createHash("sha256").update(html).digest("hex") },
     basis: "OpenRouter's published provider table. 'private' = the provider survives OpenRouter's own 'Does not train' + 'Zero retention' filter.",
-    facet_crosscheck: { zero_retention: { page: expectRetention, parsed: gotRetention }, does_not_train: { page: expectTrain, parsed: gotTrain } },
+    facet_crosscheck,
     overrides: POLICY_OVERRIDES,
     counts: {
       providers: providers.length,
