@@ -23,13 +23,15 @@ export const LARGE_HOST_TEST_ENV = Object.freeze({ NEXT_PHASE: 'phase-production
  * The command the daily npm-test step runs (in the step's unchanged isolated environment).
  * @param {string|undefined} script package.json scripts.test of the candidate checkout
  * @param {{cpus?: number}} [options]
- * @returns {{file: string, args: string[], concurrency: number|null, env: Record<string, string>}}
+ * @returns {{file: string, args: string[], concurrency: number|null}}
  */
 export function dailyTestCommand(script, { cpus = availableParallelism() } = {}) {
   if (script !== DEFAULT_TEST_SCRIPT || !Number.isInteger(cpus) || cpus < LARGE_HOST_MIN_CPUS) {
-    return { file: 'npm', args: ['test'], concurrency: null, env: {} };
+    return { file: 'npm', args: ['test'], concurrency: null };
   }
-  // Exactly the package script with only the concurrency and the release memo (LARGE_HOST_TEST_ENV) changed; no test in the suite spawns a
+  // Exactly the package script with only the concurrency and the release memo (LARGE_HOST_TEST_ENV, set through `env`
+  // so the step itself still receives the unchanged isolated environment) changed; no test in the suite spawns a
   // node_modules/.bin tool by name, so npm's PATH prefix is not needed.
-  return { file: 'node', args: ['--test', `--test-concurrency=${LARGE_HOST_TEST_CONCURRENCY}`, 'test/'], concurrency: LARGE_HOST_TEST_CONCURRENCY, env: { ...LARGE_HOST_TEST_ENV } };
+  const memo = Object.entries(LARGE_HOST_TEST_ENV).map(([key, value]) => `${key}=${value}`);
+  return { file: 'env', args: [...memo, 'node', '--test', `--test-concurrency=${LARGE_HOST_TEST_CONCURRENCY}`, 'test/'], concurrency: LARGE_HOST_TEST_CONCURRENCY };
 }

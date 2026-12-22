@@ -494,7 +494,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
     const testScript = JSON.parse(await readFile(join(work, 'package.json'), 'utf8')).scripts?.test;
     const testCommand = dailyTestCommand(testScript);
     report.npm_test_concurrency = testCommand.concurrency;
-    await command('npm-test', testCommand.file, testCommand.args, work, NPM_TEST_TIMEOUT_MS, { ...isolatedEnvironment, ...testCommand.env });
+    await command('npm-test', testCommand.file, testCommand.args, work, NPM_TEST_TIMEOUT_MS, isolatedEnvironment);
     await command('typecheck', 'npx', ['tsc', '--noEmit', '-p', '.'], work, 600_000, isolatedEnvironment);
     await command('prerender', process.execPath, ['--test', 'test/production/prerender.mjs'], work, 600_000, isolatedEnvironment);
     after = await readJSON(join(work, 'data/dataset.json'));
