@@ -1299,6 +1299,10 @@ class CustomerDataTests(DatabaseTestCase):
             out = ""
             if "ls-remote" in args:
                 out = f"ref: refs/heads/main\tHEAD\n{sha}\tHEAD\n"
+            elif "checkout" in args:
+                (Path(args[2]) / "README.md").write_text("Fixture documentation\n")
+            elif "ls-files" in args:
+                out = "README.md\x00"
             elif args[-1] == "HEAD":
                 out = sha + "\n"
             elif args[-1] in ("HEAD^{tree}", sha + "^{tree}"):
@@ -1328,6 +1332,10 @@ class CustomerDataTests(DatabaseTestCase):
                 out = f"ref: refs/heads/main\tHEAD\n{head}\tHEAD\n"
             elif "ls-remote" in args:
                 out = f"{tagged}\trefs/tags/image\n" if "refs/tags/image" in args else ""
+            elif "checkout" in args:
+                (Path(args[2]) / "README.md").write_text("Fixture documentation\n")
+            elif "ls-files" in args:
+                out = "README.md\x00"
             elif args[-1] == "HEAD":
                 out = tagged + "\n"
             elif args[-1] in ("HEAD^{tree}", tagged + "^{tree}"):
@@ -1361,6 +1369,52 @@ class CustomerDataTests(DatabaseTestCase):
         ap.sql(f"UPDATE {ap.TABLE} SET code_link={q('https://huggingface.co/owner-x/repo.y/tree/missing')} WHERE id='{rid}'")
         with patch(), self.assertRaises(ap.FetchPermanentError):
             ap.fetch_source(rid, "code")
+
+
+class SourceCheckoutRetryTests(unittest.TestCase):
+    def test_same_commit_retry_restores_missing_source_without_expanding_sparse_checkout(self):
+        for review_text in ("Reviewable fixture\n", ""):
+            with self.subTest(review_text=review_text), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                rid = str(uuid.uuid4())
+                job = root / rid
+                dest = job / "source" / "code"
+                dest.mkdir(parents=True)
+                ap.git(dest, "init", "-q")
+                readme = dest / "README.md"
+                readme.write_text(review_text)
+                weights = dest / "weights.bin"
+                weights.write_bytes(b"fixture")
+                ap.git(dest, "add", ".")
+                ap.git(dest, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com",
+                       "commit", "-qm", "Fixture")
+                commit = ap.git(dest, "rev-parse", "HEAD").strip()
+                ap.git(dest, "sparse-checkout", "set", "--no-cone", *ap.REVIEW_GIT_PATTERNS)
+                readme.unlink()
+                row = {"synthetic_test": False, "pickup_job_dir": str(job),
+                       "code_link": f"https://github.com/fixture/source/tree/{commit}"}
+                real_git = ap.git
+
+                def offline_git(repo, *args, **kwargs):
+                    if args[0] == "ls-remote":
+                        return f"{commit}\tHEAD\n"
+                    if args[0] == "fetch":
+                        return ""
+                    return real_git(repo, *args, **kwargs)
+
+                receipt_path = job / "source" / "FETCH-RECEIPT-code.json"
+                with mock.patch.object(ap, "JOB_ROOT", root), mock.patch.object(ap, "load_row", return_value=row), \
+                        mock.patch.object(ap, "git", side_effect=offline_git):
+                    if review_text:
+                        result = ap.fetch_source(rid, "code")
+                        self.assertEqual(result["review_source_bytes"], len(review_text))
+                        self.assertTrue(receipt_path.is_file())
+                    else:
+                        with self.assertRaisesRegex(ap.FetchInfraError, "no reviewable source files"):
+                            ap.fetch_source(rid, "code")
+                        self.assertFalse(receipt_path.exists())
+                self.assertEqual(readme.read_text(), review_text)
+                self.assertFalse(weights.exists())
 
 
 class SyntheticGuardTests(DatabaseTestCase):
