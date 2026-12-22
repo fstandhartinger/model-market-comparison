@@ -234,18 +234,18 @@
     }
   ],
   "source": "TrustedTokens — trustedtokens.eu/api/public/models (first-party, public; the endpoint the /models page itself loads)",
-  "collected_at": "2026-12-21",
-  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-21): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
+  "collected_at": "2026-12-22",
+  "method": "scripts/fetch-trustedtokens-catalog.mjs (2026-12-22): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
   "currency": "EUR",
-  "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-18: 1 EUR = 1.0704 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
+  "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-21: 1 EUR = 1.0707 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
   "usd_normalization": {
     "status": "applied",
-    "eur_to_usd": 1.0704,
-    "fx_rate_date": "2026-12-18",
+    "eur_to_usd": 1.0707,
+    "fx_rate_date": "2026-12-21",
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "1b307d0b0b580cb1f41eb9cdd30738dccdb90e892d5e4f9d2ad7bf39b0aeeb27",
+  "response_sha256": "3328c5e8afca98d3322830c74d661d1b3d792deca08179764912105ab09e7054",
   "skipped": [
     "auto",
     "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",

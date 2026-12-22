@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-21",
+  "collected_at": "2026-12-22",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; decision and embedding offers and rows without both token prices omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -53,18 +53,6 @@
       "quantization": "fp8"
     },
     {
-      "model_name": "Minimax M3.1 Flash",
-      "provider_org": "MiniMax",
-      "input_per_1m_usd": 0.3,
-      "output_per_1m_usd": 1.2,
-      "cache_read_per_1m_usd": 0.08,
-      "region": "eu",
-      "api_model_id": "minimax/minimax-m3.1-flash",
-      "notes": "tensorx.ai/pricing minimax/minimax-m3.1-flash; 1M ctx",
-      "mapping": "derived",
-      "quantization": "mxfp8"
-    },
-    {
       "model_name": "GLM 5.3 Flash",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 0.2,
@@ -88,39 +76,6 @@
       "quantization": "fp8"
     },
     {
-      "model_name": "Qwen3.8 2.4T A95B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 2.5,
-      "output_per_1m_usd": 6,
-      "cache_read_per_1m_usd": 0.63,
-      "region": "eu",
-      "notes": "tensorx.ai/pricing qwen/qwen3.8-2.4t-a95b; 256K ctx",
-      "api_model_id": "qwen/qwen3.8-2.4t-a95b",
-      "quantization": "nvfp4"
-    },
-    {
-      "model_name": "DeepSeek V4 Pro 0813",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 2,
-      "output_per_1m_usd": 4,
-      "cache_read_per_1m_usd": 0.5,
-      "region": "eu",
-      "notes": "tensorx.ai/pricing deepseek/deepseek-v4-pro-0813; 1M ctx",
-      "api_model_id": "deepseek/deepseek-v4-pro-0813",
-      "quantization": "mxfp4"
-    },
-    {
-      "model_name": "Qwen3.8 27B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.4,
-      "output_per_1m_usd": 2.4,
-      "cache_read_per_1m_usd": 0.1,
-      "region": "eu",
-      "notes": "tensorx.ai/pricing qwen/qwen3.8-27b; 256K ctx",
-      "api_model_id": "qwen/qwen3.8-27b",
-      "quantization": "fp8"
-    },
-    {
       "model_name": "DeepSeek V4 Flash 0731",
       "provider_org": "DeepSeek",
       "input_per_1m_usd": 0.25,
@@ -130,23 +85,14 @@
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4-flash-0731; 1M ctx",
       "api_model_id": "deepseek/deepseek-v4-flash-0731",
       "quantization": "mxfp4"
-    },
-    {
-      "model_name": "GLM 5.2",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.5,
-      "output_per_1m_usd": 4.5,
-      "cache_read_per_1m_usd": 0.38,
-      "region": "eu",
-      "notes": "tensorx.ai/pricing z-ai/glm-5.2; 1M ctx",
-      "api_model_id": "z-ai/glm-5.2",
-      "quantization": "fp8"
     }
   ],
-  "response_sha256": "21b4d9e266d5454d650bd8ba56c6bd06f71ab45c781d463d972013f7a4141c5e",
+  "response_sha256": "ee63bdca5121bfed22a442f3d36a312d30a57e85cbbd0bf805a6b20f6a0802e7",
   "skipped": [
     "cloudflare/clef",
+    "cloudflare/clef-2",
     "cloudflare/clef-flash",
+    "nvidia/nemotron-3.5-decision-8b",
     "qwen/qwen3-embedding-8b"
   ],
   "diff": {
@@ -154,10 +100,15 @@
       "moonshotai/kimi-k3.1-pro",
       "deepseek/deepseek-v4.1-flash-1214",
       "deepseek/deepseek-v4.1-flash-1017",
-      "minimax/minimax-m3.1-flash",
       "qwen/qwen4-35b-a3b"
     ],
-    "removed": [],
+    "removed": [
+      "Minimax M3.1 Flash",
+      "Qwen3.8 2.4T A95B",
+      "DeepSeek V4 Pro 0813",
+      "Qwen3.8 27B",
+      "GLM 5.2"
+    ],
     "price_changed": []
   }
 }

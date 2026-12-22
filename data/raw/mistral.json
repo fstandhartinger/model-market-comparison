@@ -1,7 +1,7 @@
 {
   "source": "Mistral AI (La Plateforme) — docs.mistral.ai/inference/pricing (first-party, public; mistral.ai/pricing/api redirects here)",
   "region": "eu (France)",
-  "collected_at": "2026-12-21",
+  "collected_at": "2026-12-22",
   "method": "scripts/fetch-mistral-catalog.mjs: parse the public server-rendered pricing tables in USD, Standard mode, with regional inference off. Require explicit per-million-token units and both input and output prices. OCR, audio, embeddings, free moderation and self-hosted rows are outside scope. Match the curated model name or source_name. Check the linked public model page when the model name is unknown or a cached-input price disappears. The model page must agree on input and output pricing for an identified model. Record those checks and excluded family rows without an API endpoint in docs_sources. See mistral.method.md.",
   "models": [
     {
@@ -122,7 +122,7 @@
       "source_name": "Ministral 3 (3B)"
     }
   ],
-  "response_sha256": "22c422d9af61ad31e0797a009689318cee6f5fae96070bc7e6f447cd3cb13a5b",
+  "response_sha256": "738d3ff6d5a80e5aa89cb226bdb2e8b5df1f853a74780a7b8a49a0da229fa6c3",
   "diff": {
     "added": [],
     "removed": [],
@@ -134,21 +134,21 @@
       "model_name": "Mistral 7B",
       "reason": "api_id",
       "url": "https://docs.mistral.ai/models/mistral-7b",
-      "response_sha256": "facc0fb11e0ce9e3e0d94cdd0c9d7f179eb1c2cf58a4d9ea9a59f7a532ac8463",
+      "response_sha256": "c1e706f84b54bf4be3a06bb646ac817845b44f2e6ff12cb3ee51c96c1e7d2445",
       "excluded_reason": "family_pricing_without_api_endpoint"
     },
     {
       "model_name": "Magistral Small",
       "reason": "api_id",
       "url": "https://docs.mistral.ai/models/magistral-small",
-      "response_sha256": "38a2ec77a92c05da6e88fdbe32cdb56b95935fe5d2e956ae05f1b67e3a4c952f",
+      "response_sha256": "751293a7878e46d75996a5d03102873a58ac1a59f584e7229d9f182bf0736db8",
       "excluded_reason": "family_pricing_without_api_endpoint"
     },
     {
       "model_name": "Magistral Medium",
       "reason": "api_id",
       "url": "https://docs.mistral.ai/models/magistral-medium",
-      "response_sha256": "3095c75dfbb93637faa32c50dd1aae4bb08dce1dcdf3495624dcf56c0bd0582d",
+      "response_sha256": "17bb70c6b517809742eccf8787cd180680dc2d07a573b5473161665bc5d68b43",
       "excluded_reason": "family_pricing_without_api_endpoint"
     }
   ]

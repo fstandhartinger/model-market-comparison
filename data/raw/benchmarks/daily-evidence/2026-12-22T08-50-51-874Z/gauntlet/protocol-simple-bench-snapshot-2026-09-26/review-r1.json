@@ -1,0 +1,17 @@
+{
+  "artifact_id": "protocol-simple-bench-snapshot-2026-09-26",
+  "artifact_sha256": "c8df6b2b4a4f473f482313a7148dc11059283b983be1eb5e339cbc5cd6150502",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["simple-bench::snapshot-2026-09-26", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash and transport/qualification checks are executed separately by the owner; this review cannot recompute row sha256 9390a5f0... or artifact sha256, so binding is accepted as supplied.",
+    "SOURCE 1 visible text does not display individual leaderboard model rows, so the row's captured values cannot be directly transcribed here; per c1, the value-scale summary (SOURCE 3) is used only to judge unit/range, which it supports (percent scale, lowest 8, highest 94.9; range bounds null decline any claim and are uncontradicted).",
+    "Metric/protocol fields (MCQ AVG@5, percent accuracy averaged over 5 runs, temperature 0.7, top-p 0.95 except o1 series) match SOURCE 1 leaderboard header and settings text; continuity with snapshot-2026-09-10 rests on the row's own version_guard statement, which the packet does not independently verify beyond the current page.",
+    "c2 'snapshot' is supported because SOURCE 1 publishes no release identifier for the board; 'status: active' is supported by SOURCE 2's 2 added values; 'superseded_by: null' is uncontradicted as the page names no successor."
+  ],
+  "missing_evidence": []
+}

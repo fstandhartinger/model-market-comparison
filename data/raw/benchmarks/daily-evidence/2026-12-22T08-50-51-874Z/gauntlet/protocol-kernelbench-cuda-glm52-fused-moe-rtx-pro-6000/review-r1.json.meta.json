@@ -1,0 +1,78 @@
+{
+  "started_at": "2026-12-22T09:06:42.931Z",
+  "mode": "critic",
+  "requested_model": "z-ai/glm-5.3-flash",
+  "producers": [
+    "deepseek/deepseek-v4-flash-0731"
+  ],
+  "qualification": {
+    "id": "z-ai/glm-5.3-flash",
+    "family": "z-ai",
+    "free": false,
+    "input_per_1m": 0.11,
+    "output_per_1m": 0.6,
+    "context": 1048576,
+    "epoch_eci": 153.66,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "glm-5.3-flash::max"
+    ]
+  },
+  "input_sha256": "71b8c34c0a205b9ba736002a254830d4094ed15232b16ddb5dac2b1362a5d03f",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-22T09:05:06.784Z"
+  },
+  "request_limits": {
+    "max_tokens": 32768,
+    "timeout_seconds": 600,
+    "input_bytes": 84268
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [
+    "Wafer",
+    "OpenInference"
+  ],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "z-ai/glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 27080,
+    "completion_tokens": 4143,
+    "total_tokens": 31223,
+    "cost": 0.0040754538,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00411662,
+      "upstream_inference_prompt_cost": 0.002708,
+      "upstream_inference_completions_cost": 0.00140862
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3127,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "Doubleword",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-22T09:07:06.322Z",
+  "output_sha256": "fb353a5dccd38d6503776bd4f011487cd7b59cca89fd4a998f664580607b74af"
+}

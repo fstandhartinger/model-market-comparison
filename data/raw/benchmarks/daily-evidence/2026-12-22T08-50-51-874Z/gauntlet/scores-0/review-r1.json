@@ -1,0 +1,33 @@
+{
+  "artifact_id": "scores-0",
+  "artifact_sha256": "8cf5f015aad1ffd666caf44b6a13edb924bc72e6058689699c13ba0eba4aa86d",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["public:1b25f77279a0242d3346d242", "public:818c9efd667357854d367995", "c1"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "minor",
+      "location": "public:1b25f77279a0242d3346d242, source block",
+      "evidence": "Criterion c1 requires verifying the source date. Primary SOURCE 1 source_row has dateAdded \"2026-12-21\", but the artifact records published_at:null and carries no source date field; only retrieved_at 2026-12-22T09:00:28.634676+00:00 (capture time) is present.",
+      "repair": "Record the source's dateAdded (2026-12-21) in the row (e.g., published_at or an explicit source_date field) so the published source date is carried, not just the capture timestamp."
+    },
+    {
+      "id": "f2",
+      "severity": "minor",
+      "location": "public:818c9efd667357854d367995, source block",
+      "evidence": "Same as f1: SOURCE 5 source_row.dateAdded is \"2026-12-21\"; artifact published_at is null and no source date is carried; only retrieved_at is present.",
+      "repair": "Carry dateAdded 2026-12-21 explicitly in the row's source block."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row hashes (6892e7b3..., fe065445...) and packet sha256 2ed504615151d15494e6725cc64f1b8964c5c1d9dfc6e306f8d5d960cde7d225 were taken as binding; I cannot execute hash or transport checks (owner-side limitation, not missing source evidence).",
+    "Numeric comparison done by exact value: \"93.1%\" -> 93.1 equals value 93.1; \"88.9%\" -> 88.9 equals value 88.9; percent-sign stripped per parser value_field mapping. Units 'percent' match registry scoring.unit.",
+    "Basis 'measured' is consistent with a maintainer-published leaderboard score (AVG@5 measured accuracy per registry metric text); no self_reported/derived claim is made.",
+    "comparison_key null is correct: unknown configurations cannot create comparison_key values.",
+    "SOURCE 2 (homepage) and SOURCES 3-4 (generated scale/activity summaries) are context; neither contradicts the two row values (94.9 max scale includes 93.1 and 88.9)."
+  ],
+  "missing_evidence": []
+}

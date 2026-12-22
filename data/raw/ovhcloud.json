@@ -1,14 +1,14 @@
 {
   "source": "OVHcloud AI Endpoints",
   "region": "eu",
-  "collected_at": "2026-12-21",
+  "collected_at": "2026-12-22",
   "listing_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
-  "method": "scripts/fetch-ovhcloud-catalog.mjs (2026-12-21): one GET of the server-rendered AI Endpoints catalog; every card with both a '/Mtoken(input)' and a '/Mtoken(output)' EUR price is a text-generating LLM/VLM (embeddings, guards, speech, TTS and image generation have other units and are listed in skipped); curated rows kept by model_id or normalized name, new cards mapping=derived; USD = EUR × ECB daily reference rate, rounded to cents. EU-hosted, zero data retention apart from billing. See ovhcloud.method.md.",
-  "currency_note": "Original prices are EUR per 1 million tokens. USD = EUR * 1.0704, rounded to the nearest USD cent consistently across all rows. The official ECB reference-rate date is 2026-12-18, the latest rate published at collection time on 2026-12-21.",
+  "method": "scripts/fetch-ovhcloud-catalog.mjs (2026-12-22): one GET of the server-rendered AI Endpoints catalog; every card with both a '/Mtoken(input)' and a '/Mtoken(output)' EUR price is a text-generating LLM/VLM (embeddings, guards, speech, TTS and image generation have other units and are listed in skipped); curated rows kept by model_id or normalized name, new cards mapping=derived; USD = EUR × ECB daily reference rate, rounded to cents. EU-hosted, zero data retention apart from billing. See ovhcloud.method.md.",
+  "currency_note": "Original prices are EUR per 1 million tokens. USD = EUR * 1.0707, rounded to the nearest USD cent consistently across all rows. The official ECB reference-rate date is 2026-12-21, the latest rate published at collection time on 2026-12-22.",
   "usd_normalization": {
     "status": "applied",
-    "eur_to_usd": 1.0704,
-    "fx_rate_date": "2026-12-18",
+    "eur_to_usd": 1.0707,
+    "fx_rate_date": "2026-12-21",
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
@@ -243,7 +243,7 @@
       "catalog_slug": "llama-3-3-70b-instruct"
     }
   ],
-  "response_sha256": "a167b6f8d46ef181d1ee9d5b7e2c711df05790959eabb14558fd773d560b8464",
+  "response_sha256": "b99f3a21da5c835a765de0e928262701135816eb22e655baf1966656467074cf",
   "skipped": [
     "solaria-3",
     "Olala-v1.0-summarise",

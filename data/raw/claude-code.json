@@ -1,7 +1,7 @@
 {
   "source": "Anthropic Claude API and Claude Code Enterprise",
-  "collected_at": "2026-12-21",
-  "method": "scripts/fetch-claude-api-catalog.mjs (2026-12-21): models[] from the server-rendered model and batch price tables on https://platform.claude.com/docs/en/about-claude/pricing; rows labelled retired there, or Retired in the lifecycle table on https://platform.claude.com/docs/en/about-claude/model-deprecations, are excluded; lifecycle_status and tentative retirement dates come from that table by API model id. Pricing modifiers are derived from the current tables and text. Claude Code Enterprise seat pricing comes from https://claude.com/pricing; seat minimums, usage billing, limits, and legacy-plan terms come from https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan. See claude-code.method.md.",
+  "collected_at": "2026-12-22",
+  "method": "scripts/fetch-claude-api-catalog.mjs (2026-12-22): models[] from the server-rendered model and batch price tables on https://platform.claude.com/docs/en/about-claude/pricing; rows labelled retired there, or Retired in the lifecycle table on https://platform.claude.com/docs/en/about-claude/model-deprecations, are excluded; lifecycle_status and tentative retirement dates come from that table by API model id. Pricing modifiers are derived from the current tables and text. Claude Code Enterprise seat pricing comes from https://claude.com/pricing; seat minimums, usage billing, limits, and legacy-plan terms come from https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan. See claude-code.method.md.",
   "models": [
     {
       "model_name": "Claude Fable 5.2",
@@ -20,8 +20,8 @@
       "tentative_retirement": "Not sooner than November 9, 2027"
     },
     {
-      "model_name": "Claude Opus 5.5",
-      "model_id": "claude-opus-5-5",
+      "model_name": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
       "provider_org": "Anthropic",
       "lifecycle_status": "active",
       "input_per_1m_usd": 4,
@@ -32,12 +32,11 @@
       "batch_input_per_1m_usd": 2,
       "batch_output_per_1m_usd": 10,
       "mapping": "derived",
-      "model_id_source": "derived from the pricing-table name; not listed in the deprecations table",
-      "tentative_retirement": "Not sooner than September 22, 2027"
+      "model_id_source": "derived from the pricing-table name; not listed in the deprecations table"
     },
     {
-      "model_name": "Claude Sonnet 5.5",
-      "model_id": "claude-sonnet-5-5",
+      "model_name": "Claude Sonnet 5.6",
+      "model_id": "claude-sonnet-5-6",
       "provider_org": "Anthropic",
       "lifecycle_status": "active",
       "input_per_1m_usd": 2,
@@ -48,8 +47,7 @@
       "batch_input_per_1m_usd": 1,
       "batch_output_per_1m_usd": 5,
       "mapping": "derived",
-      "model_id_source": "derived from the pricing-table name; not listed in the deprecations table",
-      "tentative_retirement": "Not sooner than September 28, 2027"
+      "model_id_source": "derived from the pricing-table name; not listed in the deprecations table"
     },
     {
       "model_name": "Claude Haiku 5.5",
@@ -158,6 +156,22 @@
       "tentative_retirement": "Not sooner than June 9, 2027"
     },
     {
+      "model_name": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "provider_org": "Anthropic",
+      "lifecycle_status": "active",
+      "input_per_1m_usd": 4,
+      "output_per_1m_usd": 20,
+      "cache_write_per_1m_usd": 5,
+      "cache_write_1h_per_1m_usd": 8,
+      "cache_read_per_1m_usd": 0.2,
+      "batch_input_per_1m_usd": 2,
+      "batch_output_per_1m_usd": 10,
+      "mapping": "derived",
+      "model_id_source": "derived from the pricing-table name; not listed in the deprecations table",
+      "tentative_retirement": "Not sooner than September 22, 2027"
+    },
+    {
       "model_name": "Claude Opus 5",
       "model_id": "claude-opus-5",
       "provider_org": "Anthropic",
@@ -240,6 +254,22 @@
       "tentative_retirement": "January 22, 2027"
     },
     {
+      "model_name": "Claude Sonnet 5.5",
+      "model_id": "claude-sonnet-5-5",
+      "provider_org": "Anthropic",
+      "lifecycle_status": "active",
+      "input_per_1m_usd": 2,
+      "output_per_1m_usd": 10,
+      "cache_write_per_1m_usd": 2.5,
+      "cache_write_1h_per_1m_usd": 4,
+      "cache_read_per_1m_usd": 0.1,
+      "batch_input_per_1m_usd": 1,
+      "batch_output_per_1m_usd": 5,
+      "mapping": "derived",
+      "model_id_source": "derived from the pricing-table name; not listed in the deprecations table",
+      "tentative_retirement": "Not sooner than September 28, 2027"
+    },
+    {
       "model_name": "Claude Sonnet 5",
       "model_id": "claude-sonnet-5",
       "provider_org": "Anthropic",
@@ -298,8 +328,8 @@
     "sales_assisted_minimum_seats": 50,
     "sales_assisted_options": "Invoicing, multi-currency billing, and HIPAA-readiness/BAA are available through sales.",
     "legacy_note": "Some organizations remain on older seat-based Enterprise plans with Standard and Premium seats and per-seat limits until they migrate to usage-based billing.",
-    "seat_and_usage_checked_at": "2026-12-21",
-    "other_terms_checked_at": "2026-12-21"
+    "seat_and_usage_checked_at": "2026-12-22",
+    "other_terms_checked_at": "2026-12-22"
   },
   "pricing_modifiers": {
     "prompt_cache_5m_write_multiplier": 1.25,
@@ -310,11 +340,13 @@
     "us_only_inference_applies_to": "Claude Opus 4.6, Claude Sonnet 4.6, and later models; global routing is standard price.",
     "prompt_cache_read_multiplier_exceptions": {
       "claude-fable-5-2": 0.025,
-      "claude-opus-5-5": 0.05,
-      "claude-sonnet-5-5": 0.05,
+      "claude-opus-5-6": 0.05,
+      "claude-sonnet-5-6": 0.05,
       "claude-mythos-5-2": 0.025,
       "claude-fable-5-1": 0.025,
-      "claude-mythos-5-1": 0.025
+      "claude-mythos-5-1": 0.025,
+      "claude-opus-5-5": 0.05,
+      "claude-sonnet-5-5": 0.05
     }
   },
   "plan_notes": "The direct API list prices in models[] are the token rates used by current Claude Code Enterprise usage billing. Enterprise adds a $20/user/month access seat billed annually; the seat includes Claude Code but no token allowance. Enterprise volume discounts and custom terms may be negotiated through sales. Claude Sonnet 5 $2/$10 is now the permanent standard price; the previously scheduled increase was cancelled. Output tokens, including thinking tokens, use the single output rate.",
@@ -325,13 +357,16 @@
     "Claude Sonnet 4 (Retired)"
   ],
   "response_sha256": {
-    "pricing": "a1934de2bbb47653375589177b5fb83db57cba5c84368e0ac0119da6094e1f36",
-    "deprecations": "877f197c6b73d48c6100192b40e6ba821a13da9f205afe84e59591ded5775356",
-    "enterprise": "3b37800765462e9633f095217ac00050e066f040bd735c68dbf71a91e3e05bd0",
-    "enterprise_terms": "110927aae672f8b5804f44677c5ca572af479e6f7eac96225958bdf41ccadd6a"
+    "pricing": "047bbaeccb9f8aee4ea792bb3c26a96f00e0551e8559b4cbce256ca90b51d5df",
+    "deprecations": "514d302fd4b5c94121347af27a1a4cee028e30766e1021167d635be52bb2a99d",
+    "enterprise": "5a8980324045a9f55bf19af118df7aeb03747aaf228d8d6e1127e5ad7ccd14d1",
+    "enterprise_terms": "b52340974e527f88539942a4fd6a60cef266ee115d6d0d1cdda5499b45fc2488"
   },
   "diff": {
-    "added": [],
+    "added": [
+      "Claude Opus 5.6",
+      "Claude Sonnet 5.6"
+    ],
     "removed": [],
     "price_changed": [],
     "lifecycle_changed": [],
