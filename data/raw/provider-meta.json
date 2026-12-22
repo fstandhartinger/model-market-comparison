@@ -2,6 +2,10 @@
   "source": "Hand-curated provider metadata from first-party sources and OpenRouter provider metadata. Judgments (eu_hosted, non_us, hyperscaler, notes) last checked 2026-07-12 (judgments_checked_at); collected_at dates the daily mechanical cross-check of country against OpenRouter's provider table (scripts/check-provider-meta.mjs, openrouter_crosscheck).",
   "collected_at": "2026-12-21",
   "country_disputes": {
+    "AionLabs": {
+      "openrouter": "Israel",
+      "reason": "OpenRouter listed Israel until 2026-12-21 and Poland since 2026-12-22. The provider's own privacy policy names Deep Forge sp. z o.o., registered in Warsaw, Poland."
+    },
     "Cohere": {
       "openrouter": "United States",
       "reason": "Cohere Inc. is headquartered in Toronto, Canada; OpenRouter lists its US office."
@@ -511,11 +515,11 @@
       "url": "https://ai21.com"
     },
     "AionLabs": {
-      "country": "Israel",
+      "country": "Poland",
       "eu_hosted": false,
       "non_us": true,
       "url": "https://www.aionlabs.ai/",
-      "note": "OpenRouter metadata reports headquarters IL and no guaranteed EU datacenter."
+      "note": "First-party privacy policy (https://www.aionlabs.ai/privacy/, read 2026-12-22): Aion Labs is a brand of Deep Forge sp. z o.o., registered in the Warsaw court register (KRS 0001036658), Poland. No guaranteed EU datacenter is documented."
     },
     "DekaLLM": {
       "country": "Indonesia",
@@ -747,12 +751,17 @@
   "openrouter_crosscheck": {
     "checked_against": "data/raw/openrouter-data-policy.json retrieved 2026-12-21T05:32:00.258Z",
     "field": "country vs OpenRouter headquarters",
-    "agree": 50,
+    "agree": 49,
     "explained": [
       {
         "provider": "Ambient",
         "curated": null,
         "openrouter": "United States"
+      },
+      {
+        "provider": "AionLabs",
+        "curated": "Poland",
+        "openrouter": "Israel"
       },
       {
         "provider": "Z.AI",

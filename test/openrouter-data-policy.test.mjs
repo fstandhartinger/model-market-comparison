@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  parseProviderPolicyPage, applyOverrides, keepsDataPrivate, offerPolicySlug, policyIndex, POLICY_OVERRIDES,
+  parseProviderPolicyPage, pageFacetCount, facetCrosscheck, applyOverrides, keepsDataPrivate, offerPolicySlug, policyIndex, POLICY_OVERRIDES,
 } from "../lib/openrouter-data-policy.mjs";
 
 const row = (slug, name, trains, retention, hq = "United States") =>
@@ -130,4 +130,29 @@ test("2026-12-03 layout: a <th scope=row> provider cell keeps the columns aligne
   assert.equal(by.minimax.zero_retention, null);
   assert.equal(keepsDataPrivate(by.minimax), null);
   assert.equal(by.minimax.headquarters, "Singapore");
+});
+
+// CR-1049 (daily repair 2026-12-22): OpenRouter swapped the filter labels' `class="truncate"` for generated class names.
+// Both page counts read null, the snapshot was written unconfirmed and the shipped-snapshot test stopped the day.
+const facetHtml = (cls, label, n) => `<label><span class="${cls}">${label}</span><span class="${cls} tabular">${n}</span></label>`;
+
+test("CR-1049: the page's filter counts are read whatever its CSS classes are called", () => {
+  for (const cls of ["truncate", "xb3r6kr xlyipyv xuxw1ft"]) {
+    const html = facetHtml(cls, "Zero retention", 58) + facetHtml(cls, "Does not train", 96) + row("a", "A", "No", "Zero retention");
+    assert.equal(pageFacetCount(html, "Zero retention"), 58);
+    assert.equal(pageFacetCount(html, "Does not train"), 96);
+  }
+  assert.equal(pageFacetCount(page(row("a", "A", "No", "Zero retention")), "Zero retention"), null);
+  assert.equal(pageFacetCount(facetHtml("x", "Zero retention", 1) + facetHtml("x", "Zero retention", 2), "Zero retention"), null);
+});
+
+test("CR-1049: a missing or different page count refuses the snapshot instead of writing it unconfirmed", () => {
+  const table = page(row("a", "A", "No", "Zero retention"), row("b", "B", "No", "30 days"));
+  const parsed = parseProviderPolicyPage(table);
+  const counts = (zero, train) => facetHtml("x", "Zero retention", zero) + facetHtml("x", "Does not train", train) + table;
+  assert.deepEqual(facetCrosscheck(counts(1, 2), parsed), {
+    zero_retention: { page: 1, parsed: 1 }, does_not_train: { page: 2, parsed: 2 },
+  });
+  assert.throws(() => facetCrosscheck(table, parsed), /page count not found/);
+  assert.throws(() => facetCrosscheck(counts(2, 2), parsed), /zero_retention: parsed 1 ≠ page 2/);
 });

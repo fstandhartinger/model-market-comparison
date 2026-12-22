@@ -7,7 +7,7 @@ import { DEFAULT_TEST_SCRIPT, LARGE_HOST_MIN_CPUS, dailyTestCommand } from '../o
 test('daily npm-test: a large host runs the exact package suite at the gate lane concurrency 12', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.scripts.test, DEFAULT_TEST_SCRIPT, 'guard follows the real package script');
-  assert.deepEqual(dailyTestCommand(pkg.scripts.test, { cpus: 64 }), { file: 'node', args: ['--test', '--test-concurrency=12', 'test/'], concurrency: 12 });
+  assert.deepEqual(dailyTestCommand(pkg.scripts.test, { cpus: 64 }), { file: 'env', args: ['NEXT_PHASE=phase-production-build', 'node', '--test', '--test-concurrency=12', 'test/'], concurrency: 12 });
   assert.deepEqual(dailyTestCommand(pkg.scripts.test, { cpus: LARGE_HOST_MIN_CPUS }).concurrency, 12);
 });
 
