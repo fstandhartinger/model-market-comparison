@@ -1,3 +1,4 @@
+import { readUnifiedJevbench, scopeUnifiedJevbench } from '../lib/jevbench-unified.mjs';
 import { hasPublishedJevbenchV1830Release } from '../lib/jevbench-v1830-release.mjs';
 import { hasPublishedJevbenchV1818Release } from '../lib/jevbench-v1818-release.mjs';
 import { hasPublishedJevbenchV1810Release } from '../lib/jevbench-v1810-release.mjs';
@@ -42,7 +43,7 @@ import { hasPublishedJevbenchV170Release } from '../lib/jevbench-v170-release.mj
 
 const get = (feed, key) => feed.systems.find((s) => s.key === key);
 
-test('feed carries board and open-board rank next to the unchanged combined rank', async () => {
+test('feed carries board and open-board rank next to the combined rank', async () => {
   const { feed } = await readJevbenchAgentFeed();
   // v1.7.0 (10 s rule) restates the whole board once it is published: the open-board order moves (H2O-Lightning-31B is #1, Basal Omni #2, arcbright-elf-1-31b, Capability 81.8, enters at #3) and the two hosted Super Decider rows join the capped combined board: [open-board rank, and for torchcast the combined Capability rank]; v1.6.39 values before that.
   const v170 = await hasPublishedJevbenchV170Release();
@@ -51,6 +52,16 @@ test('feed carries board and open-board rank next to the unchanged combined rank
     const fixture = JSON.parse(await readFile(`test/fixtures/jevbench-${(await hasPublishedJevbenchV1830Release()) ? 'v1830' : (await hasPublishedJevbenchV1818Release()) ? 'v1818' : (await hasPublishedJevbenchV1810Release()) ? 'v1810' : (await hasPublishedJevbenchV182Release()) ? 'v182' : (await hasPublishedJevbenchV181Release()) ? 'v181' : (await hasPublishedJevbenchV180Release()) ? 'v180' : (await hasPublishedJevbenchV1723Release()) ? 'v1723' : (await hasPublishedJevbenchV1722Release()) ? 'v1722' : (await hasPublishedJevbenchV1721Release()) ? 'v1721' : (await hasPublishedJevbenchV1720Release()) ? 'v1720' : (await hasPublishedJevbenchV1719Release()) ? 'v1719' : (await hasPublishedJevbenchV1718Release()) ? 'v1718' : (await hasPublishedJevbenchV1717Release()) ? 'v1717' : (await hasPublishedJevbenchV1716Release()) ? 'v1716' : (await hasPublishedJevbenchV1715Release()) ? 'v1715' : (await hasPublishedJevbenchV1714Release()) ? 'v1714' : (await hasPublishedJevbenchV1713Release()) ? 'v1713' : (await hasPublishedJevbenchV1711Release()) ? 'v1711' : (await hasPublishedJevbenchV1710Release()) ? 'v1710' : (await hasPublishedJevbenchV179Release()) ? 'v179' : (await hasPublishedJevbenchV178Release()) ? 'v178' : (await hasPublishedJevbenchV177Release()) ? 'v177' : (await hasPublishedJevbenchV176Release()) ? 'v176' : (await hasPublishedJevbenchV175Release()) ? 'v175' : (await hasPublishedJevbenchV174Release())?'v174':(await hasPublishedJevbenchV173Release())?'v173':(await hasPublishedJevbenchV172Release())?'v172':'v171'}-ranks.json`,'utf8'));
     const rank = (scope,key) => fixture.views[scope].capability.official_caps.indexOf(key)+1;
     want = {quyet:[rank('open','quyet-1-0-large')],h2o:[rank('open','h2o-lightning-4b')],surogate:[rank('open','surogate-rune-26b-a4b-v3-v16')],xor:[rank('open','xor-26b-a4b')],torchcast:[rank('open','torchcast-decision-12b'),rank('all','torchcast-decision-12b')],basal:[rank('open','basal-omni-1.0-ultra')]};
+  }
+  const unified = await readUnifiedJevbench();
+  if (unified) {
+    const open = scopeUnifiedJevbench(unified, 'open').artifact.board.capability.order;
+    const all = unified.artifact.board.capability.order;
+    const openRank = key => open.indexOf(key) + 1 || null;
+    want = { quyet: [openRank('quyet-1-0-large')], h2o: [openRank('h2o-lightning-4b')],
+      surogate: [openRank('surogate-rune-26b-a4b-v3-v16')], xor: [openRank('xor-26b-a4b')],
+      torchcast: [openRank('torchcast-decision-12b'), all.indexOf('torchcast-decision-12b') + 1 || null],
+      basal: [openRank('basal-omni-1.0-ultra')] };
   }
   assert.deepEqual(feed.boards, { open: '/jev-models', api: '/jev-models/api' });
   assert.equal(get(feed, 'sage-1.3.0').board, 'api');
