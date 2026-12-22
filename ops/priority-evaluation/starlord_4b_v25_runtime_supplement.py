@@ -22,11 +22,12 @@ def active(job, recipe):
 
 def require(job, rid, recipe, provider, benchmarks, pre_upload_gate, fallback_providers, runtime_preflight):
     provider_name = getattr(provider, "name", None)
-    lambda_h100 = provider_name == "shadeform" and getattr(provider, "target", None) == {
-        "cloud": "lambdalabs", "region": "atlanta-usa-3", "shade_instance_type": "H100_sxm5",
-    }
+    shadeform_h100 = provider_name == "shadeform" and getattr(provider, "target", None) in (
+        {"cloud": "lambdalabs", "region": "atlanta-usa-3", "shade_instance_type": "H100_sxm5"},
+        {"cloud": "scaleway", "region": "paris-france-1", "shade_instance_type": "H100"},
+    )
     if (rid != ORDER or not active(job, recipe) or tuple(benchmarks) != ("jevbench",)
-            or not (provider_name == "verda" or lambda_h100)
+            or not (provider_name == "verda" or shadeform_h100)
             or getattr(provider, "sealed_custody_ok", False) is not True
             or not callable(getattr(provider, "verify_cut", None))
             or not callable(pre_upload_gate) or fallback_providers or runtime_preflight is not None):
