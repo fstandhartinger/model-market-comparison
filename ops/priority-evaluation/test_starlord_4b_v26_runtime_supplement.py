@@ -27,6 +27,19 @@ class StarlordV26Tests(unittest.TestCase):
         registration, = [row for row in native_owner.SUPPLEMENTS if row["family"] == "starlord_4b_v26"]
         self.assertIs(registration["intake_admission"], False)
 
+    def test_v261_is_bound_to_its_own_recipe(self):
+        new_job = self.job.with_name(supplement.V261_ORDER)
+        new_recipe = self.recipe | {"model": "starlord-4b-v261"}
+        digest = hashlib.sha256(json.dumps(new_recipe, sort_keys=True).encode()).hexdigest()
+        with patch.object(supplement, "V261_RECIPE_SHA256", digest):
+            self.assertTrue(supplement.active(new_job, new_recipe))
+            self.assertFalse(supplement.active(new_job, self.recipe))
+            self.assertFalse(supplement.active(self.job, new_recipe))
+            provider = SimpleNamespace(name="verda", sealed_custody_ok=True, verify_cut=Mock())
+            with self.assertRaises(measurement_dispatch.OperationalHold):
+                supplement.require(new_job, supplement.ORDER, new_recipe, provider,
+                                   ("jevbench",), Mock(), (), None)
+
     def test_requires_context_and_verified_verda_native_route(self):
         provider = SimpleNamespace(name="verda", sealed_custody_ok=True, verify_cut=Mock())
         gate = Mock()
