@@ -1967,6 +1967,8 @@ def send_tracked_mail(row: dict[str, Any], state: dict[str, Any], step_name: str
     """Send one customer email with a DB claim, bounded retries and duplicate protection."""
     rid = request_id(row.get("id"))
     recipient = str(row.get("email") or "")
+    if row.get("confirmation_status") == "bounced" or row.get(column) == "bounced":
+        return False
     if row.get(column) == "sent" or step_done(state, step_name):
         return True
     item = step(state, step_name)
@@ -2228,7 +2230,7 @@ def advance_intake(row: dict[str, Any], state: dict[str, Any], job_dir: Path, ef
     write_job_files(row, job_dir)
 
     # 3. Fixed confirmation email.
-    if open_order and row.get("confirmation_status") != "sent":
+    if open_order and row.get("confirmation_status") not in ("sent", "bounced"):
         subject, body = confirmation_message(row)
         send_tracked_mail(row, state, "confirmation", "confirmation_status", subject, body, effects, now)
 
@@ -2289,7 +2291,7 @@ def advance_intake(row: dict[str, Any], state: dict[str, Any], job_dir: Path, ef
     # 6. Evaluation service.
     manage_evaluation(row, state, effects, now)
     row = load_row(rid) or row
-    intake_done = (row.get("confirmation_status") == "sent" or not open_order) and row.get("board_status") == "sent" \
+    intake_done = (row.get("confirmation_status") in ("sent", "bounced") or not open_order) and row.get("board_status") == "sent" \
         and row.get("evaluation_status") in ("starting", "running", "ready_for_release")
     if intake_done and row.get("pickup_status") in ("not_due", "pending", "starting", "failed"):
         update_row(rid, "pickup_status='started'")
@@ -2706,7 +2708,7 @@ def manage_evaluation(row: dict[str, Any], state: dict[str, Any], effects: Effec
                                  str(operational.get('reason') or 'scoped_native_topup_reconciliation_required'),
                                  exhausted=False)
         return
-    if row.get("result_delivered_at") is not None:
+    if row.get("result_delivered_at") is not None or row.get("delivery_email_status") == "bounced":
         # A delivered order is done forever: never restart the unit, clear a hold or send a
         # hold escalation — even when state still carries an operational hold from the hand run.
         return
@@ -5245,6 +5247,8 @@ def advance_v16_checkout_delivery(row: dict[str, Any], state: dict[str, Any], jo
     offer_id = (saved_score.get("inputs") or {}).get("checkout_offer_id")
     if not offer_id:
         return False
+    if row.get("confirmation_status") == "bounced":
+        return True
     if row.get("status") not in ("paid", "review_passed") or row.get("stripe_mode") != "live" \
             or row.get("synthetic_test") is not False or active_hold(row) or row.get("refund_id") \
             or row.get("refund_decision") or isinstance(state.get("native_owner"), dict):
@@ -5321,6 +5325,11 @@ def advance_delivery(row: dict[str, Any], state: dict[str, Any], job_dir: Path, 
     if rid == native_owner.STRANDS_E2B_ORDER:
         # This order delivers via the reviewed customer-only operator. Public
         # finalization and announcements require a separate release decision.
+        return
+
+    # A hard-bounced send remains in the SMTP audit. Skip its automatic
+    # recovery until the order owner verifies and reconciles the contact.
+    if row.get("delivery_email_status") == "bounced":
         return
 
     if advance_v16_checkout_delivery(row, state, job_dir, effects, now):
@@ -8511,6 +8520,48 @@ def audited_sends(recipient: str, subject: str) -> list[datetime]:
     return found
 
 
+def reconcile_bounce(rid: str, kind: str, contact_sha256: str, delivery_at: str | None) -> str:
+    """Apply the Gmail watcher's matched permanent failure under the pickup cycle lock."""
+    rid = request_id(rid)
+    if kind not in ("confirmation", "result") or not SHA64_RE.fullmatch(contact_sha256):
+        raise PickupError("invalid delivery bounce identity")
+    matched_delivery = parse_ts(delivery_at)
+    if kind == "result" and matched_delivery is None:
+        raise PickupError("result bounce requires the recorded delivery timestamp")
+    with cycle_lock(blocking=True):
+        row = load_row(rid)
+        if not row or row.get("synthetic_test") is not False or row.get("stripe_mode") != "live" \
+                or not row.get("paid_at") or row.get("refund_id") or row.get("refund_decision"):
+            return "stale"
+        email = str(row.get("email") or "")
+        if hashlib.sha256(email.lower().encode()).hexdigest() != contact_sha256:
+            return "stale"
+        guard = ("stripe_mode='live' AND synthetic_test=false AND paid_at IS NOT NULL "
+                 "AND refund_id IS NULL AND refund_decision IS NULL "
+                 f"AND email={sql_text(email)}")
+        if kind == "confirmation":
+            if row.get("confirmation_status") == "bounced":
+                return "bounced"
+            if row.get("delivery_email_status") == "sending":
+                return "retry"
+            updated = update_row(
+                rid, "confirmation_status='bounced'",
+                f"{guard} AND confirmation_status='sent' AND status IN ('paid','review_passed') "
+                "AND result_delivered_at IS NULL AND delivery_email_status NOT IN ('sent','sending')",
+            )
+        else:
+            if row.get("delivery_email_status") == "bounced" and row.get("result_delivered_at") is None:
+                return "bounced"
+            updated = update_row(
+                rid, "delivery_email_status='bounced', result_delivered_at=NULL, "
+                "status=CASE WHEN status='completed' THEN 'paid' ELSE status END",
+                f"{guard} AND delivery_email_status='sent' "
+                "AND status IN ('paid','review_passed','completed','refund_due') "
+                f"AND result_delivered_at={sql_text(matched_delivery.isoformat())}::timestamptz",
+            )
+        return "bounced" if updated else "stale"
+
+
 def record_delivery(rid: str, subject: str, artifact_sha256: str, sent_at: str) -> str:
     rid = request_id(rid)
     if not isinstance(artifact_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", artifact_sha256):
@@ -8534,6 +8585,8 @@ def record_delivery(rid: str, subject: str, artifact_sha256: str, sent_at: str) 
         raise PickupError("order is on customer hold; resume it before recording the delivery")
     if row.get("delivery_email_status") == "sending":
         raise PickupError("the pickup's own result mail is in flight; let it finish")
+    if row.get("delivery_email_status") == "bounced":
+        raise PickupError("verify the contact and reconcile the bounced delivery before recording another send")
     recipient = str(row.get("email") or "").strip()
     if not recipient:
         raise PickupError("order has no customer address")
@@ -8563,7 +8616,7 @@ def record_delivery(rid: str, subject: str, artifact_sha256: str, sent_at: str) 
         if not update_row(rid, assignments,
                           "status IN ('paid','review_passed') AND result_delivered_at IS NULL "
                           "AND customer_hold_started_at IS NULL AND refund_id IS NULL AND refund_decision IS NULL "
-                          "AND COALESCE(delivery_email_status,'not_due') <> 'sending'"):
+                          "AND COALESCE(delivery_email_status,'not_due') NOT IN ('sending','bounced')"):
             raise PickupError("the order changed while recording; read its status and retry")
         try:
             state = load_state(rid)
@@ -8826,6 +8879,11 @@ def main(argv: list[str] | None = None) -> int:
     fetch_parser = sub.add_parser("fetch-source")
     fetch_parser.add_argument("request_id")
     fetch_parser.add_argument("--which", required=True, choices=("code", "model"))
+    bounce_parser = sub.add_parser("reconcile-bounce")
+    bounce_parser.add_argument("id")
+    bounce_parser.add_argument("--kind", required=True, choices=("confirmation", "result"))
+    bounce_parser.add_argument("--contact-sha256", required=True)
+    bounce_parser.add_argument("--delivery-at")
     delivery_parser = sub.add_parser("record-delivery")
     delivery_parser.add_argument("request_id")
     delivery_parser.add_argument("--subject", required=True)
@@ -8879,6 +8937,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if ok else 1
         if args.command == "fetch-source":
             print(json.dumps(fetch_source(args.request_id, args.which), indent=2))
+            return 0
+        if args.command == "reconcile-bounce":
+            print(reconcile_bounce(args.id, args.kind, args.contact_sha256, args.delivery_at))
             return 0
         if args.command == "record-delivery":
             print(record_delivery(args.request_id, args.subject, args.artifact_sha256, args.sent_at))

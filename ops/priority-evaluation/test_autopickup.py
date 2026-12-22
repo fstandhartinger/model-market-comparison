@@ -3225,6 +3225,54 @@ class OperationalHoldRetryTests(DatabaseTestCase):
         self.assertEqual(len(fx.started), starts)
 
 
+class DeliveryBounceTests(DatabaseTestCase):
+    contact = hashlib.sha256(b"author@example.com").hexdigest()
+
+    def test_confirm_bounce_leaves_evaluation_eligible_and_blocks_tracked_mail(self):
+        rid = insert_order()
+        ap.update_row(rid, "confirmation_status='sent', evaluation_status='running'")
+        self.assertEqual(ap.reconcile_bounce(rid, "confirmation", self.contact, None), "bounced")
+        current = row(rid)
+        self.assertEqual(current["status"], "paid")
+        self.assertEqual(current["evaluation_status"], "running")
+        with mock.patch.object(ap, "mail_already_sent") as audit:
+            self.assertFalse(ap.send_tracked_mail(
+                current, ap.load_state(rid), "result_mail", "delivery_email_status",
+                "Result", "body", FakeEffects(), datetime.now(timezone.utc)))
+        audit.assert_not_called()
+
+    def test_result_bounce_reopens_exact_send_without_restarting_evaluation(self):
+        rid = insert_order(status="completed")
+        ap.update_row(rid, "delivery_email_status='sent', result_delivered_at=now()")
+        recorded = row(rid)["result_delivered_at"]
+        self.assertEqual(ap.reconcile_bounce(rid, "result", self.contact, recorded), "bounced")
+        self.assertEqual(ap.reconcile_bounce(rid, "result", self.contact, recorded), "bounced")
+        current = row(rid)
+        self.assertEqual(current["status"], "paid")
+        self.assertIsNone(current["result_delivered_at"])
+        self.assertEqual(current["delivery_email_status"], "bounced")
+        with mock.patch.object(ap, "advance_v16_checkout_delivery") as checkout, \
+                mock.patch.object(ap, "native_api_measurement_completed") as native:
+            now = datetime.now(timezone.utc)
+            ap.advance_delivery(current, ap.load_state(rid), Path("/unused"), FakeEffects(), now)
+            ap.manage_evaluation(current, ap.load_state(rid), FakeEffects(), now)
+        checkout.assert_not_called()
+        native.assert_not_called()
+
+    def test_stale_resend_correction_and_refund_are_preserved(self):
+        rid = insert_order(status="completed")
+        ap.update_row(rid, "delivery_email_status='sent', result_delivered_at=now()")
+        recorded = row(rid)["result_delivered_at"]
+        ap.update_row(rid, "result_delivered_at=now()+interval '1 minute'")
+        self.assertEqual(ap.reconcile_bounce(rid, "result", self.contact, recorded), "stale")
+        current = row(rid)["result_delivered_at"]
+        ap.update_row(rid, "email='corrected@example.com'")
+        self.assertEqual(ap.reconcile_bounce(rid, "result", self.contact, current), "stale")
+        ap.update_row(rid, "email='author@example.com', refund_decision='declined'")
+        self.assertEqual(ap.reconcile_bounce(rid, "result", self.contact, current), "stale")
+        self.assertEqual(row(rid)["result_delivered_at"], current)
+
+
 class DeliveredOrderGuardTests(DatabaseTestCase):
     """Review fix 3: a delivered order with a stale hold must never re-enter evaluation."""
 
