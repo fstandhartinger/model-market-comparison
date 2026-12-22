@@ -7,7 +7,7 @@ import measurement_dispatch
 import starlord_v24_runtime_supplement as reviewed
 
 ORDER = "927356f1-0ee1-4ae2-9348-10a09a0fb3a7"
-RECIPE_SHA256 = "8bd457872f0491612f63712f1f0f766f0baa65ce1bb451e639c935f2bcf02121"
+RECIPE_SHA256 = "6aa25c37b68af57d84ba0be4bcc63803b35c473a2435a431a8439f5fdf38f15e"
 BASE_IMAGE = reviewed.BASE_IMAGE
 CONTEXT = reviewed.CONTEXT
 CONTEXT_SHA = "6b0d8d74ae60e850eb41ae8b5a3d6ce3dc2d8efab77530ba95ebaaedea4c12b8"
