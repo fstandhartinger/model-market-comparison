@@ -1243,12 +1243,15 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 image = state['runtime_supplement']['effective_image']
                 save_state()
             import starlord_27b_v26_runtime_supplement
-            if starlord_27b_v26_runtime_supplement.active(job_dir or job, recipe):
-                if image != recipe["image"]:
-                    raise measurement_dispatch.OperationalHold("runtime_supplement_conflict")
-                state["runtime_supplement"] = starlord_27b_v26_runtime_supplement.build(provider, pod_id)
-                image = state["runtime_supplement"]["effective_image"]
-                save_state()
+            import starlord_4b_v25_runtime_supplement
+
+            for supplement in (starlord_27b_v26_runtime_supplement, starlord_4b_v25_runtime_supplement):
+                if supplement.active(job_dir or job, recipe):
+                    if image != recipe["image"]:
+                        raise measurement_dispatch.OperationalHold("runtime_supplement_conflict")
+                    state["runtime_supplement"] = supplement.build(provider, pod_id)
+                    image = state["runtime_supplement"]["effective_image"]
+                    save_state()
             if starlord_4b_repeat or starlord_4b_v24_runtime_supplement.active(job_dir or job, recipe):
                 if image != recipe['image']:
                     raise measurement_dispatch.OperationalHold('runtime_supplement_conflict')
@@ -1675,6 +1678,10 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     if starlord_27b_v26.ORDERS.intersection((rid, Path(job_dir).name)):
         starlord_27b_v26.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
                                  fallback_providers, runtime_preflight)
+    import starlord_4b_v25_runtime_supplement as starlord_4b_v25
+    if starlord_4b_v25.ORDER in (rid, Path(job_dir).name):
+        starlord_4b_v25.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
+                               fallback_providers, runtime_preflight)
     current = measurement_pins_factory() if measurement_pins_factory is not None else measurement_dispatch.pins()
     if current != expected_pins:
         raise measurement_dispatch.OperationalHold("measurement_pins_differ_from_review")
