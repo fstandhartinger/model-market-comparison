@@ -14,18 +14,22 @@ import { availableParallelism } from 'node:os';
 export const DEFAULT_TEST_SCRIPT = 'node --test --test-concurrency=4 test/';
 export const LARGE_HOST_TEST_CONCURRENCY = 12;
 export const LARGE_HOST_MIN_CPUS = 32;
+// CR-1046 (22 Dec 2026): the gate lane has run the suite with the site's own build-time release memo since 16 Dec
+// (4,762 tests, 0 failed, 1,211 s instead of 4,465 s). Without it one process validates the same published releases
+// several hundred times, and the 22 Dec run was killed at the 60 min cap with zero failing tests. Every test still runs.
+export const LARGE_HOST_TEST_ENV = Object.freeze({ NEXT_PHASE: 'phase-production-build' });
 
 /**
  * The command the daily npm-test step runs (in the step's unchanged isolated environment).
  * @param {string|undefined} script package.json scripts.test of the candidate checkout
  * @param {{cpus?: number}} [options]
- * @returns {{file: string, args: string[], concurrency: number|null}}
+ * @returns {{file: string, args: string[], concurrency: number|null, env: Record<string, string>}}
  */
 export function dailyTestCommand(script, { cpus = availableParallelism() } = {}) {
   if (script !== DEFAULT_TEST_SCRIPT || !Number.isInteger(cpus) || cpus < LARGE_HOST_MIN_CPUS) {
-    return { file: 'npm', args: ['test'], concurrency: null };
+    return { file: 'npm', args: ['test'], concurrency: null, env: {} };
   }
-  // Exactly the package script with only the concurrency changed; no test in the suite spawns a
+  // Exactly the package script with only the concurrency and the release memo (LARGE_HOST_TEST_ENV) changed; no test in the suite spawns a
   // node_modules/.bin tool by name, so npm's PATH prefix is not needed.
-  return { file: 'node', args: ['--test', `--test-concurrency=${LARGE_HOST_TEST_CONCURRENCY}`, 'test/'], concurrency: LARGE_HOST_TEST_CONCURRENCY };
+  return { file: 'node', args: ['--test', `--test-concurrency=${LARGE_HOST_TEST_CONCURRENCY}`, 'test/'], concurrency: LARGE_HOST_TEST_CONCURRENCY, env: { ...LARGE_HOST_TEST_ENV } };
 }
