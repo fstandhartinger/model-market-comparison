@@ -8743,7 +8743,8 @@ def fetch_source(rid: str, which: str) -> dict[str, Any]:
             git(dest, "sparse-checkout", "init", "--no-cone")
             git(dest, "sparse-checkout", "set", "--no-cone", *REVIEW_GIT_PATTERNS)
             # Partial clone: checkout lazily fetches the blobs, so it needs the same scoped credential.
-            git(dest, "checkout", "--detach", "-q", target,
+            # A retry at the same HEAD must restore files missing after an interrupted checkout.
+            git(dest, "checkout", "--force", "--detach", "-q", target,
                 hf_repository=match.group("path") if match.group("host") == "huggingface.co"
                               and match.group("path") in HF_SOURCE_AUTH_REPOSITORIES else None)
             metadata = source_metadata.inspect_pinned_tree(
@@ -8759,6 +8760,8 @@ def fetch_source(rid: str, which: str) -> dict[str, Any]:
                     source_bytes += path.stat().st_size
                     if source_bytes > MAX_REVIEW_TREE_BYTES:
                         raise PickupError("reviewable source files exceed the size limit")
+            if source_bytes == 0:
+                raise PickupError(f"{which} checkout has no reviewable source files")
             write_tree_listing(job_dir, dest, which, resolved, tree)
     except subprocess.TimeoutExpired as exc:
         raise FetchTransientError(f"{which} source fetch timed out") from exc
