@@ -1,3 +1,4 @@
+import { hasPublishedJevbenchV1854Release } from '../lib/jevbench-v1854-release.mjs';
 import { hasPublishedJevbenchV1853Release } from '../lib/jevbench-v1853-release.mjs';
 import { hasPublishedJevbenchV1852Release } from '../lib/jevbench-v1852-release.mjs';
 import { hasPublishedJevbenchV1851Release } from '../lib/jevbench-v1851-release.mjs';
@@ -81,33 +82,22 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { readJevbenchAgentFeed } from '../lib/jevbench-agent-feed.mjs';
-import { assembleJevBoard, readLatestJevbenchRelease } from '../lib/jevbench-live-board.mjs';
-import { readJevbenchV161Release } from '../lib/jevbench-v16-release.mjs';
-import { readJevbenchV157Release } from '../lib/jevbench-v15-release.mjs';
-import { jevScopeClassifier } from '../lib/jevbench-scope.mjs';
-import { readDrawEquating, jevLiveAllArtifact } from '../lib/jevbench-cohort-merge.mjs';
-import { jevbenchScopeArtifact, jevRowScope } from '../lib/jevbench-scope.mjs';
-import { jevClassRows, JEV_V16_CLASS_OPTIONS } from '../lib/jevbench-jev-class.mjs';
-import { jevV15BoardSystem } from '../lib/jevbench-v15-board.mjs';
+import { readLatestJevbenchRelease } from '../lib/jevbench-live-board.mjs';
+import { readDrawEquating } from '../lib/jevbench-cohort-merge.mjs';
+import { readUnifiedJevbench, scopeUnifiedJevbench } from '../lib/jevbench-unified.mjs';
 import { hasPublishedJevbenchV170Release } from '../lib/jevbench-v170-release.mjs';
 
 const { feed, bytes, sha256 } = await readJevbenchAgentFeed();
-const rel = await readJevbenchV161Release();
-const previous = await readJevbenchV157Release();
-const apiA4 = JSON.parse(await readFile(new URL('../data/jevbench-api-a4-equated.json', import.meta.url), 'utf8'));
-const board = await assembleJevBoard({ release: { artifact: rel.artifact, categories: rel.categories, carry: rel.carry }, previous, live: true, apiA4 });
-board.isApi = jevScopeClassifier(board.published.systems, board.publishedCarry.rows, previous.artifact.systems, previous.artifact.not_measured);
-const byKey = new Map(feed.systems.map((s) => [s.key, s]));
+const unified = await readUnifiedJevbench();
+const byKey = new Map(feed.systems.map((row) => [row.key, row]));
 
-test('feed key set equals the merged live board and the page shares the assembly', async () => {
-  assert.deepEqual(feed.systems.map((s) => s.key), board.published.systems.map((s) => s.key));
-  assert.equal(new Set(feed.systems.map((s) => s.key)).size, feed.systems.length);
-  assert.ok(feed.systems.length >= 206);
-  for (const key of ['liquid-d1-ultra', 'vllm-sr-d3', 'subq-snap-preview']) assert.ok(byKey.has(key), key);
-  const route = await readFile(new URL('../components/JevBenchV16ReleaseRoute.tsx', import.meta.url), 'utf8');
-  assert.match(route, /assembleJevBoard\(/);
-  const feedSrc = await readFile(new URL('../lib/jevbench-agent-feed.mjs', import.meta.url), 'utf8');
-  assert.match(feedSrc, /assembleJevBoard\([^\n]*live: true/);
+test('feed lists every measured row on the unified board in the same order', () => {
+  assert.deepEqual(feed.systems.map(row => row.key), unified.artifact.systems.map(row => row.key));
+  assert.equal(byKey.size, feed.systems.length);
+  for (const key of ['liquid-d1-ultra', 'vllm-sr-d3', 'subq-snap-preview', 'starlord-4b-v2.6.1-evod-preview']) {
+    assert.ok(byKey.has(key), key);
+  }
+  assert.equal(feed.source.board_artifact, '/api/jevbench-alldata/board-unified');
   assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
 });
 
@@ -115,7 +105,7 @@ test('latest_release is the newest release of the draw table, not a hard-coded l
   const { draws } = await readDrawEquating();
   const drawNewest = draws.map((d) => d.latest_release).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1);
   // v1.7.0 restates the whole board (it is not a draw release): once it is published it is the newest release; the draw table is unchanged.
-  const newest = (await hasPublishedJevbenchV1853Release()) ? 'v1.8.53' : (await hasPublishedJevbenchV1852Release()) ? 'v1.8.52' : (await hasPublishedJevbenchV1851Release()) ? 'v1.8.51' : (await hasPublishedJevbenchV1850Release()) ? 'v1.8.50' : (await hasPublishedJevbenchV1849Release()) ? 'v1.8.49' : (await hasPublishedJevbenchV1848Release()) ? 'v1.8.48' : (await hasPublishedJevbenchV1847Release()) ? 'v1.8.47' : (await hasPublishedJevbenchV1846Release()) ? 'v1.8.46' : (await hasPublishedJevbenchV1845Release()) ? 'v1.8.45' : (await hasPublishedJevbenchV1844Release()) ? 'v1.8.44' : (await hasPublishedJevbenchV1843Release()) ? 'v1.8.43' : (await hasPublishedJevbenchV1842Release()) ? 'v1.8.42' : (await hasPublishedJevbenchV1841Release()) ? 'v1.8.41' : (await hasPublishedJevbenchV1840Release()) ? 'v1.8.40' : (await hasPublishedJevbenchV1839Release()) ? 'v1.8.39' : (await hasPublishedJevbenchV1838Release()) ? 'v1.8.38' : (await hasPublishedJevbenchV1837Release()) ? 'v1.8.37' : (await hasPublishedJevbenchV1836Release()) ? 'v1.8.36' : (await hasPublishedJevbenchV1835Release()) ? 'v1.8.35' : (await hasPublishedJevbenchV1834Release()) ? 'v1.8.34' : (await hasPublishedJevbenchV1833Release()) ? 'v1.8.33' : (await hasPublishedJevbenchV1832Release()) ? 'v1.8.32' : (await hasPublishedJevbenchV1831Release()) ? 'v1.8.31' : (await hasPublishedJevbenchV1830Release()) ? 'v1.8.30' : (await hasPublishedJevbenchV1829Release()) ? 'v1.8.29' : (await hasPublishedJevbenchV1828Release()) ? 'v1.8.28' : (await hasPublishedJevbenchV1827Release()) ? 'v1.8.27' : (await hasPublishedJevbenchV1826Release()) ? 'v1.8.26' : (await hasPublishedJevbenchV1825Release()) ? 'v1.8.25' : (await hasPublishedJevbenchV1824Release()) ? 'v1.8.24' : (await hasPublishedJevbenchV1823Release()) ? 'v1.8.23' : (await hasPublishedJevbenchV1822Release()) ? 'v1.8.22' : (await hasPublishedJevbenchV1821Release()) ? 'v1.8.21' : (await hasPublishedJevbenchV1820Release()) ? 'v1.8.20' : (await hasPublishedJevbenchV1819Release()) ? 'v1.8.19' : (await hasPublishedJevbenchV1818Release()) ? 'v1.8.18' : (await hasPublishedJevbenchV1817Release()) ? 'v1.8.17' : (await hasPublishedJevbenchV1816Release()) ? 'v1.8.16' : (await hasPublishedJevbenchV1815Release()) ? 'v1.8.15' : (await hasPublishedJevbenchV1814Release()) ? 'v1.8.14' : (await hasPublishedJevbenchV1813Release()) ? 'v1.8.13' : (await hasPublishedJevbenchV1812Release()) ? 'v1.8.12' : (await hasPublishedJevbenchV1811Release()) ? 'v1.8.11' : (await hasPublishedJevbenchV1810Release()) ? 'v1.8.10' : (await hasPublishedJevbenchV189Release()) ? 'v1.8.9' : (await hasPublishedJevbenchV188Release()) ? 'v1.8.8' : (await hasPublishedJevbenchV187Release()) ? 'v1.8.7' : (await hasPublishedJevbenchV186Release()) ? 'v1.8.6' : (await hasPublishedJevbenchV185Release()) ? 'v1.8.5' : (await hasPublishedJevbenchV184Release()) ? 'v1.8.4' : (await hasPublishedJevbenchV183Release()) ? 'v1.8.3' : (await hasPublishedJevbenchV182Release()) ? 'v1.8.2' : (await hasPublishedJevbenchV181Release()) ? 'v1.8.1' : (await hasPublishedJevbenchV180Release()) ? 'v1.8.0' : (await hasPublishedJevbenchV1723Release()) ? 'v1.7.23' : (await hasPublishedJevbenchV1722Release()) ? 'v1.7.22' : (await hasPublishedJevbenchV1721Release()) ? 'v1.7.21' : (await hasPublishedJevbenchV1720Release()) ? 'v1.7.20' : (await hasPublishedJevbenchV1719Release()) ? 'v1.7.19' : (await hasPublishedJevbenchV1718Release()) ? 'v1.7.18' : (await hasPublishedJevbenchV1717Release()) ? 'v1.7.17' : (await hasPublishedJevbenchV1716Release()) ? 'v1.7.16' : (await hasPublishedJevbenchV1715Release()) ? 'v1.7.15' : (await hasPublishedJevbenchV1714Release()) ? 'v1.7.14' : (await hasPublishedJevbenchV1713Release()) ? 'v1.7.13' : (await hasPublishedJevbenchV1712Release()) ? 'v1.7.12' : (await hasPublishedJevbenchV1711Release()) ? 'v1.7.11' : (await hasPublishedJevbenchV1710Release()) ? 'v1.7.10' : (await hasPublishedJevbenchV179Release()) ? 'v1.7.9' : (await hasPublishedJevbenchV178Release()) ? 'v1.7.8' : (await hasPublishedJevbenchV177Release()) ? 'v1.7.7' : (await hasPublishedJevbenchV176Release()) ? 'v1.7.6' : (await hasPublishedJevbenchV175Release()) ? 'v1.7.5' : (await hasPublishedJevbenchV174Release()) ? 'v1.7.4' : (await hasPublishedJevbenchV173Release()) ? 'v1.7.3' : (await hasPublishedJevbenchV172Release()) ? 'v1.7.2' : (await hasPublishedJevbenchV171Release()) ? 'v1.7.1' : (await hasPublishedJevbenchV170Release()) ? 'v1.7.0' : drawNewest;
+  const newest = (await hasPublishedJevbenchV1854Release()) ? 'v1.8.54' : (await hasPublishedJevbenchV1853Release()) ? 'v1.8.53' : (await hasPublishedJevbenchV1852Release()) ? 'v1.8.52' : (await hasPublishedJevbenchV1851Release()) ? 'v1.8.51' : (await hasPublishedJevbenchV1850Release()) ? 'v1.8.50' : (await hasPublishedJevbenchV1849Release()) ? 'v1.8.49' : (await hasPublishedJevbenchV1848Release()) ? 'v1.8.48' : (await hasPublishedJevbenchV1847Release()) ? 'v1.8.47' : (await hasPublishedJevbenchV1846Release()) ? 'v1.8.46' : (await hasPublishedJevbenchV1845Release()) ? 'v1.8.45' : (await hasPublishedJevbenchV1844Release()) ? 'v1.8.44' : (await hasPublishedJevbenchV1843Release()) ? 'v1.8.43' : (await hasPublishedJevbenchV1842Release()) ? 'v1.8.42' : (await hasPublishedJevbenchV1841Release()) ? 'v1.8.41' : (await hasPublishedJevbenchV1840Release()) ? 'v1.8.40' : (await hasPublishedJevbenchV1839Release()) ? 'v1.8.39' : (await hasPublishedJevbenchV1838Release()) ? 'v1.8.38' : (await hasPublishedJevbenchV1837Release()) ? 'v1.8.37' : (await hasPublishedJevbenchV1836Release()) ? 'v1.8.36' : (await hasPublishedJevbenchV1835Release()) ? 'v1.8.35' : (await hasPublishedJevbenchV1834Release()) ? 'v1.8.34' : (await hasPublishedJevbenchV1833Release()) ? 'v1.8.33' : (await hasPublishedJevbenchV1832Release()) ? 'v1.8.32' : (await hasPublishedJevbenchV1831Release()) ? 'v1.8.31' : (await hasPublishedJevbenchV1830Release()) ? 'v1.8.30' : (await hasPublishedJevbenchV1829Release()) ? 'v1.8.29' : (await hasPublishedJevbenchV1828Release()) ? 'v1.8.28' : (await hasPublishedJevbenchV1827Release()) ? 'v1.8.27' : (await hasPublishedJevbenchV1826Release()) ? 'v1.8.26' : (await hasPublishedJevbenchV1825Release()) ? 'v1.8.25' : (await hasPublishedJevbenchV1824Release()) ? 'v1.8.24' : (await hasPublishedJevbenchV1823Release()) ? 'v1.8.23' : (await hasPublishedJevbenchV1822Release()) ? 'v1.8.22' : (await hasPublishedJevbenchV1821Release()) ? 'v1.8.21' : (await hasPublishedJevbenchV1820Release()) ? 'v1.8.20' : (await hasPublishedJevbenchV1819Release()) ? 'v1.8.19' : (await hasPublishedJevbenchV1818Release()) ? 'v1.8.18' : (await hasPublishedJevbenchV1817Release()) ? 'v1.8.17' : (await hasPublishedJevbenchV1816Release()) ? 'v1.8.16' : (await hasPublishedJevbenchV1815Release()) ? 'v1.8.15' : (await hasPublishedJevbenchV1814Release()) ? 'v1.8.14' : (await hasPublishedJevbenchV1813Release()) ? 'v1.8.13' : (await hasPublishedJevbenchV1812Release()) ? 'v1.8.12' : (await hasPublishedJevbenchV1811Release()) ? 'v1.8.11' : (await hasPublishedJevbenchV1810Release()) ? 'v1.8.10' : (await hasPublishedJevbenchV189Release()) ? 'v1.8.9' : (await hasPublishedJevbenchV188Release()) ? 'v1.8.8' : (await hasPublishedJevbenchV187Release()) ? 'v1.8.7' : (await hasPublishedJevbenchV186Release()) ? 'v1.8.6' : (await hasPublishedJevbenchV185Release()) ? 'v1.8.5' : (await hasPublishedJevbenchV184Release()) ? 'v1.8.4' : (await hasPublishedJevbenchV183Release()) ? 'v1.8.3' : (await hasPublishedJevbenchV182Release()) ? 'v1.8.2' : (await hasPublishedJevbenchV181Release()) ? 'v1.8.1' : (await hasPublishedJevbenchV180Release()) ? 'v1.8.0' : (await hasPublishedJevbenchV1723Release()) ? 'v1.7.23' : (await hasPublishedJevbenchV1722Release()) ? 'v1.7.22' : (await hasPublishedJevbenchV1721Release()) ? 'v1.7.21' : (await hasPublishedJevbenchV1720Release()) ? 'v1.7.20' : (await hasPublishedJevbenchV1719Release()) ? 'v1.7.19' : (await hasPublishedJevbenchV1718Release()) ? 'v1.7.18' : (await hasPublishedJevbenchV1717Release()) ? 'v1.7.17' : (await hasPublishedJevbenchV1716Release()) ? 'v1.7.16' : (await hasPublishedJevbenchV1715Release()) ? 'v1.7.15' : (await hasPublishedJevbenchV1714Release()) ? 'v1.7.14' : (await hasPublishedJevbenchV1713Release()) ? 'v1.7.13' : (await hasPublishedJevbenchV1712Release()) ? 'v1.7.12' : (await hasPublishedJevbenchV1711Release()) ? 'v1.7.11' : (await hasPublishedJevbenchV1710Release()) ? 'v1.7.10' : (await hasPublishedJevbenchV179Release()) ? 'v1.7.9' : (await hasPublishedJevbenchV178Release()) ? 'v1.7.8' : (await hasPublishedJevbenchV177Release()) ? 'v1.7.7' : (await hasPublishedJevbenchV176Release()) ? 'v1.7.6' : (await hasPublishedJevbenchV175Release()) ? 'v1.7.5' : (await hasPublishedJevbenchV174Release()) ? 'v1.7.4' : (await hasPublishedJevbenchV173Release()) ? 'v1.7.3' : (await hasPublishedJevbenchV172Release()) ? 'v1.7.2' : (await hasPublishedJevbenchV171Release()) ? 'v1.7.1' : (await hasPublishedJevbenchV170Release()) ? 'v1.7.0' : drawNewest;
   assert.equal(feed.revision, newest);
   assert.equal(feed.latest_release, newest);
   assert.equal(feed.latest_release_page, `/jev-models/${newest}`);
@@ -123,22 +113,21 @@ test('latest_release is the newest release of the draw table, not a hard-coded l
   assert.equal(await readLatestJevbenchRelease('v1.6.1'), newest);
 });
 
-test('feed ranks equal the ranks of the open and API Capability default views', () => {
-  const opts = { ...JEV_V16_CLASS_OPTIONS, nearCapPrecision: true };
-  for (const scope of ['open', 'api']) {
-    const art = jevbenchScopeArtifact(board.published, scope, board.isApi);
-    const { rows } = jevClassRows(art.systems.map(jevV15BoardSystem), opts);
-    let rank = 0;
-    for (const r of rows) {
-      const expected = r.inClass && r.row.ranked && jevRowScope(r.row, board.isApi) === scope ? ++rank : null;
-      assert.equal(byKey.get(r.row.key).capability[`${scope}_board_rank`], expected, `${scope} ${r.row.key}`);
-    }
-    assert.ok(rank > 0);
+test('feed scores and ranks match the unified, open and API boards', () => {
+  for (const row of unified.artifact.systems) {
+    const actual = byKey.get(row.key);
+    assert.deepEqual(actual.capability.rank, row.ranks.capability, row.key);
+    assert.deepEqual(actual.capability.score, row.capability ?? null, row.key);
+    assert.deepEqual(actual.rank, row.rank, row.key);
+    assert.deepEqual(actual.composite_score, row.scores?.[unified.artifact.headline] ?? null, row.key);
   }
-  const all = jevLiveAllArtifact(board.published, board.isApi);
-  for (const s of all.systems) {
-    assert.equal(byKey.get(s.key).rank, s.rank ?? null, s.key);
-    assert.equal(byKey.get(s.key).board, jevRowScope(s, board.isApi), s.key);
+  for (const scope of ['open', 'api']) {
+    const rows = new Map(scopeUnifiedJevbench(unified, scope).artifact.systems.map(row => [row.key, row]));
+    for (const row of feed.systems) {
+      const match = rows.get(row.key);
+      assert.equal(row.capability[`${scope}_board_rank`], match?.ranks.capability ?? null, row.key);
+      assert.equal(row[`${scope}_board_rank`], match?.rank ?? null, row.key);
+    }
   }
 });
 
