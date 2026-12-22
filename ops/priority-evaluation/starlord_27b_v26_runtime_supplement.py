@@ -1,4 +1,4 @@
-"""Offline runtime for the exact Starlord-27B v2.6 paid order (CR-1034)."""
+"""Offline runtime for exact Starlord-27B v2.6 and v2.6.1 paid orders."""
 import hashlib
 import json
 import re
@@ -13,6 +13,9 @@ from starlord_v22_runtime_supplement import (
 
 ORDER = "4a3197ad-a0c6-4250-b927-670f6d71a954"
 RECIPE_SHA = "d7191d0efd5ddd80cca504cb0fadda0a0a483df3d3dbd8e37ae7a6d7d2e26f90"
+V261_ORDER = "58b093a9-a33a-4804-ab05-3bc620b228b9"
+V261_RECIPE_SHA = "cf8e8172e3862844798068587545506579ff6123c06175d3145714b5f300fce8"
+ORDERS = frozenset((ORDER, V261_ORDER))
 CONTEXT = Path("/home/flori/jobs/fastlane-native-4a3197ad/supplement/PUBLIC-BUILD-CONTEXT.tar")
 CONTEXT_SHA = "c16dfae9e41078bead17854566946b2f299b653a4e75ef43bcc8c7138a58b306"
 REMOTE_ROOT = "/runtime-supplement/starlord-v26-27b"
@@ -55,17 +58,19 @@ FILES = {
 }
 
 def active(job, recipe):
-    if Path(job).name != ORDER or not isinstance(recipe, dict) or recipe.get("image") != BASE_IMAGE:
+    order = Path(job).name
+    if order not in ORDERS or not isinstance(recipe, dict) or recipe.get("image") != BASE_IMAGE:
         return False
     try:
         frozen = json.dumps(recipe, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     except (TypeError, ValueError, RecursionError):
         return False
-    return hashlib.sha256(frozen.encode()).hexdigest() == RECIPE_SHA
+    expected = RECIPE_SHA if order == ORDER else V261_RECIPE_SHA
+    return hashlib.sha256(frozen.encode()).hexdigest() == expected
 
 
 def require(job, rid, recipe, provider, benchmarks, pre_upload_gate, fallback_providers, runtime_preflight):
-    if (rid != ORDER or not active(job, recipe) or tuple(benchmarks) != ("jevbench",)
+    if (rid not in ORDERS or Path(job).name != rid or not active(job, recipe) or tuple(benchmarks) != ("jevbench",)
             or getattr(provider, "name", None) != "verda" or getattr(provider, "sealed_custody_ok", False) is not True
             or not callable(getattr(provider, "verify_cut", None)) or not callable(pre_upload_gate)
             or fallback_providers or runtime_preflight is not None):
