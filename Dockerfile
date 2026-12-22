@@ -1,13 +1,13 @@
-# Portable container image (works on Azure Container Apps, AWS, any Docker host).
+# syntax=docker/dockerfile:1
+# Portable container image built with BuildKit.
 FROM node:20-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
-COPY . .
 # CR-848: .next/cache (~1.4 GB webpack cache) is build-only; dropping it keeps every deploy image smaller on sandy-prod.
-# CR-1003: prebuild (validate-benchmark-scores.mjs) reads history/, daily-evidence/ and rebuild-2026-09/evidence/,
-# but next start and scripts/seed-db.mjs never read them at runtime; drop them after build (~3.9 GB smaller run image).
-RUN npm run build && rm -rf \
+# CR-1053: prebuild validates the evidence. Copy and remove it in one step so it is absent from the cached build layer.
+RUN --mount=type=bind,target=/src \
+    cp -a --no-preserve=ownership /src/. . && npm run build && rm -rf \
     .next/cache \
     .next/types \
     data/raw/benchmarks/history \
