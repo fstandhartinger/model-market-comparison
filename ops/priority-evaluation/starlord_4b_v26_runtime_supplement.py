@@ -1,4 +1,4 @@
-"""CR-1032 offline CUDA runtime for the exact Starlord-4B v2.6 order."""
+"""Offline CUDA runtime for exact Starlord-4B v2.6 and v2.6.1 orders."""
 import hashlib
 import json
 import re
@@ -14,6 +14,9 @@ from starlord_v24_runtime_supplement import (
 
 ORDER = "f6e1926b-244a-4fc0-aaa8-8b6da1ee2039"
 RECIPE_SHA256 = "e24b7365dfb8cae6167dd0e449cbe057836cfb4cea3d5f2006760dd22bb44f90"
+V261_ORDER = "bc9a14dc-2071-4087-8fce-edb5d54740b9"
+V261_RECIPE_SHA256 = "fbbbe23bb4f02b2294761bc58e93f5ab4df9a0809d81c7268430582373ef2ea2"
+ORDERS = frozenset((ORDER, V261_ORDER))
 CONTEXT = Path("/home/flori/jobs/fastlane-native-f6e1926b/supplement/PUBLIC-BUILD-CONTEXT.tar")
 CONTEXT_SHA = "350207477bf071a38d7e577e59b432740dc28075080bcdad1638b77ebad5bda6"
 DOCKERFILE = "Dockerfile.runtime-supplement"
@@ -58,13 +61,15 @@ FILES = {
 
 
 def active(job, recipe):
-    return Path(job).name == ORDER and isinstance(recipe, dict) and (
-        hashlib.sha256(json.dumps(recipe, sort_keys=True).encode()).hexdigest() == RECIPE_SHA256
-    )
+    order = Path(job).name
+    if order not in ORDERS or not isinstance(recipe, dict) or recipe.get("image") != BASE_IMAGE:
+        return False
+    expected = RECIPE_SHA256 if order == ORDER else V261_RECIPE_SHA256
+    return hashlib.sha256(json.dumps(recipe, sort_keys=True).encode()).hexdigest() == expected
 
 
 def require(job, rid, recipe, provider, benchmarks, pre_upload_gate, fallback_providers, runtime_preflight):
-    if (rid != ORDER or not active(job, recipe) or tuple(benchmarks) != ("jevbench",)
+    if (rid not in ORDERS or Path(job).name != rid or not active(job, recipe) or tuple(benchmarks) != ("jevbench",)
             or getattr(provider, "name", None) != "verda"
             or getattr(provider, "sealed_custody_ok", False) is not True
             or not callable(getattr(provider, "verify_cut", None))

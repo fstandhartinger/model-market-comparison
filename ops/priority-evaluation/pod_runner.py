@@ -1650,7 +1650,7 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
             raise measurement_dispatch.OperationalHold(decisio.HOLD)
     validate_recipe(recipe, job_dir)
     import starlord_4b_v26_runtime_supplement as starlord_v26
-    if starlord_v26.ORDER in (rid, Path(job_dir).name):
+    if starlord_v26.ORDERS.intersection((rid, Path(job_dir).name)):
         starlord_v26.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
                              fallback_providers, runtime_preflight)
     import starlord_4b_v24_runtime_supplement as starlord_4b_v24
