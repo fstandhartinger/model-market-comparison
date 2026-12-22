@@ -6368,6 +6368,26 @@
           }
         ]
       },
+      "starlord-27b-v2.6.1-evod-preview": {
+        "arch": "open-llm-decoder",
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "BF16"
+        },
+        "evidence": [
+          {
+            "kind": "model-card",
+            "url": "https://huggingface.co/vincentjinchuan/Starlord-27B-v2.6.1-EVoD-preview/blob/e9b79e8bd563f4549ef255abbf0fdc6f984bd20d/README.md",
+            "fact": "Qwen3.8-27B backbone with adaptive-depth candidate readout, selective thinking and rank-16 generation and rank-8 readout adapters."
+          },
+          {
+            "kind": "config.json",
+            "url": "https://huggingface.co/vincentjinchuan/Starlord-27B-v2.6.1-EVoD-preview/blob/e9b79e8bd563f4549ef255abbf0fdc6f984bd20d/config.json",
+            "fact": "Qwen3_5ForConditionalGeneration backbone, bfloat16."
+          }
+        ]
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
