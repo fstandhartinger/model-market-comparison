@@ -7088,6 +7088,26 @@
           "quant": "bf16"
         }
       },
+      "starlord-27b-v2.7": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.7/blob/9ae899bf06686bbbe0ab7c614c888be087e6167d/config.json",
+            "kind": "config.json",
+            "fact": "The evaluated text runtime uses a Qwen3.8-27B backbone with a dedicated decision readout."
+          },
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.7/blob/9ae899bf06686bbbe0ab7c614c888be087e6167d/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC-ND 4.0 and BF16 serving, and describes one forward pass that generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
