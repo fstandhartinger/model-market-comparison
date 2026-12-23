@@ -6953,6 +6953,41 @@
           "quant": "bf16"
         }
       },
+      "copernicus-57b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Poindexter-Labs/Copernicus-57B/blob/c6f3df30b04d15caa0951016c0772605a167983e/README.md",
+            "kind": "model-card",
+            "fact": "The card is tagged Apache-2.0 and describes a decision model with a Gemma-4-based and a Qwen3.5-based part."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "57B",
+          "quant": "fp8"
+        }
+      },
+      "apus-reflex4-10m": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/blob/7a2e01a7e2890bed58b5df9c2fb73ca9a603f3c2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen4MoeForConditionalGeneration."
+          },
+          {
+            "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/blob/7a2e01a7e2890bed58b5df9c2fb73ca9a603f3c2/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a 35B mixture-of-experts backbone with a separate 64M decision head and a loop of up to three stages."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": null
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
