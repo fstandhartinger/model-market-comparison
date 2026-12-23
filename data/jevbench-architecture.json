@@ -6683,6 +6683,71 @@
           "quant": "fp16"
         }
       },
+      "yuris-decision": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/onyul-ai/YURIS-Decision/blob/a789843dbc89bb66486ef855a28df3987657da5c/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a LoRA adapter on chinhnc/Quyet-1.0-Large that returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "duumvir-decider-31b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tardellirs/duumvir-decider/blob/924958a9bc008a470ea459c8d83432155f5b5299/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0, 35.68B served parameters (31.27B from karpo-decision-31B plus a 4.41B adapter) and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "35.7B",
+          "quant": "bf16"
+        }
+      },
+      "apus-reflex-2.2-loop": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Loop/blob/46de2b92cfe2d58448e331230a08410d7d743020/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares model type qwen3_5_text with 64 layers in BF16."
+          },
+          {
+            "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Loop/blob/46de2b92cfe2d58448e331230a08410d7d743020/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes up to three passes on uncertain decisions, without a generated text draft."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "apus-reflex-2.2-think": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Think/blob/8ca503b0cb244227992de9e1fd5a6cdb8032ce39/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a router that answers at once, cross-checks the options or drafts a short solution."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
