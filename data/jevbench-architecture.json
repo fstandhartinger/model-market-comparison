@@ -6818,6 +6818,81 @@
           "quant": null
         }
       },
+      "coldsnow-qwen3.6-35b-a3b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.6-35B-A3B/blob/1d17e00956c8c35a2ce30976f4e5d2fd61f595a8/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5MoeForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.6-35B-A3B/blob/1d17e00956c8c35a2ce30976f4e5d2fd61f595a8/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a merged LoRA fine-tune with 3B active parameters that returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "bf16"
+        }
+      },
+      "wemm-decision-27b-r2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tencent/WeMM-Decision-27B/blob/8186817e45a479c4d10e3933e35efdb7f12a3220/config.json",
+            "kind": "config.json",
+            "fact": "The evaluated text runtime uses a Qwen3.5-27B backbone with a dedicated decision readout."
+          },
+          {
+            "url": "https://huggingface.co/tencent/WeMM-Decision-27B/blob/8186817e45a479c4d10e3933e35efdb7f12a3220/README.md",
+            "kind": "model-card",
+            "fact": "Pinned Apache-2.0 revision. Hugging Face manual approval applies to the weights."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": null
+        }
+      },
+      "ainvest-decision-31b-v3.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ainvest-World/Ainvest-Decision-31b-v3.0/blob/ee59883137afa64b69a97ab93f9341695e69648c/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a BF16, text-only decision model that reads option labels and generates no answer tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "pku-kcl-meteor-v1.5-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/chiranko/PKU-KCL-Meteor-v1.5-27B/blob/607bf971ddf9f33adc62cc7ded34ac8cd6e11614/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5Model in BF16."
+          },
+          {
+            "url": "https://huggingface.co/chiranko/PKU-KCL-Meteor-v1.5-27B/blob/607bf971ddf9f33adc62cc7ded34ac8cd6e11614/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC 4.0 for the weights and Apache-2.0 for the code, and describes one forward pass per question without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
