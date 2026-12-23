@@ -292,6 +292,7 @@ class EnsureOwnerTests(unittest.TestCase):
 
     def test_bound_offer_without_draw_admission_starts_owner(self) -> None:
         reason = ap.TEXT_CHECKOUT_BINDING_HOLD
+        self.assertEqual(reason, no.DRAW_ADMISSION_HOLD)
         self.state["operational_hold"]["reason"] = reason
         with mock.patch.object(ap, "text_checkout_plan", return_value={"offerId": "x"}), mock.patch.object(ap, "alert") as alert:
             ap.operational_escalate(self.row, self.state, self.effects, self.now, reason, exhausted=False)

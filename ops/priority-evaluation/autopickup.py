@@ -1530,7 +1530,7 @@ def request_data_json(row: dict[str, Any]) -> str:
     return text.replace("`", "\\u0060").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
-TEXT_CHECKOUT_BINDING_HOLD = native_owner.DRAW_ADMISSION_HOLD
+TEXT_CHECKOUT_BINDING_HOLD = "text_checkout_offer_requires_verified_release_binding"
 
 
 def require_legacy_continuation(row: dict[str, Any] | None) -> None:
