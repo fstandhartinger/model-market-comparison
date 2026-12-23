@@ -7218,6 +7218,26 @@
           "quant": null
         }
       },
+      "metadecision-12b-rain": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-12B-Rain/blob/ceb7cfc9f9116296e5541f7e898a729f6afddbfa/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4UnifiedForConditionalGeneration with 4-bit packed weights."
+          },
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-12B-Rain/blob/ceb7cfc9f9116296e5541f7e898a729f6afddbfa/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a decision service that loads an adapter on Gemma 4 12B."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "12B",
+          "quant": "W4A16 INT4"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
