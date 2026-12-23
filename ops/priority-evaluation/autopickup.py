@@ -2556,7 +2556,9 @@ def operational_escalate(row: dict[str, Any], state: dict[str, Any], effects: Ef
             and native_owner_due(rid, reason, row, state, now):
         if not step_done(state, "native_owner_handoff"):
             effects.last_board_entry = None
-            what = ("the runner generator found no supported runtime" if reason not in native_owner.FAMILY_HOLD_REASONS
+            what = ("the checkout offer is bound, but the order has no automatic draw admission"
+                    if reason == TEXT_CHECKOUT_BINDING_HOLD
+                    else "the runner generator found no supported runtime" if reason not in native_owner.FAMILY_HOLD_REASONS
                     else "the order matches a reviewed runtime family but has no host v1.6 profile admission"
                     if native_owner.single_family(row)
                     else "the order matches no single reviewed runtime family and has no host v1.6 profile admission")
@@ -2630,6 +2632,19 @@ def native_owner_due(rid: str, reason: str, row: dict[str, Any] | None = None,
         # for such a state before its delivered/status checks). CR-853: any family match, also none or several (order
         # d57b054a, AirDecision, 24 Nov 2026: no family matched, nobody owned the hold, an urgent card after 15 min).
         return "v16_profile_admission" not in state and "scoped_native_topup" not in state
+    if reason == TEXT_CHECKOUT_BINDING_HOLD:
+        # The hold also covers a bound offer without automatic draw admission; that needs an owner, not a card.
+        # An offer that does not resolve, or an admitted order whose draw differs, is a real mismatch and still rings.
+        if not (isinstance(row, dict) and isinstance(state, dict)):
+            return False
+        if native_owner_live(rid, state, now):
+            return True
+        if "v16_profile_admission" in state or "scoped_native_topup" in state:
+            return False
+        try:
+            return text_checkout_plan(row) is not None
+        except measurement_dispatch.OperationalHold:
+            return False
     if reason != "unsupported_order_runtime":
         return False
     try:

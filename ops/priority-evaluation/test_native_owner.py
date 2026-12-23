@@ -290,6 +290,33 @@ class EnsureOwnerTests(unittest.TestCase):
         self.effects.start_unit.assert_called_once()
         self.assertEqual(self.state["operational_hold"]["owner"], no.owner_name(RID))
 
+    def test_bound_offer_without_draw_admission_starts_owner(self) -> None:
+        reason = ap.TEXT_CHECKOUT_BINDING_HOLD
+        self.assertEqual(reason, no.DRAW_ADMISSION_HOLD)
+        self.state["operational_hold"]["reason"] = reason
+        with mock.patch.object(ap, "text_checkout_plan", return_value={"offerId": "x"}), mock.patch.object(ap, "alert") as alert:
+            ap.operational_escalate(self.row, self.state, self.effects, self.now, reason, exhausted=False)
+        self.effects.start_unit.assert_called_once_with(f"jevbench-native-owner@{RID}.service")
+        alert.assert_not_called()
+        self.assertEqual(self.state["native_owner"]["reason"], reason)
+        self.assertIn("no automatic draw admission", self.effects.board.call_args.args[0])
+        self.assertNotIn("no supported runtime", self.effects.board.call_args.args[0])
+        prompt = no.prompt_text(RID, self.row, reason=reason, deadline="d", order_dir=self.tmp)
+        self.assertIn("no automatic draw admission", prompt)
+        self.assertIn("Start from that bundle", prompt)
+        self.assertNotIn("found no supported runtime", prompt)
+
+    def test_unbound_offer_or_admitted_mismatch_still_rings(self) -> None:
+        reason = ap.TEXT_CHECKOUT_BINDING_HOLD
+        refused = mock.patch.object(ap, "text_checkout_plan", side_effect=ap.measurement_dispatch.OperationalHold(reason))
+        bound = mock.patch.object(ap, "text_checkout_plan", return_value={"offerId": "x"})
+        for name, plan, extra in (("unbound", refused, {}), ("admitted", bound, {"v16_profile_admission": {}}),
+                                  ("topup", bound, {"scoped_native_topup": {}})):
+            with self.subTest(name), plan, mock.patch.object(ap, "alert") as alert:
+                ap.operational_escalate(self.row, {**self.state, **extra, "steps": {}}, self.effects, self.now, reason, exhausted=False)
+                self.assertTrue(alert.call_args.kwargs["urgent"])
+        self.effects.start_unit.assert_not_called()
+
     RETIRED = "official_method_retired_requires_admission"
 
     def retired_state(self, **extra) -> dict:
