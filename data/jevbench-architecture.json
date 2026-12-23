@@ -6748,6 +6748,76 @@
           "quant": "bf16"
         }
       },
+      "subq-snap-1.3": {
+        "arch": "closed-api",
+        "badges": {
+          "derivation": null,
+          "params": null,
+          "quant": null
+        },
+        "evidence": [
+          {
+            "url": "https://docs.subq.ai/using-the-api/models/",
+            "kind": "provider-docs",
+            "fact": "SubQ documents Snap 1.3 (model ID subq-snap-1.3) as a hosted decision model. Weights and base model are not disclosed."
+          }
+        ]
+      },
+      "kai-decider-31b-gemma4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-31b-gemma4/blob/7b5d5b58cc889d593ba0d7b2a5583e210993258b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration in BF16."
+          },
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-31b-gemma4/blob/7b5d5b58cc889d593ba0d7b2a5583e210993258b/README.md",
+            "kind": "model-card",
+            "fact": "The card names the Muse Spark Open licence and describes a merged LoRA fine-tune that returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "kai-decider-30b-glimmer": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-30b-glimmer/blob/e7ae998ec3b2fbff0ba1a673a9e427e6a79ea018/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares MuseGlimmerForConditionalGeneration in BF16."
+          },
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-30b-glimmer/blob/e7ae998ec3b2fbff0ba1a673a9e427e6a79ea018/README.md",
+            "kind": "model-card",
+            "fact": "The card names the Muse Spark Open licence and describes a merged LoRA fine-tune that returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "30B",
+          "quant": "bf16"
+        }
+      },
+      "purplemist-mini-2.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/olaverse/PurpleMIST-Mini-2.0/blob/616180aa3d5d46ccf3b1347b637b18dcfe0c4aa6/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a decision model that scores options and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": null
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
