@@ -7183,6 +7183,41 @@
           "quant": "bf16"
         }
       },
+      "metadecision-31b-rain-v3.2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-31B-Rain-v3.2/blob/630fc1d52ccc7b64becb3ee01fdc3be1a8477a77/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration with 4-bit packed weights."
+          },
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-31B-Rain-v3.2/blob/630fc1d52ccc7b64becb3ee01fdc3be1a8477a77/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a decision service that loads an adapter on Gemma 4 31B."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "W4A16 INT4"
+        }
+      },
+      "nirnaya-turbo-1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Darkrider/nirnaya-turbo-1.0/blob/02b78d950a79f7d6f4977bae807a3b6bf025c5da/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a fine-tuned Gemma 4 26B-A4B with an added decision head that generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": null
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
