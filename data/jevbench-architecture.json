@@ -7108,6 +7108,81 @@
           "quant": "bf16"
         }
       },
+      "darwin-27b-rsi-decision": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FINAL-Bench/Darwin-27B-RSI-Decision/blob/3c1f243987b516264123bed816b306f1c14d39a2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5TextModel in BF16."
+          },
+          {
+            "url": "https://huggingface.co/FINAL-Bench/Darwin-27B-RSI-Decision/blob/3c1f243987b516264123bed816b306f1c14d39a2/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and BF16 weights, and describes one forward pass with bidirectional prompt attention and a readout head. No tokens are generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "stealth-sheep-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/yabel/stealth-sheep-27b/blob/049bac41fc067d4a49e3e4b85b47bc5a27d5ad2b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares a Qwen3.5-type 27B backbone with a vision tower, which this text row does not use."
+          },
+          {
+            "url": "https://huggingface.co/yabel/stealth-sheep-27b/blob/049bac41fc067d4a49e3e4b85b47bc5a27d5ad2b/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0, says the model is based on Qwen 27B, and describes one forward pass with nothing generated."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "matilda-decision-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1/blob/be4954283ee026a279b01ffe21b7579b10d4465d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares a Qwen3.5-type 27B backbone with an image encoder, which this text row does not use."
+          },
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1/blob/be4954283ee026a279b01ffe21b7579b10d4465d/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes one forward pass per question with a separate 255-class readout and nothing generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "fovea-2.6b-v0.2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/hectormh/fovea-2.6b/blob/a709cca23c2cd540e091a94ce79270c4205ccc2d/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a LoRA adapter and a separate option head on Ouro-2.6B, with one to four passes through the same 48 layers."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "2.6B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
