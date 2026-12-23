@@ -1,0 +1,143 @@
+{
+  "artifact_id": "protocol-blueprint-bench-2",
+  "rounds_used": 1,
+  "rows": {
+    "total": 1,
+    "accepted": [
+      "blueprint-bench::2"
+    ],
+    "quarantined": []
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1",
+    "c2"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "rows_covered": 1
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 1,
+      "criteria_covered": 2,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.000838134,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-23T09-31-45-698Z/gauntlet/protocol-blueprint-bench-2/producer-r1.json",
+      "output_sha256": "61d25757633b5faa5a09f29958c3f398ab859eb09ef8ea2e62b4e7848ece1720",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.18,
+        "context": 1048576,
+        "epoch_eci": 154.09,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 7567,
+        "completion_tokens": 2181,
+        "total_tokens": 9748,
+        "cost": 0.000838134,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0008466,
+          "upstream_inference_prompt_cost": 0.00045402,
+          "upstream_inference_completions_cost": 0.00039258
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1989,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.000341253,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-23T09-31-45-698Z/gauntlet/protocol-blueprint-bench-2/review-r1.json",
+      "output_sha256": "43e6cc11a7bfee96d48deb296f145f28e3ae7b27cf234cea37cb29fde8980376",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.25,
+        "context": 1048576,
+        "epoch_eci": 153.45,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 8032,
+        "completion_tokens": 348,
+        "total_tokens": 8380,
+        "cost": 0.000341253,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0003447,
+          "upstream_inference_prompt_cost": 0.0003012,
+          "upstream_inference_completions_cost": 0.0000435
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

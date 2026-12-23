@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-22",
+  "collected_at": "2026-12-23",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; decision and embedding offers and rows without both token prices omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -87,7 +87,7 @@
       "quantization": "mxfp4"
     }
   ],
-  "response_sha256": "ee63bdca5121bfed22a442f3d36a312d30a57e85cbbd0bf805a6b20f6a0802e7",
+  "response_sha256": "8cfb7d7bf41d1fcf9a7704a1aa8cd2aef45a573f59e190562facfc2cc93b4665",
   "skipped": [
     "cloudflare/clef",
     "cloudflare/clef-2",
@@ -102,13 +102,7 @@
       "deepseek/deepseek-v4.1-flash-1017",
       "qwen/qwen4-35b-a3b"
     ],
-    "removed": [
-      "Minimax M3.1 Flash",
-      "Qwen3.8 2.4T A95B",
-      "DeepSeek V4 Pro 0813",
-      "Qwen3.8 27B",
-      "GLM 5.2"
-    ],
+    "removed": [],
     "price_changed": []
   }
 }

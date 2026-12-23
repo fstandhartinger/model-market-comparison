@@ -1,0 +1,12 @@
+{
+"artifact_id":"scores-10",
+"artifact_sha256":"136d13af03038b5ec65f695a57508bee563078ded4be4700c8eec05adce68593",
+"round":1,
+"verdict":"revise",
+"coverage_checked":["vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10","vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10","c1"],
+"errors_found":2,
+"findings":[{"id":"F1","severity":"major","location":"row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 / benchmark_id","evidence":"Row and criterion c1 require verification of the benchmark version (snapshot-2026-09-10), but the primary source text only says 'SWE-bench Verified' with no version/date qualifier anywhere in the captured page.","repair":"Obtain or cite primary evidence supporting the snapshot-2026-09-10 version identifier, or the row's benchmark_id cannot be verified against the source as provided."},{"id":"F2","severity":"major","location":"row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 / benchmark_id","evidence":"Same issue as row 1: source text states 'Devstral Small 2 scores 68.0% on SWE-bench Verified' with no benchmark version; artifact labels it snapshot-2026-09-10 without source support in the packet.","repair":"Supply primary evidence for the benchmark version or annotate it as not version-qualified by the source per packet rules."}],
+"fixed":[],
+"uncertainties":["Owner hash and transport/qualification checks (row sha256s, source sha256, producer receipt) cannot be executed by this read-only review; treated as owner-executed limitations, not missing evidence.","Value checks pass: source '72.2%' and '68.0%' numerically equal artifact 72.2 and 68 (trailing zero irrelevant per c1); unit percent and self_reported basis with disclosed harness-not-specified protocol are consistent with the source text.","published_at null is acceptable: the page shows a post date (December 9, 2025) but no formal published_at field is specified by the criteria; noted as wording-level, not a finding."],
+"missing_evidence":["benchmark version (snapshot-2026-09-10) for vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified not present in primary source","benchmark version (snapshot-2026-09-10) for vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified not present in primary source"]
+}

@@ -1,0 +1,26 @@
+{
+"artifact_id": "protocol-researchclawbench-40-tasks",
+"artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+"errors_found": 1,
+"findings": [
+{
+"id": "f1",
+"severity": "major",
+"location": "row researchclawbench::40-tasks: version_status",
+"evidence": "Row claims version_status=\"published\" with version=\"40-tasks\". Criterion c2 requires \"published\" to mean the maintainer publishes a release identifier for this board that the version copies. SOURCE 1 (protocol page), SOURCE 2 (app.js) and SOURCE 3 (README) contain no release identifier for the board (no version/tag/release id is served); the README news lists dated entries and agent versions but no board release identifier. No supplied excerpt establishes a maintainer-published release identifier, so \"published\" is unsupported; a page publishing none is what supports \"snapshot\".",
+"repair": "Either supply evidence that the maintainer publishes a release identifier which \"40-tasks\" copies, or change version_status to \"snapshot\" with version in the snapshot-<date> form per c2."
+}
+],
+"fixed": [],
+"uncertainties": [
+"I cannot recompute row or source SHA-256 hashes or execute transport/qualification checks; owner-side receipt for deepseek/deepseek-v4-flash-0731 is noted but not verifiable here.",
+"c1 identity check: the 40-task / 10-domain task set, weighted-rubric LLM peer-review judge, 50=matches-paper rule, and app.js plain-mean ranking are corroborated by SOURCES 1-3; no evidence of a changed task set or harness was found, but continuity relies on these excerpts as the complete protocol evidence.",
+"Row notes correctly report the page's '100 = surpasses' vs README's '70+' wording difference; treated as faithful transcription, not an error.",
+"Served values (21 values, 12.41-21.12) fall within the row's unit 'points' and range [0,100]; per c1 this settles the scale agreement only."
+],
+"missing_evidence": [],
+"verdict_note": "single unresolved major finding on version_status prevents pass"
+}

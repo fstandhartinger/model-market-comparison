@@ -1,0 +1,159 @@
+{
+  "artifact_id": "scores-1",
+  "rounds_used": 1,
+  "rows": {
+    "total": 15,
+    "accepted": [
+      "public:7d61cc70d301860fb49e8189",
+      "public:43d0aee849875be65cf5e738",
+      "public:ec2d1790f032480da78ed8b0",
+      "public:ab13b1d4c32eb22871964158",
+      "public:caad197be4a5b603ab8366b2",
+      "public:21aa6d99093d8fd3673a562a",
+      "public:6a7423fa2ccbd85655336613",
+      "public:34f7a772cb3ceb9138af56c6",
+      "public:5214c0ccf008f0ccd9226d99",
+      "public:0b7f91bd0ad1beaa4f5f312f",
+      "public:f9edfd7b52afb08f77eea695",
+      "public:c952aa752b04b09113b4f701",
+      "public:adc68f39c0c1c0f19bb5adb0",
+      "public:41d017f82e1b9c652bb62a94"
+    ],
+    "quarantined": [
+      "public:d41293fa05950343ccf0be08"
+    ]
+  },
+  "producer_flagged": [
+    "public:d41293fa05950343ccf0be08"
+  ],
+  "second_opinion": null,
+  "criteria": [
+    "c1"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "rows_covered": 15
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 15,
+      "criteria_covered": 1,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.0022309452,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-23T09-31-45-698Z/gauntlet/scores-1/producer-r1.json",
+      "output_sha256": "94c8531ed1b24d7ba8a52b2dd08578ac273214341fe2007a30eaf8fa8b30e5af",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.18,
+        "context": 1048576,
+        "epoch_eci": 154.09,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 22003,
+        "completion_tokens": 5249,
+        "total_tokens": 27252,
+        "cost": 0.0022309452,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00225348,
+          "upstream_inference_prompt_cost": 0.00130866,
+          "upstream_inference_completions_cost": 0.00094482
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4406,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.000932047875,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-23T09-31-45-698Z/gauntlet/scores-1/review-r1.json",
+      "output_sha256": "f72982896cce4ba38a5f8d11c0fb6cc2ee8cb3b017b7a3ed1d60950a5b499974",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.25,
+        "context": 1048576,
+        "epoch_eci": 153.45,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 22449,
+        "completion_tokens": 797,
+        "total_tokens": 23246,
+        "cost": 0.000932047875,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0009414625,
+          "upstream_inference_prompt_cost": 0.0008418375,
+          "upstream_inference_completions_cost": 0.000099625
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 220,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

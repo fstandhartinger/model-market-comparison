@@ -1,0 +1,34 @@
+{
+"artifact_id": "protocol-weirdml-2",
+"artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["weirdml::2", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{
+"id": "F1",
+"severity": "major",
+"location": "row weirdml::2, fields version/version_status/superseded_by (criteria c1, c2)",
+"evidence": "SOURCE 1 (retrieved 2026-12-23) shows the current primary protocol is 'WeirdML v3' with 11 tasks and AUC-based scoring; it lists 'WeirdML v2' only under 'Previous versions'. A changed release version cannot silently reuse the existing identity. Also, the main page names v3 as the successor going forward while the row claims superseded_by:null and status:active/published for v2.",
+"repair": "Split identity: create/refresh a weirdml::3 row against the v3 protocol, and mark the v2 row as superseded (superseded_by pointing to the v3 registry id) or, if v2 is deliberately kept without refresh, set version_status:'retained'; do not present v2 as the current published identity."
+},
+{
+"id": "F2",
+"severity": "major",
+"location": "row weirdml::2, scoring.metric and description (criterion c1)",
+"evidence": "The row claims 'mean over runs of the maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks'. The packet contains no v2 protocol excerpt; SOURCE 1's scoring text describes v3's 11-task 80/20 AUC scheme and states effective scores 'are not raw accuracy', so it cannot corroborate the v2 metric wording. Note the served avg_acc scale (min 1.73, max 93.57) is consistent with unit:'percent' and range:[0,100], so unit/range are not the issue.",
+"repair": "Supply the v2 protocol page excerpt (htihle.github.io WeirdML v2 link) to verify the metric, iteration/task counts and units, or reword the row to match only what the v2 source actually states."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Could not recompute row or source hashes or execute transport/qualification checks; owner performs these separately.",
+"SOURCE 2/3 activity and scale summaries are this run's generated reads, used only for the c1 scale judgement and the c2 activity judgement: the nonzero 9-row avg_acc change count supports status:'active' for the v2 board; the 1.73–93.57 range supports unit/range.",
+"Whether the maintainer's updated weirdml_data.csv serves v2 or v3 results is not stated in the packet; this does not affect the identity finding, which rests on the v3 protocol page naming v2 as a previous version.",
+"superseded_by must hold 'our registry id for the successor board'; no registry entry for a v3 board is included, so the correct id value cannot be confirmed from the packet."
+],
+"missing_evidence": [
+"v2 scoring protocol text (WeirdML v2 page) needed to verify the row's metric description (max accuracy, 5 iterations, 17 tasks) for criterion c1"
+]
+}
