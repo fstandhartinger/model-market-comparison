@@ -44,6 +44,9 @@ REASONS = frozenset({"unsupported_measurement_backend", STARLORD_REPEAT_HOLD, ST
 # also for no or several families): the generator hint can make an order skip the unsupported route, so this hold is its
 # owner trigger.
 FAMILY_HOLD_REASONS = frozenset({"official_method_retired_requires_admission"})
+# A bound checkout offer whose order has no automatic draw admission (order 5229ee24, 23 Dec 2026): the runtime is
+# supported and reviewed, but only an owner can get the draw packet and first use.
+DRAW_ADMISSION_HOLD = "text_checkout_offer_requires_verified_release_binding"
 START_GRACE_MINUTES = 20
 MAX_STARTS = 2
 
@@ -552,7 +555,9 @@ and manifest on the pod.
             "the order matches no single reviewed runtime family (build or reuse its runtime as for an unsupported one)")
            + " but is held without the host's v1.6 profile admission "
            "(the replacement test set is not approved for it; never fall back to the retired v1.5 profile)")
-    if reviewed:
+    if reason == DRAW_ADMISSION_HOLD:
+        why = "its checkout offer is bound to a scoring draw, but the pickup has no automatic draw admission for it"
+    elif reviewed:
         if reason in FAMILY_HOLD_REASONS:
             why += ". Its fetched source matches the reviewed Skyfall recipe"
         else:
@@ -609,6 +614,11 @@ and manifest on the pod.
                        "Export the exact bound commit with `execution_source.export_bound_source` on the first attempt. "
                        "Use LFS object-content digests in the recipe. Verify the pinned regular-file context; "
                        "a missing context needs Disk Relief’s guarded restore path before smoke or provisioning.")
+    if reason == DRAW_ADMISSION_HOLD:
+        supplement = ("- The generated runtime in trusted-runner/ is supported and its source review passed (review/GATE.json). "
+                      "Start from that bundle and change the runtime only for a concrete fault. What is missing is the draw: "
+                      "ask Release for the eligibility packet and draw pointer and Reserve for first use on #11.\n"
+                      + supplement)
     template = ("autopickup-result-measured-template.txt" if order.get("visibility") == "public"
                 else "autopickup-result-private-template.txt")
     delivery = f"""5. As soon as the scores for all ordered benchmarks are independently recomputed, give the
