@@ -6893,6 +6893,66 @@
           "quant": "bf16"
         }
       },
+      "starlord-27b-v2.6": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.6/blob/912657ada85458fd5c4dc995c0a72274022660bf/config.json",
+            "kind": "config.json",
+            "fact": "The evaluated text runtime uses a Qwen3.8-27B backbone with a dedicated decision readout."
+          },
+          {
+            "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.6/blob/912657ada85458fd5c4dc995c0a72274022660bf/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC-ND 4.0 and describes adaptive-depth serving that generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": null
+        }
+      },
+      "glide-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/fastino/GLiDE-27B/blob/061c7d4312670f98261c007f5fd24851a64124dc/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiDE-27B/blob/061c7d4312670f98261c007f5fd24851a64124dc/README.md",
+            "kind": "model-card",
+            "fact": "The card states the Fastino Community License and BF16 weights, and describes a 255-way decision readout with nothing generated."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "jeffan-27b-1211": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tattrongvu/Jeffan-27B-1211/blob/f0ce7043ca32ebfe6613615e573a5010bda7228a/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/tattrongvu/Jeffan-27B-1211/blob/f0ce7043ca32ebfe6613615e573a5010bda7228a/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a text-only decision model that reads option probabilities from one forward pass."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
