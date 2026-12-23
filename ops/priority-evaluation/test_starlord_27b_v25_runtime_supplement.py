@@ -22,6 +22,19 @@ class Starlord27BV25Tests(unittest.TestCase):
         self.assertFalse(supplement.active("f6e1926b-244a-4fc0-aaa8-8b6da1ee2039", self.recipe))
         self.assertFalse(supplement.active(supplement.ORDER, self.recipe | {"model": "changed"}))
 
+    def test_v26_order_has_its_own_recipe(self):
+        self.assertFalse(supplement.active(supplement.V26_ORDER, self.recipe))
+        with patch.object(supplement, "V26_RECIPE_SHA", supplement.RECIPE_SHA), \
+                patch.object(supplement, "RECIPE_SHA", "0" * 64):
+            self.assertTrue(supplement.active(supplement.V26_ORDER, self.recipe))
+            self.assertFalse(supplement.active(supplement.ORDER, self.recipe))
+            with patch.object(supplement, "require_context"):
+                supplement.require(supplement.V26_ORDER, supplement.V26_ORDER, self.recipe, self.provider,
+                                   ("jevbench",), lambda: None, (), None)
+                with self.assertRaises(measurement_dispatch.OperationalHold):
+                    supplement.require(supplement.V26_ORDER, supplement.ORDER, self.recipe, self.provider,
+                                       ("jevbench",), lambda: None, (), None)
+
     def test_gate_requires_native_verda_and_context(self):
         args = (supplement.ORDER, supplement.ORDER, self.recipe)
         with patch.object(supplement, "require_context") as context:
