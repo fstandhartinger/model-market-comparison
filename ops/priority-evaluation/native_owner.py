@@ -114,7 +114,7 @@ SUPPLEMENTS: tuple[dict[str, Any], ...] = (
      "precedents": ("fastlane-native-c849204e",)},
     {"family": "starlord_27b_v25", "module": "starlord_27b_v25_runtime_supplement.py",
      "repos": ("huggingface.co/xsdfasfgsa/starlord-27b-v2.5", "huggingface.co/xsdfasfgsa/starlord-27b-v2.6",
-               "huggingface.co/xsdfasfgsa/starlord-27b-v2.7"),
+               "huggingface.co/xsdfasfgsa/starlord-27b-v2.7", "huggingface.co/xsdfasfgsa/starlord-27b-v2.8"),
      "intake_admission": False,
      "precedents": ("fastlane-native-50817470",)},
     {"family": "starlord_27b_v26", "module": "starlord_27b_v26_runtime_supplement.py",

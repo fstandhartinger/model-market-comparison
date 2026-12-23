@@ -1,4 +1,4 @@
-"""Offline runtime for exact Starlord-27B v2.5, v2.6 and v2.7 paid orders."""
+"""Offline runtime for exact Starlord-27B v2.5, v2.6, v2.7 and v2.8 paid orders."""
 import hashlib
 import json
 import re
@@ -17,7 +17,9 @@ V26_ORDER = "ed5bc9c1-da79-44f1-a550-3e36af6dd704"
 V26_RECIPE_SHA = "41fca4f47cd5b9c9d041a66126629ecc98e97e8ac0004eb732e50be49d1139ec"
 V27_ORDER = "4669406d-ed75-4ca7-b727-b14c95253849"
 V27_RECIPE_SHA = "4c81252bdd7109da509bf42bb4d63a81f4a33b48cd02b27682d8083f6140665b"
-ORDERS = frozenset((ORDER, V26_ORDER, V27_ORDER))
+V28_ORDER = "c89e4d04-98ad-4470-a6aa-0e7a4e285ca2"
+V28_RECIPE_SHA = "9c9e71080fc705c82b0f8c539662aa366ec8ea672c69e9acf944fe162fcc90d0"
+ORDERS = frozenset((ORDER, V26_ORDER, V27_ORDER, V28_ORDER))
 CONTEXT = Path("/home/flori/jobs/fastlane-native-50817470/supplement/PUBLIC-BUILD-CONTEXT.tar")
 CONTEXT_SHA = "75a208b71ca18860245c666bff433313b596833a631e0d588c52d8cba1f6acc9"
 REMOTE_ROOT = "/runtime-supplement/starlord-v25-27b"
@@ -66,7 +68,8 @@ def active(job, recipe):
         frozen = json.dumps(recipe, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     except (TypeError, ValueError, RecursionError):
         return False
-    expected = {ORDER: RECIPE_SHA, V26_ORDER: V26_RECIPE_SHA, V27_ORDER: V27_RECIPE_SHA}[order]
+    expected = {ORDER: RECIPE_SHA, V26_ORDER: V26_RECIPE_SHA, V27_ORDER: V27_RECIPE_SHA,
+                V28_ORDER: V28_RECIPE_SHA}[order]
     return hashlib.sha256(frozen.encode()).hexdigest() == expected
 
 
