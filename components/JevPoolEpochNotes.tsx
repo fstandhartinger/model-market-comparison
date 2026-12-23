@@ -38,6 +38,7 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.57' && <p>From v1.8.57, Starlord-4B-v2.5 joins on d1221, equated to d1203.</p>}
     {revision === 'v1.8.58' && <p>From v1.8.58, Vektor-D1 joins on d1221, equated to d1203.</p>}
     {revision === 'v1.8.59' && <p>From v1.8.59, ten rows join on d1221, equated to d1203: Cogent-Large, Tetractys Nano v3.1.0, Sleabhac 27B, IF-YFXJ-27B-v4, IF-YFXJ-32B-v2 and updated weights for five ClassOne models.</p>}
+    {revision === 'v1.8.60' && <p>From v1.8.60, four rows join on d1221, equated to d1203: YURIS-Decision, Duumvir Decider 31B, APUS-Reflex-2.2-Loop and APUS-Reflex-2.2-Think.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}
