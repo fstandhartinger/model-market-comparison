@@ -6988,6 +6988,26 @@
           "quant": null
         }
       },
+      "seligo2-31b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/Seligo2-31B/blob/42061e001bd3c8defa5a472f01ac29930aff4b10/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/Seligo2-31B/blob/42061e001bd3c8defa5a472f01ac29930aff4b10/README.md",
+            "kind": "model-card",
+            "fact": "The card is tagged Apache-2.0 and describes a decision model that returns a probability for every option in a single forward pass."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": null
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
