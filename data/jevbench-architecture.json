@@ -6468,6 +6468,26 @@
           "quant": null
         }
       },
+      "vektor-d1": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Uddipan242/Vektor-D1/blob/145f3e5dde81e100fdc5ffff6b11cb86ff90a03b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares VektorD1Model on the jhu-clsp/mmBERT-base encoder (ModernBERT)."
+          },
+          {
+            "url": "https://huggingface.co/Uddipan242/Vektor-D1/blob/145f3e5dde81e100fdc5ffff6b11cb86ff90a03b/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and a single encoder pass with no generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "446M",
+          "quant": null
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
