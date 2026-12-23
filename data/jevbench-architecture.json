@@ -6488,6 +6488,201 @@
           "quant": null
         }
       },
+      "cogent-large": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/eyed-labs/cogent-large/blob/9b5698601f5f4c62f2ed8acee508ad604cf7b3b3/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares ModernBertModel (ModernBERT encoder)."
+          },
+          {
+            "url": "https://huggingface.co/eyed-labs/cogent-large/blob/9b5698601f5f4c62f2ed8acee508ad604cf7b3b3/README.md",
+            "kind": "model-card",
+            "fact": "The card states GPL-3.0, 395.8M parameters and one probability per option without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "396M",
+          "quant": "bf16"
+        }
+      },
+      "tetractys-nano-v3.1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/nbKPS/Tetractys-Nano/blob/c2addcead687ce6a241fefa431c0c0e0c6944494/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0, base google/gemma-4-E2B-it, one forward pass and no generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B active",
+          "quant": "bf16"
+        }
+      },
+      "sleabhac": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/sleabhac/blob/16c4ae279e6391d684ef486853f5b1b9e119b634/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration (qwen3_5_text)."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/sleabhac/blob/16c4ae279e6391d684ef486853f5b1b9e119b634/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0, base Qwen/Qwen3.8-27B and a decision readout without token decoding."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "if-yfxj-27b-v4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/peng12345/IF-YFXJ-27B-v4/blob/b198fc66c61bed69c864f35243352eb4e596d904/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration (qwen3_5_text)."
+          },
+          {
+            "url": "https://huggingface.co/peng12345/IF-YFXJ-27B-v4/blob/b198fc66c61bed69c864f35243352eb4e596d904/README.md",
+            "kind": "model-card",
+            "fact": "The card names Qwen3.8-27B as the initial training backbone, describes a merge of three models and states CC BY-NC 4.0."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "if-yfxj-32b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/peng12345/IF-YFXJ-32B-v2/blob/ee1b7f7c7680d599e32be8d3b89f6572fb2c093d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration (gemma4_text)."
+          },
+          {
+            "url": "https://huggingface.co/peng12345/IF-YFXJ-32B-v2/blob/ee1b7f7c7680d599e32be8d3b89f6572fb2c093d/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0, base google/gemma-4-31B-it and an equal-weight merge with Sieve-31B-v4."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "classone-gemma4-e2b-r2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-gemma4-e2b/blob/2ba24ffa7716c132485c6b441b0a34bb723749ac/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4TextModel."
+          },
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-gemma4-e2b/blob/2ba24ffa7716c132485c6b441b0a34bb723749ac/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and base google/gemma-4-E2B-it."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "2B active",
+          "quant": "bf16"
+        }
+      },
+      "classone-gemma4-e4b-r2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-gemma4-e4b/blob/b4f6cf185ffe0dd4b1c9ec5040932d1171d64bf9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4Model."
+          },
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-gemma4-e4b/blob/b4f6cf185ffe0dd4b1c9ec5040932d1171d64bf9/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and base google/gemma-4-E4B-it."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B active",
+          "quant": "fp16"
+        }
+      },
+      "classone-qwen3.5-2b-r2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-qwen3.5-2b/blob/1c7ddace3d493f7d6875995a052a98486e6cc9f0/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5Model."
+          },
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-qwen3.5-2b/blob/1c7ddace3d493f7d6875995a052a98486e6cc9f0/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and base Qwen/Qwen3.5-2B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "fp16"
+        }
+      },
+      "classone-qwen3.5-4b-r2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-qwen3.5-4b/blob/4c491d8a8fc9a70e2e817371b01e848a5bb3bf73/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5Model."
+          },
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-qwen3.5-4b/blob/4c491d8a8fc9a70e2e817371b01e848a5bb3bf73/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and base Qwen/Qwen3.5-4B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "classone-qwen3.5-9b-r2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-qwen3.5-9b/blob/d23eff79fab871e68424197b96b9fbd88f22bd7e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5Model."
+          },
+          {
+            "url": "https://huggingface.co/devops-thiago/classone-qwen3.5-9b/blob/d23eff79fab871e68424197b96b9fbd88f22bd7e/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and base Qwen/Qwen3.5-9B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "fp16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
