@@ -5193,6 +5193,33 @@
           }
         ]
       },
+      "artemis-decision-35b-fp8": {
+        "label": "Qwen/Qwen4-35B-A3B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter declares base_model: turintech/Artemis-Decision-35B (quantized), the Licence section states Base model: Qwen4-35B-A3B (Apache-2.0), and NOTICE declares it an FP8 build of turintech/Artemis-Decision-35B, a fine-tune of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920, Apache-2.0)."
+          },
+          {
+            "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/NOTICE",
+            "title": "NOTICE at the measured revision",
+            "evidence": "NOTICE states Artemis-Decision-35B-FP8 is an FP8 build of turintech/Artemis-Decision-35B, a fine-tune of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920, Apache-2.0), modified by fine-tuning and quantization, with vision weights excluded."
+          }
+        ]
+      },
+      "soku-2.1": {
+        "label": "google/gemma-4-26B-A4B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/shisa-ai/soku-2.1/blob/f779ede12da40d4e874cc4599c13a3be9adf7963/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter declares base_model: google/gemma-4-26B-A4B-it, and the Model details table states google/gemma-4-26B-A4B-it (25.2B total, 3.8B active parameters; eleven rank-16 LoRA runs merged into the language model attention projections)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
