@@ -7258,6 +7258,251 @@
           "quant": "bf16"
         }
       },
+      "sensenova-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/blob/66d5fc1631f7adc3f51c59b71c2ad3a494bfcf77/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and BF16 weights for a multimodal decision model on Qwen/Qwen3.5-4B, with one forward pass and a 255-class readout head. No tokens are generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "onejev1.6-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-27B/blob/3237226a7205276112cd652a9766526933b79e57/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration with a vision encoder, which this text row does not use."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-27B/blob/3237226a7205276112cd652a9766526933b79e57/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 (no LICENSE file in the repository) and describes a multimodal decision model built on Qwen/Qwen3.8-27B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-9b-v1.2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-9b-v1.2/blob/f02a632fbe3a4698cd1ff5c0b929ea240e2b8eda/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-9b-v1.2/blob/f02a632fbe3a4698cd1ff5c0b929ea240e2b8eda/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 (licence file in inference/) and describes a full fine-tune of Qwen/Qwen3.5-9B with bidirectional full-attention reading and a single-pass option readout."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-4b-v1.3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-4b-v1.3/blob/1f604b9936c47ac3fa3ebe3ab89310d2e8e8a198/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-4b-v1.3/blob/1f604b9936c47ac3fa3ebe3ab89310d2e8e8a198/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a fine-tune of Qwen/Qwen3.5-4B for choice and yes/no decisions (score questions unsupported) with a layer loop and optional reversed-option second pass."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "standardone-35b-sh": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/StandardThinking/StandardOne-35B-SH/blob/4e3b3a568f404b25ba9748d3933eb2c887214b2e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5MoeForConditionalGeneration in BF16."
+          },
+          {
+            "url": "https://huggingface.co/StandardThinking/StandardOne-35B-SH/blob/4e3b3a568f404b25ba9748d3933eb2c887214b2e/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 (LICENSE names SGLang Team as copyright holder; no NOTICE file) and describes a merged LoRA fine-tune of Qwen3.6-35B-A3B with a dedicated option head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-27b-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-27b-v1.1/blob/9dc1b3b3385544b3e3c28a082c9a5c1c38a0aea4/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM (weights stored in FP8 with BF16 lm_head)."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-27b-v1.1/blob/9dc1b3b3385544b3e3c28a082c9a5c1c38a0aea4/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a full fine-tune of Qwen3.8-27B in FP8 served via vLLM."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "fp8"
+        }
+      },
+      "saif-27b-r3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/GyrTech/saif-27b-r3/blob/c8b377af77c25c41066e884f2153db18ffa227d9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/GyrTech/saif-27b-r3/blob/c8b377af77c25c41066e884f2153db18ffa227d9/README.md",
+            "kind": "model-card",
+            "fact": "The card, LICENSE and NOTICE state Apache-2.0 for a merge of six models on Qwen/Qwen3.8-27B; engine comments also mention Meteor, GLiDE and StartLux."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-31b-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-31b-v1/blob/cc9f8ec83ef2b0131db079c8feac147614ae9d9d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForCausalLM (linear layers in FP8, embeddings and output layer in BF16)."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-31b-v1/blob/cc9f8ec83ef2b0131db079c8feac147614ae9d9d/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 for weights and code (reader adapted from FlexDM, MIT) and describes a fine-tune of Gemma 4 31B for choice and yes/no decisions."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "fp8"
+        }
+      },
+      "flyai-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B/blob/2562bd44ab5a2add7a9895cf1c7c7ac966bdd18c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration with a vision tower that this text row does not load."
+          },
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B/blob/2562bd44ab5a2add7a9895cf1c7c7ac966bdd18c/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC 4.0 (non-commercial) for the adapted weights (weighted average of three checkpoints from one Qwen3.5-4B training run)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "flexdm-lora-v2.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/1000luca/FlexDM-LoRA-v2.1/blob/eb4356655b2c35fa77a1dceb5f4829822e126b6b/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-SA 4.0 for the LoRA adapter (Apache-2.0 for base Gemma 4 31B, MIT for code) applied unmerged at strength 0.7."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "fp8"
+        }
+      },
+      "diorite-g4-31b-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Leucodiorite/Diorite-G4-31B-v1.0/blob/24f3d454ab336a20a495e664fe9b250716d87270/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC 4.0 (non-commercial) for the LoRA adapter on Apache-2.0 Gemma 4 31B, applied unmerged via diorite_serve on vLLM 0.29.0."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "autotrust-decider-pro-vision-27b-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B-v1.1/blob/ae156900e9f338e423042b89e25d0fd8093064d4/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration in BF16; this text row does not load the vision part."
+          },
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B-v1.1/blob/ae156900e9f338e423042b89e25d0fd8093064d4/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0; NOTICE.base and decision_config.json trace the checkpoint to d3 (vLLM Semantic Router Team) and Qwen/Qwen3.8-27B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "liquamen": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/liquamen/blob/5d066358d6b8a85d2f9f4feb13403fc7dd0e62de/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration (model_type gemma4) in BF16 with the author's VBLL readout head and policy-B attention; this text row never calls the vision tower."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/liquamen/blob/5d066358d6b8a85d2f9f4feb13403fc7dd0e62de/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 for weights and code (no LICENSE file in repo) and describes a 0.50/0.50 average of two fine-tuned branches of google/gemma-4-31B-it (ancestry includes oenogarum and allec)."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
