@@ -7918,6 +7918,226 @@
           "quant": "bf16"
         }
       },
+      "startlux-decision-v1.1-4b-instant": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant/blob/416088f77cfce09633906a3675c7cd2e5dabcf10/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 738 tensors, 9.32 GB)."
+          },
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant/blob/416088f77cfce09633906a3675c7cd2e5dabcf10/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes StartLux-Decision-v1.1-4B-Instant (4B BF16 one-pass bidirectional decision model, uniform average of 4 random-seed runs; weights CC BY-NC 4.0 non-commercial with attribution to StartLux Labs, inference package startlux-decide 1.1.0 Apache-2.0) without naming the upstream base checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "startlux-decision-v1.1-9b-instant": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-9B-Instant/blob/18a17f734966b213b2f00fa9c915e8b9af2a9b20/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 775 tensors, 19.31 GB)."
+          },
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-9B-Instant/blob/18a17f734966b213b2f00fa9c915e8b9af2a9b20/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes StartLux-Decision-v1.1-9B-Instant (9B BF16 one-pass bidirectional decision model, uniform average of 4 random-seed runs; weights CC BY-NC 4.0 non-commercial with attribution to StartLux Labs, inference package startlux-decide 1.1.0 Apache-2.0) without naming the upstream base checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "startlux-decision-v1.1-0.8b-instant": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-0.8B-Instant/blob/6496ae641cc71b149ce9dad69bd97f2a44e7bf11/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 layers \u2014 18 causal linear-attention and 6 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 1,024 hidden size, 3,584 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings)."
+          },
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-0.8B-Instant/blob/6496ae641cc71b149ce9dad69bd97f2a44e7bf11/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes StartLux-Decision-v1.1-0.8B-Instant (0.8B BF16 one-pass bidirectional decision model, uniform average of 3 random-seed runs; weights CC BY-NC 4.0 non-commercial with attribution to StartLux Labs, inference package startlux-decide 1.1.0 Apache-2.0) without naming the upstream base checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
+      "startlux-decision-v1.1-2b-instant": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-2B-Instant/blob/f1e6cd147dda82c9ffa3e8e725d5c1f175566fb1/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 layers \u2014 18 causal linear-attention and 6 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings)."
+          },
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-2B-Instant/blob/f1e6cd147dda82c9ffa3e8e725d5c1f175566fb1/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes StartLux-Decision-v1.1-2B-Instant (2B BF16 one-pass bidirectional decision model, uniform average of 4 random-seed runs; weights CC BY-NC 4.0 non-commercial with attribution to StartLux Labs, inference package startlux-decide 1.1.0 Apache-2.0) without naming the upstream base checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "saif-2b-r3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/GyrTech/saif-2b-r3/blob/7ba150ddefb31046a7449d64793497e28cfede99/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 24 layers \u2014 18 linear-attention and 6 bidirectional full-attention \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 320 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/GyrTech/saif-2b-r3/blob/7ba150ddefb31046a7449d64793497e28cfede99/README.md",
+            "kind": "model-card",
+            "fact": "The card, LICENSE and NOTICE state Apache-2.0 for a five-model merge on Qwen/Qwen3.5-2B (parent licences unchecked); shared engine comments also mention Meteor, GLiDE and StartLux."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "saif-4b-r3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/GyrTech/saif-4b-r3/blob/6afa3c2fd479ba8197eea93cd309e9ec50de8a0a/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 bidirectional full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 426 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/GyrTech/saif-4b-r3/blob/6afa3c2fd479ba8197eea93cd309e9ec50de8a0a/README.md",
+            "kind": "model-card",
+            "fact": "The card, LICENSE and NOTICE state Apache-2.0 for an eight-model merge on Qwen/Qwen3.5-4B (parent licences unchecked); shared engine comments also mention Meteor, GLiDE and StartLux."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "saif-9b-r3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/GyrTech/saif-9b-r3/blob/6f1c077c36daf383b0d4d0da5dbc35b55b4256aa/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 bidirectional full-attention \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 427 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/GyrTech/saif-9b-r3/blob/6f1c077c36daf383b0d4d0da5dbc35b55b4256aa/README.md",
+            "kind": "model-card",
+            "fact": "The card, LICENSE and NOTICE state Apache-2.0 for a six-model merge on Qwen/Qwen3.5-9B (including earlier merge saif-9b-r2; parent licences unchecked); shared engine comments also mention Meteor, GLiDE and StartLux."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "lp-decision-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-2B/blob/b61a083373d3838ce41bb3e5e68f87d6a06e5219/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 24 layers \u2014 18 linear-attention and 6 full-attention \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-2B/blob/b61a083373d3838ce41bb3e5e68f87d6a06e5219/README.md",
+            "kind": "model-card",
+            "fact": "The model card states CC BY-NC 4.0 (non-commercial) for weights and Apache-2.0 for code, and describes a weight-space edit built from chiranko/PKU-KCL-Meteor-v1.5-2B and Qwen/Qwen3.5-2B with vectors from Valen-Team/Valen-Decision-1.5-2B plus a router-gated thinking step."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "lp-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-4B/blob/2e1f4b5128aa4b79ad47dc8e7bc716537eb13a4b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-4B/blob/2e1f4b5128aa4b79ad47dc8e7bc716537eb13a4b/README.md",
+            "kind": "model-card",
+            "fact": "The model card states CC BY-NC 4.0 (non-commercial) for weights and Apache-2.0 for code, and describes a weight-space edit built from chiranko/PKU-KCL-Meteor-v1.5-4B and Qwen/Qwen3.5-4B with vectors from inclusionAI/SingVL_S1_4B, newsbang/adjudex-4b-v7 and Doffe/DawDun-4B-v1 plus a router-gated thinking step."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "onejev1.6-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-4B/blob/ff7ed7ecce2bfa065b8c88332fe6b634539349a9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; vision encoder unused on this text row; config names float32 while weight tensors are BF16 and served in BF16)."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-4B/blob/ff7ed7ecce2bfa065b8c88332fe6b634539349a9/README.md",
+            "kind": "model-card",
+            "fact": "The model card states Apache-2.0 (no LICENSE file in the repository) and describes a multimodal decision model built on Qwen/Qwen3.5-4B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "onejev1.6-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-9B/blob/f87670a8799702f972681b4b291c1d33e4de874e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings with separate lm_head.weight; vision encoder unused on this text row)."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-9B/blob/f87670a8799702f972681b4b291c1d33e4de874e/README.md",
+            "kind": "model-card",
+            "fact": "The model card states Apache-2.0 (no LICENSE file in the repository) and describes a multimodal decision model built on Qwen/Qwen3.5-9B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
