@@ -2,6 +2,7 @@ import { ChartsBoardLoader } from "../../components/deferred/ChartsBoardLoader";
 import { pageDataVersion } from "../../lib/page-data";
 import { previewMetadata } from "../../lib/seo";
 import { PageJsonLd } from "../../components/PageJsonLd";
+import { PopularModelLinks } from '../../components/PopularModelLinks';
 
 
 export const metadata = previewMetadata({ path: "/charts", documentTitle: "Charts", title: "AI model charts — Benchmark Heaven",
@@ -17,6 +18,7 @@ export default async function ChartsPage() {
         <a href="/scatter" className="text-accent">score against cost</a> — all under your current filters.
       </p>
       <ChartsBoardLoader version={version} />
+      <PopularModelLinks />
       <PageJsonLd meta={metadata} />
     </div>
   );

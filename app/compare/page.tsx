@@ -5,6 +5,7 @@ import { pageDataVersion } from '../../lib/page-data';
 import { previewMetadata, SHARE_IMAGE } from "../../lib/seo";
 import { compareDescription, compareHeadline, resolveCompareRequest } from "../../lib/compare-meta";
 import { PageJsonLd } from "../../components/PageJsonLd";
+import { PopularModelLinks } from '../../components/PopularModelLinks';
 
 const BASE = { path: "/compare", documentTitle: "Compare", title: "Compare AI models — Benchmark Heaven",
   description: "Up to four models, every benchmark, the evidence beside each score — plus what each model actually costs per task." };
@@ -36,6 +37,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       </header>
       <BenchmarkCompareLoader version={await pageDataVersion()} />
       <ComparePricePanel />
+      <PopularModelLinks />
       <PageJsonLd meta={await generateMetadata({ searchParams })} />
     </div>
   );
