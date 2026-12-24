@@ -7818,6 +7818,46 @@
           "quant": "bf16"
         }
       },
+      "openjev-2-fp8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-2-FP8/blob/217a2902846969da65ca0637142c1ae2f55dd7db/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, FP8 weights in 128x128 blocks with remaining layers in bfloat16, 40 layers \u2014 30 linear-attention and 10 full-attention \u2014 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 1,048,576 max_position_embeddings)."
+          },
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-2-FP8/blob/217a2902846969da65ca0637142c1ae2f55dd7db/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes OpenJev 2 FP8 (quantized 8-bit build of openjev/OpenJev-2 on Qwen4-35B-A3B, 35B total / about 3B active parameters, 60.2 GB) under CC BY-NC 4.0 for the weights and Apache-2.0 for the helper and base model, with no affiliation to TypeSafe."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "fp8"
+        }
+      },
+      "flyai-decision-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B/blob/c9ea7f19bfb7447eed93cf9a51c820659e1031c2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 64 layers \u2014 48 causal linear-attention and 16 full-attention switched to bidirectional by the author engine \u2014 5,120 hidden size, 17,408 intermediate size, 248,320 vocab, 262,144 max_position_embeddings; untrained MTP head removed; vision tower not loaded by this text row)."
+          },
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B/blob/c9ea7f19bfb7447eed93cf9a51c820659e1031c2/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes FlyAI-Decision-27B (27B BF16 post-train of Qwen/Qwen3.8-27B with 16 bidirectional full-attention layers, 48 causal linear-attention layers, and one-token FP32 candidate softmax via DecisionVllmEngine) under CC BY-NC 4.0 for the adapted weights and Apache-2.0 for Qwen parts and inference code."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
