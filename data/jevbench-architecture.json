@@ -7758,6 +7758,46 @@
           "quant": "bf16"
         }
       },
+      "lightdecision-1-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-27b/blob/e918a3176941e12e71a923017a96ec266d8ed9ec/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 64 text layers \u2014 48 causal linear-attention using fla-core and 16 full-attention \u2014 plus 27-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
+          },
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-27b/blob/e918a3176941e12e71a923017a96ec266d8ed9ec/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata states MIT for weights and code (GitHub LightDecision/lightdecision-1@0068f0b8), names Qwen/Qwen3.5-27B as the base model (Apache-2.0), and describes an open-vocabulary probabilistic multimodal decision model run via DecisionEngine.predict() with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "drex-v1.5-open": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/nace-ai/drex-v1.5/blob/652a34c1ba24f0f6882e0ecb291e05d92b8897f1/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 4,096 hidden size, 248,320 vocab, 262,144 max_position_embeddings, no vision encoder) paired with pointer head head.pt (FP32, 4 tensors, comparing the final hidden state against option end positions at temperature 1.0, 4-decimal rounded probabilities)."
+          },
+          {
+            "url": "https://huggingface.co/nace-ai/drex-v1.5/blob/652a34c1ba24f0f6882e0ecb291e05d92b8897f1/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Drex v1.5 (about 9B / 8.95B dense text-only decision model with a pointer head in head.pt, zero generated tokens) from Nace.AI under the Nace.AI Open RAIL-M (Modified) v1.1 licence (open to download, not open source; benchmarking and publishing results allowed)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
