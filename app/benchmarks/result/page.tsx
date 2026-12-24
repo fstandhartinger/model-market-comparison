@@ -11,14 +11,36 @@ import { formatValue, cellHref, cellAxisId, resultHref, rowWinners, versionLine,
 import caveats from '../../../data/benchmark-caveats.json';
 import { SourceScore } from '../../../components/BenchmarkEvidence';
 import { humanVersion, isPin } from '../../../lib/version-label';
+import { resultMeta } from '../../../lib/benchmark-result-meta.mjs';
 
 // One cell is one page: the compared set and the pin only change the back link, so the canonical keeps axis and model.
+// Links from one result page to another carry rel="nofollow": every compared set and pin is its own URL, and crawlers
+// that follow them never finish (Search Console, 21 Dec: about 779k crawled and not indexed, mostly these).
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const p = await searchParams;
   const q = new URLSearchParams();
   if (typeof p.axis === 'string') q.set('axis', p.axis);
   if (typeof p.model === 'string') q.set('model', p.model);
-  return { title: 'Benchmark result', alternates: { canonical: `/benchmarks/result?${q}` } };
+  const alternates = { canonical: `/benchmarks/result?${q}` };
+  const fallback = { title: 'Benchmark result', alternates };
+  const axisId = typeof p.axis === 'string' ? p.axis : '';
+  const modelId = typeof p.model === 'string' ? p.model : '';
+  const { matrix, filterData } = await getBenchmarkMatrixPage();
+  const model = filterData.models.find((m) => m.id === modelId);
+  if (!model) return fallback;
+  const view = await getBenchmarkView();
+  const ax = view.axes.find((a) => a.id === axisId);
+  if (!ax) {
+    const row = matrix.rows.find((r) => r.id === axisId && !r.ranking);
+    return row ? { ...resultMeta({ model: model.display_name, benchmark: row.name }), alternates } : fallback;
+  }
+  const latest = new Map(latestScores(ax.scores, 'all').filter((r) => r.modelId).map((r) => [r.modelId as string, r]));
+  const familyRow = matrix.rows.find((r) => r.id === axisId && r.familyScope) ?? null;
+  const donor = familyRow ? familyScopeDonorOf(familyRow, modelId) : null;
+  const score = latest.get(modelId) ?? (donor ? latest.get(donor) : undefined);
+  if (!score) return fallback;
+  return { ...resultMeta({ model: model.display_name, benchmark: ax.name, cohort: cohortSubLabel(ax.cohort), value: score.value, unit: ax.unit,
+    higherBetter: ax.higherBetter, basis: score.basis, date: score.date, familyValue: !!familyRow }), alternates };
 }
 
 const host = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return 'source'; } };
@@ -66,7 +88,7 @@ export default async function BenchmarkResultPage({ searchParams }: { searchPara
   const othersSection = others.length > 0 && <section className="mt-8" aria-labelledby="bh-result-others">
     <h2 id="bh-result-others" className="text-lg font-semibold">{model.display_name}: {others.length} other results</h2>
     <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">{others.map(({ row: o, v }) => <li key={o.id} className="flex items-baseline justify-between gap-3 border-b border-line py-2 text-sm">
-      <span className="min-w-0"><Link href={cellHref(o, modelId, compared, pinned)} className="hover:underline">{o.name}</Link><span className="bh-muted block text-xs">{groupLabel.get(o.group)}{o.cohort ? ` · ${o.cohort}` : ''}</span></span>
+      <span className="min-w-0"><Link href={cellHref(o, modelId, compared, pinned)} rel="nofollow" className="hover:underline">{o.name}</Link><span className="bh-muted block text-xs">{groupLabel.get(o.group)}{o.cohort ? ` · ${o.cohort}` : ''}</span></span>
       <span className="tabular shrink-0">{formatValue(v, o.unit)}</span>
     </li>)}</ul>
   </section>;
@@ -134,7 +156,7 @@ export default async function BenchmarkResultPage({ searchParams }: { searchPara
             <tbody>{compared.map((id, j) => {
               const v = valueOf(id), m = models.get(id)!, donor = donorOf(id);
               return <tr key={id} aria-current={id === modelId ? 'true' : undefined} className={id === modelId ? 'bg-accent/5' : ''}>
-                <th scope="row" className="text-left font-medium">{v != null && id !== modelId ? <Link href={cellHref(fieldRow, id, compared, pinned)} className="hover:underline">{m.display_name}</Link> : m.display_name}{!sameAsName(m) && <span className="bh-muted block text-xs font-normal">{m.org}</span>}</th>
+                <th scope="row" className="text-left font-medium">{v != null && id !== modelId ? <Link href={cellHref(fieldRow, id, compared, pinned)} rel="nofollow" className="hover:underline">{m.display_name}</Link> : m.display_name}{!sameAsName(m) && <span className="bh-muted block text-xs font-normal">{m.org}</span>}</th>
                 <td className={`text-right tabular ${win[j] ? 'font-bold' : ''}`}>{v != null ? formatValue(v, fieldRow.unit) : '—'}</td>
                 <td className="bh-muted text-xs">{v != null ? <>{basis}{donor ? <> · family value, measured on {models.get(donor)?.display_name ?? donor}</> : null} · {collected} · <a href={sourceUrl} target="_blank" rel="noreferrer" className="text-accent underline">{host(sourceUrl)} ↗</a></> : 'No published result — never a zero'}</td>
               </tr>;
@@ -185,7 +207,7 @@ export default async function BenchmarkResultPage({ searchParams }: { searchPara
       {mergedInto && <p className="mt-3 border-t border-line pt-3 text-sm" data-bh-result-best-of>
         This is the {[mergedInto.bestOf?.acrossVersions ? `v${variant?.version}` : null, variant?.cohort].filter(Boolean).join(' · ')} run. The comparison tables merge it into one row, <b>{mergedInto.name}</b> ({mergedInto.cohort}), which shows each model&apos;s best recorded result{bestHere
           ? <> — for {model.display_name} that is this run.</>
-          : <> — for {model.display_name} that is the <Link href={cellHref(mergedInto, modelId, compared, pinned)} className="text-accent underline">{variantLabel(mergedInto, modelId)} run</Link>.</>}
+          : <> — for {model.display_name} that is the <Link href={cellHref(mergedInto, modelId, compared, pinned)} rel="nofollow" className="text-accent underline">{variantLabel(mergedInto, modelId)} run</Link>.</>}
       </p>}
       {/* CR-38.2 / CR-38.3: what a reader needs to read this number correctly — the tooltip has room for a
           sentence, this page has room for all of it. Every line is either measured or quoted from the source. */}
@@ -224,7 +246,7 @@ export default async function BenchmarkResultPage({ searchParams }: { searchPara
             const r = own ?? (donor ? latest.get(donor) : undefined);
             const m = models.get(id)!, src = r ? view.sources[r.source] : null;
             return <tr key={id} aria-current={id === modelId ? 'true' : undefined} className={id === modelId ? 'bg-accent/5' : ''}>
-              <th scope="row" className="text-left font-medium">{r && id !== modelId ? <Link href={resultHref(axisId, id, compared, pinned)} className="hover:underline">{m.display_name}</Link> : m.display_name}{!sameAsName(m) && <span className="bh-muted block text-xs font-normal">{m.org}</span>}</th>
+              <th scope="row" className="text-left font-medium">{r && id !== modelId ? <Link href={resultHref(axisId, id, compared, pinned)} rel="nofollow" className="hover:underline">{m.display_name}</Link> : m.display_name}{!sameAsName(m) && <span className="bh-muted block text-xs font-normal">{m.org}</span>}</th>
               <td className={`text-right tabular ${win[j] ? 'font-bold' : ''}`}>{r ? formatValue(r.value, ax.unit) : '—'}</td>
               <td className="bh-muted text-xs">{r ? <>{r.basis.replaceAll('_', ' ')}{donor && !own ? <> · family value, measured on {models.get(donor)?.display_name ?? donor}</> : null} · {r.date?.slice(0, 10) ?? 'date unavailable'}{src ? <> · <a href={src.url} target="_blank" rel="noreferrer" className="text-accent underline">{host(src.url)} ↗</a></> : null}</> : 'No published result — never a zero'}</td>
             </tr>;
