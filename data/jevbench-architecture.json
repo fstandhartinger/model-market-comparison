@@ -7658,6 +7658,26 @@
           "quant": "bf16"
         }
       },
+      "drex-max-v1-open": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5, bfloat16, 64 text layers \u2014 48 causal linear-attention and 16 full-attention \u2014 248,320 vocab, 262,144 max_position_embeddings, plus 27-layer qwen3_5_vision encoder) paired with decision_config.json (255 option codes, noncausal_full_attention on the 16 full-attention layers, last-token pooling, temperature 1.0087417621345625, 255-way readout in readout.safetensors)."
+          },
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Drex Max (27B dense multimodal decision model with a 255-way readout head, zero generated tokens) from Nace.AI under the Nace.AI Open RAIL-M (Modified) v1.1 licence (open to download, not open source; benchmarking and publishing results allowed)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

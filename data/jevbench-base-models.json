@@ -4787,6 +4787,22 @@
           }
         ]
       },
+      "drex-max-v1-open": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "decision_config.json at the measured revision declares base_model: Qwen/Qwen3.8-27B (Apache-2.0 by the Hub; repository has no NOTICE file), config.json declares Qwen3_5Model (64 layers, 248,320 vocab), and technical report arXiv 2611.07854 states Drex Max was trained from Qwen3.8-27B."
+          },
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/decision_config.json",
+            "title": "decision_config.json at the measured revision",
+            "evidence": "Declares \"base_model\": \"Qwen/Qwen3.8-27B\" (revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
