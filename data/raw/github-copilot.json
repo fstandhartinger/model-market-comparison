@@ -1,7 +1,7 @@
 {
   "source": "GitHub Copilot (current usage-based billing plus annual-plan legacy request billing)",
-  "collected_at": "2026-12-23",
-  "method": "scripts/fetch-github-copilot-catalog.mjs (2026-12-23): current_models[] = the intersection of the supported-models catalog table (https://docs.github.com/en/copilot/reference/ai-models/supported-models) and the per-token pricing tables (https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), matched by exact name after footnote markers are removed; Default and Long context tiers are folded into one row (long_context carries the threshold and higher price); promotion end dates come from the pricing footnotes. models[] = the legacy annual-plan multiplier table (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans) with effective USD per request = multiplier × per_premium_request_usd; the page's \"subject to change\" list sets the note. Plan allowances (plans[]) are documented on separate billing pages and keep plans_checked_at. See github-copilot.method.md.",
+  "collected_at": "2026-12-24",
+  "method": "scripts/fetch-github-copilot-catalog.mjs (2026-12-24): current_models[] = the intersection of the supported-models catalog table (https://docs.github.com/en/copilot/reference/ai-models/supported-models) and the per-token pricing tables (https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), matched by exact name after footnote markers are removed; Default and Long context tiers are folded into one row (long_context carries the threshold and higher price); promotion end dates come from the pricing footnotes. models[] = the legacy annual-plan multiplier table (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans) with effective USD per request = multiplier × per_premium_request_usd; the page's \"subject to change\" list sets the note. Plan allowances (plans[]) are documented on separate billing pages and keep plans_checked_at. See github-copilot.method.md.",
   "pricing_model": "ai_credits_per_token_with_legacy_per_premium_request",
   "ai_credit_usd": 0.01,
   "per_premium_request_usd": 0.04,
@@ -806,9 +806,9 @@
     "Claude Sonnet 4.6 (2026-09-01)"
   ],
   "response_sha256": {
-    "supported": "b22ebad494ab3124af5eb3286179249ca827a1d2d6e7d61c55d72ea51c759f84",
-    "pricing": "51ddfdfbb279a34ada39bb42a1f3e7e9ad06e12cde4ba010e4e8411fc013ee6e",
-    "multipliers": "4682b8664a1d01df69b4f9f3e50570ca8a099a4a53626a8d7f8a70de69bb06d3"
+    "supported": "8e7af6be7dcfb8ec90c10b5003b8819081fb5b538060ac87790407de41c0123e",
+    "pricing": "2c33a287ff35f789711212f4e7571e53867e1462cb934f042ac3b26b3b3afdc1",
+    "multipliers": "acab4e1bbe51832eba8bd930ad3e26ee27314d8acf2248d967ff10d09dba1d0b"
   },
   "diff": {
     "current_added": [],

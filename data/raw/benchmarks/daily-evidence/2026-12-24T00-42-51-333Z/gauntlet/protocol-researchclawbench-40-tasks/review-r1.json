@@ -1,0 +1,19 @@
+{
+"artifact_id": "protocol-researchclawbench-40-tasks",
+"artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+"errors_found": 1,
+"findings": [
+{"id": "F1", "severity": "major", "location": "row researchclawbench::40-tasks fields version_status/version", "evidence": "Row claims version_status='published' with version='40-tasks'. Criterion c2 requires 'published' to mean the maintainer publishes a release identifier that version copies. SOURCE 1 (site) and SOURCE 3 (README) show no release identifier for the board: README news lists dates only (initial release 2026-03-19, '40 tasks across 10 scientific domains') and no version tag. '40-tasks' is neither a maintainer release identifier nor the required snapshot-<date> form, so neither 'published' nor 'snapshot' is correctly supported as written.", "repair": "Either supply primary evidence of a maintainer-published release identifier that version copies, or change version_status to 'snapshot' with version in the snapshot-<date> form dated to the observed methodology day, and record the '40-tasks' task-set identity in version_guard/description instead."}
+],
+"fixed": [],
+"uncertainties": [
+"Could not execute hash or transport checks (owner-side); output_sha256 receipt noted, not verified by me.",
+"Row's scoring.notes claim coverage '33 to 40 of 40 on 2026-09-21' is not directly evidenced in this packet (README mentions '33 retained tasks' dated 2026-10-28); not contradicted, but unverified.",
+"Row's claim that Pass@1 is the page default is not directly shown in SOURCE 1 excerpt; README confirms Pass@5 results exist (2026-07-01) but not the default view. Not contradicted by evidence.",
+"SOURCE 4 count (10 changed values) and SOURCE 5 scale (21 values, 12.41–21.12) are this run's own summaries; used only for status/range judgements per criteria. Range [0,100] and unit 'points' are consistent with served scale (all values within bounds)."
+],
+"missing_evidence": []
+}

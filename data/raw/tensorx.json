@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-23",
+  "collected_at": "2026-12-24",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; decision and embedding offers and rows without both token prices omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -30,6 +30,18 @@
       "quantization": "mxfp4"
     },
     {
+      "model_name": "Glm 5.4",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.4,
+      "output_per_1m_usd": 4.4,
+      "cache_read_per_1m_usd": 0.26,
+      "quantization": "mxfp8",
+      "region": "eu",
+      "api_model_id": "z-ai/glm-5.4",
+      "notes": "tensorx.ai/pricing z-ai/glm-5.4; 1M ctx",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Deepseek V4.1 Flash 1017",
       "provider_org": "DeepSeek",
       "input_per_1m_usd": 0.5,
@@ -40,17 +52,6 @@
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4.1-flash-1017; 1M ctx",
       "mapping": "derived",
       "quantization": "mxfp4"
-    },
-    {
-      "model_name": "GLM 5.3",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.75,
-      "output_per_1m_usd": 4.5,
-      "cache_read_per_1m_usd": 0.44,
-      "region": "eu",
-      "notes": "tensorx.ai/pricing z-ai/glm-5.3; 1M ctx",
-      "api_model_id": "z-ai/glm-5.3",
-      "quantization": "fp8"
     },
     {
       "model_name": "GLM 5.3 Flash",
@@ -85,9 +86,20 @@
       "notes": "tensorx.ai/pricing deepseek/deepseek-v4-flash-0731; 1M ctx",
       "api_model_id": "deepseek/deepseek-v4-flash-0731",
       "quantization": "mxfp4"
+    },
+    {
+      "model_name": "GLM 5.3",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.75,
+      "output_per_1m_usd": 4.5,
+      "cache_read_per_1m_usd": 0.44,
+      "region": "eu",
+      "notes": "tensorx.ai/pricing z-ai/glm-5.3; 1M ctx",
+      "api_model_id": "z-ai/glm-5.3",
+      "quantization": "fp8"
     }
   ],
-  "response_sha256": "8cfb7d7bf41d1fcf9a7704a1aa8cd2aef45a573f59e190562facfc2cc93b4665",
+  "response_sha256": "226b78741b3062b916d8a181a9e13e9c5ab4642d852ef3f62822b76d170bfc41",
   "skipped": [
     "cloudflare/clef",
     "cloudflare/clef-2",
@@ -99,6 +111,7 @@
     "added": [
       "moonshotai/kimi-k3.1-pro",
       "deepseek/deepseek-v4.1-flash-1214",
+      "z-ai/glm-5.4",
       "deepseek/deepseek-v4.1-flash-1017",
       "qwen/qwen4-35b-a3b"
     ],

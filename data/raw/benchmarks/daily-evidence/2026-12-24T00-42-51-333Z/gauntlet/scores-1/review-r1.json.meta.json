@@ -1,0 +1,77 @@
+{
+  "started_at": "2026-12-24T01:08:01.082Z",
+  "mode": "critic",
+  "requested_model": "deepseek/deepseek-v4.1-flash",
+  "producers": [
+    "z-ai/glm-5.3-flash"
+  ],
+  "qualification": {
+    "id": "deepseek/deepseek-v4.1-flash",
+    "family": "deepseek",
+    "free": false,
+    "input_per_1m": 0.13,
+    "output_per_1m": 0.59,
+    "context": 1048576,
+    "epoch_eci": 156.68,
+    "epoch_eci_source": "exact_family",
+    "matched_model_ids": [
+      "deepseek-v4.1-flash::max"
+    ]
+  },
+  "input_sha256": "872f14a3e6a3e5beee5b4767be1ef09994a14d78c55fe99a8e19f689a0355520",
+  "route": "openrouter",
+  "attempt": 1,
+  "free_route_role": "critic",
+  "free_routes_offered": [],
+  "excluded_models": [
+    "deepseek/deepseek-v4-flash-0731"
+  ],
+  "hard_excluded_models": [],
+  "catalog": {
+    "source": "run-cache",
+    "fetched_at": "2026-12-24T01:03:16.757Z"
+  },
+  "request_limits": {
+    "max_tokens": 32768,
+    "timeout_seconds": 600,
+    "input_bytes": 17467
+  },
+  "reasoning": {
+    "effort": "low",
+    "exclude": true
+  },
+  "ignored_providers": [],
+  "response_format_mode": "json_object",
+  "response_schema_sha256": "376bde7986cc2f8fd182f04e745c607933760bea7c306ea6e8e992b7f70be25a",
+  "images": [],
+  "actual_model": "deepseek/deepseek-v4.1-flash",
+  "usage": {
+    "prompt_tokens": 4222,
+    "completion_tokens": 18698,
+    "total_tokens": 22920,
+    "cost": 0.0114648732,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01158068,
+      "upstream_inference_prompt_cost": 0.00054886,
+      "upstream_inference_completions_cost": 0.01103182
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17872,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "CoreWeave",
+  "finish_reason": "stop",
+  "price_context": "OpenRouter catalog reference prices; usage.cost records the actual charge when returned.",
+  "session_id": null,
+  "finished_at": "2026-12-24T01:08:48.199Z",
+  "output_sha256": "d4ebc1cf791474a7f1cdd09e5e53de5fb0a66caf25c03b5057b2f3250c806651"
+}
