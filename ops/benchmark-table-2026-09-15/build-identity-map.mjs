@@ -171,6 +171,18 @@ const keep = new Map(previous.filter((e) => e.review).map((e) => [`${e.benchmark
 // this run; they must not inherit the legacy map-wide date from 2026-09-16.
 const reviewDate = new Date().toISOString().slice(0, 10);
 const entries = [], unmatched = [];
+// CR-1126 (2026-12-24): one configuration leaving the catalog stops every full regeneration (rightly: it would drop
+// reviewed joins), so no new join was added on any board after 12 Nov 2026 and 96 published measurements stayed
+// without their model. `--add-unjoined` changes no existing entry. It only adds joins the reviewed rules above derive
+// for *measured* rows that scores.json holds without a model: a row that already has one (exact checkpoint route)
+// keeps it, and a self-reported join still needs its own review receipt. Tests pin the refusals
+// of several boards, so its result is reviewed and committed with them, never written by the daily run.
+const ADD_UNJOINED = process.argv.includes('--add-unjoined');
+const rowKey = (benchmarkId, sourceId) => `${benchmarkId}\0${sourceId}`;
+const unjoinedRows = ADD_UNJOINED ? new Set(JSON.parse(readFileSync('data/raw/benchmarks/scores.json')).observations
+  .filter((o) => o.subject.model_id === null && (o.source_basis ?? o.basis) === 'measured')
+  .map((o) => rowKey(o.benchmark_id, o.subject.source_id))) : null;
+const previousRows = new Set(previous.map((e) => rowKey(e.benchmark_id, e.source_id)));
 for (const board of BOARDS) {
   const all = observations.filter((o) => o.benchmark_id.startsWith(board.prefix) && (o.source_basis ?? o.basis) === board.basis)
     .map((o) => ({ benchmark_id: o.benchmark_id, source_id: o.subject.source_id, name: o.subject.name, protocol: o.protocol }));
@@ -215,11 +227,14 @@ for (const e of previous) {
   const still = joinedByKey.get(key(e));
   if (still) { ordered.push(still); continue; }
   if (withdrawnRows.has(`${e.benchmark_id}\0${e.source_id}`)) { ordered.push(e); carriedWithdrawn.push(e); }
+  else if (ADD_UNJOINED) ordered.push(e); // its row rejoins if the configuration returns; removing it is a separate review
   else droppedWithoutWithdrawal.push({ benchmark_id: e.benchmark_id, source_id: e.source_id, model_id: e.model_id });
 }
 const previousKeys = new Set(previous.map(key));
 for (const e of entries) {
   if (previousKeys.has(key(e))) continue;
+  if (ADD_UNJOINED && (e.basis === 'self_reported' || previousRows.has(rowKey(e.benchmark_id, e.source_id))
+    || !unjoinedRows.has(rowKey(e.benchmark_id, e.source_id)))) continue;
   const at = ordered.map((x) => x.benchmark_id).lastIndexOf(e.benchmark_id);
   ordered.splice(at < 0 ? ordered.length : at + 1, 0, e);
 }
@@ -231,6 +246,12 @@ if (droppedWithoutWithdrawal.length && process.env.ALLOW_DROPS !== '1') {
   for (const d of droppedWithoutWithdrawal) console.error(`  ${d.benchmark_id} | ${d.source_id} -> ${d.model_id}`);
   console.error('Record the withdrawal (data/raw/benchmarks/public-withdrawals.json or withdrawn_observations) or, if the rule itself changed, re-run with ALLOW_DROPS=1 and say so in the commit. identity-map.json was not written.');
   process.exit(2);
+}
+if (ADD_UNJOINED) {
+  const added = ordered.length - previous.length;
+  if (added) writeFileSync('data/raw/benchmarks/identity-map.json', JSON.stringify({ ...previousMap, entries: ordered }, null, 2) + '\n');
+  console.log(JSON.stringify({ added }));
+  process.exit(0);
 }
 writeFileSync('data/raw/benchmarks/identity-map.json', JSON.stringify({
   schema_version: 1,

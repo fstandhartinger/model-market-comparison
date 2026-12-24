@@ -445,6 +445,13 @@
       "reviewed_at": "2026-09-15"
     },
     {
+      "benchmark_id": "deepswe::snapshot-2026-09-15",
+      "source_id": "glm-5.3-flash_max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "frontiermath-tiers-1-3::v2",
       "source_id": "gemini-3.8-flash_high",
       "model_id": "gemini-3.8-flash::high",
@@ -2370,6 +2377,20 @@
       "reviewed_at": "2026-11-12"
     },
     {
+      "benchmark_id": "epoch-gpqa-diamond::snapshot-2026-09-18",
+      "source_id": "glm-5.3-flash_max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "epoch-gpqa-diamond::snapshot-2026-09-18",
+      "source_id": "gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "epoch-swe-bench-verified::snapshot-2026-09-18",
       "source_id": "glm-5.2_max",
       "model_id": "glm-5.2::max",
@@ -2431,6 +2452,13 @@
       "model_id": "gpt-4o-2024-11-20::default",
       "rule": "label names gpt-4o-2024-11-20 without an effort; the catalog has exactly one configuration, the default (gpt-4o-2024-11-20::default)",
       "reviewed_at": "2026-09-19"
+    },
+    {
+      "benchmark_id": "epoch-swe-bench-verified::snapshot-2026-09-18",
+      "source_id": "gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "swe-atlas-qna::snapshot-2026-09-15",
@@ -7648,6 +7676,13 @@
       "reviewed_at": "2026-09-16"
     },
     {
+      "benchmark_id": "apprenticebench-api::snapshot-2026-09-14",
+      "source_id": "glm-5.3-flash|Claude Code|max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "apprenticebench-api-cost::snapshot-2026-09-14",
       "source_id": "claude-fable-5-1|Claude Code|max",
       "model_id": "claude-fable-5.1::max",
@@ -7779,6 +7814,13 @@
       "model_id": "gemini-3.6-flash::high",
       "rule": "label states model gemini-3.6-flash and setting high; exact catalog configuration gemini-3.6-flash::high",
       "reviewed_at": "2026-09-16"
+    },
+    {
+      "benchmark_id": "apprenticebench-api-cost::snapshot-2026-09-14",
+      "source_id": "glm-5.3-flash|Claude Code|max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "apprenticebench-cua::snapshot-2026-09-14",
@@ -8670,6 +8712,13 @@
       "reviewed_at": "2026-09-27"
     },
     {
+      "benchmark_id": "vals-index-finance-agent::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "vals-index-emb::2",
       "source_id": "anthropic/claude-fable-5-1",
       "model_id": "claude-fable-5.1::max",
@@ -9172,6 +9221,13 @@
       "model_id": "mimo-v2.6-pro::default",
       "rule": "label names mimo-v2.6-pro without a setting; the catalog has exactly one configuration, the default (mimo-v2.6-pro::default)",
       "reviewed_at": "2026-09-27"
+    },
+    {
+      "benchmark_id": "vals-index-terminal-bench-2.1::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "vals-index-vibe-code-bench::2",
@@ -10425,6 +10481,13 @@
       "model_id": "gpt-6-luna::max",
       "rule": "label states model gpt-6-luna and setting max; exact catalog configuration gpt-6-luna::max",
       "reviewed_at": "2026-09-27"
+    },
+    {
+      "benchmark_id": "vals-index-cost::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "osworld-2::v2026.06.24",
@@ -11911,6 +11974,216 @@
       "reviewed_at": "2026-09-27"
     },
     {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Sonnet 5.5 [max]",
+      "model_id": "claude-sonnet-5.5::max",
+      "rule": "label states model claude-sonnet-5.5 and setting max; exact catalog configuration claude-sonnet-5.5::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Opus 5.5 [medium]",
+      "model_id": "claude-opus-5.5::medium",
+      "rule": "label states model claude-opus-5.5 and setting medium; exact catalog configuration claude-opus-5.5::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Opus 5.5 [extra-high]",
+      "model_id": "claude-opus-5.5::xhigh",
+      "rule": "label states model claude-opus-5.5 and setting xhigh; exact catalog configuration claude-opus-5.5::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Opus 5.5 [max]",
+      "model_id": "claude-opus-5.5::max",
+      "rule": "label states model claude-opus-5.5 and setting max; exact catalog configuration claude-opus-5.5::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Sonnet 5.5 [extra-high]",
+      "model_id": "claude-sonnet-5.5::xhigh",
+      "rule": "label states model claude-sonnet-5.5 and setting xhigh; exact catalog configuration claude-sonnet-5.5::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Terra [max]",
+      "model_id": "gpt-6.1-terra::max",
+      "rule": "label states model gpt-6.1-terra and setting max; exact catalog configuration gpt-6.1-terra::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Sol [extra-high]",
+      "model_id": "gpt-6.1-sol::xhigh",
+      "rule": "label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Sol [max]",
+      "model_id": "gpt-6.1-sol::max",
+      "rule": "label states model gpt-6.1-sol and setting max; exact catalog configuration gpt-6.1-sol::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Sol [high]",
+      "model_id": "gpt-6.1-sol::high",
+      "rule": "label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Haiku 5.5 [high]",
+      "model_id": "claude-haiku-5.5::high",
+      "rule": "label states model claude-haiku-5.5 and setting high; exact catalog configuration claude-haiku-5.5::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Sol [max]",
+      "model_id": "gpt-6-sol::max",
+      "rule": "label states model gpt-6-sol and setting max; exact catalog configuration gpt-6-sol::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Sonnet 5.5 [high]",
+      "model_id": "claude-sonnet-5.5::high",
+      "rule": "label states model claude-sonnet-5.5 and setting high; exact catalog configuration claude-sonnet-5.5::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Sol [medium]",
+      "model_id": "gpt-6.1-sol::medium",
+      "rule": "label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Opus 5.5 [low]",
+      "model_id": "claude-opus-5.5::low",
+      "rule": "label states model claude-opus-5.5 and setting low; exact catalog configuration claude-opus-5.5::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Sol [low]",
+      "model_id": "gpt-6.1-sol::low",
+      "rule": "label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Sol [extra-high]",
+      "model_id": "gpt-6-sol::xhigh",
+      "rule": "label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Haiku 5.5 [low]",
+      "model_id": "claude-haiku-5.5::low",
+      "rule": "label states model claude-haiku-5.5 and setting low; exact catalog configuration claude-haiku-5.5::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Sonnet 5.5 [medium]",
+      "model_id": "claude-sonnet-5.5::medium",
+      "rule": "label states model claude-sonnet-5.5 and setting medium; exact catalog configuration claude-sonnet-5.5::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Terra [extra-high]",
+      "model_id": "gpt-6.1-terra::xhigh",
+      "rule": "label states model gpt-6.1-terra and setting xhigh; exact catalog configuration gpt-6.1-terra::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Sol [high]",
+      "model_id": "gpt-6-sol::high",
+      "rule": "label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "Sonnet 5.5 [low]",
+      "model_id": "claude-sonnet-5.5::low",
+      "rule": "label states model claude-sonnet-5.5 and setting low; exact catalog configuration claude-sonnet-5.5::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Luna [max]",
+      "model_id": "gpt-6-luna::max",
+      "rule": "label states model gpt-6-luna and setting max; exact catalog configuration gpt-6-luna::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Terra [medium]",
+      "model_id": "gpt-6.1-terra::medium",
+      "rule": "label states model gpt-6.1-terra and setting medium; exact catalog configuration gpt-6.1-terra::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Terra [high]",
+      "model_id": "gpt-6.1-terra::high",
+      "rule": "label states model gpt-6.1-terra and setting high; exact catalog configuration gpt-6.1-terra::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Luna [extra-high]",
+      "model_id": "gpt-6-luna::xhigh",
+      "rule": "label states model gpt-6-luna and setting xhigh; exact catalog configuration gpt-6-luna::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6.1 Terra [low]",
+      "model_id": "gpt-6.1-terra::low",
+      "rule": "label states model gpt-6.1-terra and setting low; exact catalog configuration gpt-6.1-terra::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Sol [low]",
+      "model_id": "gpt-6-sol::low",
+      "rule": "label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Luna [high]",
+      "model_id": "gpt-6-luna::high",
+      "rule": "label states model gpt-6-luna and setting high; exact catalog configuration gpt-6-luna::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Luna [medium]",
+      "model_id": "gpt-6-luna::medium",
+      "rule": "label states model gpt-6-luna and setting medium; exact catalog configuration gpt-6-luna::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "vulcanbench-frontier::4",
+      "source_id": "GPT-6 Luna [low]",
+      "model_id": "gpt-6-luna::low",
+      "rule": "label states model gpt-6-luna and setting low; exact catalog configuration gpt-6-luna::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "kernelbench-cuda-glm52-fused-moe::rtx-pro-6000",
       "source_id": "claude/claude-opus-4-8 [max]",
       "model_id": "claude-opus-4.8::max",
@@ -12436,6 +12709,13 @@
       "reviewed_at": "2026-09-20"
     },
     {
+      "benchmark_id": "toolathlon-verified::2026-06-30",
+      "source_id": "GLM 5.3 Flash (max)",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "toolathlon::pre-verified",
       "source_id": "DeepSeek-V4-Pro Max",
       "model_id": "deepseek-v4-pro::max",
@@ -12525,6 +12805,13 @@
       "model_id": "kimi-k2-0905::default",
       "rule": "label names kimi-k2-0905 without a setting; the catalog has exactly one configuration, the default (kimi-k2-0905::default)",
       "reviewed_at": "2026-09-21"
+    },
+    {
+      "benchmark_id": "toolathlon::pre-verified",
+      "source_id": "Gemini-2.5-Pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "context-arena-mrcr-v2::8-needle",
@@ -12868,6 +13155,13 @@
       "model_id": "glm-5.3::low",
       "rule": "label states model glm-5.3 and setting low; exact catalog configuration glm-5.3::low",
       "reviewed_at": "2026-09-27"
+    },
+    {
+      "benchmark_id": "context-arena-mrcr-v2::8-needle",
+      "source_id": "z-ai/glm-5.3-flash@reasoning=max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "blueprint-bench::2",
@@ -14326,6 +14620,20 @@
       "reviewed_at": "2026-09-27"
     },
     {
+      "benchmark_id": "eqbench-creative-writing::3",
+      "source_id": "Amazon-FMR/Ergo",
+      "model_id": "ergo::default",
+      "rule": "label names ergo and the board states no setting; the catalog has exactly one configuration, the default (ergo::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "eqbench-creative-writing::3",
+      "source_id": "glm-5.4",
+      "model_id": "glm-5.4::default",
+      "rule": "label names glm-5.4 and the board states no setting; the catalog has exactly one configuration, the default (glm-5.4::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "eqbench-longform-writing::v1.11",
       "source_id": "minimax/minimax-m2.5",
       "model_id": "minimax-m2.5::default",
@@ -14431,6 +14739,20 @@
       "reviewed_at": "2026-09-27"
     },
     {
+      "benchmark_id": "eqbench-longform-writing::v1.11",
+      "source_id": "glm-5.4",
+      "model_id": "glm-5.4::default",
+      "rule": "label names glm-5.4 and the board states no setting; the catalog has exactly one configuration, the default (glm-5.4::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "eqbench-longform-writing::v1.11",
+      "source_id": "thinkingmachines/Inkling-2-Mini",
+      "model_id": "inkling-2-mini::default",
+      "rule": "label names inkling-2-mini and the board states no setting; the catalog has exactly one configuration, the default (inkling-2-mini::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "frontiermath-tiers-1-3::v2",
       "source_id": "muse-spark-1.3_max",
       "model_id": "muse-spark-1.3::max",
@@ -14445,6 +14767,20 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "frontiermath-tiers-1-3::v2",
+      "source_id": "glm-5.3-flash_max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "frontiermath-tiers-1-3::v2",
+      "source_id": "gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "frontiermath-tier-4::v2",
       "source_id": "muse-spark-1.3_max",
       "model_id": "muse-spark-1.3::max",
@@ -14457,6 +14793,20 @@
       "model_id": "muse-spark-1.3::xhigh",
       "rule": "label states model muse-spark-1.3 and effort xhigh; exact catalog configuration muse-spark-1.3::xhigh",
       "reviewed_at": "2026-09-26"
+    },
+    {
+      "benchmark_id": "frontiermath-tier-4::v2",
+      "source_id": "glm-5.3-flash_max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "frontiermath-tier-4::v2",
+      "source_id": "gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "chess-puzzles::snapshot-2026-09-18",
@@ -14466,11 +14816,32 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "chess-puzzles::snapshot-2026-09-18",
+      "source_id": "glm-5.3-flash_max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "chess-puzzles::snapshot-2026-09-18",
+      "source_id": "gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "mystery-game-puzzles::snapshot-2026-09-18",
       "source_id": "muse-spark-1.3_max",
       "model_id": "muse-spark-1.3::max",
       "rule": "label states model muse-spark-1.3 and effort max; exact catalog configuration muse-spark-1.3::max",
       "reviewed_at": "2026-09-26"
+    },
+    {
+      "benchmark_id": "mystery-game-puzzles::snapshot-2026-09-18",
+      "source_id": "glm-5.3-flash_max",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "ebr-bench::snapshot-2026-09-18",
@@ -18840,6 +19211,13 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "vals-index-legal-research::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "vals-index::2",
       "source_id": "anthropic/claude-opus-5-5",
       "model_id": "claude-opus-5.5::max",
@@ -18847,6 +19225,13 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "vals-index::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "vals-index-emb::2",
       "source_id": "anthropic/claude-opus-5-5",
       "model_id": "claude-opus-5.5::max",
@@ -18889,6 +19274,13 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "vals-index-emb::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "vals-index-vibe-code-bench::2",
       "source_id": "anthropic/claude-opus-5-5",
       "model_id": "claude-opus-5.5::max",
@@ -18929,6 +19321,13 @@
       "model_id": "mimo-v2.6-flash::default",
       "rule": "label names mimo-v2.6-flash without a setting; the catalog has exactly one configuration, the default (mimo-v2.6-flash::default)",
       "reviewed_at": "2026-09-26"
+    },
+    {
+      "benchmark_id": "vals-index-vibe-code-bench::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "vals-index-hlab::2",
@@ -18980,6 +19379,13 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "vals-index-hlab::2",
+      "source_id": "zai/glm-5.3-flash",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "matharena-arxivmath::2026-06",
       "source_id": "GPT-6 Sol (max)",
       "model_id": "gpt-6-sol::max",
@@ -19134,6 +19540,13 @@
       "reviewed_at": "2026-09-25"
     },
     {
+      "benchmark_id": "surge-chartography::100-tasks",
+      "source_id": "GLM 5.3 Flash (Max reasoning)",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "surge-gdp-pdf::100-tasks",
       "source_id": "GPT 6 Astra (Medium reasoning)",
       "model_id": "gpt-6-astra::medium",
@@ -19204,6 +19617,13 @@
       "reviewed_at": "2026-09-25"
     },
     {
+      "benchmark_id": "surge-gdp-pdf::100-tasks",
+      "source_id": "GLM 5.3 Flash (Max reasoning)",
+      "model_id": "glm-5.3-flash::max",
+      "rule": "label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "ugi::snapshot-2026-09-10",
       "source_id": "mistralai/Mistral-Small-24B-Instruct-2501",
       "model_id": "mistral-small-24b-instruct-2501::default",
@@ -19491,6 +19911,69 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "google/gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
+      "model_id": "gpt-6.1-sol::low",
+      "rule": "label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6.1-sol::medium",
+      "rule": "label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
+      "model_id": "gpt-6.1-sol::high",
+      "rule": "label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6.1-sol::xhigh",
+      "rule": "label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
+      "model_id": "gpt-6-sol::low",
+      "rule": "label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6-sol::medium",
+      "rule": "label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
+      "model_id": "gpt-6-sol::high",
+      "rule": "label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6-sol::xhigh",
+      "rule": "label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "ugi-natint::snapshot-2026-09-10",
       "source_id": "mistralai/Mistral-Small-24B-Instruct-2501",
       "model_id": "mistral-small-24b-instruct-2501::default",
@@ -19778,6 +20261,69 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "google/gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
+      "model_id": "gpt-6.1-sol::low",
+      "rule": "label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6.1-sol::medium",
+      "rule": "label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
+      "model_id": "gpt-6.1-sol::high",
+      "rule": "label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6.1-sol::xhigh",
+      "rule": "label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
+      "model_id": "gpt-6-sol::low",
+      "rule": "label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6-sol::medium",
+      "rule": "label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
+      "model_id": "gpt-6-sol::high",
+      "rule": "label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-natint::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6-sol::xhigh",
+      "rule": "label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "ugi-writing::snapshot-2026-09-10",
       "source_id": "mistralai/Mistral-Small-24B-Instruct-2501",
       "model_id": "mistral-small-24b-instruct-2501::default",
@@ -20065,6 +20611,69 @@
       "reviewed_at": "2026-09-26"
     },
     {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "google/gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
+      "model_id": "gpt-6.1-sol::low",
+      "rule": "label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6.1-sol::medium",
+      "rule": "label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
+      "model_id": "gpt-6.1-sol::high",
+      "rule": "label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6.1-sol::xhigh",
+      "rule": "label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
+      "model_id": "gpt-6-sol::low",
+      "rule": "label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6-sol::medium",
+      "rule": "label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
+      "model_id": "gpt-6-sol::high",
+      "rule": "label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-writing::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6-sol::xhigh",
+      "rule": "label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
       "source_id": "mistralai/Mistral-Small-24B-Instruct-2501",
       "model_id": "mistral-small-24b-instruct-2501::default",
@@ -20350,6 +20959,69 @@
       "model_id": "gpt-6-astra::xhigh",
       "rule": "label states model gpt-6-astra and setting xhigh; exact catalog configuration gpt-6-astra::xhigh",
       "reviewed_at": "2026-09-26"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "google/gemini-2.5-pro",
+      "model_id": "gemini-2.5-pro::default",
+      "rule": "label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
+      "model_id": "gpt-6.1-sol::low",
+      "rule": "label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6.1-sol::medium",
+      "rule": "label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
+      "model_id": "gpt-6.1-sol::high",
+      "rule": "label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6.1-sol::xhigh",
+      "rule": "label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
+      "model_id": "gpt-6-sol::low",
+      "rule": "label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
+      "model_id": "gpt-6-sol::medium",
+      "rule": "label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
+      "model_id": "gpt-6-sol::high",
+      "rule": "label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "benchmark_id": "ugi-willingness::snapshot-2026-09-10",
+      "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
+      "model_id": "gpt-6-sol::xhigh",
+      "rule": "label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh",
+      "reviewed_at": "2026-12-24"
     },
     {
       "benchmark_id": "simple-bench::snapshot-2026-09-10",

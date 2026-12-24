@@ -125,7 +125,8 @@ test('CR-54.2: every join re-derives from the slug and lands on an existing conf
   // `nemotron-3-ultra-550b-a55b` (single `::reasoning` configuration; the label states no setting).
   // CR-173 (2026-09-26): 183 → 187, the four later-capture rows (ebr-bench gpt-6-sol_max and claude-opus-5-5_max,
   // chess and mystery muse-spark-1.3_max) join by the same slug rule.
-  assert.equal(map.length, 187, String(map.length));
+  // CR-1126 (2026-12-24): 187 → 193, glm-5.3-flash_max (three boards) and gemini-2.5-pro (three boards) got their exact configuration.
+  assert.equal(map.length, 193, String(map.length));
   const counts = Object.fromEntries(Object.keys(IDS).map((id) => [id, 0]));
   for (const e of map) {
     counts[e.benchmark_id] += 1;
@@ -137,12 +138,12 @@ test('CR-54.2: every join re-derives from the slug and lands on an existing conf
     assert.match(e.rule, /./, 'every join names its reviewed rule');
   }
   assert.deepEqual(counts, {
-    'chess-puzzles::snapshot-2026-09-18': 58,
-    'mystery-game-puzzles::snapshot-2026-09-18': 37,
+    'chess-puzzles::snapshot-2026-09-18': 60,
+    'mystery-game-puzzles::snapshot-2026-09-18': 38,
     'ebr-bench::snapshot-2026-09-18': 16,
     'mirrorcode::snapshot-2026-09-18': 5,
-    'epoch-gpqa-diamond::snapshot-2026-09-18': 62,
-    'epoch-swe-bench-verified::snapshot-2026-09-18': 9,
+    'epoch-gpqa-diamond::snapshot-2026-09-18': 64,
+    'epoch-swe-bench-verified::snapshot-2026-09-18': 10,
   });
   // Fail closed: dated checkpoint slugs and unstated efforts on multi-configuration families are not rewritten.
   assert.ok(!map.some((e) => e.source_id === 'qwen3.8-max-0902_xhigh'));
@@ -151,7 +152,7 @@ test('CR-54.2: every join re-derives from the slug and lands on an existing conf
   const joined = scores.filter((o) => o.benchmark_id in IDS && o.subject.model_id);
   const legacyJoined = joined.filter((o) => !o.id.startsWith('cr128:'));
   const cr128Rows = joined.filter((o) => o.id.startsWith('cr128:'));
-  assert.equal(legacyJoined.length, 190, String(legacyJoined.length)); // CR-173: +4, see above
+  assert.equal(legacyJoined.length, 196, String(legacyJoined.length)); // CR-173: +4, CR-1126: +6, see above
   // D180 (2026-09-23): these three rows were withdrawn. They carried `performance` from
   // https://epoch.ai/data/eci_benchmarks.csv — Epoch's chance-normalised ECI input statistic — on
   // identities whose declared metric is the hub export's "Best score (across scorers)", so each of

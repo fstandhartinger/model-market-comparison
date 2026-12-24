@@ -71,7 +71,8 @@ test('Toolathlon archive joins: exact catalog configurations only, "thinking" is
   assert.deepEqual(parseToolathlonArchiveLabel('anthropic/claude-opus-5'), { family: null, effort: null });
   const map = JSON.parse(readFileSync('data/raw/benchmarks/identity-map.json', 'utf8')).entries
     .filter((e) => e.benchmark_id === 'toolathlon::pre-verified');
-  assert.equal(map.length, 13, 'thirteen of the thirty-six rows join an exact catalog configuration');
+  // CR-1126 (2026-12-24): 13 → 14, Gemini-2.5-Pro is now a single default configuration.
+  assert.equal(map.length, 14, 'fourteen of the thirty-six rows join an exact catalog configuration');
   const ids = new Set(map.map((e) => e.model_id));
   for (const id of ['deepseek-v4-pro::max', 'deepseek-v4-flash::max', 'gpt-5.2::xhigh', 'gpt-5::high', 'gpt-5.1::high', 'gemini-3-flash::default', 'kimi-k2-thinking::default', 'o3::default']) assert.ok(ids.has(id), id);
   // Refusals, never guesses: a stated setting the catalog lacks, or no setting where the family has several configurations.
