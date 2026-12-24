@@ -4880,6 +4880,38 @@
           }
         ]
       },
+      "openjev-2-fp8": {
+        "label": "Qwen/Qwen4-35B-A3B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-2-FP8/blob/217a2902846969da65ca0637142c1ae2f55dd7db/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card and NOTICE at the measured revision declare OpenJev 2 as a fine-tuned derivative of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920, Apache-2.0), and config.json declares Qwen4MoeForConditionalGeneration (40 layers, 256 experts, 8 active per token, 248,320 vocab)."
+          },
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-2-FP8/blob/217a2902846969da65ca0637142c1ae2f55dd7db/NOTICE",
+            "title": "NOTICE at the measured revision",
+            "evidence": "NOTICE states OpenJev 2 is a derivative work of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920, Apache-2.0), modified by fine-tuning and post-training FP8 e4m3 (128x128 block) quantization."
+          }
+        ]
+      },
+      "flyai-decision-27b": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B/blob/c9ea7f19bfb7447eed93cf9a51c820659e1031c2/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter and introduction at the measured revision declare base_model: Qwen/Qwen3.8-27B (Apache-2.0; BASE_MODEL_MANIFEST.json lists the starting file hashes, noting the upstream Hub commit was not recorded), and config.json declares Qwen3_5ForConditionalGeneration (64 layers, 5,120 hidden size, 248,320 vocab)."
+          },
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B/blob/c9ea7f19bfb7447eed93cf9a51c820659e1031c2/BASE_MODEL_MANIFEST.json",
+            "title": "BASE_MODEL_MANIFEST.json at the measured revision",
+            "evidence": "Lists file hashes of the Qwen/Qwen3.8-27B starting checkpoint under Apache-2.0."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
