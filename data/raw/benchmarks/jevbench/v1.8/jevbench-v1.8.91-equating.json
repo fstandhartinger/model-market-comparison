@@ -1,0 +1,315 @@
+{
+  "reference_draw": "v1.6-regular-20261203",
+  "G_med": 40.185227417569216,
+  "reference_offset": {
+    "I": 0,
+    "C": 0
+  },
+  "draws": [
+    {
+      "draw": "v1.6-regular-20261206",
+      "reference_draw": "v1.6-regular-20261203",
+      "epoch": "E2",
+      "status": "equated",
+      "anchors": [
+        "quyet-1-0-large",
+        "torchcast-decision-27b",
+        "decider-12b",
+        "h2o-lightning-4b-v1.1"
+      ],
+      "n_anchors": 4,
+      "offset": {
+        "I": 0.5091244057944664,
+        "C": 0.909134296559138
+      },
+      "offset_ci95": {
+        "I": [
+          -2.590931605948737,
+          4.6025750279963535
+        ],
+        "C": [
+          -5.103296569041904,
+          5.093373891063295
+        ]
+      },
+      "sensitivity_leave_one_out": {
+        "quyet-1-0-large": {
+          "I": 0.8807817767048789,
+          "C": 3.3400582430663235
+        },
+        "torchcast-decision-27b": {
+          "I": 0.13746703488405387,
+          "C": 3.3400582430663235
+        },
+        "decider-12b": {
+          "I": 0.13746703488405387,
+          "C": -1.5217896499480474
+        },
+        "h2o-lightning-4b-v1.1": {
+          "I": 0.8807817767048789,
+          "C": -1.5217896499480474
+        }
+      },
+      "mean_instead_of_median": {
+        "I": 0.7772752788218806,
+        "C": 0.8264169812262878
+      },
+      "sign_agreement": {
+        "I": "3/4",
+        "C": "2/4"
+      },
+      "g_med": {
+        "reference": 40.185227417569216,
+        "new_draw_rel": 40.189792598132314,
+        "new_draw_anchor_pool": 40.189792598132314
+      },
+      "offset_basis": "median over anchors of (metric on v1.6-regular-20261203 S u P) - (metric on v1.6-regular-20261206 S u P); applied by ADDING to a v1.6-regular-20261206 row (merged-board convention); I = post-penalty Intelligence, reference side at the d1203 published G_med, new-draw side at the draw's own published G_med (draw-specific G_med per r298 PLAN); C = Calibration. All anchor penalties are 1.0 at the point estimate on both sides, so offset.I == offset_intelligence_base.",
+      "coverage_note": "reference (d1203) anchor Intelligence-base 43.4-51.4; E2 rows outside that band are extrapolated",
+      "receipt_sha256": "3cfefd250b0a299defaec80a37ea00254cc02ce08917d7944ceec874129f148f"
+    },
+    {
+      "draw": "v1.6-regular-20261209",
+      "reference_draw": "v1.6-regular-20261203",
+      "epoch": "E2",
+      "status": "equated",
+      "anchors": [
+        "quyet-1-0-large",
+        "torchcast-decision-27b",
+        "decider-12b",
+        "h2o-lightning-4b-v1.1"
+      ],
+      "n_anchors": 4,
+      "offset": {
+        "I": 3.0613593143942417,
+        "C": 1.0121602042239886
+      },
+      "offset_ci95": {
+        "I": [
+          -1.7642488772782121,
+          5.6302424904385555
+        ],
+        "C": [
+          -4.7014509142539564,
+          5.624908886182111
+        ]
+      },
+      "sensitivity_leave_one_out": {
+        "quyet-1-0-large": {
+          "I": 3.844304547046022,
+          "C": 2.603889255140942
+        },
+        "torchcast-decision-27b": {
+          "I": 3.844304547046022,
+          "C": 2.603889255140942
+        },
+        "decider-12b": {
+          "I": 2.2784140817424614,
+          "C": -0.5795688466929647
+        },
+        "h2o-lightning-4b-v1.1": {
+          "I": 2.2784140817424614,
+          "C": -0.5795688466929647
+        }
+      },
+      "mean_instead_of_median": {
+        "I": 2.5083369964784055,
+        "C": 0.8300975145503244
+      },
+      "sign_agreement": {
+        "I": "3/4",
+        "C": "2/4"
+      },
+      "g_med": {
+        "reference": 40.185227417569216,
+        "new_draw_rel": 45.52833044812263,
+        "new_draw_anchor_pool": 45.52833044812263
+      },
+      "offset_basis": "median over anchors of (metric on v1.6-regular-20261203 S u P) - (metric on v1.6-regular-20261209 S u P); applied by ADDING to a v1.6-regular-20261209 row (merged-board convention); I = post-penalty Intelligence, reference side at the d1203 published G_med, new-draw side at the draw's own published G_med (draw-specific G_med per r298 PLAN); C = Calibration. All anchor penalties are 1.0 at the point estimate on both sides, so offset.I == offset_intelligence_base.",
+      "coverage_note": "reference (d1203) anchor Intelligence-base 43.4-51.4; E2 rows outside that band are extrapolated",
+      "receipt_sha256": "35741168f904e2b68be26cd65e6d598fe71eea197d080a84eeccfeed02b1b311"
+    },
+    {
+      "draw": "v1.6-regular-20261216",
+      "reference_draw": "v1.6-regular-20261203",
+      "epoch": "E2",
+      "status": "equated",
+      "anchors": [
+        "quyet-1-0-large",
+        "torchcast-decision-27b",
+        "decider-12b",
+        "h2o-lightning-4b-v1.1"
+      ],
+      "n_anchors": 4,
+      "offset": {
+        "I": 0.4284322012080537,
+        "C": 0.6279806352144135
+      },
+      "offset_ci95": {
+        "I": [
+          -3.297436359408677,
+          3.4429256658164764
+        ],
+        "C": [
+          -4.344678501239189,
+          4.350426506871398
+        ]
+      },
+      "sensitivity_leave_one_out": {
+        "quyet-1-0-large": {
+          "I": 0.0356567394408529,
+          "C": 1.6694235302846465
+        },
+        "torchcast-decision-27b": {
+          "I": 0.0356567394408529,
+          "C": -0.4134622598558195
+        },
+        "decider-12b": {
+          "I": 0.8212076629752545,
+          "C": -0.4134622598558195
+        },
+        "h2o-lightning-4b-v1.1": {
+          "I": 0.8212076629752545,
+          "C": 1.6694235302846465
+        }
+      },
+      "mean_instead_of_median": {
+        "I": 0.32197096465475994,
+        "C": 0.584753405885376
+      },
+      "sign_agreement": {
+        "I": "3/4",
+        "C": "2/4"
+      },
+      "g_med": {
+        "reference": 40.185227417569216,
+        "new_draw_rel": 38.35917203971012,
+        "new_draw_anchor_pool": 38.35917203971012
+      },
+      "offset_basis": "median over anchors of (metric on v1.6-regular-20261203 S u P) - (metric on v1.6-regular-20261216 S u P); applied by ADDING to a v1.6-regular-20261216 row (merged-board convention); I = post-penalty Intelligence, reference side at the d1203 published G_med, new-draw side at the draw own published G_med; C = Calibration.",
+      "coverage_note": "reference (d1203) anchor Intelligence-base 43.4-51.4; E2 rows outside that band are extrapolated",
+      "receipt_sha256": "0d8e97d883ee5b69bb88cee844e7fce3c44716185249ea986a9d1d68bf378cd2"
+    },
+    {
+      "anchors": [
+        "decider-12b",
+        "h2o-lightning-4b-v1.1",
+        "quyet-1-0-large",
+        "torchcast-decision-27b"
+      ],
+      "coverage_note": "Four matched reference anchors. Rows outside the reference-anchor range are extrapolations.",
+      "draw": "v1.6-regular-20261221",
+      "epoch": "E2",
+      "g_med": {
+        "new_draw_anchor_pool": 40.60932177072077,
+        "new_draw_rel": 40.60932177072077,
+        "reference": 40.185227417569216
+      },
+      "mean_instead_of_median": {
+        "C": -0.18876103495237118,
+        "I": 1.0723337538549327
+      },
+      "n_anchors": 4,
+      "offset": {
+        "C": 0.7348720784304561,
+        "I": 1.0035875887771688
+      },
+      "offset_basis": "Median matched-anchor d1203 minus d1221, added to the d1221 score. I uses post-penalty Intelligence and C uses Calibration.",
+      "offset_ci95": {
+        "C": [
+          -5.522764744575071,
+          4.864993075675964
+        ],
+        "I": [
+          -2.67651968476239,
+          4.22012351786249
+        ]
+      },
+      "receipt_sha256": "9ca10b8c1f5a61ccd9263ab18a73050f92eed0692631c5916d86fc1251fd79ea",
+      "reference_draw": "v1.6-regular-20261203",
+      "sensitivity_leave_one_out": {
+        "decider-12b": {
+          "C": -0.2719014927323826,
+          "I": 0.33748742437748547
+        },
+        "h2o-lightning-4b-v1.1": {
+          "C": -0.2719014927323826,
+          "I": 1.6696877531768521
+        },
+        "quyet-1-0-large": {
+          "C": 1.7416456495932948,
+          "I": 1.6696877531768521
+        },
+        "torchcast-decision-27b": {
+          "C": 1.7416456495932948,
+          "I": 0.33748742437748547
+        }
+      },
+      "sign_agreement": {
+        "C": "2/4",
+        "I": "3/4"
+      },
+      "status": "equated"
+    },
+    {
+      "anchors": [
+        "decider-12b",
+        "h2o-lightning-4b-v1.1",
+        "quyet-1-0-large",
+        "torchcast-decision-27b"
+      ],
+      "coverage_note": "Four matched reference anchors. Rows outside the reference-anchor range are extrapolations.",
+      "draw": "v1.6-regular-20261223",
+      "epoch": "E2",
+      "g_med": {
+        "new_draw_anchor_pool": 37.122755268357864,
+        "new_draw_rel": 37.122755268357864,
+        "reference": 40.185227417569216
+      },
+      "mean_instead_of_median": {
+        "C": -0.002603688511541691,
+        "I": -0.2881612882384239
+      },
+      "n_anchors": 4,
+      "offset": {
+        "C": 0.014988006325836523,
+        "I": -0.4004359955158776
+      },
+      "offset_basis": "Median matched-anchor d1203 minus d1223, added to the d1223 score. I uses post-penalty Intelligence and C uses Calibration.",
+      "offset_ci95": {
+        "C": [
+          -5.288942703313463,
+          4.237236297282544
+        ],
+        "I": [
+          -3.7761066936033845,
+          2.6943426261027854
+        ]
+      },
+      "receipt_sha256": "6ba9548bdebdff757f9735a30f4569bd8cb93daaa215e2f4d7ede84df2169d3b",
+      "reference_draw": "v1.6-regular-20261203",
+      "sensitivity_leave_one_out": {
+        "decider-12b": {
+          "C": -0.9217936885571021,
+          "I": -0.7372890919862058
+        },
+        "h2o-lightning-4b-v1.1": {
+          "C": -0.9217936885571021,
+          "I": -0.06358289904554937
+        },
+        "quyet-1-0-large": {
+          "C": 0.9517697012087751,
+          "I": -0.06358289904554937
+        },
+        "torchcast-decision-27b": {
+          "C": 0.9517697012087751,
+          "I": -0.7372890919862058
+        }
+      },
+      "sign_agreement": {
+        "C": "2/4",
+        "I": "1/4"
+      },
+      "status": "equated"
+    }
+  ]
+}

@@ -7898,6 +7898,26 @@
           "quant": "FP8 on load"
         }
       },
+      "gs1-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-2B/blob/75a6585c091abd1ebf7d6f7785f8721cb773e158/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares GS1Model (model_type gs1, 2.32B parameters with vision tower, float32 text and head weights with bfloat16 head compute and autocast, 18 causal linear-attention + 6 segmented bidirectional full-attention layers, 2-layer 8-head cross-attention decision head, identity calibration, max_context 65,536)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-2B/blob/75a6585c091abd1ebf7d6f7785f8721cb773e158/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0, name Qwen/Qwen3.5-2B as the base model (Apache-2.0), and describe a hybrid causal linear-attention / segmented bidirectional full-attention model with a native cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
