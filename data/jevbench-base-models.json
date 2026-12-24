@@ -4928,6 +4928,22 @@
           }
         ]
       },
+      "openjev-1.1": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-1.1/blob/1fd246702cc97cad59efa5af3a7834c34cefde1a/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter (base_model: Qwen/Qwen3.8-27B) and NOTICE at the measured revision declare OpenJev 1.1 as a fine-tuned derivative of Qwen/Qwen3.8-27B (revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0, Apache-2.0), and config.json declares Qwen3_5ForConditionalGeneration (64 layers, 5,120 hidden size, 248,320 vocab)."
+          },
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-1.1/blob/1fd246702cc97cad59efa5af3a7834c34cefde1a/NOTICE",
+            "title": "NOTICE at the measured revision",
+            "evidence": "NOTICE states OpenJev 1.1 is a derivative work of Qwen/Qwen3.8-27B (revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0, Apache-2.0), modified by fine-tuning for single-pass decisions."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

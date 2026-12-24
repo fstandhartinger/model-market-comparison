@@ -7878,6 +7878,26 @@
           "quant": "bf16"
         }
       },
+      "openjev-1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-1.1/blob/1fd246702cc97cad59efa5af3a7834c34cefde1a/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16 on disk quantized to FP8 while loading via --quantization fp8, 64 layers \u2014 48 linear-attention and 16 full-attention \u2014 5,120 hidden size, 17,408 intermediate size, 248,320 vocab, 262,144 max_position_embeddings)."
+          },
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-1.1/blob/1fd246702cc97cad59efa5af3a7834c34cefde1a/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes OpenJev 1.1 (27B single-pass decision fine-tune of Qwen/Qwen3.8-27B with read-twice helper and --quantization fp8 at load) under CC BY-NC 4.0 for the weights and Apache-2.0 for the helper and base model, with no affiliation to TypeSafe."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "FP8 on load"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
