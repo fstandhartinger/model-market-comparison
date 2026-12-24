@@ -7433,6 +7433,56 @@
           "quant": "bf16"
         }
       },
+      "flexdm-lora-v2.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/1000luca/FlexDM-LoRA-v2.1/blob/eb4356655b2c35fa77a1dceb5f4829822e126b6b/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-SA 4.0 for the LoRA adapter (Apache-2.0 for base Gemma 4 31B, MIT for code) applied unmerged at strength 0.7."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "fp8"
+        }
+      },
+      "diorite-g4-31b-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Leucodiorite/Diorite-G4-31B-v1.0/blob/24f3d454ab336a20a495e664fe9b250716d87270/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC 4.0 (non-commercial) for the LoRA adapter on Apache-2.0 Gemma 4 31B, applied unmerged via diorite_serve on vLLM 0.29.0."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "autotrust-decider-pro-vision-27b-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B-v1.1/blob/ae156900e9f338e423042b89e25d0fd8093064d4/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration in BF16; this text row does not load the vision part."
+          },
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B-v1.1/blob/ae156900e9f338e423042b89e25d0fd8093064d4/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0; NOTICE.base and decision_config.json trace the checkpoint to d3 (vLLM Semantic Router Team) and Qwen/Qwen3.8-27B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
