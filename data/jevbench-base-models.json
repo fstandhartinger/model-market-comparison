@@ -4912,6 +4912,22 @@
           }
         ]
       },
+      "qwen4-35b-a3b-decision": {
+        "label": "Qwen/Qwen4-35B-A3B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/colesmcintosh/Qwen4-35B-A3B-Decision/blob/0c5beac62b3029011c7d22364897cdba824a3ec9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter (base_model: Qwen/Qwen4-35B-A3B, base_model_relation: adapter) and adapter_config.json (base_model_name_or_path: Qwen/Qwen4-35B-A3B, revision: null) declare Qwen/Qwen4-35B-A3B (Apache-2.0) as the base model; we pinned base revision c93e56b88723044caa5fb44d752795e41f7a0cc8."
+          },
+          {
+            "url": "https://huggingface.co/colesmcintosh/Qwen4-35B-A3B-Decision/blob/0c5beac62b3029011c7d22364897cdba824a3ec9/adapter_config.json",
+            "title": "adapter_config.json at the measured revision",
+            "evidence": "Declares peft_type LORA (r=96, lora_alpha=192) targeting language_model layers of base_model_name_or_path Qwen/Qwen4-35B-A3B (revision omitted by author; measured against c93e56b88723044caa5fb44d752795e41f7a0cc8)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
