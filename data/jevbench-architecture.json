@@ -7258,6 +7258,81 @@
           "quant": "bf16"
         }
       },
+      "sensenova-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/blob/66d5fc1631f7adc3f51c59b71c2ad3a494bfcf77/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and BF16 weights for a multimodal decision model on Qwen/Qwen3.5-4B, with one forward pass and a 255-class readout head. No tokens are generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "onejev1.6-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-27B/blob/3237226a7205276112cd652a9766526933b79e57/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration with a vision encoder, which this text row does not use."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-27B/blob/3237226a7205276112cd652a9766526933b79e57/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 (no LICENSE file in the repository) and describes a multimodal decision model built on Qwen/Qwen3.8-27B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-9b-v1.2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-9b-v1.2/blob/f02a632fbe3a4698cd1ff5c0b929ea240e2b8eda/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-9b-v1.2/blob/f02a632fbe3a4698cd1ff5c0b929ea240e2b8eda/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 (licence file in inference/) and describes a full fine-tune of Qwen/Qwen3.5-9B with bidirectional full-attention reading and a single-pass option readout."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-4b-v1.3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-4b-v1.3/blob/1f604b9936c47ac3fa3ebe3ab89310d2e8e8a198/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-4b-v1.3/blob/1f604b9936c47ac3fa3ebe3ab89310d2e8e8a198/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a fine-tune of Qwen/Qwen3.5-4B for choice and yes/no decisions (score questions unsupported) with a layer loop and optional reversed-option second pass."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
