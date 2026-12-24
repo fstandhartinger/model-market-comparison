@@ -161856,7 +161856,7 @@
         "comparison_key": null,
         "id": "openrouter-cost:mistralai/mistral-nemo|gpqa_diamond",
         "benchmark_id": "openrouter-gpqa-diamond-cost::snapshot-2026-09-15",
-        "value": 0.00008417894056847546,
+        "value": 8.417894056847546e-05,
         "unit": "USD",
         "sample_size": 1548,
         "protocol": "Mean USD spent per task by OpenRouter's own run of this configuration, measured on 1548 tasks; last run 2026-07-18T09:08:52.364Z. Measured cost of that specific run, not Benchmark Heaven's adjusted cost model. OpenRouter publishes this run at model scope (permaslug mistralai/mistral-nemo) without a reasoning effort. It is attached once to mistral-nemo::default, the deterministic family representative used by collapsed comparisons; this does not assert that OpenRouter tested this exact effort setting.; source row: {\"configuration\":\"\",\"permaslug\":\"mistralai/mistral-nemo\",\"total_tasks\":1548,\"accuracy_stddev\":0.020895107938223238,\"primary_metric\":null,\"search_engine\":null,\"search_surface\":null,\"run_config\":null,\"last_run\":\"2026-07-18T09:08:52.364Z\",\"avg_cost_per_task_usd\":0.00008417894056847546,\"avg_latency_per_task_ms\":null}"
@@ -164756,7 +164756,7 @@
         "comparison_key": null,
         "id": "openrouter-cost:sao10k/l3-lunaris-8b|gpqa_diamond",
         "benchmark_id": "openrouter-gpqa-diamond-cost::snapshot-2026-09-15",
-        "value": 0.0000632449494949495,
+        "value": 6.32449494949495e-05,
         "unit": "USD",
         "sample_size": 396,
         "protocol": "Mean USD spent per task by OpenRouter's own run of this configuration, measured on 396 tasks; last run 2026-09-01T13:21:46.100Z. Measured cost of that specific run, not Benchmark Heaven's adjusted cost model. OpenRouter publishes this run at model scope (permaslug sao10k/l3-lunaris-8b) without a reasoning effort. It is attached once to l3-lunaris-8b::default, the deterministic family representative used by collapsed comparisons; this does not assert that OpenRouter tested this exact effort setting.; source row: {\"configuration\":\"\",\"permaslug\":\"sao10k/l3-lunaris-8b\",\"total_tasks\":396,\"accuracy_stddev\":0.00673399999999999,\"primary_metric\":null,\"search_engine\":null,\"search_surface\":null,\"run_config\":null,\"last_run\":\"2026-09-01T13:21:46.100Z\",\"avg_cost_per_task_usd\":0.0000632449494949495,\"avg_latency_per_task_ms\":null}"
@@ -195677,7 +195677,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -195693,7 +195693,8 @@
           "locator": "astro_props; source row 11; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component legal_research; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"legal_research\",\"accuracy\":45.192,\"stderr\":3.459,\"cost_per_test\":0.120196,\"latency\":3067.486,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":128000,\"provider\":\"Zhipu AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:e3a0cffc8c4ed412054f3900",
@@ -202849,7 +202850,7 @@
         "subject": {
           "source_id": "glm-5.3-flash|Claude Code|max",
           "name": "glm-5.3-flash · Claude Code · max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -202865,7 +202866,8 @@
           "locator": "vite_board_runs; source row 17; glm-5.3-flash|Claude Code|max; field passed"
         },
         "protocol": "ApprenticeBench API board (snapshot 2026-09-14); agent completes the same 100 sequential accounts-payable tasks in the Odoo ERP with diminishing mentoring via dedicated application API calls; each row is one model x harness x reasoning-effort configuration with cumulative success rate percent; not a Composite input; the page's human baseline (51%, $7.21/task) is not a model row; tokens per task is the mean of cache reads, fresh input, cache writes and output priced at list rates.; source row: {\"board\":\"api\",\"model\":\"glm-5.3-flash\",\"org\":\"zhipu\",\"harness\":\"Claude Code\",\"effort\":\"max\",\"n\":100,\"passed\":21,\"cost\":0.07,\"tokens\":2860000.0}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:cd9e21f321190790c78570ff",
@@ -203516,7 +203518,7 @@
         "subject": {
           "source_id": "glm-5.3-flash|Claude Code|max",
           "name": "glm-5.3-flash · Claude Code · max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -203532,7 +203534,8 @@
           "locator": "vite_board_runs; source row 17; glm-5.3-flash|Claude Code|max; field cost"
         },
         "protocol": "ApprenticeBench API board (snapshot 2026-09-14); agent completes the same 100 sequential accounts-payable tasks in the Odoo ERP with diminishing mentoring via dedicated application API calls; published USD cost per task per model x harness x reasoning-effort configuration; not a Composite input; the page's human baseline (51%, $7.21/task) is not a model row; tokens per task is the mean of cache reads, fresh input, cache writes and output priced at list rates.; source row: {\"board\":\"api\",\"model\":\"glm-5.3-flash\",\"org\":\"zhipu\",\"harness\":\"Claude Code\",\"effort\":\"max\",\"n\":100,\"passed\":21,\"cost\":0.07,\"tokens\":2860000.0}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:b9d82ff521e98c9c9f64605b",
@@ -215555,7 +215558,7 @@
         "subject": {
           "source_id": "glm-5.3-flash_max",
           "name": "glm-5-3-flash (max)",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": "mini-swe-agent"
         },
@@ -215571,7 +215574,8 @@
           "locator": "csv; source row 63; glm-5.3-flash_max; field Pass@1"
         },
         "protocol": "DeepSWE as republished by Epoch AI (deepswe_external.csv); Pass@1 averaged over runs; mini-swe-agent harness; Reasoning effort=max; Runs=4; Pass@4=0.8495575221238939; 95% CI half-width=0.04377970751693644",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:9699227ab294d69fcfb783ac",
@@ -219012,7 +219016,7 @@
         "subject": {
           "source_id": "glm-5.3-flash_max",
           "name": "glm-5.3-flash_max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -219028,7 +219032,8 @@
           "locator": "csv; source row 55; glm-5.3-flash_max; field Best score (across scorers)"
         },
         "protocol": "FrontierMath Tiers 1–3 v2 (Epoch AI) as published in Epoch AI's Benchmarking Hub (frontiermath_tiers_1_3_v2.csv); value = Best score (across scorers), a fraction; one row per Epoch model version; not a Composite input.; mean_score=0.5578947368421052; stderr=0.029469977528223976; Started at=2026-08-27T13:29:52.000Z; id=YC2u9wykbYQg4gdkf76j26",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:b9cc78af3f203e1277938d37",
@@ -219823,7 +219828,7 @@
         "subject": {
           "source_id": "gemini-2.5-pro",
           "name": "gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -219839,7 +219844,8 @@
           "locator": "csv; source row 88; gemini-2.5-pro; field Best score (across scorers)"
         },
         "protocol": "FrontierMath Tiers 1–3 v2 (Epoch AI) as published in Epoch AI's Benchmarking Hub (frontiermath_tiers_1_3_v2.csv); value = Best score (across scorers), a fraction; one row per Epoch model version; not a Composite input.; mean_score=0.24561403508771928; stderr=0.0255425481026507; Started at=2026-06-11T23:56:12.000Z; id=FkywQ2KS4AkLPzjSPmhHcS",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:098406eab2d9edea09544f76",
@@ -220485,7 +220491,7 @@
         "subject": {
           "source_id": "glm-5.3-flash_max",
           "name": "glm-5.3-flash_max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -220501,7 +220507,8 @@
           "locator": "csv; source row 9; glm-5.3-flash_max; field Best score (across scorers)"
         },
         "protocol": "FrontierMath Tier 4 v2 (Epoch AI) as published in Epoch AI's Benchmarking Hub (frontiermath_tier_4_v2.csv); value = Best score (across scorers), a fraction; one row per Epoch model version; not a Composite input.; mean_score=0.17073170731707318; stderr=0.05949419959829495; Started at=2026-08-27T13:29:52.000Z; id=iCysWvFJevNyw2dbYosU6J",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:206aeaf50123698ddcaadbfe",
@@ -221344,7 +221351,7 @@
         "subject": {
           "source_id": "gemini-2.5-pro",
           "name": "gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -221360,7 +221367,8 @@
           "locator": "csv; source row 44; gemini-2.5-pro; field Best score (across scorers)"
         },
         "protocol": "FrontierMath Tier 4 v2 (Epoch AI) as published in Epoch AI's Benchmarking Hub (frontiermath_tier_4_v2.csv); value = Best score (across scorers), a fraction; one row per Epoch model version; not a Composite input.; mean_score=0.0; stderr=0.0; Started at=2026-06-11T23:56:12.000Z; id=2z7kL9DpfvY44T9Wo99FYx",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:d28886e434002b5ff1d5b24b",
@@ -232142,7 +232150,7 @@
         "subject": {
           "source_id": "glm-5.3-flash_max",
           "name": "glm-5.3-flash_max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -232158,7 +232166,8 @@
           "locator": "csv; source row 56; glm-5.3-flash_max; field Best score (across scorers)"
         },
         "protocol": "Chess Puzzles run by Epoch AI (inspect-ai): 100 novel programmatic chess positions, one Stockfish-judged best move each; value = Best score (across scorers). mean_score, stderr, Started at and the Epoch run id stay in the protocol; CC BY 4.0, attribute Epoch AI.; mean_score=0.14; stderr=0.0348735088019777; Started at=2026-08-26T22:26:55.000Z; id=b3cBsiDi4D7NtisdffQqxV",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:e081094158d5151bfc6ab2e4",
@@ -236147,7 +236156,7 @@
         "subject": {
           "source_id": "gemini-2.5-pro",
           "name": "gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -236163,7 +236172,8 @@
           "locator": "csv; source row 221; gemini-2.5-pro; field Best score (across scorers)"
         },
         "protocol": "Chess Puzzles run by Epoch AI (inspect-ai): 100 novel programmatic chess positions, one Stockfish-judged best move each; value = Best score (across scorers). mean_score, stderr, Started at and the Epoch run id stay in the protocol; CC BY 4.0, attribute Epoch AI.; mean_score=0.2; stderr=0.04020151261036849; Started at=2025-12-08T14:58:40.497Z; id=mQ3UwD6hUioWSp2s2oELY4",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:f4f1e1a3ef645af57c848ac3",
@@ -236417,7 +236427,7 @@
         "subject": {
           "source_id": "glm-5.3-flash_max",
           "name": "glm-5.3-flash_max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -236433,7 +236443,8 @@
           "locator": "csv; source row 9; glm-5.3-flash_max; field Best score (across scorers)"
         },
         "protocol": "Mystery Game Puzzles run by Epoch AI (inspect-ai): 100 programmatic mid-game positions of an undisclosed game, one best move each; value = Best score (across scorers). mean_score, stderr, Started at and the Epoch run id stay in the protocol; CC BY 4.0, attribute Epoch AI.; mean_score=0.08; stderr=0.027265992434429072; Started at=2026-08-28T14:38:27.000Z; id=TMM3rPrAHcpBG5Pvw9kr4L",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:9002095ddad0cc3717fb559a",
@@ -241108,7 +241119,7 @@
         "subject": {
           "source_id": "glm-5.3-flash_max",
           "name": "glm-5.3-flash_max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -241124,7 +241135,8 @@
           "locator": "csv; source row 45; glm-5.3-flash_max; field Best score (across scorers)"
         },
         "protocol": "GPQA Diamond run by Epoch AI (inspect-ai), separate identity from the AA and OpenRouter runs; value = Best score (across scorers). mean_score, stderr, Started at and the Epoch run id stay in the protocol; CC BY 4.0, attribute Epoch AI.; mean_score=0.9015151515151515; stderr=0.017183231147411448; Started at=2026-08-26T22:26:55.000Z; id=Jvt5BNr4ERbE9QGgMcEbmT",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and effort max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:b6b5ca2a1d48cb8614f0d01a",
@@ -244490,7 +244502,7 @@
         "subject": {
           "source_id": "gemini-2.5-pro",
           "name": "gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -244506,7 +244518,8 @@
           "locator": "csv; source row 184; gemini-2.5-pro; field Best score (across scorers)"
         },
         "protocol": "GPQA Diamond run by Epoch AI (inspect-ai), separate identity from the AA and OpenRouter runs; value = Best score (across scorers). mean_score, stderr, Started at and the Epoch run id stay in the protocol; CC BY 4.0, attribute Epoch AI.; mean_score=0.8529040404040404; stderr=0.02117010842348584; Started at=2025-11-16T19:00:08.124Z; id=cqUZ6gcq2HBnShFRWvKjGr",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:11ae5026117bdaef47cca994",
@@ -248082,7 +248095,7 @@
         "subject": {
           "source_id": "gemini-2.5-pro",
           "name": "gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -248098,7 +248111,8 @@
           "locator": "csv; source row 20; gemini-2.5-pro; field Best score (across scorers)"
         },
         "protocol": "SWE-bench Verified run by Epoch AI (inspect-ai), separate identity from the existing SWE-bench Verified board; value = Best score (across scorers). mean_score, stderr, Started at and the Epoch run id stay in the protocol; CC BY 4.0, attribute Epoch AI.; mean_score=0.5755693581780539; stderr=0.02251275673889269; Started at=2026-02-13T18:40:15.413Z; id=KL724uHFGbiXj4o5PHyLn2",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without an effort; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:525a2c478173e081a0b61aa0",
@@ -248927,7 +248941,7 @@
         "subject": {
           "source_id": "GLM 5.3 Flash (max)",
           "name": "GLM 5.3 Flash (max)",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -248953,7 +248967,8 @@
             "published_at": null,
             "locator": "method_source"
           }
-        ]
+        ],
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:76e5e4338a98ea0fcb6aab33",
@@ -252278,7 +252293,7 @@
         "subject": {
           "source_id": "z-ai/glm-5.3-flash@reasoning=max",
           "name": "z-ai/glm-5.3-flash@reasoning=max",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -252311,7 +252326,8 @@
             "published_at": null,
             "locator": "method_source"
           }
-        ]
+        ],
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:17c9362aa6c410c7ebceb583",
@@ -259380,7 +259396,7 @@
         "subject": {
           "source_id": "Gemini-2.5-Pro",
           "name": "Gemini-2.5-Pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -259406,7 +259422,8 @@
             "published_at": null,
             "locator": "method_source"
           }
-        ]
+        ],
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:206c07ba3a5345c89b4c4d07",
@@ -278853,7 +278870,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -278869,7 +278886,8 @@
           "locator": "astro_props; source row 37; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component overall; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"overall\",\"accuracy\":47.216,\"stderr\":1.445,\"cost_per_test\":0.992509,\"latency\":4266.783,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":131072,\"provider\":\"Fireworks AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:df49c8e8774c40f8a0da0a54",
@@ -279757,7 +279775,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -279773,7 +279791,8 @@
           "locator": "astro_props; source row 9; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component finance_agent; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"finance_agent\",\"accuracy\":57.85,\"stderr\":2.061,\"cost_per_test\":0.047625,\"latency\":890.519,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":131072,\"provider\":\"Fireworks AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:46e3b5931d2aafc6bcd0697a",
@@ -281973,7 +281992,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -281989,7 +282008,8 @@
           "locator": "astro_props; source row 34; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component terminal_bench_2_1; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"terminal_bench_2_1\",\"accuracy\":62.921,\"stderr\":2.247,\"cost_per_test\":0.028403,\"latency\":965.737,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":131072,\"provider\":\"Fireworks AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:350eb2c685ebdd3ca37e5327",
@@ -283738,7 +283758,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -283754,7 +283774,8 @@
           "locator": "astro_props; source row 47; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component vibe_code_bench; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"vibe_code_bench\",\"accuracy\":30.759,\"stderr\":5.277,\"cost_per_test\":2.348805,\"latency\":5027.281,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":131072,\"provider\":\"Zhipu AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:d63c0bf04fdb769c835c2e56",
@@ -286245,7 +286266,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -286261,7 +286282,8 @@
           "locator": "astro_props; source row 23; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component legal_agent_benchmark; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"legal_agent_benchmark\",\"accuracy\":6.667,\"stderr\":1.646,\"cost_per_test\":0.570286,\"latency\":3136.585,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":128000,\"provider\":\"Zhipu AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:b2747321677190412b75284b",
@@ -290260,7 +290282,7 @@
         "subject": {
           "source_id": "GLM 5.3 Flash (Max reasoning)",
           "name": "GLM 5.3 Flash (Max reasoning)",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -290286,7 +290308,8 @@
             "published_at": null,
             "locator": "method_source"
           }
-        ]
+        ],
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:d9192d1993198a707277457e",
@@ -292476,7 +292499,7 @@
         "subject": {
           "source_id": "GLM 5.3 Flash (Max reasoning)",
           "name": "GLM 5.3 Flash (Max reasoning)",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -292502,7 +292525,8 @@
             "published_at": null,
             "locator": "method_source"
           }
-        ]
+        ],
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:219cf7cba62e49e7884cf7ff",
@@ -293655,7 +293679,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -293671,7 +293695,8 @@
           "locator": "astro_props; source row 37; zai/glm-5.3-flash; field accuracy"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), component emb; accuracy in percent, higher is better; each row is one model slug with its published compute/reasoning effort.; source row: {\"task\":\"emb\",\"accuracy\":55.932,\"stderr\":3.561,\"cost_per_test\":0.713033,\"latency\":4495.202,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":128000,\"provider\":\"Zhipu AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:826e1c3e32e6874cd05b2183",
@@ -295230,7 +295255,7 @@
         "subject": {
           "source_id": "zai/glm-5.3-flash",
           "name": "zai/glm-5.3-flash",
-          "model_id": null,
+          "model_id": "glm-5.3-flash::max",
           "variant": null,
           "harness": null
         },
@@ -295246,7 +295271,8 @@
           "locator": "astro_props; source row 37; zai/glm-5.3-flash; field cost_per_test"
         },
         "protocol": "Vals Index v2 (source metadata.version \"2\"; Vals re-dates the page when it adds models, so the page date is carried by each row's own capture, not by this identity), overall; published cost per test in USD per model slug; accuracy and latency retained as context, not converted.; source row: {\"task\":\"overall\",\"accuracy\":47.216,\"stderr\":1.445,\"cost_per_test\":0.992509,\"latency\":4266.783,\"compute_effort\":null,\"reasoning_effort\":\"max\",\"max_output_tokens\":131072,\"provider\":\"Fireworks AI\"}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model glm-5.3-flash and setting max; exact catalog configuration glm-5.3-flash::max"
       },
       {
         "id": "public:547b29891a4b3c65a1ff1bde",
@@ -349275,7 +349301,7 @@
         "subject": {
           "source_id": "Sonnet 5.5 [max]",
           "name": "Sonnet 5.5 [max]",
-          "model_id": null,
+          "model_id": "claude-sonnet-5.5::max",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349291,7 +349317,8 @@
           "locator": "vulcanbench_frontier_csv; source row 4; Sonnet 5.5 [max]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Sonnet 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"max\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":23,\"combined_33\":92.0184,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.3546,\"code_quality\":81.7158,\"mean_minutes\":37.9756,\"mean_usd\":5.519631,\"protocol\":\"code-quality-maintenance-v3.23\",\"report\":\"benchmarks/swe-v4-sonnet55-v323.html\",\"best_effort\":true}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-sonnet-5.5 and setting max; exact catalog configuration claude-sonnet-5.5::max"
       },
       {
         "id": "public:6359de36bd05d2ac5f6c639c",
@@ -349324,7 +349351,7 @@
         "subject": {
           "source_id": "Opus 5.5 [medium]",
           "name": "Opus 5.5 [medium]",
-          "model_id": null,
+          "model_id": "claude-opus-5.5::medium",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349340,7 +349367,8 @@
           "locator": "vulcanbench_frontier_csv; source row 8; Opus 5.5 [medium]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Opus 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"medium\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":23,\"combined_33\":90.8635,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.6416,\"code_quality\":77.3171,\"mean_minutes\":18.6446,\"mean_usd\":2.842201,\"protocol\":\"code-quality-maintenance-v3.15\",\"report\":\"benchmarks/swe-v4-opus55-v315.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-opus-5.5 and setting medium; exact catalog configuration claude-opus-5.5::medium"
       },
       {
         "id": "public:29402166d276db3e187b4ca9",
@@ -349373,7 +349401,7 @@
         "subject": {
           "source_id": "Opus 5.5 [extra-high]",
           "name": "Opus 5.5 [extra-high]",
-          "model_id": null,
+          "model_id": "claude-opus-5.5::xhigh",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349389,7 +349417,8 @@
           "locator": "vulcanbench_frontier_csv; source row 10; Opus 5.5 [extra-high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Opus 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"extra-high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":22,\"combined_33\":90.6788,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.0968,\"code_quality\":79.9809,\"mean_minutes\":20.747,\"mean_usd\":4.111557,\"protocol\":\"code-quality-maintenance-v3.15\",\"report\":\"benchmarks/swe-v4-opus55-v315.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-opus-5.5 and setting xhigh; exact catalog configuration claude-opus-5.5::xhigh"
       },
       {
         "id": "public:87aeda4ec0f277bbe9d879a2",
@@ -349397,7 +349426,7 @@
         "subject": {
           "source_id": "Opus 5.5 [max]",
           "name": "Opus 5.5 [max]",
-          "model_id": null,
+          "model_id": "claude-opus-5.5::max",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349413,7 +349442,8 @@
           "locator": "vulcanbench_frontier_csv; source row 11; Opus 5.5 [max]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Opus 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"max\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":21,\"combined_33\":90.2197,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.0241,\"code_quality\":79.7695,\"mean_minutes\":37.5113,\"mean_usd\":8.748014,\"protocol\":\"code-quality-maintenance-v3.15\",\"report\":\"benchmarks/swe-v4-opus55-v315.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-opus-5.5 and setting max; exact catalog configuration claude-opus-5.5::max"
       },
       {
         "id": "public:ab5041f86e8a2a1c7b98ccbd",
@@ -349421,7 +349451,7 @@
         "subject": {
           "source_id": "Sonnet 5.5 [extra-high]",
           "name": "Sonnet 5.5 [extra-high]",
-          "model_id": null,
+          "model_id": "claude-sonnet-5.5::xhigh",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349437,7 +349467,8 @@
           "locator": "vulcanbench_frontier_csv; source row 12; Sonnet 5.5 [extra-high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Sonnet 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"extra-high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":22,\"combined_33\":90.2037,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.5684,\"code_quality\":75.7848,\"mean_minutes\":21.5946,\"mean_usd\":3.375358,\"protocol\":\"code-quality-maintenance-v3.23\",\"report\":\"benchmarks/swe-v4-sonnet55-v323.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-sonnet-5.5 and setting xhigh; exact catalog configuration claude-sonnet-5.5::xhigh"
       },
       {
         "id": "public:a24ad87d5d8970fc86fb2029",
@@ -349495,7 +349526,7 @@
         "subject": {
           "source_id": "GPT-6.1 Terra [max]",
           "name": "GPT-6.1 Terra [max]",
-          "model_id": null,
+          "model_id": "gpt-6.1-terra::max",
           "variant": null,
           "harness": "Codex"
         },
@@ -349511,7 +349542,8 @@
           "locator": "vulcanbench_frontier_csv; source row 15; GPT-6.1 Terra [max]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Terra\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"max\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":23,\"combined_33\":89.9973,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.3927,\"code_quality\":76.5928,\"mean_minutes\":6.8775,\"mean_usd\":0.356363,\"protocol\":\"code-quality-maintenance-v3.29\",\"report\":\"benchmarks/swe-v4-gpt61-terra-v329.html\",\"best_effort\":true}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-terra and setting max; exact catalog configuration gpt-6.1-terra::max"
       },
       {
         "id": "public:3a4a2c48a2fcaa9f3eb3ed41",
@@ -349619,7 +349651,7 @@
         "subject": {
           "source_id": "GPT-6.1 Sol [extra-high]",
           "name": "GPT-6.1 Sol [extra-high]",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::xhigh",
           "variant": null,
           "harness": "Codex"
         },
@@ -349635,7 +349667,8 @@
           "locator": "vulcanbench_frontier_csv; source row 21; GPT-6.1 Sol [extra-high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"extra-high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":23,\"combined_33\":88.7805,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.4038,\"code_quality\":74.9895,\"mean_minutes\":15.3716,\"mean_usd\":0.434591,\"protocol\":\"code-quality-maintenance-v3.18\",\"report\":\"benchmarks/swe-v4-gpt61-sol-v318.html\",\"best_effort\":true}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh"
       },
       {
         "id": "public:2be1d02ce2784c5b8471722e",
@@ -349643,7 +349676,7 @@
         "subject": {
           "source_id": "GPT-6.1 Sol [max]",
           "name": "GPT-6.1 Sol [max]",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::max",
           "variant": null,
           "harness": "Codex"
         },
@@ -349659,7 +349692,8 @@
           "locator": "vulcanbench_frontier_csv; source row 26; GPT-6.1 Sol [max]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"max\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":23,\"combined_33\":88.3478,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.331,\"code_quality\":73.7979,\"mean_minutes\":14.4642,\"mean_usd\":0.458339,\"protocol\":\"code-quality-maintenance-v3.18\",\"report\":\"benchmarks/swe-v4-gpt61-sol-v318.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting max; exact catalog configuration gpt-6.1-sol::max"
       },
       {
         "id": "public:76142ac9757a36864604adab",
@@ -349667,7 +349701,7 @@
         "subject": {
           "source_id": "GPT-6.1 Sol [high]",
           "name": "GPT-6.1 Sol [high]",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::high",
           "variant": null,
           "harness": "Codex"
         },
@@ -349683,7 +349717,8 @@
           "locator": "vulcanbench_frontier_csv; source row 28; GPT-6.1 Sol [high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":23,\"combined_33\":88.2342,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.4008,\"code_quality\":73.6676,\"mean_minutes\":10.2219,\"mean_usd\":0.33007,\"protocol\":\"code-quality-maintenance-v3.18\",\"report\":\"benchmarks/swe-v4-gpt61-sol-v318.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high"
       },
       {
         "id": "public:7dfc48db13203dbd5608353c",
@@ -349716,7 +349751,7 @@
         "subject": {
           "source_id": "Haiku 5.5 [high]",
           "name": "Haiku 5.5 [high]",
-          "model_id": null,
+          "model_id": "claude-haiku-5.5::high",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349732,7 +349767,8 @@
           "locator": "vulcanbench_frontier_csv; source row 31; Haiku 5.5 [high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Haiku 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":17,\"combined_33\":88.015,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.42,\"code_quality\":77.5959,\"mean_minutes\":26.819,\"mean_usd\":1.247401,\"protocol\":\"code-quality-maintenance-v3.24\",\"report\":\"benchmarks/swe-v4-haiku55-v324.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-haiku-5.5 and setting high; exact catalog configuration claude-haiku-5.5::high"
       },
       {
         "id": "public:28a7b03c4a3399656dd0a276",
@@ -349790,7 +349826,7 @@
         "subject": {
           "source_id": "GPT-6 Sol [max]",
           "name": "GPT-6 Sol [max]",
-          "model_id": null,
+          "model_id": "gpt-6-sol::max",
           "variant": null,
           "harness": "Codex"
         },
@@ -349806,7 +349842,8 @@
           "locator": "vulcanbench_frontier_csv; source row 37; GPT-6 Sol [max]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"max\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":19,\"combined_33\":86.8189,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.9121,\"code_quality\":70.781,\"mean_minutes\":24.4933,\"mean_usd\":2.520618,\"protocol\":\"code-quality-maintenance-v3.17\",\"report\":\"benchmarks/swe-v4-gpt6-sol-v317.html\",\"best_effort\":true}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting max; exact catalog configuration gpt-6-sol::max"
       },
       {
         "id": "public:cd9b2d2bbd3008d886a4d2a1",
@@ -349814,7 +349851,7 @@
         "subject": {
           "source_id": "Sonnet 5.5 [high]",
           "name": "Sonnet 5.5 [high]",
-          "model_id": null,
+          "model_id": "claude-sonnet-5.5::high",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349830,7 +349867,8 @@
           "locator": "vulcanbench_frontier_csv; source row 38; Sonnet 5.5 [high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Sonnet 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":20,\"combined_33\":86.7923,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.1498,\"code_quality\":70.8384,\"mean_minutes\":14.8199,\"mean_usd\":2.390423,\"protocol\":\"code-quality-maintenance-v3.23\",\"report\":\"benchmarks/swe-v4-sonnet55-v323.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-sonnet-5.5 and setting high; exact catalog configuration claude-sonnet-5.5::high"
       },
       {
         "id": "public:374335195f6eb24276c7df22",
@@ -349863,7 +349901,7 @@
         "subject": {
           "source_id": "GPT-6.1 Sol [medium]",
           "name": "GPT-6.1 Sol [medium]",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::medium",
           "variant": null,
           "harness": "Codex"
         },
@@ -349879,7 +349917,8 @@
           "locator": "vulcanbench_frontier_csv; source row 40; GPT-6.1 Sol [medium]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"medium\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":22,\"combined_33\":86.441,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.7823,\"code_quality\":70.2482,\"mean_minutes\":10.5647,\"mean_usd\":0.3986,\"protocol\":\"code-quality-maintenance-v3.18\",\"report\":\"benchmarks/swe-v4-gpt61-sol-v318.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium"
       },
       {
         "id": "public:58e979db146b2bd891f6720e",
@@ -349887,7 +349926,7 @@
         "subject": {
           "source_id": "Opus 5.5 [low]",
           "name": "Opus 5.5 [low]",
-          "model_id": null,
+          "model_id": "claude-opus-5.5::low",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -349903,7 +349942,8 @@
           "locator": "vulcanbench_frontier_csv; source row 41; Opus 5.5 [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Opus 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":17,\"combined_33\":86.3631,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.3003,\"code_quality\":72.5336,\"mean_minutes\":13.6903,\"mean_usd\":1.695309,\"protocol\":\"code-quality-maintenance-v3.15\",\"report\":\"benchmarks/swe-v4-opus55-v315.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-opus-5.5 and setting low; exact catalog configuration claude-opus-5.5::low"
       },
       {
         "id": "public:c2e07dd974fe0854c6d84924",
@@ -349911,7 +349951,7 @@
         "subject": {
           "source_id": "GPT-6.1 Sol [low]",
           "name": "GPT-6.1 Sol [low]",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::low",
           "variant": null,
           "harness": "Codex"
         },
@@ -349927,7 +349967,8 @@
           "locator": "vulcanbench_frontier_csv; source row 42; GPT-6.1 Sol [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":20,\"combined_33\":86.2213,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":0.8218,\"code_quality\":70.787,\"mean_minutes\":6.89,\"mean_usd\":0.305976,\"protocol\":\"code-quality-maintenance-v3.18\",\"report\":\"benchmarks/swe-v4-gpt61-sol-v318.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low"
       },
       {
         "id": "public:a82904f22b752bce950aa8ec",
@@ -349935,7 +349976,7 @@
         "subject": {
           "source_id": "GPT-6 Sol [extra-high]",
           "name": "GPT-6 Sol [extra-high]",
-          "model_id": null,
+          "model_id": "gpt-6-sol::xhigh",
           "variant": null,
           "harness": "Codex"
         },
@@ -349951,7 +349992,8 @@
           "locator": "vulcanbench_frontier_csv; source row 43; GPT-6 Sol [extra-high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"extra-high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":18,\"combined_33\":85.9384,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.3772,\"code_quality\":70.7705,\"mean_minutes\":20.9021,\"mean_usd\":1.996273,\"protocol\":\"code-quality-maintenance-v3.17\",\"report\":\"benchmarks/swe-v4-gpt6-sol-v317.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh"
       },
       {
         "id": "public:86c9eb01075123b4fd4b9e37",
@@ -349984,7 +350026,7 @@
         "subject": {
           "source_id": "Haiku 5.5 [low]",
           "name": "Haiku 5.5 [low]",
-          "model_id": null,
+          "model_id": "claude-haiku-5.5::low",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -350000,7 +350042,8 @@
           "locator": "vulcanbench_frontier_csv; source row 45; Haiku 5.5 [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Haiku 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":13,\"combined_33\":84.4242,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.9742,\"code_quality\":74.827,\"mean_minutes\":22.9129,\"mean_usd\":1.035486,\"protocol\":\"code-quality-maintenance-v3.24\",\"report\":\"benchmarks/swe-v4-haiku55-v324.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-haiku-5.5 and setting low; exact catalog configuration claude-haiku-5.5::low"
       },
       {
         "id": "public:64da456029104be74a28d22d",
@@ -350033,7 +350076,7 @@
         "subject": {
           "source_id": "Sonnet 5.5 [medium]",
           "name": "Sonnet 5.5 [medium]",
-          "model_id": null,
+          "model_id": "claude-sonnet-5.5::medium",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -350049,7 +350092,8 @@
           "locator": "vulcanbench_frontier_csv; source row 46; Sonnet 5.5 [medium]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Sonnet 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"medium\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":17,\"combined_33\":84.0956,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.1952,\"code_quality\":65.35,\"mean_minutes\":20.822,\"mean_usd\":3.002214,\"protocol\":\"code-quality-maintenance-v3.23\",\"report\":\"benchmarks/swe-v4-sonnet55-v323.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-sonnet-5.5 and setting medium; exact catalog configuration claude-sonnet-5.5::medium"
       },
       {
         "id": "public:7aa0e7cb92ad1beea0d2d0f8",
@@ -350057,7 +350101,7 @@
         "subject": {
           "source_id": "GPT-6.1 Terra [extra-high]",
           "name": "GPT-6.1 Terra [extra-high]",
-          "model_id": null,
+          "model_id": "gpt-6.1-terra::xhigh",
           "variant": null,
           "harness": "Codex"
         },
@@ -350073,7 +350117,8 @@
           "locator": "vulcanbench_frontier_csv; source row 48; GPT-6.1 Terra [extra-high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Terra\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"extra-high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":16,\"combined_33\":83.6751,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":2.0925,\"code_quality\":70.9415,\"mean_minutes\":4.9492,\"mean_usd\":0.240495,\"protocol\":\"code-quality-maintenance-v3.29\",\"report\":\"benchmarks/swe-v4-gpt61-terra-v329.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-terra and setting xhigh; exact catalog configuration gpt-6.1-terra::xhigh"
       },
       {
         "id": "public:a1bce0289c1d5b45301c1448",
@@ -350106,7 +350151,7 @@
         "subject": {
           "source_id": "GPT-6 Sol [high]",
           "name": "GPT-6 Sol [high]",
-          "model_id": null,
+          "model_id": "gpt-6-sol::high",
           "variant": null,
           "harness": "Codex"
         },
@@ -350122,7 +350167,8 @@
           "locator": "vulcanbench_frontier_csv; source row 50; GPT-6 Sol [high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":15,\"combined_33\":82.8261,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":2.4345,\"code_quality\":70.0851,\"mean_minutes\":23.7716,\"mean_usd\":2.330342,\"protocol\":\"code-quality-maintenance-v3.17\",\"report\":\"benchmarks/swe-v4-gpt6-sol-v317.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high"
       },
       {
         "id": "public:016e616004917096fe02633a",
@@ -350155,7 +350201,7 @@
         "subject": {
           "source_id": "Sonnet 5.5 [low]",
           "name": "Sonnet 5.5 [low]",
-          "model_id": null,
+          "model_id": "claude-sonnet-5.5::low",
           "variant": null,
           "harness": "Claude Code"
         },
@@ -350171,7 +350217,8 @@
           "locator": "vulcanbench_frontier_csv; source row 53; Sonnet 5.5 [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"Sonnet 5.5\",\"lab\":\"Anthropic\",\"harness\":\"Claude Code\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":15,\"combined_33\":81.6257,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.3818,\"code_quality\":61.6683,\"mean_minutes\":19.9548,\"mean_usd\":2.876155,\"protocol\":\"code-quality-maintenance-v3.23\",\"report\":\"benchmarks/swe-v4-sonnet55-v323.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model claude-sonnet-5.5 and setting low; exact catalog configuration claude-sonnet-5.5::low"
       },
       {
         "id": "public:e46dda6b7d56c829be58d39c",
@@ -350179,7 +350226,7 @@
         "subject": {
           "source_id": "GPT-6 Luna [max]",
           "name": "GPT-6 Luna [max]",
-          "model_id": null,
+          "model_id": "gpt-6-luna::max",
           "variant": null,
           "harness": "Codex"
         },
@@ -350195,7 +350242,8 @@
           "locator": "vulcanbench_frontier_csv; source row 54; GPT-6 Luna [max]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Luna\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"max\",\"n_tasks\":23,\"runs_judged\":19,\"unfinished_runs\":4,\"tasks_passed\":12,\"combined_33\":81.4235,\"scored_on\":\"all 23 tasks; the 4 unfinished runs count as failed tasks and score 0 (the board's combined_timeouts_zero)\",\"combined_33_se\":2.8822,\"code_quality\":71.5117,\"mean_minutes\":60.5342,\"mean_usd\":0.097529,\"protocol\":\"code-quality-maintenance-v3.16\",\"report\":\"benchmarks/swe-v4-gpt6-luna-v316.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-luna and setting max; exact catalog configuration gpt-6-luna::max"
       },
       {
         "id": "public:adaea5ac76c31ba6f6ca655b",
@@ -350203,7 +350251,7 @@
         "subject": {
           "source_id": "GPT-6.1 Terra [medium]",
           "name": "GPT-6.1 Terra [medium]",
-          "model_id": null,
+          "model_id": "gpt-6.1-terra::medium",
           "variant": null,
           "harness": "Codex"
         },
@@ -350219,7 +350267,8 @@
           "locator": "vulcanbench_frontier_csv; source row 56; GPT-6.1 Terra [medium]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Terra\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"medium\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":12,\"combined_33\":80.0953,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":2.6116,\"code_quality\":67.2941,\"mean_minutes\":3.1121,\"mean_usd\":0.138802,\"protocol\":\"code-quality-maintenance-v3.29\",\"report\":\"benchmarks/swe-v4-gpt61-terra-v329.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-terra and setting medium; exact catalog configuration gpt-6.1-terra::medium"
       },
       {
         "id": "public:cf1421531c2851fcbb778308",
@@ -350227,7 +350276,7 @@
         "subject": {
           "source_id": "GPT-6.1 Terra [high]",
           "name": "GPT-6.1 Terra [high]",
-          "model_id": null,
+          "model_id": "gpt-6.1-terra::high",
           "variant": null,
           "harness": "Codex"
         },
@@ -350243,7 +350292,8 @@
           "locator": "vulcanbench_frontier_csv; source row 57; GPT-6.1 Terra [high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Terra\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":15,\"combined_33\":79.1898,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":3.3765,\"code_quality\":69.9617,\"mean_minutes\":3.2048,\"mean_usd\":0.128332,\"protocol\":\"code-quality-maintenance-v3.29\",\"report\":\"benchmarks/swe-v4-gpt61-terra-v329.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-terra and setting high; exact catalog configuration gpt-6.1-terra::high"
       },
       {
         "id": "public:2d98542a779da9b68910fab5",
@@ -350276,7 +350326,7 @@
         "subject": {
           "source_id": "GPT-6 Luna [extra-high]",
           "name": "GPT-6 Luna [extra-high]",
-          "model_id": null,
+          "model_id": "gpt-6-luna::xhigh",
           "variant": null,
           "harness": "Codex"
         },
@@ -350292,7 +350342,8 @@
           "locator": "vulcanbench_frontier_csv; source row 59; GPT-6 Luna [extra-high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Luna\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"extra-high\",\"n_tasks\":23,\"runs_judged\":21,\"unfinished_runs\":2,\"tasks_passed\":11,\"combined_33\":78.7864,\"scored_on\":\"all 23 tasks; the 2 unfinished runs count as failed tasks and score 0 (the board's combined_timeouts_zero)\",\"combined_33_se\":3.016,\"code_quality\":71.4878,\"mean_minutes\":52.5745,\"mean_usd\":0.159686,\"protocol\":\"code-quality-maintenance-v3.16\",\"report\":\"benchmarks/swe-v4-gpt6-luna-v316.html\",\"best_effort\":true}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-luna and setting xhigh; exact catalog configuration gpt-6-luna::xhigh"
       },
       {
         "id": "public:a921036bc43aec4048e5a0c4",
@@ -350350,7 +350401,7 @@
         "subject": {
           "source_id": "GPT-6.1 Terra [low]",
           "name": "GPT-6.1 Terra [low]",
-          "model_id": null,
+          "model_id": "gpt-6.1-terra::low",
           "variant": null,
           "harness": "Codex"
         },
@@ -350366,7 +350417,8 @@
           "locator": "vulcanbench_frontier_csv; source row 62; GPT-6.1 Terra [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6.1 Terra\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":13,\"combined_33\":74.9479,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":3.9008,\"code_quality\":66.5532,\"mean_minutes\":2.7847,\"mean_usd\":0.113881,\"protocol\":\"code-quality-maintenance-v3.29\",\"report\":\"benchmarks/swe-v4-gpt61-terra-v329.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-terra and setting low; exact catalog configuration gpt-6.1-terra::low"
       },
       {
         "id": "public:e9cc482c6d95449b1f6a6008",
@@ -350449,7 +350501,7 @@
         "subject": {
           "source_id": "GPT-6 Sol [low]",
           "name": "GPT-6 Sol [low]",
-          "model_id": null,
+          "model_id": "gpt-6-sol::low",
           "variant": null,
           "harness": "Codex"
         },
@@ -350465,7 +350517,8 @@
           "locator": "vulcanbench_frontier_csv; source row 66; GPT-6 Sol [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Sol\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":4,\"combined_33\":67.6214,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":3.5937,\"code_quality\":62.5284,\"mean_minutes\":12.9972,\"mean_usd\":1.019456,\"protocol\":\"code-quality-maintenance-v3.17\",\"report\":\"benchmarks/swe-v4-gpt6-sol-v317.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low"
       },
       {
         "id": "public:9ef1d73a4d76a610f525419e",
@@ -350548,7 +350601,7 @@
         "subject": {
           "source_id": "GPT-6 Luna [high]",
           "name": "GPT-6 Luna [high]",
-          "model_id": null,
+          "model_id": "gpt-6-luna::high",
           "variant": null,
           "harness": "Codex"
         },
@@ -350564,7 +350617,8 @@
           "locator": "vulcanbench_frontier_csv; source row 72; GPT-6 Luna [high]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Luna\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"high\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":2,\"combined_33\":57.3514,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":3.7954,\"code_quality\":66.3973,\"mean_minutes\":15.5904,\"mean_usd\":0.051912,\"protocol\":\"code-quality-maintenance-v3.16\",\"report\":\"benchmarks/swe-v4-gpt6-luna-v316.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-luna and setting high; exact catalog configuration gpt-6-luna::high"
       },
       {
         "id": "public:241bcf04d8e24c1300054dad",
@@ -350622,7 +350676,7 @@
         "subject": {
           "source_id": "GPT-6 Luna [medium]",
           "name": "GPT-6 Luna [medium]",
-          "model_id": null,
+          "model_id": "gpt-6-luna::medium",
           "variant": null,
           "harness": "Codex"
         },
@@ -350638,7 +350692,8 @@
           "locator": "vulcanbench_frontier_csv; source row 76; GPT-6 Luna [medium]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Luna\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"medium\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":0,\"combined_33\":45.7192,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":1.3221,\"code_quality\":69.3272,\"mean_minutes\":3.5593,\"mean_usd\":0.009535,\"protocol\":\"code-quality-maintenance-v3.16\",\"report\":\"benchmarks/swe-v4-gpt6-luna-v316.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-luna and setting medium; exact catalog configuration gpt-6-luna::medium"
       },
       {
         "id": "public:2ad00dd7caac013b4ca27afc",
@@ -350671,7 +350726,7 @@
         "subject": {
           "source_id": "GPT-6 Luna [low]",
           "name": "GPT-6 Luna [low]",
-          "model_id": null,
+          "model_id": "gpt-6-luna::low",
           "variant": null,
           "harness": "Codex"
         },
@@ -350687,7 +350742,8 @@
           "locator": "vulcanbench_frontier_csv; source row 79; GPT-6 Luna [low]; field combined_full_denominator"
         },
         "protocol": "VulcanBench Frontier v4 (formerly VulcanBench-SWE v4): 23 behavioural-reconstruction tasks; combined score = 100 × (0.50 functional hidden tests + 0.085 lint/complexity + 0.085 security + 0.33 judged Code quality, judged for a human reader by Muse Spark 1.3 and Grok 4.6 under the frozen protocol family the reviewed code-quality-maintenance revisions v3.4, v3.5, v3.6, v3.7, v3.15, v3.16, v3.17, v3.18, v3.23, v3.24 and v3.29); one column per model × effort in its own agent harness (Codex or Claude Code); Fable 5.1’s columns include 11 disclosed Opus 4.8 fallback cells the operator keeps in the population; not a Composite input. The source-stated Grok 4.7 / Cursor v3.20 population uses a changed judge panel and is explicitly rejected, never compared under this identity.; source row: {\"model\":\"GPT-6 Luna\",\"lab\":\"OpenAI\",\"harness\":\"Codex\",\"effort\":\"low\",\"n_tasks\":23,\"runs_judged\":23,\"unfinished_runs\":0,\"tasks_passed\":0,\"combined_33\":40.831,\"scored_on\":\"all 23 tasks, every run judged\",\"combined_33_se\":2.0415,\"code_quality\":65.842,\"mean_minutes\":5.5576,\"mean_usd\":0.02779,\"protocol\":\"code-quality-maintenance-v3.16\",\"report\":\"benchmarks/swe-v4-gpt6-luna-v316.html\",\"best_effort\":false}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-luna and setting low; exact catalog configuration gpt-6-luna::low"
       },
       {
         "id": "public:12ed1caf3980855d3104fc52",
@@ -358548,7 +358604,7 @@
         "subject": {
           "source_id": "Amazon-FMR/Ergo",
           "name": "Amazon-FMR/Ergo",
-          "model_id": null,
+          "model_id": "ergo::default",
           "variant": null,
           "harness": null
         },
@@ -358564,7 +358620,8 @@
           "locator": "template_csv; source row 7; Amazon-FMR/Ergo; field elo_score"
         },
         "protocol": "Elo Score column in the leaderboard; source row: {\"display_badges_stripped\":[\"eqbench's own renderer treats a leading * as the 'new model' badge, strips it and prefixes the display name with 🆕 (creative_writing.js / creative_writing_longform.js: startsWith('*') then replace(/^\\\\*/,'')); the stripped name is the identity the board builds its HuggingFace and per-model report links from.\"]}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names ergo and the board states no setting; the catalog has exactly one configuration, the default (ergo::default)"
       },
       {
         "id": "public:52dc7cc48ed6d96141fcafc6",
@@ -358644,7 +358701,7 @@
         "subject": {
           "source_id": "glm-5.4",
           "name": "glm-5.4",
-          "model_id": null,
+          "model_id": "glm-5.4::default",
           "variant": null,
           "harness": null
         },
@@ -358660,7 +358717,8 @@
           "locator": "template_csv; source row 11; glm-5.4; field elo_score"
         },
         "protocol": "Elo Score column in the leaderboard; source row: {\"display_badges_stripped\":[\"eqbench's own renderer treats a leading * as the 'new model' badge, strips it and prefixes the display name with 🆕 (creative_writing.js / creative_writing_longform.js: startsWith('*') then replace(/^\\\\*/,'')); the stripped name is the identity the board builds its HuggingFace and per-model report links from.\"]}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names glm-5.4 and the board states no setting; the catalog has exactly one configuration, the default (glm-5.4::default)"
       },
       {
         "id": "public:dd8835949051623270e5c72c",
@@ -365470,7 +365528,7 @@
         "subject": {
           "source_id": "glm-5.4",
           "name": "glm-5.4",
-          "model_id": null,
+          "model_id": "glm-5.4::default",
           "variant": null,
           "harness": null
         },
@@ -365486,7 +365544,8 @@
           "locator": "template_csv; source row 143; glm-5.4; field overall_score_100"
         },
         "protocol": "Score (0-100): average of all chapter scores plus the final scored piece across 14 rubric dimensions, with the forced poetry/metaphor criterion weighted 5x and a long-context degradation penalty applied; source row: {\"display_badges_stripped\":[\"eqbench's own renderer treats a leading * as the 'new model' badge, strips it and prefixes the display name with 🆕 (creative_writing.js / creative_writing_longform.js: startsWith('*') then replace(/^\\\\*/,'')); the stripped name is the identity the board builds its HuggingFace and per-model report links from.\"]}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names glm-5.4 and the board states no setting; the catalog has exactly one configuration, the default (glm-5.4::default)"
       },
       {
         "id": "public:672283f915bbdc956f4f104a",
@@ -365494,7 +365553,7 @@
         "subject": {
           "source_id": "thinkingmachines/Inkling-2-Mini",
           "name": "thinkingmachines/Inkling-2-Mini",
-          "model_id": null,
+          "model_id": "inkling-2-mini::default",
           "variant": null,
           "harness": null
         },
@@ -365510,7 +365569,8 @@
           "locator": "template_csv; source row 144; thinkingmachines/Inkling-2-Mini; field overall_score_100"
         },
         "protocol": "Score (0-100): average of all chapter scores plus the final scored piece across 14 rubric dimensions, with the forced poetry/metaphor criterion weighted 5x and a long-context degradation penalty applied; source row: {\"display_badges_stripped\":[\"eqbench's own renderer treats a leading * as the 'new model' badge, strips it and prefixes the display name with 🆕 (creative_writing.js / creative_writing_longform.js: startsWith('*') then replace(/^\\\\*/,'')); the stripped name is the identity the board builds its HuggingFace and per-model report links from.\"]}",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names inkling-2-mini and the board states no setting; the catalog has exactly one configuration, the default (inkling-2-mini::default)"
       },
       {
         "id": "public:e6e17b7d987f98afe5b8ec07",
@@ -371450,7 +371510,7 @@
         "subject": {
           "source_id": "google/gemini-2.5-pro",
           "name": "google/gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -371466,7 +371526,8 @@
           "locator": "csv; source row 47; google/gemini-2.5-pro; field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=9/9/2025; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:9aae34e192d1995139191cea",
@@ -402024,7 +402085,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::low",
           "variant": null,
           "harness": null
         },
@@ -402040,7 +402101,8 @@
           "locator": "csv; source row 1317; openai/gpt-6.1-sol (reasoning_effort=low); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low"
       },
       {
         "id": "public:ac0de0e5f9f4a800558d1f49",
@@ -402048,7 +402110,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -402064,7 +402126,8 @@
           "locator": "csv; source row 1318; openai/gpt-6.1-sol (reasoning_effort=medium); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium"
       },
       {
         "id": "public:25c713f09c6858d98253199a",
@@ -402072,7 +402135,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::high",
           "variant": null,
           "harness": null
         },
@@ -402088,7 +402151,8 @@
           "locator": "csv; source row 1319; openai/gpt-6.1-sol (reasoning_effort=high); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high"
       },
       {
         "id": "public:f46dc6bba26e91610c1e3ba4",
@@ -402096,7 +402160,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -402112,7 +402176,8 @@
           "locator": "csv; source row 1320; openai/gpt-6.1-sol (reasoning_effort=xhigh); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh"
       },
       {
         "id": "public:521d23d4fa7971bd677ac847",
@@ -402144,7 +402209,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
           "name": "openai/gpt-6-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::low",
           "variant": null,
           "harness": null
         },
@@ -402160,7 +402225,8 @@
           "locator": "csv; source row 1322; openai/gpt-6-sol (reasoning_effort=low); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low"
       },
       {
         "id": "public:3cecca3778a27199e4b1a781",
@@ -402168,7 +402234,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -402184,7 +402250,8 @@
           "locator": "csv; source row 1323; openai/gpt-6-sol (reasoning_effort=medium); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium"
       },
       {
         "id": "public:9f1181abb6c30ca402fabea1",
@@ -402192,7 +402259,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
           "name": "openai/gpt-6-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::high",
           "variant": null,
           "harness": null
         },
@@ -402208,7 +402275,8 @@
           "locator": "csv; source row 1324; openai/gpt-6-sol (reasoning_effort=high); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high"
       },
       {
         "id": "public:0d65a716c91a0377ca49ab83",
@@ -402216,7 +402284,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -402232,7 +402300,8 @@
           "locator": "csv; source row 1325; openai/gpt-6-sol (reasoning_effort=xhigh); field NatInt 💡"
         },
         "protocol": "NatInt 💡 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh"
       },
       {
         "id": "public:e54e499bda19930d1efd4171",
@@ -405798,7 +405867,7 @@
         "subject": {
           "source_id": "google/gemini-2.5-pro",
           "name": "google/gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -405814,7 +405883,8 @@
           "locator": "csv; source row 47; google/gemini-2.5-pro; field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=9/9/2025; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:da6c6f57ee4379f7ee21e830",
@@ -436372,7 +436442,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::low",
           "variant": null,
           "harness": null
         },
@@ -436388,7 +436458,8 @@
           "locator": "csv; source row 1317; openai/gpt-6.1-sol (reasoning_effort=low); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low"
       },
       {
         "id": "public:62e66b5fb95d6b962d70ba1d",
@@ -436396,7 +436467,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -436412,7 +436483,8 @@
           "locator": "csv; source row 1318; openai/gpt-6.1-sol (reasoning_effort=medium); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium"
       },
       {
         "id": "public:37c68b846a9bae0dc0777744",
@@ -436420,7 +436492,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::high",
           "variant": null,
           "harness": null
         },
@@ -436436,7 +436508,8 @@
           "locator": "csv; source row 1319; openai/gpt-6.1-sol (reasoning_effort=high); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high"
       },
       {
         "id": "public:ee000f9c206e66322abac132",
@@ -436444,7 +436517,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -436460,7 +436533,8 @@
           "locator": "csv; source row 1320; openai/gpt-6.1-sol (reasoning_effort=xhigh); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh"
       },
       {
         "id": "public:de9738ec3b1e1a5b7cd0979d",
@@ -436492,7 +436566,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
           "name": "openai/gpt-6-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::low",
           "variant": null,
           "harness": null
         },
@@ -436508,7 +436582,8 @@
           "locator": "csv; source row 1322; openai/gpt-6-sol (reasoning_effort=low); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low"
       },
       {
         "id": "public:fbe70ede20d98ad8a5fa052d",
@@ -436516,7 +436591,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -436532,7 +436607,8 @@
           "locator": "csv; source row 1323; openai/gpt-6-sol (reasoning_effort=medium); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium"
       },
       {
         "id": "public:f3710eae7808ffa3c4b7f7b5",
@@ -436540,7 +436616,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
           "name": "openai/gpt-6-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::high",
           "variant": null,
           "harness": null
         },
@@ -436556,7 +436632,8 @@
           "locator": "csv; source row 1324; openai/gpt-6-sol (reasoning_effort=high); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high"
       },
       {
         "id": "public:e8d27ed768dbeeac0ece8d83",
@@ -436564,7 +436641,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -436580,7 +436657,8 @@
           "locator": "csv; source row 1325; openai/gpt-6-sol (reasoning_effort=xhigh); field W/10 👍"
         },
         "protocol": "W/10 👍 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh"
       },
       {
         "id": "public:d241e4d734e9c93a259d5c2b",
@@ -440146,7 +440224,7 @@
         "subject": {
           "source_id": "google/gemini-2.5-pro",
           "name": "google/gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -440162,7 +440240,8 @@
           "locator": "csv; source row 47; google/gemini-2.5-pro; field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=9/9/2025; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:2f2ccff986628fb7a00e47b2",
@@ -469349,7 +469428,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::low",
           "variant": null,
           "harness": null
         },
@@ -469365,7 +469444,8 @@
           "locator": "csv; source row 1317; openai/gpt-6.1-sol (reasoning_effort=low); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low"
       },
       {
         "id": "public:816fe7b620057ca7abae5bbc",
@@ -469373,7 +469453,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -469389,7 +469469,8 @@
           "locator": "csv; source row 1318; openai/gpt-6.1-sol (reasoning_effort=medium); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium"
       },
       {
         "id": "public:88c0deb0a263a4aee018708d",
@@ -469397,7 +469478,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::high",
           "variant": null,
           "harness": null
         },
@@ -469413,7 +469494,8 @@
           "locator": "csv; source row 1319; openai/gpt-6.1-sol (reasoning_effort=high); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high"
       },
       {
         "id": "public:a9091bb2d95a5fbcc9c6b305",
@@ -469421,7 +469503,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -469437,7 +469519,8 @@
           "locator": "csv; source row 1320; openai/gpt-6.1-sol (reasoning_effort=xhigh); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh"
       },
       {
         "id": "public:db33f63439e25e768c4c51b8",
@@ -469469,7 +469552,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
           "name": "openai/gpt-6-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::low",
           "variant": null,
           "harness": null
         },
@@ -469485,7 +469568,8 @@
           "locator": "csv; source row 1322; openai/gpt-6-sol (reasoning_effort=low); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low"
       },
       {
         "id": "public:2baae7ee122d0b563e445933",
@@ -469493,7 +469577,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -469509,7 +469593,8 @@
           "locator": "csv; source row 1323; openai/gpt-6-sol (reasoning_effort=medium); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium"
       },
       {
         "id": "public:f1638332fec59811eb142487",
@@ -469517,7 +469602,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
           "name": "openai/gpt-6-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::high",
           "variant": null,
           "harness": null
         },
@@ -469533,7 +469618,8 @@
           "locator": "csv; source row 1324; openai/gpt-6-sol (reasoning_effort=high); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high"
       },
       {
         "id": "public:ef3bab125c6c655260ecb723",
@@ -469541,7 +469627,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -469557,7 +469643,8 @@
           "locator": "csv; source row 1325; openai/gpt-6-sol (reasoning_effort=xhigh); field Writing ✍️"
         },
         "protocol": "Writing ✍️ published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh"
       },
       {
         "id": "public:730c7eac59d04d2bdec140bc",
@@ -472931,7 +473018,7 @@
         "subject": {
           "source_id": "google/gemini-2.5-pro",
           "name": "google/gemini-2.5-pro",
-          "model_id": null,
+          "model_id": "gemini-2.5-pro::default",
           "variant": null,
           "harness": null
         },
@@ -472947,7 +473034,8 @@
           "locator": "csv; source row 47; google/gemini-2.5-pro; field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=9/9/2025; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label names gemini-2.5-pro without a setting; the catalog has exactly one configuration, the default (gemini-2.5-pro::default)"
       },
       {
         "id": "public:659c07afa964173819093d54",
@@ -503505,7 +503593,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=low)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::low",
           "variant": null,
           "harness": null
         },
@@ -503521,7 +503609,8 @@
           "locator": "csv; source row 1317; openai/gpt-6.1-sol (reasoning_effort=low); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting low; exact catalog configuration gpt-6.1-sol::low"
       },
       {
         "id": "public:d91385cbf5dc78e5d54e9685",
@@ -503529,7 +503618,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -503545,7 +503634,8 @@
           "locator": "csv; source row 1318; openai/gpt-6.1-sol (reasoning_effort=medium); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting medium; exact catalog configuration gpt-6.1-sol::medium"
       },
       {
         "id": "public:ba0e6022b8f2e9f16cfec8db",
@@ -503553,7 +503643,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=high)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::high",
           "variant": null,
           "harness": null
         },
@@ -503569,7 +503659,8 @@
           "locator": "csv; source row 1319; openai/gpt-6.1-sol (reasoning_effort=high); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting high; exact catalog configuration gpt-6.1-sol::high"
       },
       {
         "id": "public:830b7457de5732cc7c44b18c",
@@ -503577,7 +503668,7 @@
         "subject": {
           "source_id": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6.1-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6.1-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -503593,7 +503684,8 @@
           "locator": "csv; source row 1320; openai/gpt-6.1-sol (reasoning_effort=xhigh); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6.1-sol and setting xhigh; exact catalog configuration gpt-6.1-sol::xhigh"
       },
       {
         "id": "public:7226f24e0ac40d4d4b3df579",
@@ -503625,7 +503717,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=low)",
           "name": "openai/gpt-6-sol (reasoning_effort=low)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::low",
           "variant": null,
           "harness": null
         },
@@ -503641,7 +503733,8 @@
           "locator": "csv; source row 1322; openai/gpt-6-sol (reasoning_effort=low); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting low; exact catalog configuration gpt-6-sol::low"
       },
       {
         "id": "public:47ece9bd191ef59d7dbe5cd9",
@@ -503649,7 +503742,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=medium)",
           "name": "openai/gpt-6-sol (reasoning_effort=medium)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::medium",
           "variant": null,
           "harness": null
         },
@@ -503665,7 +503758,8 @@
           "locator": "csv; source row 1323; openai/gpt-6-sol (reasoning_effort=medium); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting medium; exact catalog configuration gpt-6-sol::medium"
       },
       {
         "id": "public:0baf39544a14a6c9125c20ec",
@@ -503673,7 +503767,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=high)",
           "name": "openai/gpt-6-sol (reasoning_effort=high)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::high",
           "variant": null,
           "harness": null
         },
@@ -503689,7 +503783,8 @@
           "locator": "csv; source row 1324; openai/gpt-6-sol (reasoning_effort=high); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting high; exact catalog configuration gpt-6-sol::high"
       },
       {
         "id": "public:c99190dbdcedc22107ab1653",
@@ -503697,7 +503792,7 @@
         "subject": {
           "source_id": "openai/gpt-6-sol (reasoning_effort=xhigh)",
           "name": "openai/gpt-6-sol (reasoning_effort=xhigh)",
-          "model_id": null,
+          "model_id": "gpt-6-sol::xhigh",
           "variant": null,
           "harness": null
         },
@@ -503713,7 +503808,8 @@
           "locator": "csv; source row 1325; openai/gpt-6-sol (reasoning_effort=xhigh); field UGI 🏆"
         },
         "protocol": "UGI 🏆 published composite; Prompt Template=; Test Date=10/2/2026; Model Link=; Is Thinking Model=True",
-        "comparison_key": null
+        "comparison_key": null,
+        "join_note": "Reviewed identity map 2026-12-24: label states model gpt-6-sol and setting xhigh; exact catalog configuration gpt-6-sol::xhigh"
       },
       {
         "id": "public:4f4e2fef318cf43ecae51936",
@@ -575796,14 +575892,14 @@
         "claude-opus-5.5::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 75,
-          "capability_available": 70,
-          "unknown": 245,
+          "available": 76,
+          "capability_available": 71,
+          "unknown": 244,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 55,
+          "measured": 56,
           "self_reported": 20
         },
         "gemini-4-carbon::medium": {
@@ -575822,14 +575918,14 @@
         "claude-opus-5.5::xhigh": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 25,
-          "capability_available": 21,
-          "unknown": 295,
+          "available": 26,
+          "capability_available": 22,
+          "unknown": 294,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 20,
+          "measured": 21,
           "self_reported": 5
         },
         "gpt-6-astra::max": {
@@ -575874,27 +575970,27 @@
         "gpt-6.1-sol::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 2,
-          "capability_available": 2,
-          "unknown": 318,
+          "available": 3,
+          "capability_available": 3,
+          "unknown": 317,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 2,
+          "measured": 3,
           "self_reported": 0
         },
         "claude-sonnet-5.5::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 2,
-          "capability_available": 2,
-          "unknown": 318,
+          "available": 3,
+          "capability_available": 3,
+          "unknown": 317,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 2,
+          "measured": 3,
           "self_reported": 0
         },
         "gemini-4-carbon::low": {
@@ -575913,14 +576009,14 @@
         "gpt-6.1-sol::xhigh": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 5,
+          "capability_available": 5,
+          "unknown": 315,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 5,
           "self_reported": 0
         },
         "claude-opus-5.5::high": {
@@ -575952,14 +576048,14 @@
         "gpt-6.1-terra::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 2,
-          "capability_available": 2,
-          "unknown": 318,
+          "available": 3,
+          "capability_available": 3,
+          "unknown": 317,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 2,
+          "measured": 3,
           "self_reported": 0
         },
         "gemini-4-argon::high": {
@@ -575978,14 +576074,14 @@
         "gpt-6.1-sol::high": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 5,
+          "capability_available": 5,
+          "unknown": 315,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 5,
           "self_reported": 0
         },
         "muse-wonder-full::max": {
@@ -576017,14 +576113,14 @@
         "claude-sonnet-5.5::xhigh": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 1,
+          "capability_available": 1,
+          "unknown": 319,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 1,
           "self_reported": 0
         },
         "claude-fable-5.1::max": {
@@ -576043,14 +576139,14 @@
         "claude-opus-5.5::medium": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 20,
-          "capability_available": 16,
-          "unknown": 300,
+          "available": 21,
+          "capability_available": 17,
+          "unknown": 299,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 15,
+          "measured": 16,
           "self_reported": 5
         },
         "claude-fable-5.1::high": {
@@ -576082,40 +576178,40 @@
         "gpt-6.1-sol::medium": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 5,
+          "capability_available": 5,
+          "unknown": 315,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 5,
           "self_reported": 0
         },
         "gpt-6.1-terra::xhigh": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 1,
-          "capability_available": 1,
-          "unknown": 319,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 1,
+          "measured": 2,
           "self_reported": 0
         },
         "gpt-6-sol::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 54,
-          "capability_available": 45,
-          "unknown": 266,
+          "available": 55,
+          "capability_available": 46,
+          "unknown": 265,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 42,
+          "measured": 43,
           "self_reported": 12
         },
         "muse-wonder::max": {
@@ -576160,6 +576256,19 @@
         "gpt-6.1-terra::high": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
+          "not_tested": 0,
+          "not_published": 0,
+          "source_unreachable": 0,
+          "contested": 0,
+          "measured": 2,
+          "self_reported": 0
+        },
+        "claude-sonnet-5.5::high": {
+          "total_benchmarks": 320,
+          "total_capability_benchmarks": 301,
           "available": 1,
           "capability_available": 1,
           "unknown": 319,
@@ -576168,19 +576277,6 @@
           "source_unreachable": 0,
           "contested": 0,
           "measured": 1,
-          "self_reported": 0
-        },
-        "claude-sonnet-5.5::high": {
-          "total_benchmarks": 320,
-          "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
-          "not_tested": 0,
-          "not_published": 0,
-          "source_unreachable": 0,
-          "contested": 0,
-          "measured": 0,
           "self_reported": 0
         },
         "claude-fable-5.1::low": {
@@ -576199,14 +576295,14 @@
         "gpt-6.1-terra::medium": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 1,
-          "capability_available": 1,
-          "unknown": 319,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 1,
+          "measured": 2,
           "self_reported": 0
         },
         "muse-spark-1.3::max": {
@@ -576264,27 +576360,27 @@
         "gpt-6.1-sol::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 5,
+          "capability_available": 5,
+          "unknown": 315,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 5,
           "self_reported": 0
         },
         "claude-opus-5.5::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 19,
-          "capability_available": 15,
-          "unknown": 301,
+          "available": 20,
+          "capability_available": 16,
+          "unknown": 300,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 14,
+          "measured": 15,
           "self_reported": 5
         },
         "claude-haiku-5.5::xhigh": {
@@ -576381,14 +576477,14 @@
         "claude-sonnet-5.5::medium": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 1,
-          "capability_available": 1,
-          "unknown": 319,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 1,
+          "measured": 2,
           "self_reported": 0
         },
         "gpt-6.1-terra::non-reasoning": {
@@ -576433,14 +576529,14 @@
         "claude-haiku-5.5::high": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 1,
+          "capability_available": 1,
+          "unknown": 319,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 1,
           "self_reported": 0
         },
         "ling-3.1-flash-1019::default": {
@@ -576459,14 +576555,14 @@
         "gpt-6.1-terra::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 1,
-          "capability_available": 1,
-          "unknown": 319,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 1,
+          "measured": 2,
           "self_reported": 0
         },
         "minimax-m3.1-flash::default": {
@@ -576511,14 +576607,14 @@
         "gpt-6-luna::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 53,
-          "capability_available": 44,
-          "unknown": 267,
+          "available": 54,
+          "capability_available": 45,
+          "unknown": 266,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 41,
+          "measured": 42,
           "self_reported": 12
         },
         "glm-5.3-flash::default": {
@@ -576563,14 +576659,14 @@
         "claude-sonnet-5.5::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 1,
+          "capability_available": 1,
+          "unknown": 319,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 1,
           "self_reported": 0
         },
         "mistral-large-4-preview::default": {
@@ -576615,14 +576711,14 @@
         "gpt-6-luna::xhigh": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 28,
-          "capability_available": 20,
-          "unknown": 292,
+          "available": 29,
+          "capability_available": 21,
+          "unknown": 291,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 16,
+          "measured": 17,
           "self_reported": 12
         },
         "mistral-large-4::medium": {
@@ -576680,14 +576776,14 @@
         "gpt-6-luna::high": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 24,
-          "capability_available": 16,
-          "unknown": 296,
+          "available": 25,
+          "capability_available": 17,
+          "unknown": 295,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 12,
+          "measured": 13,
           "self_reported": 12
         },
         "nanbeige4.3-33b::default": {
@@ -576732,14 +576828,14 @@
         "claude-haiku-5.5::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 1,
+          "capability_available": 1,
+          "unknown": 319,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 1,
           "self_reported": 0
         },
         "deepseek-v4.1-flash-1017::non-reasoning": {
@@ -576758,14 +576854,14 @@
         "gpt-6-luna::medium": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 26,
-          "capability_available": 18,
-          "unknown": 294,
+          "available": 27,
+          "capability_available": 19,
+          "unknown": 293,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 14,
+          "measured": 15,
           "self_reported": 12
         },
         "k2-horizon-375b-a23b::default": {
@@ -576914,14 +577010,14 @@
         "gpt-6-luna::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 24,
-          "capability_available": 16,
-          "unknown": 296,
+          "available": 25,
+          "capability_available": 17,
+          "unknown": 295,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 12,
+          "measured": 13,
           "self_reported": 12
         },
         "gpt-6-luna::non-reasoning": {
@@ -578825,14 +578921,14 @@
         "gemini-2.5-pro::default": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 20,
-          "capability_available": 20,
-          "unknown": 299,
+          "available": 30,
+          "capability_available": 30,
+          "unknown": 289,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 1,
-          "measured": 20,
+          "measured": 30,
           "self_reported": 0
         },
         "gemini-2.5-pro-preview-mar-25::default": {
@@ -580476,40 +580572,40 @@
         "gpt-6-sol::high": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 22,
-          "capability_available": 14,
-          "unknown": 298,
+          "available": 27,
+          "capability_available": 19,
+          "unknown": 293,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 10,
+          "measured": 15,
           "self_reported": 12
         },
         "gpt-6-sol::low": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 22,
-          "capability_available": 14,
-          "unknown": 298,
+          "available": 27,
+          "capability_available": 19,
+          "unknown": 293,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 10,
+          "measured": 15,
           "self_reported": 12
         },
         "gpt-6-sol::medium": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 24,
-          "capability_available": 16,
-          "unknown": 296,
+          "available": 28,
+          "capability_available": 20,
+          "unknown": 292,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 12,
+          "measured": 16,
           "self_reported": 12
         },
         "gpt-6-sol::non-reasoning": {
@@ -580528,14 +580624,14 @@
         "gpt-6-sol::xhigh": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 26,
-          "capability_available": 18,
-          "unknown": 294,
+          "available": 31,
+          "capability_available": 23,
+          "unknown": 289,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 14,
+          "measured": 19,
           "self_reported": 12
         },
         "gpt-oss-120b::high": {
@@ -585469,14 +585565,14 @@
         "glm-5.3-flash::max": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 5,
-          "capability_available": 3,
-          "unknown": 315,
+          "available": 25,
+          "capability_available": 21,
+          "unknown": 295,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 5,
+          "measured": 25,
           "self_reported": 0
         },
         "muse-ember-1.1::default": {
@@ -586366,14 +586462,14 @@
         "glm-5.4::default": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 2,
           "self_reported": 0
         },
         "inkling-2-small::default": {
@@ -586626,14 +586722,14 @@
         "inkling-2-mini::default": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 1,
-          "capability_available": 1,
-          "unknown": 319,
+          "available": 2,
+          "capability_available": 2,
+          "unknown": 318,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 1,
+          "measured": 2,
           "self_reported": 0
         },
         "daisyrose-27b::default": {
@@ -588849,14 +588945,14 @@
         "ergo::default": {
           "total_benchmarks": 320,
           "total_capability_benchmarks": 301,
-          "available": 0,
-          "capability_available": 0,
-          "unknown": 320,
+          "available": 1,
+          "capability_available": 1,
+          "unknown": 319,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 0,
+          "measured": 1,
           "self_reported": 0
         },
         "qwen3.8-27b-uncensored::default": {
@@ -589410,29 +589506,29 @@
         },
         "apprenticebench-api-cost::snapshot-2026-09-14": {
           "total_models": 1014,
-          "available": 19,
-          "unknown": 995,
+          "available": 20,
+          "unknown": 994,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 19,
+          "measured": 20,
           "self_reported": 0,
           "observations": 27,
-          "unmatched_observations": 8
+          "unmatched_observations": 7
         },
         "apprenticebench-api::snapshot-2026-09-14": {
           "total_models": 1014,
-          "available": 19,
-          "unknown": 995,
+          "available": 20,
+          "unknown": 994,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 19,
+          "measured": 20,
           "self_reported": 0,
           "observations": 27,
-          "unmatched_observations": 8
+          "unmatched_observations": 7
         },
         "apprenticebench-cua-cost::snapshot-2026-09-14": {
           "total_models": 1014,
@@ -589566,29 +589662,29 @@
         },
         "chess-puzzles::snapshot-2026-09-18": {
           "total_models": 1014,
-          "available": 59,
-          "unknown": 955,
+          "available": 61,
+          "unknown": 953,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 59,
+          "measured": 61,
           "self_reported": 0,
           "observations": 224,
-          "unmatched_observations": 165
+          "unmatched_observations": 163
         },
         "context-arena-mrcr-v2::8-needle": {
           "total_models": 1014,
-          "available": 48,
-          "unknown": 966,
+          "available": 49,
+          "unknown": 965,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 48,
+          "measured": 49,
           "self_reported": 0,
           "observations": 183,
-          "unmatched_observations": 135
+          "unmatched_observations": 134
         },
         "critpt::snapshot-2026-09-10": {
           "total_models": 1014,
@@ -589878,16 +589974,16 @@
         },
         "deepswe::snapshot-2026-09-15": {
           "total_models": 1014,
-          "available": 64,
-          "unknown": 950,
+          "available": 65,
+          "unknown": 949,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 63,
+          "measured": 64,
           "self_reported": 0,
           "observations": 70,
-          "unmatched_observations": 6,
+          "unmatched_observations": 5,
           "preliminary": 1
         },
         "ebr-bench::snapshot-2026-09-18": {
@@ -589905,29 +590001,29 @@
         },
         "epoch-gpqa-diamond::snapshot-2026-09-18": {
           "total_models": 1014,
-          "available": 63,
-          "unknown": 951,
+          "available": 65,
+          "unknown": 949,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 63,
+          "measured": 65,
           "self_reported": 0,
           "observations": 313,
-          "unmatched_observations": 250
+          "unmatched_observations": 248
         },
         "epoch-swe-bench-verified::snapshot-2026-09-18": {
           "total_models": 1014,
-          "available": 9,
-          "unknown": 1005,
+          "available": 10,
+          "unknown": 1004,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 9,
+          "measured": 10,
           "self_reported": 0,
           "observations": 35,
-          "unmatched_observations": 26
+          "unmatched_observations": 25
         },
         "eq-bench::4": {
           "total_models": 1014,
@@ -589944,16 +590040,16 @@
         },
         "eqbench-creative-writing::3": {
           "total_models": 1014,
-          "available": 44,
-          "unknown": 970,
+          "available": 46,
+          "unknown": 968,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 44,
+          "measured": 46,
           "self_reported": 0,
           "observations": 149,
-          "unmatched_observations": 105
+          "unmatched_observations": 103
         },
         "eqbench-judgemark::4": {
           "total_models": 1014,
@@ -589970,16 +590066,16 @@
         },
         "eqbench-longform-writing::v1.11": {
           "total_models": 1014,
-          "available": 38,
-          "unknown": 976,
+          "available": 40,
+          "unknown": 974,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 38,
+          "measured": 40,
           "self_reported": 0,
           "observations": 146,
-          "unmatched_observations": 108
+          "unmatched_observations": 106
         },
         "eqbench-slop-score::snapshot-2026-09-10": {
           "total_models": 1014,
@@ -590022,29 +590118,29 @@
         },
         "frontiermath-tier-4::v2": {
           "total_models": 1014,
-          "available": 35,
-          "unknown": 979,
+          "available": 37,
+          "unknown": 977,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 35,
+          "measured": 37,
           "self_reported": 0,
           "observations": 64,
-          "unmatched_observations": 29
+          "unmatched_observations": 27
         },
         "frontiermath-tiers-1-3::v2": {
           "total_models": 1014,
-          "available": 36,
-          "unknown": 978,
+          "available": 38,
+          "unknown": 976,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 36,
+          "measured": 38,
           "self_reported": 0,
           "observations": 108,
-          "unmatched_observations": 72
+          "unmatched_observations": 70
         },
         "frontierswe::2": {
           "total_models": 1014,
@@ -590412,16 +590508,16 @@
         },
         "mystery-game-puzzles::snapshot-2026-09-18": {
           "total_models": 1014,
-          "available": 38,
-          "unknown": 976,
+          "available": 39,
+          "unknown": 975,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 38,
+          "measured": 39,
           "self_reported": 0,
           "observations": 129,
-          "unmatched_observations": 91
+          "unmatched_observations": 90
         },
         "openrouter-gpqa-diamond-cost::snapshot-2026-09-15": {
           "total_models": 1014,
@@ -591504,29 +591600,29 @@
         },
         "toolathlon-verified::2026-06-30": {
           "total_models": 1014,
-          "available": 17,
-          "unknown": 997,
+          "available": 18,
+          "unknown": 996,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 17,
+          "measured": 18,
           "self_reported": 0,
           "observations": 25,
-          "unmatched_observations": 8
+          "unmatched_observations": 7
         },
         "toolathlon::pre-verified": {
           "total_models": 1014,
-          "available": 12,
-          "unknown": 1002,
+          "available": 13,
+          "unknown": 1001,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 12,
+          "measured": 13,
           "self_reported": 0,
           "observations": 36,
-          "unmatched_observations": 24
+          "unmatched_observations": 23
         },
         "towards-ai-editorial-writing::snapshot-2026-09-10": {
           "total_models": 1014,
@@ -591543,55 +591639,55 @@
         },
         "ugi-natint::snapshot-2026-09-10": {
           "total_models": 1014,
-          "available": 100,
-          "unknown": 914,
+          "available": 109,
+          "unknown": 905,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 100,
+          "measured": 109,
           "self_reported": 0,
           "observations": 1427,
-          "unmatched_observations": 1327
+          "unmatched_observations": 1318
         },
         "ugi-willingness::snapshot-2026-09-10": {
           "total_models": 1014,
-          "available": 100,
-          "unknown": 914,
+          "available": 109,
+          "unknown": 905,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 100,
+          "measured": 109,
           "self_reported": 0,
           "observations": 1427,
-          "unmatched_observations": 1327
+          "unmatched_observations": 1318
         },
         "ugi-writing::snapshot-2026-09-10": {
           "total_models": 1014,
-          "available": 97,
-          "unknown": 917,
+          "available": 106,
+          "unknown": 908,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 97,
+          "measured": 106,
           "self_reported": 0,
           "observations": 1362,
-          "unmatched_observations": 1265
+          "unmatched_observations": 1256
         },
         "ugi::snapshot-2026-09-10": {
           "total_models": 1014,
-          "available": 100,
-          "unknown": 914,
+          "available": 109,
+          "unknown": 905,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 100,
+          "measured": 109,
           "self_reported": 0,
           "observations": 1427,
-          "unmatched_observations": 1327
+          "unmatched_observations": 1318
         },
         "vals-index-code-migration::2": {
           "total_models": 1014,
@@ -591608,83 +591704,31 @@
         },
         "vals-index-cost::2": {
           "total_models": 1014,
-          "available": 37,
-          "unknown": 977,
+          "available": 38,
+          "unknown": 976,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 37,
+          "measured": 38,
           "self_reported": 0,
           "observations": 64,
-          "unmatched_observations": 27
+          "unmatched_observations": 26
         },
         "vals-index-emb::2": {
           "total_models": 1014,
-          "available": 39,
-          "unknown": 975,
+          "available": 40,
+          "unknown": 974,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 39,
+          "measured": 40,
           "self_reported": 0,
           "observations": 65,
-          "unmatched_observations": 26
+          "unmatched_observations": 25
         },
         "vals-index-finance-agent::2": {
-          "total_models": 1014,
-          "available": 37,
-          "unknown": 977,
-          "not_tested": 0,
-          "not_published": 0,
-          "source_unreachable": 0,
-          "contested": 0,
-          "measured": 37,
-          "self_reported": 0,
-          "observations": 65,
-          "unmatched_observations": 28
-        },
-        "vals-index-hlab::2": {
-          "total_models": 1014,
-          "available": 39,
-          "unknown": 975,
-          "not_tested": 0,
-          "not_published": 0,
-          "source_unreachable": 0,
-          "contested": 0,
-          "measured": 39,
-          "self_reported": 0,
-          "observations": 65,
-          "unmatched_observations": 26
-        },
-        "vals-index-legal-research::2": {
-          "total_models": 1014,
-          "available": 39,
-          "unknown": 975,
-          "not_tested": 0,
-          "not_published": 0,
-          "source_unreachable": 0,
-          "contested": 0,
-          "measured": 39,
-          "self_reported": 0,
-          "observations": 65,
-          "unmatched_observations": 26
-        },
-        "vals-index-terminal-bench-2.1::2": {
-          "total_models": 1014,
-          "available": 37,
-          "unknown": 977,
-          "not_tested": 0,
-          "not_published": 0,
-          "source_unreachable": 0,
-          "contested": 0,
-          "measured": 37,
-          "self_reported": 0,
-          "observations": 65,
-          "unmatched_observations": 28
-        },
-        "vals-index-vibe-code-bench::2": {
           "total_models": 1014,
           "available": 38,
           "unknown": 976,
@@ -591697,18 +591741,70 @@
           "observations": 65,
           "unmatched_observations": 27
         },
-        "vals-index::2": {
+        "vals-index-hlab::2": {
           "total_models": 1014,
-          "available": 37,
-          "unknown": 977,
+          "available": 40,
+          "unknown": 974,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 37,
+          "measured": 40,
           "self_reported": 0,
           "observations": 65,
-          "unmatched_observations": 28
+          "unmatched_observations": 25
+        },
+        "vals-index-legal-research::2": {
+          "total_models": 1014,
+          "available": 40,
+          "unknown": 974,
+          "not_tested": 0,
+          "not_published": 0,
+          "source_unreachable": 0,
+          "contested": 0,
+          "measured": 40,
+          "self_reported": 0,
+          "observations": 65,
+          "unmatched_observations": 25
+        },
+        "vals-index-terminal-bench-2.1::2": {
+          "total_models": 1014,
+          "available": 38,
+          "unknown": 976,
+          "not_tested": 0,
+          "not_published": 0,
+          "source_unreachable": 0,
+          "contested": 0,
+          "measured": 38,
+          "self_reported": 0,
+          "observations": 65,
+          "unmatched_observations": 27
+        },
+        "vals-index-vibe-code-bench::2": {
+          "total_models": 1014,
+          "available": 39,
+          "unknown": 975,
+          "not_tested": 0,
+          "not_published": 0,
+          "source_unreachable": 0,
+          "contested": 0,
+          "measured": 39,
+          "self_reported": 0,
+          "observations": 65,
+          "unmatched_observations": 26
+        },
+        "vals-index::2": {
+          "total_models": 1014,
+          "available": 38,
+          "unknown": 976,
+          "not_tested": 0,
+          "not_published": 0,
+          "source_unreachable": 0,
+          "contested": 0,
+          "measured": 38,
+          "self_reported": 0,
+          "observations": 65,
+          "unmatched_observations": 27
         },
         "vending-bench::2": {
           "total_models": 1014,
@@ -591725,16 +591821,16 @@
         },
         "vulcanbench-frontier::4": {
           "total_models": 1014,
-          "available": 28,
-          "unknown": 986,
+          "available": 58,
+          "unknown": 956,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 28,
+          "measured": 58,
           "self_reported": 0,
           "observations": 58,
-          "unmatched_observations": 30
+          "unmatched_observations": 0
         },
         "weirdml::2": {
           "total_models": 1014,
@@ -592076,29 +592172,29 @@
         },
         "surge-chartography::100-tasks": {
           "total_models": 1014,
-          "available": 46,
-          "unknown": 968,
+          "available": 47,
+          "unknown": 967,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 46,
+          "measured": 47,
           "self_reported": 0,
           "observations": 70,
-          "unmatched_observations": 24
+          "unmatched_observations": 23
         },
         "surge-gdp-pdf::100-tasks": {
           "total_models": 1014,
-          "available": 36,
-          "unknown": 978,
+          "available": 37,
+          "unknown": 977,
           "not_tested": 0,
           "not_published": 0,
           "source_unreachable": 0,
           "contested": 0,
-          "measured": 36,
+          "measured": 37,
           "self_reported": 0,
           "observations": 53,
-          "unmatched_observations": 17
+          "unmatched_observations": 16
         },
         "interfaze-sob::text-image-audio": {
           "total_models": 1014,
@@ -1044389,7 +1044485,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1045648,7 +1045744,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1046254,7 +1046350,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1048682,7 +1048778,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1050305,7 +1050401,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1052055,7 +1052151,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1057850,7 +1057946,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1062502,7 +1062598,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1067640,7 +1067736,7 @@
           "notes": ""
         }
       },
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
@@ -1204050,7 +1204146,7 @@
       ],
       "designarena": {},
       "copilot": null,
-      "has_benchmark": false,
+      "has_benchmark": true,
       "has_pricing": true,
       "token_efficiency": {
         "input_output_ratio": {
