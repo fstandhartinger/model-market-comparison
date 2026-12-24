@@ -7583,6 +7583,61 @@
           "quant": "bf16"
         }
       },
+      "gs1-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-9B/blob/76c52a519d9810749a5a5b109669fca350007924/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares GS1Model (model_type gs1, 8.83B parameters with vision tower, float32 text and head weights with bfloat16 head compute and autocast, 24 causal linear-attention + 8 segmented bidirectional full-attention layers, 2-layer 16-head cross-attention decision head, identity calibration, max_context 32,768)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-9B/blob/76c52a519d9810749a5a5b109669fca350007924/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0, name Qwen/Qwen3.5-9B as the base model (Apache-2.0), and describe a hybrid causal linear-attention / segmented bidirectional full-attention model with a native cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "gs1-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-4B/blob/4b1d01425ec498181f94ce7d5bda637e7c22a3ee/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares GS1Model (model_type gs1, 4.70B parameters with vision tower, float32 text and head weights with bfloat16 head compute and autocast, 24 causal linear-attention + 8 segmented bidirectional full-attention layers, 2-layer cross-attention decision head, identity calibration, max_context 65,536)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-4B/blob/4b1d01425ec498181f94ce7d5bda637e7c22a3ee/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0, name Qwen/Qwen3.5-4B as the base model (Apache-2.0), and describe a hybrid causal linear-attention / segmented bidirectional full-attention model with a native cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "cue-reflex-4b-v0.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/oidlabs/cue-reflex-4B/blob/c533086871c4d07b53bcc58f3a88fdf06efa72b5/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0 for the PEFT LoRA adapter (r=32, alpha=64, unmerged in FP32) and runtime code on Apache-2.0 base google/gemma-4-E4B-it (BF16), with single-forward letter readout and shipped inference_config.json (v0.4.0)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B active",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
