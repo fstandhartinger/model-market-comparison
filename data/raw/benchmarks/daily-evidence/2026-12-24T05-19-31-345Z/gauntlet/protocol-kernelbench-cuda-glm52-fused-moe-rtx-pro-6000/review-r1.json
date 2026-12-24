@@ -1,0 +1,18 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+"artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+"round": 1,
+"verdict": "pass",
+"coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+"errors_found": 0,
+"findings": [],
+"fixed": [],
+"uncertainties": [
+"Row id kernelbench-cuda-glm52-fused-moe::rtx-pro-6000: notes cite problem 04 cells (muse/muse-spark-1.3 [ultra] 0.2056 'bug', Opus 5 196.10% on 04) that cannot be verified from the packet, since problem 04 was retired 2026-11-09 (SPEC.md; SOURCE 5 excluded entries) and the current leaderboard.json carries only problems 01-03. These are context notes, not scored row values, so not treated as errors.",
+"c1: SOURCE 7 scale summary (35 finite values, lowest 4.11, highest 12.45) is consistent with the row's unit 'percent of roofline' (peak_fraction x100) and range [0,null] (unbounded upper never contradicted). The summary's count/maximum do not match the full SOURCE 2 payload (which shows values like 1.9191 and >35 finite peak_fraction cells); per the criteria the summary is admissible only for the unit/range scale judgement, so this discrepancy is noted as a limitation of the summary, not a row error.",
+"c2: 'version_status: published' — the maintainer publishes the board under the hardware identity 'RTX PRO 6000' (kernelbench.com/cuda tab; leaderboard hardware.name) and a schema_version 1 / environment v2_containerized, but no explicit release-identifier field named for the board. I read the published hardware/board identity as the identifier the row's version 'rtx-rtx-pro-6000' copies; the text does not contradict the field.",
+"Naming: SPEC.md calls problem 01 'GLM-5.3 Fused MoE' while the problem id and artifact use glm52/GLM-5.2; the sources themselves are internally inconsistent on this label. The row's description (GLM-5.2, 256+shared, top-8, CUDA-only) matches the problem id and SPEC's language-gate rules.",
+"Owner-side hash verification of row sha256 69efa0288e2ba57f087fce1facaca9407a3cd212674650211765da1900754695 and transport/qualification checks are outside my executable scope; treated as owner-executed per packet design."
+],
+"missing_evidence": []
+}

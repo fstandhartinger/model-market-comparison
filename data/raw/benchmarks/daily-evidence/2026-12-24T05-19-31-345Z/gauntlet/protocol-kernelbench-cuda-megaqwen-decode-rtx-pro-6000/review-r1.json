@@ -1,0 +1,16 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+"artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{"id": "f1", "severity": "major", "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000 version_guard and scoring.notes", "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck'; notes discuss problem 04 cells (muse 'bug' 0.2056 on 04, deepseek-claude reward_hack on 04, Opus 5 196.10% on 04). SOURCE 3 (SPEC.md, updated 2026-11-09) states 'Problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09' and the 'deck stays at three since 2026-11-09'; SOURCE 2 leaderboard.json 'problems' lists exactly three problems and SOURCE 5 marks all 04 runs 'problem 04 retired 2026-11-09'. The row's task-set description contradicts the current protocol.", "repair": "Update version_guard to reference the current three-problem deck and remove or explicitly mark the problem-04 notes as historical (pre-2026-11-09) context."},
+{"id": "f2", "severity": "major", "location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000 version/version_status", "evidence": "Row claims version_status 'published' with version 'rtx-pro-6000'. Per c2, 'published' requires the maintainer to publish a release identifier for this board that the version copies. No supplied source publishes a release identifier: SOURCE 2 gives schema_version 1 / environment v2_containerized, SOURCE 3 has no board release identifier, and 'rtx-pro-6000' is a hardware label, not a maintainer release identifier. The page publishes no release identifier, which supports 'snapshot'.", "repair": "Change version_status to 'snapshot' and set version to a dated snapshot identity (snapshot-<capture date>), or supply maintainer evidence of a release identifier."}
+],
+"fixed": [],
+"uncertainties": ["SOURCE 7's scale summary (36 finite values, min 0.97, max 19.2) does not numerically match the raw peak_fraction values in the SOURCE 2 excerpt (0.0097–0.192); however, under c1 the row's unbounded range [0,null] and percent unit are not contradicted on either scale, so no finding is raised. Row values themselves are not re-derived per model here because the artifact stores a geomean across a shape sweep rather than per-cell values; per-cell cross-checks in notes (kinetic 0.0622 suspect on 03) match SOURCE 2.", "The owner's hash, transport and qualification checks were not executed by me; the owner-computed row sha256 was taken as binding.", "Notes reference SPEC.md ceiling definitions for 01/02/04; only the 03 definition (decode-only tok/s at ctx {2k,8k,32k,128k}) is directly quoted by SOURCE 3 and matches."],
+"missing_evidence": [],
+"verdict_note": ""
+}

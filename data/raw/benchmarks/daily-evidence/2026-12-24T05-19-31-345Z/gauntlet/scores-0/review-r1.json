@@ -1,0 +1,19 @@
+{
+"artifact_id": "scores-0",
+"artifact_sha256": "59e2dc5cf0674ff3f86e4fe8da03b4fcda487343e273abe4113c0102fa666bd2",
+"round": 1,
+"verdict": "pass",
+"coverage_checked": ["public:1b25f77279a0242d3346d242", "public:818c9efd667357854d367995", "c1"],
+"errors_found": 0,
+"findings": [],
+"fixed": [],
+"uncertainties": [
+"Owner hash verification of the artifact file and row SHAs, and transport/qualification checks, were not executable by this read-only reviewer; the owner separately executes them.",
+"Primary evidence is presented as exact projections of the hash-verified complete response (sha256 2ed504615151d15494e6... matches the artifact's cited source sha256); unrelated response fields were not required for comparison of the supplied fields.",
+"SOURCE 3 and SOURCE 4 are generated run summaries, not maintainer text; they were used only as corroborating context about board activity and value scale (max 94.9, consistent with 93.1 and 88.9), never as numeric evidence for the rows.",
+"harness and variant are null in both rows; the primary evidence publishes no harness/effort metadata beyond the board protocol text, which the artifact transcribes verbatim, so no effort/harness claim is being verified.",
+"published_at is null in both rows while the native rows show dateAdded 2026-12-21; the artifact makes no published-date claim, so this was treated as an optional field, not a mismatch.",
+"SOURCE 2 (landing page) names 'Claude Fable' at 81.9% in narrative text; it is stale marketing copy and was not used to evaluate the two candidate rows."
+],
+"missing_evidence": []
+}

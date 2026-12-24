@@ -1,0 +1,20 @@
+{
+"artifact_id": "protocol-researchclawbench-40-tasks",
+"artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{"id": "f1", "severity": "major", "location": "row researchclawbench::40-tasks, field version_status", "evidence": "Row claims version_status='published' with version='40-tasks'. Criterion c2 requires 'published' to mean the maintainer publishes a release identifier for the board that the version copies. Neither the protocol page (SOURCE 1), README (SOURCE 3) nor any source publishes a release identifier such as '40-tasks'; the README only states '40 tasks across 10 scientific domains' (badge Tasks-40, 2026-03-19 news) with no release identifier for the board. Per c2, a page publishing no release identifier supports 'snapshot', and the packet does not show the maintainer publishing one.", "repair": "Change version_status to 'snapshot' (version as dated identity snapshot-<date> freezing the observed methodology), or supply primary evidence that the maintainer publishes a release identifier that '40-tasks' copies."},
+{"id": "f2", "severity": "minor", "location": "row researchclawbench::40-tasks, scoring.notes", "evidence": "Notes state coverage '33 to 40 of 40 on 2026-09-21'. No packet source supports that date or those figures: SOURCE 3 news mentions '33 retained tasks' for jiutian-DeepInsight on 2026-10-28, and 2026-09-21 does not appear in any source. The claim is unverifiable from supplied evidence.", "repair": "Remove or correct the dated coverage claim, or cite the primary source that establishes the 2026-09-21 coverage figures."}
+],
+"fixed": [],
+"uncertainties": [
+"Could not recompute row/file SHA-256 hashes or execute transport/qualification checks; owner executes those. Producer receipt shows matching model identity only.",
+"SOURCE 1 excerpt does not show the leaderboard table contents or the Pass@1/Pass@5 view defaults; the notes' claim that Pass@1 is the page default and Pass@5 takes the best of five attempts is consistent with SOURCE 3 (Pass@5 added 2026-07-01) but the default-view detail is not directly verifiable from the excerpt.",
+"Unit 'points' and range [0,100]: SOURCE 5 summary shows 21 served values spanning 12.41 to 21.12, all within the stated 0-100 range and consistent with the page's '50 = matches original paper, 100 = surpasses it' scale; no contradiction found.",
+"Status 'active' is supported by SOURCE 4 (10 changed model-row values today) and README news of ongoing updates; judged only for liveness per c2."
+],
+"missing_evidence": []
+}

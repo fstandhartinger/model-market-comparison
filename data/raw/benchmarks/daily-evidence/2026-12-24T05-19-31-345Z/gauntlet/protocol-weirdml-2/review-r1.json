@@ -1,0 +1,21 @@
+{
+"artifact_id": "protocol-weirdml-2",
+"artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["weirdml::2", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{"id": "F1", "severity": "blocker", "location": "weirdml::2 .version/.scoring.metric/.description vs SOURCE 1", "evidence": "Row claims version '2', metric 'Average Max Accuracy ... across the 5 iterations per run, averaged over all 17 tasks'. SOURCE 1 (current protocol page) publishes 'WeirdML v3' with '11 complex hand-made tasks' and an entirely different scoring rule: '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value', over '15 configurations'. v2 appears only as a 'Previous versions' link. Per c1, a changed task set and scoring cannot silently reuse the existing identity; the excerpt does not establish that the served avg_acc payload belongs to v2 or that the v2 metric text is current.", "repair": "Either re-identify the row to the current v3 protocol (version, task count, metric, scoring text) or mark the v2 row as no longer current per the revised evidence; in either case do not assert the 17-task max-accuracy metric against the currently published board."},
+{"id": "F2", "severity": "major", "location": "weirdml::2 .status/.version_status/.superseded_by vs SOURCE 1 and c2", "evidence": "Row states status 'active', version_status 'published', superseded_by null. SOURCE 1 shows the maintainer's current page promoting v3 with v2 listed only as a previous version; c1/c2 note that a changed release version cannot silently reuse the existing identity. The excerpt neither shows a v2 protocol page still being reported nor names a successor registry id, so 'active' for v2 cannot be settled from this packet; the SOURCE 2 activity summary is for the served payload of 'this board' but does not establish which protocol version it belongs to.", "repair": "Reclassify the row (e.g., retained or re-point to v3 per the successor's own registry entry) only after evidence showing whether the maintainer still reports v2 results; do not keep status 'active' on the current evidence."}
+],
+"fixed": [],
+"uncertainties": [
+"SOURCE 1 is an excerpt bounded capture; the v2 subpage (linked as 'WeirdML v2') is not included, so the v2 protocol text itself cannot be read directly.",
+"SOURCE 2/SOURCE 3 summaries are this run's generated reads, admissible per c1 only for the served value scale (162 values, min 1.729..., max 93.573...), which is consistent with the row's unit 'percent' and range [0,100]; they cannot establish metric meaning, task set, harness, judges or version.",
+"Row hash e1d4cba9... and artifact hash binding were not recomputed; owner executes hash and transport/qualification checks (producer receipt present for deepseek/deepseek-v4-flash-0731, identity only)."
+],
+"missing_evidence": [
+"weirdml::2: the v2 protocol excerpt (task set, harness/version, scoring rule as published for v2) is absent from the packet, so continuity of the row's version '2', 17-task max-accuracy metric and 'active' status cannot be established from SOURCE 1, which shows v3 as current."
+]
+}
