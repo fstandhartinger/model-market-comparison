@@ -7858,6 +7858,26 @@
           "quant": "bf16"
         }
       },
+      "qwen4-35b-a3b-decision": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+            "kind": "config.json",
+            "fact": "The pinned base Qwen/Qwen4-35B-A3B config.json declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, bfloat16, 40 layers \u2014 30 linear-attention and 10 full-attention \u2014 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 1,048,576 max_position_embeddings); colesmcintosh/Qwen4-35B-A3B-Decision ships a merged-on-load PEFT LoRA adapter (r=96, lora_alpha=192) and decision.json."
+          },
+          {
+            "url": "https://huggingface.co/colesmcintosh/Qwen4-35B-A3B-Decision/blob/0c5beac62b3029011c7d22364897cdba824a3ec9/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Qwen4-35B-A3B-Decision by colesmcintosh (not the Qwen team): a 3-stage consolidated LoRA adapter (r=96) on Qwen/Qwen4-35B-A3B (35B total / 3B active MoE) under Apache-2.0 with calibrated decision.json for Transformers pipeline(\"decision\")."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "35B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
