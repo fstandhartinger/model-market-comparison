@@ -7563,6 +7563,201 @@
           "quant": "bf16"
         }
       },
+      "singvl-s1-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration (27.78B total / 27.36B loaded BF16 parameters: 26.90B language model with 64 layers \u2014 48 causal linear-attention and 16 bidirectional full-attention \u2014 plus 0.46B vision encoder, with 15 multi-token-prediction tensors intentionally unloaded) and 256 two-letter soft-choice label token IDs."
+          },
+          {
+            "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata states Apache-2.0 (the repository has no LICENSE file), names Qwen3.5-27B as the base model (Apache-2.0), and describes a multimodal decision model whose native SingVLS1.predict() call scores candidate labels in one forward pass without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "gs1-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-9B/blob/76c52a519d9810749a5a5b109669fca350007924/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares GS1Model (model_type gs1, 8.83B parameters with vision tower, float32 text and head weights with bfloat16 head compute and autocast, 24 causal linear-attention + 8 segmented bidirectional full-attention layers, 2-layer 16-head cross-attention decision head, identity calibration, max_context 32,768)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-9B/blob/76c52a519d9810749a5a5b109669fca350007924/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0, name Qwen/Qwen3.5-9B as the base model (Apache-2.0), and describe a hybrid causal linear-attention / segmented bidirectional full-attention model with a native cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "gs1-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-4B/blob/4b1d01425ec498181f94ce7d5bda637e7c22a3ee/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares GS1Model (model_type gs1, 4.70B parameters with vision tower, float32 text and head weights with bfloat16 head compute and autocast, 24 causal linear-attention + 8 segmented bidirectional full-attention layers, 2-layer cross-attention decision head, identity calibration, max_context 65,536)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-4B/blob/4b1d01425ec498181f94ce7d5bda637e7c22a3ee/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0, name Qwen/Qwen3.5-4B as the base model (Apache-2.0), and describe a hybrid causal linear-attention / segmented bidirectional full-attention model with a native cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "cue-reflex-4b-v0.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/oidlabs/cue-reflex-4B/blob/c533086871c4d07b53bcc58f3a88fdf06efa72b5/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0 for the PEFT LoRA adapter (r=32, alpha=64, unmerged in FP32) and runtime code on Apache-2.0 base google/gemma-4-E4B-it (BF16), with single-forward letter readout and shipped inference_config.json (v0.4.0)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B active",
+          "quant": "bf16"
+        }
+      },
+      "lightdecision-1-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 32 text layers \u2014 24 causal linear-attention using fla-core and 8 full-attention \u2014 plus 24-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
+          },
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata states MIT for weights and code (GitHub LightDecision/lightdecision-1@0068f0b8), names Qwen/Qwen3.5-4B as the base model (Apache-2.0), and describes an open-vocabulary probabilistic multimodal decision model run via DecisionEngine.predict() with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "drex-max-v1-open": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5, bfloat16, 64 text layers \u2014 48 causal linear-attention and 16 full-attention \u2014 248,320 vocab, 262,144 max_position_embeddings, plus 27-layer qwen3_5_vision encoder) paired with decision_config.json (255 option codes, noncausal_full_attention on the 16 full-attention layers, last-token pooling, temperature 1.0087417621345625, 255-way readout in readout.safetensors)."
+          },
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Drex Max (27B dense multimodal decision model with a 255-way readout head, zero generated tokens) from Nace.AI under the Nace.AI Open RAIL-M (Modified) v1.1 licence (open to download, not open source; benchmarking and publishing results allowed)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers \u2014 18 causal linear-attention and 6 full-attention \u2014 hidden_size 1,024, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 321 tensors, 0.82B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-0.8B (0.82B single-pass decision model post-trained from Qwen/Qwen3.5-0.8B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers \u2014 18 causal linear-attention and 6 full-attention \u2014 hidden_size 2,048, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, tied embeddings, 320 tensors, 1.88B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-2B (1.88B single-pass decision model post-trained from Qwen/Qwen3.5-2B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 hidden_size 2,560, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 4.21B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-4B (4.21B single-pass decision model post-trained from Qwen/Qwen3.5-4B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 hidden_size 4,096, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 9.24B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-9B (9.24B single-pass decision model post-trained from Qwen/Qwen3.5-9B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

@@ -4732,6 +4732,121 @@
           }
         ]
       },
+      "singvl-s1-27b": {
+        "label": "Qwen/Qwen3.5-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card text states \"Sing VL S1 27B is a multimodal decision model built on Qwen3.5-27B\" and config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, 64 layers, 248,320 vocab)."
+          }
+        ]
+      },
+      "gs1-9b": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-9B/blob/76c52a519d9810749a5a5b109669fca350007924/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-9B (Apache-2.0)."
+          }
+        ]
+      },
+      "gs1-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-4B/blob/4b1d01425ec498181f94ce7d5bda637e7c22a3ee/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-4B (Apache-2.0)."
+          }
+        ]
+      },
+      "cue-reflex-4b-v0.4": {
+        "label": "google/gemma-4-E4B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/oidlabs/cue-reflex-4B/blob/c533086871c4d07b53bcc58f3a88fdf06efa72b5/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: google/gemma-4-E4B-it (base_model_relation: finetune) and adapter_config.json sets base_model_name_or_path: google/gemma-4-E4B-it."
+          }
+        ]
+      },
+      "lightdecision-1-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-4B (Apache-2.0) and backbone/config.json declares Qwen3_5Model (qwen3_5_text, 32 layers, 248,320 vocab)."
+          }
+        ]
+      },
+      "drex-max-v1-open": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "decision_config.json at the measured revision declares base_model: Qwen/Qwen3.8-27B (Apache-2.0 by the Hub; repository has no NOTICE file), config.json declares Qwen3_5Model (64 layers, 248,320 vocab), and technical report arXiv 2611.07854 states Drex Max was trained from Qwen3.8-27B."
+          },
+          {
+            "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/decision_config.json",
+            "title": "decision_config.json at the measured revision",
+            "evidence": "Declares \"base_model\": \"Qwen/Qwen3.8-27B\" (revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0)."
+          }
+        ]
+      },
+      "tractus-decision-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-0.8B-Base and the card text states it is post-trained from Qwen/Qwen3.5-0.8B-Base."
+          }
+        ]
+      },
+      "tractus-decision-2b": {
+        "label": "Qwen/Qwen3.5-2B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-2B-Base and the card text states it is post-trained from Qwen/Qwen3.5-2B-Base."
+          }
+        ]
+      },
+      "tractus-decision-4b": {
+        "label": "Qwen/Qwen3.5-4B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-4B-Base and the card text states it is post-trained from Qwen/Qwen3.5-4B-Base."
+          }
+        ]
+      },
+      "tractus-decision-9b": {
+        "label": "Qwen/Qwen3.5-9B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-9B-Base and the card text states it is post-trained from Qwen/Qwen3.5-9B-Base."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
