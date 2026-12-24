@@ -222,6 +222,7 @@ function CurrentReleaseSystem({ data, row, cats }: { data: Awaited<ReturnType<ty
       <p className="bh-muted mt-2">{row.not_ranked_because ?? row.capability_reasons?.join("; ")}</p>
       <p className="bh-muted mt-2">Last measured: {row.last_measured_on ?? 'date not published'} · measurement release: {row.measurement_revision}</p>
       <p className="bh-muted">{row.licence ?? 'Licence not stated'}</p>
+      {(row as { rename_note?: string }).rename_note && <p className="bh-muted mt-2 text-sm" data-bh-jev-rename-note>{(row as { rename_note?: string }).rename_note}</p>}
     </header>
     <JevReaxCta group="detail" slot="a" systemKey={row.key} />
     <BaseModelDisplay systemKey={row.key} className="mt-2 block text-sm"/>
