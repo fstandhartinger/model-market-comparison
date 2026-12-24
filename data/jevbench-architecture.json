@@ -8258,6 +8258,26 @@
           "quant": "bf16"
         }
       },
+      "anyjev-tacitus-31b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B/blob/616d51437306694b0c13e56b8ed5d1f79874cabb/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 31.27B parameters, 60 text layers \u2014 50 sliding-attention with window 1,024 and 10 full-attention \u2014 hidden_size 5,376, intermediate_size 21,504, 32 attention heads and 16 KV heads, head_dim 256 / 512 on full-attention layers, vocab_size 262,144, max_position_embeddings 262,144, plus vision_config)."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B/blob/616d51437306694b0c13e56b8ed5d1f79874cabb/README.md",
+            "kind": "model-card",
+            "fact": "The model card states Apache-2.0 (no LICENSE file in the model repository; Apache-2.0 text is in MorrisZJ/anyjev-tacitus and the base model is Apache-2.0), names google/gemma-4-31B-it as the base model, and describes a text-only decision model served via the AnyJev readout and a vLLM plugin applying bidirectional attention over two token ranges on the 10 full-attention layers."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
