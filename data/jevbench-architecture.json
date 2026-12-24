@@ -8198,6 +8198,46 @@
           "quant": "bf16"
         }
       },
+      "verdin-4b-v1.3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/victorbennett/Verdin-4B-v1.3/blob/a3f420cf68b9c192de1b972fa84cb943823336a8/verdin_config.json",
+            "kind": "config.json",
+            "fact": "The pinned verdin_config.json (format_version 2) declares qwen3_5_text (bfloat16, 32 layers: 24 causal linear-attention and 8 full-attention bidirectional in 8,192-token state blocks, 2,560 hidden size, 248,320 vocab) from Qwen/Qwen3.5-4B@851bf6e8 with a merged LoRA fine-tune (r=32 model soup, 248 merged weights) and a 256-dim pointer head (head.safetensors, temperature 1.0, unknown slot separate from option softmax)."
+          },
+          {
+            "url": "https://huggingface.co/victorbennett/Verdin-4B-v1.3/blob/a3f420cf68b9c192de1b972fa84cb943823336a8/README.md",
+            "kind": "model-card",
+            "fact": "The model card states CC-BY-NC-4.0 (non-commercial) for weights, Apache-2.0 for the Verdin engine and base Qwen/Qwen3.5-4B (LICENSE.base), and describes a 4.21B-parameter bf16 System One model (Qwen/Qwen3.5-4B + merged LoRA soup + pointer head) that generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "nexus-smalldecision-26b-a4b-v2.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/nexus-syntegra/Nexus-SmallDecision-26B-A4B-v2.0-SystemOne-Jev/blob/47c44ba639e3cab962599df8951360acc57d6b7d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json and hf_quant_config.json declare Gemma4ForConditionalGeneration (gemma4, 30 layers, 128 experts, 8 active per token, 2,816 hidden size, 262,417 vocab, 262,144 max_position_embeddings) quantized with ModelOpt NVFP4 (group size 16, FP8 KV cache; attention, dense MLP, router and lm_head excluded from NVFP4) with a 4-run LoRA soup merged at strength 0.75."
+          },
+          {
+            "url": "https://huggingface.co/nexus-syntegra/Nexus-SmallDecision-26B-A4B-v2.0-SystemOne-Jev/blob/47c44ba639e3cab962599df8951360acc57d6b7d/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE files state Apache-2.0 for weights and the nexus_systemone server, name nvidia/Gemma-4-26B-A4B-NVFP4 (NVIDIA NVFP4 build of Gemma 4 26B A4B) as the base model, and describe a System One model served in read-twice layout."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": "NVFP4"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
