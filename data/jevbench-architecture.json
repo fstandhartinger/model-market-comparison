@@ -7483,6 +7483,26 @@
           "quant": "bf16"
         }
       },
+      "liquamen": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/liquamen/blob/5d066358d6b8a85d2f9f4feb13403fc7dd0e62de/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForConditionalGeneration (model_type gemma4) in BF16 with the author's VBLL readout head and policy-B attention; this text row never calls the vision tower."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/liquamen/blob/5d066358d6b8a85d2f9f4feb13403fc7dd0e62de/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 for weights and code (no LICENSE file in repo) and describes a 0.50/0.50 average of two fine-tuned branches of google/gemma-4-31B-it (ancestry includes oenogarum and allec)."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
