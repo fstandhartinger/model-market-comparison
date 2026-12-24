@@ -7393,6 +7393,46 @@
           "quant": "bf16"
         }
       },
+      "cerno-31b-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-31b-v1/blob/cc9f8ec83ef2b0131db079c8feac147614ae9d9d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Gemma4ForCausalLM (linear layers in FP8, embeddings and output layer in BF16)."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-31b-v1/blob/cc9f8ec83ef2b0131db079c8feac147614ae9d9d/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 for weights and code (reader adapted from FlexDM, MIT) and describes a fine-tune of Gemma 4 31B for choice and yes/no decisions."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "fp8"
+        }
+      },
+      "flyai-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B/blob/2562bd44ab5a2add7a9895cf1c7c7ac966bdd18c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration with a vision tower that this text row does not load."
+          },
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B/blob/2562bd44ab5a2add7a9895cf1c7c7ac966bdd18c/README.md",
+            "kind": "model-card",
+            "fact": "The card states CC BY-NC 4.0 (non-commercial) for the adapted weights (weighted average of three checkpoints from one Qwen3.5-4B training run)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
