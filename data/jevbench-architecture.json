@@ -8298,6 +8298,26 @@
           "quant": "fp8"
         }
       },
+      "soku-2.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/shisa-ai/soku-2.1/blob/f779ede12da40d4e874cc4599c13a3be9adf7963/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, text_config model_type gemma4_text, bfloat16, 30 layers \u2014 25 sliding_attention with window 1,024 and 5 full_attention \u2014 128 experts with 8 active per token / 25.2B total and 3.8B active parameters, hidden_size 2,816, intermediate_size 2,112, moe_intermediate_size 704, 16 attention heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings; includes the untrained base gemma4_vision tower, unused on this text row)."
+          },
+          {
+            "url": "https://huggingface.co/shisa-ai/soku-2.1/blob/f779ede12da40d4e874cc4599c13a3be9adf7963/README.md",
+            "kind": "model-card",
+            "fact": "The model card (Soku 2.1, formerly Shisa DE-2.1, Shisa AI) states Apache-2.0 for weights and the shisa-soku SDK, and describes the merged mean of eleven rank-16 LoRA fine-tunes on the language-model attention projections of google/gemma-4-26B-A4B-it (bfloat16, 48.1 GiB, 25.2B total / 3.8B active parameters; vision encoder untrained)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
