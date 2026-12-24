@@ -7798,6 +7798,26 @@
           "quant": "bf16"
         }
       },
+      "drex-v2.0-open": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/nace-ai/drex-v2.0/blob/da1c5d64cf0fc47ec0cd333c31771aa4a4a981da/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5MoeForConditionalGeneration (qwen3_5_moe_text, bfloat16, 40 layers \u2014 30 causal linear-attention and 10 full-attention \u2014 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 262,144 max_position_embeddings; vision tower dropped on load) paired with pointer head head.pt (FP32, 4 tensors, comparing the final hidden state against option end positions at temperature 1.0, 4-decimal rounded probabilities)."
+          },
+          {
+            "url": "https://huggingface.co/nace-ai/drex-v2.0/blob/da1c5d64cf0fc47ec0cd333c31771aa4a4a981da/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Drex v2.0 (35B MoE with about 3B active parameters per token, text-only decision model with pointer head head.pt, zero generated tokens) from Nace.AI under the Nace.AI Open RAIL-M (Modified) v1.1 licence (open to download, not open source; benchmarking and publishing results allowed)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
