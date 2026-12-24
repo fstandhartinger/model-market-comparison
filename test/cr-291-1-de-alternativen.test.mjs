@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readJevbenchSeoData} from '../lib/jevbench-seo.mjs';
+import {jevSystemPath} from '../lib/jev-system-slug.mjs';
 import {importSeoModule,renderSeo,parseJsonLd} from './jevbench-seo-render.mjs';
 const read=(p)=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const data=await readJevbenchSeoData();
@@ -12,7 +13,7 @@ const html=renderSeo(await de.default());
 test('German page renders with German H1, lang wrapper and every top-15 key',()=>{
  assert.match(html,/<h1[^>]*>Jev-Alternativen im Vergleich \([^)]*20\d\d\)<\/h1>/);
  assert.ok(html.includes('lang="de"'));
- for(const row of data.ranked.slice(0,15))assert.ok(html.includes(row.key));
+ for(const row of data.ranked.slice(0,15))assert.ok(html.includes(jevSystemPath(row.key)));
  for(const h of ['Intelligenz','Kalibrierung','Offene Gewichte','Worauf sollten Sie','Häufige Fragen','Datenschutz','Lizenz','Hardware','Latenz'])assert.ok(html.includes(h),h);
  assert.doesNotMatch(html,/system1models/);
 });

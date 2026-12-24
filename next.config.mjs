@@ -1,4 +1,4 @@
-import { JEV_SYSTEM_SLUG_REDIRECTS, JEV_SUPERSEDED_SLUG_REDIRECTS } from './lib/jev-system-slug.mjs';
+import { JEV_SYSTEM_SLUG_REDIRECTS, JEV_SUPERSEDED_SLUG_REDIRECTS, JEV_COMPARISON_SLUG_REDIRECTS } from './lib/jev-system-slug.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -28,7 +28,7 @@ const nextConfig = {
   // The /success and /cancel pages stay for Stripe sessions created before the merge.
   async redirects() {
     return [...JEV_SYSTEM_SLUG_REDIRECTS, { source: "/jev-models/request-evaluation", destination: "/submit", permanent: true }, { source: "/image-jev-bench/v0.1.4", destination: "/image-jev-bench", permanent: false },
-      ...JEV_SUPERSEDED_SLUG_REDIRECTS];
+      ...JEV_SUPERSEDED_SLUG_REDIRECTS, ...JEV_COMPARISON_SLUG_REDIRECTS];
   },
   async headers() {
     return [
