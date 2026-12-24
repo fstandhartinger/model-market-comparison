@@ -8278,6 +8278,26 @@
           "quant": "bf16"
         }
       },
+      "artemis-decision-35b-fp8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen4MoeForCausalLM (model_type qwen4_moe_text, compressed-tensors 0.15.0 FP8 E4M3 weights with dynamic per-token FP8 activations on MoE experts and targeted projections and remaining layers in bfloat16, 40 layers \u2014 30 linear-attention and 10 indexed_attention overridden to block_bidirectional \u2014 256 experts with 8 active per token / about 3B active of 35B total, hidden_size 2,048, moe_intermediate_size 512, 16 attention heads and 2 KV heads, vocab_size 248,320, max_position_embeddings 1,048,576, readout slot_lm with 256 slots; text-only, no vision weights)."
+          },
+          {
+            "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Artemis-Decision-35B-FP8 (77.5 GB FP8 quantized build of turintech/Artemis-Decision-35B, a fine-tune of Qwen/Qwen4-35B-A3B, 35B total / about 3B active parameters, text-only) under CC BY-NC 4.0 for the weights (attribution to TurinTech), Apache-2.0 for the author's Python files, qwen4.patch, setup.sh and base model, and MIT for serve.patch."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "fp8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

@@ -5193,6 +5193,22 @@
           }
         ]
       },
+      "artemis-decision-35b-fp8": {
+        "label": "Qwen/Qwen4-35B-A3B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter declares base_model: turintech/Artemis-Decision-35B (quantized), the Licence section states Base model: Qwen4-35B-A3B (Apache-2.0), and NOTICE declares it an FP8 build of turintech/Artemis-Decision-35B, a fine-tune of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920, Apache-2.0)."
+          },
+          {
+            "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/NOTICE",
+            "title": "NOTICE at the measured revision",
+            "evidence": "NOTICE states Artemis-Decision-35B-FP8 is an FP8 build of turintech/Artemis-Decision-35B, a fine-tune of Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920, Apache-2.0), modified by fine-tuning and quantization, with vision weights excluded."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
