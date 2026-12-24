@@ -8238,6 +8238,26 @@
           "quant": "NVFP4"
         }
       },
+      "gs1-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-27B/blob/97397db90639db119264e342be67a9bd2ccf68d2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares GS1Model (model_type gs1, 26.74B parameters with vision tower, float32 text backbone and decision head with bfloat16 vision tower, head_compute_dtype bfloat16, 64 layers \u2014 48 causal linear-attention and 16 segmented bidirectional full-attention with Attention Residual, hidden_size 5,120, 2-layer 20-head cross-attention decision head with projection_size 256, identity calibration, max_context 32,768, max_request_tokens 131,072)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-27B/blob/97397db90639db119264e342be67a9bd2ccf68d2/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0 for code and weights, name Qwen/Qwen3.8-27B as the base model (Apache-2.0), and describe a hybrid causal Gated DeltaNet / segmented bidirectional full-attention model with Attention Residual and a cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
