@@ -7678,6 +7678,86 @@
           "quant": "bf16"
         }
       },
+      "tractus-decision-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers \u2014 18 causal linear-attention and 6 full-attention \u2014 hidden_size 1,024, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 321 tensors, 0.82B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-0.8B (0.82B single-pass decision model post-trained from Qwen/Qwen3.5-0.8B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers \u2014 18 causal linear-attention and 6 full-attention \u2014 hidden_size 2,048, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, tied embeddings, 320 tensors, 1.88B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-2B (1.88B single-pass decision model post-trained from Qwen/Qwen3.5-2B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 hidden_size 2,560, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 4.21B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-4B (4.21B single-pass decision model post-trained from Qwen/Qwen3.5-4B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "tractus-decision-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 hidden_size 4,096, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 9.24B parameters)."
+          },
+          {
+            "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes Tractus-decision-9B (9.24B single-pass decision model post-trained from Qwen/Qwen3.5-9B-Base, 0 generated tokens) under the Modified MIT License (Tractus Community & Commercial License)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
