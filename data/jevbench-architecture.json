@@ -7563,6 +7563,26 @@
           "quant": "bf16"
         }
       },
+      "singvl-s1-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration (27.78B total / 27.36B loaded BF16 parameters: 26.90B language model with 64 layers \u2014 48 causal linear-attention and 16 bidirectional full-attention \u2014 plus 0.46B vision encoder, with 15 multi-token-prediction tensors intentionally unloaded) and 256 two-letter soft-choice label token IDs."
+          },
+          {
+            "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata states Apache-2.0 (the repository has no LICENSE file), names Qwen3.5-27B as the base model (Apache-2.0), and describes a multimodal decision model whose native SingVLS1.predict() call scores candidate labels in one forward pass without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
