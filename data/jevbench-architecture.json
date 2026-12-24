@@ -8138,6 +8138,66 @@
           "quant": "bf16"
         }
       },
+      "boole-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/wshobson/Boole-4B/blob/24d18387f8c630f593aca7b26f5fd677f37861a9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 4.2B parameters, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via boole_training.json \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings, text-only without vision tower) with float32 readout over 255 answer symbols and checkpoint calibration temperatures (choice 1.08, noul 1.0, score 0.85)."
+          },
+          {
+            "url": "https://huggingface.co/wshobson/Boole-4B/blob/24d18387f8c630f593aca7b26f5fd677f37861a9/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0 for weights and inference code, name Qwen/Qwen3.5-4B as the base model (Apache-2.0, Qwen-LICENSE.txt), and describe a full-weight fine-tune using bidirectional full-attention layers and float32 readout over 255 answer symbols."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "nirnaya-flash-1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Darkrider/nirnaya-flash-1.0/blob/f095cabe1c9e62c4ecfaf31ff2281ec14c7f0b62/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (gemma4, bfloat16, 42 text layers \u2014 last 18 sharing keys/values \u2014 2,560 hidden size, 262,144 vocab, 131,072 max_position_embeddings, 665 text tensors; vision and audio parts unused on this text row) with an added 4-layer decision head (head.pt) and per-item entropy-fitted serving temperature (t_entropy.json)."
+          },
+          {
+            "url": "https://huggingface.co/Darkrider/nirnaya-flash-1.0/blob/f095cabe1c9e62c4ecfaf31ff2281ec14c7f0b62/README.md",
+            "kind": "model-card",
+            "fact": "The model card and NOTICE files state Apache-2.0 for weights and inference code (github.com/NeverInAsh/nirnaya-inference@699a27033ca2e08574f5a54bc0bcf91484531a95), name google/gemma-4-E4B-it as the base model, and describe a fine-tuned Gemma 4 E4B with an added decision head that generates no output tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B active",
+          "quant": "bf16"
+        }
+      },
+      "flyai-decision-4b-loop": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B-Loop/blob/fd7e185a44b8c897027850befb871679360cfb24/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5, bfloat16, 44 layers \u2014 11 bidirectional full-attention and 33 causal linear-attention \u2014 2,560 hidden size, 248,320 vocab, 262,144 max_position_embeddings, with vision tower unused on this text row) implementing a looped 32-layer Qwen3.5-4B backbone (12 layers run twice as 44 layer visits with 4 learned mixing gates after layers 15, 19, 27 and 35)."
+          },
+          {
+            "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B-Loop/blob/fd7e185a44b8c897027850befb871679360cfb24/README.md",
+            "kind": "model-card",
+            "fact": "The model card states CC BY-NC 4.0 (non-commercial; no licence text shipped) for the adapted weights, Apache-2.0 for base Qwen/Qwen3.5-4B (LICENSE) and inference/ code, and describes a looped 44-layer adaptation of Qwen/Qwen3.5-4B for choice and yes/no decisions."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
