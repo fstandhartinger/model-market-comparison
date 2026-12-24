@@ -7638,6 +7638,26 @@
           "quant": "bf16"
         }
       },
+      "lightdecision-1-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 32 text layers \u2014 24 causal linear-attention using fla-core and 8 full-attention \u2014 plus 24-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
+          },
+          {
+            "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata states MIT for weights and code (GitHub LightDecision/lightdecision-1@0068f0b8), names Qwen/Qwen3.5-4B as the base model (Apache-2.0), and describes an open-vocabulary probabilistic multimodal decision model run via DecisionEngine.predict() with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

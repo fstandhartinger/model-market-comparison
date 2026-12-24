@@ -165,6 +165,7 @@ test('v1.8.31: the E2 detail page keeps the accessible epoch tabs and the hub di
   });
   const e2Page = await compiled('../app/jev-models/epoch-2/page.tsx', {
     'next/navigation': { notFound: () => { throw new Error('NOT_FOUND'); } },
+    '../../../lib/jevbench-v1882-release.mjs': { readJevbenchV1882ForBoard: async () => null },
     '../../../lib/jevbench-v1881-release.mjs': { readJevbenchV1881ForBoard: async () => null },
     '../../../lib/jevbench-v1880-release.mjs': { readJevbenchV1880ForBoard: async () => null },
     '../../../lib/jevbench-v1879-release.mjs': { readJevbenchV1879ForBoard: async () => null },
