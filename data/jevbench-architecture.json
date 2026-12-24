@@ -7503,6 +7503,26 @@
           "quant": "bf16"
         }
       },
+      "polyphonic-v9": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/16548f3ea806f90170cda68e26339f18e0e09107/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares a stock 4-layer LlamaForCausalLM (854,144 parameters, hidden_size 128, 4 attention / 2 KV heads, vocab_size 260 byte-level tokenizer, FP32, max_position_embeddings 4,096 via YaRN x4 from 1,024) with no author code or readout head."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/16548f3ea806f90170cda68e26339f18e0e09107/README.md",
+            "kind": "model-card",
+            "fact": "The repository declares no licence field (neither in README.md nor in Hugging Face metadata), publishes no decision format, and lists no verifiable base model or training data; the sole commit states \"AnyDelta distilled\"."
+          }
+        ],
+        "badges": {
+          "derivation": "distilled",
+          "params": "854K",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
