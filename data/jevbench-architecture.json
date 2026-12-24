@@ -7543,6 +7543,26 @@
           "quant": "bf16"
         }
       },
+      "mobius-1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1/blob/f87a68863bf9aaf3465c97dc9b04360e9a7df29d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares MuseGlimmerForConditionalGeneration (model_type muse_glimmer, 52 layers: 39 sliding-window and 13 full attention, BF16, about 28.4B parameters with the vision tower and 26.51B in the language model) with the author's 255-code readout matrix."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1/blob/f87a68863bf9aaf3465c97dc9b04360e9a7df29d/README.md",
+            "kind": "model-card",
+            "fact": "The repository declares Apache-2.0 for weights and code (base meta-models/Muse-Glimmer-1.5-30B is also Apache-2.0 with a separate usage policy) and describes a multimodal decision model whose text decide() call returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "30B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
