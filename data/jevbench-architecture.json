@@ -8058,6 +8058,86 @@
           "quant": "bf16"
         }
       },
+      "lp-decision-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-2B/blob/b61a083373d3838ce41bb3e5e68f87d6a06e5219/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 24 layers \u2014 18 linear-attention and 6 full-attention \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-2B/blob/b61a083373d3838ce41bb3e5e68f87d6a06e5219/README.md",
+            "kind": "model-card",
+            "fact": "The model card states CC BY-NC 4.0 (non-commercial) for weights and Apache-2.0 for code, and describes a weight-space edit built from chiranko/PKU-KCL-Meteor-v1.5-2B and Qwen/Qwen3.5-2B with vectors from Valen-Team/Valen-Decision-1.5-2B plus a router-gated thinking step."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "lp-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-4B/blob/2e1f4b5128aa4b79ad47dc8e7bc716537eb13a4b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Decision-4B/blob/2e1f4b5128aa4b79ad47dc8e7bc716537eb13a4b/README.md",
+            "kind": "model-card",
+            "fact": "The model card states CC BY-NC 4.0 (non-commercial) for weights and Apache-2.0 for code, and describes a weight-space edit built from chiranko/PKU-KCL-Meteor-v1.5-4B and Qwen/Qwen3.5-4B with vectors from inclusionAI/SingVL_S1_4B, newsbang/adjudex-4b-v7 and Doffe/DawDun-4B-v1 plus a router-gated thinking step."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "onejev1.6-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-4B/blob/ff7ed7ecce2bfa065b8c88332fe6b634539349a9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; vision encoder unused on this text row; config names float32 while weight tensors are BF16 and served in BF16)."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-4B/blob/ff7ed7ecce2bfa065b8c88332fe6b634539349a9/README.md",
+            "kind": "model-card",
+            "fact": "The model card states Apache-2.0 (no LICENSE file in the repository) and describes a multimodal decision model built on Qwen/Qwen3.5-4B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "onejev1.6-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-9B/blob/f87670a8799702f972681b4b291c1d33e4de874e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings with separate lm_head.weight; vision encoder unused on this text row)."
+          },
+          {
+            "url": "https://huggingface.co/OmniJev/OneJev1.6-9B/blob/f87670a8799702f972681b4b291c1d33e4de874e/README.md",
+            "kind": "model-card",
+            "fact": "The model card states Apache-2.0 (no LICENSE file in the repository) and describes a multimodal decision model built on Qwen/Qwen3.5-9B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
