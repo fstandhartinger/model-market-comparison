@@ -7333,6 +7333,66 @@
           "quant": "bf16"
         }
       },
+      "standardone-35b-sh": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/StandardThinking/StandardOne-35B-SH/blob/4e3b3a568f404b25ba9748d3933eb2c887214b2e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5MoeForConditionalGeneration in BF16."
+          },
+          {
+            "url": "https://huggingface.co/StandardThinking/StandardOne-35B-SH/blob/4e3b3a568f404b25ba9748d3933eb2c887214b2e/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 (LICENSE names SGLang Team as copyright holder; no NOTICE file) and describes a merged LoRA fine-tune of Qwen3.6-35B-A3B with a dedicated option head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "bf16"
+        }
+      },
+      "cerno-27b-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/apertixai/cerno-27b-v1.1/blob/9dc1b3b3385544b3e3c28a082c9a5c1c38a0aea4/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM (weights stored in FP8 with BF16 lm_head)."
+          },
+          {
+            "url": "https://huggingface.co/apertixai/cerno-27b-v1.1/blob/9dc1b3b3385544b3e3c28a082c9a5c1c38a0aea4/README.md",
+            "kind": "model-card",
+            "fact": "The card states Apache-2.0 and describes a full fine-tune of Qwen3.8-27B in FP8 served via vLLM."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "fp8"
+        }
+      },
+      "saif-27b-r3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/GyrTech/saif-27b-r3/blob/c8b377af77c25c41066e884f2153db18ffa227d9/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM in BF16."
+          },
+          {
+            "url": "https://huggingface.co/GyrTech/saif-27b-r3/blob/c8b377af77c25c41066e884f2153db18ffa227d9/README.md",
+            "kind": "model-card",
+            "fact": "The card, LICENSE and NOTICE state Apache-2.0 for a merge of six models on Qwen/Qwen3.8-27B; engine comments also mention Meteor, GLiDE and StartLux."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
