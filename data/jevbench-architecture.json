@@ -7523,6 +7523,26 @@
           "quant": "fp32"
         }
       },
+      "blink-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/thegovind/blink-27b/blob/34f301c132b147bebedf6e4ebfc24e20cb18ed25/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares Qwen3_5ForCausalLM (26.9B parameters, 64 layers: 48 linear attention and 16 full attention, BF16, 262,144-token window) with the author's blink.py one-pass option-probability readout."
+          },
+          {
+            "url": "https://huggingface.co/thegovind/blink-27b/blob/34f301c132b147bebedf6e4ebfc24e20cb18ed25/README.md",
+            "kind": "model-card",
+            "fact": "The repository states the author's blink-research licence for the weights (non-commercial research and evaluation only; notes that whether and how training-data terms apply to trained weights is unsettled) and Apache-2.0 for code and base Qwen/Qwen3.8-27B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
