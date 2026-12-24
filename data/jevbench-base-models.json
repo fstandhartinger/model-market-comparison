@@ -4716,6 +4716,22 @@
           }
         ]
       },
+      "mobius-1": {
+        "label": "meta-models/Muse-Glimmer-1.5-30B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1/blob/f87a68863bf9aaf3465c97dc9b04360e9a7df29d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card says \"Named 30B after its base\" without naming it directly; config.json declares muse_glimmer and vision/VISION.json names meta-models/Muse-Glimmer-1.5-30B@4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1/blob/f87a68863bf9aaf3465c97dc9b04360e9a7df29d/vision/VISION.json",
+            "title": "Vision tower provenance at the measured revision",
+            "evidence": "vision/VISION.json records ref: meta-models/Muse-Glimmer-1.5-30B@4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
