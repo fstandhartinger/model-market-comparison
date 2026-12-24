@@ -4,6 +4,12 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-24 — Cost charts show the models again (CR-1124)
+
+The cost charts on the homepage and on `/charts` were empty in the default adjusted-cost mode since CR-906: every model
+is priced on the same 1,000-output-token task, but the charts still left out prices marked as an assumed task. They now
+plot these prices. Prices, scores and API data are unchanged. Reported and fixed by Dawid Grabowski (#882, #883).
+
 ## 2026-12-16 — The disclosed box links to REAX 1.5 (CR-994)
 
 The hosted REAX 1.4 preview on Decision Models ends on 16 December 2026 at 20:00 UTC, so the box on JevBench model and guide pages now links to its successor, REAX 1.5, through `/go/use/reax-1.5`. The former `/go/use/reax-1.4` link resolves to the same destination. Placement, disclosure and the single box-click count are unchanged.
