@@ -7918,6 +7918,46 @@
           "quant": "bf16"
         }
       },
+      "startlux-decision-v1.1-4b-instant": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant/blob/416088f77cfce09633906a3675c7cd2e5dabcf10/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 738 tensors, 9.32 GB)."
+          },
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant/blob/416088f77cfce09633906a3675c7cd2e5dabcf10/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes StartLux-Decision-v1.1-4B-Instant (4B BF16 one-pass bidirectional decision model, uniform average of 4 random-seed runs; weights CC BY-NC 4.0 non-commercial with attribution to StartLux Labs, inference package startlux-decide 1.1.0 Apache-2.0) without naming the upstream base checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "startlux-decision-v1.1-9b-instant": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-9B-Instant/blob/18a17f734966b213b2f00fa9c915e8b9af2a9b20/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 775 tensors, 19.31 GB)."
+          },
+          {
+            "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-9B-Instant/blob/18a17f734966b213b2f00fa9c915e8b9af2a9b20/README.md",
+            "kind": "model-card",
+            "fact": "The model card describes StartLux-Decision-v1.1-9B-Instant (9B BF16 one-pass bidirectional decision model, uniform average of 4 random-seed runs; weights CC BY-NC 4.0 non-commercial with attribution to StartLux Labs, inference package startlux-decide 1.1.0 Apache-2.0) without naming the upstream base checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
