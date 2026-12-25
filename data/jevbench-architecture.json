@@ -8318,6 +8318,26 @@
           "quant": "bf16"
         }
       },
+      "coldsnow-qwen3.8-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 64 layers \u2014 48 linear_attention and 16 full_attention with full_attention_interval 4, hidden_size 5,120, intermediate_size 17,408, 24 attention heads with 4 KV heads and head_dim 256, 48 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; text layers only with no vision tower and no speculative-decoding tensor)."
+          },
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: apache-2.0 (no LICENSE or NOTICE file in the repository) and base_model: Qwen/Qwen3.8-27B (finetune), describing a merged BF16 single-pass calibrated decision model for choice, noul, and score with zero generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
