@@ -74,6 +74,9 @@ export function classifyRelativePath(rel) {
   // Route .js/.json manifests embed per-build chunk/build IDs and stay in 'rest'.
   if (norm.startsWith(API_JEVBENCH_PREFIX) && (norm.endsWith('.body') || norm.endsWith('.meta'))) {
     const sub = norm.slice(API_JEVBENCH_PREFIX.length);
+    // CR-1147: v1.3/history is rebuilt from the live record on every release; in the lowest version layer it made
+    // every layer above unpack again (~4 GB per deploy).
+    if (/^v1\.3\/history\./.test(sub)) return 'rest';
     const m18 = sub.match(/^v1\.8\.(\d+)(?:[./]|$)/);
     if (m18) return bucketForV18Minor(Number(m18[1]));
     if (/^v1\.[0-7](?:[./-]|$)/.test(sub)) return 'v1-0-7';
