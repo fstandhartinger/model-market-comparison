@@ -123,36 +123,36 @@
           "quant": "4-bit"
         }
       },
-    "herb-150m-v1.1.3": {
-      "arch": "open-encoder",
-      "evidence": [
-        {
-          "url": "https://huggingface.co/ericlewis/herb-150m/blob/999b8f30426fe980ddaad4398ded0a900d3aa2b2/config.json",
-          "kind": "config.json",
-          "fact": "The pinned evaluated model config declares UltrabertModel."
+      "herb-150m-v1.1.3": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/ericlewis/herb-150m/blob/999b8f30426fe980ddaad4398ded0a900d3aa2b2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned evaluated model config declares UltrabertModel."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "150M",
+          "quant": null
         }
-      ],
-      "badges": {
-        "derivation": "fine-tune",
-        "params": "150M",
-        "quant": null
-      }
-    },
-    "hs-decide-1-flash": {
-      "arch": "open-llm-decoder",
-      "evidence": [
-        {
-          "url": "https://huggingface.co/hindsight-ai/hs-decide-1-flash/blob/75ac8fbc27d29b4a10a0dedc84ccfce9e71cc7f7/config.json",
-          "kind": "config.json",
-          "fact": "The pinned evaluated model config declares Qwen3_5ForConditionalGeneration."
+      },
+      "hs-decide-1-flash": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/hindsight-ai/hs-decide-1-flash/blob/75ac8fbc27d29b4a10a0dedc84ccfce9e71cc7f7/config.json",
+            "kind": "config.json",
+            "fact": "The pinned evaluated model config declares Qwen3_5ForConditionalGeneration."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": null
         }
-      ],
-      "badges": {
-        "derivation": "fine-tune",
-        "params": "0.8B",
-        "quant": null
-      }
-    },
+      },
       "starlord-4b-v2.0-preview": {
         "arch": "open-llm-decoder",
         "badges": {
@@ -1041,75 +1041,80 @@
         "arch": "open-encoder",
         "evidence": [
           {
-            "url": "https://raw.githubusercontent.com/fastino-ai/GLiNER2/main/README.md",
-            "kind": "repo-readme",
-            "fact": "Author documentation identifies DeBERTa-v3-base as the evaluated backbone. The evaluated route uses an encoder with a decision/classification head. Author describes LoRA adaptation."
+            "url": "https://huggingface.co/fastino/gliner2.5-base-v1/blob/07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares architectures [\"Gliner2ForSchemaExtraction\"], architecture \"boundary\", max_len 4,096; encoder_config/config.json declares deberta-v2 (12 layers, hidden_size 768, 12 heads, intermediate_size 3,072, max_position_embeddings 512)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/gliner2.5-base-v1/blob/07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0) identifies fastino/gliner2.5-base-v1 as a 194M-parameter BoundaryExtractor on microsoft/deberta-v3-base for English extraction and classification, measured here in FP32 via gliner2 2.2.2 Classifier."
           }
         ],
         "badges": {
-          "derivation": "adapter",
-          "params": null,
-          "quant": null
+          "derivation": "fine-tune",
+          "params": "194M",
+          "quant": "fp32"
         }
       },
       "gliner2-large": {
         "arch": "open-encoder",
         "evidence": [
           {
-            "url": "https://huggingface.co/fastino/gliner2-large-v1/raw/main/README.md",
-            "kind": "model-card",
-            "fact": "Author documentation identifies microsoft/deberta-v3-large as the evaluated backbone. The evaluated route uses an encoder with a decision/classification head. Author describes fine-tuning."
+            "url": "https://huggingface.co/fastino/gliner2-large-v1/blob/d7aa8a2850d175a9227ff80358ea380723d03ad2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares model_type \"extractor\", model_name \"microsoft/deberta-v3-large\", counting_layer \"count_lstm\"; encoder_config/config.json declares deberta-v2 (24 layers, hidden_size 1,024, 16 heads, intermediate_size 4,096, max_position_embeddings 512, vocab_size 128,011)."
           },
           {
-            "url": "https://huggingface.co/fastino/gliner2-large-v1/raw/main/config.json",
-            "kind": "config.json",
-            "fact": "model_type: \"extractor\"; model_name: \"microsoft/deberta-v3-large\""
+            "url": "https://huggingface.co/fastino/gliner2-large-v1/blob/d7aa8a2850d175a9227ff80358ea380723d03ad2/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0) describes fastino/gliner2-large-v1 as a 340M-parameter bidirectional Transformer encoder (microsoft/deberta-v3-large) for schema-based extraction and classification, measured here in FP32 via gliner2 2.2.2 Classifier."
           }
         ],
         "badges": {
           "derivation": "fine-tune",
-          "params": null,
-          "quant": null
+          "params": "340M",
+          "quant": "fp32"
         }
       },
       "gliner2.5-multi": {
         "arch": "open-encoder",
         "evidence": [
           {
-            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/raw/2ca71aafb3446d9014e1c55c7ff51c9bc7209c47/README.md",
-            "kind": "model-card",
-            "fact": "Author documentation identifies mDeBERTa-v3-base as the evaluated backbone. The evaluated route uses an encoder with a decision/classification head. Author describes fine-tuning. Author reports 287M parameters."
+            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/blob/7b005274e82da37dcf1f5fd9d6a2ef413c6a004c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares architectures [\"Gliner2ForSchemaExtraction\"], architecture \"boundary\", max_len 4,096; encoder_config/config.json declares deberta-v2 multilingual base (12 layers, hidden_size 768, 12 heads, max_position_embeddings 512)."
           },
           {
-            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/raw/main/config.json",
-            "kind": "config.json",
-            "fact": "architectures: [\"BoundaryExtractor\"]; model_type: \"extractor\"; model_name: \"microsoft/mdeberta-v3-base\""
+            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/blob/7b005274e82da37dcf1f5fd9d6a2ef413c6a004c/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0) identifies fastino/gliner2.5-multi-v1 as a 287M-parameter multilingual BoundaryExtractor on microsoft/mdeberta-v3-base, measured here in FP32 via gliner2 2.2.2 Classifier."
           }
         ],
         "badges": {
           "derivation": "fine-tune",
           "params": "287M",
-          "quant": null
+          "quant": "fp32"
         }
       },
       "gliner2.5-small": {
         "arch": "open-encoder",
         "evidence": [
           {
-            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/raw/7132dc4561c3f94563c6147e75ffa8ef34c4964a/README.md",
-            "kind": "model-card",
-            "fact": "Author documentation identifies microsoft/deberta-v3-xsmall as the evaluated backbone. The evaluated route uses an encoder with a decision/classification head. Author describes fine-tuning. Author reports 74M parameters."
+            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/blob/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares architectures [\"Gliner2ForSchemaExtraction\"], architecture \"boundary\", max_len 4,096; encoder_config/config.json declares deberta-v2 xsmall (hidden_size 384, 6 heads, intermediate_size 1,536, max_position_embeddings 512)."
           },
           {
-            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/raw/main/config.json",
-            "kind": "config.json",
-            "fact": "architectures: [\"BoundaryExtractor\"]; model_type: \"extractor\"; model_name: \"microsoft/deberta-v3-xsmall\""
+            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/blob/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0) identifies fastino/gliner2.5-small-v1 as a 74M-parameter BoundaryExtractor on microsoft/deberta-v3-xsmall, measured here in FP32 via gliner2 2.2.2 Classifier."
           }
         ],
         "badges": {
           "derivation": "fine-tune",
           "params": "74M",
-          "quant": null
+          "quant": "fp32"
         }
       },
       "gpt-5.6-luna": {
@@ -1371,15 +1376,20 @@
         "arch": "open-encoder",
         "evidence": [
           {
-            "url": "https://raw.githubusercontent.com/logan-markewich/jeff/HEAD/README.md",
-            "kind": "repo-readme",
-            "fact": "Author documentation describes a single-model decision engine on knowledgator/gliformer-large-v1. The evaluated route uses an encoder with a decision/classification head."
+            "url": "https://huggingface.co/knowledgator/gliformer-large-v1/blob/d0a4e53d09cebe6bc963dd9be319d4279084bb2d/gliner_config.json",
+            "kind": "config.json",
+            "fact": "The pinned gliner_config.json declares model_type \"gliformer-layout\", model_name \"knowledgator/DeBERTa-large-joint-3000\", hidden_size 1,024, max_len 16,384, vocab_size 128,008, span_mode \"markerV0\"."
+          },
+          {
+            "url": "https://huggingface.co/knowledgator/gliformer-large-v1/blob/d0a4e53d09cebe6bc963dd9be319d4279084bb2d/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0) describes knowledgator/gliformer-large-v1 as the 575.6M-parameter large release of GLiFormer sharing a DeBERTa encoder across extraction and classification heads, served via logan-markewich/jeff@34b32f99 (MIT)."
           }
         ],
         "badges": {
-          "derivation": null,
-          "params": null,
-          "quant": null
+          "derivation": "fine-tune",
+          "params": "576M",
+          "quant": "bf16"
         }
       },
       "jev-1.13.0": {
@@ -7569,7 +7579,7 @@
           {
             "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/config.json",
             "kind": "config.json",
-            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration (27.78B total / 27.36B loaded BF16 parameters: 26.90B language model with 64 layers \u2014 48 causal linear-attention and 16 bidirectional full-attention \u2014 plus 0.46B vision encoder, with 15 multi-token-prediction tensors intentionally unloaded) and 256 two-letter soft-choice label token IDs."
+            "fact": "The pinned config declares Qwen3_5ForConditionalGeneration (27.78B total / 27.36B loaded BF16 parameters: 26.90B language model with 64 layers — 48 causal linear-attention and 16 bidirectional full-attention — plus 0.46B vision encoder, with 15 multi-token-prediction tensors intentionally unloaded) and 256 two-letter soft-choice label token IDs."
           },
           {
             "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/4e42b47570d43d46cb45b5e1e5f11a3caa2c8920/README.md",
@@ -7644,7 +7654,7 @@
           {
             "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/config.json",
             "kind": "config.json",
-            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 32 text layers \u2014 24 causal linear-attention using fla-core and 8 full-attention \u2014 plus 24-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
+            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 32 text layers — 24 causal linear-attention using fla-core and 8 full-attention — plus 24-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
           },
           {
             "url": "https://huggingface.co/shenjunhao/lightdecision-1-4b/blob/fbbaee7a5a53e8ea0d34b109adfe0be11294337c/README.md",
@@ -7664,7 +7674,7 @@
           {
             "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5, bfloat16, 64 text layers \u2014 48 causal linear-attention and 16 full-attention \u2014 248,320 vocab, 262,144 max_position_embeddings, plus 27-layer qwen3_5_vision encoder) paired with decision_config.json (255 option codes, noncausal_full_attention on the 16 full-attention layers, last-token pooling, temperature 1.0087417621345625, 255-way readout in readout.safetensors)."
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5, bfloat16, 64 text layers — 48 causal linear-attention and 16 full-attention — 248,320 vocab, 262,144 max_position_embeddings, plus 27-layer qwen3_5_vision encoder) paired with decision_config.json (255 option codes, noncausal_full_attention on the 16 full-attention layers, last-token pooling, temperature 1.0087417621345625, 255-way readout in readout.safetensors)."
           },
           {
             "url": "https://huggingface.co/nace-ai/drex-max-v1/blob/0f438087ae207dda13fabb58997813e5f649ee4c/README.md",
@@ -7684,7 +7694,7 @@
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers \u2014 18 causal linear-attention and 6 full-attention \u2014 hidden_size 1,024, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 321 tensors, 0.82B parameters)."
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers — 18 causal linear-attention and 6 full-attention — hidden_size 1,024, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 321 tensors, 0.82B parameters)."
           },
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-0.8B/blob/03169cc2a55f197008d014037501624d3abdcc6c/README.md",
@@ -7704,7 +7714,7 @@
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers \u2014 18 causal linear-attention and 6 full-attention \u2014 hidden_size 2,048, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, tied embeddings, 320 tensors, 1.88B parameters)."
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 24 layers — 18 causal linear-attention and 6 full-attention — hidden_size 2,048, 8/2 attention heads, 16 linear heads, 248,320 vocab, 262,144 max_position_embeddings, tied embeddings, 320 tensors, 1.88B parameters)."
           },
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-2B/blob/12ee9d4ac9d2c9aeef32fc875f08be272d2db81e/README.md",
@@ -7724,7 +7734,7 @@
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 hidden_size 2,560, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 4.21B parameters)."
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers — 24 causal linear-attention and 8 full-attention — hidden_size 2,560, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 4.21B parameters)."
           },
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-4B/blob/f565ae6ca50ddb93e35a8a7f1241ca24057ca32b/README.md",
@@ -7744,7 +7754,7 @@
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 hidden_size 4,096, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 9.24B parameters)."
+            "fact": "The pinned config.json declares qwen3_5_text (bfloat16, 32 layers — 24 causal linear-attention and 8 full-attention — hidden_size 4,096, 16/4 attention heads, 32 linear heads, 248,320 vocab, 262,144 max_position_embeddings, untied lm_head, 427 tensors, 9.24B parameters)."
           },
           {
             "url": "https://huggingface.co/Ethan33X/Tractus-decision-9B/blob/cc3bb50d140a719ed1432fac17fea0a52675a2a0/README.md",
@@ -7764,7 +7774,7 @@
           {
             "url": "https://huggingface.co/shenjunhao/lightdecision-1-27b/blob/e918a3176941e12e71a923017a96ec266d8ed9ec/config.json",
             "kind": "config.json",
-            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 64 text layers \u2014 48 causal linear-attention using fla-core and 16 full-attention \u2014 plus 27-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
+            "fact": "The pinned config declares backend_id qwen35_vl (Qwen3_5Model backbone in BF16 with 64 text layers — 48 causal linear-attention using fla-core and 16 full-attention — plus 27-layer vision encoder) and an FP32 set-interaction decision head (2 layers, 8 heads, set_dim 512, temperature 1.0, max_branch_length 32,768, max_decision_tokens 65,536)."
           },
           {
             "url": "https://huggingface.co/shenjunhao/lightdecision-1-27b/blob/e918a3176941e12e71a923017a96ec266d8ed9ec/README.md",
@@ -7784,7 +7794,7 @@
           {
             "url": "https://huggingface.co/nace-ai/drex-v1.5/blob/652a34c1ba24f0f6882e0ecb291e05d92b8897f1/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 full-attention \u2014 4,096 hidden size, 248,320 vocab, 262,144 max_position_embeddings, no vision encoder) paired with pointer head head.pt (FP32, 4 tensors, comparing the final hidden state against option end positions at temperature 1.0, 4-decimal rounded probabilities)."
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers — 24 causal linear-attention and 8 full-attention — 4,096 hidden size, 248,320 vocab, 262,144 max_position_embeddings, no vision encoder) paired with pointer head head.pt (FP32, 4 tensors, comparing the final hidden state against option end positions at temperature 1.0, 4-decimal rounded probabilities)."
           },
           {
             "url": "https://huggingface.co/nace-ai/drex-v1.5/blob/652a34c1ba24f0f6882e0ecb291e05d92b8897f1/README.md",
@@ -7804,7 +7814,7 @@
           {
             "url": "https://huggingface.co/nace-ai/drex-v2.0/blob/da1c5d64cf0fc47ec0cd333c31771aa4a4a981da/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5MoeForConditionalGeneration (qwen3_5_moe_text, bfloat16, 40 layers \u2014 30 causal linear-attention and 10 full-attention \u2014 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 262,144 max_position_embeddings; vision tower dropped on load) paired with pointer head head.pt (FP32, 4 tensors, comparing the final hidden state against option end positions at temperature 1.0, 4-decimal rounded probabilities)."
+            "fact": "The pinned config.json declares Qwen3_5MoeForConditionalGeneration (qwen3_5_moe_text, bfloat16, 40 layers — 30 causal linear-attention and 10 full-attention — 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 262,144 max_position_embeddings; vision tower dropped on load) paired with pointer head head.pt (FP32, 4 tensors, comparing the final hidden state against option end positions at temperature 1.0, 4-decimal rounded probabilities)."
           },
           {
             "url": "https://huggingface.co/nace-ai/drex-v2.0/blob/da1c5d64cf0fc47ec0cd333c31771aa4a4a981da/README.md",
@@ -7824,7 +7834,7 @@
           {
             "url": "https://huggingface.co/openjev/OpenJev-2-FP8/blob/217a2902846969da65ca0637142c1ae2f55dd7db/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, FP8 weights in 128x128 blocks with remaining layers in bfloat16, 40 layers \u2014 30 linear-attention and 10 full-attention \u2014 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 1,048,576 max_position_embeddings)."
+            "fact": "The pinned config.json declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, FP8 weights in 128x128 blocks with remaining layers in bfloat16, 40 layers — 30 linear-attention and 10 full-attention — 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 1,048,576 max_position_embeddings)."
           },
           {
             "url": "https://huggingface.co/openjev/OpenJev-2-FP8/blob/217a2902846969da65ca0637142c1ae2f55dd7db/README.md",
@@ -7844,7 +7854,7 @@
           {
             "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B/blob/c9ea7f19bfb7447eed93cf9a51c820659e1031c2/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 64 layers \u2014 48 causal linear-attention and 16 full-attention switched to bidirectional by the author engine \u2014 5,120 hidden size, 17,408 intermediate size, 248,320 vocab, 262,144 max_position_embeddings; untrained MTP head removed; vision tower not loaded by this text row)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 64 layers — 48 causal linear-attention and 16 full-attention switched to bidirectional by the author engine — 5,120 hidden size, 17,408 intermediate size, 248,320 vocab, 262,144 max_position_embeddings; untrained MTP head removed; vision tower not loaded by this text row)."
           },
           {
             "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B/blob/c9ea7f19bfb7447eed93cf9a51c820659e1031c2/README.md",
@@ -7864,7 +7874,7 @@
           {
             "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
             "kind": "config.json",
-            "fact": "The pinned base Qwen/Qwen4-35B-A3B config.json declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, bfloat16, 40 layers \u2014 30 linear-attention and 10 full-attention \u2014 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 1,048,576 max_position_embeddings); colesmcintosh/Qwen4-35B-A3B-Decision ships a merged-on-load PEFT LoRA adapter (r=96, lora_alpha=192) and decision.json."
+            "fact": "The pinned base Qwen/Qwen4-35B-A3B config.json declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, bfloat16, 40 layers — 30 linear-attention and 10 full-attention — 256 experts with 8 active per token / about 3B active of 35B total, 2,048 hidden size, 248,320 vocab, 1,048,576 max_position_embeddings); colesmcintosh/Qwen4-35B-A3B-Decision ships a merged-on-load PEFT LoRA adapter (r=96, lora_alpha=192) and decision.json."
           },
           {
             "url": "https://huggingface.co/colesmcintosh/Qwen4-35B-A3B-Decision/blob/0c5beac62b3029011c7d22364897cdba824a3ec9/README.md",
@@ -7884,7 +7894,7 @@
           {
             "url": "https://huggingface.co/openjev/OpenJev-1.1/blob/1fd246702cc97cad59efa5af3a7834c34cefde1a/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16 on disk quantized to FP8 while loading via --quantization fp8, 64 layers \u2014 48 linear-attention and 16 full-attention \u2014 5,120 hidden size, 17,408 intermediate size, 248,320 vocab, 262,144 max_position_embeddings)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16 on disk quantized to FP8 while loading via --quantization fp8, 64 layers — 48 linear-attention and 16 full-attention — 5,120 hidden size, 17,408 intermediate size, 248,320 vocab, 262,144 max_position_embeddings)."
           },
           {
             "url": "https://huggingface.co/openjev/OpenJev-1.1/blob/1fd246702cc97cad59efa5af3a7834c34cefde1a/README.md",
@@ -7924,7 +7934,7 @@
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant/blob/416088f77cfce09633906a3675c7cd2e5dabcf10/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 738 tensors, 9.32 GB)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers — 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" — 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 738 tensors, 9.32 GB)."
           },
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant/blob/416088f77cfce09633906a3675c7cd2e5dabcf10/README.md",
@@ -7944,7 +7954,7 @@
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-9B-Instant/blob/18a17f734966b213b2f00fa9c915e8b9af2a9b20/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 775 tensors, 19.31 GB)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers — 24 causal linear-attention and 8 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" — 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 775 tensors, 19.31 GB)."
           },
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-9B-Instant/blob/18a17f734966b213b2f00fa9c915e8b9af2a9b20/README.md",
@@ -7964,7 +7974,7 @@
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-0.8B-Instant/blob/6496ae641cc71b149ce9dad69bd97f2a44e7bf11/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 layers \u2014 18 causal linear-attention and 6 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 1,024 hidden size, 3,584 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 layers — 18 causal linear-attention and 6 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" — 1,024 hidden size, 3,584 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings)."
           },
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-0.8B-Instant/blob/6496ae641cc71b149ce9dad69bd97f2a44e7bf11/README.md",
@@ -7984,7 +7994,7 @@
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-2B-Instant/blob/f1e6cd147dda82c9ffa3e8e725d5c1f175566fb1/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 layers \u2014 18 causal linear-attention and 6 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 layers — 18 causal linear-attention and 6 bidirectional full-attention via jev_prompt_attention: \"bidirectional\" — 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings)."
           },
           {
             "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-2B-Instant/blob/f1e6cd147dda82c9ffa3e8e725d5c1f175566fb1/README.md",
@@ -8004,7 +8014,7 @@
           {
             "url": "https://huggingface.co/GyrTech/saif-2b-r3/blob/7ba150ddefb31046a7449d64793497e28cfede99/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 24 layers \u2014 18 linear-attention and 6 bidirectional full-attention \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 320 tensors)."
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 24 layers — 18 linear-attention and 6 bidirectional full-attention — 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 320 tensors)."
           },
           {
             "url": "https://huggingface.co/GyrTech/saif-2b-r3/blob/7ba150ddefb31046a7449d64793497e28cfede99/README.md",
@@ -8024,7 +8034,7 @@
           {
             "url": "https://huggingface.co/GyrTech/saif-4b-r3/blob/6afa3c2fd479ba8197eea93cd309e9ec50de8a0a/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 bidirectional full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 426 tensors)."
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers — 24 linear-attention and 8 bidirectional full-attention — 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; 426 tensors)."
           },
           {
             "url": "https://huggingface.co/GyrTech/saif-4b-r3/blob/6afa3c2fd479ba8197eea93cd309e9ec50de8a0a/README.md",
@@ -8044,7 +8054,7 @@
           {
             "url": "https://huggingface.co/GyrTech/saif-9b-r3/blob/6f1c077c36daf383b0d4d0da5dbc35b55b4256aa/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 bidirectional full-attention \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 427 tensors)."
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 layers — 24 linear-attention and 8 bidirectional full-attention — 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; 427 tensors)."
           },
           {
             "url": "https://huggingface.co/GyrTech/saif-9b-r3/blob/6f1c077c36daf383b0d4d0da5dbc35b55b4256aa/README.md",
@@ -8064,7 +8074,7 @@
           {
             "url": "https://huggingface.co/listeningpost/LP-Decision-2B/blob/b61a083373d3838ce41bb3e5e68f87d6a06e5219/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 24 layers \u2014 18 linear-attention and 6 full-attention \u2014 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 24 layers — 18 linear-attention and 6 full-attention — 2,048 hidden size, 6,144 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
           },
           {
             "url": "https://huggingface.co/listeningpost/LP-Decision-2B/blob/b61a083373d3838ce41bb3e5e68f87d6a06e5219/README.md",
@@ -8084,7 +8094,7 @@
           {
             "url": "https://huggingface.co/listeningpost/LP-Decision-4B/blob/2e1f4b5128aa4b79ad47dc8e7bc716537eb13a4b/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
+            "fact": "The pinned config.json declares Qwen3_5Model (qwen3_5_text, bfloat16, 32 layers — 24 linear-attention and 8 full-attention — 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings), paired with a bundled low-rank delta checkpoint built for the vLLM System 2 thinking step."
           },
           {
             "url": "https://huggingface.co/listeningpost/LP-Decision-4B/blob/2e1f4b5128aa4b79ad47dc8e7bc716537eb13a4b/README.md",
@@ -8104,7 +8114,7 @@
           {
             "url": "https://huggingface.co/OmniJev/OneJev1.6-4B/blob/ff7ed7ecce2bfa065b8c88332fe6b634539349a9/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; vision encoder unused on this text row; config names float32 while weight tensors are BF16 and served in BF16)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, 32 layers — 24 linear-attention and 8 full-attention — 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; vision encoder unused on this text row; config names float32 while weight tensors are BF16 and served in BF16)."
           },
           {
             "url": "https://huggingface.co/OmniJev/OneJev1.6-4B/blob/ff7ed7ecce2bfa065b8c88332fe6b634539349a9/README.md",
@@ -8124,7 +8134,7 @@
           {
             "url": "https://huggingface.co/OmniJev/OneJev1.6-9B/blob/f87670a8799702f972681b4b291c1d33e4de874e/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers \u2014 24 linear-attention and 8 full-attention \u2014 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings with separate lm_head.weight; vision encoder unused on this text row)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 layers — 24 linear-attention and 8 full-attention — 4,096 hidden size, 12,288 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings with separate lm_head.weight; vision encoder unused on this text row)."
           },
           {
             "url": "https://huggingface.co/OmniJev/OneJev1.6-9B/blob/f87670a8799702f972681b4b291c1d33e4de874e/README.md",
@@ -8144,7 +8154,7 @@
           {
             "url": "https://huggingface.co/wshobson/Boole-4B/blob/24d18387f8c630f593aca7b26f5fd677f37861a9/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 4.2B parameters, 32 layers \u2014 24 causal linear-attention and 8 bidirectional full-attention via boole_training.json \u2014 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings, text-only without vision tower) with float32 readout over 255 answer symbols and checkpoint calibration temperatures (choice 1.08, noul 1.0, score 0.85)."
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 4.2B parameters, 32 layers — 24 causal linear-attention and 8 bidirectional full-attention via boole_training.json — 2,560 hidden size, 9,216 intermediate size, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings, text-only without vision tower) with float32 readout over 255 answer symbols and checkpoint calibration temperatures (choice 1.08, noul 1.0, score 0.85)."
           },
           {
             "url": "https://huggingface.co/wshobson/Boole-4B/blob/24d18387f8c630f593aca7b26f5fd677f37861a9/README.md",
@@ -8164,7 +8174,7 @@
           {
             "url": "https://huggingface.co/Darkrider/nirnaya-flash-1.0/blob/f095cabe1c9e62c4ecfaf31ff2281ec14c7f0b62/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (gemma4, bfloat16, 42 text layers \u2014 last 18 sharing keys/values \u2014 2,560 hidden size, 262,144 vocab, 131,072 max_position_embeddings, 665 text tensors; vision and audio parts unused on this text row) with an added 4-layer decision head (head.pt) and per-item entropy-fitted serving temperature (t_entropy.json)."
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (gemma4, bfloat16, 42 text layers — last 18 sharing keys/values — 2,560 hidden size, 262,144 vocab, 131,072 max_position_embeddings, 665 text tensors; vision and audio parts unused on this text row) with an added 4-layer decision head (head.pt) and per-item entropy-fitted serving temperature (t_entropy.json)."
           },
           {
             "url": "https://huggingface.co/Darkrider/nirnaya-flash-1.0/blob/f095cabe1c9e62c4ecfaf31ff2281ec14c7f0b62/README.md",
@@ -8184,7 +8194,7 @@
           {
             "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B-Loop/blob/fd7e185a44b8c897027850befb871679360cfb24/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5, bfloat16, 44 layers \u2014 11 bidirectional full-attention and 33 causal linear-attention \u2014 2,560 hidden size, 248,320 vocab, 262,144 max_position_embeddings, with vision tower unused on this text row) implementing a looped 32-layer Qwen3.5-4B backbone (12 layers run twice as 44 layer visits with 4 learned mixing gates after layers 15, 19, 27 and 35)."
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5, bfloat16, 44 layers — 11 bidirectional full-attention and 33 causal linear-attention — 2,560 hidden size, 248,320 vocab, 262,144 max_position_embeddings, with vision tower unused on this text row) implementing a looped 32-layer Qwen3.5-4B backbone (12 layers run twice as 44 layer visits with 4 learned mixing gates after layers 15, 19, 27 and 35)."
           },
           {
             "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-4B-Loop/blob/fd7e185a44b8c897027850befb871679360cfb24/README.md",
@@ -8244,7 +8254,7 @@
           {
             "url": "https://huggingface.co/bigai/GS1-27B/blob/97397db90639db119264e342be67a9bd2ccf68d2/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares GS1Model (model_type gs1, 26.74B parameters with vision tower, float32 text backbone and decision head with bfloat16 vision tower, head_compute_dtype bfloat16, 64 layers \u2014 48 causal linear-attention and 16 segmented bidirectional full-attention with Attention Residual, hidden_size 5,120, 2-layer 20-head cross-attention decision head with projection_size 256, identity calibration, max_context 32,768, max_request_tokens 131,072)."
+            "fact": "The pinned config.json declares GS1Model (model_type gs1, 26.74B parameters with vision tower, float32 text backbone and decision head with bfloat16 vision tower, head_compute_dtype bfloat16, 64 layers — 48 causal linear-attention and 16 segmented bidirectional full-attention with Attention Residual, hidden_size 5,120, 2-layer 20-head cross-attention decision head with projection_size 256, identity calibration, max_context 32,768, max_request_tokens 131,072)."
           },
           {
             "url": "https://huggingface.co/bigai/GS1-27B/blob/97397db90639db119264e342be67a9bd2ccf68d2/README.md",
@@ -8264,7 +8274,7 @@
           {
             "url": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B/blob/616d51437306694b0c13e56b8ed5d1f79874cabb/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 31.27B parameters, 60 text layers \u2014 50 sliding-attention with window 1,024 and 10 full-attention \u2014 hidden_size 5,376, intermediate_size 21,504, 32 attention heads and 16 KV heads, head_dim 256 / 512 on full-attention layers, vocab_size 262,144, max_position_embeddings 262,144, plus vision_config)."
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 31.27B parameters, 60 text layers — 50 sliding-attention with window 1,024 and 10 full-attention — hidden_size 5,376, intermediate_size 21,504, 32 attention heads and 16 KV heads, head_dim 256 / 512 on full-attention layers, vocab_size 262,144, max_position_embeddings 262,144, plus vision_config)."
           },
           {
             "url": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B/blob/616d51437306694b0c13e56b8ed5d1f79874cabb/README.md",
@@ -8284,7 +8294,7 @@
           {
             "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen4MoeForCausalLM (model_type qwen4_moe_text, compressed-tensors 0.15.0 FP8 E4M3 weights with dynamic per-token FP8 activations on MoE experts and targeted projections and remaining layers in bfloat16, 40 layers \u2014 30 linear-attention and 10 indexed_attention overridden to block_bidirectional \u2014 256 experts with 8 active per token / about 3B active of 35B total, hidden_size 2,048, moe_intermediate_size 512, 16 attention heads and 2 KV heads, vocab_size 248,320, max_position_embeddings 1,048,576, readout slot_lm with 256 slots; text-only, no vision weights)."
+            "fact": "The pinned config.json declares Qwen4MoeForCausalLM (model_type qwen4_moe_text, compressed-tensors 0.15.0 FP8 E4M3 weights with dynamic per-token FP8 activations on MoE experts and targeted projections and remaining layers in bfloat16, 40 layers — 30 linear-attention and 10 indexed_attention overridden to block_bidirectional — 256 experts with 8 active per token / about 3B active of 35B total, hidden_size 2,048, moe_intermediate_size 512, 16 attention heads and 2 KV heads, vocab_size 248,320, max_position_embeddings 1,048,576, readout slot_lm with 256 slots; text-only, no vision weights)."
           },
           {
             "url": "https://huggingface.co/turintech/Artemis-Decision-35B-FP8/blob/fc84ce7d955f6784d4d66f0f7532ff73742bc727/README.md",
@@ -8304,7 +8314,7 @@
           {
             "url": "https://huggingface.co/shisa-ai/soku-2.1/blob/f779ede12da40d4e874cc4599c13a3be9adf7963/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, text_config model_type gemma4_text, bfloat16, 30 layers \u2014 25 sliding_attention with window 1,024 and 5 full_attention \u2014 128 experts with 8 active per token / 25.2B total and 3.8B active parameters, hidden_size 2,816, intermediate_size 2,112, moe_intermediate_size 704, 16 attention heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings; includes the untrained base gemma4_vision tower, unused on this text row)."
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, text_config model_type gemma4_text, bfloat16, 30 layers — 25 sliding_attention with window 1,024 and 5 full_attention — 128 experts with 8 active per token / 25.2B total and 3.8B active parameters, hidden_size 2,816, intermediate_size 2,112, moe_intermediate_size 704, 16 attention heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings; includes the untrained base gemma4_vision tower, unused on this text row)."
           },
           {
             "url": "https://huggingface.co/shisa-ai/soku-2.1/blob/f779ede12da40d4e874cc4599c13a3be9adf7963/README.md",
@@ -8324,7 +8334,7 @@
           {
             "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 64 layers \u2014 48 linear_attention and 16 full_attention with full_attention_interval 4, hidden_size 5,120, intermediate_size 17,408, 24 attention heads with 4 KV heads and head_dim 256, 48 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; text layers only with no vision tower and no speculative-decoding tensor)."
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 64 layers — 48 linear_attention and 16 full_attention with full_attention_interval 4, hidden_size 5,120, intermediate_size 17,408, 24 attention heads with 4 KV heads and head_dim 256, 48 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; text layers only with no vision tower and no speculative-decoding tensor)."
           },
           {
             "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/README.md",
@@ -8344,7 +8354,7 @@
           {
             "url": "https://huggingface.co/SEAS-AI/luopan-4b-v1.1/blob/bb2f136eeb67aa06a516039a147d2e6f01ef6ca2/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares backbone_type qwen3_5_text (Qwen3_5TextModel, bfloat16, 32 layers \u2014 24 causal linear_attention and 8 bidirectional full_attention via attention_mode noncausal_full_attention / is_causal false with full_attention_interval 4, hidden_size 2,560, intermediate_size 9,216, 16 attention heads with 4 KV heads and head_dim 256, 32 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; text layers only with no vision tower) with a 255-option float32 readout head at <|fim_suffix|>, temperature 1.0, and 8,192-token primary / 24,576-token retry input limits."
+            "fact": "The pinned config.json declares backbone_type qwen3_5_text (Qwen3_5TextModel, bfloat16, 32 layers — 24 causal linear_attention and 8 bidirectional full_attention via attention_mode noncausal_full_attention / is_causal false with full_attention_interval 4, hidden_size 2,560, intermediate_size 9,216, 16 attention heads with 4 KV heads and head_dim 256, 32 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; text layers only with no vision tower) with a 255-option float32 readout head at <|fim_suffix|>, temperature 1.0, and 8,192-token primary / 24,576-token retry input limits."
           },
           {
             "url": "https://huggingface.co/SEAS-AI/luopan-4b-v1.1/blob/bb2f136eeb67aa06a516039a147d2e6f01ef6ca2/README.md",
@@ -8364,7 +8374,7 @@
           {
             "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers \u2014 50 causal sliding-window layers with sliding_window 1,024 and 10 bidirectional full-attention layers via packed_doc attention policy B, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings) with the author's head.safetensors readout head (choice softmax at temperature 1.2786; binary Laplace posterior head for yes/no); this text row never calls the 27-layer vision tower."
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers — 50 causal sliding-window layers with sliding_window 1,024 and 10 bidirectional full-attention layers via packed_doc attention policy B, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings) with the author's head.safetensors readout head (choice softmax at temperature 1.2786; binary Laplace posterior head for yes/no); this text row never calls the 27-layer vision tower."
           },
           {
             "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/README.md",
@@ -8384,7 +8394,7 @@
           {
             "url": "https://huggingface.co/logitshq/Logits-Sigma-1/blob/5ee69b5ace03c6bdd4e3391ac722993baa7c8d2d/config.json",
             "kind": "config.json",
-            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers \u2014 50 causal sliding-window layers with sliding_window 1,024 and head_dim 256, and 10 full-attention layers with global_head_dim 512, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings); the 27-layer vision tower is unchanged from the base model and is not loaded by the author's engine."
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers — 50 causal sliding-window layers with sliding_window 1,024 and head_dim 256, and 10 full-attention layers with global_head_dim 512, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings); the 27-layer vision tower is unchanged from the base model and is not loaded by the author's engine."
           },
           {
             "url": "https://huggingface.co/logitshq/Logits-Sigma-1/blob/5ee69b5ace03c6bdd4e3391ac722993baa7c8d2d/README.md",
