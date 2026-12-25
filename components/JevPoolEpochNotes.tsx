@@ -88,6 +88,7 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.107' && <p>From v1.8.107, one more row joins on d1223, equated to d1203: Mako 4B v1.0.</p>}
     {revision === 'v1.8.108' && <p>From v1.8.108, one more row joins on d1223, equated to d1203: WeText-Decision-v1.</p>}
     {revision === 'v1.8.109' && <p>From v1.8.109, one more row joins on d1223, equated to d1203: Sanad-Duet.</p>}
+    {revision === 'v1.8.110' && <p>From v1.8.110, one more row joins on d1223, equated to d1203: DawDun 4B v1.2.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}

@@ -5347,6 +5347,32 @@
           }
         ]
       },
+      "dawdun-4b-v1.2": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/mzl163/DawDun-4B-v1.2/blob/57e2fc8c42101799f390c00ad2db36263f5583fa/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card describes DawDun-4B-v1.2 as a Qwen3.5-based 4B multimodal decision model (with licenses/Qwen-Apache-2.0.txt included), and config.json declares Qwen3_5ForConditionalGeneration with 32 text layers, hidden_size 2,560, intermediate_size 9,216, 248,320 vocab, and a 24-layer vision tower matching Qwen/Qwen3.5-4B (Apache-2.0)."
+          },
+          {
+            "url": "https://huggingface.co/mzl163/DawDun-4B-v1.2/blob/57e2fc8c42101799f390c00ad2db36263f5583fa/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares Qwen3_5ForConditionalGeneration (bfloat16, 32 text layers: 24 linear_attention and 8 full_attention, hidden_size 2,560, intermediate_size 9,216, 248,320 vocab, plus vision_config)."
+          },
+          {
+            "url": "https://huggingface.co/mzl163/DawDun-4B-v1.2/blob/57e2fc8c42101799f390c00ad2db36263f5583fa/native-head.json",
+            "title": "Pinned native-head.json at the measured revision",
+            "evidence": "Declares format jev-native-head255-v1, storage_layout qwen35_backbone_plus_linear_head, num_classes 255, full_attention bidirectional, gdn_mode causal, readout at terminal <|fim_suffix|>."
+          },
+          {
+            "url": "https://huggingface.co/mzl163/DawDun-4B-v1.2/blob/57e2fc8c42101799f390c00ad2db36263f5583fa/decision_config.json",
+            "title": "Pinned decision_config.json at the measured revision",
+            "evidence": "Declares prompt_attention bidirectional, gdn_mode causal, temperature 1.0 for choice/noul/score, num_classes 255, text_max_tokens 65,536."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
