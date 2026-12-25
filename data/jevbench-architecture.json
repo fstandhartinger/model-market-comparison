@@ -8358,6 +8358,26 @@
           "quant": "bf16"
         }
       },
+      "munku": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers \u2014 50 causal sliding-window layers with sliding_window 1,024 and 10 bidirectional full-attention layers via packed_doc attention policy B, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings) with the author's head.safetensors readout head (choice softmax at temperature 1.2786; binary Laplace posterior head for yes/no); this text row never calls the 27-layer vision tower."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: apache-2.0 and base_model: [google/gemma-4-31B-it, plantwaterer/eshbar-lulilla] (base_model_relation: merge) with no root LICENSE file (executor folder carries Apache-2.0 LICENSE; bundled store table is CC BY-SA 4.0), describing an equal 0.5/0.5 average of plantwaterer/eshbar-lulilla and a fresh full fine-tune of google/gemma-4-31B-it with its own readout head."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
