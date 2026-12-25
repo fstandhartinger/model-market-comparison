@@ -8428,6 +8428,26 @@
           "quant": "bf16"
         }
       },
+      "wetext-decision-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/fushh7/WeText-Decision-v1/blob/a8e1d7fda829078c4815f9395bcf51b8748bf303/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5Model (bfloat16, 64 text layers \u2014 48 causal linear-attention and 16 full-attention \u2014 hidden_size 5,120, intermediate_size 17,408, 248,320 vocab, 262,144 max_position_embeddings, plus an unused qwen3_5_vision tower; 1,183 BF16 tensors across 11 shards) with a separate FP32 readout.safetensors (255 x 5,120). The pinned decision_config.json configures noncausal_full_attention, max_length null, temperature 1.0, and looped blocks repeating layers 24-35 and 36-47 once each with alpha 0.25 (88 layer passes per answer)."
+          },
+          {
+            "url": "https://huggingface.co/fushh7/WeText-Decision-v1/blob/a8e1d7fda829078c4815f9395bcf51b8748bf303/README.md",
+            "kind": "model-card",
+            "fact": "The model card is empty apart from the YAML front-matter tag license: apache-2.0 (no licence file in the repository); it states no base model, training data, or scores."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
