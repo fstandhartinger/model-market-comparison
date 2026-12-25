@@ -1,0 +1,19 @@
+{
+"artifact_id": "scores-2",
+"artifact_sha256": "4628772e41ac26e35c5a523e3191aa58fb9ca86cc0f1a03a226959f90843273f",
+"round": 1,
+"verdict": "pass",
+"coverage_checked": ["public:1b25f77279a0242d3346d242", "public:818c9efd667357854d367995", "c1"],
+"errors_found": 0,
+"findings": [],
+"fixed": [],
+"uncertainties": [
+"Could not recompute row canonical SHA-256 hashes; relied on owner-provided per-row hash bindings.",
+"Could not independently verify the capture file's sha256 or transport/qualification checks; owner executes those. Producer receipt confirms identity only and its output_sha256 differs from the artifact hash by design (producer output vs artifact binding).",
+"Criteria require 'explicitly published effort/harness'; the SimpleBench board publishes no per-model effort field, and rows set harness/variant/comparison_key to null without alias inference, which the join_note documents. Treated as compliant since neither source nor output claims an effort value.",
+"Source 2 (landing page) text mentions older results (Claude Fable 81.9%) predating the leaderboard payload; not used to contradict the served board rows, which are the primary numeric evidence for the checked values.",
+"SOURCE 3 indicates 2 score values changed today on the maintainer's board; values transcribed here are from the current capture, so freshness is consistent, but I cannot independently confirm which rows changed.",
+"Retained/other context rows were not part of this artifact's REQUIRED_ROW_IDS and were not reviewed."
+],
+"missing_evidence": []
+}

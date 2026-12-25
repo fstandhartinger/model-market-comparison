@@ -1,0 +1,20 @@
+{
+"artifact_id":"scores-6",
+"artifact_sha256":"718dad330f5fbb03d87edc6f37a571cf2dc85bc72b58342ba02121ce0b751018",
+"round":1,
+"verdict":"revise",
+"coverage_checked":["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10","c1"],
+"errors_found":2,
+"findings":[
+{"id":"F1","severity":"major","location":"row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10 source.published_at / c1 source-date requirement","evidence":"Criterion c1 requires verifying the source date. The row sets published_at=null and no publication date for arXiv 2412.19437v2 appears anywhere in the packet evidence (SOURCE 1 excerpt contains no date). The source date is therefore unverified.","repair":"Obtain and record the paper's publication date from primary evidence (e.g., arXiv landing metadata captured in the packet) and populate published_at, or supply the primary evidence showing the date."},
+{"id":"F2","severity":"minor","location":"row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10 subject.source_id","evidence":"subject.source_id asserts 'chat model, December 2024 update per arXiv 2412.19437v2 Table 6', but the Table 6 excerpt in SOURCE 1 contains no December 2024 dating; the parenthetical attribution to Table 6 is unsupported by the supplied evidence.","repair":"Either cite evidence in the packet that establishes the December 2024 chat-model update (e.g., paper header/date) or drop the unsupported dating claim from source_id."}
+],
+"fixed":[],
+"uncertainties":[
+"Numeric verification could not be executed; value 49.6 (percent) was compared by inspection against Table 6 row 'Aider-Polyglot (Acc.)' column DeepSeek-V3 = 49.6 and matches; 'diff' format, 8192-token cap, and self-reported basis are consistent with the paper text (owner performed hash and transport checks independently).",
+"Locator string matches the captured table line including the '-' for DeepSeek-V2-0506; exact whitespace in source transcription was not byte-diffable from the bounded excerpt."
+],
+"missing_evidence":[
+"Publication date of arXiv 2412.19437v2 (needed to satisfy c1 source-date verification; row has published_at=null)"
+]
+}

@@ -36,17 +36,6 @@
       "notes": "Added 2026-08-26 from llm.chutes.ai | 2026-09-08: price cut 0.35/2.75->0.32/2.50, cache-read 0.032 (live llm.chutes.ai)"
     },
     {
-      "model_name": "Qwen4-35B-A3B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.036,
-      "output_per_1m_usd": 0.22,
-      "cache_read_per_1m_usd": 0.0018,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "Qwen/Qwen4-35B-A3B-TEE",
-      "mapping": "derived"
-    },
-    {
       "model_name": "GLM-5.1",
       "provider_org": "Z.ai",
       "input_per_1m_usd": 1.25,
@@ -64,6 +53,17 @@
       "context_length": 1048576,
       "confidential_compute": true,
       "tee_model_id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Qwen4-35B-A3B",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.036,
+      "output_per_1m_usd": 0.22,
+      "cache_read_per_1m_usd": 0.0018,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "Qwen/Qwen4-35B-A3B-TEE",
       "mapping": "derived"
     },
     {
@@ -165,7 +165,7 @@
       "provider_org": "DeepSeek",
       "input_per_1m_usd": 0.85,
       "output_per_1m_usd": 2.65,
-      "cache_read_per_1m_usd": 0.15,
+      "cache_read_per_1m_usd": 0.12,
       "context_length": 1000000,
       "confidential_compute": false,
       "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -183,17 +183,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4.1-Flash-1017",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.3,
-      "output_per_1m_usd": 1.2,
-      "cache_read_per_1m_usd": 0.03,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "mapping": "derived"
-    },
-    {
       "model_name": "SN120-I-9B",
       "input_per_1m_usd": 0.0306,
       "output_per_1m_usd": 0.1223,
@@ -201,6 +190,17 @@
       "context_length": 262144,
       "confidential_compute": true,
       "tee_model_id": "sn120/SN120-I-9B-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-Flash-1017",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.2,
+      "output_per_1m_usd": 0.8,
+      "cache_read_per_1m_usd": 0.005,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "mapping": "derived"
     },
     {
@@ -267,16 +267,100 @@
       "confidential_compute": false,
       "tee_model_id": "Qwen/Qwen3.8-Max-0902",
       "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4-Pro",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 1.6,
+      "output_per_1m_usd": 3.2,
+      "cache_read_per_1m_usd": 0.133,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Qwen3.8-Flash",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.142,
+      "output_per_1m_usd": 0.446,
+      "cache_read_per_1m_usd": 0.0152,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "Qwen/Qwen3.8-Flash",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.3-Prime",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.867,
+      "output_per_1m_usd": 5.867,
+      "cache_read_per_1m_usd": 0.374,
+      "context_length": 1048576,
+      "confidential_compute": false,
+      "tee_model_id": "zai-org/GLM-5.3-Prime",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.4",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.307,
+      "output_per_1m_usd": 4.107,
+      "cache_read_per_1m_usd": 0.261,
+      "context_length": 1048576,
+      "confidential_compute": false,
+      "tee_model_id": "zai-org/GLM-5.4",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4-Flash-0731",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.411,
+      "output_per_1m_usd": 1.232,
+      "cache_read_per_1m_usd": 0.041,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-Flash-1214",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.2,
+      "output_per_1m_usd": 0.8,
+      "cache_read_per_1m_usd": 0.005,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-Flash",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.2,
+      "output_per_1m_usd": 0.8,
+      "cache_read_per_1m_usd": 0.005,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "mapping": "derived"
     }
   ],
-  "response_sha256": "040496a34a2976dcd950d781c556d6748e98a6b42316c2fcba76256cbc9562b0",
+  "response_sha256": "aad593aed2b59dbefccc7abbd966b67d4a7b5ef5d642f7b28e41823a10745b91",
   "diff": {
-    "added": [],
+    "added": [
+      "deepseek-ai/DeepSeek-V4-Pro",
+      "Qwen/Qwen3.8-Flash",
+      "zai-org/GLM-5.3-Prime",
+      "zai-org/GLM-5.4",
+      "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "deepseek-ai/DeepSeek-V4.1-Flash"
+    ],
     "removed": [],
     "price_changed": [
-      "zai-org/GLM-5.2-TEE",
-      "moonshotai/Kimi-K3-TEE",
-      "orcarouter/Qwen3.8-27B-Uncensored-TEE"
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017"
     ]
   },
   "skipped_unpriced": []

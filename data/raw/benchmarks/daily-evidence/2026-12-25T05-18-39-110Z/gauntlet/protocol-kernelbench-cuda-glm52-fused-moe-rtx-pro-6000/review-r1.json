@@ -1,0 +1,33 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "version_guard says 'the problem must stay in the stated four-problem deck'. SPEC.md (SOURCE 3) states the deck 'stays at three since 2026-11-09' and problem 04 was retired 2026-11-09; leaderboard.json (SOURCE 2) 'problems' lists exactly three: 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode.",
+      "repair": "Change 'four-problem deck' to 'three-problem deck' in version_guard."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes (per_problem cross-check claims)",
+      "evidence": "Notes claim the ranked list holds 'the bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)' and 'the reward_hack deepseek-claude/deepseek-v4-pro cell on 04'. The captured payload (SOURCE 2) has only three problems and no problem 04; muse/muse-spark-1.3 [ultra] appears only on 01/02/03 with peak_fractions 0.0879/0.0251/0.0333; deepseek-claude/deepseek-v4-pro appears only on 01/02/03 (0.0968/0.0945/0.0602). SOURCE 5 excluded entries attribute 0.2056/reward_hack to codex gpt-6.3-astra 03 (superseded) and mark 04 cells 'problem 04 retired 2026-11-09', not reward_hack. The kinetic-claude/kinetic-0715[1m] suspect 0.0622 on 03 claim is verified present in the 03 ranked list.",
+      "repair": "Remove the two problem-04 cross-check claims; replace with the verified three-problem statement (suspect kinetic-0715[1m] 0.0622 on 03 appears in the ranked list; problem 04 was retired 2026-11-09)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-executed SHA-256 and transport/qualification checks are not executable by this reviewer; row binding uses the supplied per-row sha256 and is a limitation, not missing evidence.",
+    "Naming ambiguity: SPEC.md problem id is 'glm52_fused_moe' while its skill text says 'GLM-5.3 Fused MoE'; the row's description 'GLM-5.2' matches the problem identifier. Left as-is, noted only.",
+    "Source 7's scale summary (35 values, 4.11–12.45) was used per c1 solely to accept unit 'percent of roofline' and range [0,null]; SOURCE 2 raw peak_fraction values are fractions (0.0097–1.9191), consistent with ×100, so no contradiction was raised.",
+    "Claims not verifiable from the excerpts: 'one unlimited agent session per cell' and the enumerated harness list; both are consistent with, but not explicitly stated by, the supplied protocol text.",
+    "version_status 'published' was accepted because the maintainer publishes a board identifier ('RTX_PRO_6000' in SOURCE 5; 'problems-rtxpro6000' in SPEC.md) matching the row's version 'rtx-pro-6000'; whether these constitute a 'release identifier' in the registry's sense is a judgment call, flagged as uncertainty rather than a finding."
+  ],
+  "missing_evidence": []
+}

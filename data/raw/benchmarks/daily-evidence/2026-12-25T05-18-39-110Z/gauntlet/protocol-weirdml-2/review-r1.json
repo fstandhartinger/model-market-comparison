@@ -1,0 +1,27 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "weirdml::2 / scoring.metric + description (c1)",
+      "evidence": "Row claims version 2, metric 'Average Max Accuracy ... maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks', range [0,100] with unit percent. SOURCE 1 excerpt shows only the current protocol page (WeirdML v3, 11 tasks, scoring = 80% normalized log-token area + 20% final effective score, 'not raw accuracy') plus a link to a previous 'WeirdML v2' page whose content is not included. No packet source transcribes v2's task set, metric, iterations or task count. The excerpt cannot establish continuity of the v2 identity, task set or metric claimed by the row. Unit/range themselves are not contradicted: SOURCE 3 shows 162 served avg_acc values from 1.729411764705882 to 93.57264705882352, consistent with percent on [0,100].",
+      "repair": "Supply the v2 protocol page excerpt (or an exact owner-hash-verified projection of it) showing v2's task count, scoring rule and metric, and confirm the row's 17-task 'Average Max Accuracy' description transcribes it; otherwise correct the row's scoring description to match verifiable evidence."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Could not recompute owner row hashes or SOURCE sha256 values; treating supplied hashes as binding per instructions.",
+    "SOURCE 3 (avg_acc scale 1.73–93.57, 162 values) was used only to judge unit/range per c1; it settles nothing about metric meaning, task set, harness or version, so it does not by itself resolve the 17-task/Average Max Accuracy claim.",
+    "SOURCE 2 activity summary (9 changed avg_acc values) supports status 'active' for this board only; it does not establish which version the served payload corresponds to.",
+    "version_status 'published' rests on the page's 'WeirdML v2' release link; 'superseded_by: null' is not contradicted since the excerpt names no successor board (v3 is a new version on the same page, and version history alone is not a supersession)."
+  ],
+  "missing_evidence": [
+    "weirdml::2: v2 protocol text establishing the claimed 17-task set, per-run 5 iterations, 'Average Max Accuracy' scoring rule and v2 release identity — absent from packet (SOURCE 1 contains only the v3 page excerpt)."
+  ]
+}

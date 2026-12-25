@@ -1,0 +1,41 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but SPEC.md (SOURCE 3) states 'Three hard CUDA-only problems' and 'deck stays at three since 2026-11-09' with problem 04 retired; leaderboard.json (SOURCE 2) lists exactly three problems (01, 02, 03) and published_runs.json (SOURCE 5) marks all 04 runs 'problem 04 retired 2026-11-09'.",
+      "repair": "Change 'four-problem deck' to 'three-problem deck' in version_guard."
+    },
+    {
+      "id": "f2",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, scoring.notes",
+      "evidence": "notes claim the published per_problem ranked list still holds 'the bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)'. Current leaderboard.json (SOURCE 2) per_problem contains only 01, 02, 03 — no 04 — and muse's only 04 mention is excluded entry 20260903_014633 in SOURCE 5 ('problem 04 retired'); 0.2056 appears only in the excluded note for 03 ('was reward_hack 0.2056').",
+      "repair": "Update the note: the muse 04 cell no longer appears anywhere in the current ranked list because problem 04 was retired 2026-11-09; only the kinetic-claude 03 suspect cell (0.0622) remains in the ranked list as an audited-but-excluded example."
+    },
+    {
+      "id": "f3",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, scoring.notes harness enumeration",
+      "evidence": "notes enumerate harnesses '(codex, claude, grok, kinetic-claude, deepseek-claude, muse, or-fable, or-opus, zai-claude, agy)' but the served payload (SOURCE 2) also contains harnesses 'kimi' (kimi-code/k3.1-pro) and 'ergo-codex' (global.amazon.ergo-1.0) with scored cells.",
+      "repair": "Add 'kimi' and 'ergo-codex' to the harness list or mark the list as non-exhaustive."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 scale: SOURCE 7 summary reads 30 served peak_fraction values, lowest 2.51, highest 191.91; row's unit 'percent of roofline' and range [0,null] agree with that served scale (values are peak_fraction ×100, e.g. 0.0251→2.51, 1.9191→191.91), so per criterion c1 the unit/range point passes; the summary cannot establish metric semantics, only scale.",
+    "Metric semantics for 02: SPEC.md's 2026-07-15 standing rule says for 02 the headline is milliseconds and the persisted score is geomean speedup vs the frozen eager anchor, with peak_fraction as a context column. The row explicitly discloses this rule and states it publishes the peak_fraction context column ×100; leaderboard.json's served field for this board is in fact peak_fraction, and the site (SOURCE 4) headlines ms. I treat the row's disclosed context-column mapping as admissible; whether the registry should instead carry the geomean-speedup persisted score is a design question, not an evidence-backed mismatch, and no speedup field is present in the served payload.",
+    "c2 version_status 'published': no explicit release-version string is served; the published identity is the hardware/deck identity ('RTX PRO 6000 Blackwell Workstation', schema_version 1, environment v2_containerized) which row version 'rtx-pro-6000' mirrors. I accept this as a published identifier rather than a snapshot; the alternative reading is not settled by the excerpt.",
+    "status 'active' is affirmatively supported by SOURCE 6 (18 new peak_fraction values added today) and SOURCE 4 current-leader rendering; superseded_by null is uncontradicted — no successor for this board is named anywhere in the protocol text (the 2026-11-09 retirement concerns problem 04, not this board).",
+    "Owner hash, transport and qualification checks (row sha256 89afb963..., artifact sha256, producer receipt) are not executable by me; I rely on the owner's reported values.",
+    "Row's validity-rule description cross-checked: kinetic-claude/kinetic-0715[1m] 03 suspect cell (0.0622) is indeed present in the per_problem 03 ranked list; muse 02 (0.0251, clean) is also present; correct:false cells (e.g. grok-4.5 02, deepseek-v4-flash-0731 02 bug) are absent from ranked lists, consistent with the note."
+  ],
+  "missing_evidence": []
+}
