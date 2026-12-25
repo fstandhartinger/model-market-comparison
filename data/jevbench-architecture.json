@@ -8468,6 +8468,26 @@
           "quant": "fp8"
         }
       },
+      "dawdun-4b-v1.2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/mzl163/DawDun-4B-v1.2/blob/57e2fc8c42101799f390c00ad2db36263f5583fa/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForConditionalGeneration (bfloat16, 32 text layers \u2014 24 causal linear_attention and 8 full_attention with full_attention_interval 4, hidden_size 2,560, intermediate_size 9,216, 16 attention heads / 4 KV heads / head_dim 256, 32 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings, plus a 24-layer qwen3_5 vision tower loaded and unused for text; 723 backbone tensors in model.safetensors). Pinned native-head.json and decision_config.json configure a 255-class no-bias BF16 linear readout (readout.safetensors, [255, 2560]) on terminal <|fim_suffix|> after an empty <think> prefix, bidirectional full attention, causal GDN, temperature 1.0, and text_max_tokens 65,536."
+          },
+          {
+            "url": "https://huggingface.co/mzl163/DawDun-4B-v1.2/blob/57e2fc8c42101799f390c00ad2db36263f5583fa/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: apache-2.0 (with LICENSE and NOTICE in the repository) and describes DawDun-4B-v1.2 as a Qwen3.5-based multimodal decision model with an independent 255-class linear readout for choice, noul and score without generating text, stating \"Public benchmark subsets were used for development monitoring and model selection.\" The card directs downloads to Doffe/DawDun-4B-v1.2 (HTTP 401 on 25 December); we measured the public upload mzl163/DawDun-4B-v1.2."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
