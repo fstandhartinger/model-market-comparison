@@ -1,0 +1,25 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "major",
+      "location": "row researchclawbench::40-tasks, field version_status",
+      "evidence": "Row sets version_status=\"published\" with version=\"40-tasks\". Per c2, \"published\" requires that the maintainer publishes a release identifier for this board that the version copies. Sources 1 and 3 show no release identifier for the board: the README (SOURCE 3) cites AAAI 2027 acceptance, badges (Tasks-40, Domains-10), and a 2026-03-19 'initial release' news line, but publishes no version/release number for the board or its results; the site (SOURCE 1) likewise shows none. \"40-tasks\" describes the task-set identity, not a maintainer-published release identifier.",
+      "repair": "Change version_status to \"snapshot\" and version to \"snapshot-<date>\" using the frozen methodology date, or supply primary evidence of a maintainer-published release identifier that \"40-tasks\" copies. No other lifecycle field is contradicted: status=\"active\" is supported by SOURCE 4 (10 changed served values today), and superseded_by=null is consistent since no successor board is named in the protocol text."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 fields verified: metric, unit=points, range=[0,100], higher_better. SOURCE 1 states '50 = matches original paper, 100 = surpasses it'; SOURCE 3 confirms weighted rubric judged by an LLM strict peer reviewer and the ResearchHarness baseline; SOURCE 2 confirms ranking by the plain mean over finite per-task scores, matching the scoring.metric description; SOURCE 5 served values (12.41–21.12, n=21) fall within [0,100], so unit/range agree with the served scale.",
+    "Owner-computed row hash binding and transport/qualification checks (SOURCE hashes, producer receipt) are executed by the owner; I cannot recompute them and this is a limitation, not missing evidence.",
+    "Description ('redo the research end to end... 40 tasks in 10 domains') matches README text (40 tasks, 10 disciplines, target paper hidden); README also mentions 16 community-contributed tasks on the HF mirror, but the row claims only the 40 reviewed tasks and only ResearchHarness model rows, which is consistent with the README baseline description.",
+    "A page publishing no release identifier supports \"snapshot\" per c2; my judgment that none is published rests on the bounded excerpts supplied (Sources 1 and 3); an unexcerpted portion of a page could in principle differ."
+  ],
+  "missing_evidence": []
+}

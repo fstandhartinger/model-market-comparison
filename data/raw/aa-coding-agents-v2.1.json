@@ -1,7 +1,7 @@
 {
   "source": "ArtificialAnalysis Coding Agent Index",
   "version": "2.1",
-  "collected_at": "2026-12-24",
+  "collected_at": "2026-12-25",
   "endpoint": "https://artificialanalysis.ai/agents/coding-agents",
   "methodology_url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
   "method": "Decode Flight JSON and resolve benchmarkRows and harness comparisons references on the full coding-agents page; validate version, row count, identities, components and index arithmetic before atomic replacement.",
@@ -24,6 +24,58 @@
   ],
   "completeness_note": "Complete v2.1 benchmarkRows and harness comparisons only. v1.4, v1.5 and v2.0 remain separate dated snapshots (v1.4 feeds the unchanged Composite); versions use different components and must never be combined or compared as one scale.",
   "rows": [
+    {
+      "source_id": "97f24b3f300fe06034101d053f3a894b",
+      "model_name": "GPT-6 Astra (Max)",
+      "harness": "Codex",
+      "score": 0.530999198979038,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.425842171717172,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.591397849462366,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.575757575757576,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "d2d75a8abf0ca8d8888f99cff7bee543",
+      "model_name": "GPT-6.2 Astra (Xhigh)",
+      "harness": "Codex",
+      "score": 0.53121247963506,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.434790909090909,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.537634408602151,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.621212121212121,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
     {
       "source_id": "da3088d1680debe97b7b536e6908c548",
       "model_name": "Mistral Large 4 (Medium)",
@@ -155,32 +207,6 @@
       ]
     },
     {
-      "source_id": "c4f606fc3bab9772d3e2ab6c95ebed5a",
-      "model_name": "GPT-6.2 Sol (High)",
-      "harness": "Codex",
-      "score": 0.47455238405561,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.382927272727273,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.505376344086022,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.535353535353535,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
       "source_id": "e00a520b90336304cd56ead289bb59f2",
       "model_name": "Beam 1.0",
       "harness": "Mirror",
@@ -202,6 +228,32 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.0404040404040404,
+          "weight": 0.333333333333333
+        }
+      ]
+    },
+    {
+      "source_id": "c4f606fc3bab9772d3e2ab6c95ebed5a",
+      "model_name": "GPT-6.2 Sol (High)",
+      "harness": "Codex",
+      "score": 0.47455238405561,
+      "eval_count": 3,
+      "index_component_count": 3,
+      "complete": true,
+      "components": [
+        {
+          "id": "frontiercode-v2.0",
+          "score": 0.382927272727273,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "swe-atlas-qna",
+          "score": 0.505376344086022,
+          "weight": 0.333333333333333
+        },
+        {
+          "id": "terminal-bench-v4",
+          "score": 0.535353535353535,
           "weight": 0.333333333333333
         }
       ]
@@ -545,27 +597,27 @@
       ]
     },
     {
-      "source_id": "d2d75a8abf0ca8d8888f99cff7bee543",
-      "model_name": "GPT-6.2 Astra (Xhigh)",
-      "harness": "Codex",
-      "score": 0.53121247963506,
+      "source_id": "00d00ed401f759e666d469a0f7e99133",
+      "model_name": "MAI Code 2.1 (Max)",
+      "harness": "GitHub Copilot CLI",
+      "score": 0.534983471814923,
       "eval_count": 3,
       "index_component_count": 3,
       "complete": true,
       "components": [
         {
           "id": "frontiercode-v2.0",
-          "score": 0.434790909090909,
+          "score": 0.392177525252525,
           "weight": 0.333333333333333
         },
         {
           "id": "swe-atlas-qna",
-          "score": 0.537634408602151,
+          "score": 0.67741935483871,
           "weight": 0.333333333333333
         },
         {
           "id": "terminal-bench-v4",
-          "score": 0.621212121212121,
+          "score": 0.535353535353535,
           "weight": 0.333333333333333
         }
       ]
@@ -592,58 +644,6 @@
         {
           "id": "terminal-bench-v4",
           "score": 0.646464646464647,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "97f24b3f300fe06034101d053f3a894b",
-      "model_name": "GPT-6 Astra (Max)",
-      "harness": "Codex",
-      "score": 0.530999198979038,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.425842171717172,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.591397849462366,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.575757575757576,
-          "weight": 0.333333333333333
-        }
-      ]
-    },
-    {
-      "source_id": "00d00ed401f759e666d469a0f7e99133",
-      "model_name": "MAI Code 2.1 (Max)",
-      "harness": "GitHub Copilot CLI",
-      "score": 0.534983471814923,
-      "eval_count": 3,
-      "index_component_count": 3,
-      "complete": true,
-      "components": [
-        {
-          "id": "frontiercode-v2.0",
-          "score": 0.392177525252525,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "swe-atlas-qna",
-          "score": 0.67741935483871,
-          "weight": 0.333333333333333
-        },
-        {
-          "id": "terminal-bench-v4",
-          "score": 0.535353535353535,
           "weight": 0.333333333333333
         }
       ]

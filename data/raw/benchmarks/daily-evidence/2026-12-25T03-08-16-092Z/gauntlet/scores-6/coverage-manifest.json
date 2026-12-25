@@ -1,0 +1,146 @@
+{
+  "artifact_id": "scores-6",
+  "rounds_used": 1,
+  "rows": {
+    "total": 2,
+    "accepted": [],
+    "quarantined": [
+      "public:1b25f77279a0242d3346d242",
+      "public:818c9efd667357854d367995"
+    ]
+  },
+  "producer_flagged": [
+    "public:1b25f77279a0242d3346d242",
+    "public:818c9efd667357854d367995"
+  ],
+  "second_opinion": null,
+  "criteria": [
+    "c1"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "rows_covered": 2
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 2,
+      "criteria_covered": 1,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.0011935242,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-25T03-08-16-092Z/gauntlet/scores-6/producer-r1.json",
+      "output_sha256": "e52f76c8be8908efd6de8d7efa9408aa4715799c9c7ab966baab976d8d997734",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.18,
+        "context": 1048576,
+        "epoch_eci": 154.09,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3707,
+        "completion_tokens": 5462,
+        "total_tokens": 9169,
+        "cost": 0.0011935242,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00120558,
+          "upstream_inference_prompt_cost": 0.00022242,
+          "upstream_inference_completions_cost": 0.00098316
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5295,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.00021218175,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-25T03-08-16-092Z/gauntlet/scores-6/review-r1.json",
+      "output_sha256": "b2165fdb898d094dba5ed2dc06df48b6ffe31a52002bc0ca7a61be7b4e001865",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.25,
+        "context": 1048576,
+        "epoch_eci": 153.42,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 4212,
+        "completion_tokens": 451,
+        "total_tokens": 4663,
+        "cost": 0.00021218175,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000214325,
+          "upstream_inference_prompt_cost": 0.00015795,
+          "upstream_inference_completions_cost": 0.000056375
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 94,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

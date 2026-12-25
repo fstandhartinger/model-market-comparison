@@ -1,0 +1,33 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck'. SPEC.md (Source 3) states 'Three hard CUDA-only problems' and 'the deck stays at three since 2026-11-09'; problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09 (SPEC.md; Source 5 excluded entries 'problem 04 retired 2026-11-09'). leaderboard.json (Source 2) lists exactly three problems. The guard would accept a changed task set (problem 04 re-added), which a changed task set cannot silently do.",
+      "repair": "Change version_guard to require the stated three-problem deck (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode), per SPEC.md and leaderboard.json."
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes",
+      "evidence": "Notes claim 'Opus 5 reaches 196.10% on 04' and 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)' as published cross-checks. Problem 04 was retired 2026-11-09 (SPEC.md; Source 5), leaderboard.json (Source 2) contains no problem 04, its highest served peak_fraction is 1.9191 (Opus 5.6, 02 → 191.91%), and 0.2056 in the packet attaches to codex/gpt-6.3-astra 03 (reward_hack, Source 5 excluded), not muse 04. These note figures are not established by current primary evidence.",
+      "repair": "Replace the >100% example with one from current evidence (e.g. claude/claude-opus-5-6 on 02, peak_fraction 1.9191 = 191.91%) and drop the retired-problem-04 references, or mark them explicitly as pre-2026-11-09 historical context."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row description says 'Fuse GLM-5.2's MoE' while SPEC.md's skill line says 'GLM-5.3 Fused MoE (256+shared, top-8)' for problem id glm52_fused_moe; the problem id supports GLM-5.2, so the discrepancy is ambiguous and not flagged.",
+    "c1 scale check: Source 7 summary (35 values, lowest 4.11, highest 12.45) is consistent with unit 'percent of roofline' (site renders 12.4% for 0.1245); range [0,null] has an unbounded upper bound, contradicted by no served value. Not checked against per-problem subsets beyond what the summary states.",
+    "c2 version_status 'published': the packet shows no explicit board release identifier; 'rtx-pro-6000' matches the maintainer's published hardware.name/tab label (Source 2, Source 4). Treating that as the published identifier the version copies is a defensible reading; a stricter reading (no release id → snapshot) cannot be settled from the excerpt.",
+    "Hash recomputation, transport and qualification checks are the owner's; I did not and cannot execute them. Row hash 69efa028... bound as supplied.",
+    "Source 6 activity summary (17 new peak_fraction values) is admissible only as affirmative evidence for status 'active', which the row claims; it settles nothing about methodology, which I did not use it for."
+  ],
+  "missing_evidence": []
+}

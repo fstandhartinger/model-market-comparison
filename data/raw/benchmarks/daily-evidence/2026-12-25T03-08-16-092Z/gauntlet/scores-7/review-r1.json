@@ -1,0 +1,20 @@
+{
+  "artifact_id": "scores-7",
+  "artifact_sha256": "9a90a36ad7a7c766394f2931099fb4a344e4e167b753ac4bef77a08c8516a48c",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/retail", "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/airline", "vendor:Qwen/Qwen3-235B-A22B-Thinking-2507:tau2-bench::2/telecom", "c1"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot recompute row or artifact SHA-256 hashes or execute transport/qualification checks; the owner-computed row hashes and the producer receipt (output_sha256=5c55fefac6aedb85366b8329b84d1e7cf34898b4a2010cd02292d7a739138109) are accepted as owner-executed bindings, and the artifact sha matches the packet header.",
+    "Numeric verification: retail row value 71.9 equals the served cell 71.9 (last column, Qwen3-235B-A22B-Thinking-2507) in the TAU2-Retail locator row; airline value 58 numerically equals served cell 58.0 in the TAU2-Airline locator row; telecom value 45.6 equals served cell 45.6 in the TAU2-Telecom locator row. Equality of parsed numeric values, ignoring trailing-zero formatting, per c1.",
+    "Identity: all three rows name Qwen3-235B-A22B-Thinking-2507, matching the README heading and the served column header; no alias inference applied. benchmark_id tau2-bench::2 is consistent with the TAU2- prefixed rows (TAU1- rows in the same table were not claimed).",
+    "Protocol claims (32,768 default output length, 81,920 for highly challenging tasks; Temperature=0.6, TopP=0.95, TopK=20, MinP=0) match README footnote \\& and Best Practices section 1-2. The README marks 81,920 for reasoning/coding/PolyMATH; the tau2 agent rows plausibly fall under the 32,768 default, though the README does not explicitly enumerate tau2 under either bucket — treated as a wording ambiguity, not a mismatch.",
+    "Basis 'self_reported': the README performance table is vendor-published, and the 'Own-column' characterization is the producer's framing; the source does not include a distinct published basis label for tau2 specifically.",
+    "published_at is null in all rows; only retrieved_at (2026-12-25T03:19:35.938336+00:00) is available, which I treat as the source retrieval date per packet; no publication date is claimed.",
+    "source sha256 9aa7860622381d0ca3ead2f16cc9ce52472b8effa3e9614ede6acdef008282d3 matches the sha stated in all three SOURCE headers; locator strings match the corresponding table rows exactly."
+  ],
+  "missing_evidence": []
+}

@@ -1,0 +1,23 @@
+{
+"artifact_id": "protocol-weirdml-2",
+"artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["weirdml::2", "c1", "c2"],
+"errors_found": 3,
+"findings": [
+{"id": "F1", "severity": "blocker", "location": "row weirdml::2 field status", "evidence": "Row states status=\"active\". SOURCE 1 (current protocol page, retrieved 2026-12-25) presents 'WeirdML v3' as the live board with its own Results/Scoring sections and lists 'WeirdML v2' under 'Previous versions'. The page's served results (SOURCE 2/3 activity and scale summaries for weirdml_data.csv, 9 changed/162 values) correspond to the current v3 board, not v2. A replaced version cannot claim active reporting.", "repair": "Set status to \"retained\" (board replaced going forward; keep collected v2 values without claiming they are current), and re-verify against a captured v2 protocol page."},
+{"id": "F2", "severity": "blocker", "location": "row weirdml::2 field superseded_by", "evidence": "Row states superseded_by=null. SOURCE 1 explicitly names 'WeirdML v3' as the successor release ('WeirdML v3 is an agentic benchmark featuring 11 complex hand-made tasks'; 'Previous versions: WeirdML v2 · WeirdML v1'). Per criterion c2, superseded_by=null is a mismatch when the protocol names a successor board.", "repair": "Populate superseded_by with the registry's own id for the WeirdML v3 board entry (the successor's version is settled by that entry's own evidence; do not copy 'v3' as a quotation without the registry id)."},
+{"id": "F3", "severity": "major", "location": "row weirdml::2 fields version, version_status, scoring", "evidence": "Row claims version=\"2\" with version_status=\"published\" and a scoring rule of 'mean over runs of the maximum test accuracy across the 5 iterations per run, averaged over all 17 tasks'. The only protocol text captured (SOURCE 1) is the v3 page: 11 tasks, 15 configurations, 80/20 normalized-area scoring, effective scores 'not raw accuracy'. No v2 protocol page is in the packet, so neither the release identifier '2' nor the v2 metric/task-set description can be verified against primary evidence; criterion c1 continuity for the v2 identity cannot be established from the excerpt.", "repair": "Capture the WeirdML v2 protocol page (linked from SOURCE 1) and verify version, metric description, task count and iteration convention, or correct the row to match the actual v2 protocol text."}
+],
+"fixed": [],
+"uncertainties": [
+"SOURCE 1 is an excerpt/bounded capture of the current v3 page; it establishes that v2 is a previous version and v3 is the successor, but the v2 page itself was not captured, so v2-specific scoring and version-identifier claims rest on the row alone.",
+"The SOURCE 2 activity summary and SOURCE 3 scale summary are this run's generated reads of the current board's payload; they admissibly support unit/range ([0,100] percent vs observed 1.73–93.57, consistent) and activity of the currently served board, but per criteria they settle nothing about which version's methodology produced the payload, and cannot establish status for the v2 row.",
+"Hash verification, transport and qualification checks are owner-executed; I cannot recompute them (row sha256 e1d4cba9... taken as binding).",
+"Exact successor registry id for WeirdML v3 is not present in the packet; the repair requires that registry id rather than a literal from the protocol text."
+],
+"missing_evidence": [
+"weirdml::2: WeirdML v2 protocol page content (scoring rule, task count 17, 5-iteration convention, published release identifier '2') is absent from the packet; only the v3 page was captured."
+]
+}
