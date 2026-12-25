@@ -5220,6 +5220,50 @@
           }
         ]
       },
+      "coldsnow-qwen3.8-27b": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The model card YAML front matter declares base_model: Qwen/Qwen3.8-27B (base_model_relation: finetune) and the Overview states Base model: Qwen/Qwen3.8-27B (merged BF16 fine-tune)."
+          }
+        ]
+      },
+      "luopan-4b-v1.1": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/SEAS-AI/luopan-4b-v1.1/blob/bb2f136eeb67aa06a516039a147d2e6f01ef6ca2/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card YAML front matter declares base_model: Qwen/Qwen3.5-4B, the overview states \"built on Qwen3.5-4B\", and config.json declares base_model: Qwen/Qwen3.5-4B (backbone_type qwen3_5_text, Qwen3_5TextModel, 32 layers, hidden_size 2,560, 248,320 vocab)."
+          }
+        ]
+      },
+      "munku": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card YAML front matter declares base_model: [google/gemma-4-31B-it, plantwaterer/eshbar-lulilla] (base_model_relation: merge) and states it is the equal average (0.5 / 0.5) of plantwaterer/eshbar-lulilla (which continues plantwaterer/haimation and plantwaterer/liquamen) and a full fine-tune of google/gemma-4-31B-it."
+          }
+        ]
+      },
+      "logits-sigma-1": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1/blob/5ee69b5ace03c6bdd4e3391ac722993baa7c8d2d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card YAML front matter declares base_model: [google/gemma-4-31B-it] (base_model_relation: finetune) and states it is google/gemma-4-31B-it (revision 842da3794eaa0b77d5f08bae87a17459d91ff475, Apache-2.0) with one LoRA fine-tune (rank 64, alpha 128, 410 modules) merged into the bf16 weights at scale 0.75."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

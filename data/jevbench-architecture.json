@@ -8318,6 +8318,86 @@
           "quant": "bf16"
         }
       },
+      "coldsnow-qwen3.8-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 64 layers \u2014 48 linear_attention and 16 full_attention with full_attention_interval 4, hidden_size 5,120, intermediate_size 17,408, 24 attention heads with 4 KV heads and head_dim 256, 48 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, untied word embeddings; text layers only with no vision tower and no speculative-decoding tensor)."
+          },
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B/blob/b74ad105e5809de9b32e20e060b01c0316ca6ae2/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: apache-2.0 (no LICENSE or NOTICE file in the repository) and base_model: Qwen/Qwen3.8-27B (finetune), describing a merged BF16 single-pass calibrated decision model for choice, noul, and score with zero generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "luopan-4b-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SEAS-AI/luopan-4b-v1.1/blob/bb2f136eeb67aa06a516039a147d2e6f01ef6ca2/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares backbone_type qwen3_5_text (Qwen3_5TextModel, bfloat16, 32 layers \u2014 24 causal linear_attention and 8 bidirectional full_attention via attention_mode noncausal_full_attention / is_causal false with full_attention_interval 4, hidden_size 2,560, intermediate_size 9,216, 16 attention heads with 4 KV heads and head_dim 256, 32 linear value heads / 16 key heads of dim 128, 248,320 vocab, 262,144 max_position_embeddings, tied word embeddings; text layers only with no vision tower) with a 255-option float32 readout head at <|fim_suffix|>, temperature 1.0, and 8,192-token primary / 24,576-token retry input limits."
+          },
+          {
+            "url": "https://huggingface.co/SEAS-AI/luopan-4b-v1.1/blob/bb2f136eeb67aa06a516039a147d2e6f01ef6ca2/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: cc-by-nc-4.0 and base_model: Qwen/Qwen3.5-4B, and states that SEAS-AI licenses its contributions to the weights under CC BY-NC 4.0 (non-commercial) and its inference code under Apache-2.0, describing a text-only decision model for choice, noul, and score."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "munku": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers \u2014 50 causal sliding-window layers with sliding_window 1,024 and 10 bidirectional full-attention layers via packed_doc attention policy B, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings) with the author's head.safetensors readout head (choice softmax at temperature 1.2786; binary Laplace posterior head for yes/no); this text row never calls the 27-layer vision tower."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/munku/blob/05c1f7ab38cb2dabe8c7e21775fd5460ab2ac0f4/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: apache-2.0 and base_model: [google/gemma-4-31B-it, plantwaterer/eshbar-lulilla] (base_model_relation: merge) with no root LICENSE file (executor folder carries Apache-2.0 LICENSE; bundled store table is CC BY-SA 4.0), describing an equal 0.5/0.5 average of plantwaterer/eshbar-lulilla and a fresh full fine-tune of google/gemma-4-31B-it with its own readout head."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "logits-sigma-1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1/blob/5ee69b5ace03c6bdd4e3391ac722993baa7c8d2d/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, bfloat16, 60 text layers \u2014 50 causal sliding-window layers with sliding_window 1,024 and head_dim 256, and 10 full-attention layers with global_head_dim 512, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings); the 27-layer vision tower is unchanged from the base model and is not loaded by the author's engine."
+          },
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1/blob/5ee69b5ace03c6bdd4e3391ac722993baa7c8d2d/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags license: apache-2.0 (root LICENSE Apache-2.0, with training-data disclosures) and base_model: [google/gemma-4-31B-it] (base_model_relation: finetune), describing one LoRA (rank 64, alpha 128, 410 modules) merged into google/gemma-4-31B-it (rev 842da379) at scale 0.75 (0.75 fine-tuned + 0.25 base) served via the author's in-repo logits_decision.engine_vllm:VllmEngine on vLLM 0.33.0 with bf16 weights and fp8 KV cache."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
