@@ -5373,6 +5373,22 @@
           }
         ]
       },
+      "polyphonic-v11": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/5dc7214c6ccbbba7fbe98a29b41eaa6d027913d1/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Commit 5dc7214c (\"Declare from-scratch 853,120-parameter lineage for Benchmark Heaven audit\") and the pinned README.md explicitly state \"853,120 parameters \u2014 trained from scratch (no external base model)\"."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/5dc7214c6ccbbba7fbe98a29b41eaa6d027913d1/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares a custom 853,120-parameter stock 4-layer LlamaForCausalLM (hidden_size 128, intermediate_size 384, vocab_size 512 tied BPE, FP32) with no external base checkpoint."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

@@ -8488,6 +8488,26 @@
           "quant": "bf16"
         }
       },
+      "polyphonic-v11": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/5dc7214c6ccbbba7fbe98a29b41eaa6d027913d1/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares a stock 4-layer LlamaForCausalLM (853,120 parameters across 38 FP32 tensors on disk, hidden_size 128, intermediate_size 384, 4 attention / 2 KV heads, vocab_size 512 byte-level BPE tokenizer with 252 merges, tied word embeddings with no separate lm_head, max_position_embeddings 4,096 via YaRN x4 from 1,024, rms_norm_eps 1e-5, rope_theta 10,000, SiLU MLP, FP32) with no author code, no auto_map, and trust_remote_code=False."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/5dc7214c6ccbbba7fbe98a29b41eaa6d027913d1/README.md",
+            "kind": "model-card",
+            "fact": "The model card front-matter and Hugging Face metadata declare license: apache-2.0, state \"853,120 parameters \u2014 trained from scratch (no external base model)\", and publish in README section 10 a constrained candidate log-likelihood ranking method (summed token log-probabilities over allowed values in an open JSON answer, without length normalisation). Training data are not named and the card does not mention JevBench or Decision Index."
+          }
+        ],
+        "badges": {
+          "derivation": "original",
+          "params": "853K",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
