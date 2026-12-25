@@ -6,8 +6,14 @@ COPY package*.json ./
 RUN npm ci
 # CR-848: .next/cache (~1.4 GB webpack cache) is build-only; dropping it keeps every deploy image smaller on sandy-prod.
 # CR-1053: prebuild validates the evidence. Copy and remove it in one step so it is absent from the cached build layer.
+# CR-1143: link the validation evidence (~4.3 GB) from the build context instead of copying it. Each deploy's write burst
+# slows the production Postgres on the same disks; the links are removed again below.
 RUN --mount=type=bind,target=/src \
-    cp -a --no-preserve=ownership /src/. . && npm run build && rm -rf \
+    bash -c 'set -euo pipefail; \
+      tar -C /src --exclude=./data/raw/benchmarks/history --exclude=./data/raw/benchmarks/daily-evidence -cf - . \
+        | tar -xf - --no-same-owner; \
+      for d in history daily-evidence; do ln -s /src/data/raw/benchmarks/$d data/raw/benchmarks/$d; done' \
+    && npm run build && rm -rf \
     .next/cache \
     .next/types \
     data/raw/benchmarks/history \
