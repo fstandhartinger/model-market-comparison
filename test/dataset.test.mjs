@@ -263,8 +263,24 @@ test("global and EU routes from one provider are both retained", () => {
 test("mixed-region OpenRouter providers never inherit an EU flag from company metadata", () => {
   const routedNebius = ds.models.flatMap((model) => model.offers)
     .filter((offer) => offer.platform === "OpenRouter" && offer.provider === "Nebius");
-  assert.ok(routedNebius.length > 0);
+  // CR-1134: OpenRouter delisted all 14 Nebius routes on 25 Dec 2026. A Nebius row is required exactly while the
+  // raw snapshot lists one; the rule itself stays exercised by every other mixed-region provider.
+  assertJoinParity(assert, routedNebius.length > 0,
+    openRouter.models.some((model) => (model.endpoints ?? []).some((endpoint) => endpoint.provider_name === "Nebius")),
+    "Nebius OpenRouter routes");
   assert.ok(routedNebius.every((offer) => offer.eu_hosted === false));
+  assert.equal(providerMeta.providers.Nebius?.eu_hosted, true, "Nebius directory capability");
+  assert.equal(providerMeta.providers.Nebius?.openrouter_eu_hosted, false, "Nebius blanket routing");
+
+  const mixedRegion = Object.entries(providerMeta.providers)
+    .filter(([, meta]) => meta.eu_hosted === true && meta.openrouter_eu_hosted === false)
+    .map(([provider]) => provider);
+  assertExercised(assert, mixedRegion.map((provider) => {
+    const globalRoutes = ds.models.flatMap((model) => model.offers)
+      .filter((offer) => offer.platform === "OpenRouter" && offer.provider === provider && offer.region !== "eu");
+    assert.ok(globalRoutes.every((offer) => offer.eu_hosted === false), `${provider} route without an EU region`);
+    return globalRoutes.length > 0;
+  }), "mixed-region OpenRouter providers");
 });
 
 test("EU-capable gateway providers mark only their explicitly European OpenRouter routes", () => {
