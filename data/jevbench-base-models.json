@@ -5288,6 +5288,22 @@
           }
         ]
       },
+      "mako-4b-v1.0": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/danuka97/Mako-4B-v1.0/blob/9fff156f75f96b0f9a0fddd791574840d16db5ca/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card YAML front matter declares base_model: Qwen/Qwen3.5-4B, the overview table links Qwen3.5-4B, and mako.json pins model Qwen/Qwen3.5-4B at revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a."
+          },
+          {
+            "url": "https://huggingface.co/danuka97/Mako-4B-v1.0/blob/9fff156f75f96b0f9a0fddd791574840d16db5ca/mako.json",
+            "title": "Pinned mako.json at the measured revision",
+            "evidence": "Declares model Qwen/Qwen3.5-4B at revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, rank 32, train_context 8192, and per-type temperatures."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

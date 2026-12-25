@@ -8408,6 +8408,26 @@
           "quant": "bf16"
         }
       },
+      "mako-4b-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/danuka97/Mako-4B-v1.0/blob/9fff156f75f96b0f9a0fddd791574840d16db5ca/mako.json",
+            "kind": "config.json",
+            "fact": "The pinned mako.json declares model Qwen/Qwen3.5-4B at revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a (24 causal linear-attention and 8 causal full-attention text layers, BF16; vision tower dropped at load), a rank-32 LoRA across all linear maps (64,929,792 parameters) plus a 32-bit dual-branch scoring head (1,848,859 parameters; 66,778,651 trained numbers total, mako.safetensors SHA-256 688f9533...), train_context 8,192 tokens, and per-type temperatures (choice 1.0720, noul 1.1547, score 0.9998)."
+          },
+          {
+            "url": "https://huggingface.co/danuka97/Mako-4B-v1.0/blob/9fff156f75f96b0f9a0fddd791574840d16db5ca/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata tags base_model: Qwen/Qwen3.5-4B and datasets: jgeuter/DecisionBank, describes Mako-4B v1.0 as a V8 research preview text decision model for multiple choice, yes/no and ordered ratings using one forward pass without text generation, and states under Release terms: \"This preview specifies no separate licence for the trained updates\" (no licence field in YAML or repo)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
