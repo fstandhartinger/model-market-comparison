@@ -32,13 +32,24 @@ export async function POST(req: NextRequest) {
   const session = data?.object;
   if (!session || typeof session !== 'object' || Array.isArray(session)) return json({ error: 'Invalid checkout event.' }, 400);
   const checkout = session as Record<string, unknown>;
-  const metadata = checkout.metadata && typeof checkout.metadata === 'object' ? checkout.metadata as Record<string, unknown> : null;
+  const metadata = checkout.metadata && typeof checkout.metadata === 'object' && !Array.isArray(checkout.metadata)
+    ? checkout.metadata as Record<string, unknown>
+    : null;
   const requestId = metadata?.priority_request_id;
+  const hasOfferMetadata = Boolean(
+    metadata?.jevbench_ranked_offer || metadata?.jevbench_scores_only_offer || metadata?.jevbench_comparison_date,
+  );
   const isExpiry = eventType === 'checkout.session.expired';
   if (isExpiry && (!requestId || (!metadata?.jevbench_ranked_offer && !metadata?.jevbench_scores_only_offer))) {
     return json({ received: true, ignored: true });
   }
-  if (typeof requestId !== 'string') return json({ error: 'Missing request reference.' }, 400);
+  if (typeof requestId !== 'string' || requestId.trim() === '') {
+    if (!isExpiry && !hasOfferMetadata && requestId === undefined) {
+      return json({ received: true, ignored: true });
+    }
+    console.error('Priority webhook missing request reference:', eventId, eventType);
+    return json({ error: 'Missing request reference.' }, 400);
+  }
   const eventAt = paidAtFromStripeEvent(event.created);
   if (!eventAt) return json({ error: 'Invalid checkout event.' }, 400);
 
