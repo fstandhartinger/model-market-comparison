@@ -52,6 +52,10 @@ test('classifyRelativePath routes closed JevBench raw, alldata, and prerendered 
   assert.equal(classifyRelativePath('.next/server/app/api/jevbench/latest.body'), 'rest');
   assert.equal(classifyRelativePath('.next/server/app/api/jevbench/latest.meta'), 'rest');
   assert.equal(classifyRelativePath('.next/server/app/api/jevbench/base-models.body'), 'rest');
+  // CR-1147: still grows with every release, so it must not sit in the closed v1.0-v1.7 layer
+  assert.equal(classifyRelativePath('.next/server/app/api/jevbench/v1.3/history.body'), 'rest');
+  assert.equal(classifyRelativePath('.next/server/app/api/jevbench/v1.3/history.meta'), 'rest');
+  assert.equal(classifyRelativePath('.next/server/app/api/jevbench/v1.3.body'), 'v1-0-7');
   assert.equal(classifyRelativePath('.next/server/app/api/jevbench/v1.8.90/route.js'), 'rest');
   assert.equal(classifyRelativePath('.next/server/app/api/jevbench/v1.8.90/route.js.nft.json'), 'rest');
   assert.equal(classifyRelativePath('.next/server/app/api/jevbench/v1.8.90/route_client-reference-manifest.js'), 'rest');
