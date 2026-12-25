@@ -5253,6 +5253,17 @@
           }
         ]
       },
+      "logits-sigma-1": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1/blob/5ee69b5ace03c6bdd4e3391ac722993baa7c8d2d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card YAML front matter declares base_model: [google/gemma-4-31B-it] (base_model_relation: finetune) and states it is google/gemma-4-31B-it (revision 842da3794eaa0b77d5f08bae87a17459d91ff475, Apache-2.0) with one LoRA fine-tune (rank 64, alpha 128, 410 modules) merged into the bf16 weights at scale 0.75."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
