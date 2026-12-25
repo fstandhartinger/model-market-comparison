@@ -614,9 +614,14 @@
         "status": "disclosed",
         "sources": [
           {
-            "url": "https://huggingface.co/fastino/gliner2-large-v1/blob/main/config.json",
-            "title": "Author config.json",
-            "evidence": "The published configuration names this checkpoint in model_name."
+            "url": "https://huggingface.co/fastino/gliner2-large-v1/blob/d7aa8a2850d175a9227ff80358ea380723d03ad2/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned config.json declares model_name: \"microsoft/deberta-v3-large\" and encoder_config/config.json declares a 24-layer DeBERTa-v2 large encoder."
+          },
+          {
+            "url": "https://huggingface.co/fastino/gliner2-large-v1/blob/d7aa8a2850d175a9227ff80358ea380723d03ad2/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json specifies \"model_name\": \"microsoft/deberta-v3-large\", \"model_type\": \"extractor\"."
           }
         ]
       },
@@ -674,24 +679,34 @@
         "checked_utc": "2026-11-12T20:00:00Z"
       },
       "gliner2.5-multi": {
-        "label": "mDeBERTa-v3-base",
+        "label": "microsoft/mdeberta-v3-base",
         "status": "disclosed",
         "sources": [
           {
-            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/blob/2ca71aafb3446d9014e1c55c7ff51c9bc7209c47/README.md",
-            "title": "Author model card",
-            "evidence": "The model card names this backbone for the corresponding checkpoint variant."
+            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/blob/7b005274e82da37dcf1f5fd9d6a2ef413c6a004c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card explicitly lists Encoder: microsoft/mdeberta-v3-base (287M parameters, BoundaryExtractor)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/gliner2.5-multi-v1/blob/7b005274e82da37dcf1f5fd9d6a2ef413c6a004c/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction boundary architecture with encoder_config/config.json matching microsoft/mdeberta-v3-base."
           }
         ]
       },
       "gliner2": {
-        "label": "DeBERTa-v3-base",
+        "label": "microsoft/deberta-v3-base",
         "status": "disclosed",
         "sources": [
           {
-            "url": "https://github.com/fastino-ai/GLiNER2/blob/main/README.md",
-            "title": "Author README",
-            "evidence": "The author README explicitly identifies this checkpoint for the evaluated model size or serving configuration."
+            "url": "https://huggingface.co/fastino/gliner2.5-base-v1/blob/07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card explicitly lists Encoder: microsoft/deberta-v3-base (194M parameters, BoundaryExtractor) and encoder_config/config.json declares DeBERTa-v2 base."
+          },
+          {
+            "url": "https://huggingface.co/fastino/gliner2.5-base-v1/blob/07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction boundary architecture with encoder_config/config.json matching microsoft/deberta-v3-base."
           }
         ]
       },
@@ -747,9 +762,14 @@
         "status": "disclosed",
         "sources": [
           {
-            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/blob/7132dc4561c3f94563c6147e75ffa8ef34c4964a/README.md",
-            "title": "Author model card",
-            "evidence": "The model card names this backbone for the corresponding checkpoint variant."
+            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/blob/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card explicitly lists Encoder: microsoft/deberta-v3-xsmall (74M parameters, BoundaryExtractor)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/gliner2.5-small-v1/blob/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction boundary architecture with encoder_config/config.json matching microsoft/deberta-v3-xsmall."
           }
         ]
       },
@@ -782,16 +802,20 @@
         ]
       },
       "jeff": {
-        "label": "undisclosed",
-        "status": "undisclosed",
+        "label": "knowledgator/DeBERTa-large-joint-3000",
+        "status": "disclosed",
         "sources": [
           {
-            "url": "https://raw.githubusercontent.com/logan-markewich/jeff/HEAD/README.md",
-            "title": "Reviewed author README",
-            "evidence": "No verified base-model identity for this evaluated variant is recorded from this source."
+            "url": "https://huggingface.co/knowledgator/gliformer-large-v1/blob/d0a4e53d09cebe6bc963dd9be319d4279084bb2d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned gliner_config.json declares model_name: \"knowledgator/DeBERTa-large-joint-3000\" and the model card describes a 575.6M-parameter DeBERTa-large GLiFormer encoder."
+          },
+          {
+            "url": "https://huggingface.co/knowledgator/gliformer-large-v1/blob/d0a4e53d09cebe6bc963dd9be319d4279084bb2d/gliner_config.json",
+            "title": "Model gliner_config.json at the measured revision",
+            "evidence": "Pinned gliner_config.json specifies \"model_name\": \"knowledgator/DeBERTa-large-joint-3000\", \"model_type\": \"gliformer-layout\", \"hidden_size\": 1024, \"max_len\": 16384."
           }
-        ],
-        "note": "No verified public base-model disclosure recorded."
+        ]
       },
       "smalljev": {
         "label": "openbmb/MiniCPM5-2B-Base",
