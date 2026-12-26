@@ -8608,6 +8608,26 @@
           "quant": "bf16"
         }
       },
+      "sieve-9b-v3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-9B-v3/blob/9b9612522a0fd94f49dd556f1744deded4a09c92/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the Qwen3.5 text backbone with 24 causal linear-attention and eight full-attention layers. The author\u2019s serving package makes the full-attention layers bidirectional."
+          },
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-9B-v3/blob/9b9612522a0fd94f49dd556f1744deded4a09c92/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes a text-only full fine-tune of Qwen/Qwen3.5-9B. It publishes the averaged weights and code under Apache-2.0."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
