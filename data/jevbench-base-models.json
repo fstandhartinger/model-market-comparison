@@ -5589,6 +5589,22 @@
           }
         ]
       },
+      "jina-decision-v1": {
+        "label": "google/gemma-4-26B-A4B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jinaai/jina-decision-v1/blob/bebee4d01933ba5e33f59f7ca6f6157ef268fd0c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card YAML front matter declares base_model: google/gemma-4-26B-A4B-it (base_model_relation: finetune), and the Base model table and Citation section state fine-tuned from google/gemma-4-26B-A4B-it (Apache-2.0, 25.2B total / 3.8B active parameters)."
+          },
+          {
+            "url": "https://huggingface.co/jinaai/jina-decision-v1/blob/bebee4d01933ba5e33f59f7ca6f6157ef268fd0c/decision_config.json",
+            "title": "Pinned decision_config.json at the measured revision",
+            "evidence": "Declares base_model: \"google/gemma-4-26B-A4B-it\" and per-type temperatures (choice 0.86, noul 0.174, score 0.603)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
