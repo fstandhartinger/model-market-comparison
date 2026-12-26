@@ -8748,6 +8748,46 @@
           "quant": "bf16"
         }
       },
+      "uzhi-decide-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-4B/blob/5c9187088e3ccbe3440356263fd5f28591ae6983/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 2,560, intermediate_size 9,216, 24 linear-attention and 8 full-attention layers; 297 untouched vision tensors present in index, disabled at serve time via --language-model-only)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-4B/blob/5c9187088e3ccbe3440356263fd5f28591ae6983/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-4B) and LICENSE describe Uzhi-Decide-4B as an Apache-2.0 4B BF16 decision fine-tune (wise_ft_fp32_to_bf16 merge, soup alpha 0.70) of Qwen/Qwen3.5-4B using latent-register prompting and single-token logprob readout."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "uzhi-decide-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/1695319bce123d1c07404b94df27e7e3cf3e7add/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 4,096, intermediate_size 12,288, 24 linear-attention and 8 full-attention layers, plus 333 untouched native vision weights loaded per card command and unused on this text-only row)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/1695319bce123d1c07404b94df27e7e3cf3e7add/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-9B) and LICENSE describe Uzhi-Decide-9B as an Apache-2.0 9B BF16 decision fine-tune (wise_ft_fp32_to_bf16 merge, soup alpha 0.85) of Qwen/Qwen3.5-9B using latent-register prompting and single-token logprob readout."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
