@@ -8628,6 +8628,26 @@
           "quant": "bf16"
         }
       },
+      "lingdt-decision-fast-1.1-fp8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares a Bailing hybrid backbone with 24 layers, 128 experts and eight selected experts per token. The included inference backend uses a pointer readout."
+          },
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/README.md",
+            "kind": "model-card",
+            "fact": "The pinned README declares Apache-2.0. USAGE.md documents the decision endpoint and how to load the released Hopper-compatible FP8 checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "7.9B (1.3B active)",
+          "quant": "fp8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

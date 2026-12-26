@@ -5470,6 +5470,22 @@
           }
         ]
       },
+      "lingdt-decision-fast-1.1-fp8": {
+        "label": "inclusionAI/Ling-3.0-tiny",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned config.json and author inference code identify the Ling-3.0-tiny Bailing hybrid model with 18 linear-attention and six full-attention layers. The author adds an option pointer head."
+          },
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/config.json",
+            "title": "Pinned architecture configuration",
+            "evidence": "Declares the 24-layer Bailing hybrid model with 128 experts and eight selected experts per token."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
