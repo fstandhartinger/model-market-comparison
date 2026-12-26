@@ -26,14 +26,14 @@
       "mapping": "derived"
     },
     {
-      "model_name": "gemma-4-31B",
-      "provider_org": "Google",
-      "input_per_1m_usd": 0.12,
-      "output_per_1m_usd": 0.37,
-      "cache_read_per_1m_usd": 0.0708,
-      "context_length": 131072,
+      "model_name": "GLM-5.1",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.25,
+      "output_per_1m_usd": 4,
+      "cache_read_per_1m_usd": 0.2,
+      "context_length": 202752,
       "confidential_compute": true,
-      "tee_model_id": "google/gemma-4-31B-turbo-TEE"
+      "tee_model_id": "zai-org/GLM-5.1-TEE"
     },
     {
       "model_name": "Qwen3.8 27B",
@@ -47,14 +47,14 @@
       "notes": "Added 2026-08-26 from llm.chutes.ai | 2026-09-08: price cut 0.35/2.75->0.32/2.50, cache-read 0.032 (live llm.chutes.ai)"
     },
     {
-      "model_name": "GLM-5.1",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.25,
-      "output_per_1m_usd": 4,
-      "cache_read_per_1m_usd": 0.2,
-      "context_length": 202752,
+      "model_name": "gemma-4-31B",
+      "provider_org": "Google",
+      "input_per_1m_usd": 0.12,
+      "output_per_1m_usd": 0.37,
+      "cache_read_per_1m_usd": 0.0708,
+      "context_length": 131072,
       "confidential_compute": true,
-      "tee_model_id": "zai-org/GLM-5.1-TEE"
+      "tee_model_id": "google/gemma-4-31B-turbo-TEE"
     },
     {
       "model_name": "DeepSeek-V4.1-Flash-1214-UNCENSORED",
@@ -161,13 +161,14 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Qwen3.8-27B-Uncensored",
-      "input_per_1m_usd": 0.1,
-      "output_per_1m_usd": 2,
-      "cache_read_per_1m_usd": 0.05,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+      "model_name": "DeepSeek-V4-Pro-0813",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.85,
+      "output_per_1m_usd": 2.65,
+      "cache_read_per_1m_usd": 0.12,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
       "mapping": "derived"
     },
     {
@@ -182,17 +183,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4-Pro-0813",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.85,
-      "output_per_1m_usd": 2.65,
-      "cache_read_per_1m_usd": 0.12,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-      "mapping": "derived"
-    },
-    {
       "model_name": "Qwen4-Max",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 1.5,
@@ -201,6 +191,16 @@
       "context_length": 1000000,
       "confidential_compute": false,
       "tee_model_id": "Qwen/Qwen4-Max",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Qwen3.8-27B-Uncensored",
+      "input_per_1m_usd": 0.1,
+      "output_per_1m_usd": 2,
+      "cache_read_per_1m_usd": 0.05,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
       "mapping": "derived"
     },
     {
@@ -226,17 +226,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "GLM-5.2-Fast",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 2.45,
-      "output_per_1m_usd": 7.7,
-      "cache_read_per_1m_usd": 0.49,
-      "context_length": 1048576,
-      "confidential_compute": false,
-      "tee_model_id": "zai-org/GLM-5.2-Fast",
-      "mapping": "derived"
-    },
-    {
       "model_name": "Qwen3.8-2.4T-A95B",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 2,
@@ -245,6 +234,17 @@
       "context_length": 1000000,
       "confidential_compute": false,
       "tee_model_id": "Qwen/Qwen3.8-2.4T-A95B",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.2-Fast",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 2.45,
+      "output_per_1m_usd": 7.7,
+      "cache_read_per_1m_usd": 0.49,
+      "context_length": 1048576,
+      "confidential_compute": false,
+      "tee_model_id": "zai-org/GLM-5.2-Fast",
       "mapping": "derived"
     },
     {
@@ -269,6 +269,16 @@
       "mapping": "derived"
     },
     {
+      "model_name": "Hy4.1-Flash",
+      "input_per_1m_usd": 0.15,
+      "output_per_1m_usd": 0.6,
+      "cache_read_per_1m_usd": 0.015,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "tencent/Hy4.1-Flash-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Kimi-K3.1-Pro",
       "provider_org": "Moonshot AI",
       "input_per_1m_usd": 2,
@@ -280,13 +290,14 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Hy4.1-Flash",
-      "input_per_1m_usd": 0.15,
-      "output_per_1m_usd": 0.6,
-      "cache_read_per_1m_usd": 0.015,
+      "model_name": "GLM-5.3-Prime",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.867,
+      "output_per_1m_usd": 5.867,
+      "cache_read_per_1m_usd": 0.374,
       "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "tencent/Hy4.1-Flash-TEE",
+      "confidential_compute": false,
+      "tee_model_id": "zai-org/GLM-5.3-Prime",
       "mapping": "derived"
     },
     {
@@ -345,17 +356,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "GLM-5.3-Prime",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.867,
-      "output_per_1m_usd": 5.867,
-      "cache_read_per_1m_usd": 0.374,
-      "context_length": 1048576,
-      "confidential_compute": false,
-      "tee_model_id": "zai-org/GLM-5.3-Prime",
-      "mapping": "derived"
-    },
-    {
       "model_name": "DeepSeek-V4-Flash-0731",
       "provider_org": "DeepSeek",
       "input_per_1m_usd": 0.411,
@@ -367,12 +367,9 @@
       "mapping": "derived"
     }
   ],
-  "response_sha256": "3151ed9aa363f75a7b812e5a9f38ad414b54c0514f06167078adc82c923faf29",
+  "response_sha256": "614433bc2942ba4406bc0dd6160034efeae409ff4da50bd3258c232ab5235be5",
   "diff": {
-    "added": [
-      "moonshotai/Kimi-K3.1-Pro-TEE",
-      "tencent/Hy4.1-Flash-TEE"
-    ],
+    "added": [],
     "removed": [],
     "price_changed": []
   },

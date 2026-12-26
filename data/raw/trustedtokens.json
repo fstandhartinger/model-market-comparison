@@ -145,6 +145,23 @@
       "notes": "trustedtokens.eu/api/public/models tngtech/DeepSeek-TNG-R1T2-Chimera; 65536 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
+      "model_name": "Hy4.1 Flash",
+      "api_model_id": "tencent/Hy4.1-flash",
+      "model_id": "tencent/Hy4.1-flash",
+      "input_per_1m_eur": 0.3,
+      "output_per_1m_eur": 0.6,
+      "input_per_1m_usd": 0.32,
+      "output_per_1m_usd": 0.64,
+      "cache_read_per_1m_eur": 0.06,
+      "cache_read_per_1m_usd": 0.06,
+      "context_length": 1048576,
+      "status": "experimental",
+      "eu_hosted": true,
+      "hosting_class": "sovereign_germany",
+      "region": "eu",
+      "notes": "trustedtokens.eu/api/public/models tencent/Hy4.1-flash; 1048576 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
+    },
+    {
       "model_name": "Qwen3.8 27B",
       "provider_org": "Alibaba",
       "api_model_id": "Qwen/Qwen3.8-27B",
@@ -161,23 +178,6 @@
       "hosting_class": "sovereign_germany",
       "region": "eu",
       "notes": "trustedtokens.eu/api/public/models Qwen/Qwen3.8-27B; 1000000 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
-    },
-    {
-      "model_name": "Hy4.1 Flash",
-      "api_model_id": "tencent/Hy4.1-flash",
-      "model_id": "tencent/Hy4.1-flash",
-      "input_per_1m_eur": 0.3,
-      "output_per_1m_eur": 0.6,
-      "input_per_1m_usd": 0.32,
-      "output_per_1m_usd": 0.64,
-      "cache_read_per_1m_eur": 0.06,
-      "cache_read_per_1m_usd": 0.06,
-      "context_length": 1048576,
-      "status": "experimental",
-      "eu_hosted": true,
-      "hosting_class": "sovereign_germany",
-      "region": "eu",
-      "notes": "trustedtokens.eu/api/public/models tencent/Hy4.1-flash; 1048576 ctx; TNG-operated GPU inference in Germany; business accounts priced with included monthly credit (see trustedtokens.method.md)"
     },
     {
       "model_name": "NVIDIA Nemotron 3.5 Super VL 120B A12B",
@@ -262,7 +262,7 @@
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "432683e4f6ed997dc9173098a2de10f43bfc29e47ff734dd3e9efcdfdb7f60df",
+  "response_sha256": "ea1604b713d36c3447d02c6c36cf3ccfb98f97dc920e2929db98598b1617b310",
   "skipped": [
     "auto",
     "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",

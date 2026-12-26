@@ -1,0 +1,32 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+"artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{
+"id": "F1",
+"severity": "minor",
+"location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, field version_guard",
+"evidence": "version_guard states the problem 'must stay in the stated four-problem deck', but SPEC.md (SOURCE 3) says 'deck stays at three since 2026-11-09' and leaderboard.json (SOURCE 2) lists exactly three problems: 01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode.",
+"repair": "Change 'four-problem deck' to 'three-problem deck' in version_guard."
+},
+{
+"id": "F2",
+"severity": "minor",
+"location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, scoring.notes",
+"evidence": "Notes claim 'the published per_problem ranked list ... still holds the two audited-but-excluded cells ... the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)'. Current leaderboard.json (SOURCE 2) per_problem contains only problems 01-03; problem 04 was retired 2026-11-09 (SOURCE 3, SOURCE 5), so no 04 cell appears in any ranked list, and the 0.2056 muse-04 value is not present anywhere in the packet (the excluded-entry 0.2056 in SOURCE 5 refers to gpt-6.3-astra on 03).",
+"repair": "Restrict the cross-check claim to the kinetic-claude 03 suspect cell (0.0622, confirmed in SOURCE 2 ranked list and model row) and drop or re-attribute the unverifiable muse 04 figure."
+}
+],
+"fixed": [],
+"uncertainties": [
+"SOURCE 2 serves raw peak_fraction fractions (0.0251-1.9191) while SOURCE 7's generated summary reports served values 2.51-191.91 for the same sha256; per criterion c1 the summary is admissible for the scale judgement, and the row's unit 'percent of roofline' and range [0,null] agree with it (values above 100 exist; upper bound null is unbounded). The raw-payload discrepancy is a capture/summary caveat, not a row mismatch.",
+"version_status 'published': SPEC.md and leaderboard.json publish no explicit board release identifier; the row's version 'rtx-pro-6000' matches the hardware/deck identity the maintainer publishes ('RTX PRO 6000', 'problems-rtxpro6000' in SOURCE 3) rather than a numbered release. Read as the maintainer's published board identifier, this supports 'published'; flagging as interpretive, not a mismatch.",
+"Notes' aside 'Opus 5 reaches 196.10% on 04' predates the 2026-11-09 retirement and cannot be verified from the packet; it is historical color, not a current claim of this row.",
+"Owner hash/transport/qualification checks (row sha256 89afb963..., receipt output_sha256) are executed separately by the owner; I cannot recompute them."
+],
+"missing_evidence": []
+}
