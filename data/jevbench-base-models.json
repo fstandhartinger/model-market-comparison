@@ -5448,6 +5448,44 @@
           }
         ]
       },
+      "coco-decision-2.4-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/corners-ai/CoCo-Decision-2.4-4B/blob/64ce98c8b3a2661362ff6213bc350c26124247ea/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card names Qwen/Qwen3.5-4B at revision 851bf6e8 and corners-ai/CoCo-Decision-4B-Ko. The pinned release includes the Qwen base licence."
+          }
+        ]
+      },
+      "sieve-9b-v3": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-9B-v3/blob/9b9612522a0fd94f49dd556f1744deded4a09c92/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card names Qwen/Qwen3.5-9B at revision c2022362 as the backbone and retains a 30% share of the backbone in the released weight average."
+          }
+        ]
+      },
+      "lingdt-decision-fast-1.1-fp8": {
+        "label": "inclusionAI/Ling-3.0-tiny",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned config.json and author inference code identify the Ling-3.0-tiny Bailing hybrid model with 18 linear-attention and six full-attention layers. The author adds an option pointer head."
+          },
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/config.json",
+            "title": "Pinned architecture configuration",
+            "evidence": "Declares the 24-layer Bailing hybrid model with 128 experts and eight selected experts per token."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

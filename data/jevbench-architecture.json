@@ -8588,6 +8588,66 @@
           "quant": "bf16"
         }
       },
+      "coco-decision-2.4-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/corners-ai/CoCo-Decision-2.4-4B/blob/64ce98c8b3a2661362ff6213bc350c26124247ea/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the Qwen3.5 text backbone. Its 24 causal linear-attention and eight bidirectional full-attention layers serve an independent 151-option linear readout."
+          },
+          {
+            "url": "https://huggingface.co/corners-ai/CoCo-Decision-2.4-4B/blob/64ce98c8b3a2661362ff6213bc350c26124247ea/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes a text-only 4.2B Qwen3.5-4B fine-tune under Apache-2.0 and identifies CoCo-Decision-4B-Ko in its training lineage."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.2B",
+          "quant": "bf16"
+        }
+      },
+      "sieve-9b-v3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-9B-v3/blob/9b9612522a0fd94f49dd556f1744deded4a09c92/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the Qwen3.5 text backbone with 24 causal linear-attention and eight full-attention layers. The author\u2019s serving package makes the full-attention layers bidirectional."
+          },
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-9B-v3/blob/9b9612522a0fd94f49dd556f1744deded4a09c92/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes a text-only full fine-tune of Qwen/Qwen3.5-9B. It publishes the averaged weights and code under Apache-2.0."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "lingdt-decision-fast-1.1-fp8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares a Bailing hybrid backbone with 24 layers, 128 experts and eight selected experts per token. The included inference backend uses a pointer readout."
+          },
+          {
+            "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1-FP8/blob/3785c6f3ac2c0c738a55a605d09453c8b9237cac/README.md",
+            "kind": "model-card",
+            "fact": "The pinned README declares Apache-2.0. USAGE.md documents the decision endpoint and how to load the released Hopper-compatible FP8 checkpoint."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "7.9B (1.3B active)",
+          "quant": "fp8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
