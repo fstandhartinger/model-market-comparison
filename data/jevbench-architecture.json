@@ -8728,6 +8728,26 @@
           "quant": "bf16"
         }
       },
+      "sieve-27b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-27B-v2/blob/32655d70b7a87299505606c7ed32ab051f05c119/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter_config.json declares base_model_name_or_path Qwen/Qwen3.8-27B with PEFT modules_to_save covering all 64 decoder layers (layers.0..layers.63, BF16, 48 causal linear-attention and 16 full-attention layers, plus zero rank-1 LoRA on embed_tokens; embeddings and final norm retained from Qwen/Qwen3.8-27B@1d4bf0f2) paired with an FP32 pointer head (head.pt)."
+          },
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-27B-v2/blob/32655d70b7a87299505606c7ed32ab051f05c119/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.8-27B) describes Sieve-27B-v2 (released 18 November) as a text-only full fine-tune of all 64 decoder layers of Qwen/Qwen3.8-27B (24.35B trained parameters) with a pointer head and per-category temperatures under Apache-2.0."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

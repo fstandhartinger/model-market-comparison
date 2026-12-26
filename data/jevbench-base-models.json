@@ -5551,6 +5551,22 @@
         ],
         "note": "Light fine-tune of perplexity-ai/pplx-decider-flash-v1.3 (itself a fine-tune of Qwen/Qwen3.5-4B, both Apache-2.0); ten sampled tensors differ from pplx-decider-flash-v1.3 by roughly 0.05 to 0.1 %."
       },
+      "sieve-27b-v2": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-27B-v2/blob/32655d70b7a87299505606c7ed32ab051f05c119/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter and Summary table name Qwen/Qwen3.8-27B at revision 1d4bf0f2 as the backbone, and adapter_config.json declares base_model_name_or_path: Qwen/Qwen3.8-27B."
+          },
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-27B-v2/blob/32655d70b7a87299505606c7ed32ab051f05c119/adapter_config.json",
+            "title": "Pinned adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path: Qwen/Qwen3.8-27B and modules_to_save layers.0 through layers.63."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
