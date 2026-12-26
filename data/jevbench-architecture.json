@@ -8668,6 +8668,46 @@
           "quant": "bf16"
         }
       },
+      "rsi-jev-v7.1-vl-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/shgao/rsi-jev-v7.1-vl-4b/blob/e9f0c021f7a367fda398c2a1a48d9e29bda9be97/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16) with 24 linear-attention layers, 8 full-attention layers (run prefix-bidirectionally by the author\u2019s package) and a 24-layer vision encoder; meta.json records 4,688,752,142 total parameters including the vision tower and FP32 decision heads at layers 16, 20 and 32 with aux QK-norm."
+          },
+          {
+            "url": "https://huggingface.co/shgao/rsi-jev-v7.1-vl-4b/blob/e9f0c021f7a367fda398c2a1a48d9e29bda9be97/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-4B) describes rsi-jev-v7.1-vl-4b as a System One typed-decision fine-tune (one forward pass, no generated text, option echo and prefix-bidirectional attention) served via the MIT-licensed Shanghua-Gao/RSI-Jev package."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.7B",
+          "quant": "bf16"
+        }
+      },
+      "rsi-jev-v7.0-vl-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-4b/blob/58baf6fc961f42108756b27ff92fddf4aea3b1d8/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16) with 24 linear-attention layers, 8 full-attention layers (run prefix-bidirectionally by the author\u2019s package) and a 24-layer vision encoder; meta.json records 4,688,752,134 total parameters including the vision tower and FP32 decision heads at layers 16, 20 and 32."
+          },
+          {
+            "url": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-4b/blob/58baf6fc961f42108756b27ff92fddf4aea3b1d8/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-4B) describes rsi-jev-v7.0-vl-4b as a System One typed-decision fine-tune (one forward pass, no generated text, option echo and prefix-bidirectional attention) served via the MIT-licensed Shanghua-Gao/RSI-Jev package."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.7B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
