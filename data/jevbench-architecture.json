@@ -8588,6 +8588,26 @@
           "quant": "bf16"
         }
       },
+      "coco-decision-2.4-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/corners-ai/CoCo-Decision-2.4-4B/blob/64ce98c8b3a2661362ff6213bc350c26124247ea/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the Qwen3.5 text backbone. Its 24 causal linear-attention and eight bidirectional full-attention layers serve an independent 151-option linear readout."
+          },
+          {
+            "url": "https://huggingface.co/corners-ai/CoCo-Decision-2.4-4B/blob/64ce98c8b3a2661362ff6213bc350c26124247ea/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes a text-only 4.2B Qwen3.5-4B fine-tune under Apache-2.0 and identifies CoCo-Decision-4B-Ko in its training lineage."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
