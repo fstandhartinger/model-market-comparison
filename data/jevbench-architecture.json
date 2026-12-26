@@ -8648,6 +8648,26 @@
           "quant": "fp8"
         }
       },
+      "vllm-sr-d3-flash": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-flash/blob/67e03e1bc157961c582ee7c6a35d9b15fada3dec/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5Model (qwen3_5 / qwen3_5_text, bfloat16) with 24 causal linear-attention layers, eight full-attention layers (run bidirectionally by the author\u2019s engine) and a 27-layer vision encoder."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-flash/blob/67e03e1bc157961c582ee7c6a35d9b15fada3dec/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes d3-flash as an 8.39B (including the 0.46B vision encoder) multimodal decision fine-tune of Qwen/Qwen3.5-9B under Apache-2.0, returning native option probabilities without generating text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8.4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
