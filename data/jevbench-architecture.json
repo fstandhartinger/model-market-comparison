@@ -8508,6 +8508,86 @@
           "quant": "fp32"
         }
       },
+      "laya-gliclass": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares architectures [\"GLiClassModel\"], model_type \"GLiClass\", architecture_type \"uni-encoder\", dtype \"bfloat16\", use_calibrator true, recurrent_inference true (recurrent_steps 1), and encoder_config with model_type \"deberta-v2\" (_name_or_path \"microsoft/deberta-v3-large\", 24 layers, hidden_size 1,024, 16 heads, intermediate_size 4,096, vocab_size 128,004, max_position_embeddings 512 with relative attention); 415 tensors, 0.44B parameters, plus decision.json temperatures (choice 0.971, noul 0.889, score 0.570)."
+          },
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0, language: [en], library_name: gliclass) declares base_model: knowledgator/gliclass-v4-edge (at 885af1af, Apache-2.0, 0.44B parameters, 70% trained / 30% base averaged) and links scorer code github.com/kleinpanic/laya-systemone (5be5ec30, Apache-2.0). Independent project not affiliated with Convai Innovations' Laya rows."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "440M",
+          "quant": "bf16"
+        }
+      },
+      "uno-150m-gym": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/jasperan/uno-150m-gym/blob/0fc8204720bfc1519c2e6687c67211502da7a07e/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares backbone \"jhu-clsp/mmBERT-small\", hidden_size 384, max_len 512, params 140,643,073, and temperatures (noul 0.8290, choice 0.8566, score 0.9767). The pinned base backbone config (jhu-clsp/mmBERT-small@abc32620) declares ModernBertForMaskedLM (model_type \"modernbert\", 22 layers, 6 heads, hidden_size 384, intermediate_size 1,152, vocab_size 256,000, global_attn_every_n_layers 3, local_attention 128, rope_theta 160,000); 139 tensors in FP32 model.safetensors plus option-marker decision head."
+          },
+          {
+            "url": "https://huggingface.co/jasperan/uno-150m-gym/blob/0fc8204720bfc1519c2e6687c67211502da7a07e/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0, language: [en, es], library_name: pytorch, datasets: [jasperan/uno-decisions]) declares base_model: jhu-clsp/mmBERT-small (MIT, 140.6M parameters, 512-token input, v1 experimental release 2026-12-26). Independent project not affiliated with TypeSafe (Jev) or Convai (Laya)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "141M",
+          "quant": "fp32"
+        }
+      },
+      "uno-320m-gym": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/jasperan/uno-320m-gym/blob/34eaa06cd36f865ff5fe1f383232aeb757128848/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares backbone \"jhu-clsp/mmBERT-base\", hidden_size 768, max_len 512, params 307,533,313, and temperatures (noul 0.7513, choice 0.7764, score 0.8566). The pinned base backbone config (jhu-clsp/mmBERT-base@c5955035) declares ModernBertForMaskedLM (model_type \"modernbert\", 22 layers, 12 heads, hidden_size 768, intermediate_size 1,152, vocab_size 256,000, global_attn_every_n_layers 3, local_attention 128, rope_theta 160,000); 139 tensors in FP32 model.safetensors plus option-marker decision head."
+          },
+          {
+            "url": "https://huggingface.co/jasperan/uno-320m-gym/blob/34eaa06cd36f865ff5fe1f383232aeb757128848/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0, language: [en, es], library_name: pytorch, datasets: [jasperan/uno-decisions]) declares base_model: jhu-clsp/mmBERT-base (MIT, 307.5M parameters, 512-token input, v1 experimental release 2026-12-26). Independent project not affiliated with TypeSafe (Jev) or Convai (Laya)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "308M",
+          "quant": "fp32"
+        }
+      },
+      "eshbartur": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/eshbartur/blob/1d032d8a1d677d67e1cc74514b91adc947338092/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the Qwen3.5 text backbone with 24 linear-attention and 8 full-attention layers. The author uses bidirectional full attention, causal linear layers and a 255-option decision head."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/eshbartur/blob/1d032d8a1d677d67e1cc74514b91adc947338092/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes a text-only 4.21B fine-tune of Qwen/Qwen3.5-4B under Apache-2.0, with the vision encoder and MTP head omitted."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.21B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

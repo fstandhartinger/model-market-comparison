@@ -5389,6 +5389,65 @@
           }
         ]
       },
+      "laya-gliclass": {
+        "label": "knowledgator/gliclass-v4-edge",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter declares base_model: knowledgator/gliclass-v4-edge (base_model_relation: finetune) and body specifies knowledgator/gliclass-v4-edge at 885af1af (Apache-2.0), with final weights averaged 70% trained and 30% base."
+          },
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares architectures [\"GLiClassModel\"], architecture_type \"uni-encoder\", and encoder_config._name_or_path \"microsoft/deberta-v3-large\" (24-layer DeBERTa-v2 large encoder with calibrator)."
+          }
+        ]
+      },
+      "uno-150m-gym": {
+        "label": "jhu-clsp/mmBERT-small",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jasperan/uno-150m-gym/blob/0fc8204720bfc1519c2e6687c67211502da7a07e/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter declares base_model: jhu-clsp/mmBERT-small and body specifies jhu-clsp/mmBERT-small (MIT), fully fine-tuned, plus a decision head that scores one marker per option."
+          },
+          {
+            "url": "https://huggingface.co/jasperan/uno-150m-gym/blob/0fc8204720bfc1519c2e6687c67211502da7a07e/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares backbone \"jhu-clsp/mmBERT-small\", hidden_size 384, max_len 512, and 140,643,073 parameters."
+          }
+        ]
+      },
+      "uno-320m-gym": {
+        "label": "jhu-clsp/mmBERT-base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jasperan/uno-320m-gym/blob/34eaa06cd36f865ff5fe1f383232aeb757128848/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter declares base_model: jhu-clsp/mmBERT-base and body specifies jhu-clsp/mmBERT-base (MIT), fully fine-tuned, plus a decision head that scores one marker per option."
+          },
+          {
+            "url": "https://huggingface.co/jasperan/uno-320m-gym/blob/34eaa06cd36f865ff5fe1f383232aeb757128848/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares backbone \"jhu-clsp/mmBERT-base\", hidden_size 768, max_len 512, and 307,533,313 parameters."
+          }
+        ]
+      },
+      "eshbartur": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/plantwaterer/eshbartur/blob/1d032d8a1d677d67e1cc74514b91adc947338092/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card names Qwen/Qwen3.5-4B at revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a (Apache-2.0)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
