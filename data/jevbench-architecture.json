@@ -8788,6 +8788,46 @@
           "quant": "bf16"
         }
       },
+      "jina-decision-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/jinaai/jina-decision-v1/blob/bebee4d01933ba5e33f59f7ca6f6157ef268fd0c/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares JinaDecisionV1ForDecision (model_type gemma4, text_config model_type gemma4_text, bfloat16, 30 layers \u2014 25 sliding_attention with window 1,024 and 5 full_attention \u2014 128 experts with 8 active per token plus 1 shared / 25.2B total and 3.8B active parameters, hidden_size 2,816, intermediate_size 2,112, moe_intermediate_size 704, 16 attention heads, 262,144 base vocab plus 267 added marker tokens via decision_vllm.py, 262,144 max_position_embeddings; checkpoint retains the unused base gemma4_vision tower)."
+          },
+          {
+            "url": "https://huggingface.co/jinaai/jina-decision-v1/blob/bebee4d01933ba5e33f59f7ca6f6157ef268fd0c/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: cc-by-nc-4.0, base_model: google/gemma-4-26B-A4B-it) describes jina-decision-v1 as a fine-tune of Gemma 4 26B-A4B (25.2B total / 3.8B active parameters, 256K context, non-commercial CC BY-NC 4.0) with 267 marker tokens and per-question-type temperatures (decision_config.json: choice 0.86, noul 0.174, score 0.603)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": "bf16"
+        }
+      },
+      "coldsnow-qwen3.8-27b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B-v2/blob/f437952b47f4293cb2ee8868ea9c38231e2d0089/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config model_type qwen3_5_text, 64 layers \u2014 48 linear_attention and 16 full_attention, hidden_size 5,120, intermediate_size 17,408, 248,320 vocab, 262,144 max_position_embeddings) with compressed-tensors float-quantized FP8_DYNAMIC over 256 linear modules (27.56 GiB loaded in vLLM via cutlassfp8scaledmmlinearkernel; embeddings, norms, linear-attention small input projections, output layer, KV cache and linear states in BF16 or finer); checkpoint retains an unused vision_config and an unused speculative-decoding tensor (model_mtp.safetensors), both skipped under --language-model-only."
+          },
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B-v2/blob/f437952b47f4293cb2ee8868ea9c38231e2d0089/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card metadata tags license: apache-2.0 (no LICENSE or NOTICE file in the repository) and base_model: Qwen/Qwen3.8-27B (finetune), describing a default-branch FP8_DYNAMIC compressed-tensors single-pass calibrated decision model (a separate bf16 branch was not measured) with State:-first prompt order and zero reported output tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "fp8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
