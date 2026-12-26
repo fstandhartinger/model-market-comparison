@@ -8808,6 +8808,26 @@
           "quant": "bf16"
         }
       },
+      "coldsnow-qwen3.8-27b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B-v2/blob/f437952b47f4293cb2ee8868ea9c38231e2d0089/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config model_type qwen3_5_text, 64 layers \u2014 48 linear_attention and 16 full_attention, hidden_size 5,120, intermediate_size 17,408, 248,320 vocab, 262,144 max_position_embeddings) with compressed-tensors float-quantized FP8_DYNAMIC over 256 linear modules (27.56 GiB loaded in vLLM via cutlassfp8scaledmmlinearkernel; embeddings, norms, linear-attention small input projections, output layer, KV cache and linear states in BF16 or finer); checkpoint retains an unused vision_config and an unused speculative-decoding tensor (model_mtp.safetensors), both skipped under --language-model-only."
+          },
+          {
+            "url": "https://huggingface.co/EduardoMora/ColdSnow-Qwen3.8-27B-v2/blob/f437952b47f4293cb2ee8868ea9c38231e2d0089/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card metadata tags license: apache-2.0 (no LICENSE or NOTICE file in the repository) and base_model: Qwen/Qwen3.8-27B (finetune), describing a default-branch FP8_DYNAMIC compressed-tensors single-pass calibrated decision model (a separate bf16 branch was not measured) with State:-first prompt order and zero reported output tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "fp8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
