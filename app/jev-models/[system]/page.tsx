@@ -246,6 +246,8 @@ function CurrentReleaseSystem({ data, row, cats }: { data: Awaited<ReturnType<ty
   </>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const data = await readJevbenchSeoData();
   const view = jevbenchV12View(await readJevbenchV12());

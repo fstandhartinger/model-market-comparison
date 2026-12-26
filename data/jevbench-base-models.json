@@ -5529,6 +5529,28 @@
           }
         ]
       },
+      "domr-decide-loop-4b-v1": {
+        "label": "perplexity-ai/pplx-decider-flash-v1.3",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/runelab-ai/Domr-Decide-Loop-4B-v1/blob/84419cb1728c6790971c83a28e5e5d908f5fc0b0/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter and domr_config.json declare base_model: perplexity-ai/pplx-decider-flash-v1.3, and NOTICE lists both perplexity-ai/pplx-decider-flash-v1.3 (Apache-2.0) and Qwen/Qwen3.5-4B (Apache-2.0)."
+          },
+          {
+            "url": "https://huggingface.co/runelab-ai/Domr-Decide-Loop-4B-v1/blob/84419cb1728c6790971c83a28e5e5d908f5fc0b0/domr_config.json",
+            "title": "Pinned domr_config.json at the measured revision",
+            "evidence": "Declares base_model: perplexity-ai/pplx-decider-flash-v1.3, damped_loop_config bands [12,15] and [16,23] (repeats=2, eta=0.35), and per_type_temperatures 1.0."
+          },
+          {
+            "url": "https://huggingface.co/runelab-ai/Domr-Decide-Loop-4B-v1/blob/84419cb1728c6790971c83a28e5e5d908f5fc0b0/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "Lists upstream base models perplexity-ai/pplx-decider-flash-v1.3 (Apache-2.0) and Qwen/Qwen3.5-4B (Apache-2.0) and seven public training datasets."
+          }
+        ],
+        "note": "Light fine-tune of perplexity-ai/pplx-decider-flash-v1.3 (itself a fine-tune of Qwen/Qwen3.5-4B, both Apache-2.0); ten sampled tensors differ from pplx-decider-flash-v1.3 by roughly 0.05 to 0.1 %."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
