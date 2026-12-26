@@ -1,0 +1,24 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+"artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+"errors_found": 4,
+"findings": [
+{"id": "f1", "severity": "major", "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard", "evidence": "version_guard states 'the problem must stay in the stated four-problem deck', but SOURCE 3 (SPEC.md) says 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09'; SOURCE 2 leaderboard.json lists exactly three problems (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode).", "repair": "Change 'four-problem deck' to the current three-problem deck (or reference problem 04 as retired 2026-11-09) so the guard matches the served board."},
+{"id": "f2", "severity": "major", "location": "row scoring.notes", "evidence": "Notes assert the per_problem ranked list 'still holds' muse/muse-spark-1.3 [ultra] 0.2056 on 04 and the reward_hack deepseek-claude/deepseek-v4-pro cell on 04, and that 'Opus 5 reaches 196.10% on 04'. SOURCE 2 contains no problem 04 in problems or per_problem (three problems only), so these claims are absent from the current primary payload.", "repair": "Remove or clearly re-date the problem-04 claims as historical (pre-retirement 2026-11-09) context, not as present per_problem ranked-list contents."},
+{"id": "f3", "severity": "minor", "location": "row scoring.notes", "evidence": "Notes say the ranked list holds 'the two audited-but-excluded cells' (kinetic suspect 03 = 0.0622 and muse bug 04). SOURCE 2 per_problem 01 also ranks kimi/kimi-code/k3.1-pro [max] 0.1007 whose 01 annotation_verdict is 'rubric_leak', a flagged verdict under the row's own clean/interesting-only rule, making the count and cross-check description inaccurate.", "repair": "Update the notes to account for the kimi rubric_leak cell on 01 in the ranked list (and drop the stale 04 entry per f2), or restate the cross-check rule exactly."},
+{"id": "f4", "severity": "major", "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_status='published', version='rtx-pro-6000'", "evidence": "Criterion c2 requires 'published' to mean the maintainer publishes a release identifier that the row's version copies. No packet source (SOURCE 2 leaderboard.json schema_version 1 / environment v2_containerized / tag v2; SOURCE 3 SPEC.md; SOURCE 4 page) names a release identifier for this board that 'rtx-pro-6000' copies; the version string mirrors the hardware identity instead.", "repair": "Either supply the maintainer's published release identifier for this board and set version to copy it, or reclassify version_status (e.g. snapshot with a dated identity) per c2; packet cannot settle this as submitted."}
+],
+"fixed": [],
+"uncertainties": [
+"SOURCE 3's skill label for problem 01 is 'GLM-5.3 Fused MoE' while the problem id and artifact identity use glm52; the source is internally inconsistent, so the row's 'GLM-5.2's MoE' description is neither cleanly confirmed nor contradicted.",
+"SOURCE 7's served-value summary (35 values, 4.11–12.45) is consistent with the row's percent-scale unit 'percent of roofline' and unbounded upper range [0,null]; I cannot recompute hashes or re-derive the summary, only check consistency as c1 permits.",
+"I cannot execute hash, transport or qualification checks; the owner receipt is treated as identity/qualification only.",
+"Only the 01-scoring-relevant claims were fully row-checked; the row publishes no per-model values itself, so no stored numeric value columns existed to transcribe-verify."
+],
+"missing_evidence": [
+"The maintainer's published release identifier for this board, needed to support version_status='published' with version copying it (no such identifier appears in any packet source)."
+]
+}

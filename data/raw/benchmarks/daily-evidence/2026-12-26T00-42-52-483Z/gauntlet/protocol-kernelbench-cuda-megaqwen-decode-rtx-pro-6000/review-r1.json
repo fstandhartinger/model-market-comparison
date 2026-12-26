@@ -1,0 +1,26 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+"artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+"errors_found": 1,
+"findings": [
+{
+"id": "F1",
+"severity": "major",
+"location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000 — version_guard and scoring.notes",
+"evidence": "version_guard says 'the problem must stay in the stated four-problem deck', and notes cite a current ranked list holding 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', a '`reward_hack` deepseek-claude/deepseek-v4-pro cell on 04', and 'Opus 5 reaches 196.10% on 04'. SOURCE 3 SPEC.md: 'Three hard CUDA-only problems' and 'deck stays at three since 2026-11-09', with problem 04 retired 2026-11-09. SOURCE 2 leaderboard.json lists exactly three problems and its per_problem has no 04 section; SOURCE 5 shows 0.2056 belongs to the superseded reward_hack run 20261211_191946_codex_gpt-6.3-astra_03_megaqwen_decode on problem 03, and the highest published fraction is 1.9191 (Opus 5.6, problem 02).",
+"repair": "Update the guard to the three-problem deck and remove or correct all stale problem-04 references in notes (e.g. replace the Opus claim with Opus 5.6 at 191.91% on 02 if an example is wanted); do not describe the current ranked list as containing 04 cells."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Could not execute owner hash verification of the artifact/rows or transport checks; owner-side limitation, not missing source values.",
+"c2 version_status 'published' rests on reading the maintainer's hardware-named board identity (RTX PRO 6000, problems-rtxpro6000, tag v2 / schema_version 1) as the release identifier the version 'rtx-pro-6000' copies; the page publishes no separately labelled release string, but per criteria the absence of the words 'published'/'snapshot' is not evidence against it.",
+"SOURCE 2 serves peak_fraction as fractions (e.g. 0.192) while SOURCE 7's summary reports served values 0.97–19.2; per c1 the summary is admissible only for the unit/range judgement, and the row's 'percent of roofline' with range [0,null] agrees with the summary's scale (0.97–19.2, unbounded above never contradicted), so no row error. The count 36 vs the excerpt's ~103 finite fractions across three problems is a property of the generated summary, noted here only as context.",
+"status 'active' is supported by SOURCE 6 (18 added values) per c2; superseded_by null is consistent — no protocol source names a successor board for this RTX PRO 6000 CUDA board (H100 is a separate hardware identity, not a successor).",
+"Maintenance of source hashes (SOURCE 2/6/7 sha f526e502..., SPEC 1eeabc2f...) is owner-executed; I did not recompute them."
+],
+"missing_evidence": []
+}
