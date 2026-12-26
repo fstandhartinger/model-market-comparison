@@ -8508,6 +8508,26 @@
           "quant": "fp32"
         }
       },
+      "laya-gliclass": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares architectures [\"GLiClassModel\"], model_type \"GLiClass\", architecture_type \"uni-encoder\", dtype \"bfloat16\", use_calibrator true, recurrent_inference true (recurrent_steps 1), and encoder_config with model_type \"deberta-v2\" (_name_or_path \"microsoft/deberta-v3-large\", 24 layers, hidden_size 1,024, 16 heads, intermediate_size 4,096, vocab_size 128,004, max_position_embeddings 512 with relative attention); 415 tensors, 0.44B parameters, plus decision.json temperatures (choice 0.971, noul 0.889, score 0.570)."
+          },
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (license: apache-2.0, language: [en], library_name: gliclass) declares base_model: knowledgator/gliclass-v4-edge (at 885af1af, Apache-2.0, 0.44B parameters, 70% trained / 30% base averaged) and links scorer code github.com/kleinpanic/laya-systemone (5be5ec30, Apache-2.0). Independent project not affiliated with Convai Innovations' Laya rows."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "440M",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

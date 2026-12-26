@@ -5389,6 +5389,22 @@
           }
         ]
       },
+      "laya-gliclass": {
+        "label": "knowledgator/gliclass-v4-edge",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter declares base_model: knowledgator/gliclass-v4-edge (base_model_relation: finetune) and body specifies knowledgator/gliclass-v4-edge at 885af1af (Apache-2.0), with final weights averaged 70% trained and 30% base."
+          },
+          {
+            "url": "https://huggingface.co/kleinpanic93/laya-gliclass/blob/725e454dff32d2b262db0dec317cb3f720ae58cb/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares architectures [\"GLiClassModel\"], architecture_type \"uni-encoder\", and encoder_config._name_or_path \"microsoft/deberta-v3-large\" (24-layer DeBERTa-v2 large encoder with calibrator)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
