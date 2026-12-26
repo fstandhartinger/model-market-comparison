@@ -8568,6 +8568,26 @@
           "quant": "fp32"
         }
       },
+      "eshbartur": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/plantwaterer/eshbartur/blob/1d032d8a1d677d67e1cc74514b91adc947338092/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the Qwen3.5 text backbone with 24 linear-attention and 8 full-attention layers. The author uses bidirectional full attention, causal linear layers and a 255-option decision head."
+          },
+          {
+            "url": "https://huggingface.co/plantwaterer/eshbartur/blob/1d032d8a1d677d67e1cc74514b91adc947338092/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes a text-only 4.21B fine-tune of Qwen/Qwen3.5-4B under Apache-2.0, with the vision encoder and MTP head omitted."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.21B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
