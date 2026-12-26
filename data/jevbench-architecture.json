@@ -8828,6 +8828,26 @@
           "quant": "fp8"
         }
       },
+      "minimodels-decision-fast": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-fast/blob/3bb42d55d66342b0051b23fed2ecc0a03892f6dc/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, text_config model_type gemma4_text, 60 text layers \u2014 50 sliding-window layers with sliding_window 1,024 and 10 global full-attention layers, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings) with 4-bit affine quantization (group_size=64, 412 quantized linear tensors across 18.4 GB of weights; vision tower skipped by Skyfall) and the FP32 readout.safetensors linear decision head (255 x 5,376) from MachinePulseAI/karpo-decision-31B."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-fast/blob/3bb42d55d66342b0051b23fed2ecc0a03892f6dc/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card and NOTICES.md declare Apache-2.0 (LICENSE present; MLX MIT) and base_model: [MachinePulseAI/karpo-decision-31B, utopia-lab/utopia-r2-v1], describing a 60-layer SLERP weight merge (alpha 0.70 -> 0.35, no new training) quantized to 4-bit with karpo's FP32 readout head, served single-pass (0 output tokens) by the prebuilt Skyfall 1.1.36 engine with per-type temperatures selected on Public JevBench-231 and --noul-gate (0.801) enabled by default."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "4-bit"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

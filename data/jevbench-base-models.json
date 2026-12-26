@@ -5616,6 +5616,27 @@
           }
         ]
       },
+      "minimodels-decision-fast": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-fast/blob/3bb42d55d66342b0051b23fed2ecc0a03892f6dc/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md, merge_lineage.json and NOTICES.md declare a 60-layer SLERP merge of MachinePulseAI/karpo-decision-31B@b8e6fd7463cea8662c556d6257955d7ef9c10d19 and utopia-lab/utopia-r2-v1@ee021e6472e50e85412aa49f0a4f393f0533a470 (both Apache-2.0 fine-tunes of google/gemma-4-31B-it), naming google/gemma-4-31B-it as the underlying base architecture."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-fast/blob/3bb42d55d66342b0051b23fed2ecc0a03892f6dc/merge_lineage.json",
+            "title": "Pinned merge_lineage.json at the measured revision",
+            "evidence": "Declares 60-layer SLERP ramp alpha 0.70 -> 0.35 of MachinePulseAI/karpo-decision-31B (b8e6fd74) and utopia-lab/utopia-r2-v1 (ee021e64), MLX 4-bit group_size=64 quantization (412 linear tensors), and FP32 karpo readout.safetensors."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-fast/blob/3bb42d55d66342b0051b23fed2ecc0a03892f6dc/NOTICES.md",
+            "title": "Pinned NOTICES.md at the measured revision",
+            "evidence": "Attributes MachinePulseAI/karpo-decision-31B (Apache-2.0), utopia-lab/utopia-r2-v1 (Apache-2.0), google/gemma-4-31B-it (Apache-2.0), and Apple MLX / mlx-lm (MIT)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
