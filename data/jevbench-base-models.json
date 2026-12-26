@@ -5405,6 +5405,38 @@
           }
         ]
       },
+      "uno-150m-gym": {
+        "label": "jhu-clsp/mmBERT-small",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jasperan/uno-150m-gym/blob/0fc8204720bfc1519c2e6687c67211502da7a07e/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter declares base_model: jhu-clsp/mmBERT-small and body specifies jhu-clsp/mmBERT-small (MIT), fully fine-tuned, plus a decision head that scores one marker per option."
+          },
+          {
+            "url": "https://huggingface.co/jasperan/uno-150m-gym/blob/0fc8204720bfc1519c2e6687c67211502da7a07e/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares backbone \"jhu-clsp/mmBERT-small\", hidden_size 384, max_len 512, and 140,643,073 parameters."
+          }
+        ]
+      },
+      "uno-320m-gym": {
+        "label": "jhu-clsp/mmBERT-base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jasperan/uno-320m-gym/blob/34eaa06cd36f865ff5fe1f383232aeb757128848/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter declares base_model: jhu-clsp/mmBERT-base and body specifies jhu-clsp/mmBERT-base (MIT), fully fine-tuned, plus a decision head that scores one marker per option."
+          },
+          {
+            "url": "https://huggingface.co/jasperan/uno-320m-gym/blob/34eaa06cd36f865ff5fe1f383232aeb757128848/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares backbone \"jhu-clsp/mmBERT-base\", hidden_size 768, max_len 512, and 307,533,313 parameters."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
