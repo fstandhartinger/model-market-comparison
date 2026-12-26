@@ -18,6 +18,7 @@ test('CR-129 the current artifact really has semif-qwen3.5-4b and laya (the two 
 });
 
 test('CR-129 generateStaticParams is artifact-driven, not a hardcoded list', () => {
+  assert.match(page, /export const dynamicParams = false;/);
   assert.match(page, /export async function generateStaticParams/);
   assert.match(page, /readJevbenchSeoData/);
   assert.match(page, /data\.modelKeys/);

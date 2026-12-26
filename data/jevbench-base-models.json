@@ -5529,6 +5529,66 @@
           }
         ]
       },
+      "domr-decide-loop-4b-v1": {
+        "label": "perplexity-ai/pplx-decider-flash-v1.3",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/runelab-ai/Domr-Decide-Loop-4B-v1/blob/84419cb1728c6790971c83a28e5e5d908f5fc0b0/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter and domr_config.json declare base_model: perplexity-ai/pplx-decider-flash-v1.3, and NOTICE lists both perplexity-ai/pplx-decider-flash-v1.3 (Apache-2.0) and Qwen/Qwen3.5-4B (Apache-2.0)."
+          },
+          {
+            "url": "https://huggingface.co/runelab-ai/Domr-Decide-Loop-4B-v1/blob/84419cb1728c6790971c83a28e5e5d908f5fc0b0/domr_config.json",
+            "title": "Pinned domr_config.json at the measured revision",
+            "evidence": "Declares base_model: perplexity-ai/pplx-decider-flash-v1.3, damped_loop_config bands [12,15] and [16,23] (repeats=2, eta=0.35), and per_type_temperatures 1.0."
+          },
+          {
+            "url": "https://huggingface.co/runelab-ai/Domr-Decide-Loop-4B-v1/blob/84419cb1728c6790971c83a28e5e5d908f5fc0b0/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "Lists upstream base models perplexity-ai/pplx-decider-flash-v1.3 (Apache-2.0) and Qwen/Qwen3.5-4B (Apache-2.0) and seven public training datasets."
+          }
+        ],
+        "note": "Light fine-tune of perplexity-ai/pplx-decider-flash-v1.3 (itself a fine-tune of Qwen/Qwen3.5-4B, both Apache-2.0); ten sampled tensors differ from pplx-decider-flash-v1.3 by roughly 0.05 to 0.1 %."
+      },
+      "sieve-27b-v2": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-27B-v2/blob/32655d70b7a87299505606c7ed32ab051f05c119/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter and Summary table name Qwen/Qwen3.8-27B at revision 1d4bf0f2 as the backbone, and adapter_config.json declares base_model_name_or_path: Qwen/Qwen3.8-27B."
+          },
+          {
+            "url": "https://huggingface.co/sthanika-ai/Sieve-27B-v2/blob/32655d70b7a87299505606c7ed32ab051f05c119/adapter_config.json",
+            "title": "Pinned adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path: Qwen/Qwen3.8-27B and modules_to_save layers.0 through layers.63."
+          }
+        ]
+      },
+      "uzhi-decide-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-4B/blob/5c9187088e3ccbe3440356263fd5f28591ae6983/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter and header state base_model: Qwen/Qwen3.5-4B (Apache-2.0), merged with the fine-tune via wise_ft_fp32_to_bf16 (soup alpha 0.70)."
+          }
+        ]
+      },
+      "uzhi-decide-9b": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/1695319bce123d1c07404b94df27e7e3cf3e7add/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card front-matter and header state base_model: Qwen/Qwen3.5-9B (Apache-2.0), merged with the fine-tune via wise_ft_fp32_to_bf16 (soup alpha 0.85)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
