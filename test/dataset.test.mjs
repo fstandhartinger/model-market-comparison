@@ -737,7 +737,8 @@ test("audited provider checkpoint aliases join their benchmark families", () => 
     ["mistral-small-3.2-24b-instruct", "Scaleway", scaleway, id("mistral-small-3.2-24b-instruct-2506")],
     ["mistral-small-3.2-24b-instruct", "IONOS", ionos, name("Mistral Small 3.2")],
     // CR-597: Chutes removed Mistral-Nemo-Instruct-2407-TEE on 2026-10-28.
-    ["mistral-nemo", "Chutes", chutesCatalog, name("Mistral-Nemo")],
+    // CR-1175: relisted on 2026-12-27 as "Mistral-Nemo-Instruct-2407"; accept both catalog names.
+    ["mistral-nemo", "Chutes", chutesCatalog, (row) => /^Mistral-Nemo(-Instruct-2407)?$/.test(row.model_name)],
     ["mistral-medium-3.5", "Scaleway", scaleway, id("mistral-medium-3.5-128b")],
     ["gemma-4-31b-it", "Chutes", chutesCatalog, id("google/gemma-4-31B-turbo-TEE")],
   ];
