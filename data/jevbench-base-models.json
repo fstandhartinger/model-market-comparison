@@ -5822,6 +5822,106 @@
         ],
         "note": "LoRA-merged fine-tune of Mapika/decider-2b (based on Qwen/Qwen3.5-2B-Base, Apache-2.0); 320 BF16 tensors."
       },
+      "strands-decider-2b-hobson-v21": {
+        "label": "Qwen/Qwen3.5-2B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata, strands_decider_config.json, lora/adapter_config.json and provenance.json declare base_model Qwen/Qwen3.5-2B-Base (Apache-2.0; inferred revision b1485b2f)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/strands_decider_config.json",
+            "title": "strands_decider_config.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-2B-Base, max_length 4096, pointer_dim 256, lora_r 16."
+          }
+        ],
+        "note": "Unmerged LoRA adapter (rank 16) and pointer answer head on Qwen/Qwen3.5-2B-Base (Apache-2.0)."
+      },
+      "strands-decider-2b-qwen3.5-v1-2610": {
+        "label": "Qwen/Qwen3.5-2B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata, strands_decider_config.json, lora/adapter_config.json and provenance.json declare base_model Qwen/Qwen3.5-2B-Base (Apache-2.0; inferred revision b1485b2f)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/strands_decider_config.json",
+            "title": "strands_decider_config.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-2B-Base, max_length 4096, pointer_dim 768, lora_r 48."
+          }
+        ],
+        "note": "Unmerged LoRA adapter (rank 48, 3-seed soup) and pointer answer head on Qwen/Qwen3.5-2B-Base (Apache-2.0)."
+      },
+      "tacit-9b": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-9B/blob/884838f1698d1fd746625b3c20c8ec2be077a183/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The author identifies Qwen/Qwen3.5-9B as the base model."
+          }
+        ]
+      },
+      "tacit-8b": {
+        "label": "Qwen/Qwen3-8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-8B/blob/3e4df896ea39d8d651319012dcfd8a1caa1d5cde/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The author identifies Qwen/Qwen3-8B as the base model."
+          }
+        ]
+      },
+      "tacit-2b": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-2B/blob/30d2b95498b42050399fb741311ca1e53d98fe58/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The author identifies Qwen/Qwen3.5-2B as the base model."
+          }
+        ]
+      },
+      "tacit-1.7b": {
+        "label": "Qwen/Qwen3-1.7B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-1.7B/blob/1cb46fff0ffeefc4965455185074be5c62adccf7/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The author identifies Qwen/Qwen3-1.7B as the base model."
+          }
+        ]
+      },
+      "valen-decision-1.5-2b": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B/blob/75fdaa502a76941ac9cd9194a4cee036fc303897/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The author identifies Qwen/Qwen3.5-2B as the base model."
+          }
+        ]
+      },
+      "valen-decision-1.5-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B/blob/dc9d3924ae3f129264b89ee6ce18ec30c8defb73/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The author identifies Qwen/Qwen3.5-0.8B as the base model."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

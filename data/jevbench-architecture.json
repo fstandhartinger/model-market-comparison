@@ -9148,6 +9148,166 @@
           "quant": "bf16"
         }
       },
+      "strands-decider-2b-hobson-v21": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/strands_decider_config.json",
+            "kind": "config.json",
+            "fact": "Pinned strands_decider_config.json and lora/adapter_config.json declare base_model Qwen/Qwen3.5-2B-Base (bfloat16, 24 causal text layers: 18 linear-attention and 6 full-attention), max_length 4,096, PEFT 0.21.0 LoRA adapter (rank 16, alpha 32, unmerged) and pointer answer head (pointer_dim 256, 698 verified tensors total: 320 base + 372 adapter + 6 head)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 and base_model: Qwen/Qwen3.5-2B-Base (inferred revision b1485b2f); released 5 Oct 2026; representative seed selected across 6 seeds using 5 measures including 231 public JevBench tasks (author-reported 176/231 unverified)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "strands-decider-2b-qwen3.5-v1-2610": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/strands_decider_config.json",
+            "kind": "config.json",
+            "fact": "Pinned strands_decider_config.json and lora/adapter_config.json declare base_model Qwen/Qwen3.5-2B-Base (bfloat16, 24 causal text layers: 18 linear-attention and 6 full-attention), max_length 4,096, PEFT 0.21.0 LoRA adapter (rank 48, alpha 96, unmerged) and pointer answer head (pointer_dim 768, 698 verified tensors total: 320 base + 372 adapter + 6 head)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 and base_model: Qwen/Qwen3.5-2B-Base (inferred revision b1485b2f); released 9 Oct 2026; 3-seed weight soup trained on 246,678 rows with a 13-gram overlap filter against JevBench public tasks (author-reported 180/231 public JevBench and 30.82 Decision Index unverified)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-9B/blob/884838f1698d1fd746625b3c20c8ec2be077a183/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 262,144 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-9B/blob/884838f1698d1fd746625b3c20c8ec2be077a183/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3.5-9B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-8B/blob/3e4df896ea39d8d651319012dcfd8a1caa1d5cde/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 40,960 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-8B/blob/3e4df896ea39d8d651319012dcfd8a1caa1d5cde/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3-8B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-2B/blob/30d2b95498b42050399fb741311ca1e53d98fe58/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 262,144 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-2B/blob/30d2b95498b42050399fb741311ca1e53d98fe58/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3.5-2B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-1.7b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-1.7B/blob/1cb46fff0ffeefc4965455185074be5c62adccf7/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 40,960 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-1.7B/blob/1cb46fff0ffeefc4965455185074be5c62adccf7/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3-1.7B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.7B",
+          "quant": "bf16"
+        }
+      },
+      "valen-decision-1.5-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B/blob/75fdaa502a76941ac9cd9194a4cee036fc303897/config.json",
+            "kind": "config.json",
+            "fact": "The author limits requests to 16,384 tokens."
+          },
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B/blob/75fdaa502a76941ac9cd9194a4cee036fc303897/README.md",
+            "kind": "model-card",
+            "fact": "The model card identifies an Apache-2.0 model based on Qwen/Qwen3.5-2B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "valen-decision-1.5-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B/blob/dc9d3924ae3f129264b89ee6ce18ec30c8defb73/config.json",
+            "kind": "config.json",
+            "fact": "The author limits requests to 16,384 tokens."
+          },
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B/blob/dc9d3924ae3f129264b89ee6ce18ec30c8defb73/README.md",
+            "kind": "model-card",
+            "fact": "The model card identifies an Apache-2.0 model based on Qwen/Qwen3.5-0.8B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
