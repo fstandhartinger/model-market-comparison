@@ -562,7 +562,7 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
       if (!gated.published) throw new Error(gated.error);
       const sha = gated.commit;
       report.published = true; report.commit = sha;
-      // CR-1179: the wait and its limit live in deploy-verify.mjs.
+      // CR-1180: the wait and its limit live in deploy-verify.mjs.
       await waitForPublicSnapshot({ matches: (published) => matchesPublishedSnapshot(published, expectedPublicSnapshot) });
       report.live_verified = true;
     }

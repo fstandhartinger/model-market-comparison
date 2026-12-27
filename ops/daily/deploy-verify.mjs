@@ -1,4 +1,4 @@
-// CR-1179 (self-heal 2026-12-27): wait for the Coolify webhook deployment of a published commit.
+// CR-1180 (self-heal 2026-12-27): wait for the Coolify webhook deployment of a published commit.
 //
 // The wait was 30 min (CR-636), sized for builds on the production host. Since 25 Dec 2026 Coolify builds the
 // site on LeChonk, and the merge queue has waited 45 min for the same deployment since that day. The daily run
