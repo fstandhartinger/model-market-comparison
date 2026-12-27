@@ -67,12 +67,12 @@ test('the CTA is a single static placement per page with the same destination in
   assert.deepEqual([...variants].sort(), ['a', 'b']);
 });
 
-test('native navigation counts the box identically for any referrer, with no request details sent to analytics', () => {
+test('same-origin box navigation counts even with a suppressed referrer, with no request details sent to analytics', () => {
   assert.ok(resolveTarget(CTA_TARGET_HREF));
   const referrers = [undefined, 'not a URL', 'https://example.invalid/jev-models/api',
     ...GUIDE_SLUGS.map(slug => `${origin}/jev-models/${slug}/?fixture=query`), origin + '/jev-models/amber-4b'];
   for (const referrer of referrers) {
-    const { response, sent } = run(referrer);
+    const { response, sent } = run(referrer, { 'sec-fetch-site': 'same-origin' });
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('location'), CTA_TARGET_HREF);
     assert.equal(sent.length, 1);
@@ -90,7 +90,7 @@ test('native navigation counts the box identically for any referrer, with no req
 test('the former REAX 1.4 link still resolves to the current box destination and counts the same way', () => {
   const sent = [];
   const response = handleUseGo(new Request(`http://localhost:3000${CTA_PREVIOUS_GO_PATH}`, {
-    headers: { 'user-agent': CHROME, 'x-forwarded-host': 'benchmarkheaven.com' },
+    headers: { 'user-agent': CHROME, 'x-forwarded-host': 'benchmarkheaven.com', 'sec-fetch-site': 'same-origin' },
   }), { website: 'site-id', log: () => {}, fetchImpl: async (url, init) => { sent.push({ url, init }); return new Response('ok'); } });
   assert.equal(response.status, 302);
   assert.equal(response.headers.get('location'), CTA_TARGET_HREF);
