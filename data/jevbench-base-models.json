@@ -5822,6 +5822,40 @@
         ],
         "note": "LoRA-merged fine-tune of Mapika/decider-2b (based on Qwen/Qwen3.5-2B-Base, Apache-2.0); 320 BF16 tensors."
       },
+      "strands-decider-2b-hobson-v21": {
+        "label": "Qwen/Qwen3.5-2B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata, strands_decider_config.json, lora/adapter_config.json and provenance.json declare base_model Qwen/Qwen3.5-2B-Base (Apache-2.0; inferred revision b1485b2f)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/strands_decider_config.json",
+            "title": "strands_decider_config.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-2B-Base, max_length 4096, pointer_dim 256, lora_r 16."
+          }
+        ],
+        "note": "Unmerged LoRA adapter (rank 16) and pointer answer head on Qwen/Qwen3.5-2B-Base (Apache-2.0)."
+      },
+      "strands-decider-2b-qwen3.5-v1-2610": {
+        "label": "Qwen/Qwen3.5-2B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata, strands_decider_config.json, lora/adapter_config.json and provenance.json declare base_model Qwen/Qwen3.5-2B-Base (Apache-2.0; inferred revision b1485b2f)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/strands_decider_config.json",
+            "title": "strands_decider_config.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-2B-Base, max_length 4096, pointer_dim 768, lora_r 48."
+          }
+        ],
+        "note": "Unmerged LoRA adapter (rank 48, 3-seed soup) and pointer answer head on Qwen/Qwen3.5-2B-Base (Apache-2.0)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

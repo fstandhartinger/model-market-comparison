@@ -9148,6 +9148,46 @@
           "quant": "bf16"
         }
       },
+      "strands-decider-2b-hobson-v21": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/strands_decider_config.json",
+            "kind": "config.json",
+            "fact": "Pinned strands_decider_config.json and lora/adapter_config.json declare base_model Qwen/Qwen3.5-2B-Base (bfloat16, 24 causal text layers: 18 linear-attention and 6 full-attention), max_length 4,096, PEFT 0.21.0 LoRA adapter (rank 16, alpha 32, unmerged) and pointer answer head (pointer_dim 256, 698 verified tensors total: 320 base + 372 adapter + 6 head)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v21/blob/5c9d44fdeb3bc2de8f0d0340f79b7b801671315b/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 and base_model: Qwen/Qwen3.5-2B-Base (inferred revision b1485b2f); released 5 Oct 2026; representative seed selected across 6 seeds using 5 measures including 231 public JevBench tasks (author-reported 176/231 unverified)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "strands-decider-2b-qwen3.5-v1-2610": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/strands_decider_config.json",
+            "kind": "config.json",
+            "fact": "Pinned strands_decider_config.json and lora/adapter_config.json declare base_model Qwen/Qwen3.5-2B-Base (bfloat16, 24 causal text layers: 18 linear-attention and 6 full-attention), max_length 4,096, PEFT 0.21.0 LoRA adapter (rank 48, alpha 96, unmerged) and pointer answer head (pointer_dim 768, 698 verified tensors total: 320 base + 372 adapter + 6 head)."
+          },
+          {
+            "url": "https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610/blob/4d27d8d7edcfd6616806c8684e20e2673684e283/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 and base_model: Qwen/Qwen3.5-2B-Base (inferred revision b1485b2f); released 9 Oct 2026; 3-seed weight soup trained on 246,678 rows with a 13-gram overlap filter against JevBench public tasks (author-reported 180/231 public JevBench and 30.82 Decision Index unverified)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
