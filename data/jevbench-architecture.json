@@ -9188,6 +9188,86 @@
           "quant": "bf16"
         }
       },
+      "tacit-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-9B/blob/884838f1698d1fd746625b3c20c8ec2be077a183/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 262,144 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-9B/blob/884838f1698d1fd746625b3c20c8ec2be077a183/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3.5-9B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-8B/blob/3e4df896ea39d8d651319012dcfd8a1caa1d5cde/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 40,960 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-8B/blob/3e4df896ea39d8d651319012dcfd8a1caa1d5cde/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3-8B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-2B/blob/30d2b95498b42050399fb741311ca1e53d98fe58/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 262,144 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-2B/blob/30d2b95498b42050399fb741311ca1e53d98fe58/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3.5-2B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "tacit-1.7b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-1.7B/blob/1cb46fff0ffeefc4965455185074be5c62adccf7/config.json",
+            "kind": "config.json",
+            "fact": "The configured context window is 40,960 tokens."
+          },
+          {
+            "url": "https://huggingface.co/morriszjm/Tacit-1.7B/blob/1cb46fff0ffeefc4965455185074be5c62adccf7/README.md",
+            "kind": "model-card",
+            "fact": "The preview card identifies an Apache-2.0 fine-tune of Qwen/Qwen3-1.7B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.7B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
