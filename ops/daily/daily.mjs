@@ -20,6 +20,7 @@ import { staleSources, updateCollectorHealth } from './source-health.mjs';
 import { profileRunDir } from './profile-run.mjs';
 import { dailyConcurrency } from './concurrency.mjs';
 import { dailyTestCommand } from './test-command.mjs';
+import { waitForPublicSnapshot } from './deploy-verify.mjs';
 import { BENCHMARK_STEP_TIMEOUT_MS } from './step-budget.mjs';
 // D249.2: steps run through `runStep`, not `promisify(execFile)` — a timeout has to signal the
 // child's process group, or the step's workers outlive the kill and keep writing into a run
@@ -561,24 +562,8 @@ export async function runDaily({ repo = ROOT, home = '/opt/benchmarkheaven-daily
       if (!gated.published) throw new Error(gated.error);
       const sha = gated.commit;
       report.published = true; report.commit = sha;
-      // CR-636: a Coolify webhook build of the site takes ~19 min (31 Oct: 02:37->02:56, 07:57->08:16, 12:30->12:4x); the
-      // 10 min wait failed a run whose data then went live as gated. Wait up to 30 min.
-      const deadline = Date.now() + 1_800_000;
-      let last = '';
-      const pending = new Set(['benchmarkheaven.com', 'model-market-comparison.app.mintapis.com']);
-      while (pending.size && Date.now() < deadline) {
-        for (const host of pending) {
-          try {
-            const response = await fetch(`https://${host}/api/dataset?t=${Date.now()}`, { signal: AbortSignal.timeout(20_000) });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const published = await response.json();
-            if (matchesPublishedSnapshot(published, expectedPublicSnapshot)) pending.delete(host);
-            else last = `${host}: snapshot mismatch`;
-          } catch (error) { last = error.message; }
-        }
-        if (pending.size) await new Promise((done) => setTimeout(done, 20_000));
-      }
-      if (pending.size) throw new Error(`Webhook deploy verification failed (${last}); no duplicate deployment queued`);
+      // CR-1180: the wait and its limit live in deploy-verify.mjs.
+      await waitForPublicSnapshot({ matches: (published) => matchesPublishedSnapshot(published, expectedPublicSnapshot) });
       report.live_verified = true;
     }
     report.exit_code = 0;
