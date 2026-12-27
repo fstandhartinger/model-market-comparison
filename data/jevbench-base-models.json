@@ -5726,6 +5726,78 @@
         ],
         "note": "LoRA-merged fine-tune of Qwen/Qwen3.5-2B (Apache-2.0); 24 causal text layers, 1.88B parameters."
       },
+      "horopter-1b": {
+        "label": "jhu-clsp/ettin-encoder-1b",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jmccardle/horopter-1B/blob/1f02afa0d98086166432b6e9d39f59822b199c71/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata and config.json declare base_model: jhu-clsp/ettin-encoder-1b (ModernBertModel, MIT)."
+          }
+        ],
+        "note": "Encoder fine-tune of jhu-clsp/ettin-encoder-1b (MIT) with router and six family LoRA adapters (1.03B trunk + 7 x 18.0M loaded adapters)."
+      },
+      "horopter-0.4b": {
+        "label": "jhu-clsp/ettin-encoder-400m",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jmccardle/horopter-0.4B/blob/7f8a24ad2e8ed7aa1eb176223a7cfc8f3b2d290f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata and config.json declare base_model: jhu-clsp/ettin-encoder-400m (ModernBertModel, MIT)."
+          }
+        ],
+        "note": "Encoder fine-tune of jhu-clsp/ettin-encoder-400m (MIT) with router and six family LoRA adapters (398M trunk + 7 x 10.1M loaded adapters)."
+      },
+      "karpo-decision-9b": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-9B/blob/0fb729874694e9a4928882eefb2cb1aa49b93735/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: Qwen/Qwen3.5-9B and license: apache-2.0; config.json matches Qwen3.5-9B (32 text layers, hidden_size 4,096)."
+          }
+        ],
+        "note": "Fine-tune of Qwen/Qwen3.5-9B (Apache-2.0) with a 255 x 4,096 FP32 linear readout head; text-only evaluation (vision tower unused)."
+      },
+      "karpo-decision-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-4B/blob/f7f521cfc3219ca28518c6bba91960b8757dce06/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: Qwen/Qwen3.5-4B and license: apache-2.0; config.json matches Qwen3.5-4B (32 text layers, hidden_size 2,560)."
+          }
+        ],
+        "note": "Fine-tune of Qwen/Qwen3.5-4B (Apache-2.0) with a 255 x 2,560 FP32 linear readout head; text-only evaluation (vision tower unused)."
+      },
+      "karpo-decision-2b": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-2B/blob/f697855eaf540bc662b71508620d41efc27891f8/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: Qwen/Qwen3.5-2B and license: apache-2.0; config.json matches Qwen3.5-2B (24 text layers, hidden_size 2,048)."
+          }
+        ],
+        "note": "Fine-tune of Qwen/Qwen3.5-2B (Apache-2.0) with a 255 x 2,048 FP32 linear readout head; text-only evaluation (vision tower unused)."
+      },
+      "karpo-decision-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-0.8B/blob/fae75d7bf93fc7e5c37b1ff631b64e9474e4d797/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: Qwen/Qwen3.5-0.8B and license: apache-2.0; config.json matches Qwen3.5-0.8B (24 text layers, hidden_size 1,024)."
+          }
+        ],
+        "note": "Fine-tune of Qwen/Qwen3.5-0.8B (Apache-2.0) with a 255 x 1,024 FP32 linear readout head; text-only evaluation (vision tower unused)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

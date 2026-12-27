@@ -8988,6 +8988,126 @@
           "quant": "bf16"
         }
       },
+      "horopter-1b": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/jmccardle/horopter-1B/blob/1f02afa0d98086166432b6e9d39f59822b199c71/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares HoropterModel (format horopter-hf-1, release horopter-1b-20261104, base_model jhu-clsp/ettin-encoder-1b, ModernBertModel with 28 layers, hidden_size 1,792, 28 heads, local_attention 128, max_state 2,048, max_q 128, vocab 50,368), with 1,034,488,334 trunk parameters (201 tensors) plus a router and six loaded family LoRA adapters (r=16, alpha=32, 18,021,134 params / 255 tensors each) served in BF16 with FP32 answer-head powers."
+          },
+          {
+            "url": "https://huggingface.co/jmccardle/horopter-1B/blob/1f02afa0d98086166432b6e9d39f59822b199c71/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card declares license: cc-by-nc-sa-4.0 (weights; code MIT; base Ettin MIT) and base_model: jhu-clsp/ettin-encoder-1b, describes Horopter 1B (horopter-1b-20261104 plus optional unused c3 adapter) as an encoder-only decision model with router + family adapters in one pass and no generation, states training data includes TypeSafe Jev API outputs, and reports unverified public JevBench numbers (79.2 original / 40.5 hard) while stating benchmark sets were not trained on."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.0B",
+          "quant": "bf16"
+        }
+      },
+      "horopter-0.4b": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/jmccardle/horopter-0.4B/blob/7f8a24ad2e8ed7aa1eb176223a7cfc8f3b2d290f/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares HoropterModel (format horopter-hf-1, release horopter-0.4b-20261104, base_model jhu-clsp/ettin-encoder-400m, ModernBertModel with 28 layers, hidden_size 1,024, 16 heads, local_attention 128, max_state 2,048, max_q 128, vocab 50,368), with 397,675,022 trunk parameters (201 tensors) plus a router and six loaded family LoRA adapters (r=16, alpha=32, 10,089,998 params / 255 tensors each) served in BF16 with FP32 answer-head powers."
+          },
+          {
+            "url": "https://huggingface.co/jmccardle/horopter-0.4B/blob/7f8a24ad2e8ed7aa1eb176223a7cfc8f3b2d290f/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card declares license: cc-by-nc-sa-4.0 (weights; code MIT; base Ettin MIT) and base_model: jhu-clsp/ettin-encoder-400m, describes Horopter 0.4B (horopter-0.4b-20261104 plus optional unused c3 adapter) as an encoder-only decision model with router + family adapters in one pass and no generation, states training data includes TypeSafe Jev API outputs, and reports unverified public JevBench numbers (63.9 original / 39.6 hard) while stating benchmark sets were not trained on."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "398M",
+          "quant": "bf16"
+        }
+      },
+      "karpo-decision-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-9B/blob/0fb729874694e9a4928882eefb2cb1aa49b93735/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 text layers: 24 linear-attention and 8 full-attention with bidirectional full-attention readout, hidden_size 4,096, intermediate_size 12,288, vocab 248,320, max_position_embeddings 262,144, author limit 32,768; bundled vision_config unused for text), 760 stored tensors (8.4B BF16 plus a 255 x 4,096 FP32 linear answer head)."
+          },
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-9B/blob/0fb729874694e9a4928882eefb2cb1aa49b93735/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card and LICENSE declare Apache-2.0 and base_model: Qwen/Qwen3.5-9B, describing Karpo Decision 9B as a fine-tune with a 255 x 4,096 FP32 linear readout head (no generated text, 32,768-token refusal limit, vision inputs unmeasured). Training data is undisclosed and JevBench is not mentioned; card carries tag decision-index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "karpo-decision-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-4B/blob/f7f521cfc3219ca28518c6bba91960b8757dce06/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 32 text layers: 24 linear-attention and 8 full-attention with bidirectional full-attention readout, hidden_size 2,560, intermediate_size 9,216, vocab 248,320, max_position_embeddings 262,144, author limit 32,768; bundled vision_config unused for text), 724 stored tensors (4.5B BF16 plus a 255 x 2,560 FP32 linear answer head)."
+          },
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-4B/blob/f7f521cfc3219ca28518c6bba91960b8757dce06/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card and LICENSE declare Apache-2.0 and base_model: Qwen/Qwen3.5-4B, describing Karpo Decision 4B as a fine-tune with a 255 x 2,560 FP32 linear readout head (no generated text, 32,768-token refusal limit, vision inputs unmeasured). Training data is undisclosed and JevBench is not mentioned; card carries tag decision-index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "karpo-decision-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-2B/blob/f697855eaf540bc662b71508620d41efc27891f8/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 text layers: 18 linear-attention and 6 full-attention with bidirectional full-attention readout, hidden_size 2,048, intermediate_size 6,144, vocab 248,320, max_position_embeddings 262,144, author limit 32,768; bundled vision_config unused for text), 618 stored tensors (2.2B BF16 plus a 255 x 2,048 FP32 linear answer head)."
+          },
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-2B/blob/f697855eaf540bc662b71508620d41efc27891f8/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card and LICENSE declare Apache-2.0 and base_model: Qwen/Qwen3.5-2B, describing Karpo Decision 2B as a fine-tune with a 255 x 2,048 FP32 linear readout head (no generated text, 32,768-token refusal limit, vision inputs unmeasured). Training data is undisclosed and JevBench is not mentioned; card carries tag decision-index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "karpo-decision-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-0.8B/blob/fae75d7bf93fc7e5c37b1ff631b64e9474e4d797/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5_text, bfloat16, 24 text layers: 18 linear-attention and 6 full-attention with bidirectional full-attention readout, hidden_size 1,024, intermediate_size 3,584, vocab 248,320, max_position_embeddings 262,144, author limit 32,768; bundled vision_config unused for text), 474 stored tensors (0.85B BF16 plus a 255 x 1,024 FP32 linear answer head)."
+          },
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-0.8B/blob/fae75d7bf93fc7e5c37b1ff631b64e9474e4d797/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card and LICENSE declare Apache-2.0 and base_model: Qwen/Qwen3.5-0.8B, describing Karpo Decision 0.8B as a fine-tune with a 255 x 1,024 FP32 linear readout head (no generated text, 32,768-token refusal limit, vision inputs unmeasured). Training data is undisclosed and JevBench is not mentioned; card carries tag decision-index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
