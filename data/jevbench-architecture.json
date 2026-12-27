@@ -8868,6 +8868,86 @@
           "quant": "fp32"
         }
       },
+      "embeddinggemma-2-typed-decision": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision/blob/3d0069b4c56d7a7f505feb53bee90694b2c07845/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares GemmaDecisionModel (auto_map modeling_gemmadecision.GemmaDecisionModel) wrapping EmbeddingGemma2Model (model_type embedding_gemma2, hidden_size 512, embedding_dim 768, 24 text layers with sliding-window 512 attention and full attention at layers 5, 11, 17, 23; 272M parameters, 1.09 GB FP32 on disk, loaded in BF16 per model card) plus a ~0.5M-parameter decision head with fitted per-type temperature buffers."
+          },
+          {
+            "url": "https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision/blob/3d0069b4c56d7a7f505feb53bee90694b2c07845/README.md",
+            "kind": "model-card",
+            "fact": "The model card metadata declares license: apache-2.0 and base_model google/embeddinggemma-2 (272M parameters, text only). The author states the encoder and head were fine-tuned on LocalLLaMA/typed-decisions (English schemas only for the head), warns that hyperparameters were chosen while looking at the test split, and does not mention JevBench or Decision Index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "272M",
+          "quant": "bf16"
+        }
+      },
+      "prism": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/daruokta/prism/blob/11da1357e62f7db7729a0aa067ae7d896dc2daba/prism_merge_config.json",
+            "kind": "repo-readme",
+            "fact": "The pinned prism_merge_config.json declares an OrthoMerge/MOBO 7-slider weight merge (26 trials, FP32 accumulation, served in BF16, 15.05 GB, 891 matched text/MM tensors) of KaLM-Embedding/KaLM-Reranker-V1-Large-R2 and AgentBull/bongard-mini on encoder-decoder base google/t5gemma-2-4b-4b (34 encoder + 34 decoder layers), with Bongard's 1.31M bilinear judgment head refitted via Procrustes-anchored ridge regression and per-type temperatures in weights/head/temperatures.json. The bundled vision tower is unused for text items."
+          },
+          {
+            "url": "https://huggingface.co/daruokta/prism/blob/11da1357e62f7db7729a0aa067ae7d896dc2daba/README.md",
+            "kind": "model-card",
+            "fact": "The model card declares Gemma Terms of Use (inherited from google/t5gemma-2-4b-4b and AgentBull/bongard-mini; KaLM-Reranker-V1-Large-R2 is Apache-2.0) and describes Prism as a training-free weight merge of those two models with a refitted judgment head. The card does not name the tuning or ridge-fit data and does not mention JevBench."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "7.5B",
+          "quant": "bf16"
+        }
+      },
+      "lgd-branch-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/dream-only/lgd-branch-4B/blob/b59efce230f67a3c4b90455c3dc457738fbdd25c/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, 32 layers: 24 linear_attention and 8 full_attention, hidden_size 2560, intermediate_size 9216, vocab_size 248320, tied word embeddings, BF16, 8.41 GB across 2 shards / 426 tensors, max_position_embeddings 262144; author server limit 65,536 tokens)."
+          },
+          {
+            "url": "https://huggingface.co/dream-only/lgd-branch-4B/blob/b59efce230f67a3c4b90455c3dc457738fbdd25c/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE declare Apache-2.0 and identify a fine-tune of Qwen/Qwen3.5-4B served via the repository's simple-jev/ code (PROMPT_POLICY=di_v1, MAX_MODEL_LEN=65536). The card does not name training data and reports 188/231 on public JevBench items and 66.12 on public Decision Index 0.3 (author claims, not verified)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "logits-sigma-1-duo": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1-Duo/blob/a0c1b6e8242916aafdcf9a5a49c1a952cb56e091/UPSTREAMS.json",
+            "kind": "repo-readme",
+            "fact": "The pinned UPSTREAMS.json and runtime pair two FP8 (128x128 block-scaled) decision models at runtime via a plain 50/50 probability mean: Member A = PelaAI/KnowLine-31B-Gen1@8f052a81 (google/gemma-4-31B-it@842da379) with Logits LoRA \"v7 warm\" step 600 merged at 0.5 scale (410 text FP8 layers; 191 vision layers unused), and Member B = vllm-sr/d3-ultra@37fee019 (Qwen/Qwen3.8-27B, 400 FP8 layers, temperature 1.046) unchanged."
+          },
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1-Duo/blob/a0c1b6e8242916aafdcf9a5a49c1a952cb56e091/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE declare Apache-2.0 for the pair release (no upstream declared CC BY-NC; Gemma notice carried for Gemma-4-31B-it). The adapter on Member A was trained on Decision Index train splits and members/weights were selected on a public Decision Index 0.3 subset (card reports 72.93, unverified). The card does not mention JevBench (KnowLine's card reports JevBench and claims decontamination)."
+          }
+        ],
+        "badges": {
+          "derivation": "pipeline",
+          "params": "58B",
+          "quant": "fp8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
