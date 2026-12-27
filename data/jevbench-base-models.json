@@ -5702,6 +5702,30 @@
           }
         ]
       },
+      "ameli-decision-0.6b-v1.1": {
+        "label": "vllm-sr/d3-edge (Qwen/Qwen3.5-0.8B)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/smolnikov/Ameli-Decision-0.6B/blob/60fb02a206bf071fba6de28888d4bfeb67c1ee9c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: vllm-sr/d3-edge and the card states \"License: Apache-2.0 (derived from vllm-sr/d3-edge, based on Qwen/Qwen3.5-0.8B).\""
+          }
+        ],
+        "note": "Fine-tune of vllm-sr/d3-edge (Apache-2.0), itself derived from Qwen/Qwen3.5-0.8B (Apache-2.0); 12 text layers, 0.59B parameters including the frozen vision tower."
+      },
+      "ezpz-1": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/ozy2ez/ezpz-1/blob/53de7277c71eca53278203f1a1b25aa6ee26dcfa/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: Qwen/Qwen3.5-2B and license: apache-2.0, and describes ezpz-1 as Qwen3.5-2B fine-tuned with LoRA (merged)."
+          }
+        ],
+        "note": "LoRA-merged fine-tune of Qwen/Qwen3.5-2B (Apache-2.0); 24 causal text layers, 1.88B parameters."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
