@@ -1,0 +1,12 @@
+{
+"artifact_id":"scores-4",
+"artifact_sha256":"17380cf6d032ae37a89c9fe8b94613818439ebb9e29b93e65ca2ec884ca55847",
+"round":1,
+"verdict":"revise",
+"coverage_checked":["vendor:DeepSeek-V3:longbench::2","c1"],
+"errors_found":1,
+"findings":[{"id":"f1","severity":"major","location":"row vendor:DeepSeek-V3:longbench::2 field source.published_at","evidence":"Criterion c1 requires verification of the source date for every observation. The artifact sets published_at:null for the cited source arXiv 2412.19437v2, and the primary evidence packet contains no publication or table date for the source; the source date therefore cannot be verified against primary evidence. All other claimed fields check out: value 48.7 matches the DeepSeek-V3 LongBench v2 (Acc.) cell in Table 6 (numeric equality, unit percent/Acc.); basis self_reported matches DeepSeek evaluating its own chat model in Table 6; protocol text matches the paper's stated settings (original dataset-creator protocols, 8192-token output cap, <1000-sample benchmarks tested with varying temperature); the locator string transcribes the LongBench v2 row exactly; subject identity is a fixed prior accepted DeepSeek-V3 chat model with no alias inference; comparison_key is null (no unknown-configuration key created); source sha256 and retrieved_at match the SOURCE 1 header.","repair":"Populate source.published_at with the actual publication date of arXiv 2412.19437v2 from primary evidence (e.g., arXiv listing/page metadata) or supply equivalent primary-evidence source-date data; do not infer a date from memory."}],
+"fixed":[],
+"uncertainties":["Hash binding is taken from the packet's owner-computed per-row SHA-256 and source sha256 headers; I cannot recompute or execute transport/qualification checks, which per instructions are owner-executed. The producer receipt confirms identity/qualification only and does not affect row correctness.","The LongBench v2 row has seven model columns; the locator matches the row text exactly and the claimed 48.7 corresponds positionally to the DeepSeek-V3 column (last), consistent with the table header, though column-order confirmation relies on the packet's own table rendering.","Numeric comparison done by parsed value (48.7 == 48.7); formatting-only differences would be acceptable under c1."],
+"missing_evidence":["Publication/source date for arXiv 2412.19437v2 (needed to verify c1 source date; artifact published_at is null and packet contains none)"]
+}

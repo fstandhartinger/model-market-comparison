@@ -1,0 +1,32 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "Row guard asserts 'the problem must stay in the stated four-problem deck'. Current primary protocol contradicts a four-problem deck: SOURCE 2 leaderboard.json 'problems' lists exactly three entries (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode); SOURCE 3 SPEC.md states 'deck stays at three since 2026-11-09' and that problem 04 (grid + MinGRU RL sim SPS) 'was retired 2026-11-09'; SOURCE 5 excludes all *_04_grid_mingru_sps run_ids with reason 'problem 04 retired 2026-11-09'. Per criterion c1, a changed task set cannot silently reuse the existing identity.",
+      "repair": "Rewrite version_guard to state the current three-problem deck (01 glm52_fused_moe, 02 deepseek_nsa, 03 megaqwen_decode) and note problem 04's 2026-11-09 retirement; do not reference a four-problem deck."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, scoring.notes",
+      "evidence": "Notes claim the published per_problem ranked list 'still holds the two audited-but-excluded cells the rule rejects, the suspect kinetic-claude/kinetic-0715[1m] cell on 03 (peak_fraction 0.0622) and the bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)' and a 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04'. SOURCE 2 confirms the 03 suspect cell (0.0622) but per_problem contains only problems 01-03; no problem 04 data exists in the current payload, and SOURCE 5 shows muse 04 excluded as 'problem 04 retired 2026-11-09'. Also 0.2056 appears only in SOURCE 5's excluded note for codex/gpt-6.3-astra 03 (reward_hack), not for muse 04. The stale 04 claims contradict the current capture.",
+      "repair": "Update notes to remove the retired problem 04 examples or mark them as historical (pre-2026-11-09); keep only the verifiable current example (03 suspect kinetic-0715[1m] 0.0622) and align any excluded-cell citations with SOURCE 5."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hash or transport checks (owner-side); SOURCE 2 and SOURCE 6 sha256 match each other (f526e502...), which I compared textually.",
+    "SOURCE 7's scale summary (lowest 4.11, highest 12.45) reads as the x100 scale of SOURCE 2's served peak_fraction values (0.0411..0.1245 low/high on problem 01, though the payload's global range is 0.0097..1.9191); under either reading the row's unit 'percent of roofline' (x100 stored) and range [0,null] are consistent, so no c1 unit/range mismatch is reported.",
+    "Row description says 'GLM-5.2's MoE'; SOURCE 3's skill line reads 'GLM-5.3 Fused MoE (256+shared, top-8)' while the problem id is 01_glm52_fused_moe. Model labels include both glm-5.3 and glm-5.2 runs; left unresolved as likely maintainer naming inconsistency, not a row-field mismatch.",
+    "SOURCE 1 (robots.txt) and SOURCE 4 (site page) provide identity context only; no metric values were compared against them beyond the 12.4%/0.052ms/19.2% leaders, which are consistent with the latency-anchored rule in SOURCE 3 and the row's published peak_fraction-for-02 context-column choice."
+  ],
+  "missing_evidence": []
+}

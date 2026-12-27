@@ -1,0 +1,34 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "blocked",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocker",
+      "location": "row weirdml::2, fields version/scoring/description vs SOURCE 1",
+      "evidence": "SOURCE 1 excerpt is the current WeirdML page describing 'WeirdML v3' with '11 complex hand-made tasks' and an official score of '80% normalized area under its line on a logarithmic token axis, plus 20% of its final value'. The row claims version '2', a metric of 'Average Max Accuracy ... across the 5 iterations ... averaged over all 17 tasks', and a description of PyTorch code-improvement tasks. The excerpt contains no v2 protocol text establishing that version 2 used 17 tasks, 5 iterations, or an average-max-accuracy metric; it only links 'Previous versions: WeirdML v2 · WeirdML v1'. Per c1, a changed task set/harness/version cannot silently reuse an identity, and the packet cannot establish v2 continuity.",
+      "repair": "Supply the actual WeirdML v2 protocol page excerpt (or other owner-verified primary evidence for v2) showing the v2 task set, iterations, metric and scoring rule, and verify the row's version, metric and description against it. Do not fill any of these from memory."
+    },
+    {
+      "id": "f2",
+      "severity": "major",
+      "location": "row weirdml::2, field superseded_by vs SOURCE 1",
+      "evidence": "SOURCE 1 presents v3 as the current board ('WeirdML v3') and lists v2 under 'Previous versions: WeirdML v2'. The row's status 'active' is affirmatively supported by SOURCE 2 (9 added/changed avg_acc values for this board), but c2 says supersession and status are independent and 'superseded_by' is a mismatch only when the protocol names a successor board. The excerpt, being the v3 page, does not show the v2 board's own protocol passage naming or declining to name a successor, so null cannot be confirmed or contradicted.",
+      "repair": "Confirm from v2's own protocol evidence (or registry evidence per c2) whether v2 is retired/replaced or still independently reported; if v2's protocol names v3 as the successor, set superseded_by to the registry id for that board. Do not infer supersession merely from the v3 page listing v2 as previous."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "The served-scale summary (SOURCE 3: 162 values, min 1.729, max 93.573) is consistent with the row's unit 'percent' and range [0,100]; per c1 that point passes and this judgement uses the summary for nothing else.",
+    "The avg_acc field name is compatible with the row's 'Average Max Accuracy' metric wording, but the packet cannot confirm the metric's meaning or that it belongs to v2 specifically; this is a methodological limitation of the excerpt, not an additional numeric gap beyond the missing v2 protocol text.",
+    "The owner's hash verification, transport and qualification checks (including the producer receipt) were not executed by me; per instructions this is a limitation, not missing evidence.",
+    "Only one row (weirdml::2) was required; every claimed field of it was compared against SOURCES 1–3. Row hash binding was taken from the supplied owner-computed sha256 and not recomputed."
+  ],
+  "missing_evidence": [
+    "weirdml::2: primary protocol excerpt for WeirdML v2 establishing its task set (17 tasks claim), iterations (5 per run), scoring metric and release identifier"
+  ]
+}
