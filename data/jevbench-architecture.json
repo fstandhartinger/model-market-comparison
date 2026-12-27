@@ -9108,6 +9108,46 @@
           "quant": "bf16"
         }
       },
+      "migom-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/smolnikov/migom-4b/blob/2daebb5b4c091c2bfdfd31200141e8a315800bb3/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 32 causal text layers: 24 linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, vocab 248,320, max_position_embeddings 262,144; author state_limit 32,768), 426 stored tensors (8.41 GB BF16, LoRA-merged fine-tune of Mapika/decider-4b on Qwen/Qwen3.5-4B-Base)."
+          },
+          {
+            "url": "https://huggingface.co/smolnikov/migom-4b/blob/2daebb5b4c091c2bfdfd31200141e8a315800bb3/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card declares license: apache-2.0 and base_model: Mapika/decider-4b (based on Qwen/Qwen3.5-4B-Base), describing Migom 4B as a Russian/English typed-decision fine-tune (22,620 examples, contexts >~1,500 tokens not fine-tuned), run via decider-ai 1.4.0 with silent 32,768-token truncation; card reports unverified RuDecide scores and does not mention JevBench."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "migom-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/smolnikov/migom-2b/blob/ca57eefc5186c894b4f224804a13175f95446d08/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, 24 causal text layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab 248,320, max_position_embeddings 262,144; author state_limit 32,768), 320 stored tensors (3.76 GB BF16, LoRA-merged fine-tune of Mapika/decider-2b on Qwen/Qwen3.5-2B-Base)."
+          },
+          {
+            "url": "https://huggingface.co/smolnikov/migom-2b/blob/ca57eefc5186c894b4f224804a13175f95446d08/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card declares license: apache-2.0 and base_model: Mapika/decider-2b (based on Qwen/Qwen3.5-2B-Base), describing Migom 2B as a Russian/English typed-decision fine-tune (22,620 examples, contexts >~1,500 tokens not fine-tuned), run via decider-ai 1.4.0 with silent 32,768-token truncation; card reports unverified RuDecide scores and does not mention JevBench."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
