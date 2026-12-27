@@ -972132,7 +972132,7 @@
       "xiaomi-gdpval-aa-2-1"
     ]
   },
-  "generated_at": "2026-12-27T08:01:02.329Z",
+  "generated_at": "2026-12-27T17:22:08.222Z",
   "efficiency": {
     "schema_version": 1,
     "global_io_ratio": {
@@ -1044174,8 +1044174,8 @@
   "counts": {
     "models": 1017,
     "families": 749,
-    "providers": 109,
-    "offers": 3596
+    "providers": 108,
+    "offers": 3595
   },
   "sources": {
     "openrouter": "2026-12-27",
@@ -1044261,7 +1044261,7 @@
     "composite": {
       "version": "composite-v5-coding-agent-v2.1",
       "status": "recompute_required_on_definition_change",
-      "collected_at": "2026-12-27T08:01:02.329Z",
+      "collected_at": "2026-12-27T17:22:08.222Z",
       "note": "Coding Agent input is v2.1 only, with no older-version fallback. Historical Composite values must be recomputed from common benchmark inputs before comparing definitions."
     }
   },
@@ -1156934,35 +1156934,13 @@
       "variant": "default",
       "release_date": "2026-09-16",
       "benchmarks": {},
-      "offers": [
-        {
-          "source": "OpenRouter",
-          "provider": "Stealth",
-          "platform": "OpenRouter",
-          "input_per_1m": 0,
-          "output_per_1m": 0,
-          "cache_read_per_1m": null,
-          "cache_write_per_1m": null,
-          "region": "global",
-          "unit": "per_1m_token",
-          "or_model_id": "stealth/union-alpha",
-          "or_canonical_slug": "stealth/union-alpha",
-          "endpoint_tag": "stealth",
-          "quantization": "unknown",
-          "context_length": 262144,
-          "max_completion_tokens": 131072,
-          "status": 0,
-          "notes": "Free stealth preview on OpenRouter (retrieved 2026-09-16 from https://openrouter.ai/api/v1/models/stealth/union-alpha/endpoints). Stays until the daily OpenRouter collection carries the route itself.",
-          "eu_hosted": false,
-          "non_us": false,
-          "or_provider_slug": "stealth"
-        }
-      ],
+      "offers": [],
       "designarena": {},
       "copilot": null,
-      "manual_notes": "Stealth preview model: OpenRouter lists stealth/union-alpha (\"Union Alpha is a stealth model\", added 2026-09-16, 262,144-token context, text and image input) free of charge during the preview. The developer is not disclosed, the weights are closed and the eventual price is not announced, so no cost per task is shown. Source: OpenRouter's model endpoint listing, retrieved 2026-09-16.",
+      "manual_notes": "Stealth preview model: OpenRouter listed stealth/union-alpha (\"Union Alpha is a stealth model\", added 2026-09-16, 262,144-token context, text and image input) free of charge during a preview. The preview has ended: OpenRouter no longer lists the model (checked 2026-12-27), so no offer is shown. The developer was not disclosed and no price was announced, so no cost per task is shown. Source: OpenRouter's model endpoint listing, retrieved 2026-09-16.",
+      "benchmark_subject_only": true,
       "has_benchmark": true,
-      "has_pricing": true,
+      "has_pricing": false,
       "token_efficiency": {
         "input_output_ratio": {
           "value": 41.16509875988407,
@@ -1156974,7 +1156952,7 @@
           "scope": "chutes_global_workload_fallback",
           "source_basis": "derived",
           "fallback": true,
-          "fallback_reason": "openrouter_page_not_available",
+          "fallback_reason": "no_exact_openrouter_model_id",
           "evidence_ref": "efficiency.global_io_ratio",
           "window": {
             "start_date": "2026-12-20",
@@ -1156985,16 +1156963,16 @@
         "attempts": [
           {
             "source": "OpenRouter public model/endpoint API",
-            "url": "https://openrouter.ai/api/v1/models/stealth/union-alpha/endpoints",
+            "url": "https://openrouter.ai/api/v1/models",
             "collected_at": "2026-12-27",
             "status": "no_exact_current_catalog_match",
-            "or_model_id": "stealth/union-alpha"
+            "or_model_id": null
           },
           {
             "source": "OpenRouter model page",
-            "url": "https://openrouter.ai/stealth/union-alpha",
+            "url": null,
             "collected_at": null,
-            "status": "not_yet_collected_in_page_rotation"
+            "status": "no_exact_model_id"
           },
           {
             "source": "OpenRouter weekly model rankings",
@@ -1209859,19 +1209837,6 @@
       "data_private": false,
       "website": null,
       "metadata_unverified": true
-    },
-    {
-      "platform": "OpenRouter",
-      "provider": "Stealth",
-      "model_count": 1,
-      "eu_hosted": false,
-      "non_us": false,
-      "eu_dedicated": false,
-      "hyperscaler": false,
-      "country": null,
-      "note": "OpenRouter's label for the undisclosed operator of a stealth (pre-announcement) model, e.g. Union Alpha (2026-09-16). Operator, headquarters, serving region and data policy are not published, so it is excluded from the EU-hosted and non-US filters and counts as not proven private.",
-      "data_private": null,
-      "website": null
     },
     {
       "platform": "OpenRouter",

@@ -951,6 +951,9 @@ async function build() {
       const key = canonFamily(m.family_key);
       const fam = family(key, m.org || guessOrg(key));
       if (m.family_name) fam.familyName = m.family_name;
+      // A hand-added model whose only route has ended stays as an unpriced benchmark subject (as CR-788 does for
+      // withdrawn OpenRouter models), so its published scores are not dropped together with the ended offer.
+      if (m.benchmark_subject_only === true) fam.benchmarkSubjectOnly = true;
       // A launch-day entry may name the vendor's evaluated configuration (e.g. `max`), so the row keeps the
       // id the live sources will use for that configuration once they carry the family.
       const variant = m.variant || "default";

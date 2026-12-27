@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { assertJoinParity, openRouterListed, rawCatalog } from "./helpers/live-catalog.mjs";
 import { freeRouteLabel, isFreeRoute, isStealthPreview, paidRoutes } from "../lib/free-route.mjs";
 
 const ds = JSON.parse(readFileSync(new URL("../data/dataset.json", import.meta.url), "utf8"));
@@ -15,11 +16,16 @@ test("Union Alpha is a catalog model with only its free stealth preview route", 
   // CR-906/CR-933: the model-level open-weights flag is retired from the published dataset.
   assert.equal("open_weights" in m, false);
   assert.equal(m.release_date, "2026-09-16");
+  // A stealth preview ends without notice: require its route exactly while today's raw catalog lists it.
   const offers = m.offers.filter((o) => o.or_model_id === "stealth/union-alpha");
-  assert.equal(offers.length, 1);
-  assert.ok(isStealthPreview(offers[0]));
+  const listed = assertJoinParity(assert, offers.length > 0,
+    openRouterListed(rawCatalog("openrouter.json"), "stealth/union-alpha", "Stealth"), "Union Alpha preview route");
+  if (listed) {
+    assert.equal(offers.length, 1);
+    assert.ok(isStealthPreview(offers[0]));
+    assert.ok(ds.providers.some((p) => p.provider === "Stealth" && !p.eu_hosted && !p.non_us && p.country == null));
+  }
   assert.equal(paidRoutes(m.offers).length, 0, "no paid price is invented");
-  assert.ok(ds.providers.some((p) => p.provider === "Stealth" && !p.eu_hosted && !p.non_us && p.country == null));
 });
 
 test("free-route labels", () => {
