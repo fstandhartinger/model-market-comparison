@@ -92,7 +92,7 @@ test('Delta 4: with the folds collapsed, Jev 1.13.0 and Jev 1.14.0 are rendered 
     assert.ok(capHeadRows.includes(key), `${key} above the Capability fold`);
     assert.ok(!rowIds(capRest, 'data-bh-jev14-capability-row').includes(key), `${key} not repeated inside the Capability fold`);
   }
-  const numbered = (html) => [...html.matchAll(/data-bh-jev14-capability-row="([^"]+)"[\s\S]*?<span class="bh-muted tabular col-start-1 row-start-1 text-right">([^<]*)<\/span>/g)].map((m) => [m[1], m[2]]);
+  const numbered = (html) => [...html.matchAll(/data-bh-jev14-capability-row="([^"]+)"[\s\S]*?<span class="bh-muted tabular bh-jevc-rank">([^<]*)<\/span>/g)].map((m) => [m[1], m[2]]);
   const headNumbers = numbered(capHead);
   assert.equal(headNumbers.filter(([, n]) => n !== '–').length, 10, 'ten RANKED rows before the fold; the reference rows do not count');
   assert.deepEqual(headNumbers.filter(([, n]) => n !== '–').map(([, n]) => n), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], 'rank numbers unchanged');
