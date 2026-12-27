@@ -20,7 +20,8 @@
       "org": "Union Alpha",
       "open_weights": false,
       "release_date": "2026-09-16",
-      "notes": "Stealth preview model: OpenRouter lists stealth/union-alpha (\"Union Alpha is a stealth model\", added 2026-09-16, 262,144-token context, text and image input) free of charge during the preview. The developer is not disclosed, the weights are closed and the eventual price is not announced, so no cost per task is shown. Source: OpenRouter's model endpoint listing, retrieved 2026-09-16."
+      "notes": "Stealth preview model: OpenRouter listed stealth/union-alpha (\"Union Alpha is a stealth model\", added 2026-09-16, 262,144-token context, text and image input) free of charge during a preview. The preview has ended: OpenRouter no longer lists the model (checked 2026-12-27), so no offer is shown. The developer was not disclosed and no price was announced, so no cost per task is shown. Source: OpenRouter's model endpoint listing, retrieved 2026-09-16.",
+      "benchmark_subject_only": true
     }
   ],
   "offers": [
@@ -40,26 +41,6 @@
       "or_provider_slug": "anthropic",
       "data_private": false,
       "notes": "Official Anthropic API price for claude-opus-5-5 from the launch post's pricing table (https://www.anthropic.com/claude-opus-5-5, retrieved 2026-09-22): input USD 4, output USD 20, cache reads USD 0.20, cache writes USD 5 per 1M tokens. Fast mode (USD 8 / 40) is a separate product and not included. Stays until the live Anthropic/OpenRouter collection carries the model itself."
-    },
-    {
-      "family_key": "union-alpha",
-      "source": "OpenRouter",
-      "provider": "Stealth",
-      "platform": "OpenRouter",
-      "input_per_1m": 0,
-      "output_per_1m": 0,
-      "cache_read_per_1m": null,
-      "cache_write_per_1m": null,
-      "region": "global",
-      "unit": "per_1m_token",
-      "or_model_id": "stealth/union-alpha",
-      "or_canonical_slug": "stealth/union-alpha",
-      "endpoint_tag": "stealth",
-      "quantization": "unknown",
-      "context_length": 262144,
-      "max_completion_tokens": 131072,
-      "status": 0,
-      "notes": "Free stealth preview on OpenRouter (retrieved 2026-09-16 from https://openrouter.ai/api/v1/models/stealth/union-alpha/endpoints). Stays until the daily OpenRouter collection carries the route itself."
     }
   ],
   "_benchmark_overrides_doc": "Optional list of documented corrections that override a benchmark value from a live source (each: {family_key, variant?, field, value, reason}). Use ONLY for confirmed source errors. Currently empty; GLM 5.2's live AA values are imported without override.",
