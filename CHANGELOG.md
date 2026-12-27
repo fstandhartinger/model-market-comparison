@@ -4,6 +4,12 @@ For downstream consumers (forks, apps syncing data from this repo or the live AP
 the **data locations have not moved**. What changed recently is the hosting URL and
 some app internals — details per release below.
 
+## 2026-12-27 — Reduce leaderboard HTML and count on-site Use clicks (CR-1177)
+
+The Capability ranking moves repeated styles into the shared stylesheet, so model links appear earlier in the response.
+The Use redirect counts requests with same-origin navigation context, keeping direct fetches out of click totals.
+Visitors still reach the selected model with its campaign labels. The analytics event keeps its existing fields.
+
 ## 2026-12-24 — Cost charts show the models again (CR-1124)
 
 The cost charts on the homepage and on `/charts` were empty in the default adjusted-cost mode since CR-906: every model
