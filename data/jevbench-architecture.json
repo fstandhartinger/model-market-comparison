@@ -8848,6 +8848,26 @@
           "quant": "4-bit"
         }
       },
+      "polyphonic-v12": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/6e80d4623a41654e77e867a783d36cdf42ac8faf/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config.json declares a stock 4-layer LlamaForCausalLM (853,120 parameters across 38 FP32 tensors on disk, hidden_size 128, intermediate_size 384, 4 attention / 2 KV heads, vocab_size 512 byte-level BPE tokenizer with 252 merges, tied word embeddings with no separate lm_head, max_position_embeddings 8,192 via YaRN x8 from 1,024, rms_norm_eps 1e-5, rope_theta 10,000, SiLU MLP, FP32) with no author code, no auto_map, and trust_remote_code=False. Against the polyphonic-v11 revision the architecture is unchanged and the window is doubled (8,192 from 4,096, YaRN factor 8 from 4); tokenizer.json is byte-identical and the weights are not (safetensors sha256 5512722e... against 25446d64...)."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/6e80d4623a41654e77e867a783d36cdf42ac8faf/README.md",
+            "kind": "model-card",
+            "fact": "The model card front-matter and Hugging Face metadata declare license: apache-2.0, state \"853,120 total parameters - trained from scratch (no external base model)\", and publish in README section 10 a constrained candidate ranking method. In v12 that method is the PER-TOKEN MEAN log-probability (token_lp_sum / n_cand_tokens, rounded to 4 decimals, then softmax at temperature 1), where v9 and v11 published the unnormalised sum. Training data are not named and the card does not mention JevBench or Decision Index."
+          }
+        ],
+        "badges": {
+          "derivation": "original",
+          "params": "853K",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
