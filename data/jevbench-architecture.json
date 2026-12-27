@@ -8968,6 +8968,26 @@
           "quant": "bf16"
         }
       },
+      "ezpz-1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/ozy2ez/ezpz-1/blob/53de7277c71eca53278203f1a1b25aa6ee26dcfa/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForCausalLM (qwen3_5_text, bfloat16, tie_word_embeddings=true) with 24 causal text layers (18 linear-attention and 6 full-attention at layers 3, 7, 11, 15, 19 and 23; hidden_size 2,048, intermediate_size 6,144, 248,320 vocab, 262,144 max_position_embeddings), 320 stored BF16 tensors and 1.88B parameters (no separate readout head; probabilities come from the vocabulary logits of letter tokens \" A\"..\" Z\")."
+          },
+          {
+            "url": "https://huggingface.co/ozy2ez/ezpz-1/blob/53de7277c71eca53278203f1a1b25aa6ee26dcfa/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card describes ezpz-1 (v3) as a Qwen/Qwen3.5-2B LoRA-merged decision fine-tune by ozy2ez under Apache-2.0 (reproducing Base Labs\u2019 Mammoth-1 / Elephant-1 recipe), returning single-pass softmax probabilities over option letter logits right after \"Answer:\" with nothing generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
