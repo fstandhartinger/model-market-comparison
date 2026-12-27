@@ -12,7 +12,7 @@ export function JevCapabilityTip({ label, title, children }: { label: string; ti
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
   return <>
-    <button ref={trigger} type="button" className="bh-jev-info relative ml-1 inline-flex h-4 min-h-0 w-4 shrink-0 items-center justify-center rounded text-accent before:absolute before:-inset-3 before:content-[''] focus:outline focus:outline-2"
+    <button ref={trigger} type="button" className="bh-jev-info bh-jevc-info min-h-0 before:-inset-3 before:content-['']"
       aria-label={label}
       onClick={(event) => {
         event.stopPropagation();

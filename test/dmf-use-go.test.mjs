@@ -15,7 +15,7 @@ const goUrl = (over = {}) => {
   return `http://localhost:3000/go/use?${q}`;
 };
 const req = (url = goUrl(), headers = {}) => new Request(url, {
-  headers: { 'user-agent': CHROME, 'x-real-ip': '203.0.113.10', 'x-forwarded-host': 'benchmarkheaven.com', ...headers },
+  headers: { 'user-agent': CHROME, 'sec-fetch-site': 'same-origin', 'x-real-ip': '203.0.113.10', 'x-forwarded-host': 'benchmarkheaven.com', ...headers },
 });
 function run(request, over = {}) {
   const sent = [], logs = [], deferred = [];
@@ -82,6 +82,23 @@ test('redirect preserves the destination and campaign labels', async () => {
   assert.equal(response.headers.get('x-robots-tag'), 'noindex');
   await Promise.all(deferred);
   assert.equal(sent.length, 1);
+});
+
+test('direct requests still redirect, while only requests with same-origin context count', () => {
+  for (const [site, referer, expected] of [
+    ['none', '', 0],
+    ['', 'https://other.invalid/jev-models', 0],
+    ['', 'https://benchmarkheaven.com.other.invalid/jev-models', 0],
+    ['', 'bad URL', 0],
+    ['', 'https://benchmarkheaven.com/jev-models?private=1', 1],
+    ['same-origin', '', 1],
+  ]) {
+    const { response, sent } = run(req(goUrl(), { 'sec-fetch-site': site, referer }));
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), TARGET);
+    assert.equal(sent.length, expected);
+    if (expected) assert.doesNotMatch(sent[0].init.body, /private=1/);
+  }
 });
 
 test('a destination without campaign parameters keeps its fragment and redirects without measurement', () => {

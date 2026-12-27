@@ -5653,6 +5653,55 @@
           }
         ]
       },
+      "embeddinggemma-2-typed-decision": {
+        "label": "google/embeddinggemma-2",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision/blob/3d0069b4c56d7a7f505feb53bee90694b2c07845/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card and config.json identify google/embeddinggemma-2 (EmbeddingGemma2Model, Apache-2.0) as the fine-tuned encoder backbone."
+          }
+        ]
+      },
+      "prism": {
+        "label": "google/t5gemma-2-4b-4b",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/daruokta/prism/blob/11da1357e62f7db7729a0aa067ae7d896dc2daba/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "README.md and prism_merge_config.json declare base_model: google/t5gemma-2-4b-4b and sources KaLM-Embedding/KaLM-Reranker-V1-Large-R2 and AgentBull/bongard-mini."
+          }
+        ]
+      },
+      "lgd-branch-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/dream-only/lgd-branch-4B/blob/b59efce230f67a3c4b90455c3dc457738fbdd25c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card and config.json identify Qwen/Qwen3.5-4B (Apache-2.0, Qwen3_5ForCausalLM, 32 layers) as the base model."
+          }
+        ]
+      },
+      "logits-sigma-1-duo": {
+        "label": "google/gemma-4-31B-it + Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1-Duo/blob/a0c1b6e8242916aafdcf9a5a49c1a952cb56e091/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "UPSTREAMS.json and README.md pair PelaAI/KnowLine-31B-Gen1 (based on google/gemma-4-31B-it@842da379) with a Logits adapter at 0.5 scale and unchanged vllm-sr/d3-ultra (based on Qwen/Qwen3.8-27B)."
+          },
+          {
+            "url": "https://huggingface.co/logitshq/Logits-Sigma-1-Duo/blob/a0c1b6e8242916aafdcf9a5a49c1a952cb56e091/UPSTREAMS.json",
+            "title": "Pinned UPSTREAMS.json at the measured revision",
+            "evidence": "Pins google/gemma-4-31B-it (842da379), PelaAI/KnowLine-31B-Gen1 (8f052a81), vllm-sr/d3-ultra (37fee019), and Logits LoRA v7 warm step 600."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

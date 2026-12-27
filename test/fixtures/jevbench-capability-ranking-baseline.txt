@@ -30,7 +30,7 @@ const HEADLINE_TOP = 10;
 const one = (v: number) => v.toFixed(1);
 const percent = (v: number) => `${v.toFixed(3)}%`;
 const secs = (v: number) => `${v.toFixed(2)} s`;
-const grid = 'grid grid-cols-[1.25rem_minmax(3.5rem,1fr)_2.35rem_2.35rem_2.7rem_4rem] gap-x-1 sm:grid-cols-[1.6rem_12rem_minmax(5rem,1fr)_7rem_5.7rem_6.3rem_6.5rem] sm:gap-x-2';
+const grid = 'bh-jevc-layout';
 
 function TrafficLightBar({ kind, ratio, factor, referenceLabel, derived = false }: {
   kind: 'cost' | 'latency'; ratio: number | null; factor: number; referenceLabel: string; derived?: boolean;
@@ -39,17 +39,17 @@ function TrafficLightBar({ kind, ratio, factor, referenceLabel, derived = false 
   const end = ratio == null ? 0 : Math.max(1, ratioPosition(ratio));
   const greenEnd = Math.min(end, ratioPosition(1));
   const amberEnd = Math.min(end, ratioPosition(factor));
-  return <span className="flex h-[9px] items-center gap-1">
-    <span className="bh-muted w-2.5 shrink-0 text-center text-[9px] leading-[9px]" aria-hidden="true">{kind === 'cost' ? '$' : '⏱'}</span>
-    <span className="bh-tl-track relative block h-[4px] min-w-0 flex-1 rounded-full" role="img"
+  return <span className="bh-jevc-ratio">
+    <span className="bh-muted bh-jevc-ratio-label" aria-hidden="true">{kind === 'cost' ? '$' : '⏱'}</span>
+    <span className="bh-tl-track" role="img"
     aria-label={`${kind === 'cost' ? 'Cost' : 'Median latency'}: ${ratio == null ? 'unknown' : `${ratio.toFixed(2)}× ${referenceLabel}, ${zone}`}${derived ? ' (derived from Speed axis)' : ''}`}
     data-bh-tl-cost={kind === 'cost' ? zone ?? 'unknown' : undefined}
     data-bh-tl-latency={kind === 'latency' ? zone ?? 'unknown' : undefined}
     data-bh-tl-ratio={ratio ?? undefined} data-bh-tl-derived={derived ? 'speed-axis' : undefined}>
-    <span className="bh-tl-green absolute inset-y-0 left-0 rounded-l-full" style={{ width: percent(greenEnd) }} />
-    {amberEnd > greenEnd && <span className="bh-tl-amber absolute inset-y-0" style={{ left: percent(greenEnd), width: percent(amberEnd - greenEnd) }} />}
-    {end > amberEnd && <span className="bh-tl-red absolute inset-y-0 rounded-r-full" style={{ left: percent(amberEnd), width: percent(end - amberEnd) }} />}
-    {Array.from(new Set([1, factor].filter(Number.isFinite))).map((tick) => <i key={tick} className="bh-tl-tick absolute top-[-1px] h-[6px] border-l" style={{ left: percent(ratioPosition(tick)) }} aria-hidden="true" />)}
+    <span className="bh-tl-green bh-jevc-ratio-green" style={{ width: percent(greenEnd) }} />
+    {amberEnd > greenEnd && <span className="bh-tl-amber bh-jevc-ratio-amber" style={{ left: percent(greenEnd), width: percent(amberEnd - greenEnd) }} />}
+    {end > amberEnd && <span className="bh-tl-red bh-jevc-ratio-red" style={{ left: percent(amberEnd), width: percent(end - amberEnd) }} />}
+    {Array.from(new Set([1, factor].filter(Number.isFinite))).map((tick) => <i key={tick} className="bh-tl-tick" style={{ left: percent(ratioPosition(tick)) }} aria-hidden="true" />)}
     </span>
   </span>;
 }
@@ -116,12 +116,12 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
   const nameTitle = compactName && drawTag ? `${row.display} · measured on the ${drawTag.label} (${drawTag.release}), ${drawTag.measured_on}` : row.display;
   return <li className={`group relative ${grid} min-h-[43px] items-center text-[11px] sm:text-sm`} style={style}
     data-bh-jev14-capability-row={row.key} data-bh-jev14-capability-value={capability.toFixed(3)} data-bh-jev14-cost={cost ?? ''}>
-    <span className="bh-muted tabular col-start-1 row-start-1 text-right">{rank || '–'}</span>
+    <span className="bh-muted tabular bh-jevc-rank">{rank || '–'}</span>
     {/* v1.7.0 audit (Florian 24 Oct 2026): the draw and method chips sit on their own line under the name, so they never
         squeeze the name column; the name keeps the full column width. */}
-    <span className="col-start-2 row-start-1 flex min-w-0 flex-col justify-center sm:items-end" title={nameTitle} data-bh-jev-capability-name-cell={row.key}>
-      <span className="flex min-w-0 max-w-full items-center sm:justify-end">
-        <span className="min-w-0 break-words leading-tight [overflow-wrap:anywhere] sm:text-right" data-bh-jev-capability-name={row.key}>{link ? <a href={link} target="_blank" rel="noopener noreferrer" className="underline decoration-[rgb(var(--line))] underline-offset-2 hover:text-accent" data-bh-jev-source={row.key}>{name}</a> : name}</span>
+    <span className="col-start-2 row-start-1 bh-jevc-name-cell" title={nameTitle} data-bh-jev-capability-name-cell={row.key}>
+      <span className="bh-jevc-name-line">
+        <span className="min-w-0 break-words leading-tight [overflow-wrap:anywhere] sm:text-right" data-bh-jev-capability-name={row.key}>{link ? <a href={link} target="_blank" rel="noopener noreferrer" className="bh-jevc-source" data-bh-jev-source={row.key}>{name}</a> : name}</span>
         {/* The ⓘ sits outside the name so long names keep their tap target. */}
         <JevCapabilityTip label={`Details for ${row.display}`} title={tipTitle}>{tipBody}</JevCapabilityTip>
         {row.api_flag && <span className="bh-thin-tag bh-flag-tag ml-1 shrink-0 align-middle" data-bh-jev-capability-api={row.key} title={row.api_exposure_note ?? apiExplanation}>API</span>}
@@ -132,15 +132,15 @@ function RankingRow({ item, rank, reference, costFactor, latencyFactor, referenc
         <JevMethodTag row={methodRow} className={`!ml-0 !text-[10px] ${jevMethodView(methodRow)?.kind === 'v1.7' ? 'max-sm:hidden' : ''}`} />
       </span>}
     </span>
-    <span className="col-start-2 col-end-7 row-start-2 mt-0.5 flex min-w-0 flex-col justify-center gap-[3px] sm:col-start-3 sm:col-end-4 sm:row-start-1 sm:mt-0">
+    <span className="bh-jevc-bars">
       <span className="bh-jevc-grid flex h-[10px] rounded-sm" aria-hidden="true"><span className={'bh-jevc-bar' + (row.ranked ? '' : ' is-partial')} style={{ width: percent(Math.max(0, Math.min(100, capability))) }} /></span>
       <TrafficLightBar kind="cost" ratio={item.costRatio} factor={costFactor} referenceLabel={referenceLabel} />
       <TrafficLightBar kind="latency" ratio={latencyRatio} factor={latencyFactor} referenceLabel={referenceLabel} derived={derived} />
     </span>
-    <span className="tabular col-start-3 row-start-1 text-right sm:col-start-4">{intelligence == null ? '—' : one(intelligence)}</span>
-    <span className="tabular col-start-4 row-start-1 text-right sm:col-start-5">{costScore == null ? '—' : one(costScore)}</span>
-    <b className="tabular col-start-5 row-start-1 text-right sm:col-start-6 sm:text-base">{one(capability)}</b>
-    <span className="tabular col-start-6 row-start-1 text-right font-mono sm:col-start-7">{cost == null ? '—' : usd(cost)}{row.cost?.kind === 'estimate' ? '*' : ''}</span>
+    <span className="tabular bh-jevc-intelligence">{intelligence == null ? '—' : one(intelligence)}</span>
+    <span className="tabular bh-jevc-cost-score">{costScore == null ? '—' : one(costScore)}</span>
+    <b className="tabular bh-jevc-capability">{one(capability)}</b>
+    <span className="tabular bh-jevc-cost">{cost == null ? '—' : usd(cost)}{row.cost?.kind === 'estimate' ? '*' : ''}</span>
     {/* Phones have no room beside the name: the entry sits on its own line under the bars. */}
     <UseModelEntry row={row} name={name} benchmark={benchmark} label="Use this model" className="col-start-2 col-end-7 row-start-5 mt-1.5 justify-self-start !ml-0 sm:!hidden" />
     {note && <span className="bh-muted col-start-2 col-end-7 row-start-3 mt-0.5 text-[11px] leading-snug sm:col-start-3 sm:col-end-8 sm:row-start-2" data-bh-jev-capability-note>{note}</span>}

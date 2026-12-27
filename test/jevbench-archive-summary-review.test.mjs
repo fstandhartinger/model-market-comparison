@@ -116,8 +116,9 @@ test('server archive rejects an artifact from a different version', async () => 
 test('archive Capability ranking renders byte-identically before and after note extraction on v1.8.20', async () => {
   const file = 'components/JevCapabilityRanking.tsx';
   // Frozen 2746b840 source keeps this oracle independent of git history and the extracted note helpers.
+  // CR-1177 moved 17 class lists into shared .bh-jevc-* rules; the fixture carries exactly those 17 class names, nothing else.
   const source = await readFile(new URL('./fixtures/jevbench-capability-ranking-baseline.txt', import.meta.url), 'utf8');
-  assert.equal(createHash('sha256').update(source).digest('hex'), '6779ef023c85353f52c9bbafcbcd7b1e72bf59ce78b79d644e3ade71f8a44f67');
+  assert.equal(createHash('sha256').update(source).digest('hex'), '0d0efd5a87080122bc692ae5b504d33fe9529c0253a1b4846b6b35aa4abbd04f');
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const modules = new Map();
   for (const stmt of ast.statements.filter(ts.isImportDeclaration)) {
