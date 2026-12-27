@@ -9268,6 +9268,46 @@
           "quant": "bf16"
         }
       },
+      "valen-decision-1.5-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B/blob/75fdaa502a76941ac9cd9194a4cee036fc303897/config.json",
+            "kind": "config.json",
+            "fact": "The author limits requests to 16,384 tokens."
+          },
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B/blob/75fdaa502a76941ac9cd9194a4cee036fc303897/README.md",
+            "kind": "model-card",
+            "fact": "The model card identifies an Apache-2.0 model based on Qwen/Qwen3.5-2B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "valen-decision-1.5-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B/blob/dc9d3924ae3f129264b89ee6ce18ec30c8defb73/config.json",
+            "kind": "config.json",
+            "fact": "The author limits requests to 16,384 tokens."
+          },
+          {
+            "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B/blob/dc9d3924ae3f129264b89ee6ce18ec30c8defb73/README.md",
+            "kind": "model-card",
+            "fact": "The model card identifies an Apache-2.0 model based on Qwen/Qwen3.5-0.8B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
