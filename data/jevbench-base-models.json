@@ -6457,6 +6457,108 @@
           }
         ]
       },
+      "jpt-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kirp/jpt-0.8b/blob/1431c0509bbc10772cd59964cc7af5835c8720d6/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-0.8B and license: cc-by-nc-4.0; the text says \"a LoRA fine-tune merged into full weights\"."
+          }
+        ]
+      },
+      "jpt-9b": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kirp/jpt-9b/blob/9fda2c7f123d36c4789c46c93737e80fc3a6c9fe/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-9B and license: cc-by-nc-4.0; the text says \"a LoRA fine-tune merged into full weights\"."
+          }
+        ]
+      },
+      "bielik-one-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-4B-r1/blob/567d29b0f15df28794acf0f6187f9216860d4551/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-4B, base_model_relation: finetune and license: apache-2.0."
+          }
+        ]
+      },
+      "bielik-one-7b-v3.0": {
+        "label": "speakleash/Bielik-Minitron-7B-v3.0-Instruct",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-7B-v3.0-r1/blob/d2ed2c8cfb243ce8dd91f05ab5b6d7c365b9ad4b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: speakleash/Bielik-Minitron-7B-v3.0-Instruct, base_model_relation: finetune and license: apache-2.0."
+          }
+        ],
+        "note": "A Bielik model by the same author, Llama architecture; listed without cost and rank because there is no public tariff for the base and no calibrated GPU-time class for Llama models."
+      },
+      "bielik-one-11b-v3.1": {
+        "label": "speakleash/Bielik-11B-v3.1-Instruct",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-11B-v3.1-r1/blob/75a2d83890e3c68bf7fac2fe5bbe2bff6372036c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: speakleash/Bielik-11B-v3.1-Instruct, base_model_relation: finetune and license: apache-2.0."
+          }
+        ],
+        "note": "A Bielik model by the same author, Llama architecture; listed without cost and rank because there is no public tariff for the base and no calibrated GPU-time class for Llama models."
+      },
+      "lumma-fev-4b-v2": {
+        "label": "Qwen/Qwen3.5-4B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-4B-v2/blob/a1477c170264ba50c950776c3e55ebd9df90df0b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-4B-Base, base_model_relation: finetune and license: apache-2.0."
+          }
+        ]
+      },
+      "lumma-fev-27b-v2": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-27B-v2/blob/85ee6576956ac972683d2bb987a79bfa7193e4d7/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.8-27B, base_model_relation: finetune and license: apache-2.0."
+          }
+        ]
+      },
+      "dddd-decision-model-v1.0": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Ernnnn/dddd-decision-model-v1.0/blob/4a819aa6a3001a9083ebe9b97320c9bad206f881/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.8-27B and license: apache-2.0; the card fixes the base at revision 1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0."
+          }
+        ]
+      },
+      "rwkv7-decision-2.9b": {
+        "label": "RWKV/RWKV7-G1l-2.9B-20261031",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/RWKV-Agent-Lab/RWKV7-Decision-2.9B/blob/e00485e83b1da2f56505145e91e6cb3a4ef47ce3/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: RWKV/RWKV7-G1l-2.9B-20261031, base_model_relation: finetune and license: apache-2.0."
+          }
+        ],
+        "note": "A recurrent RWKV-7 model without attention; listed without cost and rank because there is no public tariff for the base and no calibrated GPU-time class for RWKV models."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

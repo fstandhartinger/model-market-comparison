@@ -10068,6 +10068,186 @@
           "quant": "bf16"
         }
       },
+      "jpt-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kirp/jpt-0.8b/blob/1431c0509bbc10772cd59964cc7af5835c8720d6/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/kirp/jpt-0.8b/blob/1431c0509bbc10772cd59964cc7af5835c8720d6/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model: a LoRA fine-tune of Qwen/Qwen3.5-0.8B merged into full weights, served with SGLang and the author's server llm2jev; one forward pass per question and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "0.85B",
+          "quant": "bf16"
+        }
+      },
+      "jpt-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kirp/jpt-9b/blob/9fda2c7f123d36c4789c46c93737e80fc3a6c9fe/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/kirp/jpt-9b/blob/9fda2c7f123d36c4789c46c93737e80fc3a6c9fe/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model: a LoRA fine-tune of Qwen/Qwen3.5-9B merged into full weights, served with SGLang and the author's server llm2jev; one forward pass per question and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "9.4B",
+          "quant": "bf16"
+        }
+      },
+      "bielik-one-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-4B-r1/blob/567d29b0f15df28794acf0f6187f9216860d4551/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,836, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-4B-r1/blob/567d29b0f15df28794acf0f6187f9216860d4551/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model for Polish and English, fine-tuned from Qwen/Qwen3.5-4B, served with the author's package bielik-one 1.3.0 on vLLM 0.32.0; the answer is read from one forward pass and no text is generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.7B",
+          "quant": "bf16"
+        }
+      },
+      "bielik-one-7b-v3.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-7B-v3.0-r1/blob/d2ed2c8cfb243ce8dd91f05ab5b6d7c365b9ad4b/config.json",
+            "kind": "config.json",
+            "fact": "LlamaForCausalLM (model_type llama, 40 layers, hidden_size 4,096, intermediate_size 11,264, 32 attention heads and 8 KV heads, vocab_size 32,651, max_position_embeddings 32,768, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-7B-v3.0-r1/blob/d2ed2c8cfb243ce8dd91f05ab5b6d7c365b9ad4b/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model for Polish and English, fine-tuned from speakleash/Bielik-Minitron-7B-v3.0-Instruct, served with the author's package bielik-one 1.3.0 on vLLM 0.32.0; the answer is read from one forward pass and no text is generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "7.5B",
+          "quant": "bf16"
+        }
+      },
+      "bielik-one-11b-v3.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-11B-v3.1-r1/blob/75a2d83890e3c68bf7fac2fe5bbe2bff6372036c/config.json",
+            "kind": "config.json",
+            "fact": "LlamaForCausalLM (model_type llama, 50 layers, hidden_size 4,096, intermediate_size 14,336, 32 attention heads and 8 KV heads, vocab_size 32,651, max_position_embeddings 32,768, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/speakleash/Bielik-One-11B-v3.1-r1/blob/75a2d83890e3c68bf7fac2fe5bbe2bff6372036c/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model for Polish and English, fine-tuned from speakleash/Bielik-11B-v3.1-Instruct, served with the author's package bielik-one 1.3.0 on vLLM 0.32.0; the answer is read from one forward pass and no text is generated."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "11.2B",
+          "quant": "bf16"
+        }
+      },
+      "lumma-fev-4b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-4B-v2/blob/a1477c170264ba50c950776c3e55ebd9df90df0b/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, is_causal false, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-4B-v2/blob/a1477c170264ba50c950776c3e55ebd9df90df0b/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model, fine-tuned from Qwen/Qwen3.5-4B-Base, served with the author's package lumma-fev; it returns a probability for every option in one forward pass and generates no text. The full-attention layers read the whole prompt in both directions."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.5B",
+          "quant": "bf16"
+        }
+      },
+      "lumma-fev-27b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-27B-v2/blob/85ee6576956ac972683d2bb987a79bfa7193e4d7/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 64 layers: 48 linear-attention and 16 full-attention, is_causal false, hidden_size 5,120, intermediate_size 17,408, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-27B-v2/blob/85ee6576956ac972683d2bb987a79bfa7193e4d7/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model, a full-weight fine-tune of Qwen/Qwen3.8-27B, served with the author's package lumma-fev; it returns a probability for every option in one forward pass and generates no text. The full-attention layers read the whole prompt in both directions."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "dddd-decision-model-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ernnnn/dddd-decision-model-v1.0/blob/4a819aa6a3001a9083ebe9b97320c9bad206f881/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (64 layers: 48 linear-attention and 16 full-attention, jev_attention_mode bidirectional_full, jev_base_model Qwen/Qwen3.8-27B, hidden_size 5,120, intermediate_size 17,408, max_position_embeddings 262,144, BF16, decision head in FP32)."
+          },
+          {
+            "url": "https://huggingface.co/Ernnnn/dddd-decision-model-v1.0/blob/4a819aa6a3001a9083ebe9b97320c9bad206f881/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model: the text part of Qwen/Qwen3.8-27B with merged LoRA updates and an FP32 head that scores every option; it generates no text. Full-attention layers attend bidirectionally, and layers 24 through 39 run twice and reuse the first round's keys and values."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "rwkv7-decision-2.9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/RWKV-Agent-Lab/RWKV7-Decision-2.9B/blob/e00485e83b1da2f56505145e91e6cb3a4ef47ce3/config.json",
+            "kind": "config.json",
+            "fact": "Rwkv7ForCausalLM (model_type rwkv7, recurrent without attention, 32 layers, hidden_size 2,560, intermediate_size 10,240, vocab_size 65,536, wkv_implementation chunked, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/RWKV-Agent-Lab/RWKV7-Decision-2.9B/blob/e00485e83b1da2f56505145e91e6cb3a4ef47ce3/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model, a full fine-tune of RWKV/RWKV7-G1l-2.9B-20261031 with 2.95B parameters on a recurrent backbone; the state is read once, each question continues from a copy of the recurrent state, and the answer is the model's own probability of single-token option codes. It generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2.9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

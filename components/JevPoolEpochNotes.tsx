@@ -133,6 +133,11 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.152' && <p>From v1.8.152, SenseNova Decision 4B shows a new measurement on d1223 with new serving code and the author&apos;s opt-in decisive profile. The weights are unchanged, and the row states both readings.</p>}
     {revision === 'v1.8.153' && <p>From v1.8.153, two more rows join on d1223, equated to d1203: Stealth-Sheep-2B and OpenJev Flash 9B.</p>}
     {revision === 'v1.8.154' && <p>From v1.8.154, four more rows join on d1223, equated to d1203: Matilda-Decision-v1-Edge, Matilda-Decision-v1-Nano, Matilda-Decision-v1-Mini and Matilda-Decision-v1-Flash.</p>}
+    {revision === 'v1.8.155' && <p>From v1.8.155, five more rows join on d1223, equated to d1203: JPT-0.8B, JPT-9B, Bielik-One 4B, Bielik-One 7B v3.0 and Bielik-One 11B v3.1.</p>}
+    {revision === 'v1.8.156' && <p>From v1.8.156, one more row joins on d1223, equated to d1203: Lumma-Fev-4B-v2.</p>}
+    {revision === 'v1.8.157' && <p>From v1.8.157, one more row joins on d1223, equated to d1203: Lumma-Fev-27B-v2.</p>}
+    {revision === 'v1.8.158' && <p>From v1.8.158, one more row joins on d1223, equated to d1203: dddd-decision-model-v1.0.</p>}
+    {revision === 'v1.8.159' && <p>From v1.8.159, one more row joins on d1223, equated to d1203: RWKV7-Decision-2.9B.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}
