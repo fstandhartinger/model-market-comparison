@@ -9328,6 +9328,26 @@
           "quant": "bf16"
         }
       },
+      "sors-2b-261204": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SakuraYuyuko/Sors-2B/blob/82d02911c0bc85f86dfe8f3cc483c0d128b513cf/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares model_type sors (format sors-pretrained-v1, Qwen/Qwen3.5-2B-Base text backbone in bfloat16, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab 248,338, max_position_embeddings 262,144, author serving limit 16,384, architecture.readout omitted so madousho-ai/sors defaults to scalar scorer readout without <|D1|> marker in packed branch-sharing mode; bundled 24-block vision encoder unused for text), 620 stored tensors (297 visual.*)."
+          },
+          {
+            "url": "https://huggingface.co/SakuraYuyuko/Sors-2B/blob/82d02911c0bc85f86dfe8f3cc483c0d128b513cf/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (tag v6.2-261204, 4 Dec 2026) declares license: apache-2.0 (weights; madousho-ai/sors serving code MIT) and base_model: Qwen/Qwen3.5-2B-Base, describing Sors-2B v6.2 as a full fine-tune trained on synthetic dataset synth-intents-v6.2 (71,684 English/Chinese questions, not yet public), seed 1 of 3 seeds compared on public JevBench (unverified author claim 86.1% over 231 public items), with a 16,384-token refusal limit."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
