@@ -6251,6 +6251,38 @@
         ],
         "note": "No upstream base model is named in README.md, config.json, NOTICE, or MODEL_MANIFEST.json; config.json declares Qwen3_5Model (64 text layers, hidden_size 5,120, 248,320 vocab, 26.09B total including 0.46B vision encoder)."
       },
+      "piedecision-0.8b-v1.3": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-0.8B-v1.3/blob/d39c07bc3202c9a8c55f05813219a8fc45222a50/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-0.8B and license: apache-2.0, describing a merged r=16 LoRA BF16 fine-tune of Qwen/Qwen3.5-0.8B."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-0.8B-v1.3/blob/d39c07bc3202c9a8c55f05813219a8fc45222a50/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, 24 layers, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, bfloat16, tied embeddings)."
+          }
+        ]
+      },
+      "piedecision-4b-v1.3": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-4B-v1.3/blob/abd52f928ccb32966cd6843e13197fed61fd5fe8/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-4B and license: apache-2.0, describing a merged r=16 LoRA BF16 fine-tune of Qwen/Qwen3.5-4B."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-4B-v1.3/blob/abd52f928ccb32966cd6843e13197fed61fd5fe8/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5ForCausalLM (model_type qwen3_5_text, 32 layers, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, bfloat16, tied embeddings)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

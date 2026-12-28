@@ -91,7 +91,7 @@ test('every priced and scored row is ranked with unchanged scores, and only inco
   const source = new Map([...e2.systems, ...e1.systems].map(row => [row.key, row]));
   let promoted = 0;
   for (const row of artifact.systems) {
-    const comparable = !['wrapper', 'ensemble'].includes(row.listing) && Number.isFinite(row.cost?.usd_per_1000) && Number.isFinite(row.scores?.A);
+    const comparable = !['wrapper', 'ensemble', 'partial'].includes(row.listing) && Number.isFinite(row.cost?.usd_per_1000) && Number.isFinite(row.scores?.A);
     assert.equal(row.ranked, comparable, row.key);
     assert.equal(row.shared_ranks.A == null, !comparable, row.key);
     if (comparable && !source.get(row.key).ranked && !row.epoch_conversion) {
@@ -110,6 +110,11 @@ test('every priced and scored row is ranked with unchanged scores, and only inco
   assert.equal(rankComparableRow(wrapper), wrapper);
   const ensemble = { ...wrapper, listing: 'ensemble' };
   assert.equal(rankComparableRow(ensemble), ensemble);
+  const partial = { ...wrapper, listing: 'partial' };
+  assert.equal(rankComparableRow(partial), partial);
+  for (const row of artifact.systems) {
+    if (row.support?.noul === 'unsupported') assert.equal(row.ranked, false, row.key);
+  }
   const unpriced = { ...wrapper, listing: 'unranked', cost: { usd_per_1000: null } };
   assert.equal(rankComparableRow(unpriced), unpriced);
 });

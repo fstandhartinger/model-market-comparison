@@ -9748,6 +9748,46 @@
           "quant": "bf16"
         }
       },
+      "piedecision-0.8b-v1.3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-0.8B-v1.3/blob/d39c07bc3202c9a8c55f05813219a8fc45222a50/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 24 layers: 18 causal linear-attention and 6 full-attention, hidden_size 1,024, intermediate_size 3,584, 8 attention / 2 KV / 16 linear-key / 16 linear-value heads, vocab_size 248,320, max_position_embeddings 262,144, tied word embeddings, 320 BF16 tensors, 1,504,786,048 weight bytes = 0.75B text-only parameters, no vision encoder and no custom readout head)."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-0.8B-v1.3/blob/d39c07bc3202c9a8c55f05813219a8fc45222a50/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 bilingual (English/Vietnamese) 0.75B text-only Qwen/Qwen3.5-0.8B merged-LoRA BF16 fine-tune returning native option probabilities via single-token raw log-probabilities over letters A..Z (served via github.com/letoan9319/PieDecision@b133e6ac scripts/serve_systemone.py; code README/card say Apache-2.0 while repository LICENSE is GPL-3.0)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
+      "piedecision-4b-v1.3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-4B-v1.3/blob/abd52f928ccb32966cd6843e13197fed61fd5fe8/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 32 layers: 24 causal linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, 16 attention / 4 KV / 16 linear-key / 32 linear-value heads, vocab_size 248,320, max_position_embeddings 262,144, tied word embeddings, 426 BF16 tensors, 8,411,502,592 weight bytes = 4.21B text-only parameters, no vision encoder and no custom readout head)."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-4B-v1.3/blob/abd52f928ccb32966cd6843e13197fed61fd5fe8/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 bilingual (English/Vietnamese) 4.21B text-only Qwen/Qwen3.5-4B merged-LoRA BF16 fine-tune returning native option probabilities via single-token raw log-probabilities over letters A..Z (served via github.com/letoan9319/PieDecision@b133e6ac scripts/serve_systemone.py; code README/card say Apache-2.0 while repository LICENSE is GPL-3.0)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
