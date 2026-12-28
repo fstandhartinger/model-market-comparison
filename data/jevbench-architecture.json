@@ -9948,6 +9948,46 @@
           "quant": "bf16"
         }
       },
+      "stealth-sheep-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/yabel/stealth-sheep-2b-release/blob/36dc1f0b533a6deff1046a8fdda83c9ab45cee3a/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/yabel/stealth-sheep-2b-release/blob/36dc1f0b533a6deff1046a8fdda83c9ab45cee3a/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model based on Qwen3.5-2B that returns option probabilities from a 255-way readout without generating text; package format and runtime derived from D3 by vLLM Semantic Router."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2.2B",
+          "quant": "bf16"
+        }
+      },
+      "openjev-flash-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-Flash-9B/blob/b77b0fff67c77a76c16d4da50a66d2fdbc124fae/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_position_embeddings 262,144, BF16 on disk)."
+          },
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-Flash-9B/blob/b77b0fff67c77a76c16d4da50a66d2fdbc124fae/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model built on Qwen/Qwen3.5-9B that answers with the scores of the option letters in one forward pass; the documented vLLM command turns the 16-bit weights into FP8 while loading."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "FP8 on load"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
