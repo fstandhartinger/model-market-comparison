@@ -5968,6 +5968,23 @@
         ],
         "note": "BF16 weight merge of four Apache-2.0 Gemma 4 31B decision models (SLERP of karpo-decision-31B and utopia-r2-v1 averaged 0.50/0.50 with WiSE-FT of minimodels-fusion + fusion-v1.1 LoRA) plus anchored FP32 readout head ro_3a; underlying base google/gemma-4-31B-it."
       },
+      "uzhi-decide-9b-v2.0": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and uzhi_release_manifest.json declare base_model: Qwen/Qwen3.5-9B and license: apache-2.0, merged via wise_ft_model_soup_fp32_to_bf16 (0.70 * v2_a085 + 0.30 * v1_backbone)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/uzhi_release_manifest.json",
+            "title": "Pinned uzhi_release_manifest.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-9B, license: apache-2.0, merge_method: wise_ft_model_soup_fp32_to_bf16, soup_recipe: 0.70 * v2_a085 + 0.30 * v1_backbone, 333 untouched visual keys, and 4 BF16 shards (19,306,311,000 bytes)."
+          }
+        ],
+        "note": "BF16 decision post-training of Qwen/Qwen3.5-9B (Apache-2.0) merged via wise_ft_model_soup_fp32_to_bf16 (0.70 * v2_a085 + 0.30 * v1_backbone); replaces v1.0 in Uzhi-AI/Uzhi-Decide-9B while live uzhi-decide-9b v1.0 remains listed separately."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

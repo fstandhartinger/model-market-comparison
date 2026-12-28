@@ -9368,6 +9368,26 @@
           "quant": "bf16"
         }
       },
+      "uzhi-decide-9b-v2.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (byte-identical to v1.0) declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 4,096, intermediate_size 12,288, 24 linear-attention and 8 full-attention layers, 19.31 GB across 4 BF16 shards, plus 333 untouched native vision weights loaded per card command and unused on this text-only row)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-9B), LICENSE, and uzhi_release_manifest.json describe Uzhi-Decide-9B v2.0 as an Apache-2.0 9B BF16 decision post-training of Qwen/Qwen3.5-9B merged via wise_ft_model_soup_fp32_to_bf16 (0.70 * v2_a085 + 0.30 * v1_backbone) with 8 latent registers and single-token logprob readout; the author replaced v1.0 in the same repository."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
