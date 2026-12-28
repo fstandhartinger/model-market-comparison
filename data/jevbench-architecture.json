@@ -9408,6 +9408,26 @@
           "quant": "bf16"
         }
       },
+      "h2o-lightning-4b-nemotron-nano": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares NemotronHForCausalLM (model_type nemotron_h, hybrid Mamba-2 + Attention pattern over 42 layers, hidden_size 3,136, intermediate_size 12,544, 40 attention heads / 8 KV heads, 96 Mamba heads, vocab 131,072, max_position_embeddings 262,144, bfloat16 weights with float32 lm_head, 7.47 GiB on GPU)."
+          },
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card, LICENSE, and NOTICE declare NVIDIA Nemotron Open Model License for weights (author serving shim Apache-2.0; Cygnet prompt/readout layout MIT) and base_model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16, describing a 4B text-only decision fine-tune served via stock vLLM 0.30.0 + lightning_nemo4b_shim.py (T=0.75, 0.801/0.199 yes/no floor, 12,000-token head+tail state cut)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
