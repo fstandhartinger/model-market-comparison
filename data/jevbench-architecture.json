@@ -10188,6 +10188,26 @@
           "quant": "bf16"
         }
       },
+      "lumma-fev-27b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-27B-v2/blob/85ee6576956ac972683d2bb987a79bfa7193e4d7/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 64 layers: 48 linear-attention and 16 full-attention, is_causal false, hidden_size 5,120, intermediate_size 17,408, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-27B-v2/blob/85ee6576956ac972683d2bb987a79bfa7193e4d7/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model, a full-weight fine-tune of Qwen/Qwen3.8-27B, served with the author's package lumma-fev; it returns a probability for every option in one forward pass and generates no text. The full-attention layers read the whole prompt in both directions."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
