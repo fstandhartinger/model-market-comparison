@@ -10208,6 +10208,26 @@
           "quant": "bf16"
         }
       },
+      "dddd-decision-model-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Ernnnn/dddd-decision-model-v1.0/blob/4a819aa6a3001a9083ebe9b97320c9bad206f881/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (64 layers: 48 linear-attention and 16 full-attention, jev_attention_mode bidirectional_full, jev_base_model Qwen/Qwen3.8-27B, hidden_size 5,120, intermediate_size 17,408, max_position_embeddings 262,144, BF16, decision head in FP32)."
+          },
+          {
+            "url": "https://huggingface.co/Ernnnn/dddd-decision-model-v1.0/blob/4a819aa6a3001a9083ebe9b97320c9bad206f881/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model: the text part of Qwen/Qwen3.8-27B with merged LoRA updates and an FP32 head that scores every option; it generates no text. Full-attention layers attend bidirectionally, and layers 24 through 39 run twice and reuse the first round's keys and values."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
