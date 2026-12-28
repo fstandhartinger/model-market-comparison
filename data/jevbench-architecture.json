@@ -9948,6 +9948,126 @@
           "quant": "bf16"
         }
       },
+      "stealth-sheep-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/yabel/stealth-sheep-2b-release/blob/36dc1f0b533a6deff1046a8fdda83c9ab45cee3a/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/yabel/stealth-sheep-2b-release/blob/36dc1f0b533a6deff1046a8fdda83c9ab45cee3a/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model based on Qwen3.5-2B that returns option probabilities from a 255-way readout without generating text; package format and runtime derived from D3 by vLLM Semantic Router."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2.2B",
+          "quant": "bf16"
+        }
+      },
+      "openjev-flash-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-Flash-9B/blob/b77b0fff67c77a76c16d4da50a66d2fdbc124fae/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_position_embeddings 262,144, BF16 on disk)."
+          },
+          {
+            "url": "https://huggingface.co/openjev/OpenJev-Flash-9B/blob/b77b0fff67c77a76c16d4da50a66d2fdbc124fae/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model built on Qwen/Qwen3.5-9B that answers with the scores of the option letters in one forward pass; the documented vLLM command turns the 16-bit weights into FP8 while loading."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "FP8 on load"
+        }
+      },
+      "matilda-decision-v1-edge": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Edge/blob/90c2cee9c6f607f40a4802a95939857d7eb6dfeb/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Edge/blob/90c2cee9c6f607f40a4802a95939857d7eb6dfeb/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model of 0.85B parameters including the vision encoder, post-trained from Qwen3.5-0.8B; one forward pass per question and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.85B",
+          "quant": "bf16"
+        }
+      },
+      "matilda-decision-v1-nano": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Nano/blob/c0f7144b2b9d96b822469ba458a3c3bc894de071/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Nano/blob/c0f7144b2b9d96b822469ba458a3c3bc894de071/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model of 2.2B parameters including the vision encoder, post-trained from Qwen3.5-2B; one forward pass per question and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2.2B",
+          "quant": "bf16"
+        }
+      },
+      "matilda-decision-v1-mini": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Mini/blob/39479a8a372987bf81ec867e8fc3b2cc364ff343/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Mini/blob/39479a8a372987bf81ec867e8fc3b2cc364ff343/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model of 4.5B parameters including the vision encoder, post-trained from Qwen3.5-4B; one forward pass per question and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.5B",
+          "quant": "bf16"
+        }
+      },
+      "matilda-decision-v1-flash": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Flash/blob/b6c8353f393437b73aa8a7ef7a6fe8a8732deaea/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/Maincode/Matilda-Decision-v1-Flash/blob/b6c8353f393437b73aa8a7ef7a6fe8a8732deaea/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model of 8.4B parameters including the vision encoder, post-trained from Qwen3.5-9B; one forward pass per question and no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "8.4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
