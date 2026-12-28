@@ -9608,6 +9608,26 @@
           "quant": "fp32"
         }
       },
+      "autotrust-decider-pro-35b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-35B/blob/a5d0d580bb9324f0f4c07dcba5c5ca91e813e7c9/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5MoeForConditionalGeneration (model_type qwen3_5_moe, text_config qwen3_5_moe_text, bfloat16, 40 layers, hidden_size 2,048, 256 experts / 8 active per token, moe_intermediate_size 512, max_position_embeddings 262,144, vocab_size 248,320; vision tower present in checkpoint, unused on this text row)."
+          },
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-35B/blob/a5d0d580bb9324f0f4c07dcba5c5ca91e813e7c9/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 System 1 decision fine-tune of Qwen/Qwen3.5-35B-A3B (card still uses older name autotrust/JEV-35B), stored merged in BF16 and served via author serve.sh (/v1/decide) on official vLLM 0.29.0."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B-A3B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
