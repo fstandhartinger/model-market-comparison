@@ -5922,6 +5922,18 @@
           }
         ]
       },
+      "karpo-decision-12b": {
+        "label": "google/gemma-4-12B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-12B/blob/664640316919ce368750b3e16cc263e927ac6e2b/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: google/gemma-4-12B-it and license: apache-2.0; config.json matches Gemma 4 12B (48 text layers, hidden_size 3,840)."
+          }
+        ],
+        "note": "Fine-tune of google/gemma-4-12B-it (Apache-2.0) with a 255 x 3,840 FP32 linear readout head; text-only evaluation (vision weights unmeasured, audio embedder unused)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
