@@ -9308,6 +9308,46 @@
           "quant": "bf16"
         }
       },
+      "karpo-decision-12b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-12B/blob/664640316919ce368750b3e16cc263e927ac6e2b/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Gemma4UnifiedForConditionalGeneration (gemma4_unified_text, bfloat16, 48 text layers: 40 sliding-attention layers with window 1,024 and 8 full-attention layers with bidirectional readout, hidden_size 3,840, intermediate_size 15,360, 16 attention heads, 8 KV heads, head_dim 256, vocab 262,144, final_logit_softcapping 30.0, max_position_embeddings 262,144, author limit 32,768; bundled vision_config and unused audio_config), 678 stored tensors (12.0B BF16 plus a 255 x 3,840 FP32 linear answer head)."
+          },
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-12B/blob/664640316919ce368750b3e16cc263e927ac6e2b/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card and LICENSE declare Apache-2.0 (MachinePulse Pte. Ltd.) and base_model: google/gemma-4-12B-it, describing Karpo Decision 12B as a fine-tune with a 255 x 3,840 FP32 linear readout head (no generated text, 32,768-token refusal limit, vision inputs unmeasured, unused audio embedder in checkpoint). Training data is undisclosed and JevBench is not mentioned; card carries tag decision-index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "12B",
+          "quant": "bf16"
+        }
+      },
+      "sors-2b-261204": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SakuraYuyuko/Sors-2B/blob/82d02911c0bc85f86dfe8f3cc483c0d128b513cf/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares model_type sors (format sors-pretrained-v1, Qwen/Qwen3.5-2B-Base text backbone in bfloat16, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab 248,338, max_position_embeddings 262,144, author serving limit 16,384, architecture.readout omitted so madousho-ai/sors defaults to scalar scorer readout without <|D1|> marker in packed branch-sharing mode; bundled 24-block vision encoder unused for text), 620 stored tensors (297 visual.*)."
+          },
+          {
+            "url": "https://huggingface.co/SakuraYuyuko/Sors-2B/blob/82d02911c0bc85f86dfe8f3cc483c0d128b513cf/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card (tag v6.2-261204, 4 Dec 2026) declares license: apache-2.0 (weights; madousho-ai/sors serving code MIT) and base_model: Qwen/Qwen3.5-2B-Base, describing Sors-2B v6.2 as a full fine-tune trained on synthetic dataset synth-intents-v6.2 (71,684 English/Chinese questions, not yet public), seed 1 of 3 seeds compared on public JevBench (unverified author claim 86.1% over 231 public items), with a 16,384-token refusal limit."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

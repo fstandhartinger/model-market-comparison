@@ -1,7 +1,7 @@
 'use strict';
 /**
- * CR-964: load guard for the Benchmark Heaven next-server (preloaded with `node -r`, before logkit, so logkit still
- * logs every answer it gives). It answers before Next.js parses or renders anything.
+ * CR-964 / CR-1196: load guard for the Benchmark Heaven next-server (preloaded with `node -r`, before logkit, so logkit
+ * still logs every answer it gives). It answers before Next.js parses or renders anything.
  *
  * Why (bh-heap-latency-20261207, 7 Dec 2026): about 100-200k requests a day go to /benchmarks/result from clients with
  * a browser user agent and mostly no referrer (first-party counter: 895,785 of 931,610 page views in 8 days). They keep
@@ -13,8 +13,10 @@
  *      minute -> 429 with Retry-After;
  *   2. while the heap is above BH_GUARD_HEAP_SHED of its limit, or more than BH_GUARD_MAX_INFLIGHT requests are in
  *      flight, new /benchmarks/result requests get 503 with Retry-After (temporary for crawlers, nothing is lost);
- *   3. heavy routes (/api/dataset, /jev-models pages) run at most BH_GUARD_HEAVY_SLOTS at a time; others wait in a
- *      short queue (no work done, almost no memory) and get 503 only after BH_GUARD_HEAVY_WAIT_MS.
+ *   3. heavy routes (/api/dataset, /jev-models pages) run at most BH_GUARD_HEAVY_SLOTS renders at a time; others wait
+ *      in a short queue (no work done, almost no memory) and get 503 only after BH_GUARD_HEAVY_WAIT_MS.
+ *      A heavy slot is freed on response `finish`, socket `close`, or after BH_GUARD_HEAVY_HOLD_MS (CR-1196 / N280),
+ *      whichever comes first, so slow client downloads cannot pin heavy slots and starve other visitors.
  * Once a minute it logs one aggregate line (`load_guard`): counts only, never an IP or user agent.
  */
 const http = require('http');
@@ -28,6 +30,7 @@ const DEFAULTS = Object.freeze({
   maxInflight: num('BH_GUARD_MAX_INFLIGHT', 96),
   heavySlots: num('BH_GUARD_HEAVY_SLOTS', 2),
   heavyWaitMs: num('BH_GUARD_HEAVY_WAIT_MS', 20000),
+  heavyHoldMs: num('BH_GUARD_HEAVY_HOLD_MS', 5000),
   heavyQueue: num('BH_GUARD_HEAVY_QUEUE', 64),
   maxClients: 200000,
 });
@@ -54,12 +57,34 @@ function clientKey(headers) {
 function createGuard(opts = {}, heapShare = () => { const h = v8.getHeapStatistics(); return h.used_heap_size / h.heap_size_limit; }, now = () => Date.now()) {
   const o = { ...DEFAULTS, ...opts };
   const s = { minute: -1, perClient: new Map(), inflight: 0, heavyActive: 0, heavyWaiting: [],
-    stats: { pass: 0, limited: 0, shedHeap: 0, shedInflight: 0, heavyQueued: 0, heavyShed: 0, maxInflight: 0, maxHeap: 0 } };
+    stats: { pass: 0, limited: 0, shedHeap: 0, shedInflight: 0, heavyQueued: 0, heavyShed: 0, heavyTimedOut: 0, maxInflight: 0, maxHeap: 0 } };
   let heapAt = 0, heap = 0;
   const heapNow = () => { const t = now(); if (t - heapAt >= 100) { heap = heapShare(); heapAt = t; if (heap > s.stats.maxHeap) s.stats.maxHeap = heap; } return heap; };
   const tick = () => { const m = Math.floor(now() / 60000); if (m !== s.minute) { s.minute = m; s.perClient = new Map(); } };
 
   function begin() { s.inflight++; if (s.inflight > s.stats.maxInflight) s.stats.maxInflight = s.inflight; let done = false; return () => { if (!done) { done = true; s.inflight--; } }; }
+
+  function acquireHeavy() {
+    s.heavyActive++; s.stats.pass++;
+    const endReq = begin();
+    let heavyDone = false;
+    let holdTimer = null;
+    const releaseHeavy = (timedOut = false) => {
+      if (heavyDone) return;
+      heavyDone = true;
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (timedOut) s.stats.heavyTimedOut++;
+      s.heavyActive--;
+      wake();
+    };
+    if (o.heavyHoldMs > 0) {
+      holdTimer = setTimeout(() => releaseHeavy(true), o.heavyHoldMs);
+      if (holdTimer.unref) holdTimer.unref();
+    }
+    const release = () => { releaseHeavy(false); endReq(); };
+    release.releaseHeavy = () => releaseHeavy(false);
+    return release;
+  }
 
   function decide(url, headers) {
     const cls = routeClass(url);
@@ -79,9 +104,7 @@ function createGuard(opts = {}, heapShare = () => { const h = v8.getHeapStatisti
     }
     // heavy
     if (s.heavyActive < o.heavySlots && s.heavyWaiting.length === 0 && heapNow() < o.heapShed) {
-      s.heavyActive++; s.stats.pass++;
-      const endReq = begin(); let done = false;
-      return { action: 'pass', release: () => { if (done) return; done = true; endReq(); s.heavyActive--; wake(); } };
+      return { action: 'pass', release: acquireHeavy() };
     }
     if (s.heavyWaiting.length >= o.heavyQueue) { s.stats.heavyShed++; return { action: 'shed' }; }
     s.stats.heavyQueued++;
@@ -100,9 +123,7 @@ function createGuard(opts = {}, heapShare = () => { const h = v8.getHeapStatisti
   function wake() {
     while (s.heavyActive < o.heavySlots && s.heavyWaiting.length > 0 && heapNow() < o.heapShed) {
       const item = s.heavyWaiting.shift(); clearTimeout(item.timer);
-      s.heavyActive++; s.stats.pass++;
-      const endReq = begin(); let done = false;
-      item.go(() => { if (done) return; done = true; endReq(); s.heavyActive--; wake(); });
+      item.go(acquireHeavy());
     }
   }
   // A queue blocked only by heap pressure must still drain once GC has freed memory.
@@ -117,7 +138,7 @@ function createGuard(opts = {}, heapShare = () => { const h = v8.getHeapStatisti
       resultTop1Share: Math.round((counts[0] || 0) / total * 1000) / 1000,
       resultTop10Share: Math.round(counts.slice(0, 10).reduce((a, b) => a + b, 0) / total * 1000) / 1000,
       clientsOverLimit: counts.filter((n) => n > o.resultPerMin).length };
-    s.stats = { pass: 0, limited: 0, shedHeap: 0, shedInflight: 0, heavyQueued: 0, heavyShed: 0, maxInflight: s.inflight, maxHeap: 0 };
+    s.stats = { pass: 0, limited: 0, shedHeap: 0, shedInflight: 0, heavyQueued: 0, heavyShed: 0, heavyTimedOut: 0, maxInflight: s.inflight, maxHeap: 0 };
     return out;
   }
 
@@ -131,6 +152,11 @@ function reject(res, status, retryAfter) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.end(status === 429 ? 'Too many requests for benchmark result pages. Please retry later.\n' : 'Busy. Please retry shortly.\n');
+}
+
+function bindRelease(res, release) {
+  if (typeof release.releaseHeavy === 'function') res.once('finish', release.releaseHeavy);
+  res.once('close', release);
 }
 
 function install(guard = createGuard()) {
@@ -152,12 +178,12 @@ function install(guard = createGuard()) {
       cancel = guard.enqueue((release) => {
         res.removeListener('close', onClose);
         if (res.destroyed || res.writableEnded) { release(); return; }
-        res.once('close', release);
+        bindRelease(res, release);
         orig.apply(self, args);
       }, () => { res.removeListener('close', onClose); reject(res, 503, 30); });
       return true;
     }
-    res.once('close', d.release);
+    bindRelease(res, d.release);
     return orig.apply(this, arguments);
   };
   proto.__bhLoadGuard = true;
