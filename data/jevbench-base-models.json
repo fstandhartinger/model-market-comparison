@@ -6283,6 +6283,70 @@
           }
         ]
       },
+      "vela-2.0-0.3b": {
+        "label": "vllm-sr/Vela-1.0-Encoder-307M",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.3B/blob/d6f03aa9baca4f9017fa8f8e9c2764d3bed3f409/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model vllm-sr/Vela-1.0-Encoder-307M and vllm-sr/Decision-1.0-Kai-0.6B (relation: finetune) and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.3B/blob/d6f03aa9baca4f9017fa8f8e9c2764d3bed3f409/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "config.json names base_model vllm-sr/Vela-1.0-Encoder-307M@fe9ccc07 and, as start, the choice-path trunk of vllm-sr/Decision-1.0-Kai-0.6B@7185f514."
+          }
+        ]
+      },
+      "vela-2.0-0.8b": {
+        "label": "vllm-sr/Decision-2.0-Eos-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.8B/blob/326b01d81f61fff7fd4ae570e54b87a49119e490/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: vllm-sr/Decision-2.0-Eos-0.8B (relation: finetune) and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.8B/blob/326b01d81f61fff7fd4ae570e54b87a49119e490/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "config.json names base_model vllm-sr/Decision-2.0-Eos-0.8B and a Qwen3_5TextModel backbone (24 layers, hidden_size 1,024)."
+          }
+        ]
+      },
+      "vela-2.0-4b": {
+        "label": "vllm-sr/Decision-2.0-Nox-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-4B/blob/d692394127f6f87fc581d8634c9558fe4776efce/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: vllm-sr/Decision-2.0-Nox-4B (relation: finetune) and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-4B/blob/d692394127f6f87fc581d8634c9558fe4776efce/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "config.json names base_model vllm-sr/Decision-2.0-Nox-4B and a Qwen3_5TextModel backbone (32 layers, hidden_size 2,560)."
+          }
+        ]
+      },
+      "vela-2.0-9b": {
+        "label": "vllm-sr/Decision-2.0-Lux-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-9B/blob/068425bb145c05884a98b870c219047da22d9aea/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: vllm-sr/Decision-2.0-Lux-9B (relation: finetune) and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-9B/blob/068425bb145c05884a98b870c219047da22d9aea/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "config.json names base_model vllm-sr/Decision-2.0-Lux-9B and a Qwen3_5TextModel backbone (32 layers, hidden_size 4,096)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
