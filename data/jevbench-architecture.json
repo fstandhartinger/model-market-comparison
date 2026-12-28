@@ -9428,6 +9428,66 @@
           "quant": "bf16"
         }
       },
+      "t-decision-1-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-4B/blob/fbbd10e0b9298fa3b4dd2db47059b39cebbd97ae/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5 (text_config qwen3_5_text, 32 layers, hidden_size 2560, is_causal=false bidirectional full attention, max_position_embeddings 262,144, BF16 with 24 FP32 linear-attention norms and FP32 A_log/head weights; 724 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-4B/blob/fbbd10e0b9298fa3b4dd2db47059b39cebbd97ae/README.md",
+            "kind": "model-card",
+            "fact": "Fine-tune of Qwen/Qwen3.5-4B (Apache-2.0) for Russian and English decision tasks."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        }
+      },
+      "t-decision-1-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-2B/blob/915165d70a68f7cf89a88b21a375666ddc68d076/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5 (text_config qwen3_5_text, 24 layers, hidden_size 2048, is_causal=false bidirectional full attention, max_position_embeddings 262,144, BF16 with 18 FP32 linear-attention norms and FP32 A_log/head weights; 618 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-2B/blob/915165d70a68f7cf89a88b21a375666ddc68d076/README.md",
+            "kind": "model-card",
+            "fact": "Fine-tune of Qwen/Qwen3.5-2B (Apache-2.0) for Russian and English decision tasks."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "BF16"
+        }
+      },
+      "t-decision-1-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-0.8B/blob/be5003f1bc3fe8506fc42b32371e80d4579b5350/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5 (text_config qwen3_5_text, 24 layers, hidden_size 1024, is_causal=false bidirectional full attention, max_position_embeddings 262,144, BF16 with 18 FP32 linear-attention norms and FP32 A_log/head weights; 474 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-0.8B/blob/be5003f1bc3fe8506fc42b32371e80d4579b5350/README.md",
+            "kind": "model-card",
+            "fact": "Fine-tune of Qwen/Qwen3.5-0.8B (Apache-2.0) for Russian and English decision tasks."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "BF16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
