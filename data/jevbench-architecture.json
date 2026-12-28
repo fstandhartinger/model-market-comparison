@@ -9348,6 +9348,26 @@
           "quant": "bf16"
         }
       },
+      "minimodels-decision-speed": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, text_config model_type gemma4_text, bfloat16, 60 text layers \u2014 50 sliding-window layers with sliding_window 1,024 and 10 global full-attention layers, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings; 1,188 tensors across 12 BF16 shards, 62.55 GB; vision tower skipped by Skyfall; 8-bit keys on the 10 global layers from 2,048 tokens on) with an anchored FP32 linear decision head (readout.safetensors, ro_3a)."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card and NOTICES.md declare Apache-2.0 (LICENSE present; Apple MLX MIT) and base_model: [MachinePulseAI/karpo-decision-31B, utopia-lab/utopia-r2-v1, minimodels-ai/minimodels-fusion, minimodels-ai/fusion-v1.1], describing a 0.50/0.50 BF16 weight merge of SLERP(karpo-decision-31B, utopia-r2-v1) and WiSE-FT(minimodels-fusion + fusion-v1.1 LoRA) over all 410 decoder projections with anchored FP32 readout head ro_3a, served single-pass (0 output tokens) by the prebuilt Skyfall 1.1.37 engine with T={choice: 1.0, noul: 1.8, score: 1.0} and --noul-gate (0.801) enabled by default."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
