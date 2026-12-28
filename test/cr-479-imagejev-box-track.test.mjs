@@ -57,3 +57,10 @@ test('SenseNova Decision 4B box row: pinned, native, with the opt-in profile dis
   for (const c of [...Object.values(s.by_kind), ...Object.values(s.by_size)]) assert.ok(c.n >= 30);
   assert.ok(box.notes.some((n) => /^SenseNova Decision 4B/.test(n) && /opt-in profile/.test(n) && /default profile is raw/.test(n)));
 });
+
+test('Amos 1 large box row: pinned, native box question, 30 items per cell', () => {
+  const s = box.systems.find((x) => x.key === 'amos_1_large');
+  assert.ok(s && s.n === 300 && s.kind === 'gpu' && s.prompt === 'native');
+  assert.match(s.url, /a018c369f4dba00344734007bd11f3b59c806825$/);
+  for (const c of [...Object.values(s.by_kind), ...Object.values(s.by_size)]) assert.ok(c.n >= 30);
+});
