@@ -9648,6 +9648,66 @@
           "quant": "bf16"
         }
       },
+      "d3-nano": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-nano/blob/8198c9f763b046605b2f4827b4999971fa2c92c4/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, text_config qwen3_5_text, bfloat16, 24 layers: 18 causal linear-attention and 6 full-attention at indices 3, 7, 11, 15, 19, 23 run bidirectionally by the author's engine, hidden_size 2,048, intermediate_size 6,144, vocab_size 248,320, max_position_embeddings 262,144, 618 tensors, 2.21B including 0.33B vision encoder unused on this text-only row) with 255-code FP32 readout."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-nano/blob/8198c9f763b046605b2f4827b4999971fa2c92c4/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 2.21B (including 0.33B vision encoder) multimodal Decision 3.0 fine-tune of Qwen/Qwen3.5-2B, returning native option probabilities without generated text via d3_engine.py."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2.2B",
+          "quant": "bf16"
+        }
+      },
+      "d3-lite": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-lite/blob/6c01fba14e74f63b70e1ef442b0b6d1b934339d5/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, text_config qwen3_5_text, bfloat16, 24 layers: 18 causal linear-attention and 6 full-attention at indices 3, 7, 11, 15, 19, 23 run bidirectionally by the author's engine, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_position_embeddings 262,144, 474 tensors, 0.85B including 0.10B vision encoder unused on this text-only row) with 255-code FP32 readout."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-lite/blob/6c01fba14e74f63b70e1ef442b0b6d1b934339d5/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 0.85B (including 0.10B vision encoder) multimodal Decision 3.0 fine-tune of Qwen/Qwen3.5-0.8B, returning native option probabilities without generated text via d3_engine.py."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.85B",
+          "quant": "bf16"
+        }
+      },
+      "d3-edge": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-edge/blob/bee5e872f75b9c5d1405767bf244a6948b95c0af/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, text_config qwen3_5_text, bfloat16, 12 layers: 6 causal linear-attention and 6 full-attention at indices 2, 5, 8, 9, 10, 11 run bidirectionally by the author's engine, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_position_embeddings 262,144, 306 tensors, 0.59B total / 0.49B text including 0.10B vision encoder unused on this text-only row; half the 24 text layers of its declared Qwen/Qwen3.5-0.8B base) with 255-code FP32 readout."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-edge/blob/bee5e872f75b9c5d1405767bf244a6948b95c0af/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 0.59B (including 0.10B vision encoder) 12-layer multimodal Decision 3.0 derivative of Qwen/Qwen3.5-0.8B (half the 24 text layers of its declared base, unexplained by the card), returning native option probabilities without generated text via d3_engine.py."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.59B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

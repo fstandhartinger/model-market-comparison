@@ -6159,6 +6159,55 @@
           }
         ]
       },
+      "d3-nano": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-nano/blob/8198c9f763b046605b2f4827b4999971fa2c92c4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-2B and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-nano/blob/8198c9f763b046605b2f4827b4999971fa2c92c4/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 24 layers, hidden_size 2,048, bfloat16)."
+          }
+        ]
+      },
+      "d3-lite": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-lite/blob/6c01fba14e74f63b70e1ef442b0b6d1b934339d5/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-0.8B and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-lite/blob/6c01fba14e74f63b70e1ef442b0b6d1b934339d5/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 24 layers, hidden_size 1,024, bfloat16)."
+          }
+        ]
+      },
+      "d3-edge": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-edge/blob/bee5e872f75b9c5d1405767bf244a6948b95c0af/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-0.8B and license: apache-2.0; pinned config.json has 12 text layers (half the 24 layers of Qwen/Qwen3.5-0.8B, keeping the same widths and 6 full-attention layers)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-edge/blob/bee5e872f75b9c5d1405767bf244a6948b95c0af/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 12 layers with full_attention at indices 2, 5, 8, 9, 10, 11, hidden_size 1,024, bfloat16)."
+          }
+        ],
+        "note": "12-layer (0.59B total / 0.49B text) derivative of 24-layer Qwen/Qwen3.5-0.8B (Apache-2.0); card does not state which base layers were kept or how."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
