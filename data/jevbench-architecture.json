@@ -9488,6 +9488,26 @@
           "quant": "BF16"
         }
       },
+      "inola-decider-open-1.8.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/inola-ai/Inola-Decider-Open/blob/d79117f20f07096fd08f75e2f4c851de77c1a8f2/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForSequenceClassification (model_type qwen3_5_text, 3.76B parameters, 28 layers pruned from 32 via cut_layer 27 in prompt.json: 21 linear-attention + 7 full-attention layers, hidden_size 2560, intermediate_size 9216, max_position_embeddings 262,144, BF16, 374 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/inola-ai/Inola-Decider-Open/blob/d79117f20f07096fd08f75e2f4c851de77c1a8f2/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 3.76B-parameter open-weight decision model derived from Qwen/Qwen3.5-4B, served via typecastlm 1.4.0."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "3.8B",
+          "quant": "BF16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
