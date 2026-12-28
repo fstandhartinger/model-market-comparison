@@ -9308,6 +9308,26 @@
           "quant": "bf16"
         }
       },
+      "karpo-decision-12b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-12B/blob/664640316919ce368750b3e16cc263e927ac6e2b/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Gemma4UnifiedForConditionalGeneration (gemma4_unified_text, bfloat16, 48 text layers: 40 sliding-attention layers with window 1,024 and 8 full-attention layers with bidirectional readout, hidden_size 3,840, intermediate_size 15,360, 16 attention heads, 8 KV heads, head_dim 256, vocab 262,144, final_logit_softcapping 30.0, max_position_embeddings 262,144, author limit 32,768; bundled vision_config and unused audio_config), 678 stored tensors (12.0B BF16 plus a 255 x 3,840 FP32 linear answer head)."
+          },
+          {
+            "url": "https://huggingface.co/MachinePulseAI/karpo-decision-12B/blob/664640316919ce368750b3e16cc263e927ac6e2b/README.md",
+            "kind": "model-card",
+            "fact": "The pinned model card and LICENSE declare Apache-2.0 (MachinePulse Pte. Ltd.) and base_model: google/gemma-4-12B-it, describing Karpo Decision 12B as a fine-tune with a 255 x 3,840 FP32 linear readout head (no generated text, 32,768-token refusal limit, vision inputs unmeasured, unused audio embedder in checkpoint). Training data is undisclosed and JevBench is not mentioned; card carries tag decision-index."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "12B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
