@@ -1,0 +1,28 @@
+{
+  "artifact_id": "scores-3",
+  "artifact_sha256": "62f34edad758982c47a207e93f5efd5bb935b2a60b548e1d604c8e354851e2a5",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10", "c1"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10, field benchmark_id (aider-polyglot::snapshot-2026-09-10)",
+      "evidence": "Criterion c1 requires verifying benchmark version against current primary evidence. Primary SOURCE 1 (arXiv 2412.19437v2, pp.30-31) only identifies 'Aider' (footnote aider.chat) and the table row 'Aider-Polyglot (Acc.)'; it states no version, snapshot, or date for the Aider benchmark. The artifact claims snapshot-2026-09-10, which the source neither attests nor could have used (Table 6 describes a December 2024 chat-model evaluation, predating that snapshot). Per rules, ambiguity/missing relevant values must fail the row and cannot be filled from memory.",
+      "repair": "Either replace the benchmark version with one attested by primary evidence for the Aider-Polyglot evaluation, or attach primary evidence (from the same or a companion owner-verified capture) that documents the snapshot-2026-09-10 designation as the source's benchmark version; otherwise drop the unattested version suffix from benchmark_id and the row id. All other claimed fields verified: value 49.6 matches DeepSeek-V3 column of 'Aider-Polyglot (Acc.)' row exactly; unit percent, basis self_reported, 'diff' harness (p.31: \"We use the 'diff' format to evaluate the Aider-related benchmarks\"), 8K/8192-token cap, Table 6 chat-model context, retrieved_at, and locator string all match."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Row/file SHA-256 binding and transport/qualification checks are owner-executed; this review cannot recompute them (receipt shows model deepseek/deepseek-v4-flash-0731, qualification exact_family).",
+    "published_at is null in the row; the arXiv identifier 2412.19437v2 implies a December 2024 submission, but the supplied excerpt does not state a publication date verbatim, so it was not treated as a verified source date beyond retrieved_at.",
+    "subject.source_id phrase 'December 2024 update' is inferable from the arXiv 2412 identifier but not stated verbatim in the excerpt; Table 6 context confirms a chat-model evaluation, consistent with the claimed subject.",
+    "No prior accepted subject identity record is supplied in the packet, so identity match to the accepted prior could only be checked against Table 6's chat-model context, not an independent accepted-identity record.",
+    "snapshot-2026-09-10 may be an internal Benchmark Heaven registry designation rather than a paper-attested version; flagged as finding F1 pending owner clarification, since c1 requires version verification against primary evidence."
+  ],
+  "missing_evidence": [
+    "Row vendor:DeepSeek-V3:aider-polyglot::snapshot-2026-09-10: primary-source attestation of the Aider-Polyglot benchmark version/snapshot (snapshot-2026-09-10) claimed in benchmark_id; SOURCE 1 contains no version or snapshot identifier for the Aider benchmark."
+  ]
+}

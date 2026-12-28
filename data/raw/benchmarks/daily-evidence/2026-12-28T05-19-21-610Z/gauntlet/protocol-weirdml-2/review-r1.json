@@ -1,0 +1,27 @@
+{
+"artifact_id": "protocol-weirdml-2",
+"artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["weirdml::2", "c1", "c2"],
+"errors_found": 1,
+"findings": [
+{
+"id": "F1",
+"severity": "major",
+"location": "weirdml::2 / c1 — version identity, metric, task set",
+"evidence": "Row claims version 2 with metric 'Average Max Accuracy ... 5 iterations ... all 17 tasks'. SOURCE 1 (current protocol page, retrieved 2026-12-28) describes 'WeirdML v3' with 11 tasks and a different score convention (80% normalized AUC on log token axis + 20% final value), and lists v2 only as a 'Previous versions' link. The packet contains no v2 protocol excerpt establishing 17 tasks, 5 iterations, or the average-max-accuracy scoring rule, so continuity of the v2 identity/metric cannot be established from the supplied evidence. Per c1 a changed task set/scoring cannot silently reuse the identity, and absent v2 protocol text this must fail rather than be filled from memory.",
+"repair": "Supply the captured WeirdML v2 page (or the v2 section of the protocol) and verify the row's version string, metric description, task count (17), iteration count (5) and score convention against it; then re-check unit/range against the served avg_acc scale."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Could not recompute row or source hashes; relied on owner-computed SHA-256 bindings.",
+"SOURCE 1 excerpt shows the live page is v3; the WeirdML v2 page itself is not included, so 'version_status: published' rests on the page naming 'WeirdML v2' as a released previous version, which supports a published release identifier but does not show the v2 page's own text.",
+"SOURCE 2/SOURCE 3 are this run's generated summaries; per c1/c2 they support only status:'active' (9 changed/added avg_acc values) and unit/range consistency ([0,100] percent vs observed 1.7294–93.5726), and settle nothing about methodology, task set, harness or version. They do not indicate which benchmark version (v2 vs v3) the CSV payload corresponds to; packet asserts it is this board's payload.",
+"Transport/qualification checks are owner-executed; receipt confirms producer identity only and is outside numeric review scope."
+],
+"missing_evidence": [
+"WeirdML v2 protocol text establishing the row's claimed task set (17 tasks), 5 iterations per run, and the 'Average Max Accuracy' scoring rule for version 2."
+]
+}
