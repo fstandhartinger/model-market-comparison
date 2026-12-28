@@ -1,0 +1,34 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+"artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{
+"id": "F1",
+"severity": "major",
+"location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000: version_guard and scoring.notes problem-04 references",
+"evidence": "version_guard says 'the problem must stay in the stated four-problem deck' and notes cite problem-04 cells ('bug muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', 'Opus 5 reaches 196.10% on 04'). SPEC.md (Source 3) states the deck is three problems ('deck stays at three since 2026-11-09'; 04 retired 2026-11-09) and leaderboard.json (Source 2) 'problems' lists only 01/02/03 with no 04 cells or per_problem entry. The kinetic-claude/kinetic-0715[1m] suspect cell on 03 (0.0622) is verified in Source 2, but the muse-on-04 (0.2056) claim matches no served cell; 0.2056 appears in Source 5 only as a superseded kinetic-claude 03 run, not muse 04.",
+"repair": "Update version_guard to a three-problem deck and remove or re-anchor all problem-04 examples in scoring.notes to cells that exist in the current source (e.g. keep the verified suspect 0.0622 on 03 example)."
+},
+{
+"id": "F2",
+"severity": "major",
+"location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000: version_status field",
+"evidence": "Row claims version_status 'published' with version 'rtx-pro-6000'. Per c2, 'published' requires the maintainer to publish a release identifier that the version copies. No source shows a release identifier for this board: leaderboard.json (Source 2) carries schema_version 1 / environment v2_containerized / hardware fields but no board release identifier; SPEC.md (Source 3) shows only a frozen deck and a harness path 'problems-rtxpro6000/'; Source 5 lists only run_ids. The excerpt cannot establish that 'rtx-pro-6000' copies a maintainer release identifier.",
+"repair": "Either supply the maintainer's release identifier that 'rtx-pro-6000' copies, or set version_status to 'snapshot' with a snapshot-<date> version per c2."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Could not execute owner hash or transport/qualification checks; relied on supplied canonical row hash for binding.",
+"c1 unit/range: Source 7 summary (36 finite values, low 0.97, high 19.2) is consistent with the row's 'percent of roofline' unit and range [0,null]; note the raw leaderboard.json values are 0.0097-0.192, so the served-scale summary implies an x100 presentation — the row's stated 'stored here x100' mapping matches this, treated as admissible for scale judgment only.",
+"Metric semantics (decode-only tok/s ceiling for 03, dense-eq roofline only for 01/02, latency-anchored rule for 02) verified against SPEC.md and match the row's scoring text; no benchmark-observation value rows are present in this artifact to verify numerically beyond identity/mapping.",
+"Whether 'rtx-pro-6000' could be construed as the maintainer's board identifier (as in the harness path) rather than a release identifier is a judgment call; flagged under c2 rather than as missing numeric evidence of values."
+],
+"missing_evidence": [
+"Maintainer-published release identifier for the RTX PRO 6000 CUDA board that would support version_status 'published' (absent from Sources 1-7)."
+]
+}

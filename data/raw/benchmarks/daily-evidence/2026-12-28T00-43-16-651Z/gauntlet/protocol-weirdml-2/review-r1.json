@@ -1,0 +1,34 @@
+{
+"artifact_id": "protocol-weirdml-2",
+"artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["weirdml::2", "c1", "c2"],
+"errors_found": 2,
+"findings": [
+{
+"id": "f1",
+"severity": "blocker",
+"location": "row weirdml::2 fields scoring.metric and description (criterion c1)",
+"evidence": "Row claims '17 tasks', '5 iterations per run' and metric 'Average Max Accuracy'. The only protocol excerpt in the packet (SOURCE 1, htihle.github.io/weirdml.html) describes WeirdML v3: '11 complex hand-made tasks' and a scoring rule of '80% normalized area under its line ... plus 20% of its final value', with 'effective scores ... not raw accuracy'. No v2 protocol excerpt is supplied, so the row's task count, iteration count and metric cannot be verified against any primary text, and the current page's differing task set/score convention cannot silently be covered by the v2 identity.",
+"repair": "Supply the WeirdML v2 protocol page excerpt and verify the metric, task count, iteration count and description against it, or re-identify the row against the currently published protocol version rather than reusing the v2 identity."
+},
+{
+"id": "f2",
+"severity": "major",
+"location": "row weirdml::2 fields status and superseded_by (criterion c2)",
+"evidence": "Row states status 'active', superseded_by null. SOURCE 1 presents 'WeirdML v3' as the current board and lists v2 only under 'Previous versions: WeirdML v2 · WeirdML v1', i.e. v2 is retired/replaced going forward on the maintainer's site. Per c2 such a board is 'retained', and the protocol names the successor (v3), so superseded_by should hold the registry id for the WeirdML v3 board.",
+"repair": "Set status to 'retained' and superseded_by to the registry id of the WeirdML v3 board; keep the already-collected values without claiming they are current."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Could not execute hash or transport/qualification checks; owner-performed per packet, treated as limitation not missing evidence.",
+"version_status 'published' is plausibly supported: SOURCE 1 links a dedicated 'WeirdML v2' page implying a published release identifier, but the v2 page content is not in the packet, so version '2' transcription cannot be directly verified.",
+"unit 'percent' and range [0,100] agree with SOURCE 3's served avg_acc scale (162 values, 1.729... to 93.572...), so no mismatch on that point; that summary does not establish metric meaning or version identity.",
+"SOURCE 2's 9 added/changed avg_acc rows are affirmative evidence of maintainer reporting for the board, but they cannot establish the v2 methodology/version and do not override the v2-vs-v3 supersession finding."
+],
+"missing_evidence": [
+"WeirdML v2 protocol excerpt (scoring rule, task count, iteration count, release identifier) absent from packet; row's '17 tasks', '5 iterations' and 'Average Max Accuracy' claims and version '2' cannot be verified against it."
+]
+}

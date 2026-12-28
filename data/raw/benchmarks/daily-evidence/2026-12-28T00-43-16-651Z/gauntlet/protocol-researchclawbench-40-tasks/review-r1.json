@@ -1,0 +1,25 @@
+{
+"artifact_id": "protocol-researchclawbench-40-tasks",
+"artifact_sha256": "323b823336884461e76c46e6b967872723e976d0d6d9dcfa89f7b54356a18cb5",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["researchclawbench::40-tasks", "c1", "c2"],
+"errors_found": 1,
+"findings": [
+{
+"id": "F1",
+"severity": "major",
+"location": "row researchclawbench::40-tasks fields version / version_status",
+"evidence": "version_status claims 'published' (maintainer publishes a release identifier that version copies). SOURCES 1-4 contain no release identifier for the board: the protocol page and README publish no version number; '40-tasks' is a task-count descriptor, not a maintainer release identifier (README shows 40 tasks / 10 domains, but nothing named as a release version).",
+"repair": "Either supply primary evidence of a maintainer-published release identifier this board uses and set version to copy it, or change version_status to 'snapshot' with version 'snapshot-<date>' per the registry vocabulary, since the protocol publishes no release identifier for this board."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Owner-executed hash and transport/qualification checks (row sha256 c5fdb566..., payload sha256 binding, producer receipt) cannot be executed by this reviewer and are treated as settled by the owner.",
+"SOURCE 4 and SOURCE 5 are generated summaries of the captured payload, not the raw leaderboard.json; the version_guard's requirement on exact leaderboard.json keys {tasks, agents, scores, frontier} is only partially corroborated (app.js reads data.scores per agent; page renders Frontier and Leaderboard).",
+"Row's scoring notes state 100 = surpasses the paper while README says 70+ = surpasses; the row already discloses both, and the page text confirms '100 = surpasses it', so this is judged a disclosed wording difference, not a row error.",
+"Served values (12.41 to 21.12, n=21) fall within the row's range [0,100]; per c1 this supports unit/range agreement without settling metric meaning."
+],
+"missing_evidence": []
+}

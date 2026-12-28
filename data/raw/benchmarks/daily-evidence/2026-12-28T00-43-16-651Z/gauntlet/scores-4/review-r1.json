@@ -1,0 +1,17 @@
+{
+"artifact_id":"scores-4",
+"artifact_sha256":"cd0dd4eb64ec05babdd60de8e95e0d08340c61a87d904e29c8386b1b7b65d579",
+"round":1,
+"verdict":"pass",
+"coverage_checked":["vendor:DeepSeek-V3:longbench::2","c1"],
+"errors_found":0,
+"findings":[],
+"fixed":[],
+"uncertainties":[
+"Could not recompute the row sha256 (33f84076...) or file sha256 (812a3fd6...) myself; relied on owner-supplied binding values per instructions.",
+"Could not verify transport/hashes; owner executes those separately, so this is a limitation, not missing source evidence.",
+"Locator quotes the LongBench v2 row verbatim from Table 6 on PDF page 31; column alignment (DeepSeek-V3 last column, 48.7) verified by position in the transcribed table text.",
+"published_at is null and no source publication date is claimed; the packet's criteria do not require it, and the arXiv identifier 2412.19437v2 is present in the URL, so no failure raised."
+],
+"missing_evidence":[]
+}
