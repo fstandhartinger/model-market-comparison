@@ -122,6 +122,7 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.141' && <p>From v1.8.141, three more rows join on d1223, equated to d1203: T-Decision-1-4B, T-Decision-1-2B and T-Decision-1-0.8B.</p>}
     {revision === 'v1.8.142' && <p>From v1.8.142, one more row joins on d1223, equated to d1203: Inola Decider Open 1.8.4.</p>}
     {revision === 'v1.8.143' && <p>From v1.8.143, three more rows join on d1223, equated to d1203: Decido-1 26B-A4B, Decido-1-Fast 1.7B and Decido-1-Ultra 0.6B.</p>}
+    {revision === 'v1.8.144' && <p>From v1.8.144, two more rows join on d1223, equated to d1203: GLiNER2.5-multi-Decide and GLiNER2.5-Decide-1B.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}

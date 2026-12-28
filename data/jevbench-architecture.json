@@ -9568,6 +9568,46 @@
           "quant": "BF16"
         }
       },
+      "gliner2.5-multi-decide": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/config.json",
+            "kind": "config.json",
+            "fact": "Gliner2ForSchemaExtraction (model_type gliner2, architecture boundary, max_len 4,096, 334 F32 tensors, 287.4M parameters; encoder microsoft/mdeberta-v3-base, deberta-v2 12 layers, hidden_size 768, 12 heads, max_position_embeddings 512, vocab_size 250,112; eager attention in FP32 via gliner2 2.2.2)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 287M multilingual operational-decision classifier in the GLiNER2.5 family (base_model: fastino/gliner2.5-multi-v1; encoder microsoft/mdeberta-v3-base), measured here in FP32 via gliner2 2.2.2 Classifier."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "287M",
+          "quant": "fp32"
+        }
+      },
+      "gliner2.5-decide-1b": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/config.json",
+            "kind": "config.json",
+            "fact": "Gliner2ForSchemaExtraction (model_type gliner2, architecture span, max_len null, 199 F32 tensors, 1.19B parameters; encoder jhu-clsp/ettin-enc-from-dec-1b, ModernBERT 28 layers, hidden_size 1,792, 28 heads, 10 full / 18 sliding-128 attention layers, max_position_embeddings 7,999, vocab_size 50,378; PyTorch SDPA in FP32 via gliner2 2.2.2)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 1B operational-decision classifier in the GLiNER2.5 family (base_model: fastino/gliner2-xl-0111; encoder jhu-clsp/ettin-enc-from-dec-1b ModernBERT), measured here in FP32 via gliner2 2.2.2 Classifier."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.19B",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

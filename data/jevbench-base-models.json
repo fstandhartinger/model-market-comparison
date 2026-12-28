@@ -6090,6 +6090,38 @@
           }
         ]
       },
+      "gliner2.5-multi-decide": {
+        "label": "fastino/gliner2.5-multi-v1",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: fastino/gliner2.5-multi-v1 (Apache-2.0) and pinned config.json declares model_name: microsoft/mdeberta-v3-base (12-layer multilingual DeBERTa-v3-base boundary extractor)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction boundary architecture with model_name microsoft/mdeberta-v3-base and max_len 4,096."
+          }
+        ]
+      },
+      "gliner2.5-decide-1b": {
+        "label": "fastino/gliner2-xl-0111",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: fastino/gliner2-xl-0111 (Apache-2.0) and pinned config.json declares model_name: jhu-clsp/ettin-enc-from-dec-1b (28-layer ModernBERT span extractor)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction span architecture with model_name jhu-clsp/ettin-enc-from-dec-1b (ModernBERT, 28 layers, hidden_size 1,792, max_position_embeddings 7,999)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
