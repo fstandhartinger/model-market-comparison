@@ -5946,6 +5946,28 @@
         ],
         "note": "Full fine-tune of Qwen/Qwen3.5-2B-Base (Apache-2.0) with scalar FP32 readout head in packed branch-sharing mode (tag v6.2-261204, distinct from live October sors-2b row; bundled vision encoder unused)."
       },
+      "minimodels-decision-speed": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md and NOTICES.md declare a BF16 weight merge of four Apache-2.0 models (MachinePulseAI/karpo-decision-31B@b8e6fd74, utopia-lab/utopia-r2-v1@ee021e64, minimodels-ai/minimodels-fusion@4d58c591, minimodels-ai/fusion-v1.1@11caa80f), all based on google/gemma-4-31B-it, naming google/gemma-4-31B-it as the underlying base architecture."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/NOTICES.md",
+            "title": "Pinned NOTICES.md at the measured revision",
+            "evidence": "Attributes MachinePulseAI/karpo-decision-31B (b8e6fd74, Apache-2.0), utopia-lab/utopia-r2-v1 (ee021e64, Apache-2.0), minimodels-ai/minimodels-fusion (4d58c591, Apache-2.0), minimodels-ai/fusion-v1.1 (11caa80f, Apache-2.0), google/gemma-4-31B-it (Apache-2.0), and Apple MLX / mlx-lm (MIT)."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/configs/calibration.json",
+            "title": "Pinned configs/calibration.json at the measured revision",
+            "evidence": "Declares decision_head_readout: true, global_temperature: 1.0, temperatures {choice: 1.0, noul: 1.8, score: 1.0}, swap/sys15/cot_controller disabled."
+          }
+        ],
+        "note": "BF16 weight merge of four Apache-2.0 Gemma 4 31B decision models (SLERP of karpo-decision-31B and utopia-r2-v1 averaged 0.50/0.50 with WiSE-FT of minimodels-fusion + fusion-v1.1 LoRA) plus anchored FP32 readout head ro_3a; underlying base google/gemma-4-31B-it."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
