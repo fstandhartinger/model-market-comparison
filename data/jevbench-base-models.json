@@ -5934,6 +5934,18 @@
         ],
         "note": "Fine-tune of google/gemma-4-12B-it (Apache-2.0) with a 255 x 3,840 FP32 linear readout head; text-only evaluation (vision weights unmeasured, audio embedder unused)."
       },
+      "sors-2b-261204": {
+        "label": "Qwen/Qwen3.5-2B-Base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/SakuraYuyuko/Sors-2B/blob/82d02911c0bc85f86dfe8f3cc483c0d128b513cf/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card metadata declares base_model: Qwen/Qwen3.5-2B-Base and license: apache-2.0; config.json matches Qwen3.5-2B-Base (24 text layers, hidden_size 2,048)."
+          }
+        ],
+        "note": "Full fine-tune of Qwen/Qwen3.5-2B-Base (Apache-2.0) with scalar FP32 readout head in packed branch-sharing mode (tag v6.2-261204, distinct from live October sors-2b row; bundled vision encoder unused)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
