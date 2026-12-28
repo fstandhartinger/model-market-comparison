@@ -1,9 +1,9 @@
 {
  "benchmark": "ImageJevBench",
  "track": "box",
- "revision": "box-v0.1.4",
+ "revision": "box-v0.1.5",
  "status": "preview",
- "built_utc": "2026-12-28T15:08:33+00:00",
+ "built_utc": "2026-12-28T20:18:39+00:00",
  "measured_utc_date": "2026-10-14",
  "headline": "Box Capability = mean of Box Intelligence (100 x mean IoU) and Calibration (100 x (1 - ECE/0.5), event IoU >= 0.5)",
  "ranking_floor": {
@@ -1133,6 +1133,87 @@
    "rank": 14
   },
   {
+   "key": "amos_1_large",
+   "name": "Amos 1 large",
+   "author": "mukaddamzaid",
+   "licence": "Apache-2.0",
+   "params": "27B",
+   "access": "self-hosted, author's server, native box question",
+   "url": "https://huggingface.co/mukaddamzaid/amos-1-large/tree/a018c369f4dba00344734007bd11f3b59c806825",
+   "kind": "gpu",
+   "prompt": "native",
+   "model_id": "amos-1-large",
+   "weights": {
+    "repo": "mukaddamzaid/amos-1-large",
+    "revision": "a018c369f4dba00344734007bd11f3b59c806825"
+   },
+   "n": 300,
+   "valid_share": 1.0,
+   "box_intelligence": 36.27053042548688,
+   "ci95": [
+    32.58166756961651,
+    39.75932209035874
+   ],
+   "acc50": 0.38333333333333336,
+   "acc75": 0.13333333333333333,
+   "ece": 0.18678711954969912,
+   "calibration": 62.642576090060174,
+   "confidence_coverage": 1.0,
+   "auroc": 0.8508578143360752,
+   "capability": 49.45655325777353,
+   "p50_s": 0.1124,
+   "p95_s": 0.2564,
+   "cost_per_1000": 0.05239404722222225,
+   "cost_coverage": 1.0,
+   "by_kind": {
+    "doc": {
+     "n": 50,
+     "box_intelligence": 8.310327500798028,
+     "acc_at_0_5": 0.0
+    },
+    "ref": {
+     "n": 70,
+     "box_intelligence": 50.41862206100049,
+     "acc_at_0_5": 0.5857142857142857
+    },
+    "single": {
+     "n": 80,
+     "box_intelligence": 66.15613715053519,
+     "acc_at_0_5": 0.7875
+    },
+    "small": {
+     "n": 50,
+     "box_intelligence": 16.627368769223875,
+     "acc_at_0_5": 0.1
+    },
+    "ui": {
+     "n": 50,
+     "box_intelligence": 16.249595956642466,
+     "acc_at_0_5": 0.12
+    }
+   },
+   "by_size": {
+    "large": {
+     "n": 81,
+     "box_intelligence": 68.69343463287497,
+     "acc_at_0_5": 0.8395061728395061
+    },
+    "medium": {
+     "n": 97,
+     "box_intelligence": 40.92945344153731,
+     "acc_at_0_5": 0.4329896907216495
+    },
+    "small": {
+     "n": 122,
+     "box_intelligence": 11.039622447164545,
+     "acc_at_0_5": 0.040983606557377046
+    }
+   },
+   "added": "2026-12-28",
+   "ranked": true,
+   "rank": 15
+  },
+  {
    "key": "imajev_4b",
    "name": "Imajev-4B",
    "author": "mohit67890",
@@ -1214,7 +1295,7 @@
     }
    },
    "ranked": true,
-   "rank": 15
+   "rank": 16
   },
   {
    "key": "h2o_lightning_4b_v141",
@@ -1298,7 +1379,7 @@
    },
    "added": "2026-10-28",
    "ranked": true,
-   "rank": 16
+   "rank": 17
   },
   {
    "key": "qwen3_5_4b",
@@ -1378,7 +1459,7 @@
     }
    },
    "ranked": true,
-   "rank": 17
+   "rank": 18
   },
   {
    "key": "imajev_9b",
@@ -1462,7 +1543,7 @@
     }
    },
    "ranked": true,
-   "rank": 18
+   "rank": 19
   },
   {
    "key": "moondream3",
@@ -1545,7 +1626,7 @@
    "added": "2026-10-15",
    "no_confidence": true,
    "ranked": true,
-   "rank": 19
+   "rank": 20
   },
   {
    "key": "florence2_large",
@@ -1627,7 +1708,7 @@
    "added": "2026-10-15",
    "no_confidence": true,
    "ranked": true,
-   "rank": 20
+   "rank": 21
   },
   {
    "key": "florence2_large_ft",
@@ -1709,7 +1790,7 @@
    "added": "2026-10-15",
    "no_confidence": true,
    "ranked": true,
-   "rank": 21
+   "rank": 22
   }
  ],
  "baselines": [
@@ -1918,5 +1999,5 @@
   "name": "Image-centre point",
   "first_point_in_box": 0.25333333333333335
  },
- "measured_note": "First 13 systems measured 14 Oct 2026; Claude Haiku 5.5, GPT-6 Luna, Moondream 3, Florence-2 and Molmo 2 on 15 Oct 2026 with the same harness and scorer (re-scoring the 14 Oct systems reproduces their numbers exactly). H2O Lightning 4B v1.4.1 added on 28 Oct 2026 (same harness, scorer and GPU class; the v1.1 row stays as measured). H2O Lightning 4B v1.4.1 through the H2O serving package added on 29 Oct 2026 (same items, scorer and GPU class). SenseNova Decision 4B added on 28 Dec 2026 (same items, scorer and GPU class)."
+ "measured_note": "First 13 systems measured 14 Oct 2026; Claude Haiku 5.5, GPT-6 Luna, Moondream 3, Florence-2 and Molmo 2 on 15 Oct 2026 with the same harness and scorer (re-scoring the 14 Oct systems reproduces their numbers exactly). H2O Lightning 4B v1.4.1 added on 28 Oct 2026 (same harness, scorer and GPU class; the v1.1 row stays as measured). H2O Lightning 4B v1.4.1 through the H2O serving package added on 29 Oct 2026 (same items, scorer and GPU class). SenseNova Decision 4B added on 28 Dec 2026 (same items, scorer and GPU class). Amos 1 large added on 28 Dec 2026 (same items, scorer and GPU class)."
 }
