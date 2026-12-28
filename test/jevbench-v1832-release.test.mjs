@@ -226,6 +226,7 @@ test('v1.8.32: live E2 reader selects candidate when published and otherwise fal
   for (const published of [null, release]) {
     let used;
     const page = await compiled('app/jev-models/epoch-2/page.tsx', {
+      '../../../lib/jevbench-v18158-release.mjs': { readJevbenchV18158ForBoard: async () => null },
       '../../../lib/jevbench-v18157-release.mjs': { readJevbenchV18157ForBoard: async () => null },
       '../../../lib/jevbench-v18156-release.mjs': { readJevbenchV18156ForBoard: async () => null },
       '../../../lib/jevbench-v18155-release.mjs': { readJevbenchV18155ForBoard: async () => null },
