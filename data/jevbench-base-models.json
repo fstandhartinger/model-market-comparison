@@ -5996,6 +5996,23 @@
           }
         ]
       },
+      "h2o-lightning-4b-nemotron-nano": {
+        "label": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and LICENSE/NOTICE declare base_model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (NVIDIA Nemotron Open Model License)."
+          },
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "States weights are licensed by NVIDIA Corporation under the NVIDIA Nemotron Model License (derived from nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16)."
+          }
+        ],
+        "note": "BF16 fine-tune of nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (Mamba-2 + Attention hybrid, NVIDIA Nemotron Open Model License); unpriced/unranked as no public base tariff or calibrated v1.8 GPU-time throughput class exists for nemotron_h."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
