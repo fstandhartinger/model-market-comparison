@@ -9868,6 +9868,86 @@
           "quant": "fp32"
         }
       },
+      "decido-1-max-26b-a4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-max-26b-a4b/blob/5ec8523c2b35f24517d1257c17a0dba364941b07/config.json",
+            "kind": "config.json",
+            "fact": "Gemma4ForConditionalGeneration (model_type gemma4, 26B mixture of experts with 4B active, 30 layers, 128 experts, hidden_size 2,816, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-max-26b-a4b/blob/5ec8523c2b35f24517d1257c17a0dba364941b07/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 fine-tune of google/gemma-4-26B-A4B-it that writes up to 1,024 tokens of reasoning and then reads option probabilities; the card says the author's package does not use the BF16 weights yet."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": "BF16"
+        }
+      },
+      "lp-cyber-1.9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Cyber-1.9B/blob/f38d41c8c3eac76b6a75b16908d81c15ca253a38/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (Qwen3.5 text model, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Cyber-1.9B/blob/f38d41c8c3eac76b6a75b16908d81c15ca253a38/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model for cybersecurity, made without training by adding parts of other models' weights: chiranko/PKU-KCL-Meteor-v1.5-2B with a part of listeningpost/LP-Decision-2B added."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "1.88B",
+          "quant": "bf16"
+        }
+      },
+      "lp-cyber-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Cyber-4B/blob/b1565eb324a91555ab6664c6b4f8d6032af32dce/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (Qwen3.5 text model, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Cyber-4B/blob/b1565eb324a91555ab6664c6b4f8d6032af32dce/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model for cybersecurity, made without training by adding parts of other models' weights: listeningpost/LP-Decision-4B with a part of t-tech/T-Decision-1-4B added."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "4.5B",
+          "quant": "bf16"
+        }
+      },
+      "lp-cyber-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Cyber-9B/blob/f15e8c57ba3d8d5820743df40af6c65c37fed4b8/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (Qwen3.5 text model, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_position_embeddings 262,144, BF16)."
+          },
+          {
+            "url": "https://huggingface.co/listeningpost/LP-Cyber-9B/blob/f15e8c57ba3d8d5820743df40af6c65c37fed4b8/README.md",
+            "kind": "model-card",
+            "fact": "CC BY-NC 4.0 decision model for cybersecurity, made without training by adding parts of other models' weights: tattrongvu/Jeffan-9B-1211 with parts of fastino/GLiDE-9B and startlux-models/StartLux-Decision-v1.1-9B-Instant added."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
