@@ -6138,6 +6138,76 @@
           }
         ]
       },
+      "mobius-1-flash": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/4b60ab29d4ad62381f4af3deffca7c731031cc88/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned NOTICE states \"This work is built on Qwen3.5-9B (https://huggingface.co/Qwen/Qwen3.5-9B), Copyright 2026 Alibaba Cloud, licensed under the Apache License, Version 2.0\" and README.md declares license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/4b60ab29d4ad62381f4af3deffca7c731031cc88/NOTICE",
+            "title": "NOTICE at the measured revision",
+            "evidence": "NOTICE declares base Qwen/Qwen3.5-9B (Apache-2.0), further trained weights, readout head replacement, and looped layers."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/4b60ab29d4ad62381f4af3deffca7c731031cc88/decision_config.json",
+            "title": "decision_config.json at the measured revision",
+            "evidence": "Declares base_family qwen3_5, layout mobius-qwen/1, mode prefix_bidir, recurrence blocks [4,8],[8,12],[12,16] (steps [0.5,0.5]), float32 255-code readout, and per-type temperatures."
+          }
+        ]
+      },
+      "d3-nano": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-nano/blob/8198c9f763b046605b2f4827b4999971fa2c92c4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-2B and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-nano/blob/8198c9f763b046605b2f4827b4999971fa2c92c4/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 24 layers, hidden_size 2,048, bfloat16)."
+          }
+        ]
+      },
+      "d3-lite": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-lite/blob/6c01fba14e74f63b70e1ef442b0b6d1b934339d5/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-0.8B and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-lite/blob/6c01fba14e74f63b70e1ef442b0b6d1b934339d5/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 24 layers, hidden_size 1,024, bfloat16)."
+          }
+        ]
+      },
+      "d3-edge": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-edge/blob/bee5e872f75b9c5d1405767bf244a6948b95c0af/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-0.8B and license: apache-2.0; pinned config.json has 12 text layers (half the 24 layers of Qwen/Qwen3.5-0.8B, keeping the same widths and 6 full-attention layers)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-edge/blob/bee5e872f75b9c5d1405767bf244a6948b95c0af/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 12 layers with full_attention at indices 2, 5, 8, 9, 10, 11, hidden_size 1,024, bfloat16)."
+          }
+        ],
+        "note": "12-layer (0.59B total / 0.49B text) derivative of 24-layer Qwen/Qwen3.5-0.8B (Apache-2.0); card does not state which base layers were kept or how."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
