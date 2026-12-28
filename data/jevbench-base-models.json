@@ -6208,6 +6208,49 @@
         ],
         "note": "12-layer (0.59B total / 0.49B text) derivative of 24-layer Qwen/Qwen3.5-0.8B (Apache-2.0); card does not state which base layers were kept or how."
       },
+      "d3.1-nano": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3.1-nano/blob/b7b1be1c6856c965d8ace1efee278669ac815599/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-2B and license: apache-2.0; NOTICE lists Qwen/Qwen3.5-2B, vllm-sr/d3-turbo, and vllm-sr/d3-ultra (Apache-2.0)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3.1-nano/blob/b7b1be1c6856c965d8ace1efee278669ac815599/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 24 layers, hidden_size 2,048, bfloat16)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3.1-nano/blob/b7b1be1c6856c965d8ace1efee278669ac815599/NOTICE",
+            "title": "Third-party NOTICE at the measured revision",
+            "evidence": "Lists upstream components Qwen/Qwen3.5-2B, vllm-sr/d3-turbo, vllm-sr/d3-ultra (Apache-2.0), and portions Copyright (c) Base Labs, Baseten (MIT)."
+          }
+        ]
+      },
+      "d3-ultra": {
+        "label": "undisclosed",
+        "status": "undisclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-ultra/blob/3ac9ff15579ca9193a0d44f4fa9056f2ea62731d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Neither the pinned README.md, config.json, NOTICE, nor MODEL_MANIFEST.json names an upstream base model; config.json declares Qwen3_5Model with 64 text layers (48 linear, 16 full attention), hidden_size 5,120, intermediate_size 17,408, 248,320 vocab, and a vision tower (26.09B total parameters)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-ultra/blob/3ac9ff15579ca9193a0d44f4fa9056f2ea62731d/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5Model (qwen3_5_text, 64 layers, hidden_size 5,120, intermediate_size 17,408, vocab_size 248,320, bfloat16) and names no base model."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-ultra/blob/3ac9ff15579ca9193a0d44f4fa9056f2ea62731d/decision_config.json",
+            "title": "Model decision_config.json at the measured revision",
+            "evidence": "Declares prefix_bidir attention, prompt_layout header-v1, temperature 1.046 for 1-question requests (1.0 for 2+), and validated_length 131,072."
+          }
+        ],
+        "note": "No upstream base model is named in README.md, config.json, NOTICE, or MODEL_MANIFEST.json; config.json declares Qwen3_5Model (64 text layers, hidden_size 5,120, 248,320 vocab, 26.09B total including 0.46B vision encoder)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

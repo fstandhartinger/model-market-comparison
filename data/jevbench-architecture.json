@@ -9708,6 +9708,46 @@
           "quant": "bf16"
         }
       },
+      "d3.1-nano": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3.1-nano/blob/b7b1be1c6856c965d8ace1efee278669ac815599/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, text_config qwen3_5_text, bfloat16, 24 layers: 18 causal linear-attention and 6 full-attention at indices 3, 7, 11, 15, 19, 23 run bidirectionally with state-apart prefix_bidir attention by the author's engine, hidden_size 2,048, intermediate_size 6,144, vocab_size 248,320, max_position_embeddings 262,144, 618 tensors, 2.21B including 0.33B vision encoder unused on this text-only row) with 255-code FP32 readout."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3.1-nano/blob/b7b1be1c6856c965d8ace1efee278669ac815599/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 2.21B (including 0.33B vision encoder) multimodal Decision 3.0 fine-tune of Qwen/Qwen3.5-2B (NOTICE also names vllm-sr/d3-turbo, vllm-sr/d3-ultra, and MIT-licensed portions from Base Labs/Baseten), returning native option probabilities without generated text via d3_engine.py (default permutation_average=True on choice items)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2.2B",
+          "quant": "bf16"
+        }
+      },
+      "d3-ultra": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-ultra/blob/3ac9ff15579ca9193a0d44f4fa9056f2ea62731d/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5Model (model_type qwen3_5, text_config qwen3_5_text, bfloat16, 64 text layers: 48 causal linear-attention and 16 full-attention at every fourth layer run bidirectionally with state-apart prefix_bidir attention by the author's engine, hidden_size 5,120, intermediate_size 17,408, vocab_size 248,320, max_position_embeddings 262,144, 1,184 tensors, 26.09B including 0.46B vision encoder unused on this text-only row) with 255-code FP32 readout; decision_config.json sets prompt_layout header-v1, temperature 1.046 for single-question requests (1.0 for 2+), and validated_length 131,072."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/d3-ultra/blob/3ac9ff15579ca9193a0d44f4fa9056f2ea62731d/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 26.09B (including 0.46B vision encoder) multimodal Decision 3.0 model returning native option probabilities without generated text via d3_engine.py; names no base model and gives no training-data statement."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "26.1B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
