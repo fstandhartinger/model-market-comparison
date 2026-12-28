@@ -9788,6 +9788,86 @@
           "quant": "bf16"
         }
       },
+      "vela-2.0-0.3b": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.3B/blob/d6f03aa9baca4f9017fa8f8e9c2764d3bed3f409/config.json",
+            "kind": "config.json",
+            "fact": "Vela2Model (model_type vela2-unified; ModernBERT encoder, 22 layers, hidden_size 768, intermediate_size 1,152, 12 heads, vocab_size 256,008, 8,192-token window with 512-token overlap; 309,114,371 parameters in 152 FP32 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.3B/blob/d6f03aa9baca4f9017fa8f8e9c2764d3bed3f409/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 multilingual ModernBERT encoder for routing, safety and span questions with choice, yes/no and score readouts; returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "309M",
+          "quant": "fp32"
+        }
+      },
+      "vela-2.0-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.8B/blob/326b01d81f61fff7fd4ae570e54b87a49119e490/config.json",
+            "kind": "config.json",
+            "fact": "Vela2DecoderModel (model_type vela2-decoder; Qwen3_5TextModel backbone, 24 layers: 18 linear-attention and 6 full-attention, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_length 16,384; 755,685,699 parameters in 357 FP32 tensors, BF16 autocast on GPU)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-0.8B/blob/326b01d81f61fff7fd4ae570e54b87a49119e490/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 Qwen3.5-based decoder for routing, safety and span questions with choice, yes/no and score readouts; returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "fp32"
+        }
+      },
+      "vela-2.0-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-4B/blob/d692394127f6f87fc581d8634c9558fe4776efce/config.json",
+            "kind": "config.json",
+            "fact": "Vela2DecoderModel (model_type vela2-decoder; Qwen3_5TextModel backbone, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, max_length 16,384; 4,213,980,675 parameters in 463 FP32 tensors, BF16 autocast on GPU)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-4B/blob/d692394127f6f87fc581d8634c9558fe4776efce/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 Qwen3.5-based decoder for routing, safety and span questions with choice, yes/no and score readouts; returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.2B",
+          "quant": "fp32"
+        }
+      },
+      "vela-2.0-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-9B/blob/068425bb145c05884a98b870c219047da22d9aea/config.json",
+            "kind": "config.json",
+            "fact": "Vela2DecoderModel (model_type vela2-decoder; Qwen3_5TextModel backbone, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_length 16,384; 7,949,850,627 parameters in 463 FP32 tensors, BF16 autocast on GPU)."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/Vela-2.0-9B/blob/068425bb145c05884a98b870c219047da22d9aea/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 Qwen3.5-based decoder for routing, safety and span questions with choice, yes/no and score readouts; returns option probabilities without generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "7.9B",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
