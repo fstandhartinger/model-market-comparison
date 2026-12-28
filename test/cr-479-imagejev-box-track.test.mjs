@@ -49,3 +49,11 @@ test('Box v0.1.1 extra systems: points-only models never ranked, no-confidence r
   for (const s of box.systems.filter((x) => x.no_confidence)) assert.equal(s.calibration, 0, `${s.key} no confidence -> calibration 0`);
   assert.ok(box.notes.some((n) => /Business Source License/.test(n)), 'Moondream licence note');
 });
+
+test('SenseNova Decision 4B box row: pinned, native, with the opt-in profile disclosed', () => {
+  const s = box.systems.find((x) => x.key === 'sensenova_decision_4b');
+  assert.ok(s && s.n === 300 && s.kind === 'gpu');
+  assert.match(s.url, /e45a98aeb216903eb96e8f0b446b93a2e1d4a454$/);
+  for (const c of [...Object.values(s.by_kind), ...Object.values(s.by_size)]) assert.ok(c.n >= 30);
+  assert.ok(box.notes.some((n) => /^SenseNova Decision 4B/.test(n) && /opt-in profile/.test(n) && /default profile is raw/.test(n)));
+});

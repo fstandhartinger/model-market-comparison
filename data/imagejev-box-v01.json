@@ -1,9 +1,9 @@
 {
  "benchmark": "ImageJevBench",
  "track": "box",
- "revision": "box-v0.1.3",
+ "revision": "box-v0.1.4",
  "status": "preview",
- "built_utc": "2026-10-16T07:40:31+00:00",
+ "built_utc": "2026-12-28T15:08:33+00:00",
  "measured_utc_date": "2026-10-14",
  "headline": "Box Capability = mean of Box Intelligence (100 x mean IoU) and Calibration (100 x (1 - ECE/0.5), event IoU >= 0.5)",
  "ranking_floor": {
@@ -191,6 +191,89 @@
    "rank": 2
   },
   {
+   "key": "sensenova_decision_4b",
+   "name": "SenseNova Decision 4B (decisive profile)",
+   "author": "SenseNova (SenseTime)",
+   "licence": "Apache-2.0",
+   "params": "4B",
+   "access": "self-hosted, author's server, native box question",
+   "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/tree/e45a98aeb216903eb96e8f0b446b93a2e1d4a454",
+   "kind": "gpu",
+   "prompt": "native",
+   "model_id": "SenseNova-Decision",
+   "weights": {
+    "repo": "sensenova/SenseNova-Decision-4B",
+    "revision": "e45a98aeb216903eb96e8f0b446b93a2e1d4a454",
+    "code_repo": "OpenSenseNova/SenseNova-Decision",
+    "code_revision": "02e00fdaecdc13005db3bac045d72488df446e48"
+   },
+   "n": 300,
+   "valid_share": 1.0,
+   "box_intelligence": 78.34490444802518,
+   "ci95": [
+    75.73928455351088,
+    80.87080209551041
+   ],
+   "acc50": 0.8766666666666667,
+   "acc75": 0.7066666666666667,
+   "ece": 0.0393198068816219,
+   "calibration": 92.13603862367562,
+   "confidence_coverage": 1.0,
+   "auroc": 0.8552050149008323,
+   "capability": 85.24047153585039,
+   "p50_s": 0.06135,
+   "p95_s": 0.1257,
+   "cost_per_1000": 0.027006058333333343,
+   "cost_coverage": 1.0,
+   "by_kind": {
+    "doc": {
+     "n": 50,
+     "box_intelligence": 61.774580780066636,
+     "acc_at_0_5": 0.68
+    },
+    "ref": {
+     "n": 70,
+     "box_intelligence": 82.13541110073031,
+     "acc_at_0_5": 0.9285714285714286
+    },
+    "single": {
+     "n": 80,
+     "box_intelligence": 91.7305415401534,
+     "acc_at_0_5": 1.0
+    },
+    "small": {
+     "n": 50,
+     "box_intelligence": 71.33000568164611,
+     "acc_at_0_5": 0.88
+    },
+    "ui": {
+     "n": 50,
+     "box_intelligence": 75.20639822117049,
+     "acc_at_0_5": 0.8
+    }
+   },
+   "by_size": {
+    "large": {
+     "n": 81,
+     "box_intelligence": 92.88283562712532,
+     "acc_at_0_5": 0.9876543209876543
+    },
+    "medium": {
+     "n": 97,
+     "box_intelligence": 82.23447015946566,
+     "acc_at_0_5": 0.9175257731958762
+    },
+    "small": {
+     "n": 122,
+     "box_intelligence": 65.60014789460848,
+     "acc_at_0_5": 0.7704918032786885
+    }
+   },
+   "added": "2026-12-28",
+   "ranked": true,
+   "rank": 3
+  },
+  {
    "key": "h2o_lightning_4b_v141_pkg",
    "name": "H2O Lightning 4B v1.4.1 (H2O serving package)",
    "author": "H2O.ai",
@@ -272,7 +355,7 @@
    },
    "added": "2026-10-29",
    "ranked": true,
-   "rank": 3
+   "rank": 4
   },
   {
    "key": "claude_haiku_5_5",
@@ -350,7 +433,7 @@
    },
    "added": "2026-10-15",
    "ranked": true,
-   "rank": 4
+   "rank": 5
   },
   {
    "key": "gemma_4_31b",
@@ -427,7 +510,7 @@
     }
    },
    "ranked": true,
-   "rank": 5
+   "rank": 6
   },
   {
    "key": "qwen3_vl_235b",
@@ -504,7 +587,7 @@
     }
    },
    "ranked": true,
-   "rank": 6
+   "rank": 7
   },
   {
    "key": "qwen3_vl_30b",
@@ -581,7 +664,7 @@
     }
    },
    "ranked": true,
-   "rank": 7
+   "rank": 8
   },
   {
    "key": "jev_1_14",
@@ -658,7 +741,7 @@
     }
    },
    "ranked": true,
-   "rank": 8
+   "rank": 9
   },
   {
    "key": "qwen3_5_397b",
@@ -735,7 +818,7 @@
     }
    },
    "ranked": true,
-   "rank": 9
+   "rank": 10
   },
   {
    "key": "qwen3_vl_8b",
@@ -812,7 +895,7 @@
     }
    },
    "ranked": true,
-   "rank": 10
+   "rank": 11
   },
   {
    "key": "gpt_6_luna",
@@ -890,7 +973,7 @@
    },
    "added": "2026-10-15",
    "ranked": true,
-   "rank": 11
+   "rank": 12
   },
   {
    "key": "qwen3_6_35b",
@@ -967,7 +1050,7 @@
     }
    },
    "ranked": true,
-   "rank": 12
+   "rank": 13
   },
   {
    "key": "h2o_lightning_4b_image",
@@ -1047,7 +1130,7 @@
     }
    },
    "ranked": true,
-   "rank": 13
+   "rank": 14
   },
   {
    "key": "imajev_4b",
@@ -1131,7 +1214,7 @@
     }
    },
    "ranked": true,
-   "rank": 14
+   "rank": 15
   },
   {
    "key": "h2o_lightning_4b_v141",
@@ -1215,7 +1298,7 @@
    },
    "added": "2026-10-28",
    "ranked": true,
-   "rank": 15
+   "rank": 16
   },
   {
    "key": "qwen3_5_4b",
@@ -1295,7 +1378,7 @@
     }
    },
    "ranked": true,
-   "rank": 16
+   "rank": 17
   },
   {
    "key": "imajev_9b",
@@ -1379,7 +1462,7 @@
     }
    },
    "ranked": true,
-   "rank": 17
+   "rank": 18
   },
   {
    "key": "moondream3",
@@ -1462,7 +1545,7 @@
    "added": "2026-10-15",
    "no_confidence": true,
    "ranked": true,
-   "rank": 18
+   "rank": 19
   },
   {
    "key": "florence2_large",
@@ -1544,7 +1627,7 @@
    "added": "2026-10-15",
    "no_confidence": true,
    "ranked": true,
-   "rank": 19
+   "rank": 20
   },
   {
    "key": "florence2_large_ft",
@@ -1626,7 +1709,7 @@
    "added": "2026-10-15",
    "no_confidence": true,
    "ranked": true,
-   "rank": 20
+   "rank": 21
   }
  ],
  "baselines": [
@@ -1798,7 +1881,8 @@
   "H2O Lightning 4B v1.4.1 (weights only) states a confidence on only 16 % of its answers (v1.1: 94 %); a missing confidence counts as no confidence, so its Calibration is low and its Box Capability falls below v1.1 although its boxes are better (Box Intelligence 76.5 against 70.2, documents 53 against 26).",
   "Both H2O Lightning 4B v1.4.1 rows are listed at revision d7f1b05a. For the weights-only row, every file stock vLLM reads (weights, config, tokenizer, chat template) is byte-identical at cc18ee33, where it was loaded.",
   "H2O Lightning 4B v1.4.1 has two rows. \"Weights only\" serves the weights on stock vLLM with the track's prompt and reads a self-stated confidence, which the model gives on 16 % of answers. \"H2O serving package\" runs the author's serve.sh and shim at d7f1b05a (vLLM 0.30.0 with the h2oai/vllm overlay) and asks the native box question, as the Jev 1.14 row does through its API: the box comes from one guided JSON generation and the confidence from that generation's token probabilities with the package's calibration, so every answer has one. The package also caps images at about 1 megapixel, so the two rows differ in more than the confidence; the Box Intelligence difference (77.9 against 76.5) is not attributed to either part. Calibration is not comparable between rows that state a confidence on every answer and rows that mostly do not, because confidence coverage multiplies it.",
-  "Fairness check for the serving-package row: its calibration constants ship with the package, and the public 300 items are published. On the 60 unpublished dev items its calibration error is 0.093 against 0.041 on the public set, within the sampling range of 60-item subsets of its public answers (24 % of such subsets are at 0.093 or above); Jev 1.14 shows a larger dev gap (0.156 against 0.066). The cc18ee33 package gives the same boxes within GPU run-to-run noise."
+  "Fairness check for the serving-package row: its calibration constants ship with the package, and the public 300 items are published. On the 60 unpublished dev items its calibration error is 0.093 against 0.041 on the public set, within the sampling range of 60-item subsets of its public answers (24 % of such subsets are at 0.093 or above); Jev 1.14 shows a larger dev gap (0.156 against 0.066). The cc18ee33 package gives the same boxes within GPU run-to-run noise.",
+  "SenseNova Decision 4B was measured on 28 Dec 2026 with its opt-in profile \"decisive\", as the author asked; the default profile is raw. The profile does not change the boxes. It rescales the confidence (sigmoid of twice the logit). With the default raw confidence the same boxes would score Calibration 78.3 instead of 92.1 and Box Capability 78.31 instead of 85.24."
  ],
  "points_only": [
   {
@@ -1834,5 +1918,5 @@
   "name": "Image-centre point",
   "first_point_in_box": 0.25333333333333335
  },
- "measured_note": "First 13 systems measured 14 Oct 2026; Claude Haiku 5.5, GPT-6 Luna, Moondream 3, Florence-2 and Molmo 2 on 15 Oct 2026 with the same harness and scorer (re-scoring the 14 Oct systems reproduces their numbers exactly). H2O Lightning 4B v1.4.1 added on 28 Oct 2026 (same harness, scorer and GPU class; the v1.1 row stays as measured). H2O Lightning 4B v1.4.1 through the H2O serving package added on 29 Oct 2026 (same items, scorer and GPU class)."
+ "measured_note": "First 13 systems measured 14 Oct 2026; Claude Haiku 5.5, GPT-6 Luna, Moondream 3, Florence-2 and Molmo 2 on 15 Oct 2026 with the same harness and scorer (re-scoring the 14 Oct systems reproduces their numbers exactly). H2O Lightning 4B v1.4.1 added on 28 Oct 2026 (same harness, scorer and GPU class; the v1.1 row stays as measured). H2O Lightning 4B v1.4.1 through the H2O serving package added on 29 Oct 2026 (same items, scorer and GPU class). SenseNova Decision 4B added on 28 Dec 2026 (same items, scorer and GPU class)."
 }

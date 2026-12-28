@@ -37,10 +37,12 @@ test('measured v0.4-A feed renders the Gemini row, use-case cells and disclosure
     assert.match(html, /JDI-decision-1\.6/);
     assert.match(html, /DecideVision/);
     assert.match(html, /VisionJEV-v0\.2-9B/);
-    assert.equal((html.match(/data-bh-imagejev-v04-row="/g) ?? []).length, 8);
+    assert.match(html, /SenseNova Decision 4B/);
+    assert.match(html, /opt-in profile; the default is raw/);
+    assert.equal((html.match(/data-bh-imagejev-v04-row="/g) ?? []).length, 9);
     assert.match(html, /data-bh-imagejev-v04-breakdown="use_case"/);
     assert.match(html, /data-bh-imagejev-v04-breakdown="image_type"/);
-    assert.equal((html.match(/data-bh-imagejev-v04-cell="/g) ?? []).length, 96);
+    assert.equal((html.match(/data-bh-imagejev-v04-cell="/g) ?? []).length, 108);
     assert.match(html, /Compare models only within the same evaluation pool/);
     assert.doesNotMatch(html, /name="robots" content="noindex/);
     assert.doesNotMatch(html, /FICTIONAL FIXTURE|Fixture Amber|data-bh-imagejev-v04-method-placeholder|Results are not available yet/);
