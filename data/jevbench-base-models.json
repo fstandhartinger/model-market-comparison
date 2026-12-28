@@ -6122,6 +6122,22 @@
           }
         ]
       },
+      "autotrust-decider-pro-35b": {
+        "label": "Qwen/Qwen3.5-35B-A3B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-35B/blob/a5d0d580bb9324f0f4c07dcba5c5ca91e813e7c9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-35B-A3B and base_model_relation: finetune (Apache-2.0, merged BF16 mixture of experts, 35B total / 3B active parameters)."
+          },
+          {
+            "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-35B/blob/a5d0d580bb9324f0f4c07dcba5c5ca91e813e7c9/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Qwen3_5MoeForConditionalGeneration (qwen3_5_moe_text, 40 layers, 256 experts, 8 active per token, bfloat16)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
