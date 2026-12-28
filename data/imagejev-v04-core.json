@@ -5,7 +5,7 @@
   "scale": "v0.4-core",
   "revision": "v0.4-core-draw1",
   "data_kind": "measured",
-  "built_utc": "2026-12-18T15:42:58.000Z",
+  "built_utc": "2026-12-28T15:08:33.000Z",
   "items_sealed": 1200,
   "items_public": 300,
   "provenance": {
@@ -6101,6 +6101,610 @@
             "correct": 79,
             "id": "count-inspect",
             "intelligence": 4.0752,
+            "label": "Count and inspect",
+            "n": 232
+          }
+        ]
+      }
+    },
+    {
+      "id": "sensenova-decision-4b",
+      "name": "SenseNova Decision 4B (self-hosted, decisive profile)",
+      "role": "candidate",
+      "repo": "sensenova/SenseNova-Decision-4B@e45a98ae",
+      "licence": "Apache-2.0",
+      "n_sealed": 1200,
+      "n_public": 300,
+      "intelligence": 27.538,
+      "calibration": 60.7651,
+      "raw_capability": 44.1516,
+      "composite": 12.8675,
+      "latency_p50_s": 0.1566,
+      "latency_p95_s": 0.2278,
+      "usd_per_1000": 0.0557919,
+      "public_vs_sealed_gap_pp": 4.5639,
+      "errors_sealed": 0,
+      "over_10s": {
+        "draw1": 0,
+        "p300": 0
+      },
+      "breakdowns_sealed": {
+        "image_type": [
+          {
+            "accuracy": 0.526316,
+            "chance": 0.313596,
+            "correct": 40,
+            "id": "agent_safety",
+            "intelligence": 30.9904,
+            "label": "Agent safety",
+            "n": 76
+          },
+          {
+            "accuracy": 0.521739,
+            "chance": 0.303261,
+            "correct": 48,
+            "id": "chart_reasoning",
+            "intelligence": 31.3573,
+            "label": "Chart reasoning",
+            "n": 92
+          },
+          {
+            "accuracy": 0.402778,
+            "chance": 0.3125,
+            "correct": 29,
+            "id": "counting",
+            "intelligence": 13.1313,
+            "label": "Counting",
+            "n": 72
+          },
+          {
+            "accuracy": 0.583333,
+            "chance": 0.291071,
+            "correct": 49,
+            "id": "dense_ui",
+            "intelligence": 41.2259,
+            "label": "Dense UI",
+            "n": 84
+          },
+          {
+            "accuracy": 0.657407,
+            "chance": 0.31713,
+            "correct": 71,
+            "id": "diagram_reasoning",
+            "intelligence": 49.8305,
+            "label": "Diagram reasoning",
+            "n": 108
+          },
+          {
+            "accuracy": 0.404762,
+            "chance": 0.308929,
+            "correct": 34,
+            "id": "multi_panel",
+            "intelligence": 13.8674,
+            "label": "Multi-panel",
+            "n": 84
+          },
+          {
+            "accuracy": 0.445652,
+            "chance": 0.311413,
+            "correct": 41,
+            "id": "multilingual",
+            "intelligence": 19.4949,
+            "label": "Multilingual",
+            "n": 92
+          },
+          {
+            "accuracy": 0.558824,
+            "chance": 0.3125,
+            "correct": 38,
+            "id": "photo_docs",
+            "intelligence": 35.8289,
+            "label": "Photo documents",
+            "n": 68
+          },
+          {
+            "accuracy": 0.338235,
+            "chance": 0.314951,
+            "correct": 23,
+            "id": "receipt",
+            "intelligence": 3.3989,
+            "label": "Receipts",
+            "n": 68
+          },
+          {
+            "accuracy": 0.55,
+            "chance": 0.296875,
+            "correct": 44,
+            "id": "small_text",
+            "intelligence": 36.0,
+            "label": "Small text",
+            "n": 80
+          },
+          {
+            "accuracy": 0.75,
+            "chance": 0.306,
+            "correct": 75,
+            "id": "spatial",
+            "intelligence": 63.9769,
+            "label": "Spatial",
+            "n": 100
+          },
+          {
+            "accuracy": 0.396552,
+            "chance": 0.3125,
+            "correct": 46,
+            "id": "surface_inspection",
+            "intelligence": 12.2257,
+            "label": "Surface inspection",
+            "n": 116
+          },
+          {
+            "accuracy": 0.4125,
+            "chance": 0.311875,
+            "correct": 33,
+            "id": "trap_charts",
+            "intelligence": 14.6231,
+            "label": "Trap charts",
+            "n": 80
+          },
+          {
+            "accuracy": 0.35,
+            "chance": 0.310625,
+            "correct": 28,
+            "id": "ui_screenshots",
+            "intelligence": 5.7117,
+            "label": "UI screenshots",
+            "n": 80
+          }
+        ],
+        "language": [
+          {
+            "accuracy": 0.302083,
+            "chance": 0.251562,
+            "correct": 29,
+            "id": "de",
+            "intelligence": 6.7502,
+            "n": 96
+          },
+          {
+            "accuracy": 0.494444,
+            "chance": 0.326065,
+            "correct": 178,
+            "id": "en",
+            "intelligence": 24.9845,
+            "n": 360
+          },
+          {
+            "accuracy": 0.302083,
+            "chance": 0.280208,
+            "correct": 29,
+            "id": "es",
+            "intelligence": 3.0391,
+            "n": 96
+          },
+          {
+            "accuracy": 0.3,
+            "chance": 0.24875,
+            "correct": 24,
+            "id": "fr",
+            "intelligence": 6.822,
+            "n": 80
+          },
+          {
+            "accuracy": 0.775,
+            "chance": 0.34125,
+            "correct": 31,
+            "id": "id",
+            "intelligence": 65.8444,
+            "n": 40
+          },
+          {
+            "accuracy": 0.611111,
+            "chance": 0.465278,
+            "correct": 44,
+            "id": "it",
+            "intelligence": 27.2727,
+            "n": 72
+          },
+          {
+            "accuracy": 0.514706,
+            "chance": 0.245098,
+            "correct": 35,
+            "id": "ja",
+            "intelligence": 35.7143,
+            "n": 68
+          },
+          {
+            "accuracy": 0.640625,
+            "chance": 0.313542,
+            "correct": 41,
+            "id": "ko",
+            "intelligence": 47.648,
+            "n": 64
+          },
+          {
+            "accuracy": 0.5,
+            "chance": 0.267045,
+            "correct": 22,
+            "id": "nl",
+            "intelligence": 31.7829,
+            "n": 44
+          },
+          {
+            "accuracy": 0.575,
+            "chance": 0.272083,
+            "correct": 46,
+            "id": "pl",
+            "intelligence": 41.6142,
+            "n": 80
+          },
+          {
+            "accuracy": 0.403846,
+            "chance": 0.384615,
+            "correct": 21,
+            "id": "pt",
+            "intelligence": 3.125,
+            "n": 52
+          },
+          {
+            "accuracy": 0.640625,
+            "chance": 0.267448,
+            "correct": 41,
+            "id": "tr",
+            "intelligence": 50.9421,
+            "n": 64
+          },
+          {
+            "accuracy": 0.65,
+            "chance": 0.3825,
+            "correct": 26,
+            "id": "vi",
+            "intelligence": 43.3198,
+            "n": 40
+          },
+          {
+            "accuracy": 0.727273,
+            "chance": 0.282955,
+            "correct": 32,
+            "id": "zh",
+            "intelligence": 61.9651,
+            "n": 44
+          }
+        ],
+        "use_case": [
+          {
+            "accuracy": 0.701923,
+            "chance": 0.311779,
+            "correct": 146,
+            "id": "diagram-planning",
+            "intelligence": 56.6888,
+            "label": "Diagram planning",
+            "n": 208
+          },
+          {
+            "accuracy": 0.449219,
+            "chance": 0.307812,
+            "correct": 115,
+            "id": "chart-decision",
+            "intelligence": 20.4289,
+            "label": "Chart decisions",
+            "n": 256
+          },
+          {
+            "accuracy": 0.474026,
+            "chance": 0.308658,
+            "correct": 146,
+            "id": "document-check",
+            "intelligence": 23.9198,
+            "label": "Document checks",
+            "n": 308
+          },
+          {
+            "accuracy": 0.4875,
+            "chance": 0.304722,
+            "correct": 117,
+            "id": "ui-agent-action",
+            "intelligence": 26.2885,
+            "label": "UI agent actions",
+            "n": 240
+          },
+          {
+            "accuracy": 0.398936,
+            "chance": 0.3125,
+            "correct": 75,
+            "id": "count-inspect",
+            "intelligence": 12.5725,
+            "label": "Count and inspect",
+            "n": 188
+          }
+        ]
+      },
+      "breakdowns_combined": {
+        "image_type": [
+          {
+            "accuracy": 0.552083,
+            "chance": 0.314236,
+            "correct": 53,
+            "id": "agent_safety",
+            "intelligence": 34.6835,
+            "label": "Agent safety",
+            "n": 96
+          },
+          {
+            "accuracy": 0.543103,
+            "chance": 0.303017,
+            "correct": 63,
+            "id": "chart_reasoning",
+            "intelligence": 34.4465,
+            "label": "Chart reasoning",
+            "n": 116
+          },
+          {
+            "accuracy": 0.402174,
+            "chance": 0.3125,
+            "correct": 37,
+            "id": "counting",
+            "intelligence": 13.0435,
+            "label": "Counting",
+            "n": 92
+          },
+          {
+            "accuracy": 0.586538,
+            "chance": 0.289423,
+            "correct": 61,
+            "id": "dense_ui",
+            "intelligence": 41.8133,
+            "label": "Dense UI",
+            "n": 104
+          },
+          {
+            "accuracy": 0.643939,
+            "chance": 0.317551,
+            "correct": 85,
+            "id": "diagram_reasoning",
+            "intelligence": 47.8261,
+            "label": "Diagram reasoning",
+            "n": 132
+          },
+          {
+            "accuracy": 0.461538,
+            "chance": 0.308654,
+            "correct": 48,
+            "id": "multi_panel",
+            "intelligence": 22.114,
+            "label": "Multi-panel",
+            "n": 104
+          },
+          {
+            "accuracy": 0.465517,
+            "chance": 0.311638,
+            "correct": 54,
+            "id": "multilingual",
+            "intelligence": 22.3544,
+            "label": "Multilingual",
+            "n": 116
+          },
+          {
+            "accuracy": 0.590909,
+            "chance": 0.3125,
+            "correct": 52,
+            "id": "photo_docs",
+            "intelligence": 40.4959,
+            "label": "Photo documents",
+            "n": 88
+          },
+          {
+            "accuracy": 0.363636,
+            "chance": 0.315152,
+            "correct": 32,
+            "id": "receipt",
+            "intelligence": 7.0796,
+            "label": "Receipts",
+            "n": 88
+          },
+          {
+            "accuracy": 0.54,
+            "chance": 0.296,
+            "correct": 54,
+            "id": "small_text",
+            "intelligence": 34.6591,
+            "label": "Small text",
+            "n": 100
+          },
+          {
+            "accuracy": 0.741935,
+            "chance": 0.305242,
+            "correct": 92,
+            "id": "spatial",
+            "intelligence": 62.8555,
+            "label": "Spatial",
+            "n": 124
+          },
+          {
+            "accuracy": 0.385714,
+            "chance": 0.3125,
+            "correct": 54,
+            "id": "surface_inspection",
+            "intelligence": 10.6494,
+            "label": "Surface inspection",
+            "n": 140
+          },
+          {
+            "accuracy": 0.41,
+            "chance": 0.312,
+            "correct": 41,
+            "id": "trap_charts",
+            "intelligence": 14.2442,
+            "label": "Trap charts",
+            "n": 100
+          },
+          {
+            "accuracy": 0.36,
+            "chance": 0.311,
+            "correct": 36,
+            "id": "ui_screenshots",
+            "intelligence": 7.1118,
+            "label": "UI screenshots",
+            "n": 100
+          }
+        ],
+        "language": [
+          {
+            "accuracy": 0.3,
+            "chance": 0.25,
+            "correct": 36,
+            "id": "de",
+            "intelligence": 6.6667,
+            "n": 120
+          },
+          {
+            "accuracy": 0.48,
+            "chance": 0.323481,
+            "correct": 216,
+            "id": "en",
+            "intelligence": 23.1359,
+            "n": 450
+          },
+          {
+            "accuracy": 0.383333,
+            "chance": 0.303333,
+            "correct": 46,
+            "id": "es",
+            "intelligence": 11.4833,
+            "n": 120
+          },
+          {
+            "accuracy": 0.33,
+            "chance": 0.2485,
+            "correct": 33,
+            "id": "fr",
+            "intelligence": 10.845,
+            "n": 100
+          },
+          {
+            "accuracy": 0.78,
+            "chance": 0.323,
+            "correct": 39,
+            "id": "id",
+            "intelligence": 67.5037,
+            "n": 50
+          },
+          {
+            "accuracy": 0.633333,
+            "chance": 0.463889,
+            "correct": 57,
+            "id": "it",
+            "intelligence": 31.6062,
+            "n": 90
+          },
+          {
+            "accuracy": 0.564706,
+            "chance": 0.248039,
+            "correct": 48,
+            "id": "ja",
+            "intelligence": 42.1121,
+            "n": 85
+          },
+          {
+            "accuracy": 0.625,
+            "chance": 0.30125,
+            "correct": 50,
+            "id": "ko",
+            "intelligence": 46.3327,
+            "n": 80
+          },
+          {
+            "accuracy": 0.472727,
+            "chance": 0.290909,
+            "correct": 26,
+            "id": "nl",
+            "intelligence": 25.641,
+            "n": 55
+          },
+          {
+            "accuracy": 0.61,
+            "chance": 0.2645,
+            "correct": 61,
+            "id": "pl",
+            "intelligence": 46.9748,
+            "n": 100
+          },
+          {
+            "accuracy": 0.415385,
+            "chance": 0.373077,
+            "correct": 27,
+            "id": "pt",
+            "intelligence": 6.7485,
+            "n": 65
+          },
+          {
+            "accuracy": 0.6375,
+            "chance": 0.275208,
+            "correct": 51,
+            "id": "tr",
+            "intelligence": 49.9856,
+            "n": 80
+          },
+          {
+            "accuracy": 0.62,
+            "chance": 0.39,
+            "correct": 31,
+            "id": "vi",
+            "intelligence": 37.7049,
+            "n": 50
+          },
+          {
+            "accuracy": 0.745455,
+            "chance": 0.271818,
+            "correct": 41,
+            "id": "zh",
+            "intelligence": 65.0437,
+            "n": 55
+          }
+        ],
+        "use_case": [
+          {
+            "accuracy": 0.691406,
+            "chance": 0.311589,
+            "correct": 177,
+            "id": "diagram-planning",
+            "intelligence": 55.1731,
+            "label": "Diagram planning",
+            "n": 256
+          },
+          {
+            "accuracy": 0.475,
+            "chance": 0.307656,
+            "correct": 152,
+            "id": "chart-decision",
+            "intelligence": 24.1706,
+            "label": "Chart decisions",
+            "n": 320
+          },
+          {
+            "accuracy": 0.489796,
+            "chance": 0.308631,
+            "correct": 192,
+            "id": "document-check",
+            "intelligence": 26.2038,
+            "label": "Document checks",
+            "n": 392
+          },
+          {
+            "accuracy": 0.5,
+            "chance": 0.304556,
+            "correct": 150,
+            "id": "ui-agent-action",
+            "intelligence": 28.1035,
+            "label": "UI agent actions",
+            "n": 300
+          },
+          {
+            "accuracy": 0.392241,
+            "chance": 0.3125,
+            "correct": 91,
+            "id": "count-inspect",
+            "intelligence": 11.5987,
             "label": "Count and inspect",
             "n": 232
           }
