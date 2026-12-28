@@ -5946,6 +5946,182 @@
         ],
         "note": "Full fine-tune of Qwen/Qwen3.5-2B-Base (Apache-2.0) with scalar FP32 readout head in packed branch-sharing mode (tag v6.2-261204, distinct from live October sors-2b row; bundled vision encoder unused)."
       },
+      "minimodels-decision-speed": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md and NOTICES.md declare a BF16 weight merge of four Apache-2.0 models (MachinePulseAI/karpo-decision-31B@b8e6fd74, utopia-lab/utopia-r2-v1@ee021e64, minimodels-ai/minimodels-fusion@4d58c591, minimodels-ai/fusion-v1.1@11caa80f), all based on google/gemma-4-31B-it, naming google/gemma-4-31B-it as the underlying base architecture."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/NOTICES.md",
+            "title": "Pinned NOTICES.md at the measured revision",
+            "evidence": "Attributes MachinePulseAI/karpo-decision-31B (b8e6fd74, Apache-2.0), utopia-lab/utopia-r2-v1 (ee021e64, Apache-2.0), minimodels-ai/minimodels-fusion (4d58c591, Apache-2.0), minimodels-ai/fusion-v1.1 (11caa80f, Apache-2.0), google/gemma-4-31B-it (Apache-2.0), and Apple MLX / mlx-lm (MIT)."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/configs/calibration.json",
+            "title": "Pinned configs/calibration.json at the measured revision",
+            "evidence": "Declares decision_head_readout: true, global_temperature: 1.0, temperatures {choice: 1.0, noul: 1.8, score: 1.0}, swap/sys15/cot_controller disabled."
+          }
+        ],
+        "note": "BF16 weight merge of four Apache-2.0 Gemma 4 31B decision models (SLERP of karpo-decision-31B and utopia-r2-v1 averaged 0.50/0.50 with WiSE-FT of minimodels-fusion + fusion-v1.1 LoRA) plus anchored FP32 readout head ro_3a; underlying base google/gemma-4-31B-it."
+      },
+      "uzhi-decide-9b-v2.0": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and uzhi_release_manifest.json declare base_model: Qwen/Qwen3.5-9B and license: apache-2.0, merged via wise_ft_model_soup_fp32_to_bf16 (0.70 * v2_a085 + 0.30 * v1_backbone)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/uzhi_release_manifest.json",
+            "title": "Pinned uzhi_release_manifest.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-9B, license: apache-2.0, merge_method: wise_ft_model_soup_fp32_to_bf16, soup_recipe: 0.70 * v2_a085 + 0.30 * v1_backbone, 333 untouched visual keys, and 4 BF16 shards (19,306,311,000 bytes)."
+          }
+        ],
+        "note": "BF16 decision post-training of Qwen/Qwen3.5-9B (Apache-2.0) merged via wise_ft_model_soup_fp32_to_bf16 (0.70 * v2_a085 + 0.30 * v1_backbone); replaces v1.0 in Uzhi-AI/Uzhi-Decide-9B while live uzhi-decide-9b v1.0 remains listed separately."
+      },
+      "gs1-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-0.8B/blob/cfd8b0eb8ba39b398d3d3750468792efbbfb01cd/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3.5-0.8B (Apache-2.0)."
+          }
+        ]
+      },
+      "h2o-lightning-4b-nemotron-nano": {
+        "label": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and LICENSE/NOTICE declare base_model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (NVIDIA Nemotron Open Model License)."
+          },
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "States weights are licensed by NVIDIA Corporation under the NVIDIA Nemotron Model License (derived from nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16)."
+          }
+        ],
+        "note": "BF16 fine-tune of nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (Mamba-2 + Attention hybrid, NVIDIA Nemotron Open Model License); unpriced/unranked as no public base tariff or calibrated v1.8 GPU-time throughput class exists for nemotron_h."
+      },
+      "t-decision-1-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-4B/blob/fbbd10e0b9298fa3b4dd2db47059b39cebbd97ae/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card metadata lists Qwen/Qwen3.5-4B as the base model (finetune)."
+          }
+        ]
+      },
+      "t-decision-1-2b": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-2B/blob/915165d70a68f7cf89a88b21a375666ddc68d076/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card metadata lists Qwen/Qwen3.5-2B as the base model (finetune)."
+          }
+        ]
+      },
+      "t-decision-1-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-0.8B/blob/be5003f1bc3fe8506fc42b32371e80d4579b5350/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "The pinned model card metadata lists Qwen/Qwen3.5-0.8B as the base model (finetune)."
+          }
+        ]
+      },
+      "inola-decider-open-1.8.4": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/inola-ai/Inola-Decider-Open/blob/d79117f20f07096fd08f75e2f4c851de77c1a8f2/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata and prompt.json declare base_model: Qwen/Qwen3.5-4B (Apache-2.0)."
+          }
+        ]
+      },
+      "decido-1-26b-a4b": {
+        "label": "google/gemma-4-26B-A4B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-26b-a4b/blob/f3fecbbac37313be5c6dd80b04a5f2131d59c5c5/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: google/gemma-4-26B-A4B-it (Apache-2.0, finetune)."
+          }
+        ]
+      },
+      "decido-1-fast-1.7b": {
+        "label": "Qwen/Qwen3-1.7B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-fast-1.7b/blob/62ad8b671bfc287d416f6022eef3f5bc194e424f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3-1.7B (Apache-2.0, finetune)."
+          }
+        ]
+      },
+      "decido-1-ultra-0.6b": {
+        "label": "Qwen/Qwen3-0.6B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-ultra-0.6b/blob/30a856fbb35f42b7c2a4dd62b1c7c4298eea6d22/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Model card metadata declares base_model: Qwen/Qwen3-0.6B (Apache-2.0, finetune)."
+          }
+        ]
+      },
+      "gliner2.5-multi-decide": {
+        "label": "fastino/gliner2.5-multi-v1",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: fastino/gliner2.5-multi-v1 (Apache-2.0) and pinned config.json declares model_name: microsoft/mdeberta-v3-base (12-layer multilingual DeBERTa-v3-base boundary extractor)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction boundary architecture with model_name microsoft/mdeberta-v3-base and max_len 4,096."
+          }
+        ]
+      },
+      "gliner2.5-decide-1b": {
+        "label": "fastino/gliner2-xl-0111",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: fastino/gliner2-xl-0111 (Apache-2.0) and pinned config.json declares model_name: jhu-clsp/ettin-enc-from-dec-1b (28-layer ModernBERT span extractor)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/config.json",
+            "title": "Model config.json at the measured revision",
+            "evidence": "Pinned config.json declares Gliner2ForSchemaExtraction span architecture with model_name jhu-clsp/ettin-enc-from-dec-1b (ModernBERT, 28 layers, hidden_size 1,792, max_position_embeddings 7,999)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

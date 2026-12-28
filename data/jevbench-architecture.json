@@ -9348,6 +9348,266 @@
           "quant": "bf16"
         }
       },
+      "minimodels-decision-speed": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Gemma4ForConditionalGeneration (model_type gemma4, text_config model_type gemma4_text, bfloat16, 60 text layers \u2014 50 sliding-window layers with sliding_window 1,024 and 10 global full-attention layers, hidden_size 5,376, intermediate_size 21,504, 32 attention heads, 16 KV heads / 4 global KV heads, 262,144 vocab, 262,144 max_position_embeddings, tied word embeddings; 1,188 tensors across 12 BF16 shards, 62.55 GB; vision tower skipped by Skyfall; 8-bit keys on the 10 global layers from 2,048 tokens on) with an anchored FP32 linear decision head (readout.safetensors, ro_3a)."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/decision-speed/blob/0b62a87f7b01f93f7aeeba876255b3a2c8f06b4f/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card and NOTICES.md declare Apache-2.0 (LICENSE present; Apple MLX MIT) and base_model: [MachinePulseAI/karpo-decision-31B, utopia-lab/utopia-r2-v1, minimodels-ai/minimodels-fusion, minimodels-ai/fusion-v1.1], describing a 0.50/0.50 BF16 weight merge of SLERP(karpo-decision-31B, utopia-r2-v1) and WiSE-FT(minimodels-fusion + fusion-v1.1 LoRA) over all 410 decoder projections with anchored FP32 readout head ro_3a, served single-pass (0 output tokens) by the prebuilt Skyfall 1.1.37 engine with T={choice: 1.0, noul: 1.8, score: 1.0} and --noul-gate (0.801) enabled by default."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "uzhi-decide-9b-v2.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (byte-identical to v1.0) declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 4,096, intermediate_size 12,288, 24 linear-attention and 8 full-attention layers, 19.31 GB across 4 BF16 shards, plus 333 untouched native vision weights loaded per card command and unused on this text-only row)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B/blob/8c5beb31354666e9e686c01b71ddc2e5641eb08a/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-9B), LICENSE, and uzhi_release_manifest.json describe Uzhi-Decide-9B v2.0 as an Apache-2.0 9B BF16 decision post-training of Qwen/Qwen3.5-9B merged via wise_ft_model_soup_fp32_to_bf16 (0.70 * v2_a085 + 0.30 * v1_backbone) with 8 latent registers and single-token logprob readout; the author replaced v1.0 in the same repository."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "gs1-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/bigai/GS1-0.8B/blob/cfd8b0eb8ba39b398d3d3750468792efbbfb01cd/config.json",
+            "kind": "config.json",
+            "fact": "The pinned config declares GS1Model (model_type gs1, 879,765,056 parameters with vision tower, float32 text and head weights with bfloat16 head compute and autocast, hidden_size 1,024, intermediate_size 3,584, 18 causal linear-attention + 6 segmented bidirectional full-attention layers, 2-layer 4-head cross-attention decision head with projection_size 256, identity calibration, max_context 65,536; 379 text/head + 153 vision tensors)."
+          },
+          {
+            "url": "https://huggingface.co/bigai/GS1-0.8B/blob/cfd8b0eb8ba39b398d3d3750468792efbbfb01cd/README.md",
+            "kind": "model-card",
+            "fact": "The model card and LICENSE file state Apache-2.0, name Qwen/Qwen3.5-0.8B as the base model (Apache-2.0), and describe a hybrid causal linear-attention / segmented bidirectional full-attention model with a native cross-attention decision head."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
+      "h2o-lightning-4b-nemotron-nano": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares NemotronHForCausalLM (model_type nemotron_h, hybrid Mamba-2 + Attention pattern over 42 layers, hidden_size 3,136, intermediate_size 12,544, 40 attention heads / 8 KV heads, 96 Mamba heads, vocab 131,072, max_position_embeddings 262,144, bfloat16 weights with float32 lm_head, 7.47 GiB on GPU)."
+          },
+          {
+            "url": "https://huggingface.co/h2oai/h2o-lightning-4b-nemotron-nano/blob/c5da5693737118669fecbb12c3f0cb24ef8f1036/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card, LICENSE, and NOTICE declare NVIDIA Nemotron Open Model License for weights (author serving shim Apache-2.0; Cygnet prompt/readout layout MIT) and base_model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16, describing a 4B text-only decision fine-tune served via stock vLLM 0.30.0 + lightning_nemo4b_shim.py (T=0.75, 0.801/0.199 yes/no floor, 12,000-token head+tail state cut)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "t-decision-1-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-4B/blob/fbbd10e0b9298fa3b4dd2db47059b39cebbd97ae/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5 (text_config qwen3_5_text, 32 layers, hidden_size 2560, is_causal=false bidirectional full attention, max_position_embeddings 262,144, BF16 with 24 FP32 linear-attention norms and FP32 A_log/head weights; 724 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-4B/blob/fbbd10e0b9298fa3b4dd2db47059b39cebbd97ae/README.md",
+            "kind": "model-card",
+            "fact": "Fine-tune of Qwen/Qwen3.5-4B (Apache-2.0) for Russian and English decision tasks."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "BF16"
+        }
+      },
+      "t-decision-1-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-2B/blob/915165d70a68f7cf89a88b21a375666ddc68d076/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5 (text_config qwen3_5_text, 24 layers, hidden_size 2048, is_causal=false bidirectional full attention, max_position_embeddings 262,144, BF16 with 18 FP32 linear-attention norms and FP32 A_log/head weights; 618 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-2B/blob/915165d70a68f7cf89a88b21a375666ddc68d076/README.md",
+            "kind": "model-card",
+            "fact": "Fine-tune of Qwen/Qwen3.5-2B (Apache-2.0) for Russian and English decision tasks."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "BF16"
+        }
+      },
+      "t-decision-1-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-0.8B/blob/be5003f1bc3fe8506fc42b32371e80d4579b5350/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration, model_type qwen3_5 (text_config qwen3_5_text, 24 layers, hidden_size 1024, is_causal=false bidirectional full attention, max_position_embeddings 262,144, BF16 with 18 FP32 linear-attention norms and FP32 A_log/head weights; 474 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/t-tech/T-Decision-1-0.8B/blob/be5003f1bc3fe8506fc42b32371e80d4579b5350/README.md",
+            "kind": "model-card",
+            "fact": "Fine-tune of Qwen/Qwen3.5-0.8B (Apache-2.0) for Russian and English decision tasks."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "BF16"
+        }
+      },
+      "inola-decider-open-1.8.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/inola-ai/Inola-Decider-Open/blob/d79117f20f07096fd08f75e2f4c851de77c1a8f2/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForSequenceClassification (model_type qwen3_5_text, 3.76B parameters, 28 layers pruned from 32 via cut_layer 27 in prompt.json: 21 linear-attention + 7 full-attention layers, hidden_size 2560, intermediate_size 9216, max_position_embeddings 262,144, BF16, 374 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/inola-ai/Inola-Decider-Open/blob/d79117f20f07096fd08f75e2f4c851de77c1a8f2/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 3.76B-parameter open-weight decision model derived from Qwen/Qwen3.5-4B, served via typecastlm 1.4.0."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "3.8B",
+          "quant": "BF16"
+        }
+      },
+      "decido-1-26b-a4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-26b-a4b/blob/f3fecbbac37313be5c6dd80b04a5f2131d59c5c5/config.json",
+            "kind": "config.json",
+            "fact": "Gemma4ForConditionalGeneration (model_type gemma4, 26B MoE / 4B active, 30 layers, 128 experts, hidden_size 2816, max_position_embeddings 262,144, BF16, 1,013 tensors including 356 unused vision tensors; max_tokens 16,372 in decido-ai 1.6.4)."
+          },
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-26b-a4b/blob/f3fecbbac37313be5c6dd80b04a5f2131d59c5c5/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 LoRA-merged fine-tune of google/gemma-4-26B-A4B-it served via decido-ai 1.6.4 (BF16 weights measured; NOTICE lists ANLI under CC BY-NC 4.0 among training sources)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B-A4B",
+          "quant": "BF16"
+        }
+      },
+      "decido-1-fast-1.7b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-fast-1.7b/blob/62ad8b671bfc287d416f6022eef3f5bc194e424f/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3ForCausalLM (model_type qwen3, 1.7B parameters, 28 layers, hidden_size 2048, max_position_embeddings 40,960, BF16, 310 tensors; max_tokens 16,372 in decido-ai 1.6.4)."
+          },
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-fast-1.7b/blob/62ad8b671bfc287d416f6022eef3f5bc194e424f/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 full fine-tune of Qwen/Qwen3-1.7B distilled from Decido-1 26B-A4B, served via decido-ai 1.6.4 (BF16 weights measured; NOTICE lists ANLI under CC BY-NC 4.0 among training sources)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.7B",
+          "quant": "BF16"
+        }
+      },
+      "decido-1-ultra-0.6b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-ultra-0.6b/blob/30a856fbb35f42b7c2a4dd62b1c7c4298eea6d22/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3ForCausalLM (model_type qwen3, 0.6B parameters, 28 layers, hidden_size 1024, max_position_embeddings 40,960, BF16, 310 tensors; max_tokens 16,372 in decido-ai 1.6.4)."
+          },
+          {
+            "url": "https://huggingface.co/decido-ai/decido-1-ultra-0.6b/blob/30a856fbb35f42b7c2a4dd62b1c7c4298eea6d22/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 full fine-tune of Qwen/Qwen3-0.6B distilled from Decido-1 26B-A4B, served via decido-ai 1.6.4 (BF16 weights measured; NOTICE lists ANLI under CC BY-NC 4.0 among training sources)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.6B",
+          "quant": "BF16"
+        }
+      },
+      "gliner2.5-multi-decide": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/config.json",
+            "kind": "config.json",
+            "fact": "Gliner2ForSchemaExtraction (model_type gliner2, architecture boundary, max_len 4,096, 334 F32 tensors, 287.4M parameters; encoder microsoft/mdeberta-v3-base, deberta-v2 12 layers, hidden_size 768, 12 heads, max_position_embeddings 512, vocab_size 250,112; eager attention in FP32 via gliner2 2.2.2)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide/blob/36e46e4c94b7307e8bd59b23b6dfa36519a23269/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 287M multilingual operational-decision classifier in the GLiNER2.5 family (base_model: fastino/gliner2.5-multi-v1; encoder microsoft/mdeberta-v3-base), measured here in FP32 via gliner2 2.2.2 Classifier."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "287M",
+          "quant": "fp32"
+        }
+      },
+      "gliner2.5-decide-1b": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/config.json",
+            "kind": "config.json",
+            "fact": "Gliner2ForSchemaExtraction (model_type gliner2, architecture span, max_len null, 199 F32 tensors, 1.19B parameters; encoder jhu-clsp/ettin-enc-from-dec-1b, ModernBERT 28 layers, hidden_size 1,792, 28 heads, 10 full / 18 sliding-128 attention layers, max_position_embeddings 7,999, vocab_size 50,378; PyTorch SDPA in FP32 via gliner2 2.2.2)."
+          },
+          {
+            "url": "https://huggingface.co/fastino/GLiNER2.5-Decide-1B/blob/da610f69e987dcba7f3df3085c1e47c3c8888d58/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 1B operational-decision classifier in the GLiNER2.5 family (base_model: fastino/gliner2-xl-0111; encoder jhu-clsp/ettin-enc-from-dec-1b ModernBERT), measured here in FP32 via gliner2 2.2.2 Classifier."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.19B",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

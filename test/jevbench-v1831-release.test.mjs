@@ -165,6 +165,14 @@ test('v1.8.31: the E2 detail page keeps the accessible epoch tabs and the hub di
   });
   const e2Page = await compiled('../app/jev-models/epoch-2/page.tsx', {
     'next/navigation': { notFound: () => { throw new Error('NOT_FOUND'); } },
+    '../../../lib/jevbench-v18144-release.mjs': { readJevbenchV18144ForBoard: async () => null },
+    '../../../lib/jevbench-v18143-release.mjs': { readJevbenchV18143ForBoard: async () => null },
+    '../../../lib/jevbench-v18142-release.mjs': { readJevbenchV18142ForBoard: async () => null },
+    '../../../lib/jevbench-v18141-release.mjs': { readJevbenchV18141ForBoard: async () => null },
+    '../../../lib/jevbench-v18140-release.mjs': { readJevbenchV18140ForBoard: async () => null },
+    '../../../lib/jevbench-v18139-release.mjs': { readJevbenchV18139ForBoard: async () => null },
+    '../../../lib/jevbench-v18138-release.mjs': { readJevbenchV18138ForBoard: async () => null },
+    '../../../lib/jevbench-v18137-release.mjs': { readJevbenchV18137ForBoard: async () => null },
     '../../../lib/jevbench-v18136-release.mjs': { readJevbenchV18136ForBoard: async () => null },
     '../../../lib/jevbench-v18135-release.mjs': { readJevbenchV18135ForBoard: async () => null },
     '../../../lib/jevbench-v18134-release.mjs': { readJevbenchV18134ForBoard: async () => null },
