@@ -6138,6 +6138,27 @@
           }
         ]
       },
+      "mobius-1-flash": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/4b60ab29d4ad62381f4af3deffca7c731031cc88/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned NOTICE states \"This work is built on Qwen3.5-9B (https://huggingface.co/Qwen/Qwen3.5-9B), Copyright 2026 Alibaba Cloud, licensed under the Apache License, Version 2.0\" and README.md declares license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/4b60ab29d4ad62381f4af3deffca7c731031cc88/NOTICE",
+            "title": "NOTICE at the measured revision",
+            "evidence": "NOTICE declares base Qwen/Qwen3.5-9B (Apache-2.0), further trained weights, readout head replacement, and looped layers."
+          },
+          {
+            "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/4b60ab29d4ad62381f4af3deffca7c731031cc88/decision_config.json",
+            "title": "decision_config.json at the measured revision",
+            "evidence": "Declares base_family qwen3_5, layout mobius-qwen/1, mode prefix_bidir, recurrence blocks [4,8],[8,12],[12,16] (steps [0.5,0.5]), float32 255-code readout, and per-type temperatures."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
