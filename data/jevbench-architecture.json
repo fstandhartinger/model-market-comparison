@@ -10408,6 +10408,106 @@
           "quant": "bf16"
         }
       },
+      "decisio-mini-4b-v1-calibrated": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tachara-ai/Decisio-mini-4b-v1-calibrated/blob/7e9696c42b80eebbd41ae4b5701dbe2feb45cca1/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text: 32 layers \u2014 24 linear_attention and 8 full_attention, hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, 4,659,865,088 BF16 parameters; served text-only via DecisioQwen3_5TextOnly / decisio 0.71.0 with 32,767-token limit)."
+          },
+          {
+            "url": "https://huggingface.co/tachara-ai/Decisio-mini-4b-v1-calibrated/blob/7e9696c42b80eebbd41ae4b5701dbe2feb45cca1/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 calibrated-flavour decision model by Tachara AI Lab, full BF16 fine-tune of Qwen/Qwen3.5-4B for decisio; returns option probabilities in one forward pass with per-type temperatures (1.337 choice, 1.861 yes/no and score), noul_commit off, and default calculator on."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "decisio-12b-v3-commit": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tachara-ai/Decisio-12b-tuned-v3-commit/blob/f06c72a80f6bc0ba0debd9a3e4adcee6b5add574/config.json",
+            "kind": "config.json",
+            "fact": "Gemma4UnifiedForConditionalGeneration (model_type gemma4_unified, text_config gemma4_unified_text: 48 layers \u2014 40 sliding_attention and 8 full_attention, hidden_size 3,840, intermediate_size 15,360, 16 attention and 8 KV heads, vocab_size 262,144, max_position_embeddings 262,144, tie_word_embeddings true, 11,959,730,224 BF16 parameters; rank-32 LoRA merged into BF16 base; served text-only via decisio 0.71.0 with 65,535-token limit)."
+          },
+          {
+            "url": "https://huggingface.co/tachara-ai/Decisio-12b-tuned-v3-commit/blob/f06c72a80f6bc0ba0debd9a3e4adcee6b5add574/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 commit-flavour decision model by Tachara AI Lab, rank-32 LoRA fine-tune merged into google/gemma-4-12B-it for decisio; returns option probabilities in one forward pass with per-type temperatures (1.0835 choice, 1.4339 yes/no, 1.0948 score), noul_commit on, and default calculator on."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "12B",
+          "quant": "bf16"
+        }
+      },
+      "rev-gen1-midi": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-midi/blob/e93227cde269621bb39401a0e268446502e40b25/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, 64 layers: 48 causal linear-attention and 16 full-attention, hidden_size 5,120, intermediate_size 17,408, 24 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true \u2014 tying lm_head to the trained input embedding matrix, 25,624,600,064 text parameters, 850 tensors: 400 BF16 linear, 450 FP32)."
+          },
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-midi/blob/e93227cde269621bb39401a0e268446502e40b25/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Delip Rao and Chris Callison-Burch (delip), fine-tuned from Qwen/Qwen3.5-27B for 600K examples on Clean Mirror V1; scores each answer option separately via logit(Yes) - logit(No) from the tied embedding using the author's rev_score.py with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "lumma-fev-0.1b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-0.1B-v2/blob/f78136b6c3f8e0eb7b8abf46c511efb05df9ee3e/config.json",
+            "kind": "config.json",
+            "fact": "NandiModel (model_type nandi, custom trust_remote_code causal decoder: 16 stored GQA layers repeated twice = 32 causal steps, hidden_size 832, intermediate_size 2,496, 16 attention and 4 KV heads, factorized embedding rank 196, vocab_size 131,072, max_position_embeddings 2,048, tie_word_embeddings true, 153,249,856 BF16 parameters across 148 tensors; 255-code readout head with temperature 1.134442)."
+          },
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-0.1B-v2/blob/f78136b6c3f8e0eb7b8abf46c511efb05df9ee3e/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 153M-parameter decision model by FrontiersMind, full-weight fine-tune of FrontiersMind/Nandi-Mini-150M via DecisionFormer; answers choice, yes/no and score questions in one causal pass via lumma-fev 0.4.1 (2,048-token limit, 4-decimal rounded probabilities, no generated text)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.15B",
+          "quant": "bf16"
+        }
+      },
+      "decisio-mini-4b-v1-commit": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tachara-ai/Decisio-mini-4b-v1/blob/d3e06bf4b313a5248f1706ae3052f4f83a48a1da/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text: 32 layers \u2014 24 linear_attention and 8 full_attention, hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, 4,659,865,088 BF16 parameters; served text-only via DecisioQwen3_5TextOnly / decisio 0.71.0 with 32,767-token limit; byte-identical weights to decisio-mini-4b-v1-calibrated, differing in decision_config.json temperatures and noul_commit)."
+          },
+          {
+            "url": "https://huggingface.co/tachara-ai/Decisio-mini-4b-v1/blob/d3e06bf4b313a5248f1706ae3052f4f83a48a1da/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 commit-flavour decision model by Tachara AI Lab, full BF16 fine-tune of Qwen/Qwen3.5-4B for decisio; returns option probabilities in one forward pass with training-recipe temperatures (1.623 choice, 2.216 yes/no and score), noul_commit on, and default calculator on."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
