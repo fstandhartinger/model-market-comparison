@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {readCohortRows, jevWithCohortRows} from '../lib/jevbench-cohort-merge.mjs';
 import {readCurrentJevbench} from '../lib/jevbench-current.mjs';
-import {readJevbenchAgentFeed} from '../lib/jevbench-agent-feed.mjs';
+import {readJevbenchAgentFeed, readJevbenchReleaseFeed, readJevbenchSeoFeed} from '../lib/jevbench-agent-feed.mjs';
+import {baseModelFor} from '../lib/jev-base-model.mjs';
+import {readSeoHistory} from '../lib/jevbench-seo-history.mjs';
 import {readJevbenchSeoData,currentComparisonPairs,JEV_LEGACY_COMPARISONS,isOpenWeightJevRow} from '../lib/jevbench-seo.mjs';
 import {jevbenchLlmsFull} from '../lib/jevbench-llms-full.mjs';
 import {isJevbenchV16ExcludedKey} from '../lib/jevbench-v16-public-scope.mjs';
@@ -49,4 +54,30 @@ test('static model params include every current and historical public system; pr
  const text=await jevbenchLlmsFull();
  for(const row of data.systems.filter(r=>r.ranked))assert.ok(text.includes(`| ${row.key} |`),row.key);
  for(const key of ['djev','djev-thinking'])assert.ok(!text.includes(key));
+});
+
+test('v1.6.35 live boards, feed and SEO resolve one new Seb; the base projection omits it and archive keeps the old row', async () => {
+ const k = 'seb-9b';
+ const {artifact} = await readCurrentJevbench(), old = artifact.systems.find(s => s.key === k);
+ assert.equal(baseModelFor('jevbench', k).label, 'Qwen/Qwen3.5-9B'); assert.equal(baseModelFor('jevbench', k).status, 'disclosed');
+ assert.equal(old.ranked, false); assert.equal(old.supersedes_base_row, undefined);
+ const m = jevWithCohortRows(artifact, await readCohortRows()), rows = m.systems.filter(s => s.key === k);
+ assert.equal(rows.length, 1); assert.equal(rows[0].ranked, true); assert.equal(rows[0].draw.id, 'v1.6-regular-20261012'); assert.equal(rows[0].draw.release, 'v1.6.43');
+ for (const b of Object.values(m.board)) assert.equal(b.order.filter(key => key === k).length, 1);
+ const {feed} = await readJevbenchAgentFeed(); assert.equal(feed.systems.filter(s => s.key === k).length, 1);
+ const seoRows = data.systems.filter(s => s.key === k); assert.equal(seoRows.length, 1); assert.equal(seoRows[0].measurement_revision, feed.systems.find(s => s.key === k).measured_in); assert.equal(data.artifact.base_revision, 'v1.6.1');
+ const projected = await readJevbenchSeoFeed();
+ const main = await readJevbenchReleaseFeed();
+ const superseded = [k, 'h2o-lightning-4b', 'kahn1'];
+ const pos = x => { const {rank, open_board_rank, api_board_rank, capability, ...rest} = x; return {...rest, capability: {...capability, rank: undefined, open_board_rank: undefined, api_board_rank: undefined}}; };
+ assert.deepEqual(projected.feed.systems.map(s => s.key), main.feed.systems.filter(s => !superseded.includes(s.key)).map(s => s.key), 'base projection omits Seb and the two v1.6.37 restatements');
+ assert.deepEqual(projected.feed.systems.map(pos), main.feed.systems.filter(s => !superseded.includes(s.key)).map(pos), 'all other base projection rows unchanged apart from board position');
+ const llms = await jevbenchLlmsFull(); assert.equal(llms.split('\n').filter(l => l.includes('| seb-9b |')).length, 1);
+ assert.equal(main.feed.systems.find(s => s.key === k).listing, old.listing);
+ const bytes = await readFile('data/raw/benchmarks/jevbench/v1.6/jevbench-v1.6.1-results.json'); assert.equal(createHash('sha256').update(bytes).digest('hex'), '5cd8c1332226ea9c179883d2285c0d8b8cc593ae38f2645197364a7ddd9c83c1');
+});
+
+test('readSeoHistory pre-filters newer releases while keeping exact pre-v1.6.1 history', async () => {
+ const history = await readSeoHistory(process.cwd(), 'v1.6.1');
+ assert.deepEqual(history.map(r => r.revision), ['v1.6.0','v1.5.7','v1.5.6','v1.5.5','v1.5.4','v1.5.3','v1.5.2','v1.5.1','v1.5.0','v1.4.2.2','v1.4.2.1','v1.4.2','v1.4.1','v1.3.0']);
 });
