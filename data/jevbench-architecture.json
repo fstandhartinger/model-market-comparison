@@ -10508,6 +10508,146 @@
           "quant": "bf16"
         }
       },
+      "kroha-decision": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/d0rj/Kroha-decision/blob/268319a778a4c6685172e5b5e2a147f3a44b40ea/config.json",
+            "kind": "config.json",
+            "fact": "KrohaRoutedNormForCausalLM (model_type kroha_routed_norm, custom trust_remote_code decoder-only mixture-of-experts: 18 layers \u2014 10 full_attention and 8 linear_attention gdn1, hidden_size 512, intermediate_size 1,792, 8 attention and 2 KV heads, 8 experts with 2 active per token, expert_intermediate_size 352, vocab_size 69,650, max_position_embeddings 16,384, 71.7M parameters; evaluated via the author's published OpenVINO FP32 graph openvino/decision.xml + decision.bin with 8,192-token limit and 2\u201326 option limit)."
+          },
+          {
+            "url": "https://huggingface.co/d0rj/Kroha-decision/blob/268319a778a4c6685172e5b5e2a147f3a44b40ea/README.md",
+            "kind": "model-card",
+            "fact": "CC-BY-4.0 71.7M-parameter English/Russian decoder-only mixture-of-experts decision model by d0rj, fine-tuned from d0rj/Kroha-it-general (with KL distillation from t-tech/T-Decision-1-9B-FP8 on 9,538,981 of 10M examples); scores 2\u201326 lettered options in one forward pass with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "72M",
+          "quant": "fp32"
+        }
+      },
+      "airdecision-4b-v1.3": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.3/blob/ea2b969fa6841ee49394b7d9e404cbffb7ee4d8e/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text: 32 layers \u2014 24 linear_attention and 8 full_attention, hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, vision tower frozen and loaded but unused in text-only serving; BF16; Intern-Decision masked <decision> single-pass readout via author's serve.sh with 8,192-token limit, 62-option limit, temperature T = 0.97893069720783, and default commit policy on /v1/systemone)."
+          },
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.3/blob/ea2b969fa6841ee49394b7d9e404cbffb7ee4d8e/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 4B structured decision model by YellowPlus, fine-tune of unsloth/Qwen3.5-4B (Qwen/Qwen3.5-4B) using the Intern-Decision masked <decision> single-pass formulation; scores choice, yes/no and score questions with 0 output tokens, T = 0.97893069720783, and default yes/no commit policy (0.19/0.81) on /v1/systemone."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "uzhi-decide-9b-v2.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4/blob/dd15836b0497222dcb17be274544b110a83d7a05/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 4,096, intermediate_size 12,288, 32 layers \u2014 24 linear_attention and 8 full_attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 19.31 GB across 4 BF16 shards with 775 tensors including 333 untouched visual keys; served text-only with --language-model-only, BF16 weights and FP8 KV cache on stock vLLM 0.17.1)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4/blob/dd15836b0497222dcb17be274544b110a83d7a05/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-9B), LICENSE and uzhi_release_manifest.json describe Uzhi-Decide-9B-v2.4 as an Apache-2.0 9B BF16 decision post-training of Qwen/Qwen3.5-9B merged as a weight-soup checkpoint (0.75 * v2.2_a050 + 0.25 * v2.3_a055) with 8 latent registers and single-token logprob readout via UzhiDecideEngine."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "wps-decision-1-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json at tag v1.0 / default main (97b1eabd) declares Qwen3_5Model (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 4,096, intermediate_size 12,288, 32 layers \u2014 24 linear_attention and 8 full_attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 8.394B parameters with a 255-row FP32 option-code readout in readout.safetensors)."
+          },
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card at tag v1.0 (default main branch; license: apache-2.0, base_model: vllm-sr/d3-flash) and NOTICE describe wps-decision-1 v1.0 as an Apache-2.0 fine-tuned decision model based on vllm-sr/d3-flash (which builds on Qwen/Qwen3.5-9B), with architecture and D3Engine interface unchanged from d3-flash and score levels extended to 2-255."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "wps-decision-1-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/fe7acc7de60124085cc20e9102249f4b98851a76/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json at tag v1.1 (fe7acc7d) declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, hidden_size 4,096, intermediate_size 12,288, 32 layers \u2014 24 linear_attention and 8 full_attention with block attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 9.410B parameters; author loader casts the body to BF16 and keeps the 256-row lm_head readout in FP32)."
+          },
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/fe7acc7de60124085cc20e9102249f4b98851a76/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card at tag v1.1 (license: apache-2.0, base_model: Qwen/Qwen3.5-9B) describes wps-decision-1 v1.1 as a newer Apache-2.0 fine-tuned decision model based on Qwen/Qwen3.5-9B with LoRA merged into the backbone, distinct weights, prompt, block attention and custom modeling_wps_decision.py code (default main stays v1.0)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "reflexlm-18.9b-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/superjuzi/ReflexLM-18.9B-v1.0/blob/485a78fc7474ce80900726d96ab94dbf2b3bf68d/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (485a78fc) declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 5,120, intermediate_size 14,848, 48 layers \u2014 32 linear_attention and 16 full_attention, 24 attention and 4 KV heads, max_position_embeddings 262,144, no vision weights in the checkpoint) and reflexlm_calibration.json records 18.876B native parameters, zero-LoRA, temperature 1.0151."
+          },
+          {
+            "url": "https://huggingface.co/superjuzi/ReflexLM-18.9B-v1.0/blob/485a78fc7474ce80900726d96ab94dbf2b3bf68d/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: cc-by-nc-4.0, base_model: Qwen/Qwen3.8-27B) describes ReflexLM-18.9B-v1.0 as a standalone zero-LoRA 18.88B decision model pruned from Qwen/Qwen3.8-27B (64 layers, 26.90B text params -> 48 layers, SwiGLU width 14,848), returning calibrated option probabilities with 0 generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "18.9B",
+          "quant": "bf16"
+        }
+      },
+      "hdatf-decision-4b-ko-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/blob/6e413779f522ad77cdc3d5a6a12534b305d49f1c/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (6e413779) declares Qwen3_5Model (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 2,560, intermediate_size 9,216, 32 layers \u2014 24 linear_attention and 8 full_attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 4.539B parameters including unused vision encoder) with a 255-code readout and temperature 2.5324435034535404 in decision_config.json."
+          },
+          {
+            "url": "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/blob/6e413779f522ad77cdc3d5a6a12534b305d49f1c/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: newsbang/adjudex-4b-v7, languages: ko, en) describes hdatf-Decision-4B-ko-v1 by HDATF LabChin as a Korean-focused 4B decision model trained by merging the mean of three rank-16 LoRA adapters into newsbang/adjudex-4b-v7 (built on Qwen/Qwen3.5-4B), returning native option probabilities with 0 generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

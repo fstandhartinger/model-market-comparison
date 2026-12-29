@@ -6702,6 +6702,93 @@
           }
         ]
       },
+      "kroha-decision": {
+        "label": "d0rj/Kroha-it-general",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/d0rj/Kroha-decision/blob/268319a778a4c6685172e5b5e2a147f3a44b40ea/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: d0rj/Kroha-it-general, base_model_relation: finetune and license: cc-by-4.0; card states fine-tuned from Kroha-it-general for one epoch on 10M unique examples."
+          }
+        ]
+      },
+      "airdecision-4b-v1.3": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.3/blob/ea2b969fa6841ee49394b7d9e404cbffb7ee4d8e/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: unsloth/Qwen3.5-4B and license: apache-2.0; NOTICE attributes Qwen/Qwen3.5-4B (Copyright 2026 Alibaba Cloud) and InternLM/Intern-Decision, and unsloth/Qwen3.5-4B itself declares base_model: Qwen/Qwen3.5-4B."
+          }
+        ]
+      },
+      "uzhi-decide-9b-v2.4": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4/blob/dd15836b0497222dcb17be274544b110a83d7a05/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter and uzhi_release_manifest.json declare base_model: Qwen/Qwen3.5-9B and license: apache-2.0, merged as a BF16 weight soup (0.75 * v2.2_a050 + 0.25 * v2.3_a055)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4/blob/dd15836b0497222dcb17be274544b110a83d7a05/uzhi_release_manifest.json",
+            "title": "Pinned uzhi_release_manifest.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-9B, license: apache-2.0, soup_weights: {v2.2_a050: 0.75, v2.3_a055: 0.25}, 775 total keys (442 text keys blended, 333 visual keys untouched), all_finite: true, and 4 BF16 shards (19,306,311,000 bytes)."
+          }
+        ],
+        "note": "BF16 decision post-training of Qwen/Qwen3.5-9B (Apache-2.0) merged as a weight soup (0.75 * v2.2_a050 + 0.25 * v2.3_a055); since 29 Dec 2026 05:35 UTC Uzhi-AI/Uzhi-Decide-9B main (e911d38b) holds the same four weight shards, tokenizer and config while live v1.0 and v2.0 rows remain listed separately."
+      },
+      "wps-decision-1-v1.0": {
+        "label": "vllm-sr/d3-flash (Qwen/Qwen3.5-9B)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: vllm-sr/d3-flash and license: apache-2.0; NOTICE credits vllm-sr/d3-flash and Qwen/Qwen3.5-9B (both Apache-2.0)."
+          }
+        ],
+        "note": "Fine-tuned from vllm-sr/d3-flash on the Qwen/Qwen3.5-9B backbone (Apache-2.0, 8.394B parameters); v1.0 remains the repository's default main branch while v1.1 (listed separately) is a newer Qwen/Qwen3.5-9B fine-tune with different weights, prompts and inference code."
+      },
+      "wps-decision-1-v1.1": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/fe7acc7de60124085cc20e9102249f4b98851a76/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter at tag v1.1 declares base_model: Qwen/Qwen3.5-9B and license: apache-2.0, with LoRA merged into the Qwen/Qwen3.5-9B backbone."
+          }
+        ],
+        "note": "Newer release (tag v1.1) of Kingsoft-Office/wps-decision-1, fine-tuned directly from Qwen/Qwen3.5-9B (Apache-2.0, 9.410B parameters) with different weights, prompt and block-attention code from v1.0 (default main, listed separately)."
+      },
+      "reflexlm-18.9b-v1.0": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/superjuzi/ReflexLM-18.9B-v1.0/blob/485a78fc7474ce80900726d96ab94dbf2b3bf68d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: Qwen/Qwen3.8-27B and license: cc-by-nc-4.0 (derived from Apache-2.0 base; non-commercial due to research benchmark training splits)."
+          }
+        ],
+        "note": "Surgically pruned from Qwen/Qwen3.8-27B (64 layers, 26.90B text params -> 48 layers, 18.876B native params, zero-LoRA, CC-BY-NC-4.0)."
+      },
+      "hdatf-decision-4b-ko-v1": {
+        "label": "newsbang/adjudex-4b-v7 (Qwen/Qwen3.5-4B)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/blob/6e413779f522ad77cdc3d5a6a12534b305d49f1c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: newsbang/adjudex-4b-v7 and license: apache-2.0; decision_config.json records base_model: Qwen/Qwen3.5-4B and NOTICE credits Adjudex 4B v7 and Qwen3.5-4B (all Apache-2.0)."
+          }
+        ],
+        "note": "Korean-focused fine-tune of newsbang/adjudex-4b-v7 on the Qwen/Qwen3.5-4B backbone (Apache-2.0, 4.539B parameters including vision encoder; merged mean of three rank-16 LoRAs)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
