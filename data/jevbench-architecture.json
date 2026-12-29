@@ -10568,6 +10568,46 @@
           "quant": "bf16"
         }
       },
+      "wps-decision-1-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json at tag v1.0 / default main (97b1eabd) declares Qwen3_5Model (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 4,096, intermediate_size 12,288, 32 layers \u2014 24 linear_attention and 8 full_attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 8.394B parameters with a 255-row FP32 option-code readout in readout.safetensors)."
+          },
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card at tag v1.0 (default main branch; license: apache-2.0, base_model: vllm-sr/d3-flash) and NOTICE describe wps-decision-1 v1.0 as an Apache-2.0 fine-tuned decision model based on vllm-sr/d3-flash (which builds on Qwen/Qwen3.5-9B), with architecture and D3Engine interface unchanged from d3-flash and score levels extended to 2-255."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "wps-decision-1-v1.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/fe7acc7de60124085cc20e9102249f4b98851a76/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json at tag v1.1 (fe7acc7d) declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, hidden_size 4,096, intermediate_size 12,288, 32 layers \u2014 24 linear_attention and 8 full_attention with block attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 9.410B parameters; author loader casts the body to BF16 and keeps the 256-row lm_head readout in FP32)."
+          },
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/fe7acc7de60124085cc20e9102249f4b98851a76/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card at tag v1.1 (license: apache-2.0, base_model: Qwen/Qwen3.5-9B) describes wps-decision-1 v1.1 as a newer Apache-2.0 fine-tuned decision model based on Qwen/Qwen3.5-9B with LoRA merged into the backbone, distinct weights, prompt, block attention and custom modeling_wps_decision.py code (default main stays v1.0)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
