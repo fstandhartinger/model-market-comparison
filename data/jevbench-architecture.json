@@ -10668,6 +10668,26 @@
           "quant": "bf16"
         }
       },
+      "krit-decider": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SupraLabs/Krit-Decider/blob/29a724dcb8d5ff52aced0e0b384a4509f711dba1/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (29a724dc) declares Qwen3ForCausalLM (model_type qwen3, 16 full_attention layers, hidden_size 768, intermediate_size 2,688, 12 attention and 4 KV heads, head_dim 64, vocab_size 32,006, tie_word_embeddings true, YaRN RoPE factor 6.0 from 2,048 to max_position_embeddings 12,288, base SupraLabs/Supra2.5-Ultra-Base@e25d4954) with a Clef joint decision head (joint_head_config.json: hidden_size 768, width 512, 2 routing layers, 4 layers, 8 heads, feedforward 2,048; unsloth_decision_config.json: layout clef, max_len 12,288, temperature 1.0, fine_tuned true); 175,402,244 parameters total."
+          },
+          {
+            "url": "https://huggingface.co/SupraLabs/Krit-Decider/blob/29a724dcb8d5ff52aced0e0b384a4509f711dba1/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (title \"Krit-150M\", license: apache-2.0, language: en, base_model: SupraLabs/Supra2.5-Ultra-Base) describes Krit as SupraLabs' first-generation 175,402,244-parameter text-only System One decision model combining Supra2.5-Ultra-Base with a Clef joint decision head (12,288-token context, trained with Unsloth; weights and settings only, no bundled inference script)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "175M",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
