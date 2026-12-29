@@ -6811,6 +6811,18 @@
           }
         ]
       },
+      "tiny-decision-1.1b": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/AdelZakirov/tiny-decision-1.1b/blob/50e358fcb54c7f07122aa27e9bb948349a01f63a/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: GyrTech/saif-2b-r3 (itself derived from Qwen/Qwen3.5-2B; commit unnamed on card), base_model_relation: finetune and license: apache-2.0."
+          }
+        ],
+        "note": "Pruned and distilled from GyrTech/saif-2b-r3 (over Qwen/Qwen3.5-2B, 7 of 24 layers removed and vocabulary cut from 248,320 to 65,536 tokens), trained on answers from Saif 2B r3 and karpo-decision-31B."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
