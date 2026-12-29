@@ -10448,6 +10448,26 @@
           "quant": "bf16"
         }
       },
+      "rev-gen1-midi": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-midi/blob/e93227cde269621bb39401a0e268446502e40b25/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, 64 layers: 48 causal linear-attention and 16 full-attention, hidden_size 5,120, intermediate_size 17,408, 24 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true \u2014 tying lm_head to the trained input embedding matrix, 25,624,600,064 text parameters, 850 tensors: 400 BF16 linear, 450 FP32)."
+          },
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-midi/blob/e93227cde269621bb39401a0e268446502e40b25/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Delip Rao and Chris Callison-Burch (delip), fine-tuned from Qwen/Qwen3.5-27B for 600K examples on Clean Mirror V1; scores each answer option separately via logit(Yes) - logit(No) from the tied embedding using the author's rev_score.py with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
