@@ -1,0 +1,143 @@
+{
+  "artifact_id": "protocol-researchclawbench-40-tasks",
+  "rounds_used": 1,
+  "rows": {
+    "total": 1,
+    "accepted": [
+      "researchclawbench::40-tasks"
+    ],
+    "quarantined": []
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1",
+    "c2"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "rows_covered": 1
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 1,
+      "criteria_covered": 2,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.001358775,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-29T00-43-25-834Z/gauntlet/protocol-researchclawbench-40-tasks/producer-r1.json",
+      "output_sha256": "f04db6f27435f0d895e15c63565afe9d243eb326e882a016533810fbf70dd4da",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.18,
+        "context": 1048576,
+        "epoch_eci": 154.09,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 13110,
+        "completion_tokens": 3255,
+        "total_tokens": 16365,
+        "cost": 0.001358775,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0013725,
+          "upstream_inference_prompt_cost": 0.0007866,
+          "upstream_inference_completions_cost": 0.0005859
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3086,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.00063466425,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-29T00-43-25-834Z/gauntlet/protocol-researchclawbench-40-tasks/review-r1.json",
+      "output_sha256": "f824297a8978bc70d6dbb27748d3c757a1320963e5b29118b17f1aeddc19d7fd",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.25,
+        "context": 1048576,
+        "epoch_eci": 153.42,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 13512,
+        "completion_tokens": 1075,
+        "total_tokens": 14587,
+        "cost": 0.00063466425,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000641075,
+          "upstream_inference_prompt_cost": 0.0005067,
+          "upstream_inference_completions_cost": 0.000134375
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 656,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "source": "TensorX — tensorx.ai/pricing (first-party, public)",
   "region": "eu (Ireland)",
-  "collected_at": "2026-12-28",
+  "collected_at": "2026-12-29",
   "listing_url": "https://tensorx.ai/pricing/",
   "method": "scripts/fetch-tensorx-catalog.mjs: one GET of the server-rendered pricing table; columns located by header (Model Name, Context, Input Price, Cache Read, Output Price), native USD per 1M tokens; decision and embedding offers and rows without both token prices omitted; curated names kept by api_model_id or normalized slug tail; new slugs mapping=derived; rows no longer listed are dropped. EU-sovereign (Dublin HQ, EU regions, zero data retention). See tensorx.method.md.",
   "models": [
@@ -99,7 +99,7 @@
       "quantization": "fp8"
     }
   ],
-  "response_sha256": "a3ff3cc176271ca1e98b619ab462f487532dbff8055178862e8b117c45dd820b",
+  "response_sha256": "ffcb330e7e70fc40bf8b452c8b400b26abc7fac2f2a2592472f594c7b19ba722",
   "skipped": [
     "cloudflare/clef",
     "cloudflare/clef-2",

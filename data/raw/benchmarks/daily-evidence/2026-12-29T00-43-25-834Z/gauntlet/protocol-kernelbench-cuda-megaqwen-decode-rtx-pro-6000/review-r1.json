@@ -1,0 +1,39 @@
+{
+"artifact_id": "protocol-kernelbench-cuda-megaqwen-decode-rtx-pro-6000",
+"artifact_sha256": "281df10e55b53ee8409b58c066527c9940e0dcc645df63602f73a2c4c8533ee0",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["kernelbench-cuda-megaqwen-decode::rtx-pro-6000", "c1", "c2"],
+"errors_found": 3,
+"findings": [
+{
+"id": "f1",
+"severity": "major",
+"location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, scoring.notes — per_problem cross-check claims about problem 04",
+"evidence": "Notes state the published per_problem ranked list 'still holds' a muse/muse-spark-1.3 [ultra] cell on 04 (0.2056) and a reward_hack deepseek-claude/deepseek-v4-pro cell on 04, and that 'Opus 5 reaches 196.10% on 04'. Current leaderboard.json per_problem (Source 2) contains only 01, 02, 03 — no problem 04 — and SPEC.md (Source 3) says problem 04 was retired 2026-11-09 with the deck at three. Source 5's 0.2056 is a reward_hack 03_megaqwen_decode run (20261211 codex gpt-6.3-astra), not a problem-04 muse cell. The 196.10% Opus-5-on-04 figure appears in no source.",
+"repair": "Remove or clearly re-date the problem-04 cross-check claims as pre-retirement history; correct the 0.2056 attribution (it is the superseded codex/gpt-6.3-astra 03 run per Source 5 'excluded'); delete the unsourced 196.10% figure or replace with a sourced value."
+},
+{
+"id": "f2",
+"severity": "major",
+"location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, version_status / version",
+"evidence": "Row claims version_status 'published' with version 'rtx-pro-6000'. Per criterion c2, 'published' requires a maintainer-published release identifier that version copies. The full leaderboard.json (Source 2) publishes schema_version 1, environment 'v2_containerized', hardware.name and generated_from_summary tag 'v2' — no board release identifier; SPEC.md (Source 3) has only 'Last updated: 2026-11-09'. 'rtx-pro-6000' is the hardware identity, not a maintainer release identifier.",
+"repair": "Either cite a maintainer release identifier the version copies, or set version_status to 'snapshot' with a snapshot-<date> version reflecting the methodology observed on the capture date (2026-12-29)."
+},
+{
+"id": "f3",
+"severity": "minor",
+"location": "row kernelbench-cuda-megaqwen-decode::rtx-pro-6000, version_guard",
+"evidence": "version_guard says 'the problem must stay in the stated four-problem deck'. SPEC.md (Source 3) states the deck stays at three since 2026-11-09 and the current leaderboard serves exactly three problems (01, 02, 03).",
+"repair": "Change 'four-problem deck' to 'three-problem deck' (01, 02, 03)."
+}
+],
+"fixed": [],
+"uncertainties": [
+"Hash verification of the artifact file and per-row canonical sha256 (ff4983ac...) is owner-executed and could not be independently recomputed in this read-only review; row binding is taken from the supplied hashes.",
+"Metric/identity (c1) otherwise verified: metric 'peak_fraction of problem 03's own decode-only ceiling, geomean, stored ×100' matches SPEC.md's 03 rule (decode-only tok/s at ctx {2k,8k,32k,128k}, prefill untimed) and the site's rendering (Source 4: MegaQwen Decode Opus 5.6 19.2% = leaderboard 0.192 ×100); 'percent of roofline' unit and [0,null] range agree with the served scale (0.97–19.2 per Source 7). The count '36 served values' in Source 7 appears inconsistent with the >100 scored cells in Source 2, but per criteria it is admissible only for the unit/range judgment, which it supports; flagged here as an uncertainty, not a row error.",
+"c2 status 'active' is affirmatively supported by Source 6 (18 added peak_fraction values today). superseded_by null: no source names a successor board, so no contradiction.",
+"Whether any maintainer page outside the packet publishes a board release identifier cannot be ruled out from bounded excerpts; finding f2 is based on the complete leaderboard.json and SPEC.md provided."
+],
+"missing_evidence": []
+}
