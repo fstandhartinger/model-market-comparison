@@ -10648,6 +10648,26 @@
           "quant": "bf16"
         }
       },
+      "lion-4b-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SEAS-AI/LION-4B-V1.0/blob/bda48d9c4608336e94317832936bd79230874054/LION.json",
+            "kind": "repo-readme",
+            "fact": "Pinned LION.json (bda48d9c) declares passes: 2 over a Qwen3.5-4B text decoder (bfloat16, hidden_size 2,560, intermediate_size 9,216, 32 layers \u2014 24 linear_attention and 8 full_attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144) running zero-based layers 12 through 23 twice (44 layer passes per question) with learned gates, a 255-code bidirectional option readout, temperature 1.0, prompt_version pointer-joint-zh-v1, and 32,768-token limit."
+          },
+          {
+            "url": "https://huggingface.co/SEAS-AI/LION-4B-V1.0/blob/bda48d9c4608336e94317832936bd79230874054/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: Qwen/Qwen3.5-4B) describes LION-4B-V1.0 (Lightweight Input-to-Option Network) by SEAS-AI as a text decision model on the Qwen3.5-4B backbone with a compact 255-option readout and learned gates, running layers 12 through 23 twice in one forward pass and returning native option probabilities with 0 generated tokens (Apache-2.0 weights; MIT-licensed runtime notices in NOTICE.md)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
