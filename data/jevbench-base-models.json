@@ -6724,6 +6724,23 @@
           }
         ]
       },
+      "uzhi-decide-9b-v2.4": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4/blob/dd15836b0497222dcb17be274544b110a83d7a05/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter and uzhi_release_manifest.json declare base_model: Qwen/Qwen3.5-9B and license: apache-2.0, merged as a BF16 weight soup (0.75 * v2.2_a050 + 0.25 * v2.3_a055)."
+          },
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4/blob/dd15836b0497222dcb17be274544b110a83d7a05/uzhi_release_manifest.json",
+            "title": "Pinned uzhi_release_manifest.json at the measured revision",
+            "evidence": "Declares base_model: Qwen/Qwen3.5-9B, license: apache-2.0, soup_weights: {v2.2_a050: 0.75, v2.3_a055: 0.25}, 775 total keys (442 text keys blended, 333 visual keys untouched), all_finite: true, and 4 BF16 shards (19,306,311,000 bytes)."
+          }
+        ],
+        "note": "BF16 decision post-training of Qwen/Qwen3.5-9B (Apache-2.0) merged as a weight soup (0.75 * v2.2_a050 + 0.25 * v2.3_a055); since 29 Dec 2026 05:35 UTC Uzhi-AI/Uzhi-Decide-9B main (e911d38b) holds the same four weight shards, tokenizer and config while live v1.0 and v2.0 rows remain listed separately."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
