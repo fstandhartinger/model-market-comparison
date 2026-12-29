@@ -10308,6 +10308,106 @@
           "quant": "int8"
         }
       },
+      "colibri-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/betitanx/Colibri-2B/blob/0c32a460b3099116986ed65848e9478b0a60f304/qwen-base/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text, 24 layers: 18 causal linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, 8 attention and 2 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tied word embeddings; loaded via AutoModelForCausalLM with 320 text-backbone tensors plus 192 r=16 LoRA tensors = 512 BF16 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/betitanx/Colibri-2B/blob/0c32a460b3099116986ed65848e9478b0a60f304/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Artinos (betitanx) for English and Brazilian Portuguese: r=16 LoRA adapter on frozen Qwen/Qwen3.5-2B (bundled in qwen-base/) reading vocabulary-letter probabilities in one forward pass with no generated text; served via the author's decide.py."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "colibri-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/betitanx/Colibri-4B/blob/f6eae3d9a89f00ae368f547206764dd450953be3/qwen-base/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text, 32 layers: 24 causal linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tied word embeddings; loaded via AutoModelForImageTextToText with 723 Qwen BF16 tensors, 400 r=16 LoRA BF16 tensors, and 123 FP32 trained Clef-head tensors = 1,246 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/betitanx/Colibri-4B/blob/f6eae3d9a89f00ae368f547206764dd450953be3/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Artinos (betitanx) for English and Brazilian Portuguese: r=16 LoRA adapter on frozen Qwen/Qwen3.5-4B (bundled in qwen-base/) with a trained Clef-style joint readout head (incorporating Cloudflare Clef and the input contract from Artinos' Nadia 1.5 Large) scoring options in one pass with no generated text; served via the author's decide.py."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "rev-gen1-nano": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-nano/blob/00ea61f5152600273a0328ff887e6ea144cbad5d/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, 24 layers: 18 causal linear-attention and 6 full-attention, hidden_size 1,024, intermediate_size 3,584, 8 attention and 2 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, 752,393,024 text parameters, 320 (150 BF16 linear, 170 FP32) tensors)."
+          },
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-nano/blob/00ea61f5152600273a0328ff887e6ea144cbad5d/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Delip Rao and Chris Callison-Burch (delip), fine-tuned from Qwen/Qwen3.5-0.8B for 600K examples on Clean Mirror V1; scores each answer option separately via logit(Yes) - logit(No) from the tied embedding using the author's rev_score.py with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "bf16"
+        }
+      },
+      "rev-gen1-micro": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-micro/blob/3d50d22c9fb8f7cfb005090ab528d6f0ddf78053/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, 24 layers: 18 causal linear-attention and 6 full-attention, hidden_size 2,048, intermediate_size 6,144, 8 attention and 2 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, 1,881,825,088 text parameters, 320 (150 BF16 linear, 170 FP32) tensors)."
+          },
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-micro/blob/3d50d22c9fb8f7cfb005090ab528d6f0ddf78053/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Delip Rao and Chris Callison-Burch (delip), fine-tuned from Qwen/Qwen3.5-2B for 600K examples on Clean Mirror V1; scores each answer option separately via logit(Yes) - logit(No) from the tied embedding using the author's rev_score.py with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "rev-gen1-mini": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-mini/blob/66cb9dc753b9c39d2638080cbaf02db8b8f18b41/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForCausalLM (model_type qwen3_5_text, 32 layers: 24 causal linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, 4,205,751,296 text parameters, 426 (200 BF16 linear, 226 FP32) tensors)."
+          },
+          {
+            "url": "https://huggingface.co/delip/Rev-gen1-mini/blob/66cb9dc753b9c39d2638080cbaf02db8b8f18b41/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Delip Rao and Chris Callison-Burch (delip), fine-tuned from Qwen/Qwen3.5-4B for 600K examples on Clean Mirror V1; scores each answer option separately via logit(Yes) - logit(No) from the tied embedding using the author's rev_score.py with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
