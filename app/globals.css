@@ -94,7 +94,7 @@ button:disabled, select:disabled { cursor: not-allowed; opacity: .55; }
 ::-webkit-scrollbar { height: 10px; width: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--control-border); border-radius: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-.card, .bh-panel { background: var(--surface); border: 1px solid rgb(var(--line)); border-radius: 14px; }
+.card, .bh-panel { background: var(--surface); border: 1px solid rgb(var(--line)); border-radius: 14px; min-width: 0; overflow-wrap: break-word; }
 .tabular { font-variant-numeric: tabular-nums; }
 .bh-muted, .text-gray-400, .text-gray-500, .text-gray-600 { color: var(--muted); }
 .text-gray-100, .text-gray-200, .text-gray-300 { color: var(--text); }
@@ -835,7 +835,7 @@ html[data-bh-use-model-open] .bh-jev-cap-tip { display: none !important; }
 .bh-jev-cta-main { min-width: 0; flex: 1 1 320px; }
 .bh-jev-cta-btn { min-height: 32px; padding: 0 12px; font-size: 12px; }
 /* Shared capability ranking styles keep repeated utility classes out of each row. */
-.bh-jevc-layout { @apply grid grid-cols-[1.25rem_minmax(3.5rem,1fr)_2.35rem_2.35rem_2.7rem_4rem] gap-x-1 sm:grid-cols-[1.6rem_12rem_minmax(5rem,1fr)_7rem_5.7rem_6.3rem_6.5rem] sm:gap-x-2; }
+.bh-jevc-layout { @apply grid grid-cols-[1.25rem_minmax(3.5rem,1fr)_2.35rem_2.35rem_2.7rem_4rem] gap-x-1 sm:grid-cols-[1.5rem_10rem_minmax(4rem,1fr)_5.2rem_4.5rem_5rem_5.5rem] sm:gap-x-2 lg:grid-cols-[1.6rem_12rem_minmax(5rem,1fr)_7rem_5.7rem_6.3rem_6.5rem]; }
 .bh-jevc-info { @apply relative ml-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-accent before:absolute focus:outline focus:outline-2; }
 .bh-jevc-ratio { @apply flex h-[9px] items-center gap-1; }
 .bh-jevc-ratio-label { @apply w-2.5 shrink-0 text-center text-[9px] leading-[9px]; }
