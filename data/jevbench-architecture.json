@@ -10728,6 +10728,26 @@
           "quant": "bf16"
         }
       },
+      "cyberhound-4b-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/WellDunDun/cyberhound-4b-v1/blob/a4a336c80e964f3d3610146cdb970c50a7567e13/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json and decider_config.json (a4a336c8) declare Qwen3_5ForConditionalGeneration (4.54B total parameters, BF16; text backbone Qwen3.5-4B: 32 layers \u2014 24 linear_attention and 8 full_attention, hidden_size 2,560, intermediate_size 9,216, 16 attention / 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144; 24-layer qwen3_5_vision encoder loaded and unused on text-only calls) with reader cerno-vl, bidirectional full-attention mask (attention: bidir), prompt_format qwen35_qhbc_empty_think_v1, untied 255x2,560 readout.safetensors head, temperatures 0.9 (2 options / 3\u201310 options) and 1.114 (>10 options), and author 65,536-token prompt limit (max_prompt_tokens)."
+          },
+          {
+            "url": "https://huggingface.co/WellDunDun/cyberhound-4b-v1/blob/a4a336c80e964f3d3610146cdb970c50a7567e13/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: [Qwen/Qwen3.5-4B, apertixai/cerno-vl-4b-v1.0]) describes CyberHound-4B v1 by WellDunDun as an open-weight 4.54B Apache-2.0 multimodal (Text + Vision) System One cybersecurity decision model further trained from apertixai/cerno-vl-4b-v1.0 (Qwen/Qwen3.5-4B) via top-16-layer Rank-32 LoRA soft-target distillation from CyberHound-Inkling-v1 (unlinked teacher trained on thinkingmachines/Inkling-2-Mini), merged into single-shard BF16 weights with untied 255-way readout.safetensors."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
