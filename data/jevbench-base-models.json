@@ -6741,6 +6741,30 @@
         ],
         "note": "BF16 decision post-training of Qwen/Qwen3.5-9B (Apache-2.0) merged as a weight soup (0.75 * v2.2_a050 + 0.25 * v2.3_a055); since 29 Dec 2026 05:35 UTC Uzhi-AI/Uzhi-Decide-9B main (e911d38b) holds the same four weight shards, tokenizer and config while live v1.0 and v2.0 rows remain listed separately."
       },
+      "wps-decision-1-v1.0": {
+        "label": "vllm-sr/d3-flash (Qwen/Qwen3.5-9B)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/97b1eabd737fb63a0d053305f41f9a17d4c3c1dc/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: vllm-sr/d3-flash and license: apache-2.0; NOTICE credits vllm-sr/d3-flash and Qwen/Qwen3.5-9B (both Apache-2.0)."
+          }
+        ],
+        "note": "Fine-tuned from vllm-sr/d3-flash on the Qwen/Qwen3.5-9B backbone (Apache-2.0, 8.394B parameters); v1.0 remains the repository's default main branch while v1.1 (listed separately) is a newer Qwen/Qwen3.5-9B fine-tune with different weights, prompts and inference code."
+      },
+      "wps-decision-1-v1.1": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Kingsoft-Office/wps-decision-1/blob/fe7acc7de60124085cc20e9102249f4b98851a76/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter at tag v1.1 declares base_model: Qwen/Qwen3.5-9B and license: apache-2.0, with LoRA merged into the Qwen/Qwen3.5-9B backbone."
+          }
+        ],
+        "note": "Newer release (tag v1.1) of Kingsoft-Office/wps-decision-1, fine-tuned directly from Qwen/Qwen3.5-9B (Apache-2.0, 9.410B parameters) with different weights, prompt and block-attention code from v1.0 (default main, listed separately)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
