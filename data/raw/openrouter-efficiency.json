@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-29T00:57:22.350Z",
+  "collected_at": "2026-12-29T05:49:57.516Z",
   "models": {
     "moonshotai/kimi-k3": {
       "or_model_id": "moonshotai/kimi-k3",
@@ -5383,73 +5383,17 @@
       "endpoints": [
         {
           "or_model_id": "anthropic/claude-sonnet-4.5",
-          "endpoint_tag": "claude-on-aws",
-          "provider": "Claude Platform on AWS",
-          "endpoint_id": "6544ac65-5419-4b89-b883-a73fd1f70e2a",
-          "cache_read_per_1m": 0.3,
-          "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.5155631612140481,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Claude Platform on AWS",
-          "source_provider_slug": "claude-on-aws",
-          "total_tokens": 167619096
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-4.5",
-          "endpoint_tag": "azure/global",
-          "provider": "Azure",
-          "endpoint_id": "63eb7cf5-99b7-429b-a7e3-1b2fab706208",
-          "cache_read_per_1m": 0.3,
-          "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.011766724435134414,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Azure",
-          "source_provider_slug": "azure",
-          "total_tokens": 2494202
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-4.5",
           "endpoint_tag": "amazon-bedrock",
           "provider": "Amazon Bedrock",
           "endpoint_id": "d8bee848-f020-454a-b2be-4a7ce868f99f",
           "cache_read_per_1m": 0.3,
           "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.3273313613827007,
+          "cache_hit_rate": 0.4243259729649745,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Amazon Bedrock (2)",
           "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 1524895636
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-4.5",
-          "endpoint_tag": "anthropic",
-          "provider": "Anthropic",
-          "endpoint_id": "f2e829ec-4a2c-45c4-9657-fd5998271267",
-          "cache_read_per_1m": 0.3,
-          "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.2316600042482937,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Anthropic",
-          "source_provider_slug": "anthropic",
-          "total_tokens": 339282598
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-4.5",
-          "endpoint_tag": "google-vertex/global",
-          "provider": "Google",
-          "endpoint_id": "3a2c65ff-b039-4459-804a-9aafcb4d693c",
-          "cache_read_per_1m": 0.3,
-          "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.12169017491300167,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (Global)",
-          "source_provider_slug": "google-vertex",
-          "total_tokens": 21986805
+          "total_tokens": 1409710521
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.5",
@@ -5458,108 +5402,97 @@
           "endpoint_id": "ba1b74b0-6c1b-4a2d-b615-a070cd457656",
           "cache_read_per_1m": 0.33,
           "cache_write_per_1m": 4.125,
-          "cache_hit_rate": 0.8998467832516128,
+          "cache_hit_rate": 0.2693000663329347,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Amazon Bedrock (1)",
           "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 1390079
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-4.5",
-          "endpoint_tag": "google-vertex/us-east5",
-          "provider": "Google",
-          "endpoint_id": "83c3ce47-c679-4cb1-9e21-a5defad78b61",
-          "cache_read_per_1m": 0.33,
-          "cache_write_per_1m": 4.125,
-          "cache_hit_rate": null,
-          "cache_status": "not_in_effective_pricing",
-          "cache_note": "The provider table statistics publish latency/throughput/uptime; no verified endpoint cache-hit observation in this payload."
+          "total_tokens": 3230510
         }
       ],
       "usage": {
         "status": "available",
         "daily": [
           {
-            "date": "2026-09-13",
-            "total_prompt_tokens": 8694294904,
-            "total_completion_tokens": 360049075,
-            "count": 907298
+            "date": "2026-12-28",
+            "total_prompt_tokens": 5785500556,
+            "total_completion_tokens": 254914389,
+            "count": 790018
           },
           {
-            "date": "2026-09-12",
-            "total_prompt_tokens": 8329406677,
-            "total_completion_tokens": 346873164,
-            "count": 925676
+            "date": "2026-12-27",
+            "total_prompt_tokens": 5346925742,
+            "total_completion_tokens": 232016226,
+            "count": 733047
           },
           {
-            "date": "2026-09-11",
-            "total_prompt_tokens": 43566734349,
-            "total_completion_tokens": 2024361149,
-            "count": 4048361
+            "date": "2026-12-26",
+            "total_prompt_tokens": 4463990284,
+            "total_completion_tokens": 204635323,
+            "count": 639118
           },
           {
-            "date": "2026-09-10",
-            "total_prompt_tokens": 13264616480,
-            "total_completion_tokens": 570990328,
-            "count": 1540612
+            "date": "2026-12-25",
+            "total_prompt_tokens": 4130813011,
+            "total_completion_tokens": 201220667,
+            "count": 627531
           },
           {
-            "date": "2026-09-09",
-            "total_prompt_tokens": 12481728489,
-            "total_completion_tokens": 522599025,
-            "count": 1168671
+            "date": "2026-12-24",
+            "total_prompt_tokens": 4569315078,
+            "total_completion_tokens": 228102578,
+            "count": 705350
           },
           {
-            "date": "2026-09-08",
-            "total_prompt_tokens": 11441998055,
-            "total_completion_tokens": 501623459,
-            "count": 1142499
+            "date": "2026-12-23",
+            "total_prompt_tokens": 5723171399,
+            "total_completion_tokens": 262982397,
+            "count": 824252
           },
           {
-            "date": "2026-09-07",
-            "total_prompt_tokens": 10620605419,
-            "total_completion_tokens": 445423002,
-            "count": 982702
+            "date": "2026-12-22",
+            "total_prompt_tokens": 5759171330,
+            "total_completion_tokens": 272368717,
+            "count": 802890
           }
         ],
-        "total_prompt_tokens": 108399384373,
-        "total_completion_tokens": 4771919202,
-        "total_requests": 10715819,
-        "input_output_ratio": 22.716098027721802
+        "total_prompt_tokens": 35778887400,
+        "total_completion_tokens": 1656240297,
+        "total_requests": 5122206,
+        "input_output_ratio": 21.60247366569176
       },
-      "source_updated_at": "2026-09-14T05:13:06.363Z",
+      "source_updated_at": "2026-12-29T05:49:48.073Z",
       "window": {
-        "start_date": "2026-09-07",
-        "end_date": "2026-09-13"
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-28"
       },
       "provenance": {
         "source": "OpenRouter model-page usage",
         "url": "https://openrouter.ai/anthropic/claude-sonnet-4.5",
-        "collected_at": "2026-09-14T05:14:29.821Z",
+        "collected_at": "2026-12-29T05:50:04.493Z",
         "basis": "measured"
       },
-      "response_sha256": "6ac59e60ec7d6d8cd97553f52821d0fd1888854d9e88140f29eebf9e0711b5d6",
+      "response_sha256": "69b0fc04b510257db2e7fc6196795a7569adc4bdc0abc4711f0461f4b5f8ab7c",
       "cache": {
         "unjoined": [],
-        "returned_summaries": 6,
+        "returned_summaries": 2,
         "summary_window": null,
         "chart_date_range": {
-          "first": "2026-09-07 00:00:00",
-          "last": "2026-09-14 00:00:00"
+          "first": "2026-12-22 00:00:00",
+          "last": "2026-12-29 00:00:00"
         },
         "provenance": {
           "source": "OpenRouter effective pricing statistics",
           "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=anthropic%2Fclaude-4.5-sonnet-20250929&variant=standard&shape=v7",
-          "collected_at": "2026-09-14T05:14:32.091Z",
+          "collected_at": "2026-12-29T05:50:06.951Z",
           "basis": "measured"
         },
-        "response_sha256": "6485c631de6301325bff335537a28dbf9567b01bed0b2affc3fbbefef18b567d"
+        "response_sha256": "3c6fb872949d8d7f6175baee877697c24efc03eadaf96fec1b96e2763b234eac"
       },
       "cache_attempt": {
         "source": "OpenRouter effective pricing statistics",
         "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=anthropic%2Fclaude-4.5-sonnet-20250929&variant=standard&shape=v7",
-        "collected_at": "2026-09-14T05:14:32.091Z",
+        "collected_at": "2026-12-29T05:50:06.951Z",
         "basis": "measured",
         "status": "available"
       }
@@ -5571,31 +5504,31 @@
       "endpoints": [
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
+          "endpoint_tag": "amazon-bedrock/global",
+          "provider": "Amazon Bedrock",
+          "endpoint_id": "83d802cb-44f2-45a0-a9d5-cb9bf79777c8",
+          "cache_read_per_1m": 0.3,
+          "cache_write_per_1m": 3.75,
+          "cache_hit_rate": 0.8287094451312113,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Amazon Bedrock (3)",
+          "source_provider_slug": "amazon-bedrock",
+          "total_tokens": 2212109839
+        },
+        {
+          "or_model_id": "anthropic/claude-sonnet-4.6",
           "endpoint_tag": "claude-on-aws",
           "provider": "Claude Platform on AWS",
           "endpoint_id": "3ad4538c-bdd2-4161-86d8-8350c2bb8efa",
           "cache_read_per_1m": 0.3,
           "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.6377834824132905,
+          "cache_hit_rate": 0.7830053118114427,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Claude Platform on AWS",
           "source_provider_slug": "claude-on-aws",
-          "total_tokens": 6261533082
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-4.6",
-          "endpoint_tag": "azure/global",
-          "provider": "Azure",
-          "endpoint_id": "d913caa4-4687-4819-bdb3-4c62cba9a325",
-          "cache_read_per_1m": 0.3,
-          "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.5379106497087135,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Azure",
-          "source_provider_slug": "azure",
-          "total_tokens": 7827337
+          "total_tokens": 3356515466
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
@@ -5604,26 +5537,26 @@
           "endpoint_id": "6d408764-7dd7-4626-bb87-a6cc1589bc86",
           "cache_read_per_1m": 0.3,
           "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.48133137533233744,
+          "cache_hit_rate": 0.5918991404072816,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Anthropic",
           "source_provider_slug": "anthropic",
-          "total_tokens": 2440407293
+          "total_tokens": 774202707
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
-          "endpoint_tag": "amazon-bedrock/global",
-          "provider": "Amazon Bedrock",
-          "endpoint_id": "83d802cb-44f2-45a0-a9d5-cb9bf79777c8",
+          "endpoint_tag": "azure/global",
+          "provider": "Azure",
+          "endpoint_id": "d913caa4-4687-4819-bdb3-4c62cba9a325",
           "cache_read_per_1m": 0.3,
           "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.7474241451197172,
+          "cache_hit_rate": 0.16840853800427324,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Amazon Bedrock (Global)",
-          "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 5134436159
+          "source_provider_name": "Azure",
+          "source_provider_slug": "azure",
+          "total_tokens": 1260054
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
@@ -5632,12 +5565,12 @@
           "endpoint_id": "f69cbc53-394a-440b-bc6e-d9a7952ad44e",
           "cache_read_per_1m": 0.3,
           "cache_write_per_1m": 3.75,
-          "cache_hit_rate": 0.7786443335497786,
+          "cache_hit_rate": 0.5416586221451005,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (Global)",
+          "source_provider_name": "Google Vertex (3)",
           "source_provider_slug": "google-vertex",
-          "total_tokens": 630042424
+          "total_tokens": 36883521
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
@@ -5646,12 +5579,12 @@
           "endpoint_id": "7ab8c256-8b13-48d5-934c-1e98b1a9b17e",
           "cache_read_per_1m": 0.33,
           "cache_write_per_1m": 4.125,
-          "cache_hit_rate": 0,
+          "cache_hit_rate": 0.6791240936644366,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Amazon Bedrock (2)",
           "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 1771444
+          "total_tokens": 945809
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
@@ -5660,12 +5593,12 @@
           "endpoint_id": "6450da7b-3556-4987-a859-f837c9fd5bd1",
           "cache_read_per_1m": 0.33,
           "cache_write_per_1m": 4.125,
-          "cache_hit_rate": 0,
+          "cache_hit_rate": 0.30379339037238823,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Amazon Bedrock (1)",
           "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 58347
+          "total_tokens": 7084737
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
@@ -5674,12 +5607,12 @@
           "endpoint_id": "7d0c3c85-dc14-40c7-8153-999dae5232d9",
           "cache_read_per_1m": 0.33,
           "cache_write_per_1m": 4.125,
-          "cache_hit_rate": 0,
+          "cache_hit_rate": 0.8902027242565278,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (Europe)",
+          "source_provider_name": "Google Vertex (2)",
           "source_provider_slug": "google-vertex",
-          "total_tokens": 27670
+          "total_tokens": 35742778
         },
         {
           "or_model_id": "anthropic/claude-sonnet-4.6",
@@ -5691,94 +5624,94 @@
           "cache_hit_rate": 0,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (US)",
+          "source_provider_name": "Google Vertex (1)",
           "source_provider_slug": "google-vertex",
-          "total_tokens": 66691
+          "total_tokens": 640851
         }
       ],
       "usage": {
         "status": "available",
         "daily": [
           {
-            "date": "2026-09-13",
-            "total_prompt_tokens": 34124252659,
-            "total_completion_tokens": 1041283760,
-            "count": 2080428
+            "date": "2026-12-28",
+            "total_prompt_tokens": 24254071243,
+            "total_completion_tokens": 1113797895,
+            "count": 1739266
           },
           {
-            "date": "2026-09-12",
-            "total_prompt_tokens": 34188573680,
-            "total_completion_tokens": 1095015892,
-            "count": 2122699
+            "date": "2026-12-27",
+            "total_prompt_tokens": 20058980390,
+            "total_completion_tokens": 479398327,
+            "count": 1251107
           },
           {
-            "date": "2026-09-11",
-            "total_prompt_tokens": 66239484334,
-            "total_completion_tokens": 1962623216,
-            "count": 3799912
+            "date": "2026-12-26",
+            "total_prompt_tokens": 9174032590,
+            "total_completion_tokens": 388734465,
+            "count": 1020934
           },
           {
-            "date": "2026-09-10",
-            "total_prompt_tokens": 62561009365,
-            "total_completion_tokens": 1822329745,
-            "count": 3659619
+            "date": "2026-12-25",
+            "total_prompt_tokens": 11090801188,
+            "total_completion_tokens": 453098105,
+            "count": 1191187
           },
           {
-            "date": "2026-09-09",
-            "total_prompt_tokens": 84043408669,
-            "total_completion_tokens": 1947496825,
-            "count": 3801886
+            "date": "2026-12-24",
+            "total_prompt_tokens": 12498964922,
+            "total_completion_tokens": 528236914,
+            "count": 1372243
           },
           {
-            "date": "2026-09-08",
-            "total_prompt_tokens": 172327083928,
-            "total_completion_tokens": 2631509100,
-            "count": 5075129
+            "date": "2026-12-23",
+            "total_prompt_tokens": 19316945182,
+            "total_completion_tokens": 691952083,
+            "count": 1721401
           },
           {
-            "date": "2026-09-07",
-            "total_prompt_tokens": 232134465018,
-            "total_completion_tokens": 3232888703,
-            "count": 6034662
+            "date": "2026-12-22",
+            "total_prompt_tokens": 17989256711,
+            "total_completion_tokens": 799287121,
+            "count": 1579496
           }
         ],
-        "total_prompt_tokens": 685618277653,
-        "total_completion_tokens": 13733147241,
-        "total_requests": 26574335,
-        "input_output_ratio": 49.92433748952332
+        "total_prompt_tokens": 114383052226,
+        "total_completion_tokens": 4454504910,
+        "total_requests": 9875634,
+        "input_output_ratio": 25.678061768260573
       },
-      "source_updated_at": "2026-09-14T05:13:22.203Z",
+      "source_updated_at": "2026-12-29T05:49:44.648Z",
       "window": {
-        "start_date": "2026-09-07",
-        "end_date": "2026-09-13"
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-28"
       },
       "provenance": {
         "source": "OpenRouter model-page usage",
         "url": "https://openrouter.ai/anthropic/claude-sonnet-4.6",
-        "collected_at": "2026-09-14T05:14:34.095Z",
+        "collected_at": "2026-12-29T05:50:08.956Z",
         "basis": "measured"
       },
-      "response_sha256": "e5c277497407fce149205f2a624a0a5b25814f60dc8f34487b7f835a24058f79",
+      "response_sha256": "6d2375aed4ab7ba9b54457975f10f02d00b6c2ef60c5edf2cca9e84c3a616333",
       "cache": {
         "unjoined": [],
         "returned_summaries": 9,
         "summary_window": null,
         "chart_date_range": {
-          "first": "2026-09-07 00:00:00",
-          "last": "2026-09-14 00:00:00"
+          "first": "2026-12-22 00:00:00",
+          "last": "2026-12-29 00:00:00"
         },
         "provenance": {
           "source": "OpenRouter effective pricing statistics",
           "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=anthropic%2Fclaude-4.6-sonnet-20260217&variant=standard&shape=v7",
-          "collected_at": "2026-09-14T05:14:36.456Z",
+          "collected_at": "2026-12-29T05:50:11.311Z",
           "basis": "measured"
         },
-        "response_sha256": "368ddeccbf0d86a8bf61f88e5119c83a41f4ebe181ed554eb2db2933b963d34d"
+        "response_sha256": "9489f02542ccad934dcbfbf9c7ffbd0aa214fd263877ac3554826dea3961f06e"
       },
       "cache_attempt": {
         "source": "OpenRouter effective pricing statistics",
         "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=anthropic%2Fclaude-4.6-sonnet-20260217&variant=standard&shape=v7",
-        "collected_at": "2026-09-14T05:14:36.456Z",
+        "collected_at": "2026-12-29T05:50:11.311Z",
         "basis": "measured",
         "status": "available"
       }
@@ -5790,59 +5723,17 @@
       "endpoints": [
         {
           "or_model_id": "anthropic/claude-sonnet-5",
-          "endpoint_tag": "claude-on-aws",
-          "provider": "Claude Platform on AWS",
-          "endpoint_id": "271b132a-a9c4-44ba-aee8-2da96cd1a0a5",
+          "endpoint_tag": "anthropic",
+          "provider": "Anthropic",
+          "endpoint_id": "0a2a206f-95f6-4173-9475-fe65a9a36171",
           "cache_read_per_1m": 0.19999999999999998,
           "cache_write_per_1m": 2.5,
-          "cache_hit_rate": 0.7523209462803839,
+          "cache_hit_rate": 0.7475651641064531,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Claude Platform on AWS",
-          "source_provider_slug": "claude-on-aws",
-          "total_tokens": 14183766377
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-5",
-          "endpoint_tag": "azure/us",
-          "provider": "Azure",
-          "endpoint_id": "a6443a42-73a4-48c3-baa1-c8174e63a991",
-          "cache_read_per_1m": 0.19999999999999998,
-          "cache_write_per_1m": 2.5,
-          "cache_hit_rate": 0.3439070412027321,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Azure (US)",
-          "source_provider_slug": "azure",
-          "total_tokens": 221205213
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-5",
-          "endpoint_tag": "azure/global",
-          "provider": "Azure",
-          "endpoint_id": "49b62192-00ff-489b-8e96-11e59f89e6bd",
-          "cache_read_per_1m": 0.19999999999999998,
-          "cache_write_per_1m": 2.5,
-          "cache_hit_rate": 0.8368818069972522,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Azure",
-          "source_provider_slug": "azure",
-          "total_tokens": 318758127
-        },
-        {
-          "or_model_id": "anthropic/claude-sonnet-5",
-          "endpoint_tag": "google-vertex/global",
-          "provider": "Google",
-          "endpoint_id": "726c3113-e360-4b1d-9a85-48fc70e57bf8",
-          "cache_read_per_1m": 0.19999999999999998,
-          "cache_write_per_1m": 2.5,
-          "cache_hit_rate": 0.9450947583674495,
-          "cache_status": "available",
-          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (Global)",
-          "source_provider_slug": "google-vertex",
-          "total_tokens": 5450981904
+          "source_provider_name": "Anthropic",
+          "source_provider_slug": "anthropic",
+          "total_tokens": 1068816662
         },
         {
           "or_model_id": "anthropic/claude-sonnet-5",
@@ -5851,26 +5742,54 @@
           "endpoint_id": "d8902adb-b8a3-47fb-918d-788daf9ebd89",
           "cache_read_per_1m": 0.19999999999999998,
           "cache_write_per_1m": 2.5,
-          "cache_hit_rate": 0.7500192292471102,
+          "cache_hit_rate": 0.8892324788054964,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Amazon Bedrock (Global)",
+          "source_provider_name": "Amazon Bedrock (3)",
           "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 4674493373
+          "total_tokens": 1846940407
         },
         {
           "or_model_id": "anthropic/claude-sonnet-5",
-          "endpoint_tag": "anthropic",
-          "provider": "Anthropic",
-          "endpoint_id": "0a2a206f-95f6-4173-9475-fe65a9a36171",
+          "endpoint_tag": "claude-on-aws",
+          "provider": "Claude Platform on AWS",
+          "endpoint_id": "271b132a-a9c4-44ba-aee8-2da96cd1a0a5",
           "cache_read_per_1m": 0.19999999999999998,
           "cache_write_per_1m": 2.5,
-          "cache_hit_rate": 0.8774982078833634,
+          "cache_hit_rate": 0.6510816075591427,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Anthropic",
-          "source_provider_slug": "anthropic",
-          "total_tokens": 8626218118
+          "source_provider_name": "Claude Platform on AWS",
+          "source_provider_slug": "claude-on-aws",
+          "total_tokens": 2282823758
+        },
+        {
+          "or_model_id": "anthropic/claude-sonnet-5",
+          "endpoint_tag": "azure/global",
+          "provider": "Azure",
+          "endpoint_id": "49b62192-00ff-489b-8e96-11e59f89e6bd",
+          "cache_read_per_1m": 0.19999999999999998,
+          "cache_write_per_1m": 2.5,
+          "cache_hit_rate": 0.08483238076525217,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Azure (1)",
+          "source_provider_slug": "azure",
+          "total_tokens": 9187271
+        },
+        {
+          "or_model_id": "anthropic/claude-sonnet-5",
+          "endpoint_tag": "google-vertex/global",
+          "provider": "Google",
+          "endpoint_id": "726c3113-e360-4b1d-9a85-48fc70e57bf8",
+          "cache_read_per_1m": 0.19999999999999998,
+          "cache_write_per_1m": 2.5,
+          "cache_hit_rate": 0.9076144930595514,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Google Vertex (2)",
+          "source_provider_slug": "google-vertex",
+          "total_tokens": 698415516
         },
         {
           "or_model_id": "anthropic/claude-sonnet-5",
@@ -5879,9 +5798,26 @@
           "endpoint_id": "52a002e2-5b09-40a3-8089-0fe339496d54",
           "cache_read_per_1m": 0.22,
           "cache_write_per_1m": 2.75,
-          "cache_hit_rate": null,
-          "cache_status": "not_in_effective_pricing",
-          "cache_note": "The provider table statistics publish latency/throughput/uptime; no verified endpoint cache-hit observation in this payload."
+          "cache_hit_rate": 0.9573777471450569,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Amazon Bedrock (1)",
+          "source_provider_slug": "amazon-bedrock",
+          "total_tokens": 284303852
+        },
+        {
+          "or_model_id": "anthropic/claude-sonnet-5",
+          "endpoint_tag": "azure/us",
+          "provider": "Azure",
+          "endpoint_id": "a6443a42-73a4-48c3-baa1-c8174e63a991",
+          "cache_read_per_1m": 0.22,
+          "cache_write_per_1m": 2.75,
+          "cache_hit_rate": 0.6414283180115409,
+          "cache_status": "available",
+          "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
+          "source_provider_name": "Azure (2)",
+          "source_provider_slug": "azure",
+          "total_tokens": 134520
         },
         {
           "or_model_id": "anthropic/claude-sonnet-5",
@@ -5890,12 +5826,12 @@
           "endpoint_id": "4bf89e41-e9ae-4c3c-843c-848828ede8d3",
           "cache_read_per_1m": 0.22,
           "cache_write_per_1m": 2.75,
-          "cache_hit_rate": 0.7220493991669343,
+          "cache_hit_rate": 0.0019983022722396635,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (US)",
+          "source_provider_name": "Google Vertex (1)",
           "source_provider_slug": "google-vertex",
-          "total_tokens": 432545
+          "total_tokens": 973148
         },
         {
           "or_model_id": "anthropic/claude-sonnet-5",
@@ -5904,12 +5840,12 @@
           "endpoint_id": "ed4b5a4b-5211-41ac-8fb5-b7a268d7bb89",
           "cache_read_per_1m": 0.22,
           "cache_write_per_1m": 2.75,
-          "cache_hit_rate": 0.5445183143059008,
+          "cache_hit_rate": 0.2767126030231239,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
-          "source_provider_name": "Google Vertex (Europe)",
+          "source_provider_name": "Google Vertex (3)",
           "source_provider_slug": "google-vertex",
-          "total_tokens": 37936102
+          "total_tokens": 2486307
         },
         {
           "or_model_id": "anthropic/claude-sonnet-5",
@@ -5918,97 +5854,97 @@
           "endpoint_id": "60f59aae-6853-46f7-8f03-f2a59ce61a41",
           "cache_read_per_1m": 0.22,
           "cache_write_per_1m": 2.75,
-          "cache_hit_rate": 0.9625271344684148,
+          "cache_hit_rate": 0.9137269395075192,
           "cache_status": "available",
           "cache_note": "OpenRouter reported cacheHitRate as a fraction. Underlying numerator/denominator and exact summary interval are not published in this response.",
           "source_provider_name": "Amazon Bedrock (2)",
           "source_provider_slug": "amazon-bedrock",
-          "total_tokens": 389154938
+          "total_tokens": 160235301
         }
       ],
       "usage": {
         "status": "available",
         "daily": [
           {
-            "date": "2026-09-13",
-            "total_prompt_tokens": 130773191016,
-            "total_completion_tokens": 1973012114,
-            "count": 2634381
+            "date": "2026-12-28",
+            "total_prompt_tokens": 30706996229,
+            "total_completion_tokens": 692609260,
+            "count": 1158130
           },
           {
-            "date": "2026-09-12",
-            "total_prompt_tokens": 127186901492,
-            "total_completion_tokens": 2133927980,
-            "count": 2689969
+            "date": "2026-12-27",
+            "total_prompt_tokens": 18327269105,
+            "total_completion_tokens": 417310168,
+            "count": 657633
           },
           {
-            "date": "2026-09-11",
-            "total_prompt_tokens": 229467454213,
-            "total_completion_tokens": 3258055713,
-            "count": 4335322
+            "date": "2026-12-26",
+            "total_prompt_tokens": 16473013340,
+            "total_completion_tokens": 379327356,
+            "count": 665912
           },
           {
-            "date": "2026-09-10",
-            "total_prompt_tokens": 251126908770,
-            "total_completion_tokens": 3588843685,
-            "count": 4691901
+            "date": "2026-12-25",
+            "total_prompt_tokens": 19577063405,
+            "total_completion_tokens": 466963663,
+            "count": 697518
           },
           {
-            "date": "2026-09-09",
-            "total_prompt_tokens": 217785111498,
-            "total_completion_tokens": 3464648047,
-            "count": 4384573
+            "date": "2026-12-24",
+            "total_prompt_tokens": 22901400974,
+            "total_completion_tokens": 584650046,
+            "count": 875958
           },
           {
-            "date": "2026-09-08",
-            "total_prompt_tokens": 216419550862,
-            "total_completion_tokens": 3381437053,
-            "count": 4327801
+            "date": "2026-12-23",
+            "total_prompt_tokens": 37069286494,
+            "total_completion_tokens": 855218763,
+            "count": 1397466
           },
           {
-            "date": "2026-09-07",
-            "total_prompt_tokens": 182997301127,
-            "total_completion_tokens": 3008938816,
-            "count": 3526718
+            "date": "2026-12-22",
+            "total_prompt_tokens": 42363361987,
+            "total_completion_tokens": 1073521434,
+            "count": 1571750
           }
         ],
-        "total_prompt_tokens": 1355756418978,
-        "total_completion_tokens": 20808863408,
-        "total_requests": 26590665,
-        "input_output_ratio": 65.1528337898925
+        "total_prompt_tokens": 187418391534,
+        "total_completion_tokens": 4469600690,
+        "total_requests": 7024367,
+        "input_output_ratio": 41.931797610761514
       },
-      "source_updated_at": "2026-09-14T05:14:15.880Z",
+      "source_updated_at": "2026-12-29T05:49:37.919Z",
       "window": {
-        "start_date": "2026-09-07",
-        "end_date": "2026-09-13"
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-28"
       },
       "provenance": {
         "source": "OpenRouter model-page usage",
         "url": "https://openrouter.ai/anthropic/claude-sonnet-5",
-        "collected_at": "2026-09-14T05:14:38.459Z",
+        "collected_at": "2026-12-29T05:50:13.316Z",
         "basis": "measured"
       },
-      "response_sha256": "ade4b2c27d0bd8330acb4d34930e60ce24566dc8aa80d3113324c1822a1ea40e",
+      "response_sha256": "92334d2722671e857690b0153081db31eb05a061458a00678968d4e5de14562d",
       "cache": {
         "unjoined": [],
-        "returned_summaries": 9,
+        "returned_summaries": 10,
         "summary_window": null,
         "chart_date_range": {
-          "first": "2026-09-07 00:00:00",
-          "last": "2026-09-14 00:00:00"
+          "first": "2026-12-22 00:00:00",
+          "last": "2026-12-29 00:00:00"
         },
         "provenance": {
           "source": "OpenRouter effective pricing statistics",
           "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=anthropic%2Fclaude-sonnet-5-20260630&variant=standard&shape=v7",
-          "collected_at": "2026-09-14T05:14:40.363Z",
+          "collected_at": "2026-12-29T05:50:15.689Z",
           "basis": "measured"
         },
-        "response_sha256": "104bf065b083f30dfc476a74258fdfda6e8760ed4f7d51013f5c022ff9bc31fa"
+        "response_sha256": "05e2d7cdc69fb2175d405e789bf66401912af8562dae3704727ea2944a0be2c9"
       },
       "cache_attempt": {
         "source": "OpenRouter effective pricing statistics",
         "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=anthropic%2Fclaude-sonnet-5-20260630&variant=standard&shape=v7",
-        "collected_at": "2026-09-14T05:14:40.363Z",
+        "collected_at": "2026-12-29T05:50:15.689Z",
         "basis": "measured",
         "status": "available"
       }
@@ -13100,6 +13036,30 @@
         "status": "available",
         "daily": [
           {
+            "date": "2026-12-28",
+            "total_prompt_tokens": 397606367,
+            "total_completion_tokens": 7519179,
+            "count": 5801
+          },
+          {
+            "date": "2026-12-27",
+            "total_prompt_tokens": 276339218,
+            "total_completion_tokens": 4844397,
+            "count": 3854
+          },
+          {
+            "date": "2026-12-26",
+            "total_prompt_tokens": 536338022,
+            "total_completion_tokens": 4111113,
+            "count": 4097
+          },
+          {
+            "date": "2026-12-25",
+            "total_prompt_tokens": 323924923,
+            "total_completion_tokens": 3210609,
+            "count": 3851
+          },
+          {
             "date": "2026-12-24",
             "total_prompt_tokens": 452288439,
             "total_completion_tokens": 7252224,
@@ -13116,55 +13076,31 @@
             "total_prompt_tokens": 372836055,
             "total_completion_tokens": 7537552,
             "count": 5577
-          },
-          {
-            "date": "2026-12-21",
-            "total_prompt_tokens": 460174422,
-            "total_completion_tokens": 9572411,
-            "count": 6128
-          },
-          {
-            "date": "2026-12-20",
-            "total_prompt_tokens": 107910487,
-            "total_completion_tokens": 2411463,
-            "count": 3680
-          },
-          {
-            "date": "2026-12-19",
-            "total_prompt_tokens": 284845809,
-            "total_completion_tokens": 3576018,
-            "count": 3590
-          },
-          {
-            "date": "2026-12-18",
-            "total_prompt_tokens": 855427628,
-            "total_completion_tokens": 17208003,
-            "count": 6927
           }
         ],
-        "total_prompt_tokens": 2837325351,
-        "total_completion_tokens": 55154231,
-        "total_requests": 37883,
-        "input_output_ratio": 51.44347585954013
+        "total_prompt_tokens": 2663175535,
+        "total_completion_tokens": 42071634,
+        "total_requests": 35161,
+        "input_output_ratio": 63.30097697180005
       },
-      "source_updated_at": "2026-12-25T05:30:12.985Z",
+      "source_updated_at": "2026-12-29T05:49:34.454Z",
       "window": {
-        "start_date": "2026-12-18",
-        "end_date": "2026-12-24"
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-28"
       },
       "provenance": {
         "source": "OpenRouter model-page usage",
         "url": "https://openrouter.ai/openai/gpt-6-astra-pro",
-        "collected_at": "2026-12-25T05:30:32.544Z",
+        "collected_at": "2026-12-29T05:50:00.095Z",
         "basis": "measured"
       },
-      "response_sha256": "c16ddcaad5198b190fa45f1cb6555dcc5d548f12bdcc8a91366ff42cf7f924d8",
+      "response_sha256": "303e7baa73bec62141af5dad5b2dc1d1f9fe23b8b9047ac7112b9fb2ae9e219a",
       "cache_attempt": {
         "source": "OpenRouter effective pricing statistics",
         "status": "fetch_or_parse_failed",
         "reason": "Partial cache summary: 1 previous endpoint rates absent; retaining dated cache observation",
         "url": "https://openrouter.ai/api/frontend/v1/stats/effective-pricing?permaslug=openai%2Fgpt-6-astra-pro-20260903&variant=standard&shape=v7",
-        "collected_at": "2026-12-25T05:30:34.953Z"
+        "collected_at": "2026-12-29T05:50:02.487Z"
       },
       "cache": {
         "unjoined": [],
@@ -51294,21 +51230,21 @@
     "anthropic/claude-sonnet-4.5": {
       "source": "OpenRouter model page",
       "url": "https://openrouter.ai/anthropic/claude-sonnet-4.5",
-      "collected_at": "2026-09-14T05:14:29.821Z",
+      "collected_at": "2026-12-29T05:50:04.493Z",
       "status": "available",
       "http_status": 200
     },
     "anthropic/claude-sonnet-4.6": {
       "source": "OpenRouter model page",
       "url": "https://openrouter.ai/anthropic/claude-sonnet-4.6",
-      "collected_at": "2026-09-14T05:14:34.095Z",
+      "collected_at": "2026-12-29T05:50:08.956Z",
       "status": "available",
       "http_status": 200
     },
     "anthropic/claude-sonnet-5": {
       "source": "OpenRouter model page",
       "url": "https://openrouter.ai/anthropic/claude-sonnet-5",
-      "collected_at": "2026-09-14T05:14:38.459Z",
+      "collected_at": "2026-12-29T05:50:13.316Z",
       "status": "available",
       "http_status": 200
     },
@@ -51686,7 +51622,7 @@
     "openai/gpt-6-astra-pro": {
       "source": "OpenRouter model page",
       "url": "https://openrouter.ai/openai/gpt-6-astra-pro",
-      "collected_at": "2026-12-25T05:30:32.544Z",
+      "collected_at": "2026-12-29T05:50:00.095Z",
       "status": "available",
       "http_status": 200
     },
@@ -53764,10 +53700,10 @@
         "variant": "standard",
         "variant_permaslug": "moonshotai/kimi-k3.1-pro-20261023",
         "date": "2026-12-28 00:00:00",
-        "total_prompt_tokens": 5599047773982,
-        "total_completion_tokens": 71532325102,
-        "total_requests": 81822446,
-        "input_output_ratio": 78.27297331658319
+        "total_prompt_tokens": 5599047811682,
+        "total_completion_tokens": 71532456174,
+        "total_requests": 81822447,
+        "input_output_ratio": 78.27283042067684
       },
       {
         "model_permaslug": "deepseek/deepseek-v4.1-flash-20261214",
@@ -53917,15 +53853,15 @@
     "provenance": {
       "source": "OpenRouter weekly model rankings",
       "url": "https://openrouter.ai/rankings?view=week",
-      "collected_at": "2026-12-29T00:57:22.898Z",
+      "collected_at": "2026-12-29T05:49:58.089Z",
       "basis": "measured"
     },
-    "response_sha256": "c84be2eca48f5e8d09454e3e38e6eb1c43ef6451bff48b644722a482a0c06363"
+    "response_sha256": "f81be5902f76034149110bd83d19f1206635791d2e2bcd7a6b8e3aea4b36a090"
   },
   "rankings_attempt": {
     "source": "OpenRouter weekly model rankings",
     "url": "https://openrouter.ai/rankings?view=week",
-    "collected_at": "2026-12-29T00:57:22.898Z",
+    "collected_at": "2026-12-29T05:49:58.089Z",
     "basis": "measured",
     "status": "available"
   },

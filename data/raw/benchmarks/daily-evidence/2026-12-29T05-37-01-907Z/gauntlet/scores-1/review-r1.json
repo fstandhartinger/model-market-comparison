@@ -1,0 +1,15 @@
+{
+"artifact_id": "scores-1",
+"artifact_sha256": "8626fa64a476f68c353879fc640595edb6ed60da867665be4332c89ff478c0f9",
+"round": 1,
+"verdict": "revise",
+"coverage_checked": ["vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10", "c1"],
+"errors_found": 2,
+"findings": [
+{"id": "F1", "severity": "minor", "location": "Row vendor:mistralai/Devstral-2-123B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 → source.published_at", "evidence": "Artifact sets published_at=null, but the primary page displays an explicit publication date 'December 9, 2025' in the captured content; this is a transcribable source date required by c1 (source date).", "repair": "Set published_at to the page's displayed date 2025-12-09 (or record the date string exactly as displayed) instead of null."},
+{"id": "F2", "severity": "minor", "location": "Row vendor:mistralai/Devstral-Small-2-24B-Instruct-2512:swe-bench-verified::snapshot-2026-09-10 → source.published_at", "evidence": "Same as F1: published_at=null while the same captured page shows 'December 9, 2025'.", "repair": "Set published_at to 2025-12-09 (or the exact displayed date string)."}
+],
+"fixed": [],
+"uncertainties": ["Hash binding, transport and qualification checks are owner-executed; I cannot recompute row or file SHA-256 values and rely on the supplied per-row hashes and receipt (identity only).", "Benchmark snapshot label 'swe-bench-verified::snapshot-2026-09-10' is an internal versioning identifier; the source only says 'SWE-bench Verified' and does not state a dataset snapshot date, so the snapshot suffix cannot be confirmed against primary evidence — treated as internal labeling, not a transcription claim.", "Numeric values verified by equality after parsing: 72.2 (row 1) matches '72.2%' in the page body; 68 (row 2) matches '68.0%' — trailing zero does not change the value per c1.", "Self-reported basis and unspecified harness are correctly described in both protocol fields; Cline scaffolding in the source pertains to separate human evaluations, matching row 1's protocol note.", "Subject identities (Devstral 2 123B, Devstral Small 2 24B) match the page's own descriptions; no alias inference applied."],
+"missing_evidence": []
+}

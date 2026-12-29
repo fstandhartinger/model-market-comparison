@@ -1,0 +1,35 @@
+{
+  "artifact_id": "protocol-weirdml-2",
+  "artifact_sha256": "6bd60c5766dad9d19f8ad87594eec4ade45889654f1ab0b2516e23568e5c4ae7",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["weirdml::2", "c1", "c2"],
+  "errors_found": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "location": "row weirdml::2, fields version/version_status/scoring/description (criterion c1)",
+      "evidence": "SOURCE 1 excerpt is the current protocol page and states 'WeirdML v3 ... 11 complex hand-made tasks' with an 80% normalized area-under-curve scoring rule ('not raw accuracy'); it lists 'WeirdML v2' only under 'Previous versions'. The row claims version_status 'published' with version '2', metric 'Average Max Accuracy ... maximum test accuracy across the 5 iterations ... over all 17 tasks', and a 17-task description. No v2 protocol page is in the packet, so the row's task count, iteration structure and metric description cannot be verified, and the excerpt cannot establish continuity between the v2 identity and any current primary protocol.",
+      "repair": "Capture the WeirdML v2 protocol page as primary evidence and re-verify version identity, task set, metric and description against it, or correct the row's version identity/version_status to reflect the evidence actually captured."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row weirdml::2, field superseded_by (criterion c2)",
+      "evidence": "SOURCE 1 presents WeirdML v3 as the current protocol and places 'WeirdML v2' under 'Previous versions', i.e. the protocol shows v2 replaced going forward by a named successor. The row sets superseded_by: null, which is a mismatch when the protocol names a successor board. status 'active' itself is supported independently by SOURCE 2 (9 added/changed 'avg_acc' values still served), so status need not change.",
+      "repair": "Set superseded_by to the registry id of the WeirdML v3 board, confirming that id from the v3 board's own registry entry and its own evidence."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "I cannot execute hash or transport checks; the owner's receipt for producer identity and the row sha256 bindings are accepted as owner-executed.",
+    "The unit/range check passes: SOURCE 3 shows 162 served 'avg_acc' values spanning 1.7294 to 93.5726, consistent with unit 'percent' and range [0,100]; this summary settles nothing about metric meaning or version, per criterion c1.",
+    "SOURCE 2's activity summary supports status 'active' but cannot establish whether the served payload belongs to the v2 board or the v3 board, since no versioned payload breakdown is supplied.",
+    "version_status 'published' is tentatively consistent because the page names a 'WeirdML v2' release, but the dedicated v2 page is not in the packet to confirm the identifier form."
+  ],
+  "missing_evidence": [
+    "Content of the WeirdML v2 protocol page (task count, iteration structure, scoring rule, release identifier) needed to verify the row's version 2 identity, metric and description.",
+    "The registry id of the successor WeirdML v3 board, needed to populate superseded_by."
+  ]
+}
