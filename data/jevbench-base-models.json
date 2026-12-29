@@ -6835,6 +6835,18 @@
         ],
         "note": "PEFT LoRA adapter (Uzhi-AI/Uzhi-Decide-9B-v2.5-Cleanroom-Adapter@225c3f48, Apache-2.0) merged at alpha=0.55 into Uzhi-AI/Uzhi-Decide-9B-v2.4@dd15836b (Qwen/Qwen3.5-9B weight-soup backbone); live v1.0, v2.0 and v2.4 rows remain listed separately."
       },
+      "cyberhound-4b-v1": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/WellDunDun/cyberhound-4b-v1/blob/a4a336c80e964f3d3610146cdb970c50a7567e13/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: [Qwen/Qwen3.5-4B, apertixai/cerno-vl-4b-v1.0] and license: apache-2.0; pinned config.json declares Qwen3_5ForConditionalGeneration with qwen3_5_text (32 layers, hidden_size 2,560, vocab_size 248,320) and qwen3_5_vision."
+          }
+        ],
+        "note": "Further trained from apertixai/cerno-vl-4b-v1.0 over Qwen/Qwen3.5-4B (neither commit named on the card; no cerno-vl-4b-v1.0 row is on our board for a before-and-after comparison); distilled from an unlinked teacher (CyberHound-Inkling-v1 on thinkingmachines/Inkling-2-Mini)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
