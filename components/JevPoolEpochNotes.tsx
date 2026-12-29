@@ -154,6 +154,8 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.173' && <p>From v1.8.173, one more row joins on d1223, equated to d1203: LION-4B-V1.0.</p>}
     {revision === 'v1.8.174' && <p>From v1.8.174, one more row joins on d1223, equated to d1203: Krit-Decider.</p>}
     {revision === 'v1.8.175' && <p>From v1.8.175, one more row joins on d1223, equated to d1203: tiny-decision-1.1b.</p>}
+    {revision === 'v1.8.176' && <p>From v1.8.176, Uzhi-Decide-9B v2.4 and Uzhi-Decide-4B show a second measurement on d1223 using the author&apos;s JevBench adapter (PR #262 at 4492b330). The weights are unchanged.</p>}
+    {revision === 'v1.8.177' && <p>From v1.8.177, one more row joins on d1223, equated to d1203: Uzhi-Decide-9B v2.5 Cleanroom.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}

@@ -5572,9 +5572,9 @@
         "status": "disclosed",
         "sources": [
           {
-            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-4B/blob/5c9187088e3ccbe3440356263fd5f28591ae6983/README.md",
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-4B/blob/b30802881056092e9643596c8b4d9dfddc85c990/README.md",
             "title": "Model card at the measured revision",
-            "evidence": "Pinned model card front-matter and header state base_model: Qwen/Qwen3.5-4B (Apache-2.0), merged with the fine-tune via wise_ft_fp32_to_bf16 (soup alpha 0.70)."
+            "evidence": "Pinned model card front-matter and header at b3080288 (weights byte-identical to 5c918708) state base_model: Qwen/Qwen3.5-4B (Apache-2.0), merged with the fine-tune via wise_ft_fp32_to_bf16 (soup alpha 0.70)."
           }
         ]
       },
@@ -6822,6 +6822,18 @@
           }
         ],
         "note": "Pruned and distilled from GyrTech/saif-2b-r3 (over Qwen/Qwen3.5-2B, 7 of 24 layers removed and vocabulary cut from 248,320 to 65,536 tokens), trained on answers from Saif 2B r3 and karpo-decision-31B."
+      },
+      "uzhi-decide-9b-v2.5-cleanroom": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.5-Cleanroom-Adapter/blob/225c3f4873e9bc01f19db9fa408f27b4b3d82b5f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter and adapter/adapter_config.json declare base_model Uzhi-AI/Uzhi-Decide-9B-v2.4 (dd15836b, whose pinned card and uzhi_release_manifest.json declare base_model: Qwen/Qwen3.5-9B) and license: apache-2.0."
+          }
+        ],
+        "note": "PEFT LoRA adapter (Uzhi-AI/Uzhi-Decide-9B-v2.5-Cleanroom-Adapter@225c3f48, Apache-2.0) merged at alpha=0.55 into Uzhi-AI/Uzhi-Decide-9B-v2.4@dd15836b (Qwen/Qwen3.5-9B weight-soup backbone); live v1.0, v2.0 and v2.4 rows remain listed separately."
       },
       "searchjev-27b": {
         "status": "disclosed",
