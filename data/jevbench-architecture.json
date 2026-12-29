@@ -10468,6 +10468,26 @@
           "quant": "bf16"
         }
       },
+      "lumma-fev-0.1b-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-0.1B-v2/blob/f78136b6c3f8e0eb7b8abf46c511efb05df9ee3e/config.json",
+            "kind": "config.json",
+            "fact": "NandiModel (model_type nandi, custom trust_remote_code causal decoder: 16 stored GQA layers repeated twice = 32 causal steps, hidden_size 832, intermediate_size 2,496, 16 attention and 4 KV heads, factorized embedding rank 196, vocab_size 131,072, max_position_embeddings 2,048, tie_word_embeddings true, 153,249,856 BF16 parameters across 148 tensors; 255-code readout head with temperature 1.134442)."
+          },
+          {
+            "url": "https://huggingface.co/FrontiersMind/Lumma-fev-0.1B-v2/blob/f78136b6c3f8e0eb7b8abf46c511efb05df9ee3e/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 153M-parameter decision model by FrontiersMind, full-weight fine-tune of FrontiersMind/Nandi-Mini-150M via DecisionFormer; answers choice, yes/no and score questions in one causal pass via lumma-fev 0.4.1 (2,048-token limit, 4-decimal rounded probabilities, no generated text)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.15B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
