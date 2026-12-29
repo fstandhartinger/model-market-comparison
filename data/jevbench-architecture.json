@@ -10508,6 +10508,26 @@
           "quant": "bf16"
         }
       },
+      "kroha-decision": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/d0rj/Kroha-decision/blob/268319a778a4c6685172e5b5e2a147f3a44b40ea/config.json",
+            "kind": "config.json",
+            "fact": "KrohaRoutedNormForCausalLM (model_type kroha_routed_norm, custom trust_remote_code decoder-only mixture-of-experts: 18 layers \u2014 10 full_attention and 8 linear_attention gdn1, hidden_size 512, intermediate_size 1,792, 8 attention and 2 KV heads, 8 experts with 2 active per token, expert_intermediate_size 352, vocab_size 69,650, max_position_embeddings 16,384, 71.7M parameters; evaluated via the author's published OpenVINO FP32 graph openvino/decision.xml + decision.bin with 8,192-token limit and 2\u201326 option limit)."
+          },
+          {
+            "url": "https://huggingface.co/d0rj/Kroha-decision/blob/268319a778a4c6685172e5b5e2a147f3a44b40ea/README.md",
+            "kind": "model-card",
+            "fact": "CC-BY-4.0 71.7M-parameter English/Russian decoder-only mixture-of-experts decision model by d0rj, fine-tuned from d0rj/Kroha-it-general (with KL distillation from t-tech/T-Decision-1-9B-FP8 on 9,538,981 of 10M examples); scores 2\u201326 lettered options in one forward pass with no generated text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "72M",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
