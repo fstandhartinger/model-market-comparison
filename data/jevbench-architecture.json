@@ -10248,6 +10248,66 @@
           "quant": "bf16"
         }
       },
+      "onepass-0.6b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b/blob/cb60f4bafd7cac07dcbb824f653e31d663532f42/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3ForCausalLM (model_type qwen3, 28 layers, hidden_size 1,024, intermediate_size 3,072, 16 attention heads and 8 KV heads, head_dim 128, vocab_size 151,936, max_position_embeddings 40,960, tie_word_embeddings true, BF16, 310 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b/blob/cb60f4bafd7cac07dcbb824f653e31d663532f42/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Abdul Samad (samadpls): LoRA fine-tune (20M trained with LoRA) of Qwen/Qwen3-0.6B merged into full BF16 weights; reads option-letter probabilities from one forward pass and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "0.6B",
+          "quant": "bf16"
+        }
+      },
+      "onepass-1.7b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b/blob/093caf92385197f11135366da44aa7ad773fadd9/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3ForCausalLM (model_type qwen3, 28 layers, hidden_size 2,048, intermediate_size 6,144, 16 attention heads and 8 KV heads, head_dim 128, vocab_size 151,936, max_position_embeddings 40,960, tie_word_embeddings true, BF16, 310 tensors)."
+          },
+          {
+            "url": "https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b/blob/093caf92385197f11135366da44aa7ad773fadd9/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by Abdul Samad (samadpls): LoRA fine-tune (35M trained with LoRA) of Qwen/Qwen3-1.7B merged into full BF16 weights; reads option-letter probabilities from one forward pass and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "1.7B",
+          "quant": "bf16"
+        }
+      },
+      "mica-v0.5-4b-int8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sky7350/Mica-v0.5-4B/blob/f87da85ba6f53c0a67c8b9407a03d2b18274c24a/int8/config.json",
+            "kind": "config.json",
+            "fact": "Qwen3_5ForConditionalGeneration (model_type qwen3_5, 32 layers: 24 linear-attention and 8 full-attention, hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, max_position_embeddings 262,144; measured using int8/model-int8.safetensors with 248 INT8 matrices and author-supplied sm_120 kernels)."
+          },
+          {
+            "url": "https://huggingface.co/sky7350/Mica-v0.5-4B/blob/f87da85ba6f53c0a67c8b9407a03d2b18274c24a/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 decision model by akivet, fine-tuned from Qwen/Qwen3.5-4B; served via the author's v0.5/serving/serve.py HTTP server with INT8 weights (int8/ folder) and precompiled sm_120 GPU kernels; reads option probabilities in one pass and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "int8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

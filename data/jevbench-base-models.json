@@ -6559,6 +6559,39 @@
         ],
         "note": "A recurrent RWKV-7 model without attention; listed without cost and rank because there is no public tariff for the base and no calibrated GPU-time class for RWKV models."
       },
+      "onepass-0.6b": {
+        "label": "Qwen/Qwen3-0.6B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/samadpls/onepass-decision-qwen3-0.6b/blob/cb60f4bafd7cac07dcbb824f653e31d663532f42/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3-0.6B, base_model_relation: finetune and license: apache-2.0; text states \"full model in transformers format (bf16, LoRA merged in)\"."
+          }
+        ]
+      },
+      "onepass-1.7b": {
+        "label": "Qwen/Qwen3-1.7B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/samadpls/onepass-decision-qwen3-1.7b/blob/093caf92385197f11135366da44aa7ad773fadd9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3-1.7B, base_model_relation: finetune and license: apache-2.0; text states \"full model in transformers format (bf16, LoRA merged in)\"."
+          }
+        ]
+      },
+      "mica-v0.5-4b-int8": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sky7350/Mica-v0.5-4B/blob/f87da85ba6f53c0a67c8b9407a03d2b18274c24a/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: Qwen/Qwen3.5-4B, base_model_relation: finetune and license: apache-2.0; repository NOTICE cites Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
