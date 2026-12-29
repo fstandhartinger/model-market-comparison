@@ -10608,6 +10608,46 @@
           "quant": "bf16"
         }
       },
+      "reflexlm-18.9b-v1.0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/superjuzi/ReflexLM-18.9B-v1.0/blob/485a78fc7474ce80900726d96ab94dbf2b3bf68d/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (485a78fc) declares Qwen3_5ForConditionalGeneration (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 5,120, intermediate_size 14,848, 48 layers \u2014 32 linear_attention and 16 full_attention, 24 attention and 4 KV heads, max_position_embeddings 262,144, no vision weights in the checkpoint) and reflexlm_calibration.json records 18.876B native parameters, zero-LoRA, temperature 1.0151."
+          },
+          {
+            "url": "https://huggingface.co/superjuzi/ReflexLM-18.9B-v1.0/blob/485a78fc7474ce80900726d96ab94dbf2b3bf68d/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: cc-by-nc-4.0, base_model: Qwen/Qwen3.8-27B) describes ReflexLM-18.9B-v1.0 as a standalone zero-LoRA 18.88B decision model pruned from Qwen/Qwen3.8-27B (64 layers, 26.90B text params -> 48 layers, SwiGLU width 14,848), returning calibrated option probabilities with 0 generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "18.9B",
+          "quant": "bf16"
+        }
+      },
+      "hdatf-decision-4b-ko-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/blob/6e413779f522ad77cdc3d5a6a12534b305d49f1c/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (6e413779) declares Qwen3_5Model (qwen3_5 / qwen3_5_text, bfloat16, hidden_size 2,560, intermediate_size 9,216, 32 layers \u2014 24 linear_attention and 8 full_attention, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, 4.539B parameters including unused vision encoder) with a 255-code readout and temperature 2.5324435034535404 in decision_config.json."
+          },
+          {
+            "url": "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/blob/6e413779f522ad77cdc3d5a6a12534b305d49f1c/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, base_model: newsbang/adjudex-4b-v7, languages: ko, en) describes hdatf-Decision-4B-ko-v1 by HDATF LabChin as a Korean-focused 4B decision model trained by merging the mean of three rank-16 LoRA adapters into newsbang/adjudex-4b-v7 (built on Qwen/Qwen3.5-4B), returning native option probabilities with 0 generated tokens."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

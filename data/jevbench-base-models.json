@@ -6765,6 +6765,30 @@
         ],
         "note": "Newer release (tag v1.1) of Kingsoft-Office/wps-decision-1, fine-tuned directly from Qwen/Qwen3.5-9B (Apache-2.0, 9.410B parameters) with different weights, prompt and block-attention code from v1.0 (default main, listed separately)."
       },
+      "reflexlm-18.9b-v1.0": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/superjuzi/ReflexLM-18.9B-v1.0/blob/485a78fc7474ce80900726d96ab94dbf2b3bf68d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: Qwen/Qwen3.8-27B and license: cc-by-nc-4.0 (derived from Apache-2.0 base; non-commercial due to research benchmark training splits)."
+          }
+        ],
+        "note": "Surgically pruned from Qwen/Qwen3.8-27B (64 layers, 26.90B text params -> 48 layers, 18.876B native params, zero-LoRA, CC-BY-NC-4.0)."
+      },
+      "hdatf-decision-4b-ko-v1": {
+        "label": "newsbang/adjudex-4b-v7 (Qwen/Qwen3.5-4B)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Hdatf/hdatf-Decision-4B-ko-v1/blob/6e413779f522ad77cdc3d5a6a12534b305d49f1c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: newsbang/adjudex-4b-v7 and license: apache-2.0; decision_config.json records base_model: Qwen/Qwen3.5-4B and NOTICE credits Adjudex 4B v7 and Qwen3.5-4B (all Apache-2.0)."
+          }
+        ],
+        "note": "Korean-focused fine-tune of newsbang/adjudex-4b-v7 on the Qwen/Qwen3.5-4B backbone (Apache-2.0, 4.539B parameters including vision encoder; merged mean of three rank-16 LoRAs)."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
