@@ -10688,6 +10688,26 @@
           "quant": "fp32"
         }
       },
+      "tiny-decision-1.1b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/AdelZakirov/tiny-decision-1.1b/blob/50e358fcb54c7f07122aa27e9bb948349a01f63a/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (50e358fc) declares Qwen3_5ForCausalLM (model_type qwen3_5_text, bfloat16, 17 kept layers from 24 \u2014 12 linear_attention and 5 full_attention, layers 12 and 16\u201321 removed, hidden_size 2,048, intermediate_size 6,144, 8 attention and 2 KV heads, head_dim 256, vocab_size cut to 65,536, tie_word_embeddings true, max_position_embeddings 262,144, 1.10B parameters across 225 tensors); 588 option codes read out via decide.py."
+          },
+          {
+            "url": "https://huggingface.co/AdelZakirov/tiny-decision-1.1b/blob/50e358fcb54c7f07122aa27e9bb948349a01f63a/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: apache-2.0, language: en, base_model: GyrTech/saif-2b-r3) describes tiny-decision-1.1b by Adel Zakirov as a 1.10B-parameter single-pass text decision model pruned from GyrTech/saif-2b-r3 (Qwen/Qwen3.5-2B backbone; 7 of 24 layers removed, vocabulary cut to 65,536 tokens) and distilled from Saif 2B r3 and karpo-decision-31B."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "1.1B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
