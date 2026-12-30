@@ -6847,6 +6847,27 @@
         ],
         "note": "Further trained from apertixai/cerno-vl-4b-v1.0 over Qwen/Qwen3.5-4B (neither commit named on the card; no cerno-vl-4b-v1.0 row is on our board for a before-and-after comparison); distilled from an unlinked teacher (CyberHound-Inkling-v1 on thinkingmachines/Inkling-2-Mini)."
       },
+      "vlx-decide-1.1-27b-preview-jevbench": {
+        "label": "Qwen/Qwen3.5-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/om-ai-lab/VLX-Decide-1.1-27B-Preview/blob/3a0194e0147137224ea66ecba683dbe16cae6b67/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned MODEL_MANIFEST.json declares base_model.repo_id: Qwen/Qwen3.5-27B (revision null) and backbone: qwen3_5; pinned decision_config.json declares base_model: Qwen/Qwen3.5-27B; pinned config.json declares Qwen3_5Model with 64-layer hidden_size 5,120 text_config."
+          },
+          {
+            "url": "https://huggingface.co/om-ai-lab/VLX-Decide-1.1-27B-Preview/blob/3a0194e0147137224ea66ecba683dbe16cae6b67/MODEL_MANIFEST.json",
+            "title": "MODEL_MANIFEST.json at the measured revision",
+            "evidence": "Declares base_model.repo_id \"Qwen/Qwen3.5-27B\", backbone \"qwen3_5\", and 26,089,257,201 total parameters (25,624,600,064 text + 460,730,096 vision + readout/pointer heads)."
+          },
+          {
+            "url": "https://huggingface.co/om-ai-lab/VLX-Decide-1.1-27B-Preview/blob/3a0194e0147137224ea66ecba683dbe16cae6b67/decision_config.json",
+            "title": "decision_config.json at the measured revision",
+            "evidence": "Declares base_model \"Qwen/Qwen3.5-27B\", arch \"pointer\", pointer_pool \"last\", pointer_dim 256, and attention_mode \"noncausal_full_attention\"."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
