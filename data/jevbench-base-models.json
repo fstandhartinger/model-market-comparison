@@ -6911,6 +6911,70 @@
           }
         ]
       },
+      "jevora-9b-v1.6": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-9b-v1/blob/6e18491566b739b074807cc1be1ce336500188e9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body, jevora-9b-v1/inference-config.json, and jevora-9b-v1/checkpoint/metadata.json at commit 6e184915 declare base_model: Qwen/Qwen3.5-9B at revision ef3d031a90d340a92d71f83ec17d054e100ce713 (with frozen base + LoRA rank 64 + decision head)."
+          },
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-9b-v1/blob/6e18491566b739b074807cc1be1ce336500188e9/jevora-9b-v1/checkpoint/metadata.json",
+            "title": "Pinned checkpoint/metadata.json at the measured revision",
+            "evidence": "Declares base_model_id Qwen/Qwen3.5-9B at revision ef3d031a90d340a92d71f83ec17d054e100ce713, tokenizer_model_id Qwen/Qwen3.5-9B, max_length 8192, max_options 255, scorer_type index_head, and LoRA r=64 alpha=128 adaptation."
+          }
+        ]
+      },
+      "jevora-27b-v1": {
+        "label": "Qwen/Qwen3.5-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-27b-v1/blob/9cb7ccba3e10ce2645c0c697756e7fed9d1a19e8/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body, jevora-27b-v1/inference-config.json, and jevora-27b-v1/checkpoint/metadata.json at commit 9cb7ccba declare base_model: Qwen/Qwen3.5-27B at revision fc05daec18b0a78c049392ed2e771dde82bdf654 (with frozen base + LoRA rank 64 + decision head and Qwen/Qwen3.5-9B tokenizer)."
+          },
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-27b-v1/blob/9cb7ccba3e10ce2645c0c697756e7fed9d1a19e8/jevora-27b-v1/checkpoint/metadata.json",
+            "title": "Pinned checkpoint/metadata.json at the measured revision",
+            "evidence": "Declares base_model_id Qwen/Qwen3.5-27B at revision fc05daec18b0a78c049392ed2e771dde82bdf654, tokenizer_model_id Qwen/Qwen3.5-9B@ef3d031a, max_length 8192, max_options 255, scorer_type index_head, and LoRA r=64 alpha=128 adaptation."
+          }
+        ]
+      },
+      "sav-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body at commit bc06e9bf declare license: apache-2.0 and base_model: Qwen/Qwen3.5-4B (Apache-2.0; fine-tuned single-forward decision model, GGUF Q8_0)."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/merged/calibration.json",
+            "title": "Pinned merged/calibration.json at the measured revision",
+            "evidence": "Declares model sav-4b-v2, temperatures choice 1.1858 / noul 0.9612 / score 0.9172, twice_max_tokens 6000, WiSE-FT merge recipe, and selection_protocol strictly_selected_on_sealed_proxy_v1_420_ood."
+          }
+        ]
+      },
+      "sav-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body at commit 2b50f16f declare license: apache-2.0 and base_model: Qwen/Qwen3.5-0.8B (Apache-2.0; fine-tuned single-forward decision model, GGUF Q8_0)."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/merged/calibration.json",
+            "title": "Pinned merged/calibration.json at the measured revision",
+            "evidence": "Declares per-type temperatures choice 1.3997, noul 1.1381, score 0.7307 and validation calibration metrics for Sav-0.8B."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

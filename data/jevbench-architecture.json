@@ -10828,6 +10828,86 @@
           "quant": "bf16"
         }
       },
+      "jevora-9b-v1.6": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-9b-v1/blob/6e18491566b739b074807cc1be1ce336500188e9/jevora-9b-v1/checkpoint/backbone_config/config.json",
+            "kind": "config.json",
+            "fact": "Pinned jevora-9b-v1/checkpoint/backbone_config/config.json and metadata.json (6e184915) declare a qwen3_5_text hybrid backbone from Qwen/Qwen3.5-9B@ef3d031a (32 layers \u2014 24 linear_attention / Gated DeltaNet and 8 full_attention \u2014 hidden_size 4,096, intermediate_size 12,288, 16 attention / 4 KV heads, head_dim 256, vocab_size 248,320, BF16, max_position_embeddings 262,144) with frozen backbone weights, rank-64 LoRA adapters (alpha 128, dropout 0, 248 adapter modules across attention, Gated DeltaNet and MLP projections), and a bias-free 4,096 x 255 index decision head (9,127,961,088 total / 174,157,824 trainable parameters; 924 tensors across 4 safetensors shards; hard max_length 8,192)."
+          },
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-9b-v1/blob/6e18491566b739b074807cc1be1ce336500188e9/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (6e184915, titled Jevora 9B \u00b7 V1.6) declares license: apache-2.0, language: en, base_model: Qwen/Qwen3.5-9B@ef3d031a, LoRA rank 64 + trainable 4,096 x 255 decision head (9.13B total / 174.16M trainable parameters, BF16, prompt jevora-v0.2-lm-head-codes, hard 8,192-token limit, temperature 1.0 uncalibrated). Reports 380,411 training records with no published source list, notes checkpoint selection on a 352-case dev set (calibration error rose from 6.60% to 19.35%), and gives a self-reported 49.83 score on Decision Index public 0.3 while claiming no JevBench result."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "9.1B",
+          "quant": "bf16"
+        }
+      },
+      "jevora-27b-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-27b-v1/blob/9cb7ccba3e10ce2645c0c697756e7fed9d1a19e8/jevora-27b-v1/checkpoint/backbone_config/config.json",
+            "kind": "config.json",
+            "fact": "Pinned jevora-27b-v1/checkpoint/backbone_config/config.json and metadata.json (9cb7ccba) declare a qwen3_5_text hybrid backbone from Qwen/Qwen3.5-27B@fc05daec (64 layers \u2014 48 linear_attention / Gated DeltaNet and 16 full_attention \u2014 hidden_size 5,120, intermediate_size 17,408, 24 attention / 4 KV heads, head_dim 256, vocab_size 248,320, BF16, max_position_embeddings 262,144; uses the Qwen/Qwen3.5-9B@ef3d031a tokenizer) with frozen backbone weights, rank-64 LoRA adapters (alpha 128, dropout 0, 496 adapter modules across attention, Gated DeltaNet and MLP projections), and a bias-free 5,120 x 255 index decision head (27,364,215,296 total / 468,216,832 trainable parameters; 1,844 tensors across 11 safetensors shards; hard max_length 8,192)."
+          },
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-27b-v1/blob/9cb7ccba3e10ce2645c0c697756e7fed9d1a19e8/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (9cb7ccba, titled Jevora 27B \u00b7 V1.7 in repo jevora-27b-v1) declares license: apache-2.0, language: en, base_model: Qwen/Qwen3.5-27B@fc05daec, LoRA rank 64 + trainable 5,120 x 255 decision head (27.36B total / 468.22M trainable parameters, BF16, prompt jevora-v0.2-lm-head-codes, hard 8,192-token limit, temperature 1.0 uncalibrated). Reports 380,411 training records with no published source list and gives a self-reported 59.52 score on Decision Index public 0.3 (run with flash-linear-attention and causal-conv1d) while claiming no JevBench result."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "27.4B",
+          "quant": "bf16"
+        }
+      },
+      "sav-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/merged/calibration.json",
+            "kind": "repo-readme",
+            "fact": "Pinned merged/calibration.json and gguf/sav-4b-q8_0.gguf (bc06e9bf, sha256 8fe02f36..., 4.3 GiB) declare sav-4b-v2 on Qwen/Qwen3.5-4B with per-type temperature calibration (choice 1.1858, noul 0.9612, score 0.9172), twice_max_tokens 6,000, WiSE-FT merge recipe (alpha 0.35 / mlp 0.12 / attn 0.65 / ssm 0.40), and selection_protocol strictly_selected_on_sealed_proxy_v1_420_ood. Full unquantized weights are not published in the repository; evaluated with the author's Q8_0 GGUF on llama.cpp b13024 + sav-serve."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (bc06e9bf) declares license: apache-2.0, languages: en and ja, base_model: Qwen/Qwen3.5-4B, single-forward calibrated decision model distributed as GGUF quantizations (gguf/sav-4b-q8_0.gguf 4.3 GiB default for highest accuracy; full weights not published), and self-reported 84.0% on JevBench-231 (ECE 0.057) and ~148 ms P50 on an unnamed local GPU."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "GGUF Q8_0"
+        }
+      },
+      "sav-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/merged/calibration.json",
+            "kind": "repo-readme",
+            "fact": "Pinned merged/calibration.json and gguf/sav-0.8b-q8_0.gguf (2b50f16f, sha256 927b8d2c..., 774 MiB) declare per-type temperature calibration (choice 1.3997, noul 1.1381, score 0.7307) on Qwen/Qwen3.5-0.8B. Full unquantized weights are not published in the repository; evaluated with the author's Q8_0 GGUF on llama.cpp b13024 + sav-serve (--twice-max-tokens 2048, 8,192-token server context)."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (2b50f16f) declares license: apache-2.0, languages: en and ja, base_model: Qwen/Qwen3.5-0.8B, lightweight single-forward calibrated decision model distributed as GGUF quantizations (gguf/sav-0.8b-q8_0.gguf 774 MiB default; full weights not published), and self-reported 69.3% on JevBench-231 and 77.8 ms P50 on an unnamed local GPU."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "GGUF Q8_0"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
