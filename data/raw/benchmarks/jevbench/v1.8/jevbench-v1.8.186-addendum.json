@@ -1,0 +1,145 @@
+{
+ "revision": "v1.8.186",
+ "repriced": [
+  {
+   "key": "jevora-9b-v1",
+   "model_pin": "kadirbekovvv/jevora-9b-v1@c644b9c7a3b67b7acc3279523e3bee69a4be473d",
+   "usage": {
+    "input_tokens": 681813,
+    "output_tokens": 0,
+    "n_items": 1485
+   },
+   "gpu_class": {
+    "family": "qwen",
+    "active_b": 9,
+    "architecture_class": "small",
+    "tok_s": 27344.444444444445
+   },
+   "list_rates_per_m": [
+    0.09999999999999999,
+    0.15
+   ],
+   "cost": {
+    "basis": "GPU-time estimate, added in v1.8.186 on 30 December 2026; earlier releases showed this row without a price. One monthly-rented RTX PRO 6000 96 GB, EUR 999/month / 730 hours, ECB USD 1.1133/EUR dated 28 Oct 2026, USD 1.5235/hour; average load 70%. Architecture: small qwen, 9B active parameters; throughput 27344.44 tokens/s (architecture-class calibration, 29 Oct 2026, efficient-engine prefill; capped at 100,000 tokens/s). Usage: 681,813 input + 0 output tokens over 1,485 decisions = 459.133 tokens/decision, on the common cost items of this draw. Tokens as reported by the author's in-process adapter. GPU-time cost USD 0.010151/1,000; list-price cost USD 0.045913/1,000 (list price of Qwen3.5-9B for the declared base Qwen/Qwen3.5-9B-Base: USD 0.10/M input, USD 0.15/M output). The lower of the two (GPU time) is used. Estimated, not a bill. Intelligence, Calibration and measured latency are unchanged.",
+    "common_basis": {
+     "n_items": 1485,
+     "rule": "common",
+     "usd_per_1000_all_items": 0.010049555015382829
+    },
+    "composite_interval_note": "No composite interval: the row was priced after its measurement. Intelligence and Calibration intervals are unchanged.",
+    "gpu_time_usd_per_1000": 0.010151065672103868,
+    "kind": "estimate",
+    "list_usd_per_1000": 0.04591333333333333,
+    "usage_estimated_rows": 0,
+    "usd_per_1000": 0.010151065672103868
+   }
+  },
+  {
+   "key": "kev-9b-v2",
+   "model_pin": "jaredpalmer/kev-9b@b5d8c18e44c60888d138b65cb6507ff0a5a448a0",
+   "usage": {
+    "input_tokens": 662682,
+    "output_tokens": 164737,
+    "n_items": 1485
+   },
+   "gpu_class": {
+    "family": "qwen",
+    "active_b": 9,
+    "architecture_class": "small",
+    "tok_s": 27344.444444444445
+   },
+   "list_rates_per_m": [
+    0.09999999999999999,
+    0.15
+   ],
+   "cost": {
+    "basis": "GPU-time estimate, added in v1.8.186 on 30 December 2026; earlier releases showed this row without a price. One monthly-rented RTX PRO 6000 96 GB, EUR 999/month / 730 hours, ECB USD 1.1133/EUR dated 28 Oct 2026, USD 1.5235/hour; average load 70%. Architecture: small qwen, 9B active parameters; throughput 27344.44 tokens/s (architecture-class calibration, 29 Oct 2026, efficient-engine prefill; capped at 100,000 tokens/s). Usage: 662,682 input + 164,737 output tokens over 1,485 decisions = 557.185 tokens/decision, on the common cost items of this draw. Tokens as reported by the author's server; its output count is the serialised answers, and it is included in the price as on the other Kev rows. GPU-time cost USD 0.012319/1,000; list-price cost USD 0.061265/1,000 (list price of Qwen3.5-9B for the declared base Qwen/Qwen3.5-9B-Base: USD 0.10/M input, USD 0.15/M output). The lower of the two (GPU time) is used. Estimated, not a bill. Intelligence, Calibration and measured latency are unchanged.",
+    "common_basis": {
+     "n_items": 1485,
+     "rule": "common",
+     "usd_per_1000_all_items": 0.012195708737253536
+    },
+    "composite_interval_note": "No composite interval: the row was priced after its measurement. Intelligence and Calibration intervals are unchanged.",
+    "gpu_time_usd_per_1000": 0.012318897714397512,
+    "kind": "estimate",
+    "list_usd_per_1000": 0.061265151515151516,
+    "usage_estimated_rows": 0,
+    "usd_per_1000": 0.012318897714397512
+   }
+  },
+  {
+   "key": "purplemist-flash-1.0",
+   "model_pin": "olaverse/PurpleMIST-Flash-1.0@a48fe0206ee0d8a3f4458a3581468c24a7365ac5",
+   "usage": {
+    "input_tokens": 700492,
+    "output_tokens": 0,
+    "n_items": 1485
+   },
+   "gpu_class": {
+    "family": "qwen",
+    "active_b": 9,
+    "architecture_class": "small",
+    "tok_s": 27344.444444444445
+   },
+   "list_rates_per_m": [
+    0.09999999999999999,
+    0.15
+   ],
+   "cost": {
+    "basis": "GPU-time estimate, added in v1.8.186 on 30 December 2026; earlier releases showed this row without a price. One monthly-rented RTX PRO 6000 96 GB, EUR 999/month / 730 hours, ECB USD 1.1133/EUR dated 28 Oct 2026, USD 1.5235/hour; average load 70%. Architecture: small qwen, 9B active parameters; throughput 27344.44 tokens/s (architecture-class calibration, 29 Oct 2026, efficient-engine prefill; capped at 100,000 tokens/s). Usage: 700,492 input + 0 output tokens over 1,485 decisions = 471.712 tokens/decision, on the common cost items of this draw. The author's server reports no usage, so the input tokens were counted offline with the author's own tokenizer and prompt code. GPU-time cost USD 0.010429/1,000; list-price cost USD 0.047171/1,000 (list price of Qwen3.5-9B for the declared base Qwen/Qwen3.5-9B-Base: USD 0.10/M input, USD 0.15/M output). The lower of the two (GPU time) is used. Estimated, not a bill. Intelligence, Calibration and measured latency are unchanged.",
+    "common_basis": {
+     "n_items": 1485,
+     "rule": "common",
+     "usd_per_1000_all_items": 0.010324873377063138
+    },
+    "composite_interval_note": "No composite interval: the row was priced after its measurement. Intelligence and Calibration intervals are unchanged.",
+    "gpu_time_usd_per_1000": 0.010429165027336504,
+    "kind": "estimate",
+    "list_usd_per_1000": 0.04717117845117845,
+    "usage_estimated_rows": 0,
+    "usd_per_1000": 0.010429165027336504
+   }
+  },
+  {
+   "key": "ryotide-gemma",
+   "model_pin": "csabag/ryotide@6bbb615a170dc16b83ca62373aa7ada7bf3ea27e",
+   "usage": {
+    "input_tokens": 903796,
+    "output_tokens": 0,
+    "n_items": 1485
+   },
+   "gpu_class": {
+    "family": "gemma",
+    "active_b": 4,
+    "architecture_class": "small",
+    "tok_s": 80585.75
+   },
+   "list_rates_per_m": [
+    0.02,
+    0.1
+   ],
+   "cost": {
+    "basis": "GPU-time estimate, added in v1.8.186 on 30 December 2026; earlier releases showed this row without a price. One monthly-rented RTX PRO 6000 96 GB, EUR 999/month / 730 hours, ECB USD 1.1133/EUR dated 28 Oct 2026, USD 1.5235/hour; average load 70%. Architecture: small gemma, 4B active parameters; throughput 80585.75 tokens/s (architecture-class calibration, 29 Oct 2026, efficient-engine prefill; capped at 100,000 tokens/s). Usage: 903,796 input + 0 output tokens over 1,485 decisions = 608.617 tokens/decision, on the common cost items of this draw. Tokens as reported by the author's server. All 1,500 items used 2,095,834 tokens; the 15 very long items are left out of the price, as for every system on this draw. GPU-time cost USD 0.004566/1,000; list-price cost USD 0.012172/1,000 (list price of Gemma 4 E4B for the declared base google/gemma-4-E4B-it: USD 0.02/M input, USD 0.10/M output). The lower of the two (GPU time) is used. Estimated, not a bill. Intelligence, Calibration and measured latency are unchanged.",
+    "common_basis": {
+     "n_items": 1485,
+     "rule": "common",
+     "usd_per_1000_all_items": 0.010482123881086476
+    },
+    "composite_interval_note": "No composite interval: the row was priced after its measurement. Intelligence and Calibration intervals are unchanged.",
+    "gpu_time_usd_per_1000": 0.0045659129449860305,
+    "kind": "estimate",
+    "list_usd_per_1000": 0.012172336700336702,
+    "usage_estimated_rows": 0,
+    "usd_per_1000": 0.0045659129449860305
+   }
+  }
+ ],
+ "relabelled": [
+  {
+   "key": "lp-decision-31b",
+   "model_pin": "listeningpost/LP-Decision-31B@3127381cbc6299d4079c7cd786d2af12ecf477a1",
+   "licence": "Apache-2.0 at the evaluated revision 3127381c; the repository changed to MITNC-1.0 on 20 Dec 2026",
+   "repo": "https://huggingface.co/listeningpost/LP-Decision-31B/tree/3127381cbc6299d4079c7cd786d2af12ecf477a1"
+  }
+ ]
+}
