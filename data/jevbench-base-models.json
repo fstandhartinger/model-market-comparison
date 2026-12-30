@@ -6991,6 +6991,84 @@
           }
         ]
       },
+      "autolab-jev-27b": {
+        "label": "Qwen/Qwen3.5-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/tinnel123/autolab-jev-27b/blob/78d6cc1e93040d239cc908ab7c7c69049d682f2d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front matter declares base_model: Qwen/Qwen3.5-27B and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/tinnel123/autolab-jev-27b/blob/78d6cc1e93040d239cc908ab7c7c69049d682f2d/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "States that the model is built on Qwen/Qwen3.5-27B (Apache-2.0) with the d3 code-readout decision runtime (Apache-2.0)."
+          }
+        ]
+      },
+      "minimodels-fusion": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/minimodels-fusion/blob/4d58c591dc782875e669dab56a757f83a4697f4f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md names MachinePulseAI/karpo-decision-31B (google/gemma-4-31B-it) and PelaAI/KnowLine-31B-Gen2 as the merged models."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/minimodels-fusion/blob/4d58c591dc782875e669dab56a757f83a4697f4f/NOTICES.md",
+            "title": "Pinned NOTICES.md at the measured revision",
+            "evidence": "Attributes the merged models and their Apache-2.0 licences."
+          }
+        ],
+        "note": "Weight merge of two decision models by other teams; both build on google/gemma-4-31B-it."
+      },
+      "metror-r1": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Wxy1304/Metror-R1/blob/9ec918eaf34419ff0cfbd47dce8d6c51b965cb04/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front matter declares base_model: chiranko/PKU-KCL-Meteor-v1.5-9B, which is itself built on Qwen/Qwen3.5-9B."
+          }
+        ],
+        "note": "Adapter on PKU-KCL-Meteor-v1.5-9B (Peking University), which is built on Qwen/Qwen3.5-9B."
+      },
+      "xiaoyi-searchjev-27b-a4": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/jun-axi-2024/xiaoyi-searchjev-27b-A4/blob/26e049c8a6b0f07d6a2df57fd38a6c035a2b0992/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md links CREDITS and NOTICE, which name fastino/GLiDE-27B, a modified version of Qwen3.8-27B."
+          },
+          {
+            "url": "https://huggingface.co/jun-axi-2024/xiaoyi-searchjev-27b-A4/blob/26e049c8a6b0f07d6a2df57fd38a6c035a2b0992/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "States that GLiDE is a modified version of Qwen3.8-27B developed by Alibaba Cloud."
+          },
+          {
+            "url": "https://huggingface.co/jun-axi-2024/xiaoyi-searchjev-27b-A4/blob/26e049c8a6b0f07d6a2df57fd38a6c035a2b0992/CREDITS",
+            "title": "Pinned CREDITS at the measured revision",
+            "evidence": "States \"Built with Fastino GLiDE\" and names fastino/GLiDE-27B at 061c7d43."
+          }
+        ],
+        "note": "Made by mixing weights with fastino/GLiDE-27B, which is built on Qwen/Qwen3.8-27B."
+      },
+      "onepass-gemma-4-31b-v7": {
+        "label": "google/gemma-4-31B-it",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/adamhadani/onepass-gemma-4-31b-v7/blob/9424fd6550f0e75617a68660c4cb45718846c4c2/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front matter declares base_model: google/gemma-4-31B-it and base_model_relation: adapter."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
