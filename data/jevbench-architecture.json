@@ -10748,6 +10748,26 @@
           "quant": "bf16"
         }
       },
+      "vlx-decide-1.1-27b-preview-jevbench": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/om-ai-lab/VLX-Decide-1.1-27B-Preview/blob/3a0194e0147137224ea66ecba683dbe16cae6b67/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json, MODEL_MANIFEST.json, decision_config.json and jevbench_calibration.json (3a0194e0) declare Qwen3_5Model (26.09B total parameters: 25.62B text + 0.46B vision + FP32 Mixture-of-Readouts heads: 255-way answer-code readout.safetensors and gated last-token pointer.safetensors with pointer_dim=256; BF16 hybrid backbone: 64 text layers combining noncausal full attention and Gated DeltaNet linear attention, hidden_size 5,120, vocab_size 248,320, max_position_embeddings 262,144). Served in --mode jevbench with FlashAttention-2 (32,768-token state cap with per-question BM25 state selection above cap), T_choice=1.50, T_noul=1.48, T_score=1.00, and post-temperature noul_floor=0.801."
+          },
+          {
+            "url": "https://huggingface.co/om-ai-lab/VLX-Decide-1.1-27B-Preview/blob/3a0194e0147137224ea66ecba683dbe16cae6b67/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (license: other / omai-1.0, OmAI Model License v1.0) describes VLX-Decide-1.1-27B-Preview by OmAI Lab as an early preview 26.09B System One decision model on Qwen/Qwen3.5-27B with Mixture of Readouts (255-way code readout + m=256 last-token pointer readout), documenting both --mode default (raw uncalibrated, unfloored, uncapped) and --mode jevbench (bundled calibration temperatures, noul_floor 0.801, 32k FA2 / 24k SDPA BM25 state selection, control-token escaping, and exact usage.input_tokens reporting)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
