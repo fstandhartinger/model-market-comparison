@@ -1,7 +1,7 @@
 {
   "source": "Nebius Token Factory — tokenfactory.nebius.com/api/public/models_info (first-party, public catalog)",
   "region": "mixed (eu-north1 / eu-west2 / us-central1 / uk-south1)",
-  "collected_at": "2026-12-29",
+  "collected_at": "2026-12-30",
   "listing_url": "https://tokenfactory.nebius.com/models",
   "method": "scripts/fetch-nebius-catalog.mjs: one GET of the public catalog (allowed by robots.txt); prices are flavors[].input/output_price_per_million_tokens in native USD; region from flavors[].regions[].country_code (EU member state → eu, US → us, UK → uk); non-chat types and zero-output-price rows (embeddings) omitted; curated model_name/provider_org carried over by exact model_id; new ids marked mapping=derived; catalog status kept per row. See nebius.method.md.",
   "models": [
@@ -26,6 +26,18 @@
       "context_length": 1048576,
       "status": "active",
       "notes": "flavor: cheap; served region: eu-south1 (ES); id deepseek-ai/DeepSeek-V4.1-Flash-1017-fast"
+    },
+    {
+      "model_name": "DeepSeek V4.1 Flash 1214",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.3,
+      "output_per_1m_usd": 1.2,
+      "region": "eu",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "context_length": 1048576,
+      "status": "active",
+      "notes": "flavor: cheap; served region: eu-south1 (ES); id deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "mapping": "derived"
     },
     {
       "model_name": "DeepSeek V4 Pro 0813",
@@ -180,12 +192,14 @@
       "notes": "flavor: cheap; served region: eu-south1 (ES); id zai-org/GLM-5.4"
     }
   ],
-  "response_sha256": "bec5f3863373af7d9af18b52db22c15e75a4f5d6b5dc23c504e1b1a6f1fe6d57",
+  "response_sha256": "d3770bd11601930e823a87bf18b99da26699920a2369d4f067075319e86fbacd",
   "skipped": [
     "Qwen/Qwen3-Embedding-8B"
   ],
   "diff": {
-    "added": [],
+    "added": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    ],
     "removed": [],
     "price_changed": [],
     "region_changed": []

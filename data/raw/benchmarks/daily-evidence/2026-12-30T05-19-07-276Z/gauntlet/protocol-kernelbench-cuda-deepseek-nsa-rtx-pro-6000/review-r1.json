@@ -1,0 +1,26 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000 — version_guard and scoring.notes",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', and scoring.notes cite problem 04 as live ('Opus 5 reaches 196.10% on 04', 'the `bug` muse/muse-spark-1.3 [ultra] cell on 04 (0.2056)', ranked-list cross-check 'on 04'). The current primary protocol contradicts a four-problem deck: SOURCE 2 leaderboard.json lists exactly three problems (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode) with per_problem entries only for those three; SOURCE 3 SPEC.md states 'Problem 04 (grid + MinGRU RL sim SPS) was retired 2026-11-09' and 'deck stays at three since 2026-11-09'; SOURCE 5 lists all 04 runs under excluded 'problem 04 retired 2026-11-09'. Additionally, the notes attribute peak_fraction 0.2056 to a muse cell on 04, but SOURCE 5 shows 0.2056 was the excluded codex/gpt-6.3-astra rerun of 03_megaqwen_decode ('was reward_hack 0.2056'); no muse 04 value appears anywhere in the packet. Per criterion c1, a changed task set cannot silently reuse the existing identity.",
+      "repair": "Rewrite version_guard to reference the current three-problem deck (retired 2026-11-09) and remove or re-date the problem-04 claims in scoring.notes; correct or drop the 0.2056 muse-on-04 attribution. The retained problem-02 values themselves (peak_fraction x100, ranked-list cross-check on 01-03, suspect kinetic-0715[1m] 03 cell at 0.0622) are supported by SOURCE 2 and need not change."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner hash and transport checks are executed separately by the owner; I cannot recompute or verify them — not treated as missing evidence.",
+    "I verified the row's identity fields against SOURCE 2 header (schema_version 1, environment v2_containerized, hardware RTX PRO 6000 Blackwell Workstation, sm_120a, 96 GB) and the metric text against SOURCE 3 (roofline peak_fraction for 01/02, latency-anchored rule naming 02, peak_fraction as context column, geomean over shape sweep); these agree with the row. The row publishes no numeric observation value, so no per-value transcription was possible beyond the scale check.",
+    "Criterion c1's admissible scale summary (SOURCE 7: 30 served peak_fraction values, lowest 2.51, highest 191.91) supports unit 'percent of roofline' and range [0,null]: the served scale is a percentage and 02 values exceed 100% (1.9191 served as 191.91), consistent with the row; it settles nothing about metric meaning, which I judged from SPEC.md text alone.",
+    "version_status 'published': no dated maintainer release identifier exists, but the maintainer does publish the board identity (hardware 'RTX_PRO_6000' in SOURCE 5; 'RTX PRO 6000' tab in SOURCE 4), which the row's version 'rtx-pro-6000' copies; I read this as a published identifier, a judgement call rather than a mismatch.",
+    "c2 lifecycle: status 'active' is affirmatively supported by SOURCE 6 (18 model rows gained values today); no successor is named in any source, so superseded_by null is not contradicted."
+  ],
+  "missing_evidence": []
+}
