@@ -7069,6 +7069,44 @@
           }
         ]
       },
+      "piedecision-2-2b": {
+        "label": "Qwen/Qwen3.5-2B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-2-2B/blob/a2c22b16f34949e7e93c8e5a84fc963e79faf9c1/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front matter declares base_model: Qwen/Qwen3.5-2B and license: apache-2.0."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-2-2B/blob/a2c22b16f34949e7e93c8e5a84fc963e79faf9c1/pointer_config.json",
+            "title": "Pinned pointer_config.json at the measured revision",
+            "evidence": "States base_model Qwen/Qwen3.5-2B and a limit of 16,384 prompt tokens."
+          }
+        ]
+      },
+      "kai-decider-27b-qwen3.8": {
+        "label": "Qwen/Qwen3.8-27B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-27b-qwen3.8/blob/598f95cd149705bff68f78005d31d7c3a04dfb76/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front matter declares base_model: Qwen/Qwen3.8-27B and base_model_relation: finetune."
+          }
+        ]
+      },
+      "kai-decider-26b-inkling2-mini": {
+        "label": "thinkingmachines/Inkling-2-Mini",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-26b-inkling2-mini/blob/0dbb58e1539d4ad94c7ccf5ea5e6f714ace104e4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front matter declares base_model: thinkingmachines/Inkling-2-Mini and base_model_relation: finetune."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

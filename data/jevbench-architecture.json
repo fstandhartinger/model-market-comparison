@@ -11028,6 +11028,66 @@
           "quant": "FP8"
         }
       },
+      "piedecision-2-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-2-2B/blob/a2c22b16f34949e7e93c8e5a84fc963e79faf9c1/backbone/config.json",
+            "kind": "config.json",
+            "fact": "Pinned backbone/config.json declares Qwen3_5TextModel in bfloat16 with 24 layers, hidden size 2,048 and a vocabulary of 248,320."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-2-2B/blob/a2c22b16f34949e7e93c8e5a84fc963e79faf9c1/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 and base_model Qwen/Qwen3.5-2B. It describes an English and Vietnamese decision model with a separate pointer head that scores each option in one pass and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
+      "kai-decider-27b-qwen3.8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-27b-qwen3.8/blob/598f95cd149705bff68f78005d31d7c3a04dfb76/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5ForConditionalGeneration in bfloat16 with 64 text layers, hidden size 5,120 and a vocabulary of 248,320."
+          },
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-27b-qwen3.8/blob/598f95cd149705bff68f78005d31d7c3a04dfb76/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card names the Muse Spark Open licence and base_model Qwen/Qwen3.8-27B. It describes a merged LoRA fine-tune that reads option probabilities from the next token and writes no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "kai-decider-26b-inkling2-mini": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-26b-inkling2-mini/blob/0dbb58e1539d4ad94c7ccf5ea5e6f714ace104e4/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Inkling2LoopForConditionalGeneration in bfloat16 with 24 layers, hidden size 2,304, 128 routed experts and a vocabulary of 201,024."
+          },
+          {
+            "url": "https://huggingface.co/kroonen-ai/kai-decider-26b-inkling2-mini/blob/0dbb58e1539d4ad94c7ccf5ea5e6f714ace104e4/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card names the Muse Spark Open licence and base_model thinkingmachines/Inkling-2-Mini. It describes a merged LoRA fine-tune that reads option probabilities from the next token and writes no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "26B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
