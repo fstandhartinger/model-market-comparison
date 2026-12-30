@@ -11028,6 +11028,26 @@
           "quant": "FP8"
         }
       },
+      "piedecision-2-2b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-2-2B/blob/a2c22b16f34949e7e93c8e5a84fc963e79faf9c1/backbone/config.json",
+            "kind": "config.json",
+            "fact": "Pinned backbone/config.json declares Qwen3_5TextModel in bfloat16 with 24 layers, hidden size 2,048 and a vocabulary of 248,320."
+          },
+          {
+            "url": "https://huggingface.co/letoan9319/PieDecision-2-2B/blob/a2c22b16f34949e7e93c8e5a84fc963e79faf9c1/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 and base_model Qwen/Qwen3.5-2B. It describes an English and Vietnamese decision model with a separate pointer head that scores each option in one pass and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "2B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
