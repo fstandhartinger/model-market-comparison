@@ -10928,6 +10928,106 @@
           "quant": "NVFP4->BF16"
         }
       },
+      "autolab-jev-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/tinnel123/autolab-jev-27b/blob/78d6cc1e93040d239cc908ab7c7c69049d682f2d/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares Qwen3_5Model in bfloat16 with 64 text layers, hidden size 5,120 and a vocabulary of 248,320. The answer comes from a separate 32-bit readout with 255 option codes (readout.safetensors)."
+          },
+          {
+            "url": "https://huggingface.co/tinnel123/autolab-jev-27b/blob/78d6cc1e93040d239cc908ab7c7c69049d682f2d/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 and base_model Qwen/Qwen3.5-27B. It describes a 27B decision model that answers in one forward pass, with full attention in both directions, a 255-slot code readout and temperature 1.02."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "minimodels-fusion": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/minimodels-ai/minimodels-fusion/blob/4d58c591dc782875e669dab56a757f83a4697f4f/configs/fusion.json",
+            "kind": "repo-readme",
+            "fact": "Pinned configs/fusion.json gives the recipe: MachinePulseAI/karpo-decision-31B at b8e6fd74 plus 0.40 times the low-rank adapter of tardellirs/duumvir-decider on 410 layers. The readout of karpo-decision-31B is kept, and all three temperatures are 1.5."
+          },
+          {
+            "url": "https://huggingface.co/minimodels-ai/minimodels-fusion/blob/4d58c591dc782875e669dab56a757f83a4697f4f/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 and describes one fused 31B decision checkpoint, built from MachinePulseAI/karpo-decision-31B (google/gemma-4-31B-it) and PelaAI/KnowLine-31B-Gen2 and served by the Skyfall inference server."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "31B",
+          "quant": "bf16"
+        }
+      },
+      "metror-r1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Wxy1304/Metror-R1/blob/9ec918eaf34419ff0cfbd47dce8d6c51b965cb04/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the BF16 backbone of PKU-KCL-Meteor-v1.5-9B with 32 layers."
+          },
+          {
+            "url": "https://huggingface.co/Wxy1304/Metror-R1/blob/9ec918eaf34419ff0cfbd47dce8d6c51b965cb04/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card names base_model chiranko/PKU-KCL-Meteor-v1.5-9B and calls Metror-R1 an independent, noncommercial research adaptation. It describes an adapter, a repeated block with 36 layer calls per pass, and one forward pass per question."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "9B",
+          "quant": "bf16"
+        }
+      },
+      "xiaoyi-searchjev-27b-a4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/jun-axi-2024/xiaoyi-searchjev-27b-A4/blob/26e049c8a6b0f07d6a2df57fd38a6c035a2b0992/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares the BF16 decoder with 64 layers. The author runs layers 24 to 47 twice, so one pass has 88 layer visits."
+          },
+          {
+            "url": "https://huggingface.co/jun-axi-2024/xiaoyi-searchjev-27b-A4/blob/26e049c8a6b0f07d6a2df57fd38a6c035a2b0992/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card states the Fastino Community License and describes a BF16 text decision model that scores the options in one pass and generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "merge",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
+      "onepass-gemma-4-31b-v7": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/adamhadani/onepass-gemma-4-31b-v7/blob/9424fd6550f0e75617a68660c4cb45718846c4c2/onepass_export.json",
+            "kind": "repo-readme",
+            "fact": "Pinned onepass_export.json belongs to the exported LoRA adapter. The author's engine merges it into google/gemma-4-31B-it at a strength of 0.85 and serves the result in FP8."
+          },
+          {
+            "url": "https://huggingface.co/adamhadani/onepass-gemma-4-31b-v7/blob/9424fd6550f0e75617a68660c4cb45718846c4c2/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares CC BY-SA 4.0 and base_model google/gemma-4-31B-it (adapter). It describes a rank-64 LoRA adapter for a decision model that generates no text."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "31B",
+          "quant": "FP8"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
