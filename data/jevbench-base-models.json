@@ -6975,6 +6975,22 @@
           }
         ]
       },
+      "inkling-2-mini-tth-v4-no-think": {
+        "label": "thinkingmachines/Inkling-2-Mini",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/lollofam/Inkling-2-Mini-TTH-Decision/blob/dc4a49e0dedddf5b7ce6b1e5f2b3a92a3d03d4a4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and adapter/adapter_config.json at commit dc4a49e0 declare license: apache-2.0 and base_model: thinkingmachines/Inkling-2-Mini (Apache-2.0, measured at 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c)."
+          },
+          {
+            "url": "https://huggingface.co/lollofam/Inkling-2-Mini-TTH-Decision/blob/dc4a49e0dedddf5b7ce6b1e5f2b3a92a3d03d4a4/calibration_v40.json",
+            "title": "Pinned calibration_v40.json at the measured revision",
+            "evidence": "Declares scalar and k-aware temperatures for Thinking OFF (choice 0.8721 / a=1.005 b=-0.0615, noul 0.9607, score 0.8586) and Thinking ON (alpha_on 0.4533)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
