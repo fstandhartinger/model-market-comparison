@@ -958,6 +958,7 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                alert, save_state, benchmarks=('jevbench',), quote_budget=None, expected_rows=EXPECTED_ROWS, pre_upload_gate=None, allocation_gate=None, runtime_preflight=None, *, job_dir=None, image_context_provider=None, weights_streamer=None, native_code_archive=None, candidate_pins=None, catalogue_selected=False, catalogue_readiness=None, public_staging_path=None, starlord_v24_repeat=False, starlord_4b_repeat=False, fin03=None):
     """One pod attempt; raises PodRunError on any step failure (teardown still runs)."""
     import starlord_27b_v25_runtime_supplement
+    import vlx_decide_v11_runtime_supplement
     import starlord_4b_v24_runtime_supplement
     import starlord_4b_v26_runtime_supplement as starlord_v26
 
@@ -1283,6 +1284,12 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
                 state['runtime_supplement'] = vlx_decide_runtime_supplement.build(provider, pod_id)
                 image = state['runtime_supplement']['effective_image']
                 save_state()
+            if vlx_decide_v11_runtime_supplement.active(job_dir or job, recipe):
+                if image != recipe["image"]:
+                    raise measurement_dispatch.OperationalHold("runtime_supplement_conflict")
+                state["runtime_supplement"] = vlx_decide_v11_runtime_supplement.build(provider, pod_id)
+                image = state["runtime_supplement"]["effective_image"]
+                save_state()
             import apus_reflex_runtime_supplement
             if apus_reflex_runtime_supplement.active(job_dir or job, recipe):
                 # Fixed-order offline overlay of APUS_Reflex2.2's recorded stack on the official vllm/vllm-openai v0.33.0 image
@@ -1402,6 +1409,7 @@ def _lifecycle(provider, job, recipe, staging_path, output, state, gpu_choice, t
         with pre_upload_gate() if pre_upload_gate is not None else nullcontext():
             if (starlord_v24_repeat or starlord_4b_repeat or exact_starlord_v26
                     or starlord_27b_v25_runtime_supplement.active(job_dir or job, recipe)
+                    or vlx_decide_v11_runtime_supplement.active(job_dir or job, recipe)
                     or starlord_4b_v24_runtime_supplement.active(job_dir or job, recipe)):
                 provider.verify_cut(pod_id)
             if type(allocation_gate) is ScopedTopUp:
@@ -1695,6 +1703,10 @@ def _run(rid: str, job_dir: Path, recipe: dict, output: Path, expected_pins: dic
     import starlord_4b_v25_runtime_supplement as starlord_4b_v25
     if starlord_4b_v25.ORDER in (rid, Path(job_dir).name):
         starlord_4b_v25.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
+                               fallback_providers, runtime_preflight)
+    import vlx_decide_v11_runtime_supplement as vlx_decide_v11
+    if vlx_decide_v11.ORDERS.intersection((rid, Path(job_dir).name)):
+        vlx_decide_v11.require(job_dir, rid, recipe, provider, benchmarks, pre_upload_gate,
                                fallback_providers, runtime_preflight)
     paris_recovery = type(allocation_gate) is starlord_4b_v25.ParisRecovery
     if paris_recovery:
