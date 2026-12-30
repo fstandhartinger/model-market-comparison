@@ -10908,6 +10908,26 @@
           "quant": "GGUF Q8_0"
         }
       },
+      "inkling-2-mini-tth-v4-no-think": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/lollofam/Inkling-2-Mini-TTH-Decision/blob/dc4a49e0dedddf5b7ce6b1e5f2b3a92a3d03d4a4/adapter/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter/adapter_config.json and calibration_v40.json (dc4a49e0) declare a PEFT 0.22.0 LoRA adapter (r=272, lora_alpha=272) plus 63-tensor decision head (head.pt) on thinkingmachines/Inkling-2-Mini@5703cc20 (Inkling2LoopForConditionalGeneration, 24 layers with layers 6-17 looped 3 times, 128 routed experts / 8 active, 26.4B total / 3.4B active, NVFP4 weights unpacked to BF16 by Transformers 5.24.0) with per-type and k-aware temperatures (choice 0.8721 / k-aware a=1.005 b=-0.0615, noul 0.9607, score 0.8586)."
+          },
+          {
+            "url": "https://huggingface.co/lollofam/Inkling-2-Mini-TTH-Decision/blob/dc4a49e0dedddf5b7ce6b1e5f2b3a92a3d03d4a4/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (dc4a49e0) declares license: apache-2.0, base_model: thinkingmachines/Inkling-2-Mini (26.4B total / 3.4B active), single bidirectional prefill stopped at layer 17 (mode s1, Thinking OFF, 0 output tokens, up to 16,384 tokens with FlexAttention) and selective reasoning default (tth_per_question, Thinking ON), and self-reported Decision Index 0.3 macro skill 54.41 (Thinking OFF) and 56.88 (Thinking ON)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "26.4B-A3.4B",
+          "quant": "NVFP4->BF16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
