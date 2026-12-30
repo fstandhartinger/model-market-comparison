@@ -10868,6 +10868,46 @@
           "quant": "bf16"
         }
       },
+      "sav-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/merged/calibration.json",
+            "kind": "repo-readme",
+            "fact": "Pinned merged/calibration.json and gguf/sav-4b-q8_0.gguf (bc06e9bf, sha256 8fe02f36..., 4.3 GiB) declare sav-4b-v2 on Qwen/Qwen3.5-4B with per-type temperature calibration (choice 1.1858, noul 0.9612, score 0.9172), twice_max_tokens 6,000, WiSE-FT merge recipe (alpha 0.35 / mlp 0.12 / attn 0.65 / ssm 0.40), and selection_protocol strictly_selected_on_sealed_proxy_v1_420_ood. Full unquantized weights are not published in the repository; evaluated with the author's Q8_0 GGUF on llama.cpp b13024 + sav-serve."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (bc06e9bf) declares license: apache-2.0, languages: en and ja, base_model: Qwen/Qwen3.5-4B, single-forward calibrated decision model distributed as GGUF quantizations (gguf/sav-4b-q8_0.gguf 4.3 GiB default for highest accuracy; full weights not published), and self-reported 84.0% on JevBench-231 (ECE 0.057) and ~148 ms P50 on an unnamed local GPU."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "GGUF Q8_0"
+        }
+      },
+      "sav-0.8b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/merged/calibration.json",
+            "kind": "repo-readme",
+            "fact": "Pinned merged/calibration.json and gguf/sav-0.8b-q8_0.gguf (2b50f16f, sha256 927b8d2c..., 774 MiB) declare per-type temperature calibration (choice 1.3997, noul 1.1381, score 0.7307) on Qwen/Qwen3.5-0.8B. Full unquantized weights are not published in the repository; evaluated with the author's Q8_0 GGUF on llama.cpp b13024 + sav-serve (--twice-max-tokens 2048, 8,192-token server context)."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (2b50f16f) declares license: apache-2.0, languages: en and ja, base_model: Qwen/Qwen3.5-0.8B, lightweight single-forward calibrated decision model distributed as GGUF quantizations (gguf/sav-0.8b-q8_0.gguf 774 MiB default; full weights not published), and self-reported 69.3% on JevBench-231 and 77.8 ms P50 on an unnamed local GPU."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "0.8B",
+          "quant": "GGUF Q8_0"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

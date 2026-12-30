@@ -6943,6 +6943,38 @@
           }
         ]
       },
+      "sav-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body at commit bc06e9bf declare license: apache-2.0 and base_model: Qwen/Qwen3.5-4B (Apache-2.0; fine-tuned single-forward decision model, GGUF Q8_0)."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-4B/blob/bc06e9bf4079d7f3dbe2f09adea75d9087d0a0fc/merged/calibration.json",
+            "title": "Pinned merged/calibration.json at the measured revision",
+            "evidence": "Declares model sav-4b-v2, temperatures choice 1.1858 / noul 0.9612 / score 0.9172, twice_max_tokens 6000, WiSE-FT merge recipe, and selection_protocol strictly_selected_on_sealed_proxy_v1_420_ood."
+          }
+        ]
+      },
+      "sav-0.8b": {
+        "label": "Qwen/Qwen3.5-0.8B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body at commit 2b50f16f declare license: apache-2.0 and base_model: Qwen/Qwen3.5-0.8B (Apache-2.0; fine-tuned single-forward decision model, GGUF Q8_0)."
+          },
+          {
+            "url": "https://huggingface.co/sahenjp/Sav-0.8B/blob/2b50f16f6c04bc16c157da30436fb934239262a4/merged/calibration.json",
+            "title": "Pinned merged/calibration.json at the measured revision",
+            "evidence": "Declares per-type temperatures choice 1.3997, noul 1.1381, score 0.7307 and validation calibration metrics for Sav-0.8B."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
