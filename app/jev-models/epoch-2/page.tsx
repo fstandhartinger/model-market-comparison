@@ -1,3 +1,4 @@
+import { applyJevLiveLicenceLabels } from '../../../lib/jev-live-licence-labels.mjs';
 import { readJevbenchV18185ForBoard } from '../../../lib/jevbench-v18185-release.mjs';
 import { readJevbenchV18184ForBoard } from '../../../lib/jevbench-v18184-release.mjs';
 import { readJevbenchV18183ForBoard } from '../../../lib/jevbench-v18183-release.mjs';
@@ -175,7 +176,7 @@ export default async function JevModelsEpoch2Page() {
     <p className="mt-4"><a className="text-accent underline" href="/jev-models">Unified JevBench leaderboard</a></p>
     <JevPoolEpochSwitcher epoch="e2" basePath={`/jev-models/${epochRelease.artifact.revision}`} />
     <div role="tabpanel" id="jev-epoch-panel" aria-labelledby="jev-epoch-e2">
-      <JevPoolEpochBoard release={epochRelease} />
+      <JevPoolEpochBoard release={{ ...epochRelease, epoch2: applyJevLiveLicenceLabels(epochRelease.epoch2) }} />
     </div>
     <JevHistoryLazy />
   </>;
