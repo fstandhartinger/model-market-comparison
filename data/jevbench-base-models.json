@@ -6868,6 +6868,49 @@
           }
         ]
       },
+      "polyphonic-v15": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/73ae8ef9929442789d67e91d2008c28862290aca/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit 73ae8ef9 (\"Polyphonic v15\") states \"475,056 parameters \u2014 grown organically from scratch (17,784-parameter 2L x 24D x 12I embryo, no external base model)\", and the Hugging Face metadata carries no base_model field."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/73ae8ef9929442789d67e91d2008c28862290aca/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares a custom 475,056-parameter stock 3-layer LlamaForCausalLM (hidden_size 144, intermediate_size 108, 6Q/3KV, vocab_size 512 untied BPE, FP32) with no external base checkpoint."
+          }
+        ]
+      },
+      "decisiongator-0.5.0": {
+        "label": "MoritzLaurer/deberta-v3-large-zeroshot-v2.0",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/freeideas/DecisionGator/blob/fe7c72c5fc8c766c7946cc4b2094d93353ed873c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter, full/config.json (decisionmodel_base / decisionmodel_revision) and manifest.json at commit fe7c72c5 declare base_model: MoritzLaurer/deberta-v3-large-zeroshot-v2.0 at revision cf44676c28ba7312e5c5f8f8d2c22b3e0c9cdae2 (DeBERTa-v3-large, 435,063,810 parameters)."
+          },
+          {
+            "url": "https://huggingface.co/freeideas/DecisionGator/blob/fe7c72c5fc8c766c7946cc4b2094d93353ed873c/manifest.json",
+            "title": "Pinned manifest.json at the measured revision",
+            "evidence": "Declares model_id decisiongator-0.5.0, max_tokens 512, base_model MoritzLaurer/deberta-v3-large-zeroshot-v2.0@cf44676c, parameter_count 435063810, temperature 2.0892961308540405, model.onnx sha256 57289736..., and mixed dynamic INT8 / block-32 INT4 quantization."
+          }
+        ]
+      },
+      "d-edge-decision": {
+        "label": "domyn/Domyn-Edge-SFT",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/deshwalmahesh/d-edge-decision/blob/0e937742d334917f2a6cf834ab8d92643053b39c/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and body at commit 0e937742 declare license: apache-2.0 and base_model: domyn/Domyn-Edge-SFT (3.93B full fine-tune; no base commit named)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

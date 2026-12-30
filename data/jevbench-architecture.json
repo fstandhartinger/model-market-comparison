@@ -10768,6 +10768,66 @@
           "quant": "bf16"
         }
       },
+      "polyphonic-v15": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/73ae8ef9929442789d67e91d2008c28862290aca/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (73ae8ef9) declares a custom 475,056-parameter stock LlamaForCausalLM (3 layers, hidden_size 144, intermediate_size 108, 6 attention / 3 KV heads, vocab_size 512 byte-level BPE with untied lm_head \u2014 tie_word_embeddings false \u2014 across 30 FP32 tensors on disk, max_position_embeddings 8,192 via YaRN x8 from 1,024, rms_norm_eps 1e-5, rope_theta 10,000, SiLU MLP, FP32) with no author code, no auto_map, and trust_remote_code=False. Against the polyphonic-v12 revision (4 layers, 853,120 parameters, tied embeddings), both the architecture, weights (safetensors sha256 10a9ed66... against 5512722e...) and tokenizer merges changed."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/73ae8ef9929442789d67e91d2008c28862290aca/README.md",
+            "kind": "model-card",
+            "fact": "The model card front-matter and Hugging Face metadata declare license: apache-2.0, state \"475,056 parameters \u2014 grown organically from scratch (17,784-parameter 2L x 24D x 12I embryo, no external base model)\", and publish in README section 10 a constrained candidate ranking method using the per-token mean log-probability (token_lp_sum / n_cand_tokens, rounded to 4 decimals, then softmax at temperature 1), the same arithmetic as v12. The v15 card prints no reference probability numbers (only asserts two winners and a quickstart JSON answer). Training data and languages are not named and the card does not mention JevBench or Decision Index."
+          }
+        ],
+        "badges": {
+          "derivation": "original",
+          "params": "475K",
+          "quant": "fp32"
+        }
+      },
+      "decisiongator-0.5.0": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/freeideas/DecisionGator/blob/fe7c72c5fc8c766c7946cc4b2094d93353ed873c/full/config.json",
+            "kind": "config.json",
+            "fact": "Pinned full/config.json and manifest.json (fe7c72c5) declare a 435,063,810-parameter DebertaV2ForSequenceClassification encoder (24 layers, hidden_size 1,024, intermediate_size 4,096, 16 attention heads, vocab_size 128,100, max_position_embeddings 512, 2-class NO/YES entailment head, decisionmodel_base MoritzLaurer/deberta-v3-large-zeroshot-v2.0@cf44676c). Measured using the shipped quantized model.onnx (578 MB, sha256 57289736..., dynamic INT8 and block-32 INT4) on stock ONNX Runtime 1.32.0 CPU."
+          },
+          {
+            "url": "https://huggingface.co/freeideas/DecisionGator/blob/fe7c72c5fc8c766c7946cc4b2094d93353ed873c/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (fe7c72c5) declares license: mit, language: en, library_name: onnx, base_model: MoritzLaurer/deberta-v3-large-zeroshot-v2.0 (DeBERTa-v3-large, 435M parameters, keeping its entailment head), mixed 8-bit and 4-bit ONNX weights (578 MB), and a hard 512-token input limit. Notes that project code is Apache-2.0 and that the non-'-c' base checkpoint includes training data with non-commercial licences."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "435M",
+          "quant": "ONNX INT8/INT4"
+        }
+      },
+      "d-edge-decision": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/deshwalmahesh/d-edge-decision/blob/0e937742d334917f2a6cf834ab8d92643053b39c/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (0e937742) declares DomynEdgeForCausalLM (model_type domynedge, 36 layers \u2014 12 global bidirectional NoPE layers with head_dim 256 and 24 local causal sliding-window RoPE layers with window 1,024 and head_dim 64 \u2014 hidden_size 2,560, intermediate_size 9,728, 32 attention / 8 KV heads, vocab_size 115,272, tie_word_embeddings true, max_position_embeddings 262,144, float16 weights on disk across 434 tensors, loaded and autocast in BF16 with FP32 RoPE angles and FP32 LM head via custom modeling_domynedge.py / configuration_domynedge.py)."
+          },
+          {
+            "url": "https://huggingface.co/deshwalmahesh/d-edge-decision/blob/0e937742d334917f2a6cf834ab8d92643053b39c/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (0e937742) declares license: apache-2.0, language: en, base_model: domyn/Domyn-Edge-SFT, 3.93B full-parameter fine-tune on the train splits of tasksource/tasksource-jev-typed-decisions, caiovicentino1/eikos-decisions (core and long_context) and crh225/plumb-decisions, with single-forward-pass option-code readout and zero generated tokens. Publishes a 26 November reproduction script (FP32 LM head and RoPE) and self-reported public-231 scores (193/231, composite 73.97)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "3.93B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
