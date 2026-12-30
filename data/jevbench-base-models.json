@@ -6868,6 +6868,22 @@
           }
         ]
       },
+      "polyphonic-v15": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/73ae8ef9929442789d67e91d2008c28862290aca/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit 73ae8ef9 (\"Polyphonic v15\") states \"475,056 parameters \u2014 grown organically from scratch (17,784-parameter 2L x 24D x 12I embryo, no external base model)\", and the Hugging Face metadata carries no base_model field."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/73ae8ef9929442789d67e91d2008c28862290aca/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares a custom 475,056-parameter stock 3-layer LlamaForCausalLM (hidden_size 144, intermediate_size 108, 6Q/3KV, vocab_size 512 untied BPE, FP32) with no external base checkpoint."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
