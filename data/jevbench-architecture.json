@@ -10828,6 +10828,46 @@
           "quant": "bf16"
         }
       },
+      "jevora-9b-v1.6": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-9b-v1/blob/6e18491566b739b074807cc1be1ce336500188e9/jevora-9b-v1/checkpoint/backbone_config/config.json",
+            "kind": "config.json",
+            "fact": "Pinned jevora-9b-v1/checkpoint/backbone_config/config.json and metadata.json (6e184915) declare a qwen3_5_text hybrid backbone from Qwen/Qwen3.5-9B@ef3d031a (32 layers \u2014 24 linear_attention / Gated DeltaNet and 8 full_attention \u2014 hidden_size 4,096, intermediate_size 12,288, 16 attention / 4 KV heads, head_dim 256, vocab_size 248,320, BF16, max_position_embeddings 262,144) with frozen backbone weights, rank-64 LoRA adapters (alpha 128, dropout 0, 248 adapter modules across attention, Gated DeltaNet and MLP projections), and a bias-free 4,096 x 255 index decision head (9,127,961,088 total / 174,157,824 trainable parameters; 924 tensors across 4 safetensors shards; hard max_length 8,192)."
+          },
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-9b-v1/blob/6e18491566b739b074807cc1be1ce336500188e9/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (6e184915, titled Jevora 9B \u00b7 V1.6) declares license: apache-2.0, language: en, base_model: Qwen/Qwen3.5-9B@ef3d031a, LoRA rank 64 + trainable 4,096 x 255 decision head (9.13B total / 174.16M trainable parameters, BF16, prompt jevora-v0.2-lm-head-codes, hard 8,192-token limit, temperature 1.0 uncalibrated). Reports 380,411 training records with no published source list, notes checkpoint selection on a 352-case dev set (calibration error rose from 6.60% to 19.35%), and gives a self-reported 49.83 score on Decision Index public 0.3 while claiming no JevBench result."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "9.1B",
+          "quant": "bf16"
+        }
+      },
+      "jevora-27b-v1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-27b-v1/blob/9cb7ccba3e10ce2645c0c697756e7fed9d1a19e8/jevora-27b-v1/checkpoint/backbone_config/config.json",
+            "kind": "config.json",
+            "fact": "Pinned jevora-27b-v1/checkpoint/backbone_config/config.json and metadata.json (9cb7ccba) declare a qwen3_5_text hybrid backbone from Qwen/Qwen3.5-27B@fc05daec (64 layers \u2014 48 linear_attention / Gated DeltaNet and 16 full_attention \u2014 hidden_size 5,120, intermediate_size 17,408, 24 attention / 4 KV heads, head_dim 256, vocab_size 248,320, BF16, max_position_embeddings 262,144; uses the Qwen/Qwen3.5-9B@ef3d031a tokenizer) with frozen backbone weights, rank-64 LoRA adapters (alpha 128, dropout 0, 496 adapter modules across attention, Gated DeltaNet and MLP projections), and a bias-free 5,120 x 255 index decision head (27,364,215,296 total / 468,216,832 trainable parameters; 1,844 tensors across 11 safetensors shards; hard max_length 8,192)."
+          },
+          {
+            "url": "https://huggingface.co/kadirbekovvv/jevora-27b-v1/blob/9cb7ccba3e10ce2645c0c697756e7fed9d1a19e8/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card (9cb7ccba, titled Jevora 27B \u00b7 V1.7 in repo jevora-27b-v1) declares license: apache-2.0, language: en, base_model: Qwen/Qwen3.5-27B@fc05daec, LoRA rank 64 + trainable 5,120 x 255 decision head (27.36B total / 468.22M trainable parameters, BF16, prompt jevora-v0.2-lm-head-codes, hard 8,192-token limit, temperature 1.0 uncalibrated). Reports 380,411 training records with no published source list and gives a self-reported 59.52 score on Decision Index public 0.3 (run with flash-linear-attention and causal-conv1d) while claiming no JevBench result."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "27.4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
