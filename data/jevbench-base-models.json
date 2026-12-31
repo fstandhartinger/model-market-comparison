@@ -7162,6 +7162,23 @@
           }
         ]
       },
+      "larva-64m": {
+        "label": "none (standalone byte-level cross-encoder)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares Larva is a standalone, nominally 64M-class byte-level cross-encoder distilled from a 61.17M-parameter FP16/FP32 teacher with no upstream base LLM."
+          },
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom LarvaModel (model_type larva, 12 layers, d_model 640, vocab_size 288 byte tokens, max_seq_len 2,048, teacher_param_count 61,170,000) with no external base checkpoint."
+          }
+        ],
+        "note": "Standalone 64M-class byte-level cross-encoder distilled from a 61.17M-parameter teacher with no base LLM. Listed without cost and rank because no base-model list price applies and JevBench has no calibrated GPU-time class for this custom architecture."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

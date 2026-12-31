@@ -11168,6 +11168,26 @@
           "quant": "bf16"
         }
       },
+      "larva-64m": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares LarvaModel (model_type larva, teacher_param_count 61,170,000, disk_size_mb 11.52) with 12 layers, d_model 640, 10 heads (head_dim 64), d_ff 1,792, vocab_size 288 UTF-8 byte tokens, max_seq_len 2,048, max_options 16, cross_option_attn true, and hybrid quantization (TurboQuant Q4 on L0 and odd MHA, 2-bit diagonal phase on L1/L11 Herglotz FFN, BitNet ternary on L2..10 Herglotz FFN and even FFT mixers)."
+          },
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0, standalone nominally 64M-class byte-level cross-encoder distilled from a 61.17M-parameter FP16/FP32 teacher, 11.52 MB packed weights (weights/larva_q4.pt), 2,048 byte-level position context window, English only, Apple Metal MPS kernels with pure PyTorch CPU/CUDA fallback."
+          }
+        ],
+        "badges": {
+          "derivation": "distilled",
+          "params": "64M",
+          "quant": "Q4 / 2-bit / BitNet ternary"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
