@@ -30,6 +30,8 @@ export function cohortOf(o: import('./benchmark-scores.mjs').BenchmarkObservatio
 export function latestScores(rows: ViewScore[], basis?: string): ViewScore[];
 export const SNAPSHOT_INDEX_KEYS: string[];
 export function currentSnapshotAxisId(axisId: string, currentIds: Iterable<string>): string | null;
+export function latestSnapshotAxisId(baseId: string, currentIds: Iterable<string>): string | null;
+export function canonicalAxisId(axisId: string, currentIds: Iterable<string>): string;
 export function isSnapshotIndexAxis(axis: { id?: string; benchmarkId?: string } | null | undefined): boolean;
 export function distribution(axis: ViewAxis, models: ViewModel[]): ViewStats;
 export function normalize(value: number | null, stats: ViewStats, higherBetter: boolean | null): number | null;
