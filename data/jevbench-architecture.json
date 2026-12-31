@@ -11108,6 +11108,66 @@
           "quant": "bf16"
         }
       },
+      "piccolo1.5-9b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-9B/blob/2d4a78c30ec8a2401b4939ba36c4653b9222621d/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares PiccoloLoopModel (model_type piccolo_qwen3_5_loop) in bfloat16 with 32 physical language layers (hidden_size 4,096, intermediate_size 12,288, vocab_size 248,320, max_position_embeddings 262,144, untied lm_head), 27 vision layers, decision_temperature 1.4575, and loop blocks [4,8] and [8,12] (alphas [0.5, 0.5]) for 40 language layer visits per pass."
+          },
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-9B/blob/2d4a78c30ec8a2401b4939ba36c4653b9222621d/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, PiccoloLoopModel based on Qwen3.5, 9.41B parameters (32 language and 27 vision layers; 40 language layer calls per pass), BF16 weights (4 shards, 18.82 GB), 262,144-token processor limit, and Transformers reference inference."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9.4B",
+          "quant": "bf16"
+        }
+      },
+      "piccolo1.5-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-4B/blob/d9e36b25cbbaf59abb76042a1b749166287c0053/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares PiccoloLoopModel (model_type piccolo_qwen3_5_loop) in bfloat16 with 32 physical language layers (hidden_size 2,560, intermediate_size 9,216, vocab_size 248,320, max_position_embeddings 262,144, tied lm_head), 24 vision layers, decision_temperature 1.3965, and loop blocks [12,16] and [16,20] (alphas [0.5, 0.5]) for 40 language layer visits per pass."
+          },
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-4B/blob/d9e36b25cbbaf59abb76042a1b749166287c0053/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, PiccoloLoopModel based on Qwen3.5, 4.54B parameters (32 language and 24 vision layers; 40 language layer calls per pass), BF16 weights with 24 FP32 normalization tensors (2 shards, 9.08 GB), 262,144-token processor limit, and Transformers reference inference."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4.5B",
+          "quant": "bf16"
+        }
+      },
+      "piccolo1.5-27b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-27B/blob/67bb92f40a95dfccbe724984c3ca34b105175278/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares PiccoloLoopModel (model_type piccolo_qwen3_5_loop) in bfloat16 with 64 physical language layers (hidden_size 5,120, intermediate_size 17,408, vocab_size 248,320, max_position_embeddings 262,144, untied lm_head), 27 vision layers, decision_temperature 1.7388, and loop blocks [24,36] and [36,48] (alphas [1.0, 0.375]) for 88 language layer visits per pass."
+          },
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-27B/blob/67bb92f40a95dfccbe724984c3ca34b105175278/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, PiccoloLoopModel based on Qwen3.5, 27.36B parameters (64 language and 27 vision layers; 88 language layer calls per pass), BF16 weights (11 shards, 54.71 GB), 262,144-token processor limit, and Transformers reference inference."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27.4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
