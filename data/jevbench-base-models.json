@@ -7244,6 +7244,22 @@
         ],
         "note": "Standalone 594.45M-parameter hybrid architecture with no base LLM (uses Qwen/Qwen2.5-0.5B tokenizer only). Listed without cost and rank because no base-model list price applies and JevBench has no calibrated GPU-time class for this custom hybrid architecture."
       },
+      "polyphonic-v21": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/e75b33b7fc0c0ed12fda244a46671f899a7cb919/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit e75b33b7 (\"Polyphonic v21\") describes a custom 622,224-parameter 4L x 144D x 108I LlamaForCausalLM trained from scratch with no external base model, and the Hugging Face metadata carries no base_model field."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/e75b33b7fc0c0ed12fda244a46671f899a7cb919/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares a custom 622,224-parameter stock 4-layer LlamaForCausalLM (hidden_size 144, intermediate_size 108, 6Q/3KV, vocab_size 644 untied, FP32) across 39 tensors with no external base checkpoint."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
