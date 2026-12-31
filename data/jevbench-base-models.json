@@ -7162,6 +7162,55 @@
           }
         ]
       },
+      "larva-64m": {
+        "label": "none (standalone byte-level cross-encoder)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares Larva is a standalone, nominally 64M-class byte-level cross-encoder distilled from a 61.17M-parameter FP16/FP32 teacher with no upstream base LLM."
+          },
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom LarvaModel (model_type larva, 12 layers, d_model 640, vocab_size 288 byte tokens, max_seq_len 2,048, teacher_param_count 61,170,000) with no external base checkpoint."
+          }
+        ],
+        "note": "Standalone 64M-class byte-level cross-encoder distilled from a 61.17M-parameter teacher with no base LLM. Listed without cost and rank because no base-model list price applies and JevBench has no calibrated GPU-time class for this custom architecture."
+      },
+      "juan-mini-4b": {
+        "label": "Qwen/Qwen3-4B-Instruct-2507",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-mini-4b/blob/2a14ef278055fbc91a0d1b7e11864040f17bd863/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and checkpoint section declare base_model: Qwen/Qwen3-4B-Instruct-2507 (base_model_relation: adapter, revision cdbee75f17c01a7cc42f958dc650907174af0554)."
+          },
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-mini-4b/blob/2a14ef278055fbc91a0d1b7e11864040f17bd863/adapter_config.json",
+            "title": "Pinned adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path \"Qwen/Qwen3-4B-Instruct-2507\" and revision \"cdbee75f17c01a7cc42f958dc650907174af0554\" (PEFT LoRA r=32, alpha=32, q_proj/v_proj)."
+          }
+        ]
+      },
+      "juan-14b": {
+        "label": "Qwen/Qwen3-14B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-14b/blob/528674d8795e6ff77dba42874a14db4a10e0edee/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md front-matter and checkpoint section declare base_model: Qwen/Qwen3-14B (base_model_relation: adapter, revision 40c069824f4251a91eefaf281ebe4c544efd3e18)."
+          },
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-14b/blob/528674d8795e6ff77dba42874a14db4a10e0edee/adapter_config.json",
+            "title": "Pinned adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path \"Qwen/Qwen3-14B\" and revision \"40c069824f4251a91eefaf281ebe4c544efd3e18\" (PEFT LoRA r=32, alpha=32, q_proj/v_proj)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

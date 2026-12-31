@@ -11168,6 +11168,66 @@
           "quant": "bf16"
         }
       },
+      "larva-64m": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares LarvaModel (model_type larva, teacher_param_count 61,170,000, disk_size_mb 11.52) with 12 layers, d_model 640, 10 heads (head_dim 64), d_ff 1,792, vocab_size 288 UTF-8 byte tokens, max_seq_len 2,048, max_options 16, cross_option_attn true, and hybrid quantization (TurboQuant Q4 on L0 and odd MHA, 2-bit diagonal phase on L1/L11 Herglotz FFN, BitNet ternary on L2..10 Herglotz FFN and even FFT mixers)."
+          },
+          {
+            "url": "https://huggingface.co/yugeshkarunamurthy/Larva/blob/f382024a7f102f18f5933ab76cfbf3c7a9072972/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0, standalone nominally 64M-class byte-level cross-encoder distilled from a 61.17M-parameter FP16/FP32 teacher, 11.52 MB packed weights (weights/larva_q4.pt), 2,048 byte-level position context window, English only, Apple Metal MPS kernels with pure PyTorch CPU/CUDA fallback."
+          }
+        ],
+        "badges": {
+          "derivation": "distilled",
+          "params": "64M",
+          "quant": "Q4 / 2-bit / BitNet ternary"
+        }
+      },
+      "juan-mini-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-mini-4b/blob/2a14ef278055fbc91a0d1b7e11864040f17bd863/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter_config.json declares a PEFT LoRA adapter (r=32, lora_alpha=32, target_modules q_proj and v_proj, task_type CAUSAL_LM) for Qwen/Qwen3-4B-Instruct-2507 at revision cdbee75f17c01a7cc42f958dc650907174af0554 (merged in BF16 via Transformers + PEFT)."
+          },
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-mini-4b/blob/2a14ef278055fbc91a0d1b7e11864040f17bd863/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, base_model Qwen/Qwen3-4B-Instruct-2507 (revision cdbee75f), rank-32 LoRA (11,796,480 trainable params on q_proj/v_proj), English/Spanish bilingual single-token decision engine trained on 8,994 examples, and shipped calibration.json."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "juan-14b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-14b/blob/528674d8795e6ff77dba42874a14db4a10e0edee/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter_config.json declares a PEFT LoRA adapter (r=32, lora_alpha=32, target_modules q_proj and v_proj, task_type CAUSAL_LM) for Qwen/Qwen3-14B at revision 40c069824f4251a91eefaf281ebe4c544efd3e18 (merged in BF16 via Transformers + PEFT)."
+          },
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-14b/blob/528674d8795e6ff77dba42874a14db4a10e0edee/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, base_model Qwen/Qwen3-14B (revision 40c06982), rank-32 LoRA (20,971,520 trainable params on q_proj/v_proj), English/Spanish bilingual single-token decision engine trained on 8,994 examples, and instructs using uncalibrated T=1.0 for BF16 tests."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "14B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
