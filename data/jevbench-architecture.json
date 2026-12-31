@@ -11228,6 +11228,26 @@
           "quant": "bf16"
         }
       },
+      "omni-decision-v1": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares OmniDecisionForDecision (model_type omni_decision, transformers_version 5.24.1) built on backbone_name_or_path answerdotai/ModernBERT-large (28 layers, hidden_size 1024, intermediate_size 2624, 16 heads, max_position_embeddings 8192, dtype float32) with a 2-layer Pre-Norm DecisionHead (16 heads, head_ffn_dim 2624, gelu), max_state_length 2048, and max_option_length 96."
+          },
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0, ~427M-parameter (426,560,646 params) non-autoregressive System 1 Decision Encoder built on answerdotai/ModernBERT-large with OptionAttentionPooler, a 2-layer Pre-Norm cross-attention DecisionHead (~25M params), bucketed post-hoc temperature scaling, and split conformal prediction."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "427M",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
