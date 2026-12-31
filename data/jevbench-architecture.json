@@ -11248,6 +11248,26 @@
           "quant": "fp32"
         }
       },
+      "cortex-0.59b-system-one": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/siddiVinayaka/Cortex-0.59B-System-One/blob/cbb09528e585f1d96136d3147389affd595b4b87/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares CortexV8 (model_type cortex_v8, total_params 594,449,673, torch_dtype float16, tied lm_head.weight = tok_emb.weight, tokenizer_name Qwen/Qwen2.5-0.5B): 24 layers (dim 896, 14 heads, 2 kv_heads, head_dim 64, ffn_hidden 4,864, 4-stream DynamicHyperConnection) combining 18 GatedDeltaNet and 6 QwenSparseAttention layers, layer-2 HashedEngramTable, 3 DeltaGlobalNeuralMemory bridges at layers 7/15/23 (32/64/96 slots), and a 2-layer DynamicDecisionHead."
+          },
+          {
+            "url": "https://huggingface.co/siddiVinayaka/Cortex-0.59B-System-One/blob/cbb09528e585f1d96136d3147389affd595b4b87/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Cortex-0.59B System-One by Visthar Solutions (Siddi Vinayaka) \u2014 https://www.vistharsolutions.in/, CORTEX-0.59B NON-COMMERCIAL RESEARCH LICENSE v1.0, 594.45M-parameter standalone hybrid linear-sparse foundation model for next-token prediction (32,768 context) and System-1 decision-making (8,192 S1MB default), English only."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "594M",
+          "quant": "fp16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
