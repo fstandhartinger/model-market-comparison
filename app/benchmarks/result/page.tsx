@@ -6,7 +6,7 @@ import epochEciRaw from '../../../data/raw/epoch-eci.json';
 import { getDataset } from '../../../lib/data';
 import { getBenchmarkView } from '../../../lib/benchmark-data';
 import { getBenchmarkMatrixPage } from '../../../lib/benchmark-matrix-data';
-import { latestScores, currentSnapshotAxisId } from '../../../lib/benchmark-view.mjs';
+import { latestScores, currentSnapshotAxisId, latestSnapshotAxisId, canonicalAxisId } from '../../../lib/benchmark-view.mjs';
 import { formatValue, cellHref, cellAxisId, resultHref, rowWinners, versionLine, cohortLabel, cohortSubLabel, variantLabel, familyScopeDonorOf } from '../../../lib/benchmark-matrix.mjs';
 import caveats from '../../../data/benchmark-caveats.json';
 import { SourceScore } from '../../../components/BenchmarkEvidence';
@@ -18,17 +18,20 @@ import { resultMeta } from '../../../lib/benchmark-result-meta.mjs';
 // that follow them never finish (Search Console, 21 Dec: about 779k crawled and not indexed, mostly these).
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const p = await searchParams;
+  const rawAxisId = typeof p.axis === 'string' ? p.axis : '';
+  const modelId = typeof p.model === 'string' ? p.model : '';
+  const { matrix, filterData } = await getBenchmarkMatrixPage();
+  const view = await getBenchmarkView();
+  const ids = [...view.axes.map((a) => a.id), ...matrix.rows.filter((r) => !r.ranking).map((r) => r.id)];
+  const axisId = latestSnapshotAxisId(rawAxisId, ids) ?? rawAxisId;
+  // The canonical drops the snapshot day: a dated address changes with every refresh and never stays indexed.
   const q = new URLSearchParams();
-  if (typeof p.axis === 'string') q.set('axis', p.axis);
+  if (rawAxisId) q.set('axis', canonicalAxisId(axisId, ids));
   if (typeof p.model === 'string') q.set('model', p.model);
   const alternates = { canonical: `/benchmarks/result?${q}` };
   const fallback = { title: 'Benchmark result', alternates };
-  const axisId = typeof p.axis === 'string' ? p.axis : '';
-  const modelId = typeof p.model === 'string' ? p.model : '';
-  const { matrix, filterData } = await getBenchmarkMatrixPage();
   const model = filterData.models.find((m) => m.id === modelId);
   if (!model) return fallback;
-  const view = await getBenchmarkView();
   const ax = view.axes.find((a) => a.id === axisId);
   if (!ax) {
     const row = matrix.rows.find((r) => r.id === axisId && !r.ranking);
@@ -58,12 +61,13 @@ const sameAsName = (m: { org?: string | null; display_name?: string | null }) =>
 // other compared models, and the model's other results. Every value here is a dataset value.
 export default async function BenchmarkResultPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const p = await searchParams;
-  const axisId = typeof p.axis === 'string' ? p.axis : '';
+  const rawAxisId = typeof p.axis === 'string' ? p.axis : '';
   const modelId = typeof p.model === 'string' ? p.model : '';
   const pinned = p.pinned === '1';
   const view = await getBenchmarkView();
   const { matrix, filterData } = await getBenchmarkMatrixPage();
   const models = new Map(filterData.models.map((m) => [m.id, m]));
+  const axisId = latestSnapshotAxisId(rawAxisId, [...view.axes.map((a) => a.id), ...matrix.rows.filter((r) => !r.ranking).map((r) => r.id)]) ?? rawAxisId;
   const axis = view.axes.find((a) => a.id === axisId);
   // Index values kept on the model row (Epoch ECI) have no benchmark-view axis, only a matrix row.
   const fieldRow = axis ? undefined : matrix.rows.find((r) => r.id === axisId && !r.ranking);
