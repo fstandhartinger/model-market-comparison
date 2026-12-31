@@ -7129,6 +7129,28 @@
         ],
         "note": "No upstream base model is named in README.md, config.json, or NOTICE. Listed without cost and rank because no base-model list price applies and JevBench has no calibrated GPU-time class for TD1HybridDecision."
       },
+      "piccolo1.5-9b": {
+        "label": "Qwen/Qwen3.5-9B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-9B/blob/2d4a78c30ec8a2401b4939ba36c4653b9222621d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares PiccoloLoopModel based on Qwen3.5 with 9.41B parameters and 32 language / 27 vision layers, and pinned config.json declares model_type piccolo_qwen3_5_loop matching Qwen/Qwen3.5-9B (hidden_size 4,096, 32 layers)."
+          }
+        ]
+      },
+      "piccolo1.5-4b": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/agentscope-ai/Piccolo1.5-4B/blob/d9e36b25cbbaf59abb76042a1b749166287c0053/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares PiccoloLoopModel based on Qwen3.5 with 4.54B parameters and 32 language / 24 vision layers, and pinned config.json declares model_type piccolo_qwen3_5_loop matching Qwen/Qwen3.5-4B (hidden_size 2,560, 32 layers)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
