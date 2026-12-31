@@ -7107,6 +7107,28 @@
           }
         ]
       },
+      "tsukuyomi-decision-1": {
+        "label": "undisclosed",
+        "status": "undisclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/matsuage-kiyoaki/tsukuyomi-decision-1/blob/168f4d89c6406e6af498819e7a6dc09fdccf940f/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Neither the pinned README.md, config.json, nor NOTICE names an upstream base model. README.md refers to NOTICE for the modified encoder and tokenizer notice."
+          },
+          {
+            "url": "https://huggingface.co/matsuage-kiyoaki/tsukuyomi-decision-1/blob/168f4d89c6406e6af498819e7a6dc09fdccf940f/NOTICE",
+            "title": "Pinned NOTICE at the measured revision",
+            "evidence": "States: \"The text encoder is a modified work. Changes include the active block layout, late compression, a residual adapter and the decision reader. The Apache 2.0 license text for the encoder and tokenizer is included in LICENSE.\" Names no upstream base checkpoint."
+          },
+          {
+            "url": "https://huggingface.co/matsuage-kiyoaki/tsukuyomi-decision-1/blob/168f4d89c6406e6af498819e7a6dc09fdccf940f/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares TD1HybridDecision (model_type tsukuyomi_decision, 22 active blocks, hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_position_embeddings 2,048) and names no base model."
+          }
+        ],
+        "note": "No upstream base model is named in README.md, config.json, or NOTICE. Listed without cost and rank because no base-model list price applies and JevBench has no calibrated GPU-time class for TD1HybridDecision."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

@@ -11088,6 +11088,26 @@
           "quant": "bf16"
         }
       },
+      "tsukuyomi-decision-1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/matsuage-kiyoaki/tsukuyomi-decision-1/blob/168f4d89c6406e6af498819e7a6dc09fdccf940f/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares TD1HybridDecision (model_type tsukuyomi_decision, 710,051,201 parameters) with 22 active blocks (block_indices 0..16, 18, 19, 21, 22, 23: 16 Gated DeltaNet + 6 causal GQA), hidden_size 1,024, intermediate_size 3,584, vocab_size 248,320, max_position_embeddings 2,048, two late compression stages (pool_before [20, 22], pool_stride 4, keep 32), and late reverse mixing (reverse 0.02)."
+          },
+          {
+            "url": "https://huggingface.co/matsuage-kiyoaki/tsukuyomi-decision-1/blob/168f4d89c6406e6af498819e7a6dc09fdccf940f/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0, 710,051,201 parameters, TD1HybridDecision architecture (22 active blocks: 16 Gated DeltaNet + 6 GQA), 2,048-token context length, BF16/FP32 safetensors weights, and default mode=\"general\" decision readout with portable PyTorch CUDA/CPU or MUSA backends."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "710M",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
