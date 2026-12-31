@@ -11228,6 +11228,46 @@
           "quant": "bf16"
         }
       },
+      "omni-decision-v1": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares OmniDecisionForDecision (model_type omni_decision, transformers_version 5.24.1) built on backbone_name_or_path answerdotai/ModernBERT-large (28 layers, hidden_size 1024, intermediate_size 2624, 16 heads, max_position_embeddings 8192, dtype float32) with a 2-layer Pre-Norm DecisionHead (16 heads, head_ffn_dim 2624, gelu), max_state_length 2048, and max_option_length 96."
+          },
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0, ~427M-parameter (426,560,646 params) non-autoregressive System 1 Decision Encoder built on answerdotai/ModernBERT-large with OptionAttentionPooler, a 2-layer Pre-Norm cross-attention DecisionHead (~25M params), bucketed post-hoc temperature scaling, and split conformal prediction."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "427M",
+          "quant": "fp32"
+        }
+      },
+      "cortex-0.59b-system-one": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/siddiVinayaka/Cortex-0.59B-System-One/blob/cbb09528e585f1d96136d3147389affd595b4b87/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json declares CortexV8 (model_type cortex_v8, total_params 594,449,673, torch_dtype float16, tied lm_head.weight = tok_emb.weight, tokenizer_name Qwen/Qwen2.5-0.5B): 24 layers (dim 896, 14 heads, 2 kv_heads, head_dim 64, ffn_hidden 4,864, 4-stream DynamicHyperConnection) combining 18 GatedDeltaNet and 6 QwenSparseAttention layers, layer-2 HashedEngramTable, 3 DeltaGlobalNeuralMemory bridges at layers 7/15/23 (32/64/96 slots), and a 2-layer DynamicDecisionHead."
+          },
+          {
+            "url": "https://huggingface.co/siddiVinayaka/Cortex-0.59B-System-One/blob/cbb09528e585f1d96136d3147389affd595b4b87/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Cortex-0.59B System-One by Visthar Solutions (Siddi Vinayaka) \u2014 https://www.vistharsolutions.in/, CORTEX-0.59B NON-COMMERCIAL RESEARCH LICENSE v1.0, 594.45M-parameter standalone hybrid linear-sparse foundation model for next-token prediction (32,768 context) and System-1 decision-making (8,192 S1MB default), English only."
+          }
+        ],
+        "badges": {
+          "derivation": null,
+          "params": "594M",
+          "quant": "fp16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

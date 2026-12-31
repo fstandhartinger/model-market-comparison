@@ -7211,6 +7211,39 @@
           }
         ]
       },
+      "omni-decision-v1": {
+        "label": "answerdotai/ModernBERT-large",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares OmniDecision v1 is a ~427M-parameter non-autoregressive System 1 Decision Encoder built on answerdotai/ModernBERT-large."
+          },
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares backbone_name_or_path \"answerdotai/ModernBERT-large\" and backbone_config._name_or_path \"answerdotai/ModernBERT-large\" (model_type modernbert, 28 layers, hidden_size 1024)."
+          }
+        ]
+      },
+      "cortex-0.59b-system-one": {
+        "label": "none (standalone hybrid architecture)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/siddiVinayaka/Cortex-0.59B-System-One/blob/cbb09528e585f1d96136d3147389affd595b4b87/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares Cortex-0.59B System-One is a standalone 594.45M-parameter hybrid linear-sparse foundation model (GatedDeltaNet + QwenSparseAttention + Engram + DeltaGlobalNeuralMemory) with no upstream base LLM (uses Qwen/Qwen2.5-0.5B tokenizer only)."
+          },
+          {
+            "url": "https://huggingface.co/siddiVinayaka/Cortex-0.59B-System-One/blob/cbb09528e585f1d96136d3147389affd595b4b87/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom CortexV8 (model_type cortex_v8, 24 layers, total_params 594,449,673, tokenizer_name Qwen/Qwen2.5-0.5B) with no upstream base model weights."
+          }
+        ],
+        "note": "Standalone 594.45M-parameter hybrid architecture with no base LLM (uses Qwen/Qwen2.5-0.5B tokenizer only). Listed without cost and rank because no base-model list price applies and JevBench has no calibrated GPU-time class for this custom hybrid architecture."
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
