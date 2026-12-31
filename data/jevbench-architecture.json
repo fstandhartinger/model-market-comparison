@@ -11188,6 +11188,46 @@
           "quant": "Q4 / 2-bit / BitNet ternary"
         }
       },
+      "juan-mini-4b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-mini-4b/blob/2a14ef278055fbc91a0d1b7e11864040f17bd863/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter_config.json declares a PEFT LoRA adapter (r=32, lora_alpha=32, target_modules q_proj and v_proj, task_type CAUSAL_LM) for Qwen/Qwen3-4B-Instruct-2507 at revision cdbee75f17c01a7cc42f958dc650907174af0554 (merged in BF16 via Transformers + PEFT)."
+          },
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-mini-4b/blob/2a14ef278055fbc91a0d1b7e11864040f17bd863/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, base_model Qwen/Qwen3-4B-Instruct-2507 (revision cdbee75f), rank-32 LoRA (11,796,480 trainable params on q_proj/v_proj), English/Spanish bilingual single-token decision engine trained on 8,994 examples, and shipped calibration.json."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
+      "juan-14b": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-14b/blob/528674d8795e6ff77dba42874a14db4a10e0edee/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter_config.json declares a PEFT LoRA adapter (r=32, lora_alpha=32, target_modules q_proj and v_proj, task_type CAUSAL_LM) for Qwen/Qwen3-14B at revision 40c069824f4251a91eefaf281ebe4c544efd3e18 (merged in BF16 via Transformers + PEFT)."
+          },
+          {
+            "url": "https://huggingface.co/sergiogmn/juan-14b/blob/528674d8795e6ff77dba42874a14db4a10e0edee/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache-2.0 licence, base_model Qwen/Qwen3-14B (revision 40c06982), rank-32 LoRA (20,971,520 trainable params on q_proj/v_proj), English/Spanish bilingual single-token decision engine trained on 8,994 examples, and instructs using uncalibrated T=1.0 for BF16 tests."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "14B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

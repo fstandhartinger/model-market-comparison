@@ -172,6 +172,7 @@ export function JevPoolEpochNotes({ epoch, revision }: { epoch: 'e1' | 'e2'; rev
     {revision === 'v1.8.191' && <p>From v1.8.191, two more rows join on d1223, equated to d1203: Piccolo1.5-9B and Piccolo1.5-4B.</p>}
     {revision === 'v1.8.192' && <p>From v1.8.192, one more row joins on d1223, equated to d1203: Piccolo1.5-27B.</p>}
     {revision === 'v1.8.193' && <p>From v1.8.193, one more row joins on d1223, equated to d1203: Larva 64M.</p>}
+    {revision === 'v1.8.194' && <p>From v1.8.194, two more rows join on d1223, equated to d1203: Juanito 4B and Juan y Medio 14B.</p>}
     <p>Use-case radar and language cells are populated for every E2 system, each with at least 30 decisions. These breakdowns retain their raw per-draw values. Subject-topic radar is omitted because these E2 draws do not have verified subject-topic labels. Category-key counts are the largest per-system count across these draws; each plotted value and language cell carries its own n. Open/sealed splits per category are not available in these aggregate receipts.</p>
     <p>APUS_Reflex2.2 (3 Dec draw) stays unranked and unpriced: neither a public tariff nor a public parameter count is available. It has no Composite or rank. Payment buys scheduling priority only; priority runs carry the existing marker.</p>
     {archived && <p>Re-measurement of the remaining E1 Composite top 10 and the 15 d1122 reruns is underway on d1209 and will join E2 in an upcoming addendum release.</p>}
