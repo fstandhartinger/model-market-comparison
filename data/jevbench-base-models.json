@@ -7211,6 +7211,22 @@
           }
         ]
       },
+      "omni-decision-v1": {
+        "label": "answerdotai/ModernBERT-large",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md declares OmniDecision v1 is a ~427M-parameter non-autoregressive System 1 Decision Encoder built on answerdotai/ModernBERT-large."
+          },
+          {
+            "url": "https://huggingface.co/kunal0011/omni-decision-v1/blob/256c5ffb3d133f594a0c814b9af483d86ea29363/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares backbone_name_or_path \"answerdotai/ModernBERT-large\" and backbone_config._name_or_path \"answerdotai/ModernBERT-large\" (model_type modernbert, 28 layers, hidden_size 1024)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
