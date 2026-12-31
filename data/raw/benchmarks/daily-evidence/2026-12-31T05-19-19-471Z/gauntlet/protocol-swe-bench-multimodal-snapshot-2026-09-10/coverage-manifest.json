@@ -1,0 +1,143 @@
+{
+  "artifact_id": "protocol-swe-bench-multimodal-snapshot-2026-09-10",
+  "rounds_used": 1,
+  "rows": {
+    "total": 1,
+    "accepted": [
+      "swe-bench-multimodal::snapshot-2026-09-10"
+    ],
+    "quarantined": []
+  },
+  "producer_flagged": [],
+  "second_opinion": null,
+  "criteria": [
+    "c1",
+    "c2"
+  ],
+  "coverage": {
+    "producer": {
+      "complete": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "rows_covered": 1
+    },
+    "critic": [
+      {
+        "round": 1,
+        "verdict": "pass",
+        "coverage_complete": true,
+        "missing_rows": [],
+        "missing_criteria": []
+      }
+    ],
+    "final": {
+      "rows_covered": 1,
+      "criteria_covered": 2,
+      "complete": true
+    }
+  },
+  "receipts": [
+    {
+      "round": 1,
+      "role": "producer",
+      "reused_from_round": null,
+      "requested_model": "deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.0008864262,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-31T05-19-19-471Z/gauntlet/protocol-swe-bench-multimodal-snapshot-2026-09-10/producer-r1.json",
+      "output_sha256": "3e4ae57c421f49114846e28a3637cfe3c1629007880dafa73062df91d67c0d78",
+      "qualification": {
+        "id": "deepseek/deepseek-v4-flash-0731",
+        "family": "deepseek",
+        "free": false,
+        "input_per_1m": 0.06,
+        "output_per_1m": 0.18,
+        "context": 1048576,
+        "epoch_eci": 154.16,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "deepseek-v4-flash-0731::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3610,
+        "completion_tokens": 3771,
+        "total_tokens": 7381,
+        "cost": 0.0008864262,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00089538,
+          "upstream_inference_prompt_cost": 0.0002166,
+          "upstream_inference_completions_cost": 0.00067878
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3665,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    },
+    {
+      "round": 1,
+      "role": "critic",
+      "requested_model": "z-ai/glm-5.3-flash",
+      "model": "z-ai/glm-5.3-flash",
+      "route": "openrouter",
+      "attempt": 1,
+      "cost_usd": 0.0007029396,
+      "out": "data/raw/benchmarks/daily-evidence/2026-12-31T05-19-19-471Z/gauntlet/protocol-swe-bench-multimodal-snapshot-2026-09-10/review-r1.json",
+      "output_sha256": "9dfaf67f74f806b159dea24578352ab01b0eed4d5013a8c7505a7858a0d8c3d2",
+      "qualification": {
+        "id": "z-ai/glm-5.3-flash",
+        "family": "z-ai",
+        "free": false,
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.25,
+        "context": 1048576,
+        "epoch_eci": 153.43,
+        "epoch_eci_source": "exact_family",
+        "matched_model_ids": [
+          "glm-5.3-flash::max"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3922,
+        "completion_tokens": 630,
+        "total_tokens": 4552,
+        "cost": 0.0007029396,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00071004,
+          "upstream_inference_prompt_cost": 0.00047064,
+          "upstream_inference_completions_cost": 0.0002394
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 317,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "reasoning": {
+        "effort": "low",
+        "exclude": true
+      }
+    }
+  ]
+}
