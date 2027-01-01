@@ -7260,6 +7260,22 @@
           }
         ]
       },
+      "airdecision-4b-v1.4": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.4/blob/4afd6d7d6584887d0f377fb66202061152a8a2cd/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned model card frontmatter declares base_model: unsloth/Qwen3.5-4B (base_model_relation: finetune) and license: apache-2.0; README attributes upstream Qwen/Qwen3.5-4B (Copyright 2026 Alibaba Cloud) and InternLM/Intern-Decision, and unsloth/Qwen3.5-4B itself declares base_model: Qwen/Qwen3.5-4B."
+          },
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.4/blob/4afd6d7d6584887d0f377fb66202061152a8a2cd/config.json",
+            "title": "config.json at the measured revision",
+            "evidence": "Declares Qwen3_5ForConditionalGeneration with 32-layer hidden_size 2,560 text_config matching Qwen/Qwen3.5-4B."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
