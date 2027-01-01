@@ -11288,6 +11288,26 @@
           "quant": "fp32"
         }
       },
+      "airdecision-4b-v1.4": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.4/blob/4afd6d7d6584887d0f377fb66202061152a8a2cd/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json and calibration/calibration.json (4afd6d7d) declare Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text: 32 layers \u2014 24 linear_attention and 8 full_attention, hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, vision tower frozen and loaded but unused in text-only serving; BF16; Intern-Decision masked <decision> single-pass readout via author's serve.sh with 8,192-token limit, 62-option limit, temperature T = 0.9309491841059818 fitted on 2,883 decisions, and default yes/no commit policy on /v1/systemone)."
+          },
+          {
+            "url": "https://huggingface.co/YellowPlus/AirDecision-4B-v1.4/blob/4afd6d7d6584887d0f377fb66202061152a8a2cd/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 4B structured decision model by YellowPlus, fine-tune of unsloth/Qwen3.5-4B (Qwen/Qwen3.5-4B) continuing from AirDecision-4B-v1.3 via a 64-step multitask and knowledge-distillation run (13,483 rows / 17,900 decisions) using the Intern-Decision masked <decision> single-pass formulation; scores choice, yes/no and score questions with 0 output tokens, T = 0.9309491841059818, and default yes/no commit policy (0.19/0.81) on /v1/systemone."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "4B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
