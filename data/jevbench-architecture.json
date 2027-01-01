@@ -11388,6 +11388,66 @@
           "quant": "W4A16 INT4"
         }
       },
+      "jev-enc-ko-v3": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/runtime/config.json",
+            "kind": "config.json",
+            "fact": "Pinned runtime/config.json and runtime/jevenc_meta.json (1816b612) declare a 149,624,065-parameter ModernBERT encoder (model_type modernbert, 22 layers: 8 full_attention with rope_theta 160,000 and 14 sliding_attention with local_attention 128 and rope_theta 10,000, hidden_size 768, intermediate_size 1,152, 12 attention heads, vocab_size 50,008, max_position_embeddings 16,384, 140 F32 tensors on disk in runtime/model.safetensors 598,510,860 B, evaluated in PyTorch CUDA BF16) wrapped in CrossOptionEncoder (pooling opt_span_cls, SharedOptionHead(2304, 384, dropout 0.15), max_length 1,536, noul_style plain) on backbone skt/A.X-Encoder-base@9708f9c4."
+          },
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: other (license_name: apache-2.0-with-upstream-data-notices, LICENSE Apache-2.0, backbone skt/A.X-Encoder-base Apache-2.0, with NOTICE and THIRD_PARTY_NOTICES.md disclosing upstream Korean research datasets under CC-BY-NC / CC-BY-SA / CC-BY-ND terms), base_model: skt/A.X-Encoder-base, language: [ko, en], describing a 149M-parameter non-generative Korean+English System One CrossOptionEncoder (v3) with shared 2-layer MLP head (2,304 -> 384 -> 1) and post-quantization temperature scaling calibration.json, shipping both canonical runtime/ PyTorch weights and an 8-bit CPU ONNX export."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "150M",
+          "quant": "bf16"
+        }
+      },
+      "speed-x-2.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1/blob/6aa950fbd5077d0f1989a65a4069786b99df9da5/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (6aa950fb; identical commit to Shrijanagain/Speed-2-Decider-M6, model.safetensors sha256 76fae52013a4...) declares custom Speed2CausalLM (model_type speed2, auto_map configuration_speed2.Speed2Config / modeling_speed2.Speed2CausalLM, 12 layers, hidden_size 512, 4 attention / 1 KV heads with head_dim 128, intermediate_size 1,024, 32 routed SwiGLU experts top-2 per token, vocab_size 262,162 ByteLevel BPE, rope_theta 10,000, rms_norm_eps 1e-5, 880,507,392 parameters across 1,239 BF16 tensors in 1,761,150,264-byte model.safetensors; config lists torch_dtype float16 and tie_word_embeddings true while safetensors stores all tensors in BF16 with distinct embed.weight and lm_head.weight, loaded in BF16 per README Quick Start)."
+          },
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1/blob/6aa950fbd5077d0f1989a65a4069786b99df9da5/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 and tags custom-architecture / decision-model / typed-decisions, describing Speed X 2.1 as a Mixture-of-Experts (MoE) model trained from scratch for typed decisions (no upstream base_model), publishing the Quick Start BF16 load and decide() option-logprob scoring helper. Makes no JevBench or Decision Index exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "original",
+          "params": "0.88B",
+          "quant": "bf16"
+        }
+      },
+      "speed-x-2.1-mini": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1-Mini/blob/38be36cc1306b03e9f98b6d592b45e45c1523d4d/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (38be36cc; distinct M7v2 weights, model.safetensors sha256 713f265ead1e...) declares custom Speed2CausalLM (model_type speed2, auto_map configuration_speed2.Speed2Config / modeling_speed2.Speed2CausalLM, 12 layers, hidden_size 512, 4 attention / 1 KV heads with head_dim 128, intermediate_size 1,024, 32 routed SwiGLU experts top-2 per token, vocab_size 262,162 ByteLevel BPE, rope_theta 10,000, rms_norm_eps 1e-5, 880,507,392 parameters across 1,239 BF16 tensors in 1,761,150,264-byte model.safetensors; config lists torch_dtype float16 and tie_word_embeddings true while safetensors stores all tensors in BF16 with distinct embed.weight and lm_head.weight, loaded in BF16 per README Quick Start)."
+          },
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1-Mini/blob/38be36cc1306b03e9f98b6d592b45e45c1523d4d/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 and tags custom-architecture / decision-model / typed-decisions, describing Speed X 2.1 Mini as a Mixture-of-Experts (MoE) model trained from scratch for typed decisions (no upstream base_model, distinct M7v2 weights), publishing the Quick Start BF16 load and decide() option-logprob scoring helper. Makes no JevBench or Decision Index exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "original",
+          "params": "0.88B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {

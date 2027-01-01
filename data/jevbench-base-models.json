@@ -7330,6 +7330,54 @@
           }
         ]
       },
+      "jev-enc-ko-v3": {
+        "label": "skt/A.X-Encoder-base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: skt/A.X-Encoder-base and body states the model combines skt/A.X-Encoder-base (ModernBERT, 149M parameters) with <opt> option markers and the CrossOptionEncoder v3 scoring head."
+          },
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/runtime/jevenc_meta.json",
+            "title": "Pinned runtime/jevenc_meta.json at the measured revision",
+            "evidence": "Declares backbone \"skt/A.X-Encoder-base\" at backbone_revision \"9708f9c404ace91efd25c06fac2d73413616f4ef\" (CrossOptionEncoder, pooling opt_span_cls, hidden_size 768, head_hidden 384, max_length 1536, noul_style plain)."
+          }
+        ]
+      },
+      "speed-x-2.1": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1/blob/6aa950fbd5077d0f1989a65a4069786b99df9da5/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit 6aa950fb states 'Speed X 2.1 is a (MoE) model trained from scratch for typed decisions' with custom-architecture tag and no upstream base_model."
+          },
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1/blob/6aa950fbd5077d0f1989a65a4069786b99df9da5/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom Speed2CausalLM (model_type speed2, 12 layers, hidden_size 512, 32 routed experts top-2, vocab_size 262,162, 880,507,392 BF16 parameters) with no upstream base checkpoint."
+          }
+        ]
+      },
+      "speed-x-2.1-mini": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1-Mini/blob/38be36cc1306b03e9f98b6d592b45e45c1523d4d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit 38be36cc describes a Mixture-of-Experts (MoE) model trained from scratch for typed decisions with custom-architecture tag and no upstream base_model."
+          },
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1-Mini/blob/38be36cc1306b03e9f98b6d592b45e45c1523d4d/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom Speed2CausalLM (model_type speed2, 12 layers, hidden_size 512, 32 routed experts top-2, vocab_size 262,162, 880,507,392 BF16 parameters) with distinct M7v2 weights and no upstream base checkpoint."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
