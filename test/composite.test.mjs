@@ -645,10 +645,33 @@ test("Gemini 4 Hydrogen Xhigh ranks above Gemini 4 Argon High on retained eviden
 
   // The actual percentile is sensitive to other models' results. Guard the retained
   // evidence and placement in the scored population instead of a fixed absolute band.
+  // CR-1299 (1 Jan 2027): a model without any observed slot holds the neutral fallback 50 and is shown without a score,
+  // so it does not score higher than a measured model. DesignArena added Hydrogen's Web Apps result (Elo 1230), its mean
+  // went from 51.8 to 48.2, and all 604 evidence-free rows counted as above it. The limit itself is unchanged.
+  const inputs = await publicCompositeInputs(dataset);
+  const measuredIds = new Set(inputs.filter((row) => compositeEvidenceCount(row) > 0).map((row) => row.id));
+  for (const row of inputs) if (!measuredIds.has(row.id)) assert.equal(scores.get(row.id), 50, `${row.id} has no evidence and keeps the neutral fallback`);
   const ranked = [...scores.values()].filter(Number.isFinite);
-  const above = ranked.filter((score) => score > hydrogen).length;
-  assert.ok(ranked.length >= 100, `expected a real scored population, got ${ranked.length}`);
-  assert.ok(above < ranked.length / 10, `expected Hydrogen Xhigh (${hydrogen}) in the top decile, but ${above} of ${ranked.length} score higher`);
+  const measuredAbove = (population, score) => [...population].filter(([id, value]) => measuredIds.has(id) && value > score).length;
+  const above = measuredAbove(scores, hydrogen);
+  assert.ok(measuredIds.size >= 100, `expected a real scored population, got ${measuredIds.size}`);
+  assert.ok(above < ranked.length / 10, `expected Hydrogen Xhigh (${hydrogen}) high in the catalog, but ${above} measured models of ${ranked.length} rows score higher`);
+
+  // Its base score is exactly the mean of its own observed slots, each scored alone.
+  const hydrogenInput = inputs.find((row) => row.id === hydrogenRow.id);
+  const slotScores = COMPOSITE_DEFINITION.slots
+    .map((slot) => ({ id: slot, scores: { [slot]: hydrogenInput.scores[slot] }, designarenaBattles: hydrogenInput.designarenaBattles }))
+    .filter((row) => compositeEvidenceCount(row) === 1)
+    .map((row) => computeCompositeScoreDetails([row]).baseScores.get(row.id));
+  assert.ok(slotScores.length >= 4, `expected Hydrogen Xhigh's retained evidence, got ${slotScores.length} slots`);
+  const slotMean = slotScores.reduce((sum, score) => sum + score, 0) / slotScores.length;
+  assert.ok(Math.abs(computeCompositeScoreDetails(inputs).baseScores.get(hydrogenRow.id) - slotMean) < 1e-9);
+
+  // Control: the limit still rejects collapsed evidence. Losing 10 points of v2.1 Coding Agent and 10 of each ECI must fail it.
+  const collapsed = inputs.map((row) => row.id !== hydrogenRow.id ? row : { ...row, scores: { ...row.scores,
+    aa_coding_agent: row.scores.aa_coding_agent - 10, epoch_eci: row.scores.epoch_eci - 10, epoch_eci_software: row.scores.epoch_eci_software - 10 } });
+  const collapsedScores = computeCompositeScores(collapsed);
+  assert.ok(measuredAbove(collapsedScores, collapsedScores.get(hydrogenRow.id)) >= ranked.length / 10, "collapsed Hydrogen evidence must fail the placement limit");
   assert.ok(hydrogen > argon, `expected Hydrogen Xhigh (${hydrogen}) above Argon High (${argon})`);
 });
 
