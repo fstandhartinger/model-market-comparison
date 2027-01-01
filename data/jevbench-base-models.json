@@ -7330,6 +7330,22 @@
           }
         ]
       },
+      "jev-enc-ko-v3": {
+        "label": "skt/A.X-Encoder-base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: skt/A.X-Encoder-base and body states the model combines skt/A.X-Encoder-base (ModernBERT, 149M parameters) with <opt> option markers and the CrossOptionEncoder v3 scoring head."
+          },
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/runtime/jevenc_meta.json",
+            "title": "Pinned runtime/jevenc_meta.json at the measured revision",
+            "evidence": "Declares backbone \"skt/A.X-Encoder-base\" at backbone_revision \"9708f9c404ace91efd25c06fac2d73413616f4ef\" (CrossOptionEncoder, pooling opt_span_cls, hidden_size 768, head_hidden 384, max_length 1536, noul_style plain)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

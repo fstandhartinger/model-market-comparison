@@ -11388,6 +11388,26 @@
           "quant": "W4A16 INT4"
         }
       },
+      "jev-enc-ko-v3": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/runtime/config.json",
+            "kind": "config.json",
+            "fact": "Pinned runtime/config.json and runtime/jevenc_meta.json (1816b612) declare a 149,624,065-parameter ModernBERT encoder (model_type modernbert, 22 layers: 8 full_attention with rope_theta 160,000 and 14 sliding_attention with local_attention 128 and rope_theta 10,000, hidden_size 768, intermediate_size 1,152, 12 attention heads, vocab_size 50,008, max_position_embeddings 16,384, 140 F32 tensors on disk in runtime/model.safetensors 598,510,860 B, evaluated in PyTorch CUDA BF16) wrapped in CrossOptionEncoder (pooling opt_span_cls, SharedOptionHead(2304, 384, dropout 0.15), max_length 1,536, noul_style plain) on backbone skt/A.X-Encoder-base@9708f9c4."
+          },
+          {
+            "url": "https://huggingface.co/SigongJoa/jev-enc-ko-v3/blob/1816b612cf8fea4f752abb1595d23840e4e57034/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: other (license_name: apache-2.0-with-upstream-data-notices, LICENSE Apache-2.0, backbone skt/A.X-Encoder-base Apache-2.0, with NOTICE and THIRD_PARTY_NOTICES.md disclosing upstream Korean research datasets under CC-BY-NC / CC-BY-SA / CC-BY-ND terms), base_model: skt/A.X-Encoder-base, language: [ko, en], describing a 149M-parameter non-generative Korean+English System One CrossOptionEncoder (v3) with shared 2-layer MLP head (2,304 -> 384 -> 1) and post-quantization temperature scaling calibration.json, shipping both canonical runtime/ PyTorch weights and an 8-bit CPU ONNX export."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "150M",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
