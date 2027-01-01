@@ -11448,6 +11448,26 @@
           "quant": "bf16"
         }
       },
+      "zenu-85m-v2": {
+        "arch": "open-encoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/Phon-t/Zenu-85M-v2/blob/1f5e43f195b35719d1361e3622d8f3c265f47fd9/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json and zenu_config.json (1f5e43f1) declare ZenuEttin (model_type zenu, name Zenu-Ettin85M, 84,416,005 params, 192 F32 tensors in model.safetensors 337,683,924 B, evaluated under PyTorch CUDA FP16 autocast): a shared 19-layer ModernBERT backbone (jhu-clsp/ettin-encoder-68m@ac19ae4b, hidden_size 512, intermediate_size 768, 8 heads, local_attention 128, vocab_size 50,368, max_position_embeddings 7,999), a 2-layer looped reasoning core (T=3, 8 kv-heads=4/q-heads=8 GQA, ffn_dim 1,792, RLD modulation, clip_norm 4.0, rope_theta 1,000,000, 8 [THINK] registers), and a 2-layer permutation-equivariant Set-Decision Decoder with baked per-qtype temperatures (1.1471, 1.1852, 1.2953)."
+          },
+          {
+            "url": "https://huggingface.co/Phon-t/Zenu-85M-v2/blob/1f5e43f195b35719d1361e3622d8f3c265f47fd9/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: cc-by-nc-sa-4.0 (weights CC-BY-NC-SA-4.0 research / non-commercial only; code MIT at github.com/phon-t/zenu@b975f4b7; base jhu-clsp/ettin-encoder-68m MIT; ungated), base_model: jhu-clsp/ettin-encoder-68m, language: [en], describing an 84,416,005-parameter single-pass text-only decision model combining an Ettin-68M ModernBERT backbone, a 2-layer looped Transformer core (T=3, 8 [THINK] registers), and a 2-layer permutation-equivariant Set-Decision Decoder."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "85M",
+          "quant": "fp16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
