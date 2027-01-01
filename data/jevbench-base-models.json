@@ -7346,6 +7346,38 @@
           }
         ]
       },
+      "speed-x-2.1": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1/blob/6aa950fbd5077d0f1989a65a4069786b99df9da5/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit 6aa950fb states 'Speed X 2.1 is a (MoE) model trained from scratch for typed decisions' with custom-architecture tag and no upstream base_model."
+          },
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1/blob/6aa950fbd5077d0f1989a65a4069786b99df9da5/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom Speed2CausalLM (model_type speed2, 12 layers, hidden_size 512, 32 routed experts top-2, vocab_size 262,162, 880,507,392 BF16 parameters) with no upstream base checkpoint."
+          }
+        ]
+      },
+      "speed-x-2.1-mini": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1-Mini/blob/38be36cc1306b03e9f98b6d592b45e45c1523d4d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit 38be36cc describes a Mixture-of-Experts (MoE) model trained from scratch for typed decisions with custom-architecture tag and no upstream base_model."
+          },
+          {
+            "url": "https://huggingface.co/sKT-Ai-Labs/Speed-X-2.1-Mini/blob/38be36cc1306b03e9f98b6d592b45e45c1523d4d/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares custom Speed2CausalLM (model_type speed2, 12 layers, hidden_size 512, 32 routed experts top-2, vocab_size 262,162, 880,507,392 BF16 parameters) with distinct M7v2 weights and no upstream base checkpoint."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
