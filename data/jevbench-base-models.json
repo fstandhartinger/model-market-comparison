@@ -7314,6 +7314,22 @@
           }
         ]
       },
+      "metadecision-12b-rain-v2": {
+        "label": "google/gemma-4-12B-it-qat-q4_0-unquantized",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-12B-Rain-v2/blob/d3b62cd3c2ceaba496ef54766293907fc0928860/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md and MODEL_CARD.md frontmatter declare base_model: google/gemma-4-12B-it-qat-q4_0-unquantized (revision b6ed86275a6a5735884e208bfed95b445a684ca2) and license: apache-2.0; MODEL_CARD.md states the served base is a 4-bit AWQ quantization of that checkpoint paired with the author's LoRA adapter."
+          },
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-12B-Rain-v2/blob/d3b62cd3c2ceaba496ef54766293907fc0928860/adapter/adapter_config.json",
+            "title": "adapter/adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path: google/gemma-4-12B-it-qat-q4_0-unquantized at revision b6ed86275a6a5735884e208bfed95b445a684ca2 (PEFT LoRA r=16, alpha=32)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

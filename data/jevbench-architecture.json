@@ -11368,6 +11368,26 @@
           "quant": "bf16"
         }
       },
+      "metadecision-12b-rain-v2": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-12B-Rain-v2/blob/d3b62cd3c2ceaba496ef54766293907fc0928860/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json and adapter/adapter_config.json (d3b62cd3) declare Gemma4UnifiedForConditionalGeneration (model_type gemma4_unified, text_config gemma4_unified_text: 48 layers, hidden_size 3,840, intermediate_size 15,360, 16 attention and 8 KV heads, vocab_size 262,144, max_position_embeddings 262,144, tie_word_embeddings true) quantized to 4-bit AWQ pack-quantized compressed-tensors (group_size 32, lm_head and multimodal projections unquantized) with an unmerged LoRA rank-16 adapter (lora_alpha 32, target_modules q/k/v/o/gate/up/down_proj, 264,603,824 bytes) served via vLLM 0.31.0."
+          },
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-12B-Rain-v2/blob/d3b62cd3c2ceaba496ef54766293907fc0928860/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 weights (derived from Google Gemma 4 12B) and MIT service code (chenyuwang166-oss/MetaDecision-12B-Rain-v2@c66ea9e0) by MeTask-Rain; 4-bit AWQ quantization of google/gemma-4-12B-it-qat-q4_0-unquantized plus one LoRA rank-16 adapter for direct answers and adaptive drafting (up to 400 output tokens) on /v1/systemone, with fixed choice winner probability 0.597 and yes/no 0.801/0.199."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "12B",
+          "quant": "W4A16 INT4"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
