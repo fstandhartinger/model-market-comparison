@@ -11308,6 +11308,26 @@
           "quant": "bf16"
         }
       },
+      "polyphonic-v23": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/bddd9241024e937b4381c8a4a361219c379496a8/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (bddd9241; main and refs/tags/v23 both point to this commit) declares a custom 622,224-parameter stock LlamaForCausalLM (4 layers, hidden_size 144, intermediate_size 108, 6 attention / 3 KV heads, vocab_size 644 byte+glyph+merge tokenizer with untied lm_head \u2014 tie_word_embeddings false \u2014 across 39 FP32 tensors on disk, 2,493,008 B model.safetensors sha256 a75bf948..., tokenizer.json sha256 3d77f04c..., max_position_embeddings 8,192 via YaRN x8 from 1,024, rms_norm_eps 1e-5, rope_theta 10,000, SiLU MLP, FP32) with no author code, no auto_map, and trust_remote_code=False. New weights and tokenizer against polyphonic-v21 (e75b33b7, safetensors sha256 92c0e2ab...)."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/bddd9241024e937b4381c8a4a361219c379496a8/README.md",
+            "kind": "model-card",
+            "fact": "The model card front-matter and Hugging Face metadata declare license: apache-2.0, describe Polyphonic v23 as a 622,224-parameter specialist LlamaForCausalLM trained from scratch (no external base model; 4L x 144D x 108I, V=644 untied, YaRN-8192; pure-Go Family-19 ISA, AnyOption, AnyCalibration, active AnyStiefel, and plvmm/PPS Mistral-7B godantic-verified soft-target distillation on 1,029 records), and publish in README section 4 (Calibrated Log-Prob Option Scoring) a constrained candidate ranking method using per-token mean log-probability (unrounded before temperature-1 softmax). No external Go harness is used here. The card makes no JevBench or Decision Index exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "original",
+          "params": "622K",
+          "quant": "fp32"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
