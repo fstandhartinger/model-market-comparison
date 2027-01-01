@@ -11328,6 +11328,46 @@
           "quant": "fp32"
         }
       },
+      "findecide-qwen4-35b-a3b-fp8": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/harshatheg/FinDecide-Qwen4-35B-A3B-FP8/blob/fc7450fe5625d6550b5ce433e41dd6086a2006e6/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (fc7450fe) declares Qwen4MoeForConditionalGeneration (qwen4_moe_text, FP8 dynamic quantization in 128x128 blocks with remaining layers in bfloat16, 40 layers, 256 routed experts with 8 active per token / about 3B active of 35B total, hidden_size 2,048, vocab_size 248,320, max_position_embeddings 1,048,576, tie_word_embeddings false)."
+          },
+          {
+            "url": "https://huggingface.co/harshatheg/FinDecide-Qwen4-35B-A3B-FP8/blob/fc7450fe5625d6550b5ce433e41dd6086a2006e6/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0 (weights and serve_systemone.py), base_model: Qwen/Qwen4-35B-A3B-FP8 (base_model_relation: finetune, 35B total / 3B active MoE standalone FP8 checkpoint), financial and quantitative single-pass decision fine-tune with OpenJev-2 /v1/systemone quickstart (--max-model-len 8192, calibration_read1.json 1-read mode repeat=0: readout_t=1.0, readout_noul_t=1.0, readout_noul_bias=0.05), and makes no JevBench or Decision Index exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "35B",
+          "quant": "fp8"
+        }
+      },
+      "river-decider-v0": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/riverai-org/river-decider-v0/blob/17cfdd6a5429006e2971bcfb99dbfc2d119d1e8f/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (17cfdd6a) declares Qwen3_5ForCausalLM (qwen3_5_text) in bfloat16 with 64 text layers (48 linear-attention and 16 full-attention), hidden_size 5,120, vocab_size 248,320, tie_word_embeddings false, max_position_embeddings 262,144, 26.9B parameters across 851 BF16 tensors in 11 safetensors shards, zero vision or MTP tensors, and zero .py files (trust_remote_code=False)."
+          },
+          {
+            "url": "https://huggingface.co/riverai-org/river-decider-v0/blob/17cfdd6a5429006e2971bcfb99dbfc2d119d1e8f/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares Apache License 2.0 (LICENSE and BASE_MODEL_LICENSE), base_model: Qwen/Qwen3.8-27B-FP8 (revision 017b9c7a), an equal-weight average of three full-weight BF16 fine-tuning runs by River for single-token option-code decisions, notes internal proprietary training datasets beyond the five public sources in riverai-org/river-recipes, and makes no JevBench or Decision Index exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "27B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
