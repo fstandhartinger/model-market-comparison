@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseLisanBenchId, boardJoins } from '../lib/board-identity.mjs';
+import { leftCatalogCheck } from './helpers/left-catalog.mjs';
 
 // 2026-09-16 (iteration 88, CR-52). Sources are the committed LisanBench captures of 2026-09-16 (data/core.json,
 // data/rankings.json, the repository README); mutations below are synthetic failure probes, never source claims.
@@ -83,7 +84,18 @@ test('LisanBench joins: stated suffix or label setting only, budgets and bare "t
   // Every published join re-derives from the observation's own id and label to exactly that catalog configuration.
   const dataset = JSON.parse(readFileSync('data/dataset.json', 'utf8'));
   const byId = new Map(dataset.models.map((m) => [m.id, m]));
+  // 2027-01-01 (CR-1295): OpenRouter withdrew mistralai/codestral-2508, so its configuration left the catalog and the build
+  // withheld the row. Such an entry must pass the shared withheld-or-unjoined rule, and its retained source row must still
+  // re-derive exactly the reviewed configuration, so the join is right if the model returns.
+  const scores = JSON.parse(readFileSync('data/raw/benchmarks/scores.json', 'utf8'));
+  const leftCatalog = leftCatalogCheck(scores, dataset);
   for (const e of map) {
+    if (leftCatalog(e)) {
+      const retained = scores.observations.find((x) => x.benchmark_id === e.benchmark_id && x.subject.source_id === e.source_id);
+      const { family, effort } = parseLisanBenchId(e.source_id, retained.subject.name);
+      assert.equal(e.model_id, `${family}::${effort === 'none' ? 'non-reasoning' : effort ?? 'default'}`, `${e.source_id}: the retained join matches the label`);
+      continue;
+    }
     const o = dataset.benchmark_results.observations.find((x) => x.benchmark_id === e.benchmark_id && x.subject.source_id === e.source_id);
     assert.ok(o, e.source_id);
     const { family, effort } = parseLisanBenchId(e.source_id, o.subject.name);
