@@ -1,0 +1,17 @@
+{
+"artifact_id": "protocol-swe-bench-multilingual-snapshot-2026-09-10",
+"artifact_sha256": "8bcdf3570f7826ea17213672dbc090d264fd3f706b56ed72b6d3cfe0d052a110",
+"round": 1,
+"verdict": "pass",
+"coverage_checked": ["swe-bench-multilingual::snapshot-2026-09-10", "c1", "c2"],
+"errors_found": 0,
+"findings": [],
+"fixed": [],
+"uncertainties": [
+"Hash verification and transport/qualification checks are owner-executed; I could not recompute SHA-256 values and relied on the supplied owner-computed hashes to bind rows.",
+"c1 metric/unit: SOURCE 1 states '% Resolved = share of task instances solved' and the served 'resolved' values (39.67-72.67, 14 values) are consistent with a percent scale; row's unit=percent and unbounded range (both null) are therefore correct per criterion c1.",
+"Exact projection caveat: SOURCE 1 excerpt is bounded; only fields shown were compared, per packet rules unrelated response fields are not required.",
+"c2: page publishes no release identifier for SWE-bench Multilingual, supporting version_status=snapshot; no successor board named, so superseded_by=null is consistent; SOURCE 2's 11 added/changed model values affirmatively supports status=active. Retrieved 2027-01-01 vs identity date 2026-09-10 noted but no criterion is violated by the row's claims."
+],
+"missing_evidence": []
+}
