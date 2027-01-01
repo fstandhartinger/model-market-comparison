@@ -7378,6 +7378,27 @@
           }
         ]
       },
+      "zenu-85m-v2": {
+        "label": "jhu-clsp/ettin-encoder-68m",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/Phon-t/Zenu-85M-v2/blob/1f5e43f195b35719d1361e3622d8f3c265f47fd9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: jhu-clsp/ettin-encoder-68m and Model Overview states the backbone is the 19-layer bidirectional jhu-clsp/ettin-encoder-68m (MIT, ModernBERT-based)."
+          },
+          {
+            "url": "https://huggingface.co/Phon-t/Zenu-85M-v2/blob/1f5e43f195b35719d1361e3622d8f3c265f47fd9/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares \"architectures\": [\"ZenuEttin\"], \"model_type\": \"zenu\", \"name\": \"Zenu-Ettin85M\", \"backbone_id\": \"jhu-clsp/ettin-encoder-68m\", d_model 512, n_loop_layers 2, n_loops 3, n_registers 8, n_set_decoder_layers 2."
+          },
+          {
+            "url": "https://huggingface.co/Phon-t/Zenu-85M-v2/blob/1f5e43f195b35719d1361e3622d8f3c265f47fd9/zenu_config.json",
+            "title": "Pinned zenu_config.json at the measured revision",
+            "evidence": "Declares \"backbone_id\": \"jhu-clsp/ettin-encoder-68m\" with release \"zenu-v2-cal\", soup \"0.30*zenu-v1-cal+0.70*stage4_final\", and temps_choice_yesno_score [1.1471, 1.1852, 1.2953]."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
