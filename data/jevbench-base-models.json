@@ -7276,6 +7276,22 @@
           }
         ]
       },
+      "polyphonic-v23": {
+        "label": "none (trained from scratch)",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/bddd9241024e937b4381c8a4a361219c379496a8/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md at commit bddd9241 (\"Polyphonic v23\") describes a custom 622,224-parameter 4L x 144D x 108I LlamaForCausalLM trained from scratch with no external base model, and the Hugging Face metadata carries no base_model field."
+          },
+          {
+            "url": "https://huggingface.co/loopsrage/Polyphonic/blob/bddd9241024e937b4381c8a4a361219c379496a8/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares a custom 622,224-parameter stock 4-layer LlamaForCausalLM (hidden_size 144, intermediate_size 108, 6Q/3KV, vocab_size 644 untied, FP32) across 39 tensors with no external base checkpoint."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
