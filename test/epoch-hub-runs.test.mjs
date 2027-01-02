@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseDeepSweId } from '../lib/coding-identity.mjs';
+import { leftCatalogCheck } from './helpers/left-catalog.mjs';
 
 // 2026-09-16 (iteration 80, CR-30.2): FrontierMath Tiers 1–3 v2, Tier 4 v2 and SimpleQA Verified as Epoch AI runs them,
 // from the committed CSV members of Epoch's Benchmarking Hub archive.
@@ -42,11 +43,18 @@ test('Epoch hub runs: manual snapshots with CC BY attribution and exact slug joi
     assert.equal(plan.find((e) => e.benchmark_id === id).refresh, 'manual', `${id} is never fetched by the daily run`);
     assert.match(registry.find((e) => e.id === id).how_to_collect.notes, /CC BY 4\.0: attribute Epoch AI/);
   }
-  const catalog = new Map(json('data/dataset.json').models.map((m) => [m.id, m]));
+  const dataset = json('data/dataset.json');
+  const scores = json('data/raw/benchmarks/scores.json');
+  const catalog = new Map(dataset.models.map((m) => [m.id, m]));
+  const leftCatalog = leftCatalogCheck(scores, dataset);
   const map = json('data/raw/benchmarks/identity-map.json').entries.filter((e) => e.benchmark_id in IDS);
   assert.ok(map.length >= 90, String(map.length));
   for (const e of map) {
     const { family, effort } = parseDeepSweId(e.source_id);
+    if (leftCatalog(e)) {
+      assert.equal(e.model_id, `${family}::${effort ?? 'default'}`, `${e.source_id}: retained join matches slug`);
+      continue;
+    }
     const model = catalog.get(e.model_id);
     assert.equal(model.family_key, family, e.source_id);
     assert.equal(model.variant, effort ?? 'default', e.source_id);

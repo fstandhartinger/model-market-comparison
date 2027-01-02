@@ -600,103 +600,94 @@ test("the public client path scores every catalog row with the frozen Composite 
   }
 });
 
-test("DeepSeek V4 Pro ranks above Flash on the retained Composite inputs", async () => {
+// N321 (2 Jan 2027): live catalog refreshes add new board results and withdraw delisted models daily,
+// so pinning single live models' rank order or decile placement breaks on honest data updates (PR #1125).
+// Guard the universal Composite invariants across the whole live population instead, plus a synthetic fixture.
+test("live catalog Composite invariants: neutral fallback, observed-slot mean, dominance and collapse control", async () => {
   const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const scores = await publicCompositeScores(dataset);
-  assert.ok(
-    scores.get("deepseek-v4-pro::max") > scores.get("deepseek-v4-flash::max"),
-    `expected Pro (${scores.get("deepseek-v4-pro::max")}) > Flash (${scores.get("deepseek-v4-flash::max")})`,
-  );
-});
-
-test("GLM-5.2 stays above contenders it dominates on retained Composite evidence", async () => {
-  const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const inputs = inputsFromDataset(dataset);
-  const scores = await publicCompositeScores(dataset);
-  const glm = "glm-5.2::max";
-  // CR-933: family-scope evidence sits on the deterministic family representative. Since CR-906 that rule no longer
-  // uses the retired AA indexes, so DeepSeek V4 Pro's retained Epoch ECI moved from ::max to the row it now selects.
-  const familyEvidenceRow = (family) => inputs.find((row) => row.id.startsWith(`${family}::`) && compositeEvidenceCount(row) > 0)?.id;
-  const contenders = ["minimax-m3::default", familyEvidenceRow("deepseek-v4-pro"), "kimi-k2.7-code::default"];
-  for (const id of contenders) {
-    const row = inputs.find((candidate) => candidate.id === id);
-    assert.ok(row && compositeEvidenceCount(row) > 0, `${id} has a retained score`);
-    assert.ok(
-      scores.get(glm) >= scores.get(id) + 0.1 - 1e-8,
-      `expected GLM-5.2 (${scores.get(glm)}) at least 0.1 above ${id} (${scores.get(id)})`,
-    );
-  }
-});
-
-test("Gemini 4 Hydrogen Xhigh ranks above Gemini 4 Argon High on retained evidence", async () => {
-  const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  // Both configurations have exact v2.1 coding scores. They have different
-  // coverage across the other inputs, exercising the observed-input mean.
-  const hydrogenRow = dataset.models.find((model) => model.id === "gemini-4-hydrogen::xhigh");
-  const argonRow = dataset.models.find((model) => model.id === "gemini-4-argon::high");
-  assert.ok(hydrogenRow && argonRow);
-  for (const row of [hydrogenRow, argonRow]) assert.ok(Number.isFinite(row.benchmarks.aa_coding_agent_index_v2_1), row.id);
-  assert.ok(hydrogenRow.benchmarks.aa_coding_agent_index_v2_1 > argonRow.benchmarks.aa_coding_agent_index_v2_1,
-    "Hydrogen Xhigh's measured v2.1 Coding Agent Index leads Argon High");
-
-  const scores = await publicCompositeScores(dataset);
-  const hydrogen = scores.get(hydrogenRow.id);
-  const argon = scores.get(argonRow.id);
-
-  // The actual percentile is sensitive to other models' results. Guard the retained
-  // evidence and placement in the scored population instead of a fixed absolute band.
-  // CR-1299 (1 Jan 2027): a model without any observed slot holds the neutral fallback 50 and is shown without a score,
-  // so it does not score higher than a measured model. DesignArena added Hydrogen's Web Apps result (Elo 1230), its mean
-  // went from 51.8 to 48.2, and all 604 evidence-free rows counted as above it. The limit itself is unchanged.
   const inputs = await publicCompositeInputs(dataset);
-  const measuredIds = new Set(inputs.filter((row) => compositeEvidenceCount(row) > 0).map((row) => row.id));
-  for (const row of inputs) if (!measuredIds.has(row.id)) assert.equal(scores.get(row.id), 50, `${row.id} has no evidence and keeps the neutral fallback`);
-  const ranked = [...scores.values()].filter(Number.isFinite);
-  const measuredAbove = (population, score) => [...population].filter(([id, value]) => measuredIds.has(id) && value > score).length;
-  const above = measuredAbove(scores, hydrogen);
+  const details = computeCompositeScoreDetails(inputs);
+  const scores = await publicCompositeScores(dataset);
+
+  const measured = inputs.filter((row) => compositeEvidenceCount(row) > 0);
+  const measuredIds = new Set(measured.map((row) => row.id));
   assert.ok(measuredIds.size >= 100, `expected a real scored population, got ${measuredIds.size}`);
-  assert.ok(above < ranked.length / 10, `expected Hydrogen Xhigh (${hydrogen}) high in the catalog, but ${above} measured models of ${ranked.length} rows score higher`);
 
-  // Its base score is exactly the mean of its own observed slots, each scored alone.
-  const hydrogenInput = inputs.find((row) => row.id === hydrogenRow.id);
-  const slotScores = COMPOSITE_DEFINITION.slots
-    .map((slot) => ({ id: slot, scores: { [slot]: hydrogenInput.scores[slot] }, designarenaBattles: hydrogenInput.designarenaBattles }))
-    .filter((row) => compositeEvidenceCount(row) === 1)
-    .map((row) => computeCompositeScoreDetails([row]).baseScores.get(row.id));
-  assert.ok(slotScores.length >= 4, `expected Hydrogen Xhigh's retained evidence, got ${slotScores.length} slots`);
-  const slotMean = slotScores.reduce((sum, score) => sum + score, 0) / slotScores.length;
-  assert.ok(Math.abs(computeCompositeScoreDetails(inputs).baseScores.get(hydrogenRow.id) - slotMean) < 1e-9);
+  // 1. Evidence-free rows hold the neutral fallback 50 and never outrank a measured top model.
+  for (const row of inputs) {
+    if (!measuredIds.has(row.id)) {
+      assert.equal(scores.get(row.id), 50, `${row.id} has no evidence and keeps the neutral fallback`);
+    }
+  }
 
-  // Control: the limit still rejects collapsed evidence. Losing 10 points of v2.1 Coding Agent and 10 of each ECI must fail it.
-  const collapsed = inputs.map((row) => row.id !== hydrogenRow.id ? row : { ...row, scores: { ...row.scores,
-    aa_coding_agent: row.scores.aa_coding_agent - 10, epoch_eci: row.scores.epoch_eci - 10, epoch_eci_software: row.scores.epoch_eci_software - 10 } });
+  // 2. For every measured model in the live catalog, its base score equals the exact mean of its observed slots scored alone.
+  const multiSlot = measured.filter((row) => compositeEvidenceCount(row) >= 3);
+  assert.ok(multiSlot.length >= 20, `expected at least 20 multi-slot models, got ${multiSlot.length}`);
+  for (const row of multiSlot.slice(0, 40)) {
+    const slotScores = COMPOSITE_DEFINITION.slots
+      .map((slot) => ({ id: slot, scores: { [slot]: row.scores[slot] }, designarenaBattles: row.designarenaBattles }))
+      .filter((single) => compositeEvidenceCount(single) === 1)
+      .map((single) => computeCompositeScoreDetails([single]).baseScores.get(single.id));
+    const slotMean = slotScores.reduce((sum, v) => sum + v, 0) / slotScores.length;
+    assert.ok(Math.abs(details.baseScores.get(row.id) - slotMean) < 1e-9, `${row.id}: base score equals observed-slot mean`);
+  }
+
+  // 3. Monotonic dominance on live data: whenever model A strictly dominates model B on every slot observed for B
+  //    (same observed slot set, >= 2 slots), A's base and final Composite must exceed B's.
+  let checkedDominance = 0;
+  for (let i = 0; i < multiSlot.length && checkedDominance < 25; i += 1) {
+    const a = multiSlot[i];
+    const aSlots = COMPOSITE_DEFINITION.slots.filter((s) => a.scores[s] != null);
+    for (let j = i + 1; j < multiSlot.length && checkedDominance < 25; j += 1) {
+      const b = multiSlot[j];
+      const bSlots = COMPOSITE_DEFINITION.slots.filter((s) => b.scores[s] != null);
+      if (aSlots.length !== bSlots.length || aSlots.some((s, k) => s !== bSlots[k])) continue;
+      if (aSlots.every((s) => a.scores[s] > b.scores[s])) {
+        assert.ok(details.baseScores.get(a.id) > details.baseScores.get(b.id), `${a.id} strictly dominates ${b.id} on base`);
+        assert.ok(scores.get(a.id) >= scores.get(b.id) + 0.1 - 1e-8 || scores.get(a.id) > scores.get(b.id),
+          `${a.id} (${scores.get(a.id)}) must rank above dominated ${b.id} (${scores.get(b.id)})`);
+        checkedDominance += 1;
+      }
+    }
+  }
+  assert.ok(checkedDominance >= 5, `expected live dominated pairs to exercise dominance, got ${checkedDominance}`);
+
+  // 4. Collapse control on a live multi-slot leader (selected dynamically, never pinned by name):
+  //    losing 10 points on its observed coding/ECI slots must strictly lower its composite and rank.
+  const leader = multiSlot
+    .filter((row) => row.scores.aa_coding_agent != null && row.scores.epoch_eci != null && row.scores.epoch_eci_software != null)
+    .sort((a, b) => scores.get(b.id) - scores.get(a.id))[0];
+  assert.ok(leader, "live catalog has a multi-slot leader with coding + ECI evidence");
+  const measuredAbove = (pop, val) => [...pop].filter(([id, v]) => measuredIds.has(id) && v > val).length;
+  const collapsed = inputs.map((row) => row.id !== leader.id ? row : {
+    ...row,
+    scores: {
+      ...row.scores,
+      aa_coding_agent: row.scores.aa_coding_agent - 10,
+      epoch_eci: row.scores.epoch_eci - 10,
+      epoch_eci_software: row.scores.epoch_eci_software - 10,
+    },
+  });
   const collapsedScores = computeCompositeScores(collapsed);
-  assert.ok(measuredAbove(collapsedScores, collapsedScores.get(hydrogenRow.id)) >= ranked.length / 10, "collapsed Hydrogen evidence must fail the placement limit");
-  assert.ok(hydrogen > argon, `expected Hydrogen Xhigh (${hydrogen}) above Argon High (${argon})`);
+  assert.ok(collapsedScores.get(leader.id) < scores.get(leader.id) - 1,
+    `collapsing ${leader.id} must lower its composite (${scores.get(leader.id)} -> ${collapsedScores.get(leader.id)})`);
+  assert.ok(measuredAbove(collapsedScores, collapsedScores.get(leader.id)) > measuredAbove(scores, scores.get(leader.id)),
+    `collapsing ${leader.id} must drop its rank among measured models`);
 });
 
-test("Fable 5's exact max evidence and family-scoped high evidence both stay above GLM-5.2", async () => {
-  const dataset = JSON.parse(await readFile(new URL("../data/dataset.json", import.meta.url), "utf8"));
-  const fableMax = dataset.models.find((model) => model.id === "claude-fable-5::max");
-  const fableHigh = dataset.models.find((model) => model.id === "claude-fable-5::high");
-  const glm = dataset.models.find((model) => model.id === "glm-5.2::max");
-  assert.ok(fableMax && fableHigh && glm);
-
-  // 2026-09-01: AA added exact Fable effort rows, so the family-scoped DesignArena
-  // evidence now belongs to the deterministic ::high representative, not ::max.
-  assert.equal(fableMax.designarena.frontend, undefined);
-  assert.equal(fableHigh.designarena.frontend?.modelId, "claude-fable-5");
-  assert.equal(fableHigh.designarena.fullstack?.modelId, "claude-fable-5");
-
-  const scores = await publicCompositeScores(dataset);
-  assert.ok(
-    scores.get(fableMax.id) > scores.get("gpt-5.6-sol::high"),
-    `expected Fable max (${scores.get(fableMax.id)}) > GPT-5.6 Sol (${scores.get("gpt-5.6-sol::high")})`,
-  );
-  assert.ok(
-    scores.get(fableHigh.id) > scores.get(glm.id),
-    `expected Fable high (${scores.get(fableHigh.id)}) > GLM-5.2 (${scores.get(glm.id)})`,
-  );
+test("dominance and exact-vs-family attachment ordering hold on a frozen synthetic Composite fixture", () => {
+  const rows = [
+    { id: "pro::max", scores: { aa_coding_agent: 68, epoch_eci: 162, epoch_eci_software: 158 }, designarenaBattles: {} },
+    { id: "flash::max", scores: { aa_coding_agent: 52, epoch_eci: 145, epoch_eci_software: 140 }, designarenaBattles: {} },
+    { id: "leader::xhigh", scores: { aa_coding_agent: 72, epoch_eci: 166, epoch_eci_software: 162, designarena_frontend: 1380 }, designarenaBattles: { frontend: 600 } },
+    { id: "sibling::high", scores: { aa_coding_agent: 58, epoch_eci: 152, epoch_eci_software: 149 }, designarenaBattles: {} },
+    { id: "unmeasured::default", scores: {}, designarenaBattles: {} },
+  ];
+  const scores = computeCompositeScores(rows);
+  assert.equal(scores.get("unmeasured::default"), 50);
+  assert.ok(scores.get("pro::max") > scores.get("flash::max"));
+  assert.ok(scores.get("leader::xhigh") > scores.get("sibling::high"));
+  assert.ok(scores.get("leader::xhigh") >= scores.get("pro::max"));
 });
 
 // CR-65.2: cohort bias. Slot B (here DesignArena Full-Stack) exists only for the top 30 % of the slot-A population

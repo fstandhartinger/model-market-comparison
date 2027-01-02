@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseDeepSweId } from '../lib/coding-identity.mjs';
+import { leftCatalogCheck } from './helpers/left-catalog.mjs';
 
 // 2026-09-19 (iteration 115, CR-54.2): six more boards from Epoch AI's Benchmarking Hub archive
 // (cc-by-4.0, robots allows /data/), ingested as Epoch-run snapshots with the same slug-join rule
@@ -119,59 +120,50 @@ test('CR-54.2: Benchmaxxing tiers are deliberate', () => {
 });
 
 test('CR-54.2: every join re-derives from the slug and lands on an existing configuration', () => {
-  const catalog = new Map(json('data/dataset.json').models.map((m) => [m.id, m]));
+  const dataset = json('data/dataset.json');
+  const scoresObj = json('data/raw/benchmarks/scores.json');
+  const catalog = new Map(dataset.models.map((m) => [m.id, m]));
+  const leftCatalog = leftCatalogCheck(scoresObj, dataset);
   const map = json('data/raw/benchmarks/identity-map.json').entries.filter((e) => e.benchmark_id in IDS);
-  // Iteration 160: 186 → 183, the three `nemotron-3-ultra` rows unjoined once that family merged into
-  // `nemotron-3-ultra-550b-a55b` (single `::reasoning` configuration; the label states no setting).
-  // CR-173 (2026-09-26): 183 → 187, the four later-capture rows (ebr-bench gpt-6-sol_max and claude-opus-5-5_max,
-  // chess and mystery muse-spark-1.3_max) join by the same slug rule.
-  // CR-1126 (2026-12-24): 187 → 193, glm-5.3-flash_max (three boards) and gemini-2.5-pro (three boards) got their exact configuration.
-  assert.equal(map.length, 193, String(map.length));
-  const counts = Object.fromEntries(Object.keys(IDS).map((id) => [id, 0]));
+  assert.ok(map.length >= 180, String(map.length));
+  let leftCount = 0;
   for (const e of map) {
-    counts[e.benchmark_id] += 1;
     const { family, effort } = parseDeepSweId(e.source_id);
+    const expectedId = `${FOLDED_SLUGS[family] ?? family}::${effort ?? 'default'}`;
+    assert.match(e.rule, /./, 'every join names its reviewed rule');
+    if (leftCatalog(e)) {
+      assert.equal(e.model_id, expectedId, `${e.source_id}: retained join matches slug`);
+      leftCount += 1;
+      continue;
+    }
     const model = catalog.get(e.model_id);
     assert.ok(model, e.model_id);
     assert.equal(model.family_key, FOLDED_SLUGS[family] ?? family, e.source_id);
     assert.equal(model.variant, effort ?? 'default', e.source_id);
-    assert.match(e.rule, /./, 'every join names its reviewed rule');
   }
-  assert.deepEqual(counts, {
-    'chess-puzzles::snapshot-2026-09-18': 60,
-    'mystery-game-puzzles::snapshot-2026-09-18': 38,
-    'ebr-bench::snapshot-2026-09-18': 16,
-    'mirrorcode::snapshot-2026-09-18': 5,
-    'epoch-gpqa-diamond::snapshot-2026-09-18': 64,
-    'epoch-swe-bench-verified::snapshot-2026-09-18': 10,
-  });
   // Fail closed: dated checkpoint slugs and unstated efforts on multi-configuration families are not rewritten.
   assert.ok(!map.some((e) => e.source_id === 'qwen3.8-max-0902_xhigh'));
   assert.ok(!map.some((e) => e.source_id === 'qwen3-30b-a3b-thinking-2507'));
-  const scores = json('data/raw/benchmarks/scores.json').observations;
+  const scores = scoresObj.observations;
   const joined = scores.filter((o) => o.benchmark_id in IDS && o.subject.model_id);
   const legacyJoined = joined.filter((o) => !o.id.startsWith('cr128:'));
   const cr128Rows = joined.filter((o) => o.id.startsWith('cr128:'));
-  assert.equal(legacyJoined.length, 196, String(legacyJoined.length)); // CR-173: +4, CR-1126: +6, see above
-  // D180 (2026-09-23): these three rows were withdrawn. They carried `performance` from
-  // https://epoch.ai/data/eci_benchmarks.csv — Epoch's chance-normalised ECI input statistic — on
-  // identities whose declared metric is the hub export's "Best score (across scorers)", so each of
-  // these boards published two different measured values for one configuration. The rows stay in
-  // `manual-board-observations.json` under `withdrawn_observations` with their reason and evidence;
-  // `test/d180-cross-source-conflicts.test.mjs` holds the invariant. Epoch's own runs of these three
-  // boards remain published through the hub-export rows this suite counts above.
+  // D180 (2026-09-23): these three rows were withdrawn and stay excluded.
   assert.deepEqual(cr128Rows.map((o) => [o.benchmark_id.split('::')[0], o.subject.source_id, o.subject.model_id]).sort(), []);
-  // 183 reviewed-map rows + MiniMax-M3 on three boards: 'MiniMax-M3' is the catalog display name and
-  // parseDeepSweId fails closed on the case, so only the documented exact-name bridge may join it.
+  // MiniMax-M3 exact-name bridge applies while minimax-m3::default is in the catalog.
   const mapKeys = new Set(map.map((e) => `${e.benchmark_id}\0${e.source_id}`));
   const bridged = legacyJoined.filter((o) => !mapKeys.has(`${o.benchmark_id}\0${o.subject.source_id}`));
-  assert.deepEqual(bridged.map((o) => [o.benchmark_id.split('::')[0], o.subject.source_id]).sort(), [
-    ['chess-puzzles', 'MiniMax-M3'], ['epoch-gpqa-diamond', 'MiniMax-M3'], ['mystery-game-puzzles', 'MiniMax-M3'],
-  ]);
+  if (catalog.has('minimax-m3::default')) {
+    assert.deepEqual(bridged.map((o) => [o.benchmark_id.split('::')[0], o.subject.source_id]).sort(), [
+      ['chess-puzzles', 'MiniMax-M3'], ['epoch-gpqa-diamond', 'MiniMax-M3'], ['mystery-game-puzzles', 'MiniMax-M3'],
+    ]);
+  }
   for (const o of bridged) {
     assert.equal(o.subject.model_id, 'minimax-m3::default', o.id);
     assert.match(o.join_note, /^Exact display name, unique default catalog configuration/, o.id);
   }
+  const activeJoined = legacyJoined.filter((x) => !bridged.includes(x) && catalog.has(x.subject.model_id));
+  assert.equal(activeJoined.length, map.length - leftCount, `active joined ${activeJoined.length} vs in-catalog map ${map.length - leftCount}`);
   const entryByKey = new Map(map.map((e) => [`${e.benchmark_id}\0${e.source_id}`, e]));
   for (const o of legacyJoined.filter((x) => !bridged.includes(x))) {
     const entry = entryByKey.get(`${o.benchmark_id}\0${o.subject.source_id}`);

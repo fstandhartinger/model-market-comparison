@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseVulcanbenchFrontierLabel, parseKernelbenchCudaLabel } from '../lib/board-identity.mjs';
 import { acceptedCaptures, newestAccepted } from '../lib/source-quarantine.mjs';
+import { leftCatalogCheck } from './helpers/left-catalog.mjs';
 
 // 2026-09-18 (iteration 114, CR-82.3 / CR-82.4). The sources are the committed captures of
 // vulcanbench.com's board CSV and kernelbench.com's baked leaderboard.json; mutations below are
@@ -164,19 +165,25 @@ print(json.dumps([r['id'] for r in rows if not r.get('reject_reason') and r[e['p
 `, newest.file]).toString());
   assert.ok(admitted.length, 'the collector admits board rows from the capture');
 
-  const configurations = new Set(JSON.parse(readFileSync('data/dataset.json', 'utf8')).models.map((m) => m.id));
+  const dataset = JSON.parse(readFileSync('data/dataset.json', 'utf8'));
+  const scores = JSON.parse(readFileSync('data/raw/benchmarks/scores.json', 'utf8'));
+  const configurations = new Set(dataset.models.map((m) => m.id));
+  const leftCatalog = leftCatalogCheck(scores, dataset);
+  const map = JSON.parse(readFileSync('data/raw/benchmarks/identity-map.json', 'utf8')).entries;
+  const joins = map.filter((e) => e.benchmark_id === 'vulcanbench-frontier::4');
+  const joinBySource = new Map(joins.map((e) => [e.source_id, e]));
   const columns = new Map();
   for (const label of admitted) {
     const parsed = parseVulcanbenchFrontierLabel(label);
     assert.ok(parsed.family && parsed.effort,
       `the board publishes ${label}, which no reviewed label rule resolves — review the model and extend the map`);
     const id = `${parsed.family}::${parsed.effort}`;
-    assert.ok(configurations.has(id), `${label} resolves to ${id}, which is not a catalog configuration`);
+    if (!configurations.has(id)) {
+      const entry = joinBySource.get(label);
+      assert.ok(entry && leftCatalog(entry), `${label} resolves to ${id}, which is not a catalog configuration`);
+    }
     columns.set(label, id);
   }
-
-  const map = JSON.parse(readFileSync('data/raw/benchmarks/identity-map.json', 'utf8')).entries;
-  const joins = map.filter((e) => e.benchmark_id === 'vulcanbench-frontier::4');
   assert.ok(joins.length, 'the map holds VulcanBench Frontier joins');
   for (const join of joins) {
     assert.ok(columns.has(join.source_id), `the map joins ${join.source_id}, which the board no longer publishes`);

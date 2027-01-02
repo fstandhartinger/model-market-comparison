@@ -20,7 +20,12 @@ test('ingestion reads the per-entry date rather than only the legacy map date', 
   const source = readFileSync('scripts/ingest-benchmark-scores.mjs', 'utf8');
   assert.match(source, /reviewed\.reviewed_at \?\? identityMap\.reviewed_at/);
   const scores = json('data/raw/benchmarks/scores.json').observations;
-  const joined = scores.find((o) => o.benchmark_id === 'toolathlon-verified::2026-06-30' && o.subject.model_id === 'kimi-k3::max');
-  assert.ok(joined);
-  assert.match(joined.join_note, /^Reviewed identity map 2026-09-20: /, joined.id);
+  const entryByKey = new Map(map.entries.map((e) => [`${e.benchmark_id}\0${e.source_id}`, e]));
+  const joined = scores.filter((o) => o.benchmark_id === 'toolathlon-verified::2026-06-30' && o.subject.model_id);
+  assert.ok(joined.length >= 1, 'at least one toolathlon-verified row is joined');
+  for (const row of joined) {
+    const entry = entryByKey.get(`${row.benchmark_id}\0${row.subject.source_id}`);
+    assert.ok(entry?.reviewed_at, `${row.id} has a map review date`);
+    assert.match(row.join_note, new RegExp(`^Reviewed identity map ${entry.reviewed_at}: `), row.id);
+  }
 });
