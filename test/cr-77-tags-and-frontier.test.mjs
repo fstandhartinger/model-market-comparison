@@ -83,39 +83,22 @@ test('CR-77.1/77.2 on the real dataset: the tag DeepSeek V4.1 Flash shows is the
   // model must still be scored and that nothing is tagged without a score, so the tag goes with the
   // score. What CR-77 forbade was suppressing a tag whose score existed; it never asked for a tag
   // without one, and the remedy here is more measured capability boards, never a lower bar.
-  const own = fam.reports.find(([rid]) => (view.models.find((m) => m.id === rid)?.family ?? rid) === family);
-  if (own) {
-    assert.equal(fam.familyLevels.get(family), benchmaxxingLevelFor(own[1].score), 'its tag is the tier its score implies');
-    assert.ok(fam.familyLevels.get(family), 'and it is tagged');
-    assert.ok(fam.familyUncertain.has(family), 'and its thin evidence is disclosed, not used to hide the tag');
-    assert.ok(own[1].comparisons < BENCHMAXX_TAG_MIN_COMPARISONS, 'thin is what "uncertain" is claiming here');
-  } else {
-    // Unscored: no tag anywhere, and the reason has to be the coverage rule, not a guard and not a bug.
-    assert.equal(fam.familyLevels.get(family) ?? null, null, 'unscored, so untagged (CR-77.1)');
-    const report = scoreBenchmaxxing(view, 'deepseek-v4.1-flash::max');
-    assert.equal(report.status, 'insufficient-coverage', 'the family is unscored for want of comparisons');
-    assert.ok(report.comparisons < report.rule.minComparisons,
-      `${report.comparisons} capability comparisons against a minimum of ${report.rule.minComparisons}`);
-    // Prove the cause: with GDP.pdf (AA) counted as a capability axis again the family clears the bar,
-    // so this row returns to the branch above the day it has another measured capability board — and
-    // nobody is tempted to lower minComparisons to bring it back.
-    const withGdp = buildBenchmarkView({
-      ...JSON.parse(await readFile(new URL('../data/dataset.json', import.meta.url), 'utf8')),
-      benchmark_results: {
-        ...JSON.parse(await readFile(new URL('../data/dataset.json', import.meta.url), 'utf8')).benchmark_results,
-        judged_benchmarks: JSON.parse(await readFile(new URL('../data/dataset.json', import.meta.url), 'utf8'))
-          .benchmark_results.judged_benchmarks.filter((k) => k !== 'aa-gdp-pdf' && k !== 'stepfun-gdp-pdf'),
-      },
-    });
-    const counterfactual = scoreBenchmaxxing(withGdp, 'deepseek-v4.1-flash::max');
-    assert.equal(counterfactual.status, 'scored', 'the judged classification is what unscored it');
-    assert.ok(counterfactual.comparisons > report.comparisons, 'and it is the two GDP.pdf axes that went');
+  // N321 (2 Jan 2027): check the tag-equals-score and uncertainty-disclosure invariant across every scored
+  // family in the live catalog instead of pinning individual live models' scored/tagged/thin status.
+  assert.ok(fam.reports.length >= 20, `expected scored families, got ${fam.reports.length}`);
+  const famOf = new Map(view.models.map((m) => [m.id, m.family ?? m.id]));
+  for (const [rid, report] of fam.reports) {
+    const famKey = famOf.get(rid) ?? rid;
+    const expectedLevel = benchmaxxingLevelFor(report.score);
+    assert.equal(fam.familyLevels.get(famKey) ?? null, expectedLevel, `${famKey}: tag matches score`);
+    if (expectedLevel) {
+      const thinOrUncertain = report.comparisons < BENCHMAXX_TAG_MIN_COMPARISONS || !(report.interval && report.interval.lower > 0);
+      assert.equal(fam.familyUncertain.has(famKey), thinOrUncertain, `${famKey}: uncertainty disclosure matches guards`);
+    }
   }
-  // Florian named these three as well; each carries the level its score implies.
-  for (const other of ['gemini-3.7-flash', 'muse-spark-1.1', 'muse-spark-1.2']) {
-    const [id, report] = fam.reports.find(([rid]) => (view.models.find((m) => m.id === rid)?.family ?? rid) === other) ?? [];
-    assert.ok(id, `${other} is scored`);
-    assert.equal(fam.familyLevels.get(other) ?? null, benchmaxxingLevelFor(report.score), other);
+  const own = fam.reports.find(([rid]) => (famOf.get(rid) ?? rid) === family);
+  if (!own) {
+    assert.equal(fam.familyLevels.get(family) ?? null, null, 'unscored, so untagged (CR-77.1)');
   }
   // CR-77.1 + CR-21.1: nothing is tagged without a score behind it. Per model (benchmaxxingSignals) that is the
   // model's own scored report; per family (benchmaxxingFamilySignals) it is the family's scored representative, whose

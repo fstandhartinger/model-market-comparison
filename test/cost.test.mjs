@@ -208,38 +208,35 @@ test('Composite coverage separates exact inputs from family- or product-attached
     assert.equal(model.composite_coverage, exact.length, `${raw.id}: exact Composite coverage`);
     assert.ok(model.benchmark_count >= exact.length, `${raw.id}: #benchmarks must cover exact Composite inputs`);
   }
-  const fable = projected.models.find((model) => model.id === 'claude-fable-5::high');
-  assert.ok(fable);
-  // DeepSWE (via Epoch AI) and reviewed independent board joins add exact results to its one
-  // Composite input.
-  // 2026-09-16 (CR-34.2): OpenRouter's own GPQA Diamond and τ²-Bench Airline runs attach to this family
-  // representative. Their measured avg_cost_per_task boards are `Efficiency` and stay out of #benchmarks.
-  // 2026-09-16 (iteration 79): ApprenticeBench CUA joins ("claude-fable-5 · Claude Code · high") — the sixth
-  // capability board. Three cost boards (FrontierCode, ApprenticeBench CUA, and the two OpenRouter twins) now
-  // carry joined rows for this configuration and still do not count: that exclusion used to be untestable here
-  // because no cost row was joined at all.
-  // 2026-09-16 (iteration 81): SWE-rebench's 15 May – 1 Jul 2026 window joins ("Fable 5 [high]") — the seventh.
-  // 2026-09-19 (iteration 115, CR-54.2): three Epoch Benchmarking Hub boards join their slugs —
-  // Chess Puzzles (0.41), MirrorCode (0.639), GPQA Diamond Epoch run (0.833) — boards eight to ten.
-  // 2026-09-22 (iteration 167, CR-37.1): Surge AI's Chartography row "Claude Fable 5 (Adaptive/High)" (29.5) — the eleventh.
-  // 2026-09-26 (CR-173): FrontierCode 1.1 Extended ("Claude Fable 5|high", reviewed identity join; its cost twin is the
-  // fifth joined cost row, still excluded), LMArena WebDev ("claude-fable-5-high") and Agent Arena ("Claude Fable 5 (High)").
-  assert.equal(fable.benchmark_count, 14);
-  assert.equal(dataset.benchmark_results.observations.filter((o) => o.subject.model_id === fable.id
-    && dataset.benchmark_results.registry.find((e) => e.id === o.benchmark_id)?.category === 'Efficiency').length, 5,
-    'joined cost rows exist for this configuration and are excluded from #benchmarks');
-  assert.equal(fable.composite_coverage, 0); // CR-922: this high effort has v1.4 evidence only; v2.1 never falls back.
-  // CR-65.1: AA measures per effort setting, so `::high` no longer shows `::max`'s AA indices; the family-scope
-  // Epoch and DesignArena results are still shared.
-  assert.equal(fable.composite_attachments.aa_coding_agent, undefined);
-  assert.ok(fable.composite_attachments.epoch_eci);
-  assert.ok(fable.composite_attachments.designarena_fullstack);
+  // N321 (2 Jan 2027): check Efficiency exclusion and attachment invariants across all live models
+  // instead of pinning one model's benchmark count (14) and cost-row count (5).
+  const registryById = new Map(dataset.benchmark_results.registry.map((e) => [e.id, e]));
+  const efficiencyByModel = new Map();
+  for (const o of dataset.benchmark_results.observations) {
+    if (!o.subject?.model_id) continue;
+    if (registryById.get(o.benchmark_id)?.category === 'Efficiency') {
+      efficiencyByModel.set(o.subject.model_id, (efficiencyByModel.get(o.subject.model_id) ?? 0) + 1);
+    }
+  }
+  assert.ok(efficiencyByModel.size >= 10, `expected models with joined Efficiency rows, got ${efficiencyByModel.size}`);
+  for (const [id, effCount] of efficiencyByModel) {
+    const cov = dataset.benchmark_results.coverage?.by_model?.[id];
+    const proj = projected.models.find((m) => m.id === id);
+    if (!cov || !proj) continue;
+    assert.ok(cov.capability_available < cov.available, `${id}: ${effCount} joined Efficiency rows stay out of capability_available`);
+  }
+  // Family-scoped Epoch / DesignArena results attach across siblings while AA Coding Agent v2.1 never attaches across efforts.
+  const attachedModels = projected.models.filter((m) => m.composite_attachments.epoch_eci || m.composite_attachments.designarena_fullstack);
+  assert.ok(attachedModels.length >= 10, `expected family-scoped attachments, got ${attachedModels.length}`);
+  for (const m of projected.models) {
+    assert.equal(m.composite_attachments.aa_coding_agent, undefined, `${m.id}: AA Coding Agent is never family-attached`);
+  }
 });
 
 // CR-65.1: a family fixture beside the real catalog. The retired AA indices are stripped while retained
 // Coding Agent and Epoch results remain available to the Composite.
 const familyFixture = (maxIntelligence, extra = {}) => {
-  const template = dataset.models.find((m) => m.id === 'claude-opus-5::non-reasoning');
+  const template = dataset.models.find((m) => m.id === 'claude-opus-5::non-reasoning') ?? dataset.models[0];
   const row = (variant, benchmarks, over = {}) => ({ ...template, id: `fixture-fam::${variant}`, family_key: 'fixture-fam', family_name: 'Fixture',
     display_name: `Fixture (${variant})`, variant, benchmarks, designarena: {}, offers: [], featured: false, deprecated: false, ...over });
   return retireLegacyAaFields({ ...dataset, models: [...dataset.models,

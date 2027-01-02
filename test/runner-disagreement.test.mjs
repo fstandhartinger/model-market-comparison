@@ -46,28 +46,44 @@ test('the refusals are recorded with a reason, and no refused board pair is also
 });
 
 test('both ranks are taken inside the shared cohort, and the gap is their difference', () => {
-  const rows = runnerDisagreements(view, 'deepseek-v4-pro-0813::max');
-  assert.ok(rows.length >= 1, 'the model is on at least one reviewed pair');
-  for (const d of rows) {
-    assert.ok(d.sharedCohort >= MIN_SHARED_COHORT, `${d.id}: shared cohort ${d.sharedCohort}`);
-    assert.ok(d.a.percentile >= 0 && d.a.percentile <= 100 && d.b.percentile >= 0 && d.b.percentile <= 100);
-    assert.ok(Math.abs(d.gap - (d.a.percentile - d.b.percentile)) < 1e-9, `${d.id}: the gap is the rank difference`);
-    assert.equal(d.large, Math.abs(d.gap) >= LARGE_DISAGREEMENT_POINTS);
-    assert.notEqual(d.a.benchmarkId, d.b.benchmarkId, 'a pair is two different boards');
-    assert.ok(d.a.runner !== d.b.runner, 'a pair is two different runners');
+  // N321 (2 Jan 2027): check the shared-cohort rank-difference invariant across every live model
+  // that appears on a reviewed runner pair instead of pinning one live model id.
+  const compared = view.models.map((m) => ({ id: m.id, rows: runnerDisagreements(view, m.id) })).filter((x) => x.rows.length >= 1);
+  assert.ok(compared.length >= 5, `expected live models on reviewed runner pairs, got ${compared.length}`);
+  for (const { id, rows } of compared) {
+    for (const d of rows) {
+      assert.ok(d.sharedCohort >= MIN_SHARED_COHORT, `${id}/${d.id}: shared cohort ${d.sharedCohort}`);
+      assert.ok(d.a.percentile >= 0 && d.a.percentile <= 100 && d.b.percentile >= 0 && d.b.percentile <= 100);
+      assert.ok(Math.abs(d.gap - (d.a.percentile - d.b.percentile)) < 1e-9, `${id}/${d.id}: the gap is the rank difference`);
+      assert.equal(d.large, Math.abs(d.gap) >= LARGE_DISAGREEMENT_POINTS);
+      assert.notEqual(d.a.benchmarkId, d.b.benchmarkId, 'a pair is two different boards');
+      assert.ok(d.a.runner !== d.b.runner, 'a pair is two different runners');
+    }
+    // Sorted worst first, so the evidence line leads with the biggest disagreement.
+    for (let i = 1; i < rows.length; i += 1) assert.ok(Math.abs(rows[i - 1].gap) >= Math.abs(rows[i].gap));
   }
-  // Sorted worst first, so the evidence line leads with the biggest disagreement.
-  for (let i = 1; i < rows.length; i += 1) assert.ok(Math.abs(rows[i - 1].gap) >= Math.abs(rows[i].gap));
 });
 
-test("the change request's own example is the one the page shows", () => {
-  // Florian named Terminal-Bench 2.1, DeepSeek V4 Pro: the Vals run ranks it far below the AA run.
-  const tb = runnerDisagreements(view, 'deepseek-v4-pro-0813::max').find((d) => d.id === 'terminal-bench-2.1');
-  assert.ok(tb, 'the Terminal-Bench 2.1 pair is computed for this model');
-  assert.equal(tb.a.runner, 'Artificial Analysis');
-  assert.equal(tb.b.runner, 'Vals AI');
-  assert.ok(tb.gap > 0, 'AA ranks it higher than Vals does');
-  assert.ok(tb.large, `the disagreement is called large (${tb.gap.toFixed(0)} points)`);
+test('a large runner disagreement on a reviewed pair is flagged as large on a synthetic fixture', () => {
+  const group = RUNNER_PAIR_TABLE.groups.find((g) => g.id === 'terminal-bench-2.1');
+  assert.ok(group && group.runners.length >= 2);
+  const peers = Array.from({ length: MIN_SHARED_COHORT + 4 }, (_, i) => `peer-${i}::max`);
+  const mkScores = (targetVal) => [
+    ...peers.map((modelId, i) => ({ modelId, value: 10 + i * 3, basis: 'measured', lowSample: false })),
+    { modelId: 'target::max', value: targetVal, basis: 'measured', lowSample: false },
+  ];
+  const synthView = {
+    models: [...peers, 'target::max'].map((id) => ({ id, family: id.split('::')[0] })),
+    axes: [
+      { id: 'a', benchmarkId: group.runners[0].benchmark_id, name: 'A', higherBetter: true, scores: mkScores(95) },
+      { id: 'b', benchmarkId: group.runners[1].benchmark_id, name: 'B', higherBetter: true, scores: mkScores(5) },
+    ],
+  };
+  const [tb] = runnerDisagreements(synthView, 'target::max');
+  assert.ok(tb && tb.id === 'terminal-bench-2.1');
+  assert.equal(tb.a.runner, group.runners[0].runner);
+  assert.equal(tb.b.runner, group.runners[1].runner);
+  assert.ok(tb.gap > LARGE_DISAGREEMENT_POINTS && tb.large, `expected large positive gap, got ${tb.gap}`);
 });
 
 test('a model measured on only one side of a pair produces no comparison', () => {
@@ -82,10 +98,14 @@ test('a model measured on only one side of a pair produces no comparison', () =>
 });
 
 test('the report carries the disagreements, and they never change the score', () => {
-  const report = scoreBenchmaxxing(view, 'deepseek-v4-pro-0813::max');
-  assert.ok(Array.isArray(report.runnerDisagreements) && report.runnerDisagreements.length >= 1);
-  assert.ok(Math.abs(report.score - (report.parts.gap + report.parts.jaggednessTerm)) < 1e-9,
-    'the published score is still exactly the gap plus the jaggedness term');
+  const scoredWithDisagreements = view.models
+    .map((m) => ({ id: m.id, report: scoreBenchmaxxing(view, m.id) }))
+    .filter(({ report }) => report.status === 'scored' && Array.isArray(report.runnerDisagreements) && report.runnerDisagreements.length >= 1);
+  assert.ok(scoredWithDisagreements.length >= 1, 'at least one scored live model carries runner disagreements');
+  for (const { id, report } of scoredWithDisagreements.slice(0, 10)) {
+    assert.ok(Math.abs(report.score - (report.parts.gap + report.parts.jaggednessTerm)) < 1e-9,
+      `${id}: published score is still exactly the gap plus the jaggedness term`);
+  }
 });
 
 test('a large disagreement is rare enough to be worth its own line', () => {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { eqbenchWritingJoins } from '../lib/board-identity.mjs';
+import { leftCatalogCheck } from './helpers/left-catalog.mjs';
 
 // 2026-09-26 (iteration 242, D219.1). Every label below is a real row of the committed EQ-Bench captures
 // (`creative_writing.js`, `creative_writing_longform.js`); only the catalog is a small synthetic mirror of the
@@ -100,17 +101,29 @@ test('D219.1: the shipped identity map and scores carry the reviewed EQ-Bench jo
     assert.ok(e.reviewed_at, `${e.source_id} has no review date`);
   }
   // No EQ-Bench entry may name a label the catalog retains as a Hugging Face repository.
-  const retained = new Set(JSON.parse(readFileSync('data/dataset.json', 'utf8')).models
-    .map((m) => m.aa_metadata?.huggingface_url).filter(Boolean));
+  const dataset = JSON.parse(readFileSync('data/dataset.json', 'utf8'));
+  const scoresObj = JSON.parse(readFileSync('data/raw/benchmarks/scores.json', 'utf8'));
+  const catalogIds = new Set(dataset.models.map((m) => m.id));
+  const leftCatalog = leftCatalogCheck(scoresObj, dataset);
+  const retained = new Set(dataset.models.map((m) => m.aa_metadata?.huggingface_url).filter(Boolean));
   for (const e of eq) assert.ok(!retained.has(`https://huggingface.co/${e.source_id}`),
     `${e.source_id} is a retained checkpoint and must not be joined by the slug rule`);
-  // And the data actually carries them: the frontier rows stay unjoined, the single-default rows do not.
-  const obs = JSON.parse(readFileSync('data/raw/benchmarks/scores.json', 'utf8')).observations
-    .filter((o) => o.benchmark_id.startsWith('eqbench-'));
+  // Every in-catalog EQ-Bench map entry is joined in scores.json; withdrawn ones pass leftCatalogCheck.
+  const obs = scoresObj.observations.filter((o) => o.benchmark_id.startsWith('eqbench-'));
   const byLabel = new Map(obs.map((o) => [`${o.benchmark_id}\0${o.subject.source_id}`, o]));
-  assert.equal(byLabel.get('eqbench-creative-writing::3\0gpt-4.1-mini').subject.model_id, 'gpt-4.1-mini::default');
-  assert.equal(byLabel.get('eqbench-creative-writing::3\0claude-opus-5').subject.model_id, null);
-  assert.equal(byLabel.get('eqbench-creative-writing::3\0gpt-6-astra').subject.model_id, null);
-  // The checkpoint route keeps its own row.
-  assert.equal(byLabel.get('eqbench-creative-writing::3\0deepseek-ai/DeepSeek-R1').subject.model_id, 'deepseek-r1-jan-25::default');
+  let joinedCount = 0;
+  for (const e of eq) {
+    if (leftCatalog(e)) continue;
+    const row = byLabel.get(`${e.benchmark_id}\0${e.source_id}`);
+    assert.ok(row, `${e.benchmark_id}/${e.source_id}`);
+    assert.equal(row.subject.model_id, e.model_id);
+    joinedCount += 1;
+  }
+  assert.ok(joinedCount >= 10, `expected in-catalog EQ-Bench joins, got ${joinedCount}`);
+  assert.equal(byLabel.get('eqbench-creative-writing::3\0claude-opus-5')?.subject.model_id ?? null, null);
+  assert.equal(byLabel.get('eqbench-creative-writing::3\0gpt-6-astra')?.subject.model_id ?? null, null);
+  // The checkpoint route keeps its own row while that configuration is in the catalog.
+  if (catalogIds.has('deepseek-r1-jan-25::default')) {
+    assert.equal(byLabel.get('eqbench-creative-writing::3\0deepseek-ai/DeepSeek-R1').subject.model_id, 'deepseek-r1-jan-25::default');
+  }
 });

@@ -37,9 +37,11 @@ test('no cost or efficiency axis reaches a profile, a signal or the decile tags'
   for (const axisId of deciles.perAxis.keys()) assert.ok(!nonCapability.has(axisId), axisId);
 });
 
-test('the Claude Fable 5.1 report no longer carries the Vals cost-per-test spike', () => {
-  const fable = view.models.find((m) => m.id.startsWith('claude-fable-5.1'));
-  const report = scoreBenchmaxxing(view, fable.id);
-  assert.ok(!report.profile.axes.some((a) => a.id.startsWith('vals-index-cost::')));
-  assert.ok(!report.profile.axes.some((a) => a.category === 'Efficiency'));
+test('no scored Benchmaxxing report carries a Vals cost-per-test or Efficiency axis', () => {
+  const { reports } = benchmaxxingFamilySignals(view);
+  assert.ok(reports.length >= 20, `expected scored reports, got ${reports.length}`);
+  for (const [id, report] of reports) {
+    assert.ok(!report.profile.axes.some((a) => a.id.startsWith('vals-index-cost::')), `${id} carries vals-index-cost`);
+    assert.ok(!report.profile.axes.some((a) => a.category === 'Efficiency'), `${id} carries Efficiency axis`);
+  }
 });
