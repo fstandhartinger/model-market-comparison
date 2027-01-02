@@ -11528,6 +11528,26 @@
           "quant": "bf16"
         }
       },
+      "prelude-decision-9b-v0.1": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (83bfc83a; model.safetensors 18,187,181,568 B, 399 BF16 tensors; decision_head.safetensors 557,496 B, 5 FP32 tensors) declares Qwen3ForCausalLM (model_type qwen3: 36 full_attention layers, hidden_size 4,096, intermediate_size 12,288, 32 q-heads / 8 kv-heads head_dim 128, vocab_size 262,145, rope_theta 20,000,000, max_position_embeddings 262,144, untied embeddings; 9,093,567,488 total params, 8,019,821,568 active BF16 decoder params kept by model.get_decoder() + 139,280-param FP32 DecisionHead)."
+          },
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: cc-by-sa-4.0 (author-chosen; base openeurollm/prelude-v0.1 is Apache-2.0; personal research release, not official OpenEuroLLM, single seed [seed 1]), base_model: openeurollm/prelude-v0.1, merged LoRA (r=32, alpha=64) + affine/standardized FP32 DecisionHead answering choice/noul/score in a single pass via prelude_decision.py (max_length=8,192, max_options=16, refuse without truncation). Trained on the 173,400-row open-licence subset of jgeuter/DecisionBank with no JevBench exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "9.09B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
