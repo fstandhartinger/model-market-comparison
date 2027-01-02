@@ -7468,6 +7468,27 @@
           }
         ]
       },
+      "qwen35-4b-decision-lora-v31": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: Qwen/Qwen3.5-4B (base_model_relation: adapter) and adapter_config.json pins base_model_name_or_path: Qwen/Qwen3.5-4B at revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a (Apache-2.0, unmerged PEFT LoRA r=16, alpha=32)."
+          },
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/adapter_config.json",
+            "title": "Pinned adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, peft_type: LORA, r: 16, lora_alpha: 32, and auto_mapping.base_model_class: Qwen3_5TextModel."
+          },
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/v31_meta.json",
+            "title": "Pinned v31_meta.json at the measured revision",
+            "evidence": "Declares model: Qwen/Qwen3.5-4B, version: v3_1, step: 796/796, seed: 42, fp32_deltanet_norms: true, lora_r: 16, lora_alpha: 32, lora_dropout: 0.05."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",

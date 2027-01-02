@@ -11548,6 +11548,26 @@
           "quant": "bf16"
         }
       },
+      "qwen35-4b-decision-lora-v31": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/adapter_config.json",
+            "kind": "config.json",
+            "fact": "Pinned adapter_config.json (43712b7a; adapter_model.safetensors 129,924,032 B, 496 FP32 tensors / 32,464,896 trainable params) declares PEFT LORA (r=16, lora_alpha=32, lora_dropout=0.05, peft_version 0.21.2) targeting self_attn, mlp, and linear_attn projections across all 32 layers of Qwen3_5TextModel (base_model_name_or_path Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, visual tower dropped, FP16 CUDA text backbone + FP32 GatedDeltaNet norms, unmerged PeftModel)."
+          },
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: cc-by-nc-4.0 for adapter weights and metadata (standalone examples/infer_v31.py and base Qwen/Qwen3.5-4B are Apache-2.0; ungated), base_model: Qwen/Qwen3.5-4B with base_model_relation: adapter, 2-pass semantic order averaging (order_avg=True, max_len=768, chat_v1 single-token A..P readout, fp32_deltanet_norms=True). Trained 1 epoch (796 steps, seed=42) on permissive_v2 train_26k (25,467 rows) plus 96 SELECT-480 dev cases with no JevBench exclusion statement."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B",
+          "quant": "fp16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
