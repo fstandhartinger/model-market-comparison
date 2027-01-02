@@ -7399,6 +7399,96 @@
           }
         ]
       },
+      "judith-v2": {
+        "label": "vllm-sr/vela3.1-fast",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/arxhr007/judith-v2/blob/f3207017d92fec0dfd2f17ab4874b76aea92a4f4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: vllm-sr/vela3.1-fast (base_model_relation: finetune) and 'How it was made' states it is a further trained version of vllm-sr/vela3.1-fast (Apache-2.0), which is built on dmis-lab/UltraBERT-380M."
+          },
+          {
+            "url": "https://huggingface.co/arxhr007/judith-v2/blob/f3207017d92fec0dfd2f17ab4874b76aea92a4f4/encoder/config.json",
+            "title": "Pinned encoder/config.json at the measured revision",
+            "evidence": "Declares UltrabertModel (24 layers, hidden_size 1,024, vocab_size 49,160) with decision.model \"vela3.1-fast decision backbone\"."
+          }
+        ]
+      },
+      "judith-ml-v2": {
+        "label": "jhu-clsp/mmBERT-base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/arxhr007/judith-ml-v2/blob/e0ca05073aa3e444db6f38ea6be28dd2fa6a5404/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: jhu-clsp/mmBERT-base (base_model_relation: finetune) and 'How it was made' states it starts from jhu-clsp/mmBERT-base (MIT) with the marker-token layout following vllm-sr/vela3.1-fast."
+          },
+          {
+            "url": "https://huggingface.co/arxhr007/judith-ml-v2/blob/e0ca05073aa3e444db6f38ea6be28dd2fa6a5404/encoder/config.json",
+            "title": "Pinned encoder/config.json at the measured revision",
+            "evidence": "Declares ModernBertModel (22 layers, hidden_size 768, intermediate_size 1,152, 12 heads, vocab_size 256,008, local_attention 128, rope_theta 160,000)."
+          }
+        ]
+      },
+      "axv-3b-d": {
+        "label": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/AXV-3B-D/blob/5a5c63f3c6492710657fd500b0a37c422981e0c3/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: mistralai/Ministral-3-3B-Instruct-2512-BF16 (base_model_relation: finetune) and Model details states Ministral 3 3B Instruct by Mistral AI, fine-tuned via merged LoRA on the text network with the base Pixtral image encoder unchanged."
+          },
+          {
+            "url": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/AXV-3B-D/blob/5a5c63f3c6492710657fd500b0a37c422981e0c3/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares Mistral3ForConditionalGeneration with ministral3 26-layer text_config (hidden_size 3,072, 32q/8kv, vocab 131,072, YaRN RoPE) and pixtral 24-layer vision_config."
+          }
+        ]
+      },
+      "prelude-decision-9b-v0.1": {
+        "label": "openeurollm/prelude-v0.1",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: openeurollm/prelude-v0.1 and decision_config.json pins base_model: openeurollm/prelude-v0.1 at revision 34af8ca65c2e0880c1dfd97da355a52402e476c2 (Apache-2.0, merged LoRA on attention and MLP projections plus DecisionHead)."
+          },
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/decision_config.json",
+            "title": "Pinned decision_config.json at the measured revision",
+            "evidence": "Declares base_model: openeurollm/prelude-v0.1, base_revision: 34af8ca65c2e0880c1dfd97da355a52402e476c2, max_options: 16, max_length: 8192, and DecisionHead formula z = h @ w0.T + ((h - mu) / sd) @ A.T + b."
+          },
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares Qwen3ForCausalLM (36 full_attention layers, hidden_size 4,096, intermediate_size 12,288, 32q/8kv, vocab_size 262,145, rope_theta 20,000,000)."
+          }
+        ]
+      },
+      "qwen35-4b-decision-lora-v31": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: Qwen/Qwen3.5-4B (base_model_relation: adapter) and adapter_config.json pins base_model_name_or_path: Qwen/Qwen3.5-4B at revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a (Apache-2.0, unmerged PEFT LoRA r=16, alpha=32)."
+          },
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/adapter_config.json",
+            "title": "Pinned adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, peft_type: LORA, r: 16, lora_alpha: 32, and auto_mapping.base_model_class: Qwen3_5TextModel."
+          },
+          {
+            "url": "https://huggingface.co/ismail-ans/qwen35-4b-decision-lora-v31/blob/43712b7a8bf739672424360181d148698c7a4c0d/v31_meta.json",
+            "title": "Pinned v31_meta.json at the measured revision",
+            "evidence": "Declares model: Qwen/Qwen3.5-4B, version: v3_1, step: 796/796, seed: 42, fp32_deltanet_norms: true, lora_r: 16, lora_alpha: 32, lora_dropout: 0.05."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
