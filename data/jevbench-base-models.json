@@ -7447,6 +7447,27 @@
           }
         ]
       },
+      "prelude-decision-9b-v0.1": {
+        "label": "openeurollm/prelude-v0.1",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: openeurollm/prelude-v0.1 and decision_config.json pins base_model: openeurollm/prelude-v0.1 at revision 34af8ca65c2e0880c1dfd97da355a52402e476c2 (Apache-2.0, merged LoRA on attention and MLP projections plus DecisionHead)."
+          },
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/decision_config.json",
+            "title": "Pinned decision_config.json at the measured revision",
+            "evidence": "Declares base_model: openeurollm/prelude-v0.1, base_revision: 34af8ca65c2e0880c1dfd97da355a52402e476c2, max_options: 16, max_length: 8192, and DecisionHead formula z = h @ w0.T + ((h - mu) / sd) @ A.T + b."
+          },
+          {
+            "url": "https://huggingface.co/kbora/prelude-decision-9b-v0.1/blob/83bfc83a2cb7c1417e950bd137639abc93dafbb9/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares Qwen3ForCausalLM (36 full_attention layers, hidden_size 4,096, intermediate_size 12,288, 32q/8kv, vocab_size 262,145, rope_theta 20,000,000)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
