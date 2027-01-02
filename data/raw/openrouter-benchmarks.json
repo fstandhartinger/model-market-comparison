@@ -7,14 +7,14 @@
   "own_as_of": "2026-11-17T16:57:42.021Z",
   "own_citation": "Source: OpenRouter evals (openrouter.ai) via OpenRouter (openrouter.ai/rankings).",
   "counts": {
-    "total_rows": 1860,
-    "own_rows": 222,
+    "total_rows": 1856,
+    "own_rows": 218,
     "aa_rows": 275,
     "design_arena_rows": 1363,
     "models": 360
   },
-  "response_sha256": "7e07c34acfcbf7405ca1de130c3016d999758b4cb2b44bd05672d0548c18a169",
-  "own_response_sha256": "83455ddf45d161c8b4066d90503a40dd2ae35e83d109cfcc18ecac078bfddde9",
+  "response_sha256": "a4357c483e5f3517e35ff6841fa1221b72d38d2ce4d42c5048a41872fc1808b9",
+  "own_response_sha256": "71203ecfcfaa646a8b68e7f0e50e9ea59f7d1d0cf5dcc0864829356730adc702",
   "own_data": [
     {
       "source": "openrouter",
@@ -843,17 +843,6 @@
     },
     {
       "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-coder-next-2025-02-03",
-      "display_name": "Qwen: Qwen3 Coder Next",
-      "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.7626260000000001,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.022027883838383836,
-      "total_tasks": 198,
-      "last_run_timestamp": "2026-10-04T03:02:47.748Z"
-    },
-    {
-      "source": "openrouter",
       "model_permaslug": "openai/gpt-oss-120b",
       "display_name": "OpenAI: gpt-oss-120b",
       "benchmark_type": "gpqa_diamond",
@@ -986,6 +975,17 @@
     },
     {
       "source": "openrouter",
+      "model_permaslug": "qwen/qwen3-30b-a3b-instruct-2507",
+      "display_name": "Qwen: Qwen3 30B A3B Instruct 2507",
+      "benchmark_type": "gpqa_diamond",
+      "accuracy": 0.6326534217687075,
+      "accuracy_stddev": 0.0644615,
+      "avg_cost_per_task": 0.003529591836734694,
+      "total_tasks": 147,
+      "last_run_timestamp": "2026-10-23T09:29:14.171Z"
+    },
+    {
+      "source": "openrouter",
       "model_permaslug": "z-ai/glm-4.7-flash-20260119",
       "display_name": "Z.ai: GLM 4.7 Flash",
       "benchmark_type": "gpqa_diamond",
@@ -994,17 +994,6 @@
       "avg_cost_per_task": 0.03961401515151516,
       "total_tasks": 198,
       "last_run_timestamp": "2026-10-13T21:28:41.390Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-30b-a3b-instruct-2507",
-      "display_name": "Qwen: Qwen3 30B A3B Instruct 2507",
-      "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.621212,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.00552190909090909,
-      "total_tasks": 198,
-      "last_run_timestamp": "2026-10-04T03:09:40.101Z"
     },
     {
       "source": "openrouter",
@@ -1066,22 +1055,11 @@
       "model_permaslug": "qwen/qwen3-32b-04-28",
       "display_name": "Qwen: Qwen3 32B",
       "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.5432417731958763,
-      "accuracy_stddev": 0.02004475716435041,
-      "avg_cost_per_task": 0.006103686139747995,
-      "total_tasks": 1746,
+      "accuracy": 0.5423127558139534,
+      "accuracy_stddev": 0.02109814224012091,
+      "avg_cost_per_task": 0.0060425904392764854,
+      "total_tasks": 1548,
       "last_run_timestamp": "2026-11-08T04:29:32.011Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-vl-8b-instruct",
-      "display_name": "Qwen: Qwen3 VL 8B Instruct",
-      "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.538721,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.005473,
-      "total_tasks": 198,
-      "last_run_timestamp": "2026-10-04T03:06:12.419Z"
     },
     {
       "source": "openrouter",
@@ -2284,28 +2262,6 @@
     },
     {
       "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-vl-8b-instruct",
-      "display_name": "Qwen: Qwen3 VL 8B Instruct",
-      "benchmark_type": "tau_bench_verified_airline",
-      "accuracy": 0.326667,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.02872976,
-      "total_tasks": 50,
-      "last_run_timestamp": "2026-10-04T03:00:16.402Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-coder-next-2025-02-03",
-      "display_name": "Qwen: Qwen3 Coder Next",
-      "benchmark_type": "tau_bench_verified_airline",
-      "accuracy": 0.186667,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.01693508,
-      "total_tasks": 50,
-      "last_run_timestamp": "2026-10-04T03:00:16.405Z"
-    },
-    {
-      "source": "openrouter",
       "model_permaslug": "anthropic/claude-opus-5",
       "display_name": "Claude Opus 5",
       "benchmark_type": "search_browsecomp",
@@ -3432,8 +3388,8 @@
       "coding_agent_index": null,
       "coding_agent_name": null,
       "pricing": {
-        "prompt": "0.000000141",
-        "completion": "0.000000565"
+        "prompt": "0.000000131",
+        "completion": "0.000000526"
       }
     },
     {
@@ -37266,17 +37222,6 @@
     },
     {
       "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-coder-next-2025-02-03",
-      "display_name": "Qwen: Qwen3 Coder Next",
-      "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.7626260000000001,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.022027883838383836,
-      "total_tasks": 198,
-      "last_run_timestamp": "2026-10-04T03:02:47.748Z"
-    },
-    {
-      "source": "openrouter",
       "model_permaslug": "openai/gpt-oss-120b",
       "display_name": "OpenAI: gpt-oss-120b",
       "benchmark_type": "gpqa_diamond",
@@ -37409,6 +37354,17 @@
     },
     {
       "source": "openrouter",
+      "model_permaslug": "qwen/qwen3-30b-a3b-instruct-2507",
+      "display_name": "Qwen: Qwen3 30B A3B Instruct 2507",
+      "benchmark_type": "gpqa_diamond",
+      "accuracy": 0.6326534217687075,
+      "accuracy_stddev": 0.0644615,
+      "avg_cost_per_task": 0.003529591836734694,
+      "total_tasks": 147,
+      "last_run_timestamp": "2026-10-23T09:29:14.171Z"
+    },
+    {
+      "source": "openrouter",
       "model_permaslug": "z-ai/glm-4.7-flash-20260119",
       "display_name": "Z.ai: GLM 4.7 Flash",
       "benchmark_type": "gpqa_diamond",
@@ -37417,17 +37373,6 @@
       "avg_cost_per_task": 0.03961401515151516,
       "total_tasks": 198,
       "last_run_timestamp": "2026-10-13T21:28:41.390Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-30b-a3b-instruct-2507",
-      "display_name": "Qwen: Qwen3 30B A3B Instruct 2507",
-      "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.621212,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.00552190909090909,
-      "total_tasks": 198,
-      "last_run_timestamp": "2026-10-04T03:09:40.101Z"
     },
     {
       "source": "openrouter",
@@ -37489,22 +37434,11 @@
       "model_permaslug": "qwen/qwen3-32b-04-28",
       "display_name": "Qwen: Qwen3 32B",
       "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.5432417731958763,
-      "accuracy_stddev": 0.02004475716435041,
-      "avg_cost_per_task": 0.006103686139747995,
-      "total_tasks": 1746,
+      "accuracy": 0.5423127558139534,
+      "accuracy_stddev": 0.02109814224012091,
+      "avg_cost_per_task": 0.0060425904392764854,
+      "total_tasks": 1548,
       "last_run_timestamp": "2026-11-08T04:29:32.011Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-vl-8b-instruct",
-      "display_name": "Qwen: Qwen3 VL 8B Instruct",
-      "benchmark_type": "gpqa_diamond",
-      "accuracy": 0.538721,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.005473,
-      "total_tasks": 198,
-      "last_run_timestamp": "2026-10-04T03:06:12.419Z"
     },
     {
       "source": "openrouter",
@@ -38704,28 +38638,6 @@
       "avg_cost_per_task": 0.0853984,
       "total_tasks": 50,
       "last_run_timestamp": "2026-10-08T23:34:52.306Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-vl-8b-instruct",
-      "display_name": "Qwen: Qwen3 VL 8B Instruct",
-      "benchmark_type": "tau_bench_verified_airline",
-      "accuracy": 0.326667,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.02872976,
-      "total_tasks": 50,
-      "last_run_timestamp": "2026-10-04T03:00:16.402Z"
-    },
-    {
-      "source": "openrouter",
-      "model_permaslug": "qwen/qwen3-coder-next-2025-02-03",
-      "display_name": "Qwen: Qwen3 Coder Next",
-      "benchmark_type": "tau_bench_verified_airline",
-      "accuracy": 0.186667,
-      "accuracy_stddev": null,
-      "avg_cost_per_task": 0.01693508,
-      "total_tasks": 50,
-      "last_run_timestamp": "2026-10-04T03:00:16.405Z"
     },
     {
       "source": "openrouter",

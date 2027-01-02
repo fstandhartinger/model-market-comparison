@@ -1,0 +1,40 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "version_guard says 'the problem must stay in the stated four-problem deck'. SPEC.md (SOURCE 3): 'deck stays at three since 2026-11-09' and problem 04 'retired 2026-11-09'; leaderboard.json (SOURCE 2) lists exactly three problems (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode).",
+      "repair": "Change version_guard to reference the stated three-problem deck."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row scoring.notes, deck-04 cross-check claims",
+      "evidence": "Notes claim the per_problem ranked list 'still holds' the 'bug' muse/muse-spark-1.3 [ultra] cell on 04 (0.2056), the 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04', and 'Opus 5 reaches 196.10% on 04'. Current per_problem (SOURCE 2) has no problem 04; published_runs.json (SOURCE 5) shows muse 04 excluded as 'problem 04 retired', and 0.2056 appears only as the excluded 20261211 gpt-6.3-astra 03 reward_hack value. No 196.10% Opus 5 value exists in any source. The kinetic-claude/kinetic-0715[1m] suspect 03 cell (0.0622) is verified in the ranked list.",
+      "repair": "Remove all stale problem-04 references from notes; use verified current examples for >100% (e.g. 1.9191 on 02 = 191.91%) and for ranked-list/validity-rule divergence (the 03 suspect cell)."
+    },
+    {
+      "id": "F3",
+      "severity": "minor",
+      "location": "row description",
+      "evidence": "Description says 'Fuse GLM-5.2's MoE forward pass'; SPEC.md table (SOURCE 3) and the site (SOURCE 4) display 'GLM-5.3 Fused MoE' for problem id glm52_fused_moe, and a glm-5.2 run exists in published_runs.json.",
+      "repair": "Align the model name with the maintainer's displayed task name (GLM-5.3) or clarify that glm52 is the problem id and not the displayed model version."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "c1 unit/range: SOURCE 7 summary reports served peak_fraction scale 4.11–12.45 (percent-like), which fits unit 'percent of roofline' and range [0,null] with null upper bound; SOURCE 2's excerpt shows raw fractions 0.0097–1.9191, so the summary's scale appears to be a ×100 rendering. Under either reading the row's percent unit and unbounded range are consistent, but the internal tension between the summary and the JSON excerpt could not be resolved from the packet.",
+    "c2 version_status 'published': leaderboard.json publishes schema_version 1 / environment v2_containerized / hardware identity rather than an unambiguous release identifier; 'rtx-pro-6000' matches the maintainer's hardware/board identity and published_runs.json manifest, but the packet does not explicitly label a release identifier for this board.",
+    "Lifecycle: status 'active' is supported by SOURCE 6 (17 newly added peak_fraction values) and by the live site publishing current leaders; superseded_by null is consistent with no successor board named in any source.",
+    "Owner hash verification and transport/qualification checks are executed separately by the owner; I cannot recompute the artifact or row hashes, and the producer receipt is treated as identity/qualification only.",
+    "SPEC.md was last updated 2026-11-09 and retrieved 2027-01-02; continuity of harness/judge specifics relies on this excerpt as the current protocol."
+  ],
+  "missing_evidence": []
+}
