@@ -29,9 +29,13 @@ export function dailyTestCommand(script, { cpus = availableParallelism() } = {})
   if (script !== DEFAULT_TEST_SCRIPT || !Number.isInteger(cpus) || cpus < LARGE_HOST_MIN_CPUS) {
     return { file: 'npm', args: ['test'], concurrency: null };
   }
-  // Exactly the package script with only the concurrency and the release memo (LARGE_HOST_TEST_ENV, set through `env`
-  // so the step itself still receives the unchanged isolated environment) changed; no test in the suite spawns a
-  // node_modules/.bin tool by name, so npm's PATH prefix is not needed.
+  // CR-1313 (2 Jan 2027, #176332/#176340): on a large host run ops/daily/run-test-suite.mjs under the same
+  // NEXT_PHASE=phase-production-build release memo and total concurrency 12, sharing one --test-isolation=none
+  // process across pure read-only test/jevbench-v18*-release.test.mjs files while all other files run isolated.
   const memo = Object.entries(LARGE_HOST_TEST_ENV).map(([key, value]) => `${key}=${value}`);
-  return { file: 'env', args: [...memo, 'node', '--test', `--test-concurrency=${LARGE_HOST_TEST_CONCURRENCY}`, 'test/'], concurrency: LARGE_HOST_TEST_CONCURRENCY };
+  return {
+    file: 'env',
+    args: [...memo, 'node', 'ops/daily/run-test-suite.mjs', `--concurrency=${LARGE_HOST_TEST_CONCURRENCY}`],
+    concurrency: LARGE_HOST_TEST_CONCURRENCY,
+  };
 }
