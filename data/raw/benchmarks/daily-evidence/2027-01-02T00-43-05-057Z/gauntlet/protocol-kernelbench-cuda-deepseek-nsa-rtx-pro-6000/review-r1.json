@@ -1,0 +1,40 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-deepseek-nsa-rtx-pro-6000",
+  "artifact_sha256": "106e3ed5770f2399032cd76ef25ac0ad13ad843f58eaa616992a43c991185a9c",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-deepseek-nsa::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, version_guard",
+      "evidence": "version_guard requires 'the problem must stay in the stated four-problem deck', but the current primary protocol states a three-problem deck: SOURCE 2 problems array is [01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode] and SOURCE 3 SPEC.md says 'deck stays at three since 2026-11-09' with problem 04 retired 2026-11-09. A four-problem guard contradicts the actual current protocol (c1).",
+      "repair": "Rewrite the version_guard to reference the current three-problem deck (01, 02, 03) and drop any four-problem reference."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, version_status / version",
+      "evidence": "version_status is 'published', which per criterion c2 requires the maintainer to publish a release identifier for this board that the version copies. Neither SOURCE 2 (schema_version 1, environment v2_containerized, generated_from_summary tag v2) nor SOURCE 3 SPEC.md publishes any release identifier for the board; the row's version 'rtx-pro-6000' copies the hardware name, not a release identifier. Per c2, absence of a maintainer release identifier supports 'snapshot', and 'published' is unsupported by the packet (c2).",
+      "repair": "Either cite an actual maintainer release identifier that the version copies, or change version_status to 'snapshot' with the dated identity snapshot-<capture date> (capture date 2027-01-02 per SOURCE retrievals)."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "location": "row kernelbench-cuda-deepseek-nsa::rtx-pro-6000, scoring.notes",
+      "evidence": "Notes assert problem 04 claims absent from the packet and contradicted by the current protocol: muse/muse-spark-1.3 [ultra] 'bug' cell on 04 (0.2056), 'Opus 5 reaches 196.10% on 04', and a 'reward_hack deepseek-claude/deepseek-v4-pro cell on 04'. SOURCE 2 contains no problem 04 data (three problems only); SOURCE 3/SOURCE 5 show problem 04 was retired 2026-11-09; the only 0.2056 in evidence (SOURCE 5 excluded) is codex gpt-6.3-astra on 03, not muse on 04. These stale claims misdescribe the published ranked list the notes cite as cross-check (c1).",
+      "repair": "Remove the problem 04 claims (muse bug 0.2056 on 04, Opus 5 196.10% on 04, deepseek-v4-pro reward_hack on 04) from the notes; if a ranked-list cross-check example is kept, cite only cells present in the current three-problem payload, e.g. the kinetic-claude/kinetic-0715[1m] suspect cell on 03 (0.0622)."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner-executed hash and transport/qualification checks were not (and cannot be) executed by this reviewer; limitation only.",
+    "Unit/range judged per c1 against SOURCE 7 served scale (30 values, 2.51..191.91, i.e. peak_fraction served as fractions scaled x100); row's unit 'percent of roofline' and range [0,null] agree with that scale, so no scale mismatch reported, though SOURCE 3's latency-anchored rule makes peak_fraction for problem 02 a context column while the maintainer's headline is milliseconds — the row acknowledges this, and I flag only wording consistency, not a scale error.",
+    "status 'active' is supported by SOURCE 6 (18 new peak_fraction values added today) as affirmative evidence under c2; this settles nothing about methodology or version.",
+    "superseded_by null is consistent: the packet names no successor board for this board.",
+    "Whether 'schema_version 1' could be construed as a release identifier is an interpretation risk for F2; the criteria's 'release identifier' wording led me to conclude it is not one."
+  ],
+  "missing_evidence": []
+}

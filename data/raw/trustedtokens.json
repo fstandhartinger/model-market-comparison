@@ -251,8 +251,8 @@
     }
   ],
   "source": "TrustedTokens — trustedtokens.eu/api/public/models (first-party, public; the endpoint the /models page itself loads)",
-  "collected_at": "2027-01-01",
-  "method": "scripts/fetch-trustedtokens-catalog.mjs (2027-01-01): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
+  "collected_at": "2027-01-02",
+  "method": "scripts/fetch-trustedtokens-catalog.mjs (2027-01-02): one unauthenticated GET of /api/public/models plus the ECB daily EUR/USD rate. Normalize EUR per token to EUR per 1M tokens (USD = EUR × ECB rate, nearest cent). Skip rows without both token prices, non-chat endpoints (such as System One / decisions models), and the \"auto\" entry with no concrete model identity. Keep lifecycle attributes and audited sovereign German hosting (see trustedtokens.method.md).",
   "currency": "EUR",
   "currency_note": "Native prices are EUR per token without VAT, shown here per 1M tokens; USD = EUR × ECB 2026-12-31: 1 EUR = 1.0585 USD, rounded to the nearest cent. Access is B2B: plans include monthly usage credit (Starter €50 / Pro €200 / Enterprise €2,000, all without VAT, marked indicative) against which these per-token prices are billed.",
   "usd_normalization": {
@@ -262,7 +262,7 @@
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
     "rounding": "nearest USD cent"
   },
-  "response_sha256": "de8adbbc9cc4fff00b9a8044a5dbcdd5bb77382c86a6a751663b813fb5583fcd",
+  "response_sha256": "51c500b5c4e5695e29fd927749c9047e4a0895e767cd958488ea42c3b8f9e4a6",
   "skipped": [
     "auto",
     "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",

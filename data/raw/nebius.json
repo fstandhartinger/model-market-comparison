@@ -1,7 +1,7 @@
 {
   "source": "Nebius Token Factory — tokenfactory.nebius.com/api/public/models_info (first-party, public catalog)",
   "region": "mixed (eu-north1 / eu-west2 / us-central1 / uk-south1)",
-  "collected_at": "2027-01-01",
+  "collected_at": "2027-01-02",
   "listing_url": "https://tokenfactory.nebius.com/models",
   "method": "scripts/fetch-nebius-catalog.mjs: one GET of the public catalog (allowed by robots.txt); prices are flavors[].input/output_price_per_million_tokens in native USD; region from flavors[].regions[].country_code (EU member state → eu, US → us, UK → uk); non-chat types and zero-output-price rows (embeddings) omitted; curated model_name/provider_org carried over by exact model_id; new ids marked mapping=derived; catalog status kept per row. See nebius.method.md.",
   "models": [
@@ -102,8 +102,7 @@
       "model_id": "moonshotai/Kimi-K3.2-Flash",
       "context_length": 1048576,
       "status": "active",
-      "notes": "flavor: cheap; served region: eu-south1 (ES); id moonshotai/Kimi-K3.2-Flash",
-      "mapping": "derived"
+      "notes": "flavor: cheap; served region: eu-south1 (ES); id moonshotai/Kimi-K3.2-Flash"
     },
     {
       "model_name": "Nemotron 3.5 Super VL",
@@ -219,9 +218,7 @@
     "Qwen/Qwen3-Embedding-8B"
   ],
   "diff": {
-    "added": [
-      "moonshotai/Kimi-K3.2-Flash"
-    ],
+    "added": [],
     "removed": [],
     "price_changed": [],
     "region_changed": []

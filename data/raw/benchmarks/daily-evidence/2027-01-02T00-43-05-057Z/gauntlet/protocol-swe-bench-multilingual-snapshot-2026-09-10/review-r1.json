@@ -1,0 +1,16 @@
+{
+  "artifact_id": "protocol-swe-bench-multilingual-snapshot-2026-09-10",
+  "artifact_sha256": "8bcdf3570f7826ea17213672dbc090d264fd3f706b56ed72b6d3cfe0d052a110",
+  "round": 1,
+  "verdict": "pass",
+  "coverage_checked": ["swe-bench-multilingual::snapshot-2026-09-10", "c1", "c2"],
+  "errors_found": 0,
+  "findings": [],
+  "fixed": [],
+  "uncertainties": [
+    "Hashes and transport/qualification checks are owner-executed; I cannot recompute SHA-256 values, so row binding relies on the supplied owner-computed hash d947794d...c8a4fec.",
+    "SOURCE 1 excerpt establishes benchmark identity (300 instances, 42 repos, 9 languages, % Resolved metric) but contains no release identifier and no explicit retirement/supersession text for Multilingual; c1/c2 judgements rest on absence of a published version identifier and no named successor, which the criteria accept as supporting version_status=snapshot and superseded_by=null.",
+    "SOURCE 2/SOURCE 3 are this run's own generated summaries of the capture, admissible only for status=active support and unit/range scale agreement respectively; they settle nothing about task set, harness, judges or version continuity."
+  ],
+  "missing_evidence": []
+}

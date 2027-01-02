@@ -1,0 +1,28 @@
+{
+  "artifact_id": "protocol-kernelbench-cuda-glm52-fused-moe-rtx-pro-6000",
+  "artifact_sha256": "6aafe8f39bf09b836a09a197e283d2d81bad768a70baedba626edb70633514b9",
+  "round": 1,
+  "verdict": "revise",
+  "coverage_checked": ["kernelbench-cuda-glm52-fused-moe::rtx-pro-6000", "c1", "c2"],
+  "errors_found": 1,
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "minor",
+      "location": "row kernelbench-cuda-glm52-fused-moe::rtx-pro-6000, version_guard",
+      "evidence": "version_guard states 'the problem must stay in the stated four-problem deck', but SOURCE 3 (SPEC.md) says 'Problem 04 ... was retired 2026-11-09' and 'deck stays at three since 2026-11-09', and SOURCE 2 leaderboard.json lists exactly three problems (01_glm52_fused_moe, 02_deepseek_nsa, 03_megaqwen_decode). The current published deck is three problems, not four.",
+      "repair": "Amend version_guard to 'the stated three-problem deck (problem 04 retired 2026-11-09)'."
+    }
+  ],
+  "fixed": [],
+  "uncertainties": [
+    "Owner separately executes SHA-256 and transport/qualification checks; not executable here (limitations, not missing numeric source evidence).",
+    "c1 unit/range: SOURCE 7 summary (35 served values, low 4.11, high 12.45) is a percent scale consistent with the row's unit 'percent of roofline' and range [0,null] (upper bound null claims nothing); SOURCE 4 independently shows percent display (GPT-6.3 Astra 12.4%). Judged only on the stated bounds, no mismatch.",
+    "SOURCE 7's count of 35 finite values is its own generated read and does not obviously match a full count of the SOURCE 2 payload; per c1 it is admissible only for the unit/range judgement, so no finding is raised on the count.",
+    "Row version 'rtx-pro-6000' as version_status 'published': the maintainer publishes the board/deck identity (hardware RTX PRO 6000, problems-rtxpro6000, leaderboard schema_version 1) rather than an explicit release string; 'published' is not contradicted by the protocol text, though the identifier is a board identity, not a versioned release tag.",
+    "c2 status 'active' is affirmatively supported by SOURCE 6 (17 model rows with newly served peak_fraction values). superseded_by null: no source names a successor board, so no contradiction.",
+    "Row notes reference historical problem-04 cells (muse 'bug' 0.2056, Opus 5 196.10%); problem 04 is retired and absent from the current payload, so those notes are unverifiable retained context, not fresh-measurement claims.",
+    "Row description says 'GLM-5.2's MoE' while SPEC.md prose says 'GLM-5.3 Fused MoE'; the problem key itself is 01_glm52_fused_moe, so the naming is consistent with the problem key and no scored field is affected."
+  ],
+  "missing_evidence": []
+}

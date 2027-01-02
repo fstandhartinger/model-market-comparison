@@ -1,6 +1,6 @@
 {
   "source": "Chutes — llm.chutes.ai/v1/models (first-party, public catalog)",
-  "collected_at": "2027-01-01",
+  "collected_at": "2027-01-02",
   "method": "scripts/fetch-chutes-catalog.mjs: one GET of the public catalog; prices are price.{input,output,input_cache_read}.usd per 1M tokens; curated model_name/provider_org carried over by exact tee_model_id; new ids marked mapping=derived. See chutes.method.md.",
   "models": [
     {
@@ -121,17 +121,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Qwen3.5-27B",
-      "provider_org": "Alibaba",
-      "input_per_1m_usd": 0.225,
-      "output_per_1m_usd": 1.88,
-      "cache_read_per_1m_usd": 0.05625,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "Qwen/Qwen3.5-27B-TEE",
-      "mapping": "derived"
-    },
-    {
       "model_name": "Qwen3.8 27B",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 0.075,
@@ -165,6 +154,27 @@
       "mapping": "derived"
     },
     {
+      "model_name": "Qwen3.5-27B",
+      "provider_org": "Alibaba",
+      "input_per_1m_usd": 0.225,
+      "output_per_1m_usd": 1.88,
+      "cache_read_per_1m_usd": 0.05625,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "Qwen/Qwen3.5-27B-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.3-Flash-UNCENSORED",
+      "input_per_1m_usd": 0.7,
+      "output_per_1m_usd": 2.4,
+      "cache_read_per_1m_usd": 0.161,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Hy4.1-Flash",
       "input_per_1m_usd": 0.6,
       "output_per_1m_usd": 2.4,
@@ -183,27 +193,6 @@
       "context_length": 262144,
       "confidential_compute": true,
       "tee_model_id": "Qwen/Qwen3-Coder-Next-TEE",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "GLM-5.3-Flash-UNCENSORED",
-      "input_per_1m_usd": 0.7,
-      "output_per_1m_usd": 2.4,
-      "cache_read_per_1m_usd": 0.161,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "DeepSeek-V4.1-Flash-1214",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.2,
-      "output_per_1m_usd": 0.8,
-      "cache_read_per_1m_usd": 0.005,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "mapping": "derived"
     },
     {
@@ -228,6 +217,16 @@
       "mapping": "derived"
     },
     {
+      "model_name": "Qwen3.8-27B-Uncensored",
+      "input_per_1m_usd": 0.1,
+      "output_per_1m_usd": 2,
+      "cache_read_per_1m_usd": 0.05,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+      "mapping": "derived"
+    },
+    {
       "model_name": "Muse-Glimmer-1.5-30B",
       "input_per_1m_usd": 0.3,
       "output_per_1m_usd": 1.2,
@@ -235,6 +234,27 @@
       "context_length": 1048576,
       "confidential_compute": true,
       "tee_model_id": "meta/Muse-Glimmer-1.5-30B-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "Ergo",
+      "input_per_1m_usd": 1.6,
+      "output_per_1m_usd": 5.05,
+      "cache_read_per_1m_usd": 0.0544,
+      "context_length": 1048576,
+      "confidential_compute": true,
+      "tee_model_id": "Amazon-FMR/Ergo-TEE",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "DeepSeek-V4.1-Flash-1214",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.2,
+      "output_per_1m_usd": 0.8,
+      "cache_read_per_1m_usd": 0.005,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "mapping": "derived"
     },
     {
@@ -249,16 +269,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "Qwen3.8-27B-Uncensored",
-      "input_per_1m_usd": 0.1,
-      "output_per_1m_usd": 2,
-      "cache_read_per_1m_usd": 0.05,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
-      "mapping": "derived"
-    },
-    {
       "model_name": "DeepSeek-V4.1-Flash-1017",
       "provider_org": "DeepSeek",
       "input_per_1m_usd": 0.2,
@@ -267,27 +277,6 @@
       "context_length": 1000000,
       "confidential_compute": false,
       "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "Ergo",
-      "input_per_1m_usd": 1.6,
-      "output_per_1m_usd": 5.05,
-      "cache_read_per_1m_usd": 0.0544,
-      "context_length": 1048576,
-      "confidential_compute": true,
-      "tee_model_id": "Amazon-FMR/Ergo-TEE",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "GLM-5.3",
-      "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.225,
-      "output_per_1m_usd": 3.85,
-      "cache_read_per_1m_usd": 0.245,
-      "context_length": 1048576,
-      "confidential_compute": false,
-      "tee_model_id": "zai-org/GLM-5.3",
       "mapping": "derived"
     },
     {
@@ -302,14 +291,14 @@
       "mapping": "derived"
     },
     {
-      "model_name": "GLM-5.4",
+      "model_name": "GLM-5.3",
       "provider_org": "Z.ai",
-      "input_per_1m_usd": 1.307,
-      "output_per_1m_usd": 4.107,
-      "cache_read_per_1m_usd": 0.261,
+      "input_per_1m_usd": 1.225,
+      "output_per_1m_usd": 3.85,
+      "cache_read_per_1m_usd": 0.245,
       "context_length": 1048576,
       "confidential_compute": false,
-      "tee_model_id": "zai-org/GLM-5.4",
+      "tee_model_id": "zai-org/GLM-5.3",
       "mapping": "derived"
     },
     {
@@ -321,6 +310,17 @@
       "context_length": 262144,
       "confidential_compute": false,
       "tee_model_id": "moonshotai/Kimi-K2.7-Code",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "GLM-5.4",
+      "provider_org": "Z.ai",
+      "input_per_1m_usd": 1.307,
+      "output_per_1m_usd": 4.107,
+      "cache_read_per_1m_usd": 0.261,
+      "context_length": 1048576,
+      "confidential_compute": false,
+      "tee_model_id": "zai-org/GLM-5.4",
       "mapping": "derived"
     },
     {
@@ -356,17 +356,6 @@
       "mapping": "derived"
     },
     {
-      "model_name": "DeepSeek-V4-Flash-0731",
-      "provider_org": "DeepSeek",
-      "input_per_1m_usd": 0.411,
-      "output_per_1m_usd": 1.232,
-      "cache_read_per_1m_usd": 0.041,
-      "context_length": 1000000,
-      "confidential_compute": false,
-      "tee_model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "mapping": "derived"
-    },
-    {
       "model_name": "Qwen3.8-Flash",
       "provider_org": "Alibaba",
       "input_per_1m_usd": 0.142,
@@ -378,6 +367,17 @@
       "mapping": "derived"
     },
     {
+      "model_name": "DeepSeek-V4-Flash-0731",
+      "provider_org": "DeepSeek",
+      "input_per_1m_usd": 0.411,
+      "output_per_1m_usd": 1.232,
+      "cache_read_per_1m_usd": 0.041,
+      "context_length": 1000000,
+      "confidential_compute": false,
+      "tee_model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "mapping": "derived"
+    },
+    {
       "model_name": "DeepSeek-V4.1-Flash",
       "provider_org": "DeepSeek",
       "input_per_1m_usd": 0.2,
@@ -386,16 +386,6 @@
       "context_length": 1000000,
       "confidential_compute": false,
       "tee_model_id": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "mapping": "derived"
-    },
-    {
-      "model_name": "SN120-I-9B",
-      "input_per_1m_usd": 0.0306,
-      "output_per_1m_usd": 0.1223,
-      "cache_read_per_1m_usd": 0.00306,
-      "context_length": 262144,
-      "confidential_compute": true,
-      "tee_model_id": "sn120/SN120-I-9B-TEE",
       "mapping": "derived"
     },
     {
@@ -418,6 +408,16 @@
       "context_length": 1048576,
       "confidential_compute": false,
       "tee_model_id": "zai-org/GLM-5.2-Fast",
+      "mapping": "derived"
+    },
+    {
+      "model_name": "SN120-I-9B",
+      "input_per_1m_usd": 0.0306,
+      "output_per_1m_usd": 0.1223,
+      "cache_read_per_1m_usd": 0.00306,
+      "context_length": 262144,
+      "confidential_compute": true,
+      "tee_model_id": "sn120/SN120-I-9B-TEE",
       "mapping": "derived"
     },
     {
@@ -454,7 +454,7 @@
       "notes": "Added 2026-08-26 from llm.chutes.ai"
     }
   ],
-  "response_sha256": "9a63c26e47f4df16654ce4780681600d6157ba1594c3f01e0c0e4f45e1076418",
+  "response_sha256": "10892eca25046a70d81dda357ba8af118f25f95f937ca9681445ebc1febfa7e1",
   "diff": {
     "added": [],
     "removed": [],
