@@ -7489,6 +7489,22 @@
           }
         ]
       },
+      "metadecision-4b-rain": {
+        "label": "Qwen/Qwen3.5-4B",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-4B-Rain/blob/45521301102494ca8e4aac98756e48072871be4d/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md and MODEL_CARD.md frontmatter declare base_model: Qwen/Qwen3.5-4B (revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) and license: apache-2.0; MODEL_CARD.md states model.safetensors merges two LoRA adapters into metask-ai/metask-jev-4b-policy-mix (itself Qwen/Qwen3.5-4B with a merged LoRA) paired with a separate LoRA in adapter/ for direct answers."
+          },
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-4B-Rain/blob/45521301102494ca8e4aac98756e48072871be4d/adapter/adapter_config.json",
+            "title": "adapter/adapter_config.json at the measured revision",
+            "evidence": "Declares base_model_name_or_path: metask-ai/metask-jev-4b-policy-mix (derived from Qwen/Qwen3.5-4B per MODEL_CARD.md; PEFT LoRA r=96, alpha=192)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
