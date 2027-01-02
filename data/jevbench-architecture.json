@@ -11568,6 +11568,26 @@
           "quant": "fp16"
         }
       },
+      "metadecision-4b-rain": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-4B-Rain/blob/45521301102494ca8e4aac98756e48072871be4d/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json and adapter/adapter_config.json (45521301) declare Qwen3_5ForConditionalGeneration (model_type qwen3_5, text_config qwen3_5_text: 32 layers [24 linear_attention + 8 full_attention], hidden_size 2,560, intermediate_size 9,216, 16 attention and 4 KV heads, vocab_size 248,320, max_position_embeddings 262,144, tie_word_embeddings true, language_model_only true, evaluated text-only) in BF16 (model.safetensors 9,078,620,536 bytes: metask-ai/metask-jev-4b-policy-mix with two LoRA adapters merged in) paired with an unmerged LoRA rank-96 adapter for direct answers (lora_alpha 192, 12 target modules, 779,233,072 bytes) served via vLLM 0.31.0."
+          },
+          {
+            "url": "https://huggingface.co/MeTask-Rain/MetaDecision-4B-Rain/blob/45521301102494ca8e4aac98756e48072871be4d/README.md",
+            "kind": "model-card",
+            "fact": "Apache-2.0 weights (derived from Qwen/Qwen3.5-4B via metask-ai/metask-jev-4b-policy-mix; upstream CC BY-SA 3.0/4.0 datasets attributed in MODEL_CARD.md) and MIT service code (chenyuwang166-oss/MetaDecision-4B-Rain@17cd1df3) by MeTask-Rain; BF16 merged checkpoint plus unmerged LoRA rank-96 adapter for direct answers and adaptive drafting (up to 800 output tokens) on /v1/systemone, with disclosed narrow remapped winner probabilities (0.561-0.599 choice, 0.801-0.805 yes/no)."
+          }
+        ],
+        "badges": {
+          "derivation": "adapter",
+          "params": "4B",
+          "quant": "BF16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
