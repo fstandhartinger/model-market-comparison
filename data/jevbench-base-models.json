@@ -7399,6 +7399,38 @@
           }
         ]
       },
+      "judith-v2": {
+        "label": "vllm-sr/vela3.1-fast",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/arxhr007/judith-v2/blob/f3207017d92fec0dfd2f17ab4874b76aea92a4f4/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: vllm-sr/vela3.1-fast (base_model_relation: finetune) and 'How it was made' states it is a further trained version of vllm-sr/vela3.1-fast (Apache-2.0), which is built on dmis-lab/UltraBERT-380M."
+          },
+          {
+            "url": "https://huggingface.co/arxhr007/judith-v2/blob/f3207017d92fec0dfd2f17ab4874b76aea92a4f4/encoder/config.json",
+            "title": "Pinned encoder/config.json at the measured revision",
+            "evidence": "Declares UltrabertModel (24 layers, hidden_size 1,024, vocab_size 49,160) with decision.model \"vela3.1-fast decision backbone\"."
+          }
+        ]
+      },
+      "judith-ml-v2": {
+        "label": "jhu-clsp/mmBERT-base",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/arxhr007/judith-ml-v2/blob/e0ca05073aa3e444db6f38ea6be28dd2fa6a5404/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: jhu-clsp/mmBERT-base (base_model_relation: finetune) and 'How it was made' states it starts from jhu-clsp/mmBERT-base (MIT) with the marker-token layout following vllm-sr/vela3.1-fast."
+          },
+          {
+            "url": "https://huggingface.co/arxhr007/judith-ml-v2/blob/e0ca05073aa3e444db6f38ea6be28dd2fa6a5404/encoder/config.json",
+            "title": "Pinned encoder/config.json at the measured revision",
+            "evidence": "Declares ModernBertModel (22 layers, hidden_size 768, intermediate_size 1,152, 12 heads, vocab_size 256,008, local_attention 128, rope_theta 160,000)."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
