@@ -11508,6 +11508,26 @@
           "quant": "fp16"
         }
       },
+      "axv-3b-d": {
+        "arch": "open-llm-decoder",
+        "evidence": [
+          {
+            "url": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/AXV-3B-D/blob/5a5c63f3c6492710657fd500b0a37c422981e0c3/config.json",
+            "kind": "config.json",
+            "fact": "Pinned config.json (5a5c63f3; model.safetensors 7,698,241,104 B, 458 BF16 tensors) declares Mistral3ForConditionalGeneration (model_type mistral3, text_config model_type ministral3: 26 layers, hidden_size 3,072, intermediate_size 9,216, 32 q-heads / 8 kv-heads head_dim 128, vocab_size 131,072, YaRN RoPE rope_theta 1,000,000, max_position_embeddings 262,144, tied embeddings; 3,849,090,048 total params incl. frozen 24-layer Pixtral vision tower and projector; 3,429,006,336 active BF16 text-LM params evaluated text-only with images=False via axv_decide.py)."
+          },
+          {
+            "url": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/AXV-3B-D/blob/5a5c63f3c6492710657fd500b0a37c422981e0c3/README.md",
+            "kind": "model-card",
+            "fact": "Pinned model card declares license: apache-2.0, base_model: mistralai/Ministral-3-3B-Instruct-2512-BF16 (base_model_relation: finetune, merged LoRA on the text network), describing a BF16 Ministral-3-3B decision model answering choice/noul/score questions in a single pass via axv_decide.py (MAX_TOKENS=4,096 head-64+tail-4,032 truncation, 2..26 options, 8 languages, text+images). Discloses 2 public JevBench items in HWU64 during training and claims a 13-word exclusion only for its final training step (unverified)."
+          }
+        ],
+        "badges": {
+          "derivation": "fine-tune",
+          "params": "3.85B",
+          "quant": "bf16"
+        }
+      },
       "searchjev-27b": {
         "arch": "open-llm-decoder",
         "badges": {
