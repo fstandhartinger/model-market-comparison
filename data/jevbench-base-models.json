@@ -7431,6 +7431,22 @@
           }
         ]
       },
+      "axv-3b-d": {
+        "label": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+        "status": "disclosed",
+        "sources": [
+          {
+            "url": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/AXV-3B-D/blob/5a5c63f3c6492710657fd500b0a37c422981e0c3/README.md",
+            "title": "Model card at the measured revision",
+            "evidence": "Pinned README.md frontmatter declares base_model: mistralai/Ministral-3-3B-Instruct-2512-BF16 (base_model_relation: finetune) and Model details states Ministral 3 3B Instruct by Mistral AI, fine-tuned via merged LoRA on the text network with the base Pixtral image encoder unchanged."
+          },
+          {
+            "url": "https://huggingface.co/AXONVERTEX-AI-RESEARCH/AXV-3B-D/blob/5a5c63f3c6492710657fd500b0a37c422981e0c3/config.json",
+            "title": "Pinned config.json at the measured revision",
+            "evidence": "Declares Mistral3ForConditionalGeneration with ministral3 26-layer text_config (hidden_size 3,072, 32q/8kv, vocab 131,072, YaRN RoPE) and pixtral 24-layer vision_config."
+          }
+        ]
+      },
       "searchjev-27b": {
         "status": "disclosed",
         "label": "Qwen/Qwen3.8-27B",
